@@ -1,1 +1,3 @@
-Welcome to the footballsim wiki!
+# Footballsim
+
+Simulation rules source of truth for the Footballsim project.
