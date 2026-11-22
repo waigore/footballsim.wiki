@@ -10,6 +10,10 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Open play | [Open play](open-play) | playable |
 | Restarts | [Restarts](restarts) | playable |
 | Substitutions | [Substitutions](substitutions) | playable |
+| Added time | [Added time](added-time) | playable ([DR-20261122-03](dr-20261122-03)) |
+| Injuries | [Injuries](injuries) | playable ([DR-20261122-03](dr-20261122-03)) |
+| Handball | [Handball](handball) | playable ([DR-20261122-03](dr-20261122-03)) |
+| Officiating | [Officiating](officiating) | playable ([DR-20261122-03](dr-20261122-03)) |
 
 ## Conventions
 

@@ -8,10 +8,12 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 
 | In | Out |
 |----|-----|
-| 90' + second-half stoppage; HT/FT | Extra time, shootouts, VAR |
-| 22 agents + benches; Laws-style restarts | Injuries, handball |
-| Seeded RNG; FC26 attrs; baked team style | Player-controlled players; user tactics/XI |
-| Home advantage; kit clash | Weather; referee as an agent |
+| 90' + stoppage in **both** halves; HT/FT | Extra time, shootouts, VAR |
+| 22 agents + benches; Laws-style restarts | Player-controlled players; user tactics/XI |
+| [Injuries](injuries), [handball](handball), [added time](added-time) | Weather |
+| Seeded RNG; FC26 attrs; baked team style | Multi-fixture calendar |
+| Home advantage; kit clash | |
+| Named [official](officiating) on the pitch (presentation only) | Referee bias in outcomes |
 
 ## Construction
 
@@ -33,9 +35,10 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | Half 2 end | `clock >= 5400 + added[1]` |
 | Display | `45:00 +mm:ss` / `90:00 +mm:ss` once into added time |
 
-**Stoppage (current):** `added[0]` is never written → first half always ends at **45:00**. Second-half added time is set in `begin_second_half()`:
+**Stoppage (current):** both halves earn their own added time ([Added time](added-time)). The board goes up at 45:00 and `added[0]` is written then; `added[1]` is set in `begin_second_half()` and the tally resets at half time:
 
-`added[1] = 90 + U(0,90) + min(120, stoppage_events * 8)` seconds.
+- `added[0] = 20 + U(0,50) + min(100, stoppages * 4)` seconds
+- `added[1] = 90 + U(0,90) + min(120, stoppages * 8)` seconds
 
 `stoppage_events` increments on goals, cards, and several restart kinds (throw-in, corner, free kick, penalty).
 

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261122-03 — Added time, injuries, handball and a pitch official
+- **Change:** Both halves play added time; injuries cost a change (or a man); an arm in a shot's path is a handball; a named referee works the pitch and the broadcast chrome.
+- **Impact:** Match, Substitutions, Added time, Injuries, Handball, Officiating, UX — Match screen; Simulation rules index.
+- **Record:** [DR-20261122-03](dr-20261122-03)
+
 ## DR-20261122-02 — Match engine Simulation rules from shipped code
 - **Change:** Document current MatchEngine / MatchAI behavior as Simulation rules + Match AI SoT (code-faithful, gaps explicit).
 - **Impact:** Match, Open play, Restarts, Substitutions, Match AI; Simulation rules + AI indexes.

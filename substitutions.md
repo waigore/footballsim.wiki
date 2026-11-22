@@ -15,4 +15,6 @@ In-match replacements. Parent: [Match](match).
 
 Substitute inherits the replaced player’s formation slot (`role`, `base`, position). Fresh stamina 1.0. Emits `substitution` event.
 
-**Out of scope today:** tactical board / user-triggered subs; first-half subs; concussion / extra allotted stoppage beyond the global second-half formula.
+**Injury changes:** an [injured](injuries) player leaves immediately; if a change is left and the bench has cover, the substitute comes on at once (outside the minute schedule) and the change is consumed. With none left, he goes off and the side plays short.
+
+**Out of scope today:** tactical board / user-triggered subs; first-half scheduled subs; concussion / extra allotted stoppage beyond the global second-half formula.

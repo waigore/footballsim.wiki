@@ -8,11 +8,11 @@ Established by [DR-20261122-01](dr-20261122-01).
 
 ## Screen map
 
-_(none yet — add `ux/<screen>` and link here)_
-
 | Screen | Page | Purpose |
 |--------|------|---------|
-| — | — | — |
+| Match viewer | [ux/match-screen](ux/match-screen) | Watch the simulated match as a broadcast |
+
+_(add `ux/<screen>` and link here)_
 
 ## Primary flows
 
