@@ -1,3 +1,14 @@
-# Footballsim
+# Footballsim wiki
 
-Simulation rules source of truth for the Footballsim project.
+Sources of truth for product behavior. In-repo `docs/` stay short (pillars, rubric, process).
+
+| Area | Role |
+|------|------|
+| [Simulation rules](simulation-rules) | Mechanics / outcomes SoT |
+| [AI](ai) | Non-player systems (cite rules; do not redefine them) |
+| [UX](ux) | Screens, flows, control behavior SoT |
+| [Design Records](design-records) | Accepted design decisions |
+| [Design Changelog](design-changelog) | Newest-first digest of records |
+| [Evidence](Evidence) | Issue proof (screenshots, logs) |
+
+**Same-change rule:** behavior, rules, or player-facing UX changes update the matching wiki pages with the code.
