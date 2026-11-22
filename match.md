@@ -1,0 +1,76 @@
+# Match
+
+Single-fixture continuous-time match simulator. Not a discrete score resolver; no season/calendar fixture engine.
+
+Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play), [Restarts](restarts), [Substitutions](substitutions), [Match AI](match-ai).
+
+## Scope (playable slice)
+
+| In | Out |
+|----|-----|
+| 90' + second-half stoppage; HT/FT | Extra time, shootouts, VAR |
+| 22 agents + benches; Laws-style restarts | Injuries, handball |
+| Seeded RNG; FC26 attrs; baked team style | Player-controlled players; user tactics/XI |
+| Home advantage; kit clash | Weather; referee as an agent |
+
+## Construction
+
+`MatchEngine.new(seed, home_id, away_id)`:
+
+1. Seeds RNG; loads both clubs (default `MUN`/`MCI`); assigns kits.
+2. Builds starters from team data (formation slots; only `4-2-3-1` today).
+3. Creates `MatchAI`; calls `setup_kickoff` (random kicking side).
+4. `start()` is a no-op — kick-off already armed.
+
+Caller advances with `tick()` every step. On `half_time`, caller must invoke `begin_second_half()`.
+
+## Timing
+
+| Item | Value |
+|------|-------|
+| Step | `DT = 1/60` s of match clock per `tick()` |
+| Half 1 end | `clock >= 2700 + added[0]` |
+| Half 2 end | `clock >= 5400 + added[1]` |
+| Display | `45:00 +mm:ss` / `90:00 +mm:ss` once into added time |
+
+**Stoppage (current):** `added[0]` is never written → first half always ends at **45:00**. Second-half added time is set in `begin_second_half()`:
+
+`added[1] = 90 + U(0,90) + min(120, stoppage_events * 8)` seconds.
+
+`stoppage_events` increments on goals, cards, and several restart kinds (throw-in, corner, free kick, penalty).
+
+## Phases
+
+| Phase | Behavior |
+|-------|----------|
+| `restart` | Dead ball; AI shapes; restart wait/execute → `play` |
+| `play` | AI → move → ball physics → interactions → rules → possession → trails → subs |
+| `goal` | Celebrate ~3.4s, then kick-off for conceding side |
+| `half_time` | `tick()` returns until `begin_second_half()` |
+| `full_time` | `finished = true`; no further ticks |
+
+`begin_second_half()` swaps ends (`dir *= -1`), tops stamina (+0.06), other team kicks off.
+
+## Home advantage
+
+Default `home_advantage = 0.05`. Home factor `1+ha`; away `1-0.5*ha` on pass/shot σ. Tackle chance ± ~0.02; stamina drain 0.96 home / 1.02 away.
+
+## Determinism
+
+Same seed + same clubs + identical `tick` / `begin_second_half` sequence → same match. Snapshots store `rng.state` (`to_dict` / `from_dict`) for highlight rewind. Live commentary variants are deterministic (no RNG) so the HUD does not perturb the sim.
+
+## Outputs
+
+| Output | Notes |
+|--------|-------|
+| Score | `score[0/1]` |
+| Events | Typed log + `event_fired` (goal, shot, save, foul, card, restarts, …) |
+| Team stats | Possession time, shots, OT, goals, xG, passes, tackles, fouls, corners, offsides, saves, cards, big chances, … |
+| Player stats | Passes/shots/goals/assists/tackles/fouls/saves/touches/distance/involvements |
+| Summary / snapshots | `summary()`, `to_dict`/`from_dict` |
+
+**Schema stubs (not updated today):** first-half `added[0]`; `momentum`; `xt_gain`; `woodwork`; player `interceptions`; stored `rating` (HUD recomputes).
+
+## Pitch constants
+
+L=105, W=68, GOAL_W=7.32, GOAL_H=2.44, BOX_D=16.5, PEN_D=11, center (52.5, 34).

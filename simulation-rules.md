@@ -4,11 +4,12 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 
 ## Domains
 
-_(none yet — add one kebab-case page per domain and link here)_
-
 | Domain | Page | Status |
 |--------|------|--------|
-| — | — | — |
+| Match lifecycle | [Match](match) | playable — code-faithful ([DR-20261122-02](dr-20261122-02)) |
+| Open play | [Open play](open-play) | playable |
+| Restarts | [Restarts](restarts) | playable |
+| Substitutions | [Substitutions](substitutions) | playable |
 
 ## Conventions
 

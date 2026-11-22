@@ -6,11 +6,9 @@ Simulation rules remain SoT for player mechanics — cite them; do not silently 
 
 ## Pages
 
-_(none yet)_
-
 | Topic | Page | Notes |
 |-------|------|-------|
-| — | — | — |
+| Match team brain | [Match AI](match-ai) | Shape, press, on-ball; [DR-20261122-02](dr-20261122-02) |
 
 ## Sections (per AI page)
 
