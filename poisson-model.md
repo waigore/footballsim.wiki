@@ -78,12 +78,14 @@ matches and compares mean/variance with λ. Current state (xG scale 0.70, conver
 | Fixture | n | Engine goals | Model λ | Δ mean | Engine var | Δ var |
 |---------|---|--------------|---------|--------|------------|-------|
 | MCI v BUR | 12 | 3.75 – 0.58 | 2.84 – 0.58 | +32% / +1% | 5.30 – 0.27 | +86% / −54% |
-| BUR v MCI | 8 | 0.75 – 3.25 | 0.74 – 1.95 | +1% / +67% | 1.07 – 3.93 | +45% / +101% |
+| BUR v MCI | 12 | 0.67 – 3.17 | 0.74 – 1.95 | −10% / +62% | 0.79 – 3.24 | +6% / +66% |
 
-Conversion now tracks xG (the old engine scored ~0.7 goals per 1.0 xG); the residual is
-**chance volume**, not finishing: the engine creates ~3.2 xG for the dominant side where
-the model expects 2.8, and the away side of a mismatch gets 2.9 against 2.0. At n = 12 the
-95% CI on the mean is ±1.3 goals, so a definitive ±10% check needs ~120 matches per side.
+The pattern is consistent: **the weaker side matches λ (±10%), the stronger side runs
+30–60% hot.** Conversion is no longer the cause (goals now track xG ~1.0:1, the old engine
+ran 0.7:1). The engine's governing xG is 3.2/2.7 for the dominant side against the model's
+2.8/2.0 — its strength sensitivity in chance creation is too steep, so no single finishing
+factor can close both sides. At n = 12 the 95% CI on the mean is ±1.3 goals; a definitive
+±10% check needs ~120 matches per side.
 
 Next lever: bring the engine's chance creation down and flatten the strong/weak split
 (shape, pressing, clearance quality) — then re-run the harness and record the table.
