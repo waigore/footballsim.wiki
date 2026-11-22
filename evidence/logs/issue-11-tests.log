@@ -1,0 +1,10 @@
+                  Test Results                  
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+┃ Total ┃ Passed ┃ Failed ┃ Skipped ┃ Duration ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+│    85 │     85 │      0 │       0 │    1.62s │
+└───────┴────────┴────────┴─────────┴──────────┘
+Run artifacts: 
+/Users/waigore/Documents/GitHub/footballsim_all/1/.gd-tools/artifacts/17c4035cf4
+354395a2500545013b40b2/artifacts.json
+[OK] All 85 test(s) passed.

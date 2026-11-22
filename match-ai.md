@@ -1,29 +1,53 @@
 # Match AI
 
-Non-player team brain (`MatchAI`). Outcomes and Laws remain in [Simulation rules](simulation-rules) — especially [Open play](open-play) and [Restarts](restarts).
+Non-player systems on the pitch and in the dugout: the team brain (`MatchAI`) and the club manager (`MatchManager`). Outcomes and Laws remain in [Simulation rules](simulation-rules) — especially [Open play](open-play), [Restarts](restarts) and [Live tactics](tactics).
 
 ## Design intent
 
-Agents play the match without player control. Style knobs baked into club data bias shape and on-ball choices so fixtures feel club-specific. The viewer watches; agency is elsewhere (god-actions / UX), not on-pitch puppeteering.
+Agents play the match without player control. The viewer watches; agency is elsewhere (god-actions / UX), not on-pitch puppeteering. Each side is run by its **real named manager** with an identity profile (reactive, stubborn, risk, patience, sub style, preferred levers), so fixtures feel club- and manager-specific rather than static.
 
 ## Architecture / determinism
 
-- Constructed by `MatchEngine`; all reads/writes go through the engine (`e`).
-- Uses the engine RNG only — no private entropy.
+- `MatchAI` is constructed by `MatchEngine`; all reads/writes go through the engine (`e`).
+- `MatchManager` sits beside it and owns each side's [live tactics](tactics) board, tactics counter and substitution budget. MatchAI reads the engine's cached live style (`e.style_of(t)`), never the static club data.
+- Uses the engine RNG only — no private entropy. Manager rolls draw from the same stream, so a seed reproduces every decision.
 - Geometry helpers: `PitchQueries` (reach time, offside line, lane risk, space).
 - Update cadence in open play: shape ~0.11s; marks ~0.45s; carrier decide with cooldown ~0.3–0.55s (+ pressure).
 - On restart: shapes refresh ~0.15s; taker driven by engine judgement.
 
-## Style knobs (club `style`)
+## Manager agency
+
+| Trigger | Source | Typical response |
+|---------|--------|------------------|
+| Goal for / against | goal event | Conceding side raises urgency; scoring side may drop off |
+| Red card | card event | Ten men go deeper and more defensive; opponents push |
+| Opponent change | tactics event | Mirror or counter-press |
+| Fatigue | slow poll after 55' | Leading/level sides slow tempo and press |
+| Chasing | slow poll after 70' | Push mentality, line and press; sometimes change shape |
+| Half-time | interval | Tactics change and free-window changes from the bench |
+| Injury | injury event | Forced change from the bench |
+
+- A side may change tactics at most **three** times a match (`TACTICS_CAP`), with at least seven minutes between changes and nothing inside the first fifteen. Weighted urgency × profile reactivity/stubbornness is calibrated so a normal match lands on **2–3 changes per side** (see [DR-20261122-05](dr-20261122-05)).
+- Decisions are cheap algorithmic rolls with light randomness; nothing runs per tick. Stoppages, goals, cards, injuries and half-time are event hooks, and a 120-second poll covers fatigue and momentum.
+- Substitutions are a separate budget ([Substitutions](substitutions)); they never count against the tactics cap.
+- The manager's choice is always applied to the live board; MatchAI picks it up on its next shape or on-ball read.
+
+## Style knobs (live tactics)
+
+The old baked `style` block is the **kickoff default**; the live board is the source of truth during play. See [Live tactics](tactics) for the full field list.
 
 | Key | Used for |
 |-----|----------|
-| `press` | Defensive pressing height / intensity |
+| `press` / `press_trigger` | Defensive pressing height and how far the press travels |
 | `line` | Defensive line height |
 | `width` | Attacking lateral stretch |
 | `possession` | Shape bias; GK / goal-kick short vs long |
 | `directness` | Forward pass bias vs retain/dribble |
-| `tempo` | Present in data; **not read** by AI paths today |
+| `tempo` | Pass pace (ball circulation) |
+| `crossing` | Cross preference and cross accuracy |
+| `roles` | Role duty push (attack higher, defend deeper) |
+| `marking` | Man-marking radius (zonal 26m / man 30m) |
+| `time_wasting` | How long a leading side holds dead balls |
 
 ## On-ball policy (summary)
 

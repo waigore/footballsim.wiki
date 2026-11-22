@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261122-05 — In-match managers: FM tactics and IFAB substitutions
+- **Change:** Real named managers run each side with identity profiles; a live FM-style tactics board drives MatchAI, set pieces and role duties; managers change tactics 2–3 times a game from events and choose substitutions inside IFAB five changes / three windows (half-time free).
+- **Impact:** Live tactics (new), Match, Substitutions, Match AI, UX — Match screen, Simulation rules + AI indexes; manager feedback card and event log.
+- **Record:** [DR-20261122-05](dr-20261122-05)
+
 ## DR-20261122-04 — Poisson outcome model
 - **Change:** A physics-free Poisson/Dixon-Coles model owns expected goals and scorelines; the physics engine's finishing is calibrated against it.
 - **Impact:** New Poisson outcome model page; Match; Simulation rules index; engine finishing path.

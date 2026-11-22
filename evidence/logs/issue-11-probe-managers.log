@@ -1,0 +1,48 @@
+
+=== seed 1001: MUN 1-3 MCI (70.0s, 339417 ticks) ===
+  shots 6-15 onTarget 6-9 xG 1.25-2.05
+  MUN R. Amorim: tactics=1 subs=3/5 windows=3/3 latest=["4-2-3-1", "cautious"]
+  MCI P. Guardiola: tactics=2 subs=3/5 windows=3/3 latest=["4-2-3-1", "defensive", "slower tempo"]
+    17' MUN injury: Injury change: B. Mbeumo
+    35' MCI tactics: mentality cautious · slower tempo · play on
+    47' MCI tactics: mentality defensive · more pressing
+    48' MUN sub: Casemiro off (tired)
+    49' MUN tactics: mentality cautious · play on
+    57' MCI sub: M. Nunes off (tired)
+    57' MUN sub: D. Dalot off (tired)
+    75' MCI sub: R. Dias off (tired)
+    79' MCI sub: M. Guéhi off (tired)
+  snapshot round-trip tactics: true
+=== seed 1002: MUN 1-4 MCI (73.2s, 336616 ticks) ===
+  shots 7-12 onTarget 3-9 xG 0.93-1.08
+  MUN R. Amorim: tactics=2 subs=4/5 windows=3/3 latest=["4-3-3", "attacking", "higher line", "more pressing", "wider"]
+  MCI P. Guardiola: tactics=3 subs=3/5 windows=3/3 latest=["4-2-3-1", "balanced", "slower tempo"]
+    22' MCI tactics: mentality cautious · slower tempo · play on
+    47' MCI sub: M. Nunes off (tired)
+    48' MUN sub: B. Šeško off (half time)
+    48' MCI tactics: mentality balanced · more pressing
+    57' MUN sub: D. Dalot off (tired)
+    59' MUN tactics: mentality positive · more pressing
+    59' MCI sub: R. Dias off (tired)
+    63' MUN sub: L. Yoro off (tired)
+    69' MUN sub: M. de Ligt off (tired)
+    79' MCI sub: M. Guéhi off (tired)
+    89' MUN tactics: 4-3-3 · mentality attacking · wider · higher line · more pressing
+    93' MCI tactics: slower tempo · less pressing
+  snapshot round-trip tactics: true
+=== seed 1003: MUN 4-4 MCI (77.5s, 339031 ticks) ===
+  shots 18-23 onTarget 12-13 xG 3.30-2.73
+  MUN R. Amorim: tactics=2 subs=3/5 windows=3/3 latest=["4-2-3-1", "attacking", "higher line", "more pressing"]
+  MCI P. Guardiola: tactics=3 subs=3/5 windows=3/3 latest=["4-2-3-1", "very attacking", "more pressing"]
+    28' MCI tactics: mentality positive · more pressing · corners near post
+    34' MUN tactics: mentality positive · higher line · more pressing
+    46' MUN sub: D. Dalot off (tired)
+    47' MCI sub: M. Nunes off (tired)
+    48' MCI tactics: mentality attacking · more pressing
+    56' MCI sub: R. Dias off (tired)
+    59' MCI tactics: mentality very attacking · more pressing
+    61' MUN sub: B. Šeško off (tired)
+    61' MCI sub: M. Guéhi off (tired)
+    66' MUN tactics: mentality attacking · higher line · more pressing
+    85' MUN injury: Injury change: K. Mainoo
+  snapshot round-trip tactics: true

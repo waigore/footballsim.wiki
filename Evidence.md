@@ -4,6 +4,12 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| — | — | — |
+| #11 In-match AI managers (container) | ready for review | [evidence/issue-11](evidence/issue-11) |
+| #12 Manager identity + binding | ready for review | [evidence/issue-12](evidence/issue-12) |
+| #13 FM tactics + MatchAI consumption | ready for review | [evidence/issue-13](evidence/issue-13) |
+| #14 Event-driven decision engine | ready for review | [evidence/issue-14](evidence/issue-14) |
+| #15 IFAB manager-driven substitutions | ready for review | [evidence/issue-15](evidence/issue-15) |
+| #16 Match UX — commentary, log, overlay | ready for review | [evidence/issue-16](evidence/issue-16) |
+| #17 Wiki — rules, AI, UX, design record | ready for review | [evidence/issue-17](evidence/issue-17) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.

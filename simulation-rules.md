@@ -9,6 +9,7 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Match lifecycle | [Match](match) | playable — code-faithful ([DR-20261122-02](dr-20261122-02)) |
 | Open play | [Open play](open-play) | playable |
 | Restarts | [Restarts](restarts) | playable |
+| Live tactics | [Live tactics](tactics) | playable ([DR-20261122-05](dr-20261122-05)) |
 | Substitutions | [Substitutions](substitutions) | playable |
 | Added time | [Added time](added-time) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Injuries | [Injuries](injuries) | playable ([DR-20261122-03](dr-20261122-03)) |

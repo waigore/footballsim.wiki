@@ -11,8 +11,9 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 | 90' + stoppage in **both** halves; HT/FT | Extra time, shootouts, VAR |
 | 22 agents + benches; Laws-style restarts | Player-controlled players; user tactics/XI |
 | [Injuries](injuries), [handball](handball), [added time](added-time) | Weather |
-| Seeded RNG; FC26 attrs; baked team style | Multi-fixture calendar |
-| Home advantage; kit clash | |
+| Seeded RNG; FC26 attrs; live [tactics](tactics) board | Multi-fixture calendar |
+| Real managers making in-match tactics/sub decisions | Player-controlled tactics/XI |
+| Six formation shapes; home advantage; kit clash | |
 | Named [official](officiating) on the pitch (presentation only) | Referee bias in outcomes |
 
 ## Construction
@@ -20,8 +21,8 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 `MatchEngine.new(seed, home_id, away_id)`:
 
 1. Seeds RNG; loads both clubs (default `MUN`/`MCI`); assigns kits.
-2. Builds starters from team data (formation slots; only `4-2-3-1` today).
-3. Creates `MatchAI`; calls `setup_kickoff` (random kicking side).
+2. Builds starters from team data and slots them in the club formation.
+3. Creates `MatchManager` (the dugout: identity profile + live [tactics](tactics) board) and `MatchAI` (the pitch brain); calls `setup_kickoff` (random kicking side).
 4. `start()` is a no-op — kick-off already armed.
 
 Caller advances with `tick()` every step. On `half_time`, caller must invoke `begin_second_half()`.
@@ -47,7 +48,7 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | Phase | Behavior |
 |-------|----------|
 | `restart` | Dead ball; AI shapes; restart wait/execute → `play` |
-| `play` | AI → move → ball physics → interactions → rules → possession → trails → subs |
+| `play` | Manager poll → AI → move → ball physics → interactions → rules → possession → trails → emergency keeper |
 | `goal` | Celebrate ~3.4s, then kick-off for conceding side |
 | `half_time` | `tick()` returns until `begin_second_half()` |
 | `full_time` | `finished = true`; no further ticks |
@@ -60,19 +61,23 @@ Default `home_advantage = 0.05`. Home factor `1+ha`; away `1-0.5*ha` on pass/sho
 
 ## Determinism
 
-Same seed + same clubs + identical `tick` / `begin_second_half` sequence → same match. Snapshots store `rng.state` (`to_dict` / `from_dict`) for highlight rewind. Live commentary variants are deterministic (no RNG) so the HUD does not perturb the sim.
+Same seed + same clubs + identical `tick` / `begin_second_half` sequence → same match. Manager decisions draw only from the match RNG, so the same seed reproduces the same tactics changes and changes from the bench. Snapshots store `rng.state`, both boards and the manager counters (`to_dict` / `from_dict`) for highlight rewind. Live commentary variants are deterministic (no RNG) so the HUD does not perturb the sim.
+
+## Managers
+
+Each side is managed by its real named manager ([AI](ai), [Match AI](match-ai)) with an identity profile that biases urgency, risk and preferred levers. Managers change the live [tactics](tactics) board at most three times a game and choose [substitutions](substitutions) inside IFAB limits; the viewer never controls them. All decisions are event-driven (goals, cards, injuries, stoppages, half-time) with a slow fatigue/momentum poll, never per-tick work.
 
 ## Outputs
 
 | Output | Notes |
 |--------|-------|
 | Score | `score[0/1]` |
-| Events | Typed log + `event_fired` (goal, shot, save, foul, card, restarts, …) |
+| Events | Typed log + `event_fired` (goal, shot, save, foul, card, restarts, `tactics`, `substitution`, …) |
 | Team stats | Possession time, shots, OT, goals, xG, passes, tackles, fouls, corners, offsides, saves, cards, big chances, … |
 | Player stats | Passes/shots/goals/assists/tackles/fouls/saves/touches/distance/involvements |
 | Summary / snapshots | `summary()`, `to_dict`/`from_dict` |
 
-**Schema stubs (not updated today):** first-half `added[0]`; `momentum`; `xt_gain`; `woodwork`; player `interceptions`; stored `rating` (HUD recomputes).
+**Schema stubs (not updated today):** `momentum`; `xt_gain`; `woodwork`; player `interceptions`; stored `rating` (HUD recomputes).
 
 ## Pitch constants
 

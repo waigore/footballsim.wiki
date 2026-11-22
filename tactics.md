@@ -1,0 +1,44 @@
+# Live tactics
+
+The Football Manager–style board a side carries into a match, and the levers its manager can change during it. Parent: [Match](match). Established by [DR-20261122-05](dr-20261122-05). The pitch brain consumes it ([Match AI](match-ai)); the dugout changes it ([AI](ai)).
+
+## Fields
+
+| Group | Field | Values | Pitch effect |
+|-------|-------|--------|--------------|
+| Mentality | `mentality` | `very_defensive` … `very_attacking` | shifts line, press, tempo, directness, width, possession |
+| Shape | `formation` | `4-2-3-1`, `4-4-2`, `4-3-3`, `3-5-2`, `5-3-2`, `4-1-4-1` | base slots for the same XI |
+| Shape | `width` | 0–1 | lateral stretch in possession |
+| Shape | `line` | 0–1 | defensive line height |
+| Shape | `press` | 0–1 | pressing height and distance |
+| Possession | `tempo` | 0–1 | ball circulation speed (pass pace) |
+| Possession | `directness` | 0–1 | forward-pass bias vs retention |
+| Possession | `crossing` | 0–1 | cross preference and cross accuracy |
+| Game management | `time_wasting` | 0–1 | how long a leading side holds dead balls |
+| Roles | `roles` | role → `defend` / `support` / `attack` | push offset for that role |
+| Opposition | `opposition.press` | `standard` / `high` / `trigger` | pressing distance (`high` pushes further) |
+| Opposition | `opposition.marking` | `zonal` / `man` | man-marking radius (30 m vs 26 m) |
+| Set pieces | `set_pieces.corner` | `near_post` / `far_post` / `short` | corner aim, or a short restart |
+| Set pieces | `set_pieces.free_kick` | `direct` / `worked` | shoot vs work the free kick |
+
+## Defaults
+
+- Kick-off values come from the club `style` in squad data; **balanced** mentality applies a zero shift, so a match with no manager input plays exactly the documented club style.
+- Effective style = club style + mentality shift + manager deltas, each clamped to 0–1.
+- A formation change re-slots the same eleven players by role; it never invents or removes a player.
+
+## Live state and snapshots
+
+- Each side has one `Tactics` object; the engine caches its effective style and MatchAI reads the cache, not the static club data.
+- `to_dict` / `from_dict` round-trip both boards plus the manager's counters (changes made, last change, windows).
+- All manager rolls use the match RNG, so a seed reproduces the same board.
+
+## Consumption map
+
+| Path | Fields read |
+|------|-------------|
+| `MatchAI` shape / press / marks | `width`, `line`, `press`, `press_trigger`, `marking`, `roles` |
+| `MatchAI` on-ball decisions | `possession`, `directness`, `roles` |
+| Passing (`pass_ball`) | `tempo` (pace), `crossing` (cross error) |
+| Goal kicks, corners, free kicks | `possession`, `set_pieces.corner`, `set_pieces.free_kick` |
+| Dead-ball patience | `time_wasting` |
