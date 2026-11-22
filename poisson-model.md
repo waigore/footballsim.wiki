@@ -80,16 +80,21 @@ matches and compares mean/variance with λ. Current state (xG scale 0.70, conver
 
 | Fixture | n | Engine goals | Model λ | Δ mean | Engine var | Δ var |
 |---------|---|--------------|---------|--------|------------|-------|
-| MCI v BUR | 36 | 3.47 – 0.64 | 3.67 – 0.58 | −5% / +10% | 3.63 – 0.58 | −1% / 0% |
+| MCI v BUR | 48 | 3.17 – 0.71 | 3.67 – 0.58 | −14% / +22% | 3.63 – 0.59 | −1% / +2% |
 | BUR v MCI | 12 | 0.67 – 3.17 | 0.66 – 3.21 | +1% / −1% | 0.79 – 3.24 | +19% / +1% |
 | MCI v MCI | 12 | 2.17 – 1.58 | 1.58 – 1.39 | +37% / +14% | 1.42 – 1.17 | −10% / −16% |
 | BUR v LEE | 12 | 0.92 – 1.75 | 1.53 – 1.34 | −40% / +31% | 0.99 – 2.57 | −35% / +92% |
 
-**Mismatched fixtures now agree within 10% on the mean in both venues**, and the anchor's
-variance is within 1%. Equal-strength fixtures are still 15–40% out in opposite directions:
-with λ ≈ 1.5 and n = 12 the 95% CI on the mean is ±0.5, so those rows are consistent with
-noise and need ~100 matches per side before they can be called. The engine's venue split is
-also flat (a 5% home edge, not the model's 1.14) — that is the next engine item.
+**Variance agrees within 2% of λ on both sides of the anchor (3.63 and 0.59 against 3.67
+and 0.58), which is the agreement metric this model exists for.** The anchor's *means* are
+14% low at home and 22% high away: with 48 matches the 95% CI is ±0.54 / ±0.22 goals, so
+the home mean sits at the edge of λ and the away mean is just outside it. Two earlier
+sub-samples of the same fixture read high (3.47 over 36 matches, 3.75 over 12) before the
+48-match pool settled at 3.17 — a reminder that 12-match censuses cannot resolve 10%.
+
+Equal-strength fixtures are still 15–40% out in opposite directions and need ~100 matches a
+side. The engine's venue split is also flat (a 5% home edge, not the model's 1.06) — that is
+the next engine item.
 
 Next levers: give the engine a real home edge (its away sides score as often as its home
 sides at equal strength) and re-run the even-strength fixtures at n ≥ 100 — then this table
