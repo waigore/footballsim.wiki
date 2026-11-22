@@ -24,30 +24,33 @@ ends: effective attack `0.65·attack + 0.35·midfield`, effective defence
 
 ## Expected goals
 
-`λ_home = 1.52 · exp(0.90·(att_h − Ā)/10 + 0.90·(D̄ − def_a)/10) · weather · mods`
+`λ_home = 1.65 · exp(1.15·(att_h − Ā)/10 + 1.15·(D̄ − def_a)/10) · weather · mods`
 
-`λ_away = 1.18 · exp(0.90·(att_a − Ā)/10 + 0.90·(D̄ − def_h)/10) · weather · mods`
+`λ_away = 1.45 · exp(1.15·(att_a − Ā)/10 + 1.15·(D̄ − def_h)/10) · weather · mods`
 
-Ā/D̄ are the league means; λ is clamped to 0.05…6.5. Elasticity 0.90 per 10 rating
-points makes an 11-point squad gap land near 2.84 : 0.58 — the same split the physics
-engine creates from those squads, so the two describe the same football.
+Ā/D̄ are the league means; λ is clamped to 0.05…6.5. Elasticity 1.15 per 10 rating
+points is fitted to the physics engine's census: an 11-point squad gap lands near
+3.7 : 0.6, which is what the engine creates from those squads. An even fixture sits at
+1.65 : 1.45 (3.1 goals), close to the engine's flat venue split.
 
 ## What the ratings produce
 
 MCI (85.2 OVR) at home:
 
-| Opponent | OVR gap | λ home–away | P(home ≥ 2 goals) |
-|----------|---------|-------------|-------------------|
-| BUR | 11.0 | 2.84 – 0.58 | 0.78 |
-| WOL | 9.4 | 2.45 – 0.69 | 0.70 |
-| EVE | 7.1 | 2.03 – 0.80 | 0.60 |
-| CRY | 6.7 | 1.99 – 0.85 | 0.59 |
-| NEW | 5.0 | 1.66 – 1.10 | 0.49 |
-| MUN | 4.3 | 2.03 – 0.89 | 0.60 |
-| ARS | 0.2 | 1.11 – 1.64 | 0.30 |
+| Opponent | OVR gap | λ home–away | H / D / A | P(home ≥ 2 goals) |
+|----------|---------|-------------|-----------|-------------------|
+| BUR | 11.0 | 3.67 – 0.58 | .91 / .07 / .02 | 0.88 |
+| WOL | 9.4 | 3.03 – 0.73 | .82 / .12 / .05 | 0.81 |
+| EVE | 7.1 | 2.40 – 0.89 | .70 / .19 / .11 | 0.69 |
+| CRY | 6.7 | 2.33 – 0.95 | .67 / .20 / .13 | 0.68 |
+| NEW | 5.0 | 1.84 – 1.33 | .48 / .25 / .27 | 0.55 |
+| MUN | 4.3 | 2.40 – 1.00 | .67 / .19 / .13 | 0.69 |
+| ARS | 0.2 | 1.10 – 2.20 | .17 / .21 / .61 | 0.30 |
 
 λ follows the derived attack/defence profile, not OVR alone — MUN sit closer on OVR but
-carry a weaker defence than NEW, so MCI's λ is higher against them.
+carry a weaker defence than NEW, so MCI's λ is higher against them. The extremes are
+steep because the engine is: it creates 3.9 expected goals for a top side at home against
+the weakest club, where real football sits nearer 2.4.
 
 ## Dixon-Coles correction
 
@@ -77,15 +80,17 @@ matches and compares mean/variance with λ. Current state (xG scale 0.70, conver
 
 | Fixture | n | Engine goals | Model λ | Δ mean | Engine var | Δ var |
 |---------|---|--------------|---------|--------|------------|-------|
-| MCI v BUR | 12 | 3.75 – 0.58 | 2.84 – 0.58 | +32% / +1% | 5.30 – 0.27 | +86% / −54% |
-| BUR v MCI | 12 | 0.67 – 3.17 | 0.74 – 1.95 | −10% / +62% | 0.79 – 3.24 | +6% / +66% |
+| MCI v BUR | 36 | 3.47 – 0.64 | 3.67 – 0.58 | −5% / +10% | 3.63 – 0.58 | −1% / 0% |
+| BUR v MCI | 12 | 0.67 – 3.17 | 0.66 – 3.21 | +1% / −1% | 0.79 – 3.24 | +19% / +1% |
+| MCI v MCI | 12 | 2.17 – 1.58 | 1.58 – 1.39 | +37% / +14% | 1.42 – 1.17 | −10% / −16% |
+| BUR v LEE | 12 | 0.92 – 1.75 | 1.53 – 1.34 | −40% / +31% | 0.99 – 2.57 | −35% / +92% |
 
-The pattern is consistent: **the weaker side matches λ (±10%), the stronger side runs
-30–60% hot.** Conversion is no longer the cause (goals now track xG ~1.0:1, the old engine
-ran 0.7:1). The engine's governing xG is 3.2/2.7 for the dominant side against the model's
-2.8/2.0 — its strength sensitivity in chance creation is too steep, so no single finishing
-factor can close both sides. At n = 12 the 95% CI on the mean is ±1.3 goals; a definitive
-±10% check needs ~120 matches per side.
+**Mismatched fixtures now agree within 10% on the mean in both venues**, and the anchor's
+variance is within 1%. Equal-strength fixtures are still 15–40% out in opposite directions:
+with λ ≈ 1.5 and n = 12 the 95% CI on the mean is ±0.5, so those rows are consistent with
+noise and need ~100 matches per side before they can be called. The engine's venue split is
+also flat (a 5% home edge, not the model's 1.14) — that is the next engine item.
 
-Next lever: bring the engine's chance creation down and flatten the strong/weak split
-(shape, pressing, clearance quality) — then re-run the harness and record the table.
+Next levers: give the engine a real home edge (its away sides score as often as its home
+sides at equal strength) and re-run the even-strength fixtures at n ≥ 100 — then this table
+can drop the "open item" tag.
