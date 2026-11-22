@@ -14,6 +14,7 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Injuries | [Injuries](injuries) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Handball | [Handball](handball) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Officiating | [Officiating](officiating) | playable ([DR-20261122-03](dr-20261122-03)) |
+| Outcome model | [Poisson outcome model](poisson-model) | playable ([DR-20261122-04](dr-20261122-04)) |
 
 ## Conventions
 

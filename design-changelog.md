@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261122-04 — Poisson outcome model
+- **Change:** A physics-free Poisson/Dixon-Coles model owns expected goals and scorelines; the physics engine's finishing is calibrated against it.
+- **Impact:** New Poisson outcome model page; Match; Simulation rules index; engine finishing path.
+- **Record:** [DR-20261122-04](dr-20261122-04)
+
 ## DR-20261122-03 — Added time, injuries, handball and a pitch official
 - **Change:** Both halves play added time; injuries cost a change (or a man); an arm in a shot's path is a handball; a named referee works the pitch and the broadcast chrome.
 - **Impact:** Match, Substitutions, Added time, Injuries, Handball, Officiating, UX — Match screen; Simulation rules index.

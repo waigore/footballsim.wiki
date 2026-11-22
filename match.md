@@ -2,7 +2,7 @@
 
 Single-fixture continuous-time match simulator. Not a discrete score resolver; no season/calendar fixture engine.
 
-Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play), [Restarts](restarts), [Substitutions](substitutions), [Match AI](match-ai).
+Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play), [Restarts](restarts), [Substitutions](substitutions), [Match AI](match-ai), [Poisson outcome model](poisson-model).
 
 ## Scope (playable slice)
 
