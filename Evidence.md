@@ -16,5 +16,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #28 League / team / player dashboards | ready for review | [evidence/issue-28](evidence/issue-28) |
 | #29 In-sim stats on the cached DB | ready for review | [evidence/issue-29](evidence/issue-29) |
 | #30 Snapshot update skill | ready for review | [evidence/issue-30](evidence/issue-30) |
+| #46 Headless e2e smoke | ready for review | [evidence/issue-46](evidence/issue-46) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
