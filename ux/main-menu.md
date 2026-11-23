@@ -1,0 +1,42 @@
+# UX — Main menu
+
+| Field | Value |
+|-------|-------|
+| **Purpose** | Cold-start entry: start a match, open settings, or quit |
+| **Entry** | App launch (no fixture arguments) |
+| **Exits** | **Start Sim** → fixture picker; **Resume match** → the paused match; **Settings** → settings; **Quit** → quit confirm |
+| **Rules** | None — presentation and navigation only |
+
+## Regions
+
+| Region | Contents |
+|--------|----------|
+| Backdrop | Five generic football stills (stadium, duel, keeper, trophy, celebration) cycling with a slow Ken Burns drift and a crossfade; no real likenesses or licensed marks |
+| Left scrim | Soft gradient so the wordmark and doors always sit on dark pixels |
+| Wordmark | **FOOTBALL SIM** (SIM in broadcast gold) with the tagline `PREMIER LEAGUE MATCH SIMULATOR` |
+| Doors | `START SIM` (primary, gold), `RESUME MATCH` (only while a match waits), `SETTINGS`, `QUIT` |
+| Footer | Desktop: key hints and the current menu-music level. Touch: `TAP A DOOR TO BEGIN` |
+
+## Actions
+
+| Action | Desktop | Touch |
+|--------|---------|-------|
+| Start Sim | Click, or `Enter` | Tap |
+| Resume match | Click | Tap |
+| Settings | Click, or `S` | Tap |
+| Quit | Click, or `Esc` (raises the confirm) | Tap |
+
+## States
+
+| State | Feedback |
+|-------|----------|
+| Cold start | Menu over the still track; the match behind is paused and its HUD hidden |
+| Match waiting | `RESUME MATCH` appears between Start Sim and Settings |
+| Quit confirm | Modal over the menu: `QUIT FOOTBALL SIM?` with a red **QUIT** and a **CANCEL** |
+
+## Platform notes
+
+- Every door is at least 44 design units tall; on a phone the overlay is scaled
+  so one design unit is about one density point, keeping the same tap size.
+- The still motion is decorative: it never covers a door and never takes input.
+- Menu music plays here and on settings only; it stops at kick-off.

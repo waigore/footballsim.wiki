@@ -3,8 +3,8 @@
 | Field | Value |
 |-------|-------|
 | **Purpose** | Watch a full 90-minute match as a broadcast viewer |
-| **Entry** | Fixture picker → **KICK OFF** |
-| **Exits** | `T`/`Change teams` → picker; `R` restart; `Esc` leaves the viewer |
+| **Entry** | Main menu → **Start Sim** → fixture picker → **KICK OFF** |
+| **Exits** | `M`/`MENU` → main menu (match paused); `T`/`Change teams` → picker; `R` restart; `Esc` → quit confirm |
 | **Rules** | [Simulation rules](simulation-rules) · [laws/officiating](laws/officiating) |
 
 ## Regions
@@ -12,11 +12,11 @@
 | Region | Contents |
 |--------|----------|
 | Top centre | Score, clock (`45:00 +mm:ss` in added time), half, possession bar |
-| Top left | Venue · city, competition, attendance, **referee name**, `CHANGE TEAMS` |
+| Top left | `FOOTBALL SIM` wordmark, venue · city, competition, attendance, **referee name**, `CHANGE TEAMS` |
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change |
 | Top right | Match stats (shots, on target, xG, corners, fouls) |
 | Pitch | Players, ball, movement trail for the pinned player, the named official |
-| Bottom strip | Commentary ticker **above** the six control buttons (pause, speed, mode, skip, camera, restart) |
+| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart, **menu** (touch/compact adds teams, eight) |
 | Bottom right | Match-mode status and the hover/track hint |
 
 ## Manager feedback
@@ -34,7 +34,8 @@ The card is presentational only: it never pauses the match, never blocks the con
 The commentary ticker **never** covers a control:
 
 - ticker rect = `(24, vp.y − 126, min(620, vp.x − 48), 52)`
-- control bar = `(vp.x/2 − 339, vp.y − 66, 678, 46)`
+- control bar = `(vp.x/2 − 396, vp.y − 66, 792, 46)` on desktop (seven doors);
+  a touch/compact bar carries eight and derives its width from the viewport
 - the two are read from `scripts/ui/hud_layout.gd` and a layout test asserts they never intersect, at any supported viewport.
 
 Anything else anchored to the bottom (the "simulating · next chance" chip, the intro card) sits above the ticker, never over it.
@@ -46,10 +47,13 @@ Anything else anchored to the bottom (the "simulating · next chance" chip, the 
 | Highlights · simulating | pulsing "SIMULATING · NEXT CHANCE" chip; speed button reads `SIM` |
 | Highlights · live / replay | status line; replay banner; ticker gains `◀` |
 | Paused | `PAUSED` banner and status |
+| Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
 | Half / full time | centred result card; `R` replays |
 | Manager acts | commentary line, log entry and the dismissible manager card |
 
 ## Platform notes
 
 - All chrome is drawn in the HUD's own canvas and scales with the viewport; the ticker width, control bar and manager card are the only fixed budgets.
+- The `MENU` door sits on the bar on every platform (phone bars also carry `TEAMS`); there is no hover-only exit.
+- Menu music never plays under the match; leaving the match stops it before the shell reopens.
 - No hover-only affordance: every button has a keyboard shortcut printed on it; the manager card is tappable anywhere on its surface.

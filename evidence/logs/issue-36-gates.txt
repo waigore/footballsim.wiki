@@ -1,0 +1,59 @@
+# issue #36 gates — 2026-11-23T15:45:43Z
+
+## arch-lint
+arch-lint OK (RUB-P3-01…05).
+
+## docs-lint
+README.md               500  ok
+docs/README.md          139  ok
+docs/android-debug.md   500  ok
+docs/data.md            319  ok
+docs/deferred.md         82  ok
+docs/pull-requests.md   458  ok
+docs/requirements.md    500  ok
+docs/rubric.md          487  ok
+docs/skills.md          207  ok
+docs/testing.md         259  ok
+
+All 12 docs ≤ 500 words.
+
+## impact map
+impact map complete (73 paths)
+
+## tests
+exist in the original file, the injected coverage code is at fault -- re-run 
+with --no-cache to regenerate the plan, or exclude the file from the plan.
+                  Test Results                  
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+┃ Total ┃ Passed ┃ Failed ┃ Skipped ┃ Duration ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+│   182 │    182 │      0 │       0 │   11.97s │
+└───────┴────────┴────────┴─────────┴──────────┘
+Run artifacts: 
+/Users/waigore/Documents/GitHub/footballsim_all/3/.gd-tools/artifacts/aa3692c5a7
+9542cdab91a38aef0878ed/artifacts.json
+[OK] All 182 test(s) passed.
+
+## patch coverage
+┃ File                          ┃ Changed ┃ Covered ┃ Uncovered ┃     Coverage ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
+│ scripts/audio/menu_music.gd   │      33 │      26 │         7 │  26/33 (79%) │
+│ scripts/data/prefs.gd         │      14 │      14 │         0 │ 14/14 (100%) │
+│ scripts/main.gd               │      56 │      51 │         5 │  51/56 (91%) │
+│ scripts/ui/app_shell.gd       │     243 │     229 │        14 │      229/243 │
+│                               │         │         │           │        (94%) │
+│ scripts/ui/confirm_prompt.gd  │      38 │      34 │         4 │  34/38 (89%) │
+│ scripts/ui/hud.gd             │       6 │       6 │         0 │   6/6 (100%) │
+│ scripts/ui/menu_host.gd       │      76 │      62 │        14 │  62/76 (82%) │
+│ scripts/ui/menu_screen.gd     │     111 │     102 │         9 │      102/111 │
+│                               │         │         │           │        (92%) │
+│ scripts/ui/settings_screen.gd │      86 │      75 │        11 │  75/86 (87%) │
+│ scripts/ui/team_select.gd     │      12 │       8 │         4 │   8/12 (67%) │
+│ scripts/ui/ui_chrome.gd       │      61 │      54 │         7 │  54/61 (89%) │
+│ scripts/view/dev_capture.gd   │      11 │       6 │         5 │   6/11 (55%) │
+│ scripts/view/fixture_args.gd  │      15 │      15 │         0 │ 15/15 (100%) │
+│ scripts/view/match_camera.gd  │       5 │       5 │         0 │   5/5 (100%) │
+│ TOTAL                         │     767 │     687 │        80 │      687/767 │
+│                               │         │         │           │        (90%) │
+└───────────────────────────────┴─────────┴─────────┴───────────┴──────────────┘
+                Patch coverage gate: PASS (90% vs 80% required)                 
