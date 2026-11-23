@@ -47,7 +47,7 @@ generic stills behind the menu, and the player-facing product is **Football Sim*
 - Five stills under `assets/menu/` (stadium, duel, keeper, trophy, celebration)
   are generic AI renders: no crests, sponsor text or real likenesses.
 - Gates: [issue-36-gates.txt](logs/issue-36-gates.txt) — arch-lint OK, docs-lint
-  OK, impact map complete, 182/182 tests, patch coverage 90%.
+  OK, impact map complete, 256/256 tests, patch coverage 90%.
 
 ## Notes
 

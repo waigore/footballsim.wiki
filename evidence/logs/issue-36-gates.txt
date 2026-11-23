@@ -1,9 +1,11 @@
-# issue #36 gates — 2026-11-23T15:45:43Z
+# issue #36 gates — 2026-11-23T16:06:53Z
 
 ## arch-lint
 arch-lint OK (RUB-P3-01…05).
 
 ## docs-lint
+AGENTS.md               486  ok
+DESIGN.md               496  ok
 README.md               500  ok
 docs/README.md          139  ok
 docs/android-debug.md   500  ok
@@ -13,28 +15,28 @@ docs/pull-requests.md   458  ok
 docs/requirements.md    500  ok
 docs/rubric.md          487  ok
 docs/skills.md          207  ok
-docs/testing.md         259  ok
+docs/testing.md         406  ok
 
 All 12 docs ≤ 500 words.
 
 ## impact map
-impact map complete (73 paths)
+impact map complete (77 paths)
 
 ## tests
-exist in the original file, the injected coverage code is at fault -- re-run 
-with --no-cache to regenerate the plan, or exclude the file from the plan.
                   Test Results                  
 ┏━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
 ┃ Total ┃ Passed ┃ Failed ┃ Skipped ┃ Duration ┃
 ┡━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
-│   182 │    182 │      0 │       0 │   11.97s │
+│   256 │    256 │      0 │       0 │   15.42s │
 └───────┴────────┴────────┴─────────┴──────────┘
 Run artifacts: 
-/Users/waigore/Documents/GitHub/footballsim_all/3/.gd-tools/artifacts/aa3692c5a7
-9542cdab91a38aef0878ed/artifacts.json
-[OK] All 182 test(s) passed.
+/Users/waigore/Documents/GitHub/footballsim_all/3/.gd-tools/artifacts/e0e2cfe378
+7e4e57b4acde0fa41f6b81/artifacts.json
+[OK] All 256 test(s) passed.
 
 ## patch coverage
+                             Patch coverage vs base                             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━┓
 ┃ File                          ┃ Changed ┃ Covered ┃ Uncovered ┃     Coverage ┃
 ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
 │ scripts/audio/menu_music.gd   │      33 │      26 │         7 │  26/33 (79%) │
