@@ -11,5 +11,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #15 IFAB manager-driven substitutions | ready for review | [evidence/issue-15](evidence/issue-15) |
 | #16 Match UX — commentary, log, overlay | ready for review | [evidence/issue-16](evidence/issue-16) |
 | #17 Wiki — rules, AI, UX, design record | ready for review | [evidence/issue-17](evidence/issue-17) |
+| #26 PL encyclopedia (container) | in progress | [evidence/issue-26](evidence/issue-26) |
+| #27 SQLite seed, cache, repository | in progress | [evidence/issue-27](evidence/issue-27) |
+| #28 League / team / player dashboards | in progress | [evidence/issue-28](evidence/issue-28) |
+| #29 In-sim stats on the cached DB | in progress | [evidence/issue-29](evidence/issue-29) |
+| #30 Snapshot update skill | in progress | [evidence/issue-30](evidence/issue-30) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.

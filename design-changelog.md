@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261123-01 — Premier League snapshot and encyclopedia
+- **Change:** Squads, the 2025-26 table, fixtures and player figures ship as one versioned SQLite seed copied into a per-version cache; the engine, picker and new league/club/player dashboards all read it, and a finished match writes its own ledger back.
+- **Impact:** Data (new `data.md`), UX — league / team / player dashboards + browse flow, evidence for #26–#30; requirements non-goal narrowed to leagues beyond the PL snapshot.
+- **Record:** [DR-20261123-01](dr-20261123-01)
+
 ## DR-20261122-05 — In-match managers: FM tactics and IFAB substitutions
 - **Change:** Real named managers run each side with identity profiles; a live FM-style tactics board drives MatchAI, set pieces and role duties; managers change tactics 2–3 times a game from events and choose substitutions inside IFAB five changes / three windows (half-time free).
 - **Impact:** Live tactics (new), Match, Substitutions, Match AI, UX — Match screen, Simulation rules + AI indexes; manager feedback card and event log.

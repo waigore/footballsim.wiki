@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261123-01](dr-20261123-01) | Premier League snapshot and encyclopedia | accepted | data-and-browsing |
 | [DR-20261122-05](dr-20261122-05) | In-match managers: FM tactics and IFAB substitutions | accepted | match-management |
 | [DR-20261122-04](dr-20261122-04) | Poisson outcome model | accepted | match-outcomes |
 | [DR-20261122-03](dr-20261122-03) | Added time, injuries, handball and a pitch official | accepted | match-laws |
