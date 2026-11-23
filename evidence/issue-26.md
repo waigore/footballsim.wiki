@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/26 (container; sub-issues #27, #28, #29, #30)
 - PRs: `feat/pl-encyclopedia` (data, dashboards, in-sim stats), `feat/pl-snapshot-skill` (skill)
-- Platform(s) exercised: macOS desktop (1600×900), Android debug APK on a phone-shaped emulator, phone design space (2400×1080 @ 2.63)
+- Platform(s) exercised: macOS desktop (1600×900), Android debug APK on a phone-shaped emulator (arm64, 2400×1080), phone design space (2400×1080 @ 2.63)
 - Design: [DR-20261123-01](dr-20261123-01) · UX: [league](ux/league-dashboard), [team](ux/team-dashboard), [player](ux/player-dashboard)
 
 ## Expected
@@ -34,6 +34,12 @@ snapshot that the match engine also plays from, with in-sim stats written back.
 ### Phone
 
 ![League dashboard in phone design space](images/issue-26-league-phone.png)
+
+![Android debug APK: fixture picker with the LEAGUE door](images/issue-26-picker-android.png)
+
+![Android debug APK: league dashboard from the cached seed](images/issue-26-league-android.png)
+
+![Android debug APK: tapping a league row opens the club page](images/issue-26-club-android.png)
 
 ### Logs
 
