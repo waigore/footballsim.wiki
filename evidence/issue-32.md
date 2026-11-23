@@ -1,8 +1,8 @@
 # Evidence — issue #32
 
 - Issue: https://github.com/waigore/footballsim/issues/32
-- PRs: https://github.com/waigore/footballsim/pull/53
-- Platform(s) exercised: macOS arm64 (Godot 4.7.2 headless, gd-tools native runner)
+- PRs: https://github.com/waigore/footballsim/pull/53 (merged, squash, 2026-11-23)
+- Platform(s) exercised: macOS arm64 (Godot 4.7.2 headless, gd-tools native runner); CI tier-2 on the next 8-hourly run
 
 ## Expected
 

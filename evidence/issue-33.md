@@ -1,7 +1,7 @@
 # Evidence — issue #33
 
 - Issue: https://github.com/waigore/footballsim/issues/33
-- PRs: perf pass ships in https://github.com/waigore/footballsim/pull/53; calibration not started
+- PRs: perf pass merged in https://github.com/waigore/footballsim/pull/53; calibration not started
 - Platform(s) exercised: macOS arm64 (Godot 4.7.2 headless)
 
 ## Expected

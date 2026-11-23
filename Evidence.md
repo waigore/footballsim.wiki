@@ -5,7 +5,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #31 Physics↔Poisson variance agreement (container) | in progress | [evidence/issue-31](evidence/issue-31) |
-| #32 Tier-2 CI census: variance ≤10% + ≤60s/match | ready for review | [evidence/issue-32](evidence/issue-32) |
+| #32 Tier-2 CI census: variance ≤10% + ≤60s/match | resolved (merged #53) | [evidence/issue-32](evidence/issue-32) |
 | #33 Retune engine toward Poisson variance anchors | in progress | [evidence/issue-33](evidence/issue-33) |
 | #34 Wiki: Poisson variance gate and match budget | in progress | [evidence/issue-34](evidence/issue-34) |
 | #11 In-match AI managers (container) | ready for review | [evidence/issue-11](evidence/issue-11) |
