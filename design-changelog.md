@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261123-02 — Physics↔Poisson variance agreement gate
+- **Change:** A tier-2 census now hard-gates physics-engine goal variance (≤10% relative to the Poisson λ on the MCI v BUR and MCI v MCI anchors, fixed seed grids) and per-match wall clock (≤60 s); the wiki agreement table is refreshed with current numbers and the variance calibration is tracked in issue #33.
+- **Impact:** poisson-model page (gate + agreement table), tier-2 workflow, playtests/census suites, impact map, engine per-tick performance pass, testing docs.
+- **Record:** [DR-20261123-02](dr-20261123-02)
+
 ## DR-20261123-01 — Premier League snapshot and encyclopedia
 - **Change:** Squads, the 2025-26 table, fixtures and player figures ship as one versioned SQLite seed copied into a per-version cache; the engine, picker and new league/club/player dashboards all read it, and a finished match writes its own ledger back.
 - **Impact:** Data (new `data.md`), UX — league / team / player dashboards + browse flow, evidence for #26–#30; requirements non-goal narrowed to leagues beyond the PL snapshot.

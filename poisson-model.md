@@ -73,29 +73,48 @@ the plain model under-counts 0-0 and 1-1.
 - `sample()` → one scoreline, deterministic per seed
 - `outcomes()` → home / draw / away, over 2.5, both teams to score
 
-## Agreement with the engine (open item)
+## Agreement with the engine (gated, variance calibration open)
 
-`tests/check_poisson_agreement.gd <home> <away> <n> <seed0>` plays N full engine
-matches and compares mean/variance with λ. Current state (xG scale 0.70, conversion = xG):
+The agreement is **CI-enforced**: a tier-2 census ([DR-20261123-02](dr-20261123-02)) plays full
+physics matches on fixed seed grids for the two anchors and hard-gates goal variance and
+per-match wall clock. Poisson stays the source of truth; retuning the engine toward it is
+expected and documented.
+
+**The gate.** Suites `playtests/census/test_census_mci_bur.gd` and
+`playtests/census/test_census_mci_mci.gd`, run by the tier-2 workflow only (never on PR tier 1):
+
+- Anchors: MCI v BUR (rating gap) and MCI v MCI (even strength), grid n = 32, seeds
+  7000 + 13·i (fixed, so the gate is deterministic — a failure is engine drift, not noise).
+- Variance: `|sample_var − λ| / λ ≤ 0.10` for home and away.
+- Sim cost: every full match ≤ 60 s wall clock (a 60 Hz GDScript tick bottoms out near
+  30 s; tighten with a native hot loop later).
+- Means and xG are logged for diagnosis, deliberately not gated.
+
+`tests/check_poisson_agreement.gd <home> <away> <n> <seed0>` remains the manual big-n drive.
+
+**Current state (n = 40, seeds 7000+13i, Nov 2026 — the gate is red on variance, tracked in
+issue #33):**
 
 | Fixture | n | Engine goals | Model λ | Δ mean | Engine var | Δ var |
 |---------|---|--------------|---------|--------|------------|-------|
-| MCI v BUR | 48 | 3.17 – 0.71 | 3.67 – 0.58 | −14% / +22% | 3.63 – 0.59 | −1% / +2% |
-| BUR v MCI | 12 | 0.67 – 3.17 | 0.66 – 3.21 | +1% / −1% | 0.79 – 3.24 | +19% / +1% |
-| MCI v MCI | 12 | 2.17 – 1.58 | 1.58 – 1.39 | +37% / +14% | 1.42 – 1.17 | −10% / −16% |
-| BUR v LEE | 12 | 0.92 – 1.75 | 1.53 – 1.34 | −40% / +31% | 0.99 – 2.57 | −35% / +92% |
+| MCI v BUR | 40 | 3.23 – 0.88 | 3.67 – 0.58 | −12% / +51% | 2.85 – 0.73 | −22% / +26% |
+| MCI v MCI | 40 | 1.98 – 1.82 | 1.58 – 1.38 | +25% / +32% | 2.18 – 1.94 | +38% / +40% |
 
-**Variance agrees within 2% of λ on both sides of the anchor (3.63 and 0.59 against 3.67
-and 0.58), which is the agreement metric this model exists for.** The anchor's *means* are
-14% low at home and 22% high away: with 48 matches the 95% CI is ±0.54 / ±0.22 goals, so
-the home mean sits at the edge of λ and the away mean is just outside it. Two earlier
-sub-samples of the same fixture read high (3.47 over 36 matches, 3.75 over 12) before the
-48-match pool settled at 3.17 — a reminder that 12-match censuses cannot resolve 10%.
+Reading (the gate's grid cells n = 32 read further out: MCI v BUR home −38%, even-strength
+home +61% — sampling noise at this n is about ±20% per cell, which is why the fixed grid is
+a drift tripwire and big-n runs are the agreement evidence):
 
-Equal-strength fixtures are still 15–40% out in opposite directions and need ~100 matches a
-side. The engine's venue split is also flat (a 5% home edge, not the model's 1.06) — that is
-the next engine item.
+- Even-strength totals sit ~28% above the model and are **over-dispersed** (var/mean ≈ 1.1–1.3):
+  per-match xG swings 0.3–3.1 for the same squads. Freezing manager tactic changes does not
+  shrink the swing (probed), so the volatility lives in the open-play AI feedback loops.
+- MCI v BUR home is **under-dispersed** (var/mean ≈ 0.7–0.9): chance volume is steady and
+  finishing thins the count (conversion ≈ 0.15 per shot), so match-to-match goal variance
+  lands below λ.
+- The two directions conflict, so no single conversion or volume knob can close the gate at
+  sane means. The calibration work (issue #33): damp open-play volatility toward var/mean ≈ 1,
+  add a per-match finishing-form spread where the model expects divergence, then re-level
+  means with the xG scale.
 
-Next levers: give the engine a real home edge (its away sides score as often as its home
-sides at equal strength) and re-run the even-strength fixtures at n ≥ 100 — then this table
-can drop the "open item" tag.
+Earlier readings, kept for the record: a 48-match pool (Nov 22) had MCI v BUR variance within
+2% of λ and means −14% / +22%; 12-match sub-samples read 3.47 and 3.75 before settling at
+3.17 — 12-match censuses cannot resolve 10%.
