@@ -1,7 +1,7 @@
 # Evidence — issue #30
 
 - Issue: https://github.com/waigore/footballsim/issues/30
-- PRs: `feat/pl-snapshot-skill` (skills-only)
+- PRs: https://github.com/waigore/footballsim/pull/45 (skills-only, merged)
 - Platform(s) exercised: authoring-time tooling (macOS, Python 3.11)
 
 ## Expected

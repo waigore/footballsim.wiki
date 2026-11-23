@@ -1,7 +1,7 @@
 # Evidence — issue #28
 
 - Issue: https://github.com/waigore/footballsim/issues/28
-- PRs: `feat/pl-encyclopedia`
+- PRs: https://github.com/waigore/footballsim/pull/44 (merged)
 - Platform(s) exercised: macOS desktop (1600×900), phone design space (2400×1080 @ 2.63)
 
 ## Expected

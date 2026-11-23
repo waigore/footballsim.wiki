@@ -1,7 +1,7 @@
 # Evidence — issue #29
 
 - Issue: https://github.com/waigore/footballsim/issues/29
-- PRs: `feat/pl-encyclopedia`
+- PRs: https://github.com/waigore/footballsim/pull/44 (merged)
 - Platform(s) exercised: headless tests, macOS desktop
 
 ## Expected
