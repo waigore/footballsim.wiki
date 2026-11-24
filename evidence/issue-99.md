@@ -1,7 +1,8 @@
 # Evidence — issue #99
 
 - Issue: https://github.com/waigore/footballsim/issues/99
-- PR: [#101](https://github.com/waigore/footballsim/pull/101) (squash auto-merge)
+- PR: [#101](https://github.com/waigore/footballsim/pull/101) (squash merged) · follow-up
+  [#112](https://github.com/waigore/footballsim/pull/112) (bubble placement + the capture script)
 - Rules: [UX — date display](ux) · [ux/league-season — Dates](ux/league-season)
 - Platform(s) exercised: macOS desktop, real windowed run at 1600×900 (overlay
   scale 1.25, design space 1280×720); the handset design space was rendered at
