@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-02 — The broadcast momentum meter
+- **Change:** The match-stats card gains a momentum footer: a rule, the `MOMENTUM` label and a two-sided bar with a centre mark, each half filling from the middle outward by its own side's `0..1` level, with `MCI ON TOP` / `MCI PRESSING` / `EVEN` beside it. Momentum was written and tested by DR-20261125-01 but had no screen.
+- **Impact:** Open play (the reading reaches the broadcast), UX — Match screen (match-stats region + footer shape); `hud_layout.gd`, `hud_roster_band.gd`, `match_stats.gd` (leader/phrase), `match_engine_presentation.gd` (`momentum_level()`), layout/chrome/stats suites.
+- **Record:** [DR-20261125-02](dr-20261125-02)
+
 ## DR-20261125-01 — Match readings: the frame, interceptions, momentum, stored rating
 - **Change:** A shot that beats the keeper off a post or the bar now happens (woodwork, rebound, still live); interceptions, per-side momentum and a stored player rating are written into the match summary instead of being declared stubs; `xt_gain` is withdrawn.
 - **Impact:** Match (outputs), Open play (frame, interceptions, momentum, rating); engine rules/actions/clock/presentation, HUD player card.

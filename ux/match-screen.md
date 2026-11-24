@@ -14,7 +14,7 @@
 | Top centre | Score, clock (`45:00 +mm:ss` in added time), half, possession bar |
 | Top left | `FOOTBALL SIM` wordmark, venue · city, competition, attendance, **referee name**, `CHANGE TEAMS` |
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change |
-| Top right | Match stats (shots, on target, xG, corners, fouls) |
+| Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
 | Pitch | Players, ball, movement trail for the pinned player, the named official |
 | Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart, **menu** (touch/compact adds teams, eight) |
 | Bottom right | Match-mode status and the hover/track hint |
@@ -28,6 +28,25 @@ When a manager changes tactics or sends a substitute on, the broadcast shows thr
 3. **Overlay card** — left side, team colour bar, manager name, minute and up to three change labels (formation/mentality footer). Substitution cards show the players on/off and the change count.
 
 The card is presentational only: it never pauses the match, never blocks the control bar, and fades after ~7 seconds. Tap/click anywhere on it (mouse emulates touch) to dismiss early; there is no hover-only affordance. The card rect is `(24, 140, min(332, vp.x − 48), 70 + 16·lines)`, clear of the fixture panel and the control bar.
+
+## Momentum footer
+
+The match-stats card ends in a momentum reading, painted on desktop and phone
+metrics alike ([DR-20261125-02](dr-20261125-02)). The stat rows above it keep
+their geometry; the card grows by the footer.
+
+| Part | What it shows |
+|------|---------------|
+| Rule + `MOMENTUM` | A divider under the last stat row, labelling the footer |
+| Track | A two-sided bar with a centre mark; the home side fills leftwards from the centre, the away side rightwards, each by its **own** `0..1` level in its own lightened club colour |
+| Reading | `MCI ON TOP` (≥ 0.66), `MCI PRESSING` (≥ 0.28) or `EVEN` — quiet spells and level spells both read `EVEN` |
+
+- The two levels are independent, so the meter is **never** a 100% split: an
+  end-to-end spell can fill both halves, and a quiet one fills neither.
+- It is paint only — not a door, never over the ticker or the control bar — and
+  it changes no decision ([Open play](open-play)).
+- A short phone design space drops stat rows; the footer stays, because a
+  broadcast reads momentum at a glance.
 
 ## Bottom strip rule
 

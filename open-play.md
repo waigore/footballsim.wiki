@@ -71,7 +71,10 @@ carried the ball past the plane, so a post is where the shot actually went.
   pass, and not a shot. Credited to the player and the side.
 - **Momentum**: a decaying sum of what each side produced (goals, shots,
   saves/blocks credited to the attacker, corners, crosses), halving every 90 s
-  of play. Read per side in `0..1` on `summary()`; it changes no decision.
+  of play. Read per side in `0..1` on `summary()`; it changes no decision. The
+  broadcast shows it as the match-stats card's momentum footer
+  ([DR-20261125-02](dr-20261125-02)): the two levels stay independent, so the
+  meter never turns them into a single share.
 - **Rating**: one formula (`PLSimStats.rating()`), written into every player
   line at full time, printed by the card and persisted by the ledger.
 
