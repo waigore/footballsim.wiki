@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #71 League table hides # and club on Android (columns collide) | ready for review (PR #78) | [evidence/issue-71](evidence/issue-71) |
 | #69 League surfaces do not scroll when content overflows (Android) | ready for review (merged #76, #77) | [evidence/issue-69](evidence/issue-69) |
 | #58 God-mode PL league season sim (container) | ready for review (merged #65, #66) | [evidence/issue-58](evidence/issue-58) |
 | #59 League save schema, game-vs-save split, rules | ready for review (merged #65, #66) | [evidence/issue-59](evidence/issue-59) |
