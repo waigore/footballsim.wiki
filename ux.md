@@ -62,6 +62,25 @@ full-time summary, encyclopedia and fixture picker.
 Evaluation bar: `RUB-P1-07` in the repository rubric. Established by
 [DR-20261124-03](dr-20261124-03).
 
+## Date display
+
+Every calendar date the player reads uses **one** form: `D/MMM/YYYY`, day with
+no leading zero — `5/AUG/2026`, never `05/08/2026`, `15 AUG` or `2026-08-05`.
+
+- The weekday is **not** in the date. Hovering the date shows it (`SAT`); on
+  touch, press and hold the date for the same bubble.
+- Storage stays ISO (`YYYY-MM-DD`); only the label changes. A single formatter
+  draws every one, so Real and Generated seasons read alike.
+- Applies to the league hub caption, the table header, load rows, match reports,
+  roundup headers, and the encyclopedia results and snapshot lines.
+
+Not calendar dates, so unchanged: calendar month titles (`AUGUST 2026`),
+day-of-month numbers inside a labelled month grid, kickoff times (`15:00`) and
+player ages.
+
+Rule from [issue #99](https://github.com/waigore/footballsim/issues/99)
+(PR #101).
+
 ## Scroll contract
 
 A screen whose laid-out content is taller than the viewport **must** scroll. The

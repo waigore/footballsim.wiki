@@ -40,6 +40,21 @@
 - Full is laid out to fit every column on a phone in landscape; when a window is
   still too narrow (phone portrait), the sheet pans sideways.
 
+## Dates
+
+The hub caption, the table header, the load rows, a roundup header and a
+report's kick-off line all show the date one way: `D/MMM/YYYY`, no zero padding
+(`17/OCT/2026`).
+
+- Hovering the date shows its weekday in a small bubble (`SAT`); on a phone,
+  press and hold the date for the same bubble. Releasing puts it away.
+- The calendar's month title (`OCTOBER 2026`), its day numbers and kickoff times
+  are not dates and stay as they are.
+- A fixture row shows a kickoff time when the calendar has one and stays blank
+  when it does not — never a `MM-DD` scrap in the time slot.
+
+See [UX date display](ux).
+
 ## Flow
 
 1. **New league** → name it, pick the calendar and the advance policy → the hub
@@ -101,4 +116,6 @@
   bar belongs to `BACK` and the two reading doors.
 - The `▶ PLAY` chip is 44×26 design units beside its goal, and the number keys
   do the same job, so neither touch nor keyboard depends on hover.
+- A date's weekday bubble answers a hover with a mouse and a held press on a
+  touch screen, so a phone reaches the same information ([ux](ux) date display).
 - Nothing on the critical path needs hover.
