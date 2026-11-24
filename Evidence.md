@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #80 League table club rows open the main menu instead of the team page | ready for review (merged #85) | [evidence/issue-80](evidence/issue-80) |
 | #71 League table hides # and club on Android (columns collide) | ready for review (merged #78) | [evidence/issue-71](evidence/issue-71) |
 | #69 League surfaces do not scroll when content overflows (Android) | ready for review (merged #76, #77) | [evidence/issue-69](evidence/issue-69) |
 | #58 God-mode PL league season sim (container) | ready for review (merged #65, #66) | [evidence/issue-58](evidence/issue-58) |
