@@ -86,5 +86,5 @@ python tools/lint_docs_words.py:  All 12 docs ≤ 500 words
   the match overlay renders exactly as before (`RUB-P1-07` scope).
 - Captures were taken with the game's own frame capture at both window sizes; the
   crops above are from the same 1600x900 pair at identical scale.
-- Sub-issue proof: [evidence/issue-82](evidence/issue-82),
-  [evidence/issue-83](evidence/issue-83), [evidence/issue-84](evidence/issue-84).
+- Sub-issue proof: [evidence/issue-82](issue-82),
+  [evidence/issue-83](issue-83), [evidence/issue-84](issue-84).

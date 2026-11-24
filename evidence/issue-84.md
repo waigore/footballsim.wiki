@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/84
 - PR: [#87](https://github.com/waigore/footballsim/pull/87) (merged `8fed724`)
 - Parent: [#81](https://github.com/waigore/footballsim/issues/81) —
-  [evidence/issue-81](evidence/issue-81)
+  [evidence/issue-81](issue-81)
 - Design record: [DR-20261124-03](dr-20261124-03)
 - Platform(s) exercised: skill text only (the agent itself runs on desktop)
 

@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/82
 - PR: [#88](https://github.com/waigore/footballsim/pull/88) (merged `31ee91a`)
 - Parent: [#81](https://github.com/waigore/footballsim/issues/81) —
-  [evidence/issue-81](evidence/issue-81)
+  [evidence/issue-81](issue-81)
 - Platform(s) exercised: docs only
 
 ## Expected

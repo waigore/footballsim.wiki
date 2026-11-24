@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/83
 - Design record: [DR-20261124-03](dr-20261124-03) (pushed to this wiki)
 - Parent: [#81](https://github.com/waigore/footballsim/issues/81) —
-  [evidence/issue-81](evidence/issue-81)
+  [evidence/issue-81](issue-81)
 - Platform(s) exercised: wiki only
 
 ## Expected
