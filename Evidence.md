@@ -4,13 +4,13 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #58 God-mode PL league season sim (container) | ready for review (merged #65) | [evidence/issue-58](evidence/issue-58) |
-| #59 League save schema, game-vs-save split, rules | ready for review (merged #65) | [evidence/issue-59](evidence/issue-59) |
-| #60 Fixture calendar: real import and generator | ready for review (merged #65) | [evidence/issue-60](evidence/issue-60) |
-| #61 Season clock, Poisson auto-sim, watch bridge | ready for review (merged #65) | [evidence/issue-61](evidence/issue-61) |
-| #62 Synthetic match events (scorers, cards) | ready for review (merged #65) | [evidence/issue-62](evidence/issue-62) |
-| #63 League UX: menu, hub, calendars, reports, podium | ready for review (merged #65) | [evidence/issue-63](evidence/issue-63) |
-| #64 Wiki and docs for the season sim | ready for review (merged #65) | [evidence/issue-64](evidence/issue-64) |
+| #58 God-mode PL league season sim (container) | ready for review (merged #65, #66) | [evidence/issue-58](evidence/issue-58) |
+| #59 League save schema, game-vs-save split, rules | ready for review (merged #65, #66) | [evidence/issue-59](evidence/issue-59) |
+| #60 Fixture calendar: real import and generator | ready for review (merged #65, #66) | [evidence/issue-60](evidence/issue-60) |
+| #61 Season clock, Poisson auto-sim, watch bridge | ready for review (merged #65, #66) | [evidence/issue-61](evidence/issue-61) |
+| #62 Synthetic match events (scorers, cards) | ready for review (merged #65, #66) | [evidence/issue-62](evidence/issue-62) |
+| #63 League UX: menu, hub, calendars, reports, podium | ready for review (merged #65, #66) | [evidence/issue-63](evidence/issue-63) |
+| #64 Wiki and docs for the season sim | ready for review (merged #65, #66) | [evidence/issue-64](evidence/issue-64) |
 | #31 Physics↔Poisson variance agreement (container) | in progress | [evidence/issue-31](evidence/issue-31) |
 | #32 Tier-2 CI census: variance ≤10% + ≤60s/match | resolved (merged #53) | [evidence/issue-32](evidence/issue-32) |
 | #33 Retune engine toward Poisson variance anchors | in progress | [evidence/issue-33](evidence/issue-33) |

@@ -1,7 +1,7 @@
 # Evidence — issue #58
 
 - Issue: https://github.com/waigore/footballsim/issues/58
-- PRs: https://github.com/waigore/footballsim/pull/65
+- PRs: https://github.com/waigore/footballsim/pull/65, coverage fix https://github.com/waigore/footballsim/pull/66
 - Platform(s) exercised: Linux desktop (Godot 4.7.2, headless suites + a windowed capture run under Xvfb at 1600×900)
 
 ## Expected
@@ -79,3 +79,6 @@ test_strongest_xi 4 · test_league_season 9 · test_league_ui 11 · test_menu_na
   than retuning it.
 - Screenshots come from `tools/league_shots.gd`, which runs the real scene and
   writes one PNG per pose.
+- Sheet painting is a `# gd-tools: no cover` region (a rendered frame is needed
+  to run it); the layout functions stay measured. #66 typed two ternaries so the
+  two sheet files load under instrumentation instead of dropping out of the plan.
