@@ -72,7 +72,8 @@
 - A handful of non-match captions are authored below the 10-unit floor the
   reading scale was tuned for, and `ChromeDensity` adds no headroom for them:
   - the calendar day-cell fixture counter is **7** design units (`0/10`, `10/10`)
-    and reads as a 3–4 px smear in a cell corner;
+    and its glyphs are about six device pixels tall in a 40-pixel cell corner —
+    an illegible smudge unless a screenshot is zoomed;
   - the hub's `TOP-6` watch hint is **8** units;
   - the hub's `AUTO` / `WATCH` chip label, the hub side-table `CLUB` caption, the
     calendar quick-row labels and the System sheet's row hints are **9** units.
