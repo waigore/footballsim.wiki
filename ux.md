@@ -47,6 +47,28 @@ showing. Forward navigation is a stack with a clickable crumb trail; `BACK`,
 page returns to the caller. Every row and chip is a tap target — nothing on the
 critical path needs hover.
 
+## Scroll contract
+
+A screen whose laid-out content is taller than the viewport **must** scroll. The
+rule is product-wide and platform-blind: touch and desktop reach the same rows,
+and a list never squeezes, clips or silently drops content to fit one window.
+
+- The scroll body is the band between the fixed header and the fixed bottom bar.
+  Headings, `BACK` and the bottom doors stay put; the content moves.
+- Touch scrolls with a finger drag. Desktop scrolls with the wheel, a trackpad
+  pan, a held-button drag, `↑`/`↓`, `Page Up`/`Page Down` and `Home`/`End`.
+- A press commits as a click only when it never travels past the drag slop, so
+  starting a scroll on a row cannot open it.
+- Hit tests move with the content: a tap after a scroll hits the row drawn under
+  the pointer, and a row scrolled under the header or past the bar hits nothing.
+- Reaching the end is the last row, and the scrollbar thumb ends where the
+  content ends.
+
+The encyclopedia ([ux/league-dashboard](ux/league-dashboard),
+[ux/team-dashboard](ux/team-dashboard)) follows this through its body; the
+league season sheets use the same contract. Evaluation bar:
+`RUB-P5-08` in the repository rubric.
+
 ## Per-screen skeleton
 
 ```markdown

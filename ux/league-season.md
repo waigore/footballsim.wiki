@@ -13,7 +13,7 @@
 |--------|----------|
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
-| Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each; `SUGGEST WATCHES` after five rounds; the table with zone bands on wide screens; `CONTINUE`, `TABLE`, `CALENDAR`, `MENU` |
+| Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the table with zone bands on wide screens; `CONTINUE`, `TABLE`, `CALENDAR`, `MENU` |
 | Table | All 20 rows with a coloured band per place (UCL, UEL, UECL, relegation) and a legend |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` |
 | Roundup | Every result from the matchday just played, with scorers; tap a row for the report |
@@ -42,6 +42,7 @@
 | Type the save name | Keyboard while the wizard is open | On-screen keyboard |
 | Back / exit | `Esc`, `Backspace`, or the BACK door | Tap BACK |
 | Continue on the hub | `Enter` | Tap CONTINUE |
+| Scroll a sheet | Wheel, trackpad pan, drag, `↑`/`↓`, `Page Up/Down`, `Home/End` | Drag a finger |
 
 ## States
 
@@ -56,6 +57,9 @@
 
 - Every door, chip and row is a tap target of at least 24 design units; the
   overlay scales so a phone tap is about 44 real units.
-- The hub drops the table column on a short viewport and keeps the fixture list
-  and the bottom bar on one screen.
+- The hub drops the table column on a short viewport, so the fixture list gets
+  the width; the bottom bar stays on screen.
+- Any sheet taller than the viewport scrolls inside the band between the header
+  and the bottom bar; the header, `BACK` and the bottom doors stay fixed. Drag,
+  wheel, trackpad pan and the scroll keys all move it ([ux](ux) scroll contract).
 - Nothing on the critical path needs hover.
