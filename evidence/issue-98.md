@@ -61,6 +61,8 @@ and a new Real save imports 380 unplayed fixtures (results cleared).
 
 ![Coventry's club page from the refreshed snapshot](images/issue-98-cov.jpg)
 
+![The snapshot-date table inside a save is the save's own; the encyclopedia's copy reads 24 Nov 2026](images/issue-98-table.jpg)
+
 ### Tests
 
 `gd-tools test` (full suite) and the impacted selection:
