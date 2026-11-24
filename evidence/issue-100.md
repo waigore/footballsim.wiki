@@ -1,7 +1,7 @@
 # Evidence — issue #100
 
 - Issue: https://github.com/waigore/footballsim/issues/100
-- PRs: (linked when the fix PR opens)
+- PRs: [#115](https://github.com/waigore/footballsim/pull/115) (merged)
 - Platform(s) exercised: macOS desktop (Godot 4.7.2, real scene, windowed capture)
 
 ## Expected
@@ -29,18 +29,19 @@ Continue pressed (no row tapped): the viewer opens the watched fixture —
 ![Continue opened the watched match](images/issue-100-viewer.png)
 
 `MENU` pressed in the viewer before full time: the hub comes back at once and its
-caption reads `GW 1 · 0 OF 380 PLAYED · FINISHING THE WATCHED MATCH`; the finished
-AUTO fixtures already show on the table beside it.
+header line adds `FINISHING THE WATCHED MATCH`; the finished `AUTO` fixtures
+already show on the table beside it.
 
 ![Hub while the left-behind match finishes](images/issue-100-finishing.png)
 
-The leftover match reaches full time on its own and lands on the save: the tool
-printed `FINISHED slices=1458 settling=false played=true score=[5, 1]`.
+The leftover match reaches full time on its own and lands on the save
+(`FINISHED slices=3140 settling=false played=true score=[3, 0]`):
 
 ![Hub after the left-behind result landed](images/issue-100-hub-result.png)
 
-The stored report of that fixture — the engine's own goals, cards and the six
-stored goal clips (goals with no live capture fall back to a generated clip):
+The stored report of that fixture — the engine's own goals, cards and the stored
+goal clips (a goal with no live capture falls back to a generated clip, so every
+goal still offers `▶`):
 
 ![Report of the saved watched result](images/issue-100-report.png)
 
@@ -54,26 +55,29 @@ CONTINUE viewer paused=false home=ARS away=BOU watching=gw01-ARS-BOU
 SHOT issue-100-viewer
 LEAVE settling=true hub finishing=true
 SHOT issue-100-finishing
-FINISHED slices=1458 settling=false played=true score=[5, 1]
+FINISHED slices=3140 settling=false played=true score=[3, 0]
 SHOT issue-100-hub-result
 SHOT issue-100-report
 EXIT ok fixture=gw01-ARS-BOU
 ```
 
 ```text
-$ gd-tools test tests/test_league_season.gd tests/test_league_ui.gd
-17 + 34 tests passed
+$ gd-tools test tests/test_league_season.gd
+17 tests passed
+$ gd-tools test tests/test_league_ui.gd
+34 tests passed
 ```
 
 ## Notes
 
 - `tests/test_league_season.gd` pins the clock side: a Continue reports the
   watched fixture as `pending`, the engine plays a left-behind match out both
-  halves with `run_to_full_time`, and the recorded score is the engine's.
-- `tests/test_league_ui.gd` pins the surface side: Continue opens the viewer,
-  `MENU` returns the hub with `settling`, the sheet's own frame finishes the
-  match and saves it, a result that lands behind the main menu does not pop the
-  hub over it, and a new match drops a leftover watch instead of writing it.
+  halves with `run_to_full_time`, the recorded score is the engine's, and a
+  finishing season refuses watch flags and a second watch.
+- `tests/test_league_ui.gd` pins the surface side: Continue opens the viewer;
+  `MENU` returns the hub with `settling`; the sheet's own frame finishes the
+  match and saves it; a result that lands behind the main menu does not pop the
+  hub over it; and a new match drops a leftover watch instead of writing it.
 - Wiki follow-up: [Season](https://github.com/waigore/footballsim/wiki/season),
   [UX — League season](https://github.com/waigore/footballsim/wiki/ux/league-season)
   and [UX — Match screen](https://github.com/waigore/footballsim/wiki/ux/match-screen)
