@@ -41,11 +41,11 @@ new suite asserts as a monotonic curve.
 
 Menu, default window — before (10-unit captions at 1.00):
 
-![Menu before, 1600x900](images/issue-81-before-menu-1600x900.png)
+![Menu before, 1600x900](images/issue-81-before-menu-1600x900.jpg)
 
 Menu, default window — after (1.25):
 
-![Menu after, 1600x900](images/issue-81-after-menu-1600x900.png)
+![Menu after, 1600x900](images/issue-81-after-menu-1600x900.jpg)
 
 Same crop, one design unit apart — before on top, after below:
 
@@ -53,19 +53,19 @@ Same crop, one design unit apart — before on top, after below:
 
 Menu, fullscreen-sized window (3024x1648):
 
-![Menu fullscreen](images/issue-81-after-menu-fullscreen.png)
+![Menu fullscreen](images/issue-81-after-menu-fullscreen.jpg)
 
 League table (columns still pack, nothing clipped):
 
-![League table](images/issue-81-after-league-table.png)
+![League table](images/issue-81-after-league-table.jpg)
 
 Settings sheet:
 
-![Settings](images/issue-81-after-settings.png)
+![Settings](images/issue-81-after-settings.jpg)
 
 Encyclopedia team page:
 
-![Encyclopedia](images/issue-81-after-encyclopedia.png)
+![Encyclopedia](images/issue-81-after-encyclopedia.jpg)
 
 ### Logs
 
