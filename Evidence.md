@@ -2,6 +2,14 @@
 
 Proof of issue resolution (screenshots, logs). Each issue has a child page under `evidence/`.
 
+## UX playtest runs
+
+| Run | Scope | Issues | Page |
+|-----|-------|--------|------|
+| 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
+
+## Issue pages
+
 | Issue | Status | Page |
 |-------|--------|------|
 | #109 System dialog: Quick Save, Save, Load unload, Main Menu, Quit | PR #119 open | [evidence/issue-109](evidence/issue-109) |
