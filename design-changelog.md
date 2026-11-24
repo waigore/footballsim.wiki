@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261124-08 — Finishing calibration: the ratings price the chance
+- **Change:** A shot's quality now reads the two squads' ratings (the model's own exponent terms) and the venue, and one chance carries one dice — a converted chance cannot be blocked, saved or headed away, while a priced-out chance is stopped at the line; even-strength goals moved from +30% onto the model's λ.
+- **Impact:** poisson-model (calibration + agreement table), Design Changelog; match engine core/actions/play/rules, a new duels layer, `poisson_model.gd` exponent terms, finishing and Poisson suites.
+- **Record:** [DR-20261124-08](dr-20261124-08)
+
 ## DR-20261124-07 — System sheet: Quick Save, Save As, Load that unloads, Main Menu, Quit
 - **Change:** The hub's `MENU` door becomes `SYSTEM` and opens a sheet: Quick Save stamps the live save, Save As writes a named copy and leaves play on the original file, Load swaps saves after fully unloading the season in memory, Main Menu leaves and Quit raises the shell's confirm.
 - **Impact:** UX — League season (doors, flow, states), Season saves; `scripts/ui/league_system*.gd`, `league_view.gd`, `scripts/data/league_save.gd` (`touch`, `write_copy`), the league screens, impact map, `tests/test_league_system.gd` and save tests.

@@ -27,9 +27,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #62 Synthetic match events (scorers, cards) | ready for review (merged #65, #66) | [evidence/issue-62](issue-62) |
 | #63 League UX: menu, hub, calendars, reports, podium | ready for review (merged #65, #66) | [evidence/issue-63](issue-63) |
 | #64 Wiki and docs for the season sim | ready for review (merged #65, #66) | [evidence/issue-64](issue-64) |
-| #31 Physics↔Poisson variance agreement (container) | in progress (gate green; #33 level calibration open) | [evidence/issue-31](issue-31) |
+| #31 Physics↔Poisson variance agreement (container) | ready for review (gate green at n = 32 and n = 96) | [evidence/issue-31](issue-31) |
 | #32 Tier-2 CI census: variance gate + wall clock | resolved (merged #53, #68, #70) | [evidence/issue-32](issue-32) |
-| #33 Retune engine toward Poisson variance anchors | in progress: gate green at n=32; n=96 shows even-strength level +30% | [evidence/issue-33](issue-33) |
+| #33 Retune engine toward Poisson variance anchors | ready for review (merged #111) | [evidence/issue-33](issue-33) |
 | #34 Wiki: Poisson variance gate and match budget | ready for review | [evidence/issue-34](issue-34) |
 | #11 In-match AI managers (container) | ready for review | [evidence/issue-11](issue-11) |
 | #12 Manager identity + binding | ready for review | [evidence/issue-12](issue-12) |

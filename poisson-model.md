@@ -99,33 +99,33 @@ asks the question its n can answer: has dispersion drifted further than sampling
 10% figure stays the calibration target, measured by big-n censuses (`tests/check_poisson_agreement.gd`,
 or dispatch `census.yml` with `n = 96`; the dispatch is a manual census, not the gate).
 
-**Current state, 24 Nov 2026 — the gate's pooled grid and a big-n census.** These
-readings were taken on the previous rating-gap anchor, MCI v BUR, before the seed
-moved to 2026-27 squads ([DR-20261124-05](dr-20261124-05)); the anchor is now
-MCI v IPS and its first pooled grid lands with the next tier-2 census:
+**Current state, 24 Nov 2026 — after the finishing calibration ([DR-20261124-08](dr-20261124-08)).**
+The engine now prices a chance from the ratings (`expected_goals` = positional xG × the side's
+share of the model's exponent × a venue premium), and one chance carries one dice: a converted
+chance cannot be blocked, saved or headed away, and a priced-out chance is stopped at the line.
+The census's xG column therefore tracks the goals, and the level can be read from either.
 
-| Fixture (previous anchor) | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
+| Fixture | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
 |---------|---|--------------|---------|--------|------------|----------|-------|------|---------|
-| MCI v BUR | 32 | 3.56 – 0.75 | 3.67 – 0.58 | −3% / +29% | 2.58 – 0.52 | 0.72 / 0.69 | −30% / −10% | ±63% / ±77% | pass |
-| MCI v MCI | 32 | 2.00 – 2.00 | 1.58 – 1.38 | +27% / +45% | 1.87 – 2.19 | 0.94 / 1.10 | +19% / +58% | ±67% / ±68% | pass |
-| MCI v BUR | 96 | 3.43 – 0.77 | 3.67 – 0.58 | −6% / +33% | 3.72 – 0.75 | 1.08 / 0.97 | +1% / +29% | ±40% / ±49% | pass |
-| MCI v MCI | 96 | 2.02 – 1.84 | 1.58 – 1.38 | +28% / +33% | 1.52 – 2.01 | 0.75 / 1.09 | −4% / +45% | ±43% / ±43% | **fail (away)** |
+| MCI v IPS | 32 | 3.84 – 0.56 | 3.34 – 0.71 | +15% / −21% | 3.36 – 0.58 | 0.88 / 1.04 | +1% / −19% | ±63% / ±75% | pass |
+| MCI v MCI | 32 | 1.91 – 1.50 | 1.56 – 1.37 | +22% / +9% | 1.57 – 0.90 | 0.82 / 0.60 | +1% / −34% | ±67% / ±68% | pass |
+| MCI v BUR (previous anchor) | 96 | 3.45 – 0.55 | 3.67 – 0.58 | −6% / −5% | 3.34 – 0.54 | 0.97 / 0.98 | −9% / −7% | ±40% / ±49% | pass |
+| MCI v MCI | 96 | 1.70 – 1.49 | 1.58 – 1.38 | +8% / +8% | 1.64 – 1.28 | 0.96 / 0.86 | +4% / −7% | ±43% / ±43% | pass |
 
-Reading — what is actually off:
+Reading:
 
-- **Dispersion is close to right; the level is not.** At n = 96 every cell's var/mean lands
-  between 0.75 and 1.09, so the goal counts are near Poisson-shaped. The even-strength away cell
-  fails because its mean is 33% high (1.84 v 1.38), not because the shape is wrong.
-- **Even-strength totals are ~30% high** (3.86 v 2.96) while the rating-gap total is right
-  (4.20 v 4.25). This is the stable finding across censuses (n = 40 read +25% / +32%).
-- **The strength gradient is too flat.** The model separates the anchors 4.25 : 2.96 (1.44×); the
-  engine separates 4.20 : 3.86 (1.09×). The engine's `expected_goals` is positional only —
-  distance, angle and aim — so defensive quality changes *where* chances happen, not how good a
-  given chance is.
-- Calibration work ([issue #33](https://github.com/waigore/footballsim/issues/33)) is therefore
-  level-and-gradient, not dispersion: re-level even strength toward the model and steepen how
-  chance quality tracks the ratings, then check the mismatch anchor still lands. Means stay
-  ungated, so this is fidelity work rather than a gate failure.
+- **Both cells of both anchors pass, including the big-n grid.** The even-strength away cell
+  that failed at n = 96 before the calibration (1.84 v 1.38) now reads 1.70 v 1.58 home and
+  1.49 v 1.38 away, with dispersion gaps of 4% and 7% — the cell that failed now sits inside the
+  10% target rather than inside only the sampling band.
+- **The level moved onto λ; the gradient moved with it.** Before: even strength +30% (3.86 v
+  2.96) with the model separating the anchors 1.44× and the engine 1.09×. After: even strength
+  within 8%, and the previous rating-gap anchor within 6% on both sides.
+- **Dispersion stayed Poisson-shaped**, var/mean 0.86–1.04 on the big-n grid. The gate's question
+  is unchanged; what changed is that it now measures the chance model rather than a save roll.
+- The n = 32 grid on the new 2026-27 anchor (MCI v IPS, [DR-20261124-05](dr-20261124-05)) passes
+  with level +15% / −21% against λ 3.34 – 0.71: a 32-match cell carries ~15% noise at that λ, so
+  the big-n grid is the level evidence, as before.
 
 Earlier readings, kept for the record: the n = 40 census (23 Nov) read MCI v BUR Δ var
 −22% / +26% and even strength +38% / +40%; a 48-match pool (22 Nov) had MCI v BUR variance within

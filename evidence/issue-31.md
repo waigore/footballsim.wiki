@@ -1,8 +1,8 @@
 # Evidence — issue #31
 
 - Issue: https://github.com/waigore/footballsim/issues/31
-- PRs: [#53](https://github.com/waigore/footballsim/pull/53), [#57](https://github.com/waigore/footballsim/pull/57), [#68](https://github.com/waigore/footballsim/pull/68), [#70](https://github.com/waigore/footballsim/pull/70)
-- Records: [DR-20261123-02](dr-20261123-02), [DR-20261124-02](dr-20261124-02)
+- PRs: [#53](https://github.com/waigore/footballsim/pull/53), [#57](https://github.com/waigore/footballsim/pull/57), [#68](https://github.com/waigore/footballsim/pull/68), [#70](https://github.com/waigore/footballsim/pull/70), [#111](https://github.com/waigore/footballsim/pull/111)
+- Records: [DR-20261123-02](dr-20261123-02), [DR-20261124-02](dr-20261124-02), [DR-20261124-08](dr-20261124-08)
 - Platform(s) exercised: GitHub Actions 4-vCPU `ubuntu-latest` runners, Godot 4.7.2 headless
 
 ## Expected
@@ -14,15 +14,18 @@ with a per-match wall-clock budget; sub-issues cover census (#32), engine retune
 
 - **#32 — census and tier-2 wiring:** merged in #53, then reworked in #68/#70 because the census
   never fitted a runner (every scheduled run timed out before printing a number). It now runs as
-  8 shard jobs plus a pooled assert. See [evidence/issue-32](evidence/issue-32).
-- **#33 — engine:** the gate itself is green on the pooled n = 32 grid (slowest match 80.1 s,
-  budget 120 s), and a dispatched n = 96 census quantifies what remains: the engine's dispersion is
-  near Poisson (var/mean 0.75–1.08) but even strength produces ~30% too many goals, so the failing
-  cell is a level error, not a shape error. The retune is level-and-gradient work and is still
-  open. See [evidence/issue-33](evidence/issue-33).
-- **#34 — wiki:** poisson-model now documents the gate, the statistical power limit, the sharded
-  runtime and the measured table, with DR-20261124-02 + Design Changelog. See
-  [evidence/issue-34](evidence/issue-34).
+  8 shard jobs plus a pooled assert, and the pooled grid is green. See [evidence/issue-32](issue-32).
+- **#33 — engine calibration:** merged in #111 ([DR-20261124-08](dr-20261124-08)). Chance quality
+  now reads the two squads' rating exponent and the venue, and one chance carries one dice, so
+  goals track expected goals. On the fixed n = 32 grid `main` reads MCI v IPS 3.84–0.56 (λ 3.34–0.71)
+  and MCI v MCI 1.91–1.50 (λ 1.56–1.37), dispersion gaps 1%/19% and 1%/34% — both pass. The
+  big-n grid (n = 96) reads the previous rating-gap anchor at −6%/−5% of λ and even strength at
+  +8%/+8%, with dispersion gaps 9%/6% and 4%/7%: the even-strength away cell that used to fail
+  (+33% on a 1.84 v 1.38 mean) is now inside the 10% target. Slowest match 80.1 s of a 120 s
+  budget. See [evidence/issue-33](issue-33).
+- **#34 — wiki:** poisson-model documents the gate, the statistical power limit, the sharded
+  runtime and the agreement table, with DR-20261124-02 + Design Changelog; the table now carries
+  the post-calibration numbers. See [evidence/issue-34](issue-34).
 
 ## Notes
 
@@ -30,4 +33,5 @@ The container's literal acceptance ("variance within 10%") cannot be a pass/fail
 32-match grid: the sample variance's own relative standard deviation is 27–29% at that n, so a
 literal 10% assert fails a correct engine ~99% of runs. [DR-20261124-02](dr-20261124-02) amends the
 gate to the 10% target plus the 95% sampling allowance, keeps the big-n census as the agreement
-evidence, and the wiki states both. Container stays open until the #33 level calibration lands.
+evidence, and the wiki states both. With the calibration landed, the big-n grid clears the 10%
+target itself, not just the band.
