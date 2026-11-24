@@ -13,8 +13,8 @@
 |--------|----------|
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
-| Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the table with zone bands on wide screens, where each club row opens that club's team page; `CONTINUE`, `TABLE`, `CALENDAR`, `MENU` |
-| Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club, P, GD, PTS; **Full** is `#`, club, the overall `P W D L GF GA GD PTS` and the `HOME` and `AWAY` `P W D L GF GA`. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page |
+| Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `CONTINUE`, `TABLE`, `CALENDAR`, `MENU` |
+| Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` |
 | Roundup | Every result from the matchday just played, with scorers; tap a row for the report |
 | Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip; a goal with no stored clip shows the text only. An empty report says "No goals or cards." |
@@ -24,7 +24,7 @@
 
 | Reading | Columns | Default |
 |---------|---------|---------|
-| **Compact** | `#`, club, P, GD, PTS | Phone |
+| **Compact** | `#`, club, `P W D L GF GA GD PTS` | Phone |
 | **Full** | `#`, club; **OVERALL** `P W D L GF GA GD PTS`; **HOME** `P W D L GF GA`; **AWAY** `P W D L GF GA` | Desktop |
 
 - The gold door in the bottom bar is the reading on screen; the other one switches to it.
@@ -37,8 +37,12 @@
 - A sort chosen in Full is kept when the reading switches to Compact, but Compact
   lists the official order while that column is hidden: the strip never sorts by
   a number the player cannot see.
-- Full is laid out to fit every column on a phone in landscape; when a window is
-  still too narrow (phone portrait), the sheet pans sideways.
+- Both readings show the same overall record; Full only adds the home and away
+  splits. The numbers share the row's width, so eight of them fill it instead of
+  crowding one end and leaving a dead gap before points.
+- A phone sheet keeps the whole record on one line: the number boxes and the air
+  between them tighten before the club name does. Below that floor — a window
+  narrower than a phone — the sheet pans sideways.
 
 ## Dates
 
@@ -106,9 +110,10 @@ See [UX date display](ux).
   overlay scales so a phone tap is about 44 real units.
 - The hub drops the table column on a short viewport, so the fixture list gets
   the width; the bottom bar stays on screen.
-- The table's full reading aims to show every column on a phone in landscape: the
-  club column takes what the numbers leave, and a longer name is shortened with
-  an ellipsis. Portrait phones and narrow windows pan sideways instead.
+- The table's compact and full readings both aim to show every column on a phone
+  in landscape: the club column takes what the record leaves, and a longer name is
+  shortened with an ellipsis. Portrait phones and narrow windows pan sideways
+  instead.
 - Any sheet taller than the viewport scrolls inside the band between the header
   and the bottom bar; the header, `BACK` and the bottom doors stay fixed. Drag,
   wheel, trackpad pan and the scroll keys all move it ([ux](ux) scroll contract).
