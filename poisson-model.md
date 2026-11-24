@@ -29,9 +29,9 @@ ends: effective attack `0.65·attack + 0.35·midfield`, effective defence
 `λ_away = 1.45 · exp(1.15·(att_a − Ā)/10 + 1.15·(D̄ − def_h)/10) · weather · mods`
 
 Ā/D̄ are the league means; λ is clamped to 0.05…6.5. Elasticity 1.15 per 10 rating
-points is fitted to the physics engine's census: an 11-point squad gap lands near
-3.7 : 0.6, which is what the engine creates from those squads. An even fixture sits at
-1.65 : 1.45 (3.1 goals), close to the engine's flat venue split.
+points is fitted to the physics engine's census: a 10-point squad gap lands near
+3.3 : 0.7, which is what the engine creates from those squads. An even fixture sits at
+1.56 : 1.37 (2.9 goals), close to the engine's flat venue split.
 
 ## What the ratings produce
 
@@ -39,17 +39,17 @@ MCI (85.2 OVR) at home:
 
 | Opponent | OVR gap | λ home–away | H / D / A | P(home ≥ 2 goals) |
 |----------|---------|-------------|-----------|-------------------|
-| BUR | 11.0 | 3.67 – 0.58 | .91 / .07 / .02 | 0.88 |
-| WOL | 9.4 | 3.03 – 0.73 | .82 / .12 / .05 | 0.81 |
-| EVE | 7.1 | 2.40 – 0.89 | .70 / .19 / .11 | 0.69 |
-| CRY | 6.7 | 2.33 – 0.95 | .67 / .20 / .13 | 0.68 |
-| NEW | 5.0 | 1.84 – 1.33 | .48 / .25 / .27 | 0.55 |
-| MUN | 4.3 | 2.40 – 1.00 | .67 / .19 / .13 | 0.69 |
-| ARS | 0.2 | 1.10 – 2.20 | .17 / .21 / .61 | 0.30 |
+| IPS | 10.1 | 3.34 – 0.71 | .86 / .10 / .04 | 0.85 |
+| COV | 9.4 | 3.00 – 0.77 | .81 / .13 / .06 | 0.80 |
+| EVE | 7.1 | 2.37 – 0.88 | .70 / .19 / .11 | 0.69 |
+| CRY | 6.7 | 2.31 – 0.94 | .67 / .20 / .13 | 0.67 |
+| NEW | 5.0 | 1.83 – 1.32 | .48 / .25 / .27 | 0.55 |
+| MUN | 4.3 | 2.37 – 1.00 | .67 / .20 / .13 | 0.69 |
+| ARS | 0.2 | 1.09 – 2.18 | .17 / .22 / .61 | 0.30 |
 
 λ follows the derived attack/defence profile, not OVR alone — MUN sit closer on OVR but
 carry a weaker defence than NEW, so MCI's λ is higher against them. The extremes are
-steep because the engine is: it creates 3.9 expected goals for a top side at home against
+steep because the engine is: it creates 3.6 expected goals for a top side at home against
 the weakest club, where real football sits nearer 2.4.
 
 ## Dixon-Coles correction
@@ -82,7 +82,7 @@ retuning the engine toward it is expected work, never the reverse.
 
 **The gate** (`.github/workflows/census.yml`, tier 2 only; also dispatchable with a bigger `n`):
 
-- Anchors: MCI v BUR (rating gap) and MCI v MCI (even strength); grid n = 32, seeds 7000 + 13·i,
+- Anchors: MCI v IPS (rating gap) and MCI v MCI (even strength); grid n = 32, seeds 7000 + 13·i,
   fixed so a failure is engine drift rather than a fresh roll.
 - The grid is split across four shard jobs per anchor (interleaved indices, so the shards
   partition it). Each plays eight matches, fails fast on the budget and uploads its rows; one
@@ -99,9 +99,12 @@ asks the question its n can answer: has dispersion drifted further than sampling
 10% figure stays the calibration target, measured by big-n censuses (`tests/check_poisson_agreement.gd`,
 or dispatch `census.yml` with `n = 96`; the dispatch is a manual census, not the gate).
 
-**Current state, 24 Nov 2026 — the gate's pooled grid and a big-n census:**
+**Current state, 24 Nov 2026 — the gate's pooled grid and a big-n census.** These
+readings were taken on the previous rating-gap anchor, MCI v BUR, before the seed
+moved to 2026-27 squads ([DR-20261124-05](dr-20261124-05)); the anchor is now
+MCI v IPS and its first pooled grid lands with the next tier-2 census:
 
-| Fixture | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
+| Fixture (previous anchor) | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
 |---------|---|--------------|---------|--------|------------|----------|-------|------|---------|
 | MCI v BUR | 32 | 3.56 – 0.75 | 3.67 – 0.58 | −3% / +29% | 2.58 – 0.52 | 0.72 / 0.69 | −30% / −10% | ±63% / ±77% | pass |
 | MCI v MCI | 32 | 2.00 – 2.00 | 1.58 – 1.38 | +27% / +45% | 1.87 – 2.19 | 0.94 / 1.10 | +19% / +58% | ±67% / ±68% | pass |

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261124-05](dr-20261124-05) | Premier League snapshot 2026-27: season refresh, promoted clubs, mid-season reading | accepted (extends DR-20261123-01) | data-and-browsing |
 | [DR-20261124-04](dr-20261124-04) | Per-goal report highlights: a playback pack in the save | accepted | god-mode-season |
 | [DR-20261124-03](dr-20261124-03) | Non-match type legibility: comfort and viewport scale | accepted | presentation |
 | [DR-20261124-02](dr-20261124-02) | Poisson-agreement gate: sampling allowance, sharded census, 120 s budget | accepted (amends DR-20261123-02) | match-outcomes |

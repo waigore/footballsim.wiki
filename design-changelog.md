@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261124-05 — Premier League snapshot 2026-27: season refresh, promoted clubs, mid-season reading
+- **Change:** The shipped seed is now the real 2026-27 Premier League: promoted Coventry, Hull and Ipswich replace Burnley, West Ham and Wolves (retained players' ratings untouched, the three new squads estimated on the same scale), the table is the snapshot date's standings and the fixtures carry the results already played. Real mode imports those pairings and dates and clears the results; `db_version` 1 → 2 flushes the cache and the in-sim ledger; the physics census rating-gap anchor moves to MCI v IPS.
+- **Impact:** Season, Data, Poisson outcome model, UX — league / player dashboards, DR-20261123-01; `data/pl_snapshot.json` + `pl_seed.sqlite`, `tools/pl_snapshot.py` (a 404 statistics resource is an empty line), managers, census anchors and suites, seed tests.
+- **Record:** [DR-20261124-05](dr-20261124-05)
+
 ## DR-20261124-03 — Non-match type legibility: comfort and viewport scale
 - **Change:** Every screen outside the match reads at a comfortable size and its type and chrome grow with the window; the broadcast HUD keeps its own sizing and is out of scope for this principle.
 - **Impact:** ux page (reading size), REQ-P1-07 / RUB-P1-07 in `docs/`, the menu/league/encyclopedia hosts and a shared chrome density module, UX playtest checklist.

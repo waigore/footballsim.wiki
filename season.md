@@ -10,8 +10,14 @@ page is the mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — competition, 20 clubs, squads, the 2025-26 snapshot calendar |
+| Shipped game | `data/pl_seed.sqlite` — competition, 20 clubs, squads, the 2026-27 snapshot calendar |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `league_rules`, `league_fixture`, `match_event`, `league_table`, `league_player_stat` |
+
+The shipped snapshot is a **reading**, not a finished season: its table is the
+standings at its snapshot date (24 Nov 2026, eleven games in) and its fixtures
+carry the results already played. Real mode imports the pairings and dates and
+clears those results, so a new save still starts at gameweek one. The club set
+follows the real league — see [DR-20261124-05](dr-20261124-05).
 
 A save is created from the seed and never reads it again. Regulations are copied
 into the save at creation, so a later seed refresh or rule change cannot rewrite

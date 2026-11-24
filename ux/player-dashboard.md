@@ -14,7 +14,7 @@
 | Header | Club abbreviation, player name, `CLUB · POSITION · #NUMBER · AGE · NATIONALITY` |
 | Summary | Overall, position, role, height, starting XI or bench |
 | Attributes | Six bars (Pace…Physical) or five keeper bars (Diving…Speed) |
-| Season | Apps, starts, goals, assists, minutes, cards — the 2025-26 snapshot |
+| Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
 | In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded |
 | Club chip | Tap to walk to the club page |

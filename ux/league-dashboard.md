@@ -12,7 +12,7 @@
 | Region | Contents |
 |--------|----------|
 | Top bar | `‹ BACK`, `✕`, snapshot label |
-| Header | `PREMIER LEAGUE · 2025-26`, club count and snapshot date |
+| Header | `PREMIER LEAGUE · 2026-27`, club count and snapshot date |
 | Crumb trail | Earlier pages; each crumb is a tap target |
 | Body (scrolls) | League table (20 rows), top scorers, club index, latest results, in-sim scorers when matches exist |
 | Footer | Input hint left, snapshot date right; scrollbar at the body's right edge |
