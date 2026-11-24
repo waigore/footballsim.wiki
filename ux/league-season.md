@@ -66,14 +66,19 @@ See [UX date display](ux).
 2. **Plan** the matchday: tap a fixture's chip to switch `AUTO`↔`WATCH`; tap a
    watched fixture to open the match viewer. `SUGGEST WATCHES` flags the games
    between clubs in the current top six.
-3. **Continue** settles every `AUTO` fixture, shows the roundup, and moves the
-   clock to the next fixture day. A watched fixture stops the clock until the
-   match is played.
-4. **Browse**: table, calendar, any played fixture as a historical report — and
+3. **Continue** settles every `AUTO` fixture due today and then opens the next
+   **Watch** the day still holds — the caption reads `CONTINUE OPENS THE NEXT
+   WATCH` while one is pending, so the main door never looks idle. When the day
+   has only `AUTO` fixtures left, Continue shows the roundup and moves the clock.
+4. **Leave a watched match** with `MENU` (or the match's own menu door): the hub
+   comes straight back and plays the rest of that match out at its fastest behind
+   the sheet. The caption reads `FINISHING THE WATCHED MATCH` until the result is
+   saved, then today's fixtures and reports carry it like any other watch.
+5. **Browse**: table, calendar, any played fixture as a historical report — and
    any club row (on the hub's table column or the full table) opens that club's
    team page, whose `‹ BACK` / `Esc` / `✕` returns to the season exactly where it
    was left.
-5. **Finish**: the last result opens the podium. `MAIN MENU` ends the session;
+6. **Finish**: the last result opens the podium. `MAIN MENU` ends the session;
    **Load league** reopens the save.
 
 ## Actions
@@ -84,6 +89,7 @@ See [UX date display](ux).
 | Type the save name | Keyboard while the wizard is open | On-screen keyboard |
 | Back / exit | `Esc`, `Backspace`, or the BACK door | Tap BACK |
 | Continue on the hub | `Enter` | Tap CONTINUE |
+| Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
 | Switch the table reading | Click `COMPACT` or `FULL` in the table's bottom bar | Tap the door |
 | Sort the table | Click a column header; click again to reverse | Tap the header |
@@ -98,7 +104,8 @@ See [UX date display](ux).
 | State | Feedback |
 |-------|----------|
 | No saves | The load list says to start a New League |
-| Watched fixture pending | The hub keeps its date; the chip reads `WATCH` |
+| Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the caption reads `CONTINUE OPENS THE NEXT WATCH` |
+| Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
 | Broken save | The load screen reports that the save could not be opened |
 | Season complete | The hub offers `PODIUM`; reopening the save lands there |
 | Report with no goals | The report keeps the score and says "No goals or cards." — no empty `▶` |

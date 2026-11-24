@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261124-06 — Continue opens the pending watch; leaving it early still saves the match
+- **Change:** A Continue settles the day's AUTO fixtures and then opens the next watched fixture; leaving the viewer early plays the rest of that match out on the physics engine at its fastest and saves the result like full time.
+- **Impact:** Season (season clock), UX — League season (flow, actions, states), UX — Match screen (exits); LeagueSeason, MatchEngine, the league watch helper, the league hosts and the menu host.
+- **Record:** [DR-20261124-06](dr-20261124-06)
+
 ## DR-20261124-05 — Premier League snapshot 2026-27: season refresh, promoted clubs, mid-season reading
 - **Change:** The shipped seed is now the real 2026-27 Premier League: promoted Coventry, Hull and Ipswich replace Burnley, West Ham and Wolves (retained players' ratings untouched, the three new squads estimated on the same scale), the table is the snapshot date's standings and the fixtures carry the results already played. Real mode imports those pairings and dates and clears the results; `db_version` 1 → 2 flushes the cache and the in-sim ledger; the physics census rating-gap anchor moves to MCI v IPS.
 - **Impact:** Season, Data, Poisson outcome model, UX — league / player dashboards, DR-20261123-01; `data/pl_snapshot.json` + `pl_seed.sqlite`, `tools/pl_snapshot.py` (a 404 statistics resource is an empty line), managers, census anchors and suites, seed tests.

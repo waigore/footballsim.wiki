@@ -4,7 +4,7 @@
 |-------|-------|
 | **Purpose** | Watch a full 90-minute match as a broadcast viewer |
 | **Entry** | Main menu → **Start Sim** → fixture picker → **KICK OFF** |
-| **Exits** | `M`/`MENU` → main menu (match paused); `T`/`Change teams` → picker; `R` restart; `Esc` → quit confirm |
+| **Exits** | `M`/`MENU` → main menu (match paused); during a season fixture it hands the season back instead and the rest of the match finishes at its fastest and is saved; `T`/`Change teams` → picker; `R` restart; `Esc` → quit confirm |
 | **Rules** | [Simulation rules](simulation-rules) · [laws/officiating](laws/officiating) |
 
 ## Regions

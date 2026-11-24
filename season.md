@@ -25,12 +25,17 @@ a season in progress. Single-match mode keeps using the cached seed.
 
 ## Season clock
 
-- A Continue plays the fixtures due on the current date, then moves the clock.
+- A Continue plays the fixtures due on the current date. If that date still
+  holds a **Watch**, Continue then hands the viewer the next one; once no watch
+  is left the clock moves on.
 - **Fixture days** (default): the clock jumps to the next date that has pending
   fixtures. **Every day**: it walks one calendar day at a time, and matches are
   played as their date arrives.
 - A fixture marked **Watch** holds the clock on its date until the match engine
   returns a result; it cannot be skipped or double-counted.
+- Leaving a watched match before full time does not cancel it: the engine plays
+  the rest out at its fastest and the result is saved as if full time had been
+  reached. Until it lands, the hub says it is finishing the match.
 - The season ends when no fixture is pending: the clock stops on the podium.
 
 ## Fixtures
