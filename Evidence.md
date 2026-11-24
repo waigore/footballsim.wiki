@@ -4,6 +4,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #81 Non-match UI type legibility (container) | ready for review (merged #86, #87, #88) | [evidence/issue-81](evidence/issue-81) |
+| #82 Tighten REQ-P1-07 / RUB-P1-07 for non-match type + viewport scale | ready for review (merged #88) | [evidence/issue-82](evidence/issue-82) |
+| #83 Wiki Design Record: non-match type legibility | ready for review (DR-20261124-03) | [evidence/issue-83](evidence/issue-83) |
+| #84 UX playtest agent: flag undersized / non-scaling non-match type | ready for review (merged #87) | [evidence/issue-84](evidence/issue-84) |
 | #80 League table club rows open the main menu instead of the team page | ready for review (merged #85) | [evidence/issue-80](evidence/issue-80) |
 | #71 League table hides # and club on Android (columns collide) | ready for review (merged #78) | [evidence/issue-71](evidence/issue-71) |
 | #69 League surfaces do not scroll when content overflows (Android) | ready for review (merged #76, #77) | [evidence/issue-69](evidence/issue-69) |

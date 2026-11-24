@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261124-03 — Non-match type legibility: comfort and viewport scale
+- **Change:** Every screen outside the match reads at a comfortable size and its type and chrome grow with the window; the broadcast HUD keeps its own sizing and is out of scope for this principle.
+- **Impact:** ux page (reading size), REQ-P1-07 / RUB-P1-07 in `docs/`, the menu/league/encyclopedia hosts and a shared chrome density module, UX playtest checklist.
+- **Record:** [DR-20261124-03](dr-20261124-03)
+
 ## DR-20261124-02 — Poisson-agreement gate: sampling allowance, sharded census, 120 s budget
 - **Change:** The physics↔Poisson gate now compares dispersion against the 10% target **plus** the two-sided 95% sampling allowance at its grid's n, runs as 8 shard jobs whose rows one assert pools, and budgets 120 s per full match (measured 40–80 s on the runners).
 - **Impact:** poisson-model page (gate, power and agreement table), Design Changelog, `playtests/census`, `.github/workflows/census.yml`, tier-2 workflow, `docs/testing.md`, census statistics suite.

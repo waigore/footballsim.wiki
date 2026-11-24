@@ -47,6 +47,21 @@ showing. Forward navigation is a stack with a clickable crumb trail; `BACK`,
 page returns to the caller. Every row and chip is a tap target — nothing on the
 critical path needs hover.
 
+## Reading size
+
+Every screen **outside the match** is one reading surface: the main menu,
+settings, quit confirm, league hub, table, fixtures/calendar, match report,
+full-time summary, encyclopedia and fixture picker.
+
+- Type and chrome stay comfortable to read at a normal desktop distance. No
+  caption, key hint or secondary line is a hairline.
+- They grow with the window. A larger window enlarges them; a window with fewer
+  density points than the reference never shrinks them below the reading base.
+- The broadcast HUD keeps its own sizing and is **not** part of this principle.
+
+Evaluation bar: `RUB-P1-07` in the repository rubric. Established by
+[DR-20261124-03](dr-20261124-03).
+
 ## Scroll contract
 
 A screen whose laid-out content is taller than the viewport **must** scroll. The
