@@ -1,0 +1,94 @@
+# Season (god-mode league)
+
+The whole-league game mode: a named save runs one Premier League season day by
+day. The player is god-like — no club to manage, no transfers, no finances. This
+page is the mechanics source of truth; the screens live in
+[UX — League season](ux/league-season) and the data model in
+[DR-20261124-01](dr-20261124-01).
+
+## Save vs game data
+
+| Owner | Holds |
+|-------|-------|
+| Shipped game | `data/pl_seed.sqlite` — competition, 20 clubs, squads, the 2025-26 snapshot calendar |
+| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `league_rules`, `league_fixture`, `match_event`, `league_table`, `league_player_stat` |
+
+A save is created from the seed and never reads it again. Regulations are copied
+into the save at creation, so a later seed refresh or rule change cannot rewrite
+a season in progress. Single-match mode keeps using the cached seed.
+
+## Season clock
+
+- A Continue plays the fixtures due on the current date, then moves the clock.
+- **Fixture days** (default): the clock jumps to the next date that has pending
+  fixtures. **Every day**: it walks one calendar day at a time, and matches are
+  played as their date arrives.
+- A fixture marked **Watch** holds the clock on its date until the match engine
+  returns a result; it cannot be skipped or double-counted.
+- The season ends when no fixture is pending: the clock stops on the podium.
+
+## Fixtures
+
+| Mode | Build |
+|------|-------|
+| Real | The snapshot's pairings and dates are imported, results cleared. Gameweeks are rebuilt from the pairings (circle-method decomposition), so each holds ten games with real dates. |
+| Generated | A double round robin (each club home and away against every other) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. |
+
+Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
+
+## Standings
+
+| Rule | Value (v1 template, in `league_rules`) |
+|------|----------------------------------------|
+| Points | win 3, draw 1 |
+| Tiebreakers | points, then goal difference, then goals scored, then club name |
+| Europe | UCL places 1–4, UEL 5th, UECL 6th |
+| Relegation | 18th–20th |
+
+Cups are out of scope in v1, so the European cut is a place count, not a
+qualification path. The table is recomputed from played fixtures on load and
+moved incrementally by each result.
+
+## Lineups
+
+Every club fields the strongest eligible player in each slot of its preferred
+formation: the exact role first, then another role on the same line, then the
+best remaining player (a keeper only keeps). The chosen eleven is written into
+the save's own player rows, so the Poisson path and the match engine field the
+same side all season.
+
+## Outcomes
+
+| Path | Who decides the score |
+|------|-----------------------|
+| Auto | [Dixon–Coles Poisson model](poisson-model), seeded from the save seed and the fixture id |
+| Watch | The full [match engine](match), started from the same save |
+
+Both write the same ledger rows, so either way a fixture becomes a historical
+report. Watched matches keep the engine's own goals, cards and player lines.
+
+## Synthetic reports (auto path)
+
+The scoreline is turned into scorers, assists and cards with documented position
+priors, then weighted by the ability the role uses (finishing, passing, the
+defensive side). The full tables are in [DR-20261124-01](dr-20261124-01); the
+shape is:
+
+- goals: ST ~44%, wingers 15% each, CAM 11%, pivots 7%, full-backs 3%, centre-backs 1%
+- assists: 62% of goals carry one, favouring wide and creative roles
+- cards: ~1.8 yellows per side, 4% chance of a red, favouring pivots and the back line
+
+Every draw is seeded per fixture, so replaying a save reproduces the same report.
+
+## End of season
+
+The podium shows champion, runner-up, the European places and the relegated
+clubs, all read from the save's `league_rules`, plus the season top scorer.
+There is no new season in v1: the player returns to the main menu and starts a
+fresh save (or reloads an older one).
+
+## Out of scope (v1)
+
+Club-manager career, cups, other leagues, transfers, finances, training, live
+data, mid-season seed refreshes of an existing save, and a second season inside
+one save.

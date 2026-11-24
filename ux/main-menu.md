@@ -2,9 +2,9 @@
 
 | Field | Value |
 |-------|-------|
-| **Purpose** | Cold-start entry: start a match, open settings, or quit |
+| **Purpose** | Cold-start entry: start a match, run or load a league season, open settings, or quit |
 | **Entry** | App launch (no fixture arguments) |
-| **Exits** | **Start Sim** → fixture picker; **Resume match** → the paused match; **Settings** → settings; **Quit** → quit confirm |
+| **Exits** | **Start Sim** → fixture picker; **Resume match** → the paused match; **New League** → setup wizard; **Load League** → save list; **Settings** → settings; **Quit** → quit confirm |
 | **Rules** | None — presentation and navigation only |
 
 ## Regions
@@ -14,7 +14,7 @@
 | Backdrop | Five generic football stills (stadium, duel, keeper, trophy, celebration) cycling with a slow Ken Burns drift and a crossfade; no real likenesses or licensed marks |
 | Left scrim | Soft gradient so the wordmark and doors always sit on dark pixels |
 | Wordmark | **FOOTBALL SIM** (SIM in broadcast gold) with the tagline `PREMIER LEAGUE MATCH SIMULATOR` |
-| Doors | `START SIM` (primary, gold), `RESUME MATCH` (only while a match waits), `SETTINGS`, `QUIT` |
+| Doors | `START SIM` (primary, gold), `RESUME MATCH` (only while a match waits), `NEW LEAGUE`, `LOAD LEAGUE`, `SETTINGS`, `QUIT` |
 | Footer | Desktop: key hints and the current menu-music level. Touch: `TAP A DOOR TO BEGIN` |
 
 ## Actions
@@ -23,6 +23,8 @@
 |--------|---------|-------|
 | Start Sim | Click, or `Enter` | Tap |
 | Resume match | Click | Tap |
+| New League | Click, or `N` | Tap |
+| Load League | Click, or `L` | Tap |
 | Settings | Click, or `S` | Tap |
 | Quit | Click, or `Esc` (raises the confirm) | Tap |
 
@@ -31,6 +33,7 @@
 | State | Feedback |
 |-------|----------|
 | Cold start | Menu over the still track; the match behind is paused and its HUD hidden |
+| Six doors | A waiting match adds `RESUME MATCH`; the column tightens its gaps so every door stays on a phone screen |
 | Match waiting | `RESUME MATCH` appears between Start Sim and Settings |
 | Quit confirm | Modal over the menu: `QUIT FOOTBALL SIM?` with a red **QUIT** and a **CANCEL** |
 

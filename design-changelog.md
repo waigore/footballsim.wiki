@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261124-01 — God-mode season saves, calendar and outcome priors
+- **Change:** A named SQLite save now runs one Premier League season: its own copied regulations, real or generated fixtures, a Continue clock with Dixon–Coles auto-sim or a watched match, synthetic scorers and cards from position priors, the strongest XI for every club, and a podium that reads the saved places.
+- **Impact:** Season (new), UX — League season (new), UX + Main menu doors, Simulation rules index; league saves, calendar, season clock, match events, strongest XI and league screens.
+- **Record:** [DR-20261124-01](dr-20261124-01)
+
 ## DR-20261123-02 — Physics↔Poisson variance agreement gate
 - **Change:** A tier-2 census now hard-gates physics-engine goal variance (≤10% relative to the Poisson λ on the MCI v BUR and MCI v MCI anchors, fixed seed grids) and per-match wall clock (≤60 s); the wiki agreement table is refreshed with current numbers and the variance calibration is tracked in issue #33.
 - **Impact:** poisson-model page (gate + agreement table), tier-2 workflow, playtests/census suites, impact map, engine per-tick performance pass, testing docs.

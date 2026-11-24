@@ -17,6 +17,7 @@ Established by [DR-20261122-01](dr-20261122-01).
 | League dashboard | [ux/league-dashboard](ux/league-dashboard) | Table, leaders, clubs, results |
 | Team dashboard | [ux/team-dashboard](ux/team-dashboard) | One club: season, tactics, squad, results, sim record |
 | Player dashboard | [ux/player-dashboard](ux/player-dashboard) | One player: attributes, season, career, sim line |
+| League season | [ux/league-season](ux/league-season) | New/Load League, hub planner, table, calendar, reports, podium |
 
 _(add `ux/<screen>` and link here)_
 
@@ -30,6 +31,7 @@ _(none yet — add `ux/flows/<name>` and link here)_
 | Back out | this page | match → `M`/`MENU` → menu; `Esc` → quit confirm |
 | Music level | [ux/settings](ux/settings) | menu → settings → back |
 | Browse the encyclopedia | this page | picker or match → league / club / player → back stack |
+| Play a league season | [ux/league-season](ux/league-season) | menu → New League → wizard → hub → Continue/report → podium |
 
 **Cold-start flow.** Launch opens the [main menu](ux/main-menu), not the fixture
 picker. **Start Sim** opens the picker; its **Back** returns to the menu, and
