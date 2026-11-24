@@ -22,7 +22,7 @@
 
 - Squad row → player page; result row → the opponent's page.
 - Crumb trail shows the path taken (e.g. `LEAGUE › MUN`).
-- Scroll: wheel, touch drag, `W`/`S`, arrows.
+- Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
 ## States
 

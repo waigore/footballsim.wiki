@@ -22,7 +22,7 @@
 ## Actions
 
 - The club chip is the only link out of the page besides back.
-- Scroll: wheel, touch drag, `W`/`S`, arrows.
+- Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
 ## States
 

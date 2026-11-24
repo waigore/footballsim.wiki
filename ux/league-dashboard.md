@@ -20,7 +20,7 @@
 ## Actions
 
 - Tap a table row, club chip, scorer or result → that club's or player's page.
-- Wheel / touch drag / `W`–`S` / arrows scroll; the list is never paginated.
+- Wheel / trackpad pan / drag / `W`–`S` / arrows / `PgUp`–`PgDn` / `Home`–`End` scroll; the list is never paginated.
 - No hover-only control: every row and crumb is a tap, the footer prints the
   keys, and the body scrolls on touch.
 

@@ -22,5 +22,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #30 Snapshot update skill | ready for review | [evidence/issue-30](evidence/issue-30) |
 | #36 Main menu, settings, BGM, restyle, rename (container) | ready for review | [evidence/issue-36](evidence/issue-36) |
 | #46 Headless e2e smoke | ready for review | [evidence/issue-46](evidence/issue-46) |
+| #55 Wiki team page does not scroll (squad unreachable) | resolved (merged #56) | [evidence/issue-55](evidence/issue-55) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
