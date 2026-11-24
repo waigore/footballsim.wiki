@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261125-04](dr-20261125-04) | The whistle card is a summary, not just a score | accepted | presentation |
 | [DR-20261125-03](dr-20261125-03) | The whistle keeps its card and the hub keeps the day | accepted | god-mode-season |
 | [DR-20261125-02](dr-20261125-02) | The broadcast momentum meter | accepted | presentation |
 | [DR-20261125-01](dr-20261125-01) | Match readings: the frame, interceptions, momentum, stored rating | accepted | match-laws |

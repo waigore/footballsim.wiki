@@ -59,6 +59,34 @@ The commentary ticker **never** covers a control:
 
 Anything else anchored to the bottom (the "simulating · next chance" chip, the intro card) sits above the ticker, never over it.
 
+## The whistle card
+
+Half time and full time are one card — the **whistle card** — centred over the
+pitch ([DR-20261125-04](dr-20261125-04)). It reads the score, and the goals that
+made it.
+
+| Part | Contents |
+|------|----------|
+| Title | `HALF TIME` or `FULL TIME` |
+| Score | `2 – 1` |
+| Clubs | `MCI · IPS` on desktop metrics |
+| Goal rows | One row per goal, with the minute and the scorer; own goals are marked `(OG)` |
+| Hint | `SECOND HALF STARTS SHORTLY`, `PRESS R TO PLAY AGAIN`, or the season's `PRESS SPACE TO RETURN TO THE SEASON` |
+
+- **Desktop** lists the goals in two columns: the home side left, the visitors
+  right, one goal per line (`44' FODEN`), up to eight rows.
+- **Phone** metrics list two short entries per row, each carrying its club
+  (`MCI 44' FODEN · IPS 61' SOARES`), up to four rows — there is no column to
+  imply the side on a narrow card.
+- The card grows by the rows it lists and is **capped** between the scoreboard
+  and the commentary ticker: it never covers either, and a side with more goals
+  than the band holds ends its last row with `+n` rather than dropping them.
+- With nothing to list — a 0-0, or a band too short for a row — it is the plain
+  result card. On the narrowest landscape handset the card squeezes into the band
+  it has, keeping the title and the score and dropping the goal rows and the hint.
+- A watched league fixture keeps this card until the player dismisses it
+  ([DR-20261125-03](dr-20261125-03)), so the summary is read, not glimpsed.
+
 ## States
 
 | State | Feedback |
@@ -67,7 +95,7 @@ Anything else anchored to the bottom (the "simulating · next chance" chip, the 
 | Highlights · live / replay | status line; replay banner; ticker gains `◀` |
 | Paused | `PAUSED` banner and status |
 | Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
-| Half / full time | centred result card; `R` replays |
+| Half / full time | centred whistle card: score, the goals that made it, and the hint; `R` replays |
 | League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger ([DR-20261125-03](dr-20261125-03)) |
 | Manager acts | commentary line, log entry and the dismissible manager card |
 

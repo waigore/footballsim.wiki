@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-04 — The whistle card is a summary, not just a score
+- **Change:** The half/full-time card now lists the goals that made the score: the engine writes a `goal_sheet` (side, minute, scorer, own goal) where a goal is scored and carries it through the match snapshot, and the card grows by the rows it can list — two columns on desktop, two club-prefixed entries per row on a phone, `+n` when the score has more goals than the band holds.
+- **Impact:** UX — Match screen (the whistle card), Match (the `goal_sheet` reading); `match_engine_rules.gd`, `match_engine_clock.gd`, `hud_layout.gd` (`break_metrics`), `hud_banners_band.gd`, `tools/e2e_smoke.gd`, engine-rules/layout/chrome suites.
+- **Record:** [DR-20261125-04](dr-20261125-04)
+
 ## DR-20261125-03 — The whistle keeps its card and the hub keeps the day
 - **Change:** A watched fixture's full time keeps the broadcast's FULL TIME card until the player dismisses it, then the hub opens on that same day with every row reading `FT` and its score; the next Continue moves the clock on.
 - **Impact:** Season (season clock), UX — League season (hub row, flow, actions, states), UX — Match screen (full-time state); issue #124.
