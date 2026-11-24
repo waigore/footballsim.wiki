@@ -1,7 +1,7 @@
 # Evidence — issue #71
 
 - Issue: https://github.com/waigore/footballsim/issues/71
-- PR: [pull/78](https://github.com/waigore/footballsim/pull/78)
+- PR: [pull/78](https://github.com/waigore/footballsim/pull/78) (merged 2026-11-24, squash `bedf1b1`)
 - Platform(s) exercised: Linux x86_64 under Xvfb (Mesa llvmpipe) at
   2400×1080 and 1080×2400, forced to the handheld overlay scale
   (`--ui-scale=2.29` → 873×393 and 699×1553 design space) and at 1600×900
