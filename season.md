@@ -23,6 +23,13 @@ A save is created from the seed and never reads it again. Regulations are copied
 into the save at creation, so a later seed refresh or rule change cannot rewrite
 a season in progress. Single-match mode keeps using the cached seed.
 
+Play writes every result to the open save as it happens, so the file *is* the
+state: there is no pending buffer to lose. **Quick Save** stamps the save and
+confirms the file is writable; **Save As** writes a copy under another name and
+leaves play on the season's own file; **Load** closes the open save (returning the
+connection to the cached seed) and every reading held in memory is cleared before
+the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
+
 ## Season clock
 
 - A Continue plays the fixtures due on the current date. If that date still

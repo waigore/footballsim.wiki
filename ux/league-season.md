@@ -4,7 +4,7 @@
 |-------|-------|
 | **Purpose** | Run a god-mode Premier League season: set it up, plan each matchday, watch what you choose, browse the season, finish on the podium |
 | **Entry** | Main menu → **NEW LEAGUE** or **LOAD LEAGUE** |
-| **Exits** | `MENU` / `Esc` → main menu; BACK from the first page → main menu |
+| **Exits** | `SYSTEM` → `MAIN MENU` (or `QUIT`) / `Esc` → main menu; BACK from the first page → main menu |
 | **Rules** | [Season](season) |
 
 ## Screens
@@ -13,11 +13,12 @@
 |--------|----------|
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
-| Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `CONTINUE`, `TABLE`, `CALENDAR`, `MENU` |
+| Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `CONTINUE`, `TABLE`, `CALENDAR`, `SYSTEM` |
 | Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` |
 | Roundup | Every result from the matchday just played, with scorers; tap a row for the report |
 | Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip; a goal with no stored clip shows the text only. An empty report says "No goals or cards." |
+| System | The season's own save and exit actions: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` |
 | Podium | Champion, runner-up, European places, relegated clubs, top scorer, `TABLE`, `MAIN MENU` |
 
 ## Table readings
@@ -78,7 +79,11 @@ See [UX date display](ux).
    any club row (on the hub's table column or the full table) opens that club's
    team page, whose `‹ BACK` / `Esc` / `✕` returns to the season exactly where it
    was left.
-6. **Finish**: the last result opens the podium. `MAIN MENU` ends the session;
+6. **System** (`SYSTEM` on the hub): `QUICK SAVE` stamps the save in place,
+   `SAVE AS` writes a named copy and leaves the season on its own file, `LOAD`
+   swaps saves (the old one unloads first), `MAIN MENU` leaves the season and
+   `QUIT` opens the shell's quit confirm.
+7. **Finish**: the last result opens the podium. `MAIN MENU` ends the session;
    **Load league** reopens the save.
 
 ## Actions
@@ -95,6 +100,7 @@ See [UX date display](ux).
 | Sort the table | Click a column header; click again to reverse | Tap the header |
 | Watch a goal | Click the `▶ PLAY` chip beside it, or press `1`–`9` for that goal | Tap the chip |
 | Leave a goal clip | `S` skips it, or it ends by itself → the report, where it was left | Tap skip, or wait |
+| Save or swap a save | Click `SYSTEM` on the hub, then a row | Tap `SYSTEM`, then the row |
 | Leave the team page | `‹ BACK`, `Esc`, `Backspace` or `✕` → the season, where it was left | Tap BACK or ✕ |
 | Scroll a sheet | Wheel, trackpad pan, drag, `↑`/`↓`, `Page Up/Down`, `Home/End` | Drag a finger |
 | Pan a wide table sideways | Drag, or a trackpad pan | Drag a finger |
@@ -107,6 +113,8 @@ See [UX date display](ux).
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the caption reads `CONTINUE OPENS THE NEXT WATCH` |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
 | Broken save | The load screen reports that the save could not be opened |
+| Save written | The System sheet paints `SAVED <time>` or `SAVED AS <name>`, without a modal |
+| Save refused | The System sheet says the save could not be written, or asks for a name |
 | Season complete | The hub offers `PODIUM`; reopening the save lands there |
 | Report with no goals | The report keeps the score and says "No goals or cards." — no empty `▶` |
 | Goal clip playing | The pitch returns with a `◀ REPLAY` banner and the clip's own commentary in the ticker |

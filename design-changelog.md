@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261124-07 — System sheet: Quick Save, Save As, Load that unloads, Main Menu, Quit
+- **Change:** The hub's `MENU` door becomes `SYSTEM` and opens a sheet: Quick Save stamps the live save, Save As writes a named copy and leaves play on the original file, Load swaps saves after fully unloading the season in memory, Main Menu leaves and Quit raises the shell's confirm.
+- **Impact:** UX — League season (doors, flow, states), Season saves; `scripts/ui/league_system*.gd`, `league_view.gd`, `scripts/data/league_save.gd` (`touch`, `write_copy`), the league screens, impact map, `tests/test_league_system.gd` and save tests.
+- **Record:** [DR-20261124-07](dr-20261124-07)
+
 ## DR-20261124-06 — Continue opens the pending watch; leaving it early still saves the match
 - **Change:** A Continue settles the day's AUTO fixtures and then opens the next watched fixture; leaving the viewer early plays the rest of that match out on the physics engine at its fastest and saves the result like full time.
 - **Impact:** Season (season clock), UX — League season (flow, actions, states), UX — Match screen (exits); LeagueSeason, MatchEngine, the league watch helper, the league hosts and the menu host.

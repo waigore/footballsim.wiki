@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261124-07](dr-20261124-07) | System sheet: Quick Save, Save As, Load that unloads, Main Menu, Quit | accepted | god-mode-season |
 | [DR-20261124-06](dr-20261124-06) | Continue opens the pending watch; leaving it early still saves the match | accepted | god-mode-season |
 | [DR-20261124-05](dr-20261124-05) | Premier League snapshot 2026-27: season refresh, promoted clubs, mid-season reading | accepted (extends DR-20261123-01) | data-and-browsing |
 | [DR-20261124-04](dr-20261124-04) | Per-goal report highlights: a playback pack in the save | accepted | god-mode-season |

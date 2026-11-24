@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #109 System dialog: Quick Save, Save, Load unload, Main Menu, Quit | PR #119 open | [evidence/issue-109](evidence/issue-109) |
 | #102 Compact league tables show the whole overall record | fix merged (PR #114); awaiting review | [evidence/issue-102](evidence/issue-102) |
 | #100 Continue does not start watched fixtures from today's list | fix merged (PR #115); awaiting review | [evidence/issue-100](evidence/issue-100) |
 | #99 One date form (`D/MMM/YYYY`) with the weekday on hover | fix merged (PR #101, #112); awaiting review | [evidence/issue-99](issue-99) |
