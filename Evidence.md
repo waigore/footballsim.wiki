@@ -12,6 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #104 Teams of Interest: a followed club's games stay on Watch | fix open (PR #142) | [evidence/issue-104](evidence/issue-104) |
 | #124 Watched fixture never shows its result; hub row still says WATCH | fix open | [evidence/issue-124](evidence/issue-124) |
 | #109 System dialog: Quick Save, Save, Load unload, Main Menu, Quit | PR #119 open | [evidence/issue-109](evidence/issue-109) |
 | #102 Compact league tables show the whole overall record | fix merged (PR #114); awaiting review | [evidence/issue-102](evidence/issue-102) |
