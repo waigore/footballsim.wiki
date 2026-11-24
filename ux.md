@@ -54,7 +54,9 @@ settings, quit confirm, league hub, table, fixtures/calendar, match report,
 full-time summary, encyclopedia and fixture picker.
 
 - Type and chrome stay comfortable to read at a normal desktop distance. No
-  caption, key hint or secondary line is a hairline.
+  caption, key hint or secondary line is a hairline: ten design units is the
+  floor, and the shared paint primitives lift anything smaller to it
+  ([DR-20261125-05](dr-20261125-05)).
 - They grow with the window. A larger window enlarges them; a window with fewer
   density points than the reference never shrinks them below the reading base.
 - The broadcast HUD keeps its own sizing and is **not** part of this principle.

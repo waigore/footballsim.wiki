@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-05 — The non-match caption floor is ten design units
+- **Change:** Non-match type has a floor of ten design units, named by the reading scale and lifted inside the paint primitives (`UiChrome`, `WikiChrome`/the encyclopedia body, the fixture picker, the date strips), so no sheet can paint a hairline by asking for one; every authored size below it was raised to it (calendar counter was 7, hub hint 8, chips and hints 9). The broadcast HUD keeps its own sizing.
+- **Impact:** UX (Reading size); `chrome_density.gd`, `ui_chrome.gd`, `wiki_*.gd`, `date_hints.gd`, `team_select.gd`, `league_book.gd`/`league_sheet.gd`/`league_system.gd`, chrome-density and league-sheet suites; issue #126.
+- **Record:** [DR-20261125-05](dr-20261125-05)
+
 ## DR-20261125-04 — The whistle card is a summary, not just a score
 - **Change:** The half/full-time card now lists the goals that made the score: the engine writes a `goal_sheet` (side, minute, scorer, own goal) where a goal is scored and carries it through the match snapshot, and the card grows by the rows it can list — two columns on desktop, two club-prefixed entries per row on a phone, `+n` when the score has more goals than the band holds.
 - **Impact:** UX — Match screen (the whistle card), Match (the `goal_sheet` reading); `match_engine_rules.gd`, `match_engine_clock.gd`, `hud_layout.gd` (`break_metrics`), `hud_banners_band.gd`, `tools/e2e_smoke.gd`, engine-rules/layout/chrome suites.
