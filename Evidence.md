@@ -4,7 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #69 League surfaces do not scroll when content overflows (Android) | in progress (PR #76) | [evidence/issue-69](evidence/issue-69) |
+| #69 League surfaces do not scroll when content overflows (Android) | ready for review (merged #76, #77) | [evidence/issue-69](evidence/issue-69) |
 | #58 God-mode PL league season sim (container) | ready for review (merged #65, #66) | [evidence/issue-58](evidence/issue-58) |
 | #59 League save schema, game-vs-save split, rules | ready for review (merged #65, #66) | [evidence/issue-59](evidence/issue-59) |
 | #60 Fixture calendar: real import and generator | ready for review (merged #65, #66) | [evidence/issue-60](evidence/issue-60) |

@@ -1,7 +1,8 @@
 # Evidence — issue #69
 
 - Issue: https://github.com/waigore/footballsim/issues/69
-- PR: [pull/76](https://github.com/waigore/footballsim/pull/76) (squash auto-merge armed)
+- PRs: [pull/76](https://github.com/waigore/footballsim/pull/76) (merged 2026-11-24, squash `09eb843`);
+  [pull/77](https://github.com/waigore/footballsim/pull/77) (merged 2026-11-24, squash `0a8758e`)
 - Platform(s) exercised: Linux x86_64 at 1600×900 under Xvfb (Mesa llvmpipe),
   driven as a phone (`--ui-scale=2.2` → 727×409 design space); headless suites
 
@@ -46,6 +47,10 @@ the club row it started on.
 The AUTO/WATCH hint now rides the "today's fixtures" caption instead of printing
 through the first fixture row, and the list scrolls when a day has more fixtures
 than the phone shows.
+
+The calendar's month label and `<`/`>` chips moved onto the header line so they
+no longer paint through the weekday initials on a phone (follow-up PR #77);
+the grid still scrolls in the same body.
 
 ### Log from the capture run
 
