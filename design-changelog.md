@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-01 — Match readings: the frame, interceptions, momentum, stored rating
+- **Change:** A shot that beats the keeper off a post or the bar now happens (woodwork, rebound, still live); interceptions, per-side momentum and a stored player rating are written into the match summary instead of being declared stubs; `xt_gain` is withdrawn.
+- **Impact:** Match (outputs), Open play (frame, interceptions, momentum, rating); engine rules/actions/clock/presentation, HUD player card.
+- **Record:** [DR-20261125-01](dr-20261125-01)
+
 ## DR-20261124-08 — Finishing calibration: the ratings price the chance
 - **Change:** A shot's quality now reads the two squads' ratings (the model's own exponent terms) and the venue, and one chance carries one dice — a converted chance cannot be blocked, saved or headed away, while a priced-out chance is stopped at the line; even-strength goals moved from +30% onto the model's λ.
 - **Impact:** poisson-model (calibration + agreement table), Design Changelog; match engine core/actions/play/rules, a new duels layer, `poisson_model.gd` exponent terms, finishing and Poisson suites.

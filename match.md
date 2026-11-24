@@ -72,12 +72,14 @@ Each side is managed by its real named manager ([AI](ai), [Match AI](match-ai)) 
 | Output | Notes |
 |--------|-------|
 | Score | `score[0/1]` |
-| Events | Typed log + `event_fired` (goal, shot, save, foul, card, restarts, `tactics`, `substitution`, …) |
-| Team stats | Possession time, shots, OT, goals, xG, passes, tackles, fouls, corners, offsides, saves, cards, big chances, … |
-| Player stats | Passes/shots/goals/assists/tackles/fouls/saves/touches/distance/involvements |
-| Summary / snapshots | `summary()`, `to_dict`/`from_dict` |
+| Events | Typed log + `event_fired` (goal, shot, save, block, **woodwork**, foul, card, restarts, `tactics`, `substitution`, …) |
+| Team stats | Possession time, shots, OT, goals, xG, passes, tackles, **interceptions**, fouls, corners, offsides, saves, cards, big chances, **woodwork**, … |
+| Player stats | Passes/shots/goals/assists/tackles/**interceptions**/fouls/saves/touches/distance/involvements, **rating** |
+| Summary / snapshots | `summary()` (score, half, clock, possession, stats, **momentum**), `to_dict`/`from_dict` |
 
-**Schema stubs (not updated today):** `momentum`; `xt_gain`; `woodwork`; player `interceptions`; stored `rating` (HUD recomputes).
+Every reading above is written by the engine; `xt_gain` is withdrawn because no
+rule defined a threat surface for it. What each reading means and the numbers
+behind it: [DR-20261125-01](dr-20261125-01).
 
 ## Pitch constants
 

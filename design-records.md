@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261125-01](dr-20261125-01) | Match readings: the frame, interceptions, momentum, stored rating | accepted | match-laws |
 | [DR-20261124-08](dr-20261124-08) | Finishing calibration: the ratings price the chance | accepted | match-outcomes |
 | [DR-20261124-07](dr-20261124-07) | System sheet: Quick Save, Save As, Load that unloads, Main Menu, Quit | accepted | god-mode-season |
 | [DR-20261124-06](dr-20261124-06) | Continue opens the pending watch; leaving it early still saves the match | accepted | god-mode-season |

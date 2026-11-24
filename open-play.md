@@ -47,6 +47,34 @@ Sent-off players are removed from play. No separate referee agent — outcomes a
 
 Flagged at the **pass** (attacking x past ball + second-last defender + halfway). AI skips many offside targets; better PAS skips more often. Flagged receiver → free kick to defence.
 
+## The frame
+
+The goal mouth is a plane, and the frame around it is real geometry
+([DR-20261125-01](dr-20261125-01)):
+
+| Crossing point | Result |
+|----------------|--------|
+| Inside the posts, under the bar | Goal (the keeper may still keep it out at the line) |
+| Within `0.17 m` of a post, or the same band over the bar | **Woodwork**: credited to the shooting side, ball rebounds into play, no restart |
+| Anything else over the line | Corner or goal kick, by last touch |
+
+A chance the finishing roll priced as a goal is never denied by the frame. The
+chances the roll prices out are struck either at the keeper or — about one in
+five — at the frame: no swerve, 7 cm outside a post or just over the bar, with
+the keeper as the backstop. The crossing point is read back from the tick that
+carried the ball past the plane, so a post is where the shot actually went.
+
+## Interceptions and momentum
+
+- **Interception**: an opponent takes a loose ball that the other side kicked,
+  that nobody has touched since, still travelling (≥ 6 m/s), within 3 s of the
+  pass, and not a shot. Credited to the player and the side.
+- **Momentum**: a decaying sum of what each side produced (goals, shots,
+  saves/blocks credited to the attacker, corners, crosses), halving every 90 s
+  of play. Read per side in `0..1` on `summary()`; it changes no decision.
+- **Rating**: one formula (`PLSimStats.rating()`), written into every player
+  line at full time, printed by the card and persisted by the ledger.
+
 ## Goalkeeping
 
 Claim / parry / distribute in interactions; dive reaction delayed by GK attrs. Goal-line save chance from reach, handling, ball speed. GK distribution prefers short when style `possession > 0.58`.
@@ -55,7 +83,12 @@ Claim / parry / distribute in interactions; dive reaction delayed by GK attrs. G
 
 `xg = clamp(exp(-0.125*d) * (0.22 + ang*0.55) * aim_penalty, 0.008, 0.86)`.
 
-Big chance if xG > 0.28. Non-penalty “smother”: if on target and `rand > p_goal` with `p_goal = clamp(0.015 + xg*0.16, 0.012, 0.18)` and another roll `< 0.87`, aim redirects toward the GK (save still resolved in flight/interactions).
+Big chance if xG > 0.28. A shot converts with `p = xG` (positional xG ×
+`XG_SCALE` × the side's share of the model's rating gradient × a venue premium),
+so a match's goals track its expected goals ([DR-20261122-04](dr-20261122-04),
+[DR-20261125-01](dr-20261125-01)). A chance that does not convert is aimed at
+the keeper (or, one in five, at the frame) so the keeper's save is honest and no
+second roll can let a priced-out goal through.
 
 Penalty conversion bias ≈ `0.76 + sho*0.0018`.
 
