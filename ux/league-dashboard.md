@@ -15,6 +15,7 @@
 | Header | `PREMIER LEAGUE · 2026-27`, club count and snapshot date |
 | Crumb trail | Earlier pages; each crumb is a tap target |
 | Body (scrolls) | League table (20 rows), top scorers, club index, latest results, in-sim scorers when matches exist |
+| Season readings | While a save is open the table, the results (`LATEST RESULTS · SEASON`) and the in-sim scorer chart are the season's own; the real-world top scorers keep `· SNAPSHOT` |
 | Footer | Input hint left, snapshot date right; scrollbar at the body's right edge |
 
 ## Actions
@@ -30,6 +31,7 @@
 |-------|----------|
 | Empty cache | The sheet refuses to open a page it cannot build; the picker still lists clubs |
 | No in-sim matches | The in-sim section is absent (not an empty table) |
+| No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` instead of an empty table |
 | Scrollable | Thin scrollbar appears only when content exceeds the body |
 
 ## Platform notes

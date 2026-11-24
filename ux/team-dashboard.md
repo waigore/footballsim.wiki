@@ -12,11 +12,11 @@
 | Region | Contents |
 |--------|----------|
 | Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager |
-| Season block | Position, points, played, W/D/L, goals for/against, capacity, formation |
+| Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
 | Squad | Shirt number, name, position, overall — every row opens the player |
-| Results | The club's most recent snapshot fixtures with scores |
-| In Footballsim | Record (P/W/D/L/GF/GA/PTS) and scorer chart, shown only once a match is recorded |
+| Results | The club's most recent fixtures with scores: the season's played ones (`RESULTS · SEASON`) while a save is bound, otherwise the snapshot's |
+| In Footballsim | Record (P/W/D/L/GF/GA/PTS) and scorer chart, shown only once a match is recorded; in a season the record is already in the season block, so only the season scorer chart is appended |
 
 ## Actions
 
@@ -30,6 +30,7 @@
 |-------|----------|
 | No sim matches yet | The in-sim block is absent rather than an empty table |
 | Snapshot missing a figure | A dash, never a zero |
+| No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` |
 
 ## Platform notes
 

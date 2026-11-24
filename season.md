@@ -79,6 +79,15 @@ repair path for a save written before the side columns existed — and moved
 incrementally by each result. Points and goal difference stay official-league
 figures; there is no separate home or away points total.
 
+## The encyclopedia
+
+The club, player and league pages read the save while it is open: its standings,
+its played fixtures, its scorer chart and each player's own line (apps, goals,
+assists, cards). The real-world snapshot keeps its own sections, labelled
+`SNAPSHOT`, so a page never shows a season table beside snapshot results. The
+season keeps no per-match shots or rating — an auto result is synthetic — so a
+player's line does not promise them. See [DR-20261125-08](dr-20261125-08).
+
 ## Lineups
 
 Every club fields the strongest eligible player in each slot of its preferred

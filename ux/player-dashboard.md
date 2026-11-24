@@ -16,7 +16,7 @@
 | Attributes | Six bars (Pace…Physical) or five keeper bars (Diving…Speed) |
 | Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
-| In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded |
+| In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded. While a season is open it is the save's own line — `IN FOOTBALLSIM · SEASON`: apps, goals, assists, cards (the season keeps no per-match shots or rating) |
 | Club chip | Tap to walk to the club page |
 
 ## Actions
@@ -31,6 +31,7 @@
 | No real-world season line | “No real-world season line in the snapshot — ratings are the game's dataset” |
 | No career totals | “No career totals in the snapshot” |
 | No sim matches | “No matches recorded yet — play a match to start this ledger” |
+| No season line | In a season, a player who has not played reads “No season line yet — he has not played in this save” |
 
 ## Platform notes
 

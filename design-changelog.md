@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-08 — The encyclopedia reads the season you are in
+- **Change:** While a season save is open, the league, club and player pages read the save for every Footballsim reading — standings, latest results, scorer charts and each player's season line (apps, goals, assists, cards) — and label them `SEASON`; the real-world snapshot keeps its own `SNAPSHOT` sections. Without a save the pages are unchanged, and a page with nothing played yet says so instead of drawing an empty table.
+- **Impact:** Season (the encyclopedia reading), UX — League/Team/Player dashboards; `league_ledger.gd`, `pl_repository.gd`, `wiki_ledger.gd`, `wiki_model.gd`, `league_season.gd`; wiki-season, wiki-model and pl-stats suites.
+- **Record:** [DR-20261125-08](dr-20261125-08)
+
 ## DR-20261125-07 — The roundup names the club on every scorer
 - **Change:** Every goal on a roundup row reads `ABBR MIN' NAME` — the whistle card's club-prefixed grammar — in minute order across both sides, and a run longer than the fixed row counts the goals it cannot list (`+n`) instead of overrunning the card or dropping them silently.
 - **Impact:** UX — League season (Roundup); `league_roundup.gd` (the run and its fit), `league_book.gd` (the row), league-sheet suite; issue #125.
