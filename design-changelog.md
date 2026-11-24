@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-07 — The roundup names the club on every scorer
+- **Change:** Every goal on a roundup row reads `ABBR MIN' NAME` — the whistle card's club-prefixed grammar — in minute order across both sides, and a run longer than the fixed row counts the goals it cannot list (`+n`) instead of overrunning the card or dropping them silently.
+- **Impact:** UX — League season (Roundup); `league_roundup.gd` (the run and its fit), `league_book.gd` (the row), league-sheet suite; issue #125.
+- **Record:** [DR-20261125-07](dr-20261125-07)
+
 ## DR-20261125-06 — A confirmation draws over the sheet that raised it
 - **Change:** While the quit confirmation is the sheet on screen, the menu shell stacks above the season surface and takes input before it, so `QUIT` from a season sheet raises a dialog that `Esc`, `CANCEL` and `QUIT` all answer; cancelling returns to that sheet with the season intact and the shell drops back under it. No other shell sheet changes its place.
 - **Impact:** UX (Modals), UX — League season (System states); `menu_host.gd`, `app_shell.gd`; league-system and menu-navigation suites; issue #123.
