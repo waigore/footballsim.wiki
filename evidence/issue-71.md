@@ -32,12 +32,12 @@ portrait, so:
 
 ### Phone landscape — before / after
 
-![landscape before](images/issue-71-landscape-before.png)
+![landscape before](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-71-landscape-before.png)
 
 P and GD sit on the club names and PTS floats at the far right; the four
 columns are not one table.
 
-![landscape after](images/issue-71-landscape-after.png)
+![landscape after](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-71-landscape-after.png)
 
 `#` and club on the left, P, GD and PTS on one rail at the right edge, all five
 columns inside the row. (The body scrolls after #76, so 13–20 are one drag
@@ -45,20 +45,20 @@ away.)
 
 ### Phone portrait — before / after (top of the sheet)
 
-![portrait before](images/issue-71-portrait-before.png)
+![portrait before](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-71-portrait-before.png)
 
 The longest name runs into the P and GD numbers.
 
-![portrait after](images/issue-71-portrait-after.png)
+![portrait after](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-71-portrait-after.png)
 
 Numbers on the right rail, no collision, nothing clipped. A name too wide for
 its column is shortened with an ellipsis instead.
 
 ### Desktop 1600×900 — before / after
 
-![desktop before](images/issue-71-desktop-before.png)
+![desktop before](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-71-desktop-before.png)
 
-![desktop after](images/issue-71-desktop-after.png)
+![desktop after](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-71-desktop-after.png)
 
 Same five columns, same bands, numbers now on a coherent right rail.
 
