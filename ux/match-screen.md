@@ -68,6 +68,7 @@ Anything else anchored to the bottom (the "simulating · next chance" chip, the 
 | Paused | `PAUSED` banner and status |
 | Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
 | Half / full time | centred result card; `R` replays |
+| League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger ([DR-20261125-03](dr-20261125-03)) |
 | Manager acts | commentary line, log entry and the dismissible manager card |
 
 ## Platform notes

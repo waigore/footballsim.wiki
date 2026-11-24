@@ -13,7 +13,7 @@
 |--------|----------|
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
-| Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `CONTINUE`, `TABLE`, `CALENDAR`, `SYSTEM` |
+| Hub | Save name, date and gameweek, played/total; today's fixtures — `AUTO`/`WATCH` chip on each unplayed game, `FT` and the score in the chip's place on a played one (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `CONTINUE`, `TABLE`, `CALENDAR`, `SYSTEM` |
 | Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` |
 | Roundup | Every result from the matchday just played, with scorers; tap a row for the report |
@@ -71,19 +71,25 @@ See [UX date display](ux).
    **Watch** the day still holds — the caption reads `CONTINUE OPENS THE NEXT
    WATCH` while one is pending, so the main door never looks idle. When the day
    has only `AUTO` fixtures left, Continue shows the roundup and moves the clock.
-4. **Leave a watched match** with `MENU` (or the match's own menu door): the hub
+4. **Full time** in a watched match keeps the broadcast's `FULL TIME` card
+   (`PRESS SPACE` / `TAP TO RETURN TO THE SEASON`). The result is already saved;
+   dismissing the card hands the hub that same day, played rows reading `FT` and
+   the score, so the watched result and the day's `AUTO` results are read
+   together. The next Continue moves the clock on.
+5. **Leave a watched match** with `MENU` (or the match's own menu door): the hub
    comes straight back and plays the rest of that match out at its fastest behind
    the sheet. The caption reads `FINISHING THE WATCHED MATCH` until the result is
    saved, then today's fixtures and reports carry it like any other watch.
-5. **Browse**: table, calendar, any played fixture as a historical report — and
+6. **Browse**: table, calendar, any played fixture as a historical report — and
    any club row (on the hub's table column or the full table) opens that club's
    team page, whose `‹ BACK` / `Esc` / `✕` returns to the season exactly where it
    was left.
-6. **System** (`SYSTEM` on the hub): `QUICK SAVE` stamps the save in place,
+7. **System** (`SYSTEM` on the hub): `QUICK SAVE` stamps the save in place,
    `SAVE AS` writes a named copy and leaves the season on its own file, `LOAD`
    swaps saves (the old one unloads first), `MAIN MENU` leaves the season and
    `QUIT` opens the shell's quit confirm.
-7. **Finish**: the last result opens the podium. `MAIN MENU` ends the session;
+8. **Finish**: the last result's card is dismissed, the next Continue opens the
+   podium. `MAIN MENU` ends the session;
    **Load league** reopens the save.
 
 ## Actions
@@ -94,6 +100,7 @@ See [UX date display](ux).
 | Type the save name | Keyboard while the wizard is open | On-screen keyboard |
 | Back / exit | `Esc`, `Backspace`, or the BACK door | Tap BACK |
 | Continue on the hub | `Enter` | Tap CONTINUE |
+| Dismiss a full-time card | `Space`, `Enter`, `Esc` or a click → the hub, on that day | Tap anywhere |
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
 | Switch the table reading | Click `COMPACT` or `FULL` in the table's bottom bar | Tap the door |
@@ -111,7 +118,9 @@ See [UX date display](ux).
 |-------|----------|
 | No saves | The load list says to start a New League |
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the caption reads `CONTINUE OPENS THE NEXT WATCH` |
+| Watched match at full time | The broadcast keeps its `FULL TIME` card, its line reading `PRESS SPACE` / `TAP TO RETURN TO THE SEASON`; no match control acts on the ended game |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
+| Day played | Every row reads `FT` with its score; no `AUTO`/`WATCH` chip is left to press; CONTINUE moves the clock on |
 | Broken save | The load screen reports that the save could not be opened |
 | Save written | The System sheet paints `SAVED <time>` or `SAVED AS <name>`, without a modal |
 | Save refused | The System sheet says the save could not be written, or asks for a name |

@@ -40,6 +40,10 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
   played as their date arrives.
 - A fixture marked **Watch** holds the clock on its date until the match engine
   returns a result; it cannot be skipped or double-counted.
+- That result lands with the clock still on its own date: the broadcast keeps its
+  FULL TIME card until the player taps it away, then the hub lists the whole day,
+  played rows reading `FT` and the score. The next Continue moves the clock on
+  (see [DR-20261125-03](dr-20261125-03)).
 - Leaving a watched match before full time does not cancel it: the engine plays
   the rest out at its fastest and the result is saved as if full time had been
   reached. Until it lands, the hub says it is finishing the match.

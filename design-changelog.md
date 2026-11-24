@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-03 — The whistle keeps its card and the hub keeps the day
+- **Change:** A watched fixture's full time keeps the broadcast's FULL TIME card until the player dismisses it, then the hub opens on that same day with every row reading `FT` and its score; the next Continue moves the clock on.
+- **Impact:** Season (season clock), UX — League season (hub row, flow, actions, states), UX — Match screen (full-time state); issue #124.
+- **Record:** [DR-20261125-03](dr-20261125-03)
+
 ## DR-20261125-02 — The broadcast momentum meter
 - **Change:** The match-stats card gains a momentum footer: a rule, the `MOMENTUM` label and a two-sided bar with a centre mark, each half filling from the middle outward by its own side's `0..1` level, with `MCI ON TOP` / `MCI PRESSING` / `EVEN` beside it. Momentum was written and tested by DR-20261125-01 but had no screen.
 - **Impact:** Open play (the reading reaches the broadcast), UX — Match screen (match-stats region + footer shape); `hud_layout.gd`, `hud_roster_band.gd`, `match_stats.gd` (leader/phrase), `match_engine_presentation.gd` (`momentum_level()`), layout/chrome/stats suites.
