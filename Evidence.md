@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #102 Compact league tables show the whole overall record | fix merged (PR #114); awaiting review | [evidence/issue-102](evidence/issue-102) |
 | #100 Continue does not start watched fixtures from today's list | fix PR open; awaiting merge | [evidence/issue-100](issue-100) |
 | #99 One date form (`D/MMM/YYYY`) with the weekday on hover | fix merged (PR #101, #112); awaiting review | [evidence/issue-99](issue-99) |
 | #98 Refresh PL snapshot fixtures to 2026-27 (container) | ready for review (merged #113) | [evidence/issue-98](evidence/issue-98) |
