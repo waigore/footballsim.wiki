@@ -24,13 +24,18 @@ CENSUS mci_mci n=32  goals 1.91-1.50 (λ 1.56-1.37)  var 1.57-0.90 (band 67%/68%
 
 Slowest full match 79.9 s against the 120 s budget.
 
-### Big-n census (n = 96) — the cell that used to fail now passes
+### Big-n census (n = 96) — green on the current anchor too
 
-Dispatched on the calibration branch before the 2026-27 seed moved the rating-gap
-anchor ([DR-20261124-05](dr-20261124-05)), so the rating-gap row is the previous
-anchor, MCI v BUR:
+https://github.com/waigore/footballsim/actions/runs/45444183029 (on `main` after #111, 2026-27 squads)
 
-https://github.com/waigore/footballsim/actions/runs/45434476455 — all 8 shards and the pooled assert green.
+```text
+CENSUS mci_ips n=96  goals 3.70-0.55 (λ 3.34-0.71)  var 3.08-0.48 (band 40%/47%, gap 8%/32%)  xG 3.62-0.43  slowest 79402 ms
+CENSUS mci_mci n=96  goals 1.70-1.47 (λ 1.56-1.37)  var 1.64-1.22 (band 43%/43%, gap 5%/11%)  xG 1.53-1.36  slowest 80711 ms
+```
+
+The same grid on the previous rating-gap anchor (run
+[45434476455](https://github.com/waigore/footballsim/actions/runs/45434476455), dispatched before the
+2026-27 seed moved it, [DR-20261124-05](dr-20261124-05)):
 
 ```text
 CENSUS mci_bur n=96  goals 3.45-0.55 (λ 3.67-0.58)  var 3.34-0.54 (band 40%/49%, gap 9%/6%)  xG 3.57-0.34  slowest 80078 ms
@@ -46,10 +51,11 @@ CENSUS mci_bur n=96  goals 3.43-0.77 (λ 3.67-0.58)  var 3.72-0.75 (band 40%/49%
 CENSUS mci_mci n=96  goals 2.02-1.84 (λ 1.58-1.38)  var 1.52-2.01 (band 43%/43%, gap 4%/45%)  xG 1.93-1.72
 ```
 
-- **Even-strength level +30% → +8%.** 3.86 goals v λ 2.96 became 3.19 v 2.96; the away cell that
-  failed on a 33%-high mean now reads 1.49 v 1.38.
+- **Even-strength level +30% → +8%.** 3.86 goals v λ 2.96 became 3.17 v 2.96 on `main`; the away
+  cell that failed on a 33%-high mean now reads 1.47 v 1.37.
 - **The gradient steepened.** The engine separates the anchors 1.09× before and 1.26× after
-  (model 1.44×) — chance quality now tracks the ratings instead of only the position.
+  (model 1.44×) — chance quality now tracks the ratings instead of only the position, which is
+  what moves the flat per-shot model out of the way.
 - **Goals track xG.** The xG column read 15–30% below the goals before (the finishing roll and
   the line save were separate dice); now the two agree to within a few percent, so the level is
   readable from either.

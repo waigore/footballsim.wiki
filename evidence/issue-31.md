@@ -20,9 +20,10 @@ with a per-match wall-clock budget; sub-issues cover census (#32), engine retune
   goals track expected goals. On the fixed n = 32 grid `main` reads MCI v IPS 3.84–0.56 (λ 3.34–0.71)
   and MCI v MCI 1.91–1.50 (λ 1.56–1.37), dispersion gaps 1%/19% and 1%/34% — both pass. The
   big-n grid (n = 96) reads the previous rating-gap anchor at −6%/−5% of λ and even strength at
-  +8%/+8%, with dispersion gaps 9%/6% and 4%/7%: the even-strength away cell that used to fail
-  (+33% on a 1.84 v 1.38 mean) is now inside the 10% target. Slowest match 80.1 s of a 120 s
-  budget. See [evidence/issue-33](issue-33).
+  +7%/+9% on the current 2026-27 anchor (3.70–0.55 v λ 3.34–0.71 and 1.70–1.47 v λ 1.56–1.37),
+  with dispersion gaps 8%/32% and 5%/11%: the even-strength away cell that used to fail (+33% on a
+  1.84 v 1.38 mean) is now at 1.47 v 1.37. Slowest match 80.7 s of a 120 s budget. See
+  [evidence/issue-33](issue-33).
 - **#34 — wiki:** poisson-model documents the gate, the statistical power limit, the sharded
   runtime and the agreement table, with DR-20261124-02 + Design Changelog; the table now carries
   the post-calibration numbers. See [evidence/issue-34](issue-34).

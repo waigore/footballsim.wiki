@@ -109,23 +109,23 @@ The census's xG column therefore tracks the goals, and the level can be read fro
 |---------|---|--------------|---------|--------|------------|----------|-------|------|---------|
 | MCI v IPS | 32 | 3.84 – 0.56 | 3.34 – 0.71 | +15% / −21% | 3.36 – 0.58 | 0.88 / 1.04 | +1% / −19% | ±63% / ±75% | pass |
 | MCI v MCI | 32 | 1.91 – 1.50 | 1.56 – 1.37 | +22% / +9% | 1.57 – 0.90 | 0.82 / 0.60 | +1% / −34% | ±67% / ±68% | pass |
+| MCI v IPS | 96 | 3.70 – 0.55 | 3.34 – 0.71 | +11% / −23% | 3.08 – 0.48 | 0.83 / 0.87 | −8% / −32% | ±40% / ±47% | pass |
+| MCI v MCI | 96 | 1.70 – 1.47 | 1.56 – 1.37 | +9% / +7% | 1.64 – 1.22 | 0.96 / 0.83 | +5% / −11% | ±43% / ±43% | pass |
 | MCI v BUR (previous anchor) | 96 | 3.45 – 0.55 | 3.67 – 0.58 | −6% / −5% | 3.34 – 0.54 | 0.97 / 0.98 | −9% / −7% | ±40% / ±49% | pass |
-| MCI v MCI | 96 | 1.70 – 1.49 | 1.58 – 1.38 | +8% / +8% | 1.64 – 1.28 | 0.96 / 0.86 | +4% / −7% | ±43% / ±43% | pass |
 
 Reading:
 
-- **Both cells of both anchors pass, including the big-n grid.** The even-strength away cell
-  that failed at n = 96 before the calibration (1.84 v 1.38) now reads 1.70 v 1.58 home and
-  1.49 v 1.38 away, with dispersion gaps of 4% and 7% — the cell that failed now sits inside the
-  10% target rather than inside only the sampling band.
-- **The level moved onto λ; the gradient moved with it.** Before: even strength +30% (3.86 v
-  2.96) with the model separating the anchors 1.44× and the engine 1.09×. After: even strength
-  within 8%, and the previous rating-gap anchor within 6% on both sides.
-- **Dispersion stayed Poisson-shaped**, var/mean 0.86–1.04 on the big-n grid. The gate's question
+- **Every cell of both anchors passes, including the big-n grid on the current squads.** The
+  even-strength away cell that failed at n = 96 before the calibration (1.84 v 1.38) now reads
+  1.70 v 1.56 home and 1.47 v 1.37 away, with dispersion gaps of 5% and 11%.
+- **The level moved onto λ.** Even strength was +30% (3.86 v 2.96) and is now +8% (3.17 v 2.96);
+  the rating-gap anchor went 4.20 v 4.25 to 4.25 v 4.05. The gradient is 1.26× in the engine
+  against the model's 1.44× — still flatter, but no longer from a flat per-shot model.
+- **Dispersion stayed Poisson-shaped**, var/mean 0.83–0.96 on the big-n grid. The gate's question
   is unchanged; what changed is that it now measures the chance model rather than a save roll.
-- The n = 32 grid on the new 2026-27 anchor (MCI v IPS, [DR-20261124-05](dr-20261124-05)) passes
-  with level +15% / −21% against λ 3.34 – 0.71: a 32-match cell carries ~15% noise at that λ, so
-  the big-n grid is the level evidence, as before.
+- A 32-match cell carries ~15% noise at λ ≈ 3.3 and ~20% at λ ≈ 1.4, which is why the n = 32
+  cells read further from λ than the n = 96 ones in the same direction. The big-n grid is the
+  level evidence, as before.
 
 Earlier readings, kept for the record: the n = 40 census (23 Nov) read MCI v BUR Δ var
 −22% / +26% and even strength +38% / +40%; a 48-match pool (22 Nov) had MCI v BUR variance within
