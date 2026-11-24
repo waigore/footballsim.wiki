@@ -88,6 +88,27 @@ shape is:
 
 Every draw is seeded per fixture, so replaying a save reproduces the same report.
 
+## Goal clips
+
+Every goal on a report carries a short commentary line and a pitch clip, on both
+paths. The clip is a playback-only pack: ball and body positions, the clock, the
+score and whether the goal has landed, ten seconds of match time at twelve poses
+a second. It is not an engine snapshot — see
+[DR-20261124-04](dr-20261124-04) for why.
+
+| Path | How the clip is made |
+|------|----------------------|
+| Auto | Generated from the report: the recorded assist plays the final ball and the recorded scorer finishes, at the recorded minute |
+| Watch | Cut from the live picture: the viewer's snapshot ring around the goal that was actually scored |
+
+- Scorer, assist, minute and scoreline on a clip always match the report rows.
+- An auto clip's seed is the save seed, the fixture id and the goal's ordinal in
+  that fixture, so replaying a save reproduces the same clip and the same line.
+- Packs live in the save's `goal_highlight` table, one row per goal, gzipped.
+  Opening a save written before this feature creates the table on the spot.
+- ▶ on the report plays the clip through the normal broadcast viewer, with the
+  same pause, speed and skip controls.
+
 ## End of season
 
 The podium shows champion, runner-up, the European places and the relegated

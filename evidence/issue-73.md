@@ -2,7 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/73 (part of
   [#72](https://github.com/waigore/footballsim/issues/72))
-- PR: [#95](https://github.com/waigore/footballsim/pull/95) (merged 2026-11-24, squash `a25b2ec`)
+- PR: [#95](https://github.com/waigore/footballsim/pull/95) (merged 2026-11-24, squash `a25b2ec`);
+  [#96](https://github.com/waigore/footballsim/pull/96) (merged 2026-11-24, squash `ab08f28`, the rebuild proof)
 - Platform(s) exercised: headless suites on macOS arm64; the shared full-season
   run in `tests/test_league_season.gd`
 
@@ -50,6 +51,12 @@ back to the seven original columns, reopens it through `LeagueSave.open`, and
 finds the twelve side columns added on zero. `LeagueSeason.open` then calls
 `recompute_table`, which `test_recompute_restores_a_drifted_side_record` proves
 repairs a corrupted row back to the ledger.
+
+`test_opening_a_save_rebuilds_its_side_totals` (PR #96) closes the loop: a
+finished save has its side columns zeroed, is reopened through
+`LeagueSeason.open`, and comes back with 19 home games per club, 380 in all, and
+side goals equal to `SUM(home_goals) + SUM(away_goals)` over the played
+fixtures.
 
 ### Wiki
 

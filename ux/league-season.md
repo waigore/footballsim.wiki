@@ -17,7 +17,7 @@
 | Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club, P, GD, PTS; **Full** is `#`, club, the overall `P W D L GF GA GD PTS` and the `HOME` and `AWAY` `P W D L GF GA`. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` |
 | Roundup | Every result from the matchday just played, with scorers; tap a row for the report |
-| Report | Big score line, then goals, assists and cards by minute |
+| Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip; a goal with no stored clip shows the text only. An empty report says "No goals or cards." |
 | Podium | Champion, runner-up, European places, relegated clubs, top scorer, `TABLE`, `MAIN MENU` |
 
 ## Table readings
@@ -68,6 +68,8 @@
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
 | Switch the table reading | Click `COMPACT` or `FULL` in the table's bottom bar | Tap the door |
 | Sort the table | Click a column header; click again to reverse | Tap the header |
+| Watch a goal | Click the `▶ PLAY` chip beside it, or press `1`–`9` for that goal | Tap the chip |
+| Leave a goal clip | `S` skips it, or it ends by itself → the report, where it was left | Tap skip, or wait |
 | Leave the team page | `‹ BACK`, `Esc`, `Backspace` or `✕` → the season, where it was left | Tap BACK or ✕ |
 | Scroll a sheet | Wheel, trackpad pan, drag, `↑`/`↓`, `Page Up/Down`, `Home/End` | Drag a finger |
 | Pan a wide table sideways | Drag, or a trackpad pan | Drag a finger |
@@ -80,6 +82,8 @@
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH` |
 | Broken save | The load screen reports that the save could not be opened |
 | Season complete | The hub offers `PODIUM`; reopening the save lands there |
+| Report with no goals | The report keeps the score and says "No goals or cards." — no empty `▶` |
+| Goal clip playing | The pitch returns with a `◀ REPLAY` banner and the clip's own commentary in the ticker |
 
 ## Platform notes
 
@@ -95,4 +99,6 @@
   wheel, trackpad pan and the scroll keys all move it ([ux](ux) scroll contract).
 - On a narrow sheet the zone legend moves up beside the title, because the bottom
   bar belongs to `BACK` and the two reading doors.
+- The `▶ PLAY` chip is 44×26 design units beside its goal, and the number keys
+  do the same job, so neither touch nor keyboard depends on hover.
 - Nothing on the critical path needs hover.
