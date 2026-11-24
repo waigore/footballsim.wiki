@@ -73,6 +73,9 @@ planning rule, not a filter:
 - A club is marked on its team page: the header carries `FOLLOW` while a season
   is open, `FOLLOWING` once the club is on the shortlist. The door is absent
   with no save loaded, because the shortlist belongs to a save.
+- Unmarking is the release: a manual `WATCH` on one of that club's unplayed
+  fixtures goes back to `Auto` with the rest. Mark the fixture again once the
+  club is off the shortlist.
 
 See [DR-20261125-09](dr-20261125-09).
 
