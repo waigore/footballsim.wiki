@@ -4,6 +4,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #72 League table compact/full readings, home/away, sort (container) | fix merged (PR #95); awaiting review | [evidence/issue-72](issue-72) |
+| #73 League table: store and update home/away aggregates | fix merged (PR #95); awaiting review | [evidence/issue-73](issue-73) |
+| #74 League table UI: compact/full, sort, remember prefs in the save | fix merged (PR #95); awaiting review | [evidence/issue-74](issue-74) |
 | #81 Non-match UI type legibility (container) | ready for review (merged #86, #87, #88) | [evidence/issue-81](issue-81) |
 | #82 Tighten REQ-P1-07 / RUB-P1-07 for non-match type + viewport scale | ready for review (merged #88) | [evidence/issue-82](issue-82) |
 | #83 Wiki Design Record: non-match type legibility | ready for review (DR-20261124-03) | [evidence/issue-83](issue-83) |

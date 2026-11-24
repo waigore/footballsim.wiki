@@ -14,11 +14,31 @@
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
 | Hub | Save name, date and gameweek, played/total; today's fixtures with an `AUTO`/`WATCH` chip each (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the table with zone bands on wide screens, where each club row opens that club's team page; `CONTINUE`, `TABLE`, `CALENDAR`, `MENU` |
-| Table | All 20 rows with a coloured band per place (UCL, UEL, UECL, relegation) and a legend; every club row opens that club's team page |
+| Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club, P, GD, PTS; **Full** is `#`, club, the overall `P W D L GF GA GD PTS` and the `HOME` and `AWAY` `P W D L GF GA`. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` |
 | Roundup | Every result from the matchday just played, with scorers; tap a row for the report |
 | Report | Big score line, then goals, assists and cards by minute |
 | Podium | Champion, runner-up, European places, relegated clubs, top scorer, `TABLE`, `MAIN MENU` |
+
+## Table readings
+
+| Reading | Columns | Default |
+|---------|---------|---------|
+| **Compact** | `#`, club, P, GD, PTS | Phone |
+| **Full** | `#`, club; **OVERALL** `P W D L GF GA GD PTS`; **HOME** `P W D L GF GA`; **AWAY** `P W D L GF GA` | Desktop |
+
+- The gold door in the bottom bar is the reading on screen; the other one switches to it.
+- Tap any column header to sort by it; tap it again to reverse. `#` is never
+  sorted: it always shows the official league place, and the coloured zone bands
+  stay on that place whatever the list order.
+- The reading, the sorted column and the direction are remembered **in the save**,
+  so leaving the table or reopening the season brings them back. A save that has
+  never been changed opens Compact on a phone and Full on a desktop.
+- A sort chosen in Full is kept when the reading switches to Compact, but Compact
+  lists the official order while that column is hidden: the strip never sorts by
+  a number the player cannot see.
+- Full is laid out to fit every column on a phone in landscape; when a window is
+  still too narrow (phone portrait), the sheet pans sideways.
 
 ## Flow
 
@@ -46,8 +66,11 @@
 | Back / exit | `Esc`, `Backspace`, or the BACK door | Tap BACK |
 | Continue on the hub | `Enter` | Tap CONTINUE |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
+| Switch the table reading | Click `COMPACT` or `FULL` in the table's bottom bar | Tap the door |
+| Sort the table | Click a column header; click again to reverse | Tap the header |
 | Leave the team page | `‹ BACK`, `Esc`, `Backspace` or `✕` → the season, where it was left | Tap BACK or ✕ |
 | Scroll a sheet | Wheel, trackpad pan, drag, `↑`/`↓`, `Page Up/Down`, `Home/End` | Drag a finger |
+| Pan a wide table sideways | Drag, or a trackpad pan | Drag a finger |
 
 ## States
 
@@ -64,7 +87,12 @@
   overlay scales so a phone tap is about 44 real units.
 - The hub drops the table column on a short viewport, so the fixture list gets
   the width; the bottom bar stays on screen.
+- The table's full reading aims to show every column on a phone in landscape: the
+  club column takes what the numbers leave, and a longer name is shortened with
+  an ellipsis. Portrait phones and narrow windows pan sideways instead.
 - Any sheet taller than the viewport scrolls inside the band between the header
   and the bottom bar; the header, `BACK` and the bottom doors stay fixed. Drag,
   wheel, trackpad pan and the scroll keys all move it ([ux](ux) scroll contract).
+- On a narrow sheet the zone legend moves up beside the title, because the bottom
+  bar belongs to `BACK` and the two reading doors.
 - Nothing on the critical path needs hover.

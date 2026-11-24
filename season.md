@@ -46,8 +46,16 @@ Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
 | Relegation | 18th–20th |
 
 Cups are out of scope in v1, so the European cut is a place count, not a
-qualification path. The table is recomputed from played fixtures on load and
-moved incrementally by each result.
+qualification path.
+
+Every row keeps the official aggregates and, beside them, the same six figures
+**for home and for away** (played, won, drawn, lost, goals for, goals against).
+A result moves the home club's home record and the away club's away record in
+the same write that moves the overall row, so the two never disagree. The table
+is recomputed from the played fixtures whenever a save opens — that is also the
+repair path for a save written before the side columns existed — and moved
+incrementally by each result. Points and goal difference stay official-league
+figures; there is no separate home or away points total.
 
 ## Lineups
 
