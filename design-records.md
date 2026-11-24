@@ -4,8 +4,9 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261124-02](dr-20261124-02) | Poisson-agreement gate: sampling allowance, sharded census, 120 s budget | accepted (amends DR-20261123-02) | match-outcomes |
 | [DR-20261124-01](dr-20261124-01) | God-mode season saves, calendar and outcome priors | accepted | god-mode-season |
-| [DR-20261123-02](dr-20261123-02) | Physics↔Poisson variance agreement gate | accepted (calibration open, #33) | match-outcomes |
+| [DR-20261123-02](dr-20261123-02) | Physics↔Poisson variance agreement gate | accepted (amended by DR-20261124-02) | match-outcomes |
 | [DR-20261123-01](dr-20261123-01) | Premier League snapshot and encyclopedia | accepted | data-and-browsing |
 | [DR-20261122-05](dr-20261122-05) | In-match managers: FM tactics and IFAB substitutions | accepted | match-management |
 | [DR-20261122-04](dr-20261122-04) | Poisson outcome model | accepted | match-outcomes |

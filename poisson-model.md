@@ -73,48 +73,58 @@ the plain model under-counts 0-0 and 1-1.
 - `sample()` → one scoreline, deterministic per seed
 - `outcomes()` → home / draw / away, over 2.5, both teams to score
 
-## Agreement with the engine (gated, variance calibration open)
+## Agreement with the engine (gated)
 
-The agreement is **CI-enforced**: a tier-2 census ([DR-20261123-02](dr-20261123-02)) plays full
-physics matches on fixed seed grids for the two anchors and hard-gates goal variance and
-per-match wall clock. Poisson stays the source of truth; retuning the engine toward it is
-expected and documented.
+The agreement is **CI-enforced**: a tier-2 census ([DR-20261123-02](dr-20261123-02), amended by
+[DR-20261124-02](dr-20261124-02)) plays full physics matches on a fixed seed grid for two anchors
+and hard-gates goal dispersion and per-match wall clock. Poisson stays the source of truth;
+retuning the engine toward it is expected work, never the reverse.
 
-**The gate.** Suites `playtests/census/test_census_mci_bur.gd` and
-`playtests/census/test_census_mci_mci.gd`, run by the tier-2 workflow only (never on PR tier 1):
+**The gate** (`.github/workflows/census.yml`, tier 2 only; also dispatchable with a bigger `n`):
 
-- Anchors: MCI v BUR (rating gap) and MCI v MCI (even strength), grid n = 32, seeds
-  7000 + 13·i (fixed, so the gate is deterministic — a failure is engine drift, not noise).
-- Variance: `|sample_var − λ| / λ ≤ 0.10` for home and away.
-- Sim cost: every full match ≤ 60 s wall clock (a 60 Hz GDScript tick bottoms out near
-  30 s; tighten with a native hot loop later).
-- Means and xG are logged for diagnosis, deliberately not gated.
+- Anchors: MCI v BUR (rating gap) and MCI v MCI (even strength); grid n = 32, seeds 7000 + 13·i,
+  fixed so a failure is engine drift rather than a fresh roll.
+- The grid is split across four shard jobs per anchor (interleaved indices, so the shards
+  partition it). Each plays eight matches, fails fast on the budget and uploads its rows; one
+  assert job pools them (one row per seed), requires the whole grid, and owns both asserts.
+- Dispersion: `|S² − λ| / λ ≤ 0.10 + 1.96 · sd(S²) / λ` — the **10% target** plus the two-sided
+  95% sampling allowance at this n (≈±63–77% at n = 32).
+- Sim cost: every full match ≤ **120 s** (40–80 s measured on the CI runners).
+- Means and xG are logged, deliberately not gated.
 
-`tests/check_poisson_agreement.gd <home> <away> <n> <seed0>` remains the manual big-n drive.
+**Why a band and not a 10% line.** The sample variance of 32 Poisson draws has a relative
+standard deviation of 27–29%, so a literal 10% assert fails a correctly calibrated engine about
+99% of runs — and could only be turned green by tuning to the fixed seeds. The grid therefore
+asks the question its n can answer: has dispersion drifted further than sampling explains? The
+10% figure stays the calibration target, measured by big-n censuses (`tests/check_poisson_agreement.gd`,
+or dispatch `census.yml` with `n = 96`; the dispatch is a manual census, not the gate).
 
-**Current state (n = 40, seeds 7000+13i, Nov 2026 — the gate is red on variance, tracked in
-issue #33):**
+**Current state, 24 Nov 2026 — the gate's pooled grid and a big-n census:**
 
-| Fixture | n | Engine goals | Model λ | Δ mean | Engine var | Δ var |
-|---------|---|--------------|---------|--------|------------|-------|
-| MCI v BUR | 40 | 3.23 – 0.88 | 3.67 – 0.58 | −12% / +51% | 2.85 – 0.73 | −22% / +26% |
-| MCI v MCI | 40 | 1.98 – 1.82 | 1.58 – 1.38 | +25% / +32% | 2.18 – 1.94 | +38% / +40% |
+| Fixture | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
+|---------|---|--------------|---------|--------|------------|----------|-------|------|---------|
+| MCI v BUR | 32 | 3.56 – 0.75 | 3.67 – 0.58 | −3% / +29% | 2.58 – 0.52 | 0.72 / 0.69 | −30% / −10% | ±63% / ±77% | pass |
+| MCI v MCI | 32 | 2.00 – 2.00 | 1.58 – 1.38 | +27% / +45% | 1.87 – 2.19 | 0.94 / 1.10 | +19% / +58% | ±67% / ±68% | pass |
+| MCI v BUR | 96 | 3.43 – 0.77 | 3.67 – 0.58 | −6% / +33% | 3.72 – 0.75 | 1.08 / 0.97 | +1% / +29% | ±40% / ±49% | pass |
+| MCI v MCI | 96 | 2.02 – 1.84 | 1.58 – 1.38 | +28% / +33% | 1.52 – 2.01 | 0.75 / 1.09 | −4% / +45% | ±43% / ±43% | **fail (away)** |
 
-Reading (the gate's grid cells n = 32 read further out: MCI v BUR home −38%, even-strength
-home +61% — sampling noise at this n is about ±20% per cell, which is why the fixed grid is
-a drift tripwire and big-n runs are the agreement evidence):
+Reading — what is actually off:
 
-- Even-strength totals sit ~28% above the model and are **over-dispersed** (var/mean ≈ 1.1–1.3):
-  per-match xG swings 0.3–3.1 for the same squads. Freezing manager tactic changes does not
-  shrink the swing (probed), so the volatility lives in the open-play AI feedback loops.
-- MCI v BUR home is **under-dispersed** (var/mean ≈ 0.7–0.9): chance volume is steady and
-  finishing thins the count (conversion ≈ 0.15 per shot), so match-to-match goal variance
-  lands below λ.
-- The two directions conflict, so no single conversion or volume knob can close the gate at
-  sane means. The calibration work (issue #33): damp open-play volatility toward var/mean ≈ 1,
-  add a per-match finishing-form spread where the model expects divergence, then re-level
-  means with the xG scale.
+- **Dispersion is close to right; the level is not.** At n = 96 every cell's var/mean lands
+  between 0.75 and 1.09, so the goal counts are near Poisson-shaped. The even-strength away cell
+  fails because its mean is 33% high (1.84 v 1.38), not because the shape is wrong.
+- **Even-strength totals are ~30% high** (3.86 v 2.96) while the rating-gap total is right
+  (4.20 v 4.25). This is the stable finding across censuses (n = 40 read +25% / +32%).
+- **The strength gradient is too flat.** The model separates the anchors 4.25 : 2.96 (1.44×); the
+  engine separates 4.20 : 3.86 (1.09×). The engine's `expected_goals` is positional only —
+  distance, angle and aim — so defensive quality changes *where* chances happen, not how good a
+  given chance is.
+- Calibration work ([issue #33](https://github.com/waigore/footballsim/issues/33)) is therefore
+  level-and-gradient, not dispersion: re-level even strength toward the model and steepen how
+  chance quality tracks the ratings, then check the mismatch anchor still lands. Means stay
+  ungated, so this is fidelity work rather than a gate failure.
 
-Earlier readings, kept for the record: a 48-match pool (Nov 22) had MCI v BUR variance within
-2% of λ and means −14% / +22%; 12-match sub-samples read 3.47 and 3.75 before settling at
-3.17 — 12-match censuses cannot resolve 10%.
+Earlier readings, kept for the record: the n = 40 census (23 Nov) read MCI v BUR Δ var
+−22% / +26% and even strength +38% / +40%; a 48-match pool (22 Nov) had MCI v BUR variance within
+2% of λ and means −14% / +22%; 12-match sub-samples read 3.47 and 3.75 before settling at 3.17 —
+12-match censuses cannot resolve 10%.

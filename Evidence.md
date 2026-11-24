@@ -12,10 +12,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #62 Synthetic match events (scorers, cards) | ready for review (merged #65, #66) | [evidence/issue-62](evidence/issue-62) |
 | #63 League UX: menu, hub, calendars, reports, podium | ready for review (merged #65, #66) | [evidence/issue-63](evidence/issue-63) |
 | #64 Wiki and docs for the season sim | ready for review (merged #65, #66) | [evidence/issue-64](evidence/issue-64) |
-| #31 Physics↔Poisson variance agreement (container) | in progress | [evidence/issue-31](evidence/issue-31) |
-| #32 Tier-2 CI census: variance ≤10% + ≤60s/match | resolved (merged #53) | [evidence/issue-32](evidence/issue-32) |
-| #33 Retune engine toward Poisson variance anchors | in progress | [evidence/issue-33](evidence/issue-33) |
-| #34 Wiki: Poisson variance gate and match budget | in progress | [evidence/issue-34](evidence/issue-34) |
+| #31 Physics↔Poisson variance agreement (container) | in progress (gate green; #33 level calibration open) | [evidence/issue-31](evidence/issue-31) |
+| #32 Tier-2 CI census: variance gate + wall clock | resolved (merged #53, #68, #70) | [evidence/issue-32](evidence/issue-32) |
+| #33 Retune engine toward Poisson variance anchors | in progress: gate green at n=32; n=96 shows even-strength level +30% | [evidence/issue-33](evidence/issue-33) |
+| #34 Wiki: Poisson variance gate and match budget | ready for review | [evidence/issue-34](evidence/issue-34) |
 | #11 In-match AI managers (container) | ready for review | [evidence/issue-11](evidence/issue-11) |
 | #12 Manager identity + binding | ready for review | [evidence/issue-12](evidence/issue-12) |
 | #13 FM tactics + MatchAI consumption | ready for review | [evidence/issue-13](evidence/issue-13) |

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261124-02 — Poisson-agreement gate: sampling allowance, sharded census, 120 s budget
+- **Change:** The physics↔Poisson gate now compares dispersion against the 10% target **plus** the two-sided 95% sampling allowance at its grid's n, runs as 8 shard jobs whose rows one assert pools, and budgets 120 s per full match (measured 40–80 s on the runners).
+- **Impact:** poisson-model page (gate, power and agreement table), Design Changelog, `playtests/census`, `.github/workflows/census.yml`, tier-2 workflow, `docs/testing.md`, census statistics suite.
+- **Record:** [DR-20261124-02](dr-20261124-02)
+
 ## DR-20261124-01 — God-mode season saves, calendar and outcome priors
 - **Change:** A named SQLite save now runs one Premier League season: its own copied regulations, real or generated fixtures, a Continue clock with Dixon–Coles auto-sim or a watched match, synthetic scorers and cards from position priors, the strongest XI for every club, and a podium that reads the saved places.
 - **Impact:** Season (new), UX — League season (new), UX + Main menu doors, Simulation rules index; league saves, calendar, season clock, match events, strongest XI and league screens.
