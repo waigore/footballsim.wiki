@@ -124,6 +124,7 @@ See [UX date display](ux).
 | Broken save | The load screen reports that the save could not be opened |
 | Save written | The System sheet paints `SAVED <time>` or `SAVED AS <name>`, without a modal |
 | Save refused | The System sheet says the save could not be written, or asks for a name |
+| **QUIT** raised | The confirmation draws over the sheet that raised it and answers `Esc`, `CANCEL` and `QUIT`; cancelling returns to that sheet with the season still in memory |
 | Season complete | The hub offers `PODIUM`; reopening the save lands there |
 | Report with no goals | The report keeps the score and says "No goals or cards." — no empty `▶` |
 | Goal clip playing | The pitch returns with a `◀ REPLAY` banner and the clip's own commentary in the ticker |

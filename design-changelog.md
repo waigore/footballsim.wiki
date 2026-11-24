@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-06 — A confirmation draws over the sheet that raised it
+- **Change:** While the quit confirmation is the sheet on screen, the menu shell stacks above the season surface and takes input before it, so `QUIT` from a season sheet raises a dialog that `Esc`, `CANCEL` and `QUIT` all answer; cancelling returns to that sheet with the season intact and the shell drops back under it. No other shell sheet changes its place.
+- **Impact:** UX (Modals), UX — League season (System states); `menu_host.gd`, `app_shell.gd`; league-system and menu-navigation suites; issue #123.
+- **Record:** [DR-20261125-06](dr-20261125-06)
+
 ## DR-20261125-05 — The non-match caption floor is ten design units
 - **Change:** Non-match type has a floor of ten design units, named by the reading scale and lifted inside the paint primitives (`UiChrome`, `WikiChrome`/the encyclopedia body, the fixture picker, the date strips), so no sheet can paint a hairline by asking for one; every authored size below it was raised to it (calendar counter was 7, hub hint 8, chips and hints 9). The broadcast HUD keeps its own sizing.
 - **Impact:** UX (Reading size); `chrome_density.gd`, `ui_chrome.gd`, `wiki_*.gd`, `date_hints.gd`, `team_select.gd`, `league_book.gd`/`league_sheet.gd`/`league_system.gd`, chrome-density and league-sheet suites; issue #126.

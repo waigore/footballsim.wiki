@@ -64,6 +64,17 @@ full-time summary, encyclopedia and fixture picker.
 Evaluation bar: `RUB-P1-07` in the repository rubric. Established by
 [DR-20261124-03](dr-20261124-03).
 
+## Modals
+
+A confirmation draws **over** the sheet that raised it and answers first
+([DR-20261125-06](dr-20261125-06)). The sheet behind it stays readable under a
+dim; the dialog's own `CANCEL` and `Esc` put the player back on that sheet
+exactly as it was left, and the season it was showing stays in memory.
+
+This holds for every surface that can raise the quit confirm — the menu, the
+broadcast, a season sheet — so the way out of the game is never behind
+something else. No sheet may take the dialog's click or its `Esc`.
+
 ## Date display
 
 Every calendar date the player reads uses **one** form: `D/MMM/YYYY`, day with
