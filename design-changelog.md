@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-09 — Teams of Interest: a followed club's games stay on Watch
+- **Change:** A season save keeps a shortlist of clubs (`league_interest`); every unplayed fixture involving one is forced onto Watch and the clock holds for it, and unmarking returns those fixtures to Auto unless the opponent is still followed. Marking is a `FOLLOW`/`FOLLOWING` door on the club's team page while a season is open, and a followed club's name is gold on the hub's fixture rows, the hub's side table and both table readings; a followed game's chip reads `FOLLOWED` and carries no switch.
+- **Impact:** Season (Teams of Interest); UX — League season (gold names, the FOLLOWED chip), UX — Team dashboard (the follow door); `league_interest.gd`, `league_planner.gd`, `league_save.gd`/`league_record.gd`, `league_season.gd`, `wiki_interest.gd`, `wiki_screen.gd`/`wiki_host.gd`, `league_sheet.gd`/`league_table_view.gd`/`league_view.gd`; league-interest, wiki-interest, league-season and league-sheet suites; issue #104.
+- **Record:** [DR-20261125-09](dr-20261125-09)
+
 ## DR-20261125-08 — The encyclopedia reads the season you are in
 - **Change:** While a season save is open, the league, club and player pages read the save for every Footballsim reading — standings, latest results, scorer charts and each player's season line (apps, goals, assists, cards) — and label them `SEASON`; the real-world snapshot keeps its own `SNAPSHOT` sections. Without a save the pages are unchanged, and a page with nothing played yet says so instead of drawing an empty table.
 - **Impact:** Season (the encyclopedia reading), UX — League/Team/Player dashboards; `league_ledger.gd`, `pl_repository.gd`, `wiki_ledger.gd`, `wiki_model.gd`, `league_season.gd`; wiki-season, wiki-model and pl-stats suites.

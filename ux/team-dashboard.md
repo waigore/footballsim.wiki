@@ -11,7 +11,7 @@
 
 | Region | Contents |
 |--------|----------|
-| Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager |
+| Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager; while a league season is open, a `FOLLOW` door (`FOLLOWING`, gold, on the shortlist) beside `‹ BACK`. The door is absent with no save loaded |
 | Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
 | Squad | Shirt number, name, position, overall — every row opens the player |
@@ -21,6 +21,9 @@
 ## Actions
 
 - Squad row → player page; result row → the opponent's page.
+- `FOLLOW` / `FOLLOWING` marks or unmarks the club on the open season's Teams of
+  Interest shortlist — its games then stay on Watch ([Season](season),
+  [DR-20261125-09](dr-20261125-09)). A page opened outside a season carries no door.
 - Crumb trail shows the path taken (e.g. `LEAGUE › MUN`).
 - Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
@@ -31,6 +34,7 @@
 | No sim matches yet | The in-sim block is absent rather than an empty table |
 | Snapshot missing a figure | A dash, never a zero |
 | No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` |
+| Club followed | The header door reads `FOLLOWING` in gold; with no season open the door is not drawn |
 
 ## Platform notes
 

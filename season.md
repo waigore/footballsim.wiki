@@ -49,6 +49,33 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
   reached. Until it lands, the hub says it is finishing the match.
 - The season ends when no fixture is pending: the clock stops on the podium.
 
+## Teams of Interest
+
+A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
+ids; a save written before the feature opens with an empty one). Interest is a
+planning rule, not a filter:
+
+| Case | Behaviour |
+|------|-----------|
+| Mark a club | Every unplayed fixture involving it is forced to **Watch** |
+| Unmark a club | Its unplayed fixtures go back to **Auto**, unless the other side is still followed |
+| Either side followed | The fixture stays on Watch until neither side is |
+| Any sync (mark, unmark, load) | A followed club's unplayed fixture is put back on Watch — interest always wins |
+| Played fixture | Untouched: a result in the ledger is never re-flagged |
+
+- Interest never changes the outcome model, the RNG or the match engine; it only
+  decides which fixtures the clock holds for the viewer. A followed fixture the
+  clock reaches is handed to the [match engine](match) exactly as a watched one.
+- On the hub the followed game's chip reads `FOLLOWED` and carries no door: the
+  shortlist, not the chip, owns that flag.
+- The followed club's name is **gold** where the season lists clubs — the hub's
+  fixture rows, the hub's side table and both table readings.
+- A club is marked on its team page: the header carries `FOLLOW` while a season
+  is open, `FOLLOWING` once the club is on the shortlist. The door is absent
+  with no save loaded, because the shortlist belongs to a save.
+
+See [DR-20261125-09](dr-20261125-09).
+
 ## Fixtures
 
 | Mode | Build |

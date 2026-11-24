@@ -66,7 +66,10 @@ See [UX date display](ux).
    opens on gameweek one.
 2. **Plan** the matchday: tap a fixture's chip to switch `AUTO`↔`WATCH`; tap a
    watched fixture to open the match viewer. `SUGGEST WATCHES` flags the games
-   between clubs in the current top six.
+   between clubs in the current top six. A club on the **Teams of Interest**
+   shortlist has its games on `WATCH` already: its chip reads `FOLLOWED` (no
+   switch — unmark the club to release them) and its name is gold wherever the
+   season lists clubs; mark it on its team page ([Season](season)).
 3. **Continue** settles every `AUTO` fixture due today and then opens the next
    **Watch** the day still holds — the caption reads `CONTINUE OPENS THE NEXT
    WATCH` while one is pending, so the main door never looks idle. When the day
@@ -103,6 +106,7 @@ See [UX date display](ux).
 | Dismiss a full-time card | `Space`, `Enter`, `Esc` or a click → the hub, on that day | Tap anywhere |
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
+| Follow / unfollow a club | `FOLLOW` in the team page header while a season is open | Tap `FOLLOW` |
 | Switch the table reading | Click `COMPACT` or `FULL` in the table's bottom bar | Tap the door |
 | Sort the table | Click a column header; click again to reverse | Tap the header |
 | Watch a goal | Click the `▶ PLAY` chip beside it, or press `1`–`9` for that goal | Tap the chip |
@@ -117,6 +121,7 @@ See [UX date display](ux).
 | State | Feedback |
 |-------|----------|
 | No saves | The load list says to start a New League |
+| Followed club's game | The row's club name is gold and the chip reads `FOLLOWED`; a tap on the row opens the match, there is no AUTO switch |
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the caption reads `CONTINUE OPENS THE NEXT WATCH` |
 | Watched match at full time | The broadcast keeps its `FULL TIME` card, its line reading `PRESS SPACE` / `TAP TO RETURN TO THE SEASON`; no match control acts on the ended game |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
