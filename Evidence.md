@@ -4,7 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #89 Per-goal match-report highlights (container) | fix merged (PR pending); awaiting review | [evidence/issue-89](issue-89) |
+| #89 Per-goal match-report highlights (container) | fix merged (PR #97); awaiting review | [evidence/issue-89](issue-89) |
 | #72 League table compact/full readings, home/away, sort (container) | fix merged (PR #95); awaiting review | [evidence/issue-72](issue-72) |
 | #73 League table: store and update home/away aggregates | fix merged (PR #95); awaiting review | [evidence/issue-73](issue-73) |
 | #74 League table UI: compact/full, sort, remember prefs in the save | fix merged (PR #95); awaiting review | [evidence/issue-74](issue-74) |

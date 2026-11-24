@@ -1,7 +1,7 @@
 # Evidence — issue #89
 
 - Issue: https://github.com/waigore/footballsim/issues/89 (with #90, #91, #92, #93, #94)
-- PR: linked on the issue when opened (squash auto-merge)
+- PR: [#97](https://github.com/waigore/footballsim/pull/97) (squash auto-merge)
 - Design record: [DR-20261124-04](dr-20261124-04)
 - Rules: [Season — Goal clips](season) · [ux/league-season](ux/league-season)
 - Platform(s) exercised: macOS desktop (windowed 1600×900 capture); generation
