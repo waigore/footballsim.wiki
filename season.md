@@ -118,6 +118,11 @@ assists, cards). The real-world snapshot keeps its own sections, labelled
 season keeps no per-match shots or rating — an auto result is synthetic — so a
 player's line does not promise them. See [DR-20261125-08](dr-20261125-08).
 
+A club page also reads the season **ahead**: `RESULTS` are the games already
+played, and `NEXT FIXTURES` are the ones still to come, soonest first, from the
+open season's clock or the snapshot's remaining schedule — an unplayed fixture
+never reads as a `0 – 0` result ([DR-20261125-10](dr-20261125-10)).
+
 ## Lineups
 
 Every club fields the strongest eligible player in each slot of its preferred

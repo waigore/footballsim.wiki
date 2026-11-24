@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-10 — The club page reads the season ahead
+- **Change:** A club's `RESULTS` are the games already played — an unplayed fixture never renders as a `0 – 0` result — and `NEXT FIXTURES` lists the games still to come, soonest first, from the open season's clock or the snapshot's remaining schedule: one row per fixture with its date, gameweek and `HOME v AWAY`, each row opening the opponent. A club with nothing left says so (`NO FIXTURES LEFT · THE SEASON IS COMPLETE`).
+- **Impact:** UX — Team dashboard (Results, Next fixtures, Actions, States), Season (the encyclopedia reading); `pl_repository.gd` (`fixtures` results-only, new `upcoming`), `league_ledger.gd` (season `upcoming`), `wiki_model.gd`; new `test_wiki_upcoming.gd`; impact map.
+- **Record:** [DR-20261125-10](dr-20261125-10)
+
 ## DR-20261125-09 — Teams of Interest: a followed club's games stay on Watch
 - **Change:** A season save keeps a shortlist of clubs (`league_interest`); every unplayed fixture involving one is forced onto Watch and the clock holds for it, and unmarking returns those fixtures to Auto unless the opponent is still followed. Marking is a `FOLLOW`/`FOLLOWING` door on the club's team page while a season is open, and a followed club's name is gold on the hub's fixture rows, the hub's side table and both table readings; a followed game's chip reads `FOLLOWED` and carries no switch.
 - **Impact:** Season (Teams of Interest); UX — League season (gold names, the FOLLOWED chip), UX — Team dashboard (the follow door); `league_interest.gd`, `league_planner.gd`, `league_save.gd`/`league_record.gd`, `league_season.gd`, `wiki_interest.gd`, `wiki_screen.gd`/`wiki_host.gd`, `league_sheet.gd`/`league_table_view.gd`/`league_view.gd`; league-interest, wiki-interest, league-season and league-sheet suites; issue #104.

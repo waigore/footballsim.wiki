@@ -15,12 +15,15 @@
 | Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
 | Squad | Shirt number, name, position, overall — every row opens the player |
-| Results | The club's most recent fixtures with scores: the season's played ones (`RESULTS · SEASON`) while a save is bound, otherwise the snapshot's |
+| Results | The club's most recent fixtures with scores — only games already played: the season's (`RESULTS · SEASON`) while a save is bound, otherwise the snapshot's (`RESULTS · SNAPSHOT`) |
+| Next fixtures | The fixtures the club still has to play, soonest first — the season's remaining schedule (`NEXT FIXTURES · SEASON`) while a save is bound, otherwise the snapshot's (`NEXT FIXTURES · SNAPSHOT`). One row per fixture: date and `HOME v AWAY`, with the gameweek (`GW 12`) beside the date while a save is open — the snapshot ships its schedule without gameweeks, so that column is absent rather than reading `GW 0`. A fixture ahead never carries a score |
 | In Footballsim | Record (P/W/D/L/GF/GA/PTS) and scorer chart, shown only once a match is recorded; in a season the record is already in the season block, so only the season scorer chart is appended |
 
 ## Actions
 
-- Squad row → player page; result row → the opponent's page.
+- Squad row → player page; result row → the opponent's page; a fixture ahead →
+  the opponent's page too, so the next game is one tap from the club that plays
+  it ([DR-20261125-10](dr-20261125-10)).
 - `FOLLOW` / `FOLLOWING` marks or unmarks the club on the open season's Teams of
   Interest shortlist — its games then stay on Watch ([Season](season),
   [DR-20261125-09](dr-20261125-09)). A page opened outside a season carries no door.
@@ -34,6 +37,7 @@
 | No sim matches yet | The in-sim block is absent rather than an empty table |
 | Snapshot missing a figure | A dash, never a zero |
 | No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` |
+| Nothing left to play | The fixtures block says `NO FIXTURES LEFT · THE SEASON IS COMPLETE` (a season) or `NO FIXTURES LEFT · THE SNAPSHOT ENDS HERE` (no save) |
 | Club followed | The header door reads `FOLLOWING` in gold; with no season open the door is not drawn |
 
 ## Platform notes
