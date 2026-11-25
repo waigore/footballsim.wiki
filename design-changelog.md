@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-13 — The match HUD hides; the score stays
+- **Change:** The match overlay can hide its chrome with a short slide — the fixture panel, stats, manager card, commentary ticker, play-state line, control bar and player dossier leave, while the scoreboard, goal card, half/full-time card, intro sheet, paused banner and the replay/simulating flags stay. A discreet `HIDE HUD` / `SHOW HUD` pill above the ticker never moves, `U` does the same, and the choice is saved to `user://prefs.cfg` and mirrored by a **MATCH HUD** switch on the Settings sheet. A phone opens a match in follow camera; the desktop still opens wide.
+- **Impact:** UX — Match screen, UX — Settings, UX; `prefs.gd`, `hud_layout.gd`, `hud.gd`, `hud_chrome.gd`, `settings_screen.gd`, `app_shell.gd`, `menu_host.gd`, `match_input.gd`, `match_view.gd`, `main.gd`; new `test_hud_toggle.gd`; issue #158.
+- **Record:** [DR-20261125-13](dr-20261125-13)
+
 ## DR-20261125-12 — A held club name is the shortlist's own door
 - **Change:** Holding a club name — long-press on touch, click-and-hold with a mouse — raises one Teams of Interest card under the finger: it names the club, states the rule and carries `FOLLOW <ABBR>` / `STOP FOLLOWING <ABBR>`. A short tap keeps the press it always ran, a drag scrolls instead, and with no league save open a hold is an ordinary press. Followed names print gold on every surface that prints a club: hub rows, side table, both table readings, calendar lines, report and roundup lines, encyclopedia league rows and club chips, picker cards and the match scoreboard.
 - **Impact:** UX — League season (flow, actions, states), UX — Match screen, UX — Team dashboard, UX, Season; new `interest_press.gd`/`interest_menu.gd`/`interest_hold.gd`/`interest_layer.gd`/`interest_names.gd`, plus `sheet_pointer.gd`, the league sheets and screen, the wiki body/model/screen, the picker, the overlay and the input router; new `test_interest_long_press.gd`; issue #107.

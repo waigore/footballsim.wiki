@@ -17,6 +17,7 @@
 | Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
 | Pitch | Players, ball, movement trail for the pinned player, the named official |
 | Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart, **menu** (touch/compact adds teams, eight) |
+| Bottom left, above the ticker | The **HUD show/hide pill** — the one door that never hides ([DR-20261125-13](dr-20261125-13)) |
 | Bottom right | Match-mode status and the hover/track hint |
 
 ## Manager feedback
@@ -58,6 +59,32 @@ The commentary ticker **never** covers a control:
 - the two are read from `scripts/ui/hud_layout.gd` and a layout test asserts they never intersect, at any supported viewport.
 
 Anything else anchored to the bottom (the "simulating · next chance" chip, the intro card) sits above the ticker, never over it.
+
+## HUD show/hide
+
+The broadcast can be cleared to the pitch ([DR-20261125-13](dr-20261125-13)). The
+choice is one preference, reachable three ways, and it never costs the score:
+
+| Way | How |
+|-----|-----|
+| Pill | Bottom-left, above the ticker: `HIDE HUD` / `SHOW HUD`. It is painted in every state and never slides |
+| Key | `U` toggles the same state |
+| Settings | The **MATCH HUD** switch on the [Settings](ux/settings) sheet reads and writes the same pref |
+
+- **What leaves.** The fixture panel, the match-stats card, the manager card,
+  the commentary ticker, the play-state line, the control bar and the player
+  dossier. The top row lifts and the bottom strip drops over 0.22 s; the token
+  numbers on the pitch fade with them.
+- **What stays.** The scoreboard (score, clock, half, possession), the goal
+  card, the half/full-time whistle card, the opening team sheet, the paused
+  banner, and the `SIMULATING · NEXT CHANCE` / `◀ REPLAY` flags. A hidden HUD
+  still tells the player what is happening.
+- **Never blocking.** The slide is drawn, not waited on: the match keeps
+  ticking under it, and a hidden band's doors stop answering presses the moment
+  it is fully off.
+- **Remembered.** The choice is saved to `user://prefs.cfg` under `ui/hud_visible`
+  and restored on the next launch and the next match. Chrome is shown until the
+  player turns it off; the launcher's `--clear-cache` resets it.
 
 ## The whistle card
 
@@ -103,5 +130,6 @@ made it.
 
 - All chrome is drawn in the HUD's own canvas and scales with the viewport; the ticker width, control bar and manager card are the only fixed budgets.
 - The `MENU` door sits on the bar on every platform (phone bars also carry `TEAMS`); there is no hover-only exit.
+- A phone opens every match in the **follow** camera; the desktop opens wide. `C` / the `CAMERA` door switches either way on both platforms ([DR-20261125-13](dr-20261125-13)).
 - Menu music never plays under the match; leaving the match stops it before the shell reopens.
 - No hover-only affordance: every button has a keyboard shortcut printed on it; the manager card is tappable anywhere on its surface.
