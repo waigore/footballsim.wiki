@@ -1,8 +1,8 @@
 # Evidence — issue #171
 
 - Issue: https://github.com/waigore/footballsim/issues/171
-- PR: [#178](https://github.com/waigore/footballsim/pull/178) — auto reports
-  tag and show penalties
+- PR: [#178](https://github.com/waigore/footballsim/pull/178) — merged
+  (af21aac); auto reports tag and show penalties
 - Platform(s) exercised: macOS desktop, real windowed run at 1600×900
   (`chrome_scale = 1.250`, design space 1280×720), and the phone design space
   913×514 by scaling the league layer; suites and the smoke run headless.
