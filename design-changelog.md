@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261126-05 — A phone's rows and the drawer door are thumb-sized
+- **Change:** A touch sheet lays the table's club rows at 49 design units (48 of hit area plus the sheet's one-unit divider) and its column band as a 48-unit handhold, so a header press is aimable and a fingertip no longer covers two clubs; the desktop table keeps its 22-unit pitch and one-line caption, unchanged. The pose carries the device (`view["touch"]`), so layout and hit test cannot disagree. The left panel's drawer handle becomes a labelled 48-unit `NAV` square set inboard of Android's gesture strip on touch; a desktop keeps the tall edge sliver, which a mouse finds and which covers no club row. A phone now shows fewer clubs per screen and scrolls, as a long division already did.
+- **Impact:** UX — League season; new `league_table_head.gd`, `league_table_view.gd`, `league_panel.gd`, `league_screen.gd`, `league_view.gd`; new `test_league_touch_targets.gd`, new `tools/league_touch_shots.gd`; evidence #204; issue #204.
+- **Record:** [DR-20261126-05](dr-20261126-05)
+
 ## DR-20261126-04 — The main menu's title block yields to its doors
 - **Change:** The wordmark, its tagline and the door column are placed by one `MenuScreen.layout` instead of two independent offsets, so a phone's `START SIM` panel can no longer climb over the title (#199). The doors keep their 44-unit tap height first; the title is then lifted into the band above the column, the tagline dropped, the wordmark stepped down a 96 → 32 ladder, and only a window shorter than any handset keeps its doors and drops the wordmark. The tagline now reads on a landscape handset with five or six doors, and the wordmark never paints past the sheet's right edge, so a portrait window shows a smaller one.
 - **Impact:** UX — Main menu; `scripts/ui/menu_screen.gd`, `tests/test_menu_nav.gd`; evidence #199; issue #199.

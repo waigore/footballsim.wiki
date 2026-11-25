@@ -41,6 +41,11 @@ press away in the left panel.
 
 - A tab on the left edge (three lines) opens the panel. It stays in place over
   the open panel, so closing is the same press as opening.
+- On a phone the tab is a labelled `NAV` square — three gold rules with the word
+  under them — 48 design units on a side and set inboard of the system gesture
+  strip, so a thumb can aim at it; a desktop keeps the tall sliver against the
+  edge, where a mouse finds it and it covers no club row
+  ([DR-20261126-05](dr-20261126-05)).
 - The panel slides in from the left edge over a dimmed sheet and settles in
   about a fifth of a second; a press beside it, the tab, or `Esc` puts it away
   without changing the reading underneath. Once settled it costs no input.
@@ -96,6 +101,11 @@ press away in the left panel.
 - A phone sheet keeps the whole record on one line: the number boxes and the air
   between them tighten before the club name does. Below that floor — a window
   narrower than a phone — the sheet pans sideways.
+- A phone lays the club rows at one club per finger and the column band as a
+  handhold of the same height, so a tap on a row or a header lands where it was
+  aimed; the reading shows fewer clubs per screen and scrolls. A desktop keeps
+  the dense pitch, twenty clubs and the whole record above the fold
+  ([DR-20261126-05](dr-20261126-05)).
 
 ## Dates
 
@@ -172,8 +182,8 @@ See [UX date display](ux).
 | Leave a goal clip | `S` skips it, or it ends by itself → the report, where it was left | Tap skip, or wait |
 | Delete a save | Click the row's `X`, then `DELETE` (`Enter` answers it) | Tap `X`, then `DELETE` |
 | Put a delete away | `CANCEL`, `Esc`, `Backspace` or `BACK` → the list, untouched | Tap `CANCEL` |
-| Save or swap a save | Click `SYSTEM` in the left panel, then a row | Tap the panel tab, then `SYSTEM`, then the row |
-| Open or close the left panel | Click the tab on the left edge | Tap the tab |
+| Save or swap a save | Click `SYSTEM` in the left panel, then a row | Tap the `NAV` door, then `SYSTEM`, then the row |
+| Open or close the left panel | Click the tab on the left edge | Tap the `NAV` door on the left edge |
 | Leave the team page | `‹ BACK`, `Esc`, `Backspace` or `✕` → the season, where it was left | Tap BACK or ✕ |
 | Scroll a sheet | Wheel, trackpad pan, drag, `↑`/`↓`, `Page Up/Down`, `Home/End` | Drag a finger |
 | Pan a wide table sideways | Drag, or a trackpad pan | Drag a finger |
@@ -202,7 +212,9 @@ See [UX date display](ux).
 ## Platform notes
 
 - Every door, chip and row is a tap target of at least 24 design units; the
-  overlay scales so a phone tap is about 44 real units.
+  overlay scales so a phone tap is about 44 real units. On a touch sheet the
+  league table's club rows and column headers, and the panel's `NAV` door, are
+  laid at 48 design units instead ([DR-20261126-05](dr-20261126-05)).
 - The hub drops the table column on a short viewport, so the fixture list gets
   the width; the panel's tab stays on screen.
 - A result block splits its row into two equal event columns at every width,
