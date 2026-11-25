@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-14 — The briefing before kick-off, and a season that keeps its absentees
+- **Change:** Every watched league match and every single-match KICK OFF opens a pre-match briefing: both expected elevens on their own pitches (numbers, surnames, gold armband), an `OUT` list per side, one template manager quote each and a short desk blurb, then `CONTINUE`/`KICK OFF`, `SKIP` or a 10 s auto-advance; `BACK`/`Esc` leaves without starting. The season now keeps availability: injuries are graded (knock → severe) with hidden days and a recovery rate that settles on each month tick, the auto path synthesises injuries at the engine's rate, and cards become PL 2026-27 bans (5 by MD19, 10 by MD32, 15, straight and second yellows). The strongest XI skips anyone ruled out.
+- **Impact:** Injuries (season carryover), new Suspensions, Season (Availability, save tables, lineups), UX (screen map, flows), new UX — Pre-match, UX — League season, Simulation rules; new `season_availability.gd`/`league_settle.gd`/`pre_match_*.gd`, plus `match_events.gd`, `strongest_xi.gd`, `league_season.gd`, `league_save.gd`, `league_host.gd`, `fixture_sheet.gd`, `match_input.gd`, `main.gd`; new `test_season_availability.gd`, `test_pre_match.gd`; issues #154–#157.
+- **Record:** [DR-20261125-14](dr-20261125-14)
+
 ## DR-20261125-13 — The match HUD hides; the score stays
 - **Change:** The match overlay can hide its chrome with a short slide — the fixture panel, stats, manager card, commentary ticker, play-state line, control bar and player dossier leave, while the scoreboard, goal card, half/full-time card, intro sheet, paused banner and the replay/simulating flags stay. A discreet `HIDE HUD` / `SHOW HUD` pill above the ticker never moves, `U` does the same, and the choice is saved to `user://prefs.cfg` and mirrored by a **MATCH HUD** switch on the Settings sheet. A phone opens a match in follow camera; the desktop still opens wide.
 - **Impact:** UX — Match screen, UX — Settings, UX; `prefs.gd`, `hud_layout.gd`, `hud.gd`, `hud_chrome.gd`, `settings_screen.gd`, `app_shell.gd`, `menu_host.gd`, `match_input.gd`, `match_view.gd`, `main.gd`; new `test_hud_toggle.gd`; issue #158.

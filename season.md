@@ -11,7 +11,7 @@ page is the mechanics source of truth; the screens live in
 | Owner | Holds |
 |-------|-------|
 | Shipped game | `data/pl_seed.sqlite` — competition, 20 clubs, squads, the 2026-27 snapshot calendar |
-| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `league_rules`, `league_fixture`, `match_event`, `league_table`, `league_player_stat` |
+| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `league_rules`, `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
 standings at its snapshot date (24 Nov 2026, eleven games in) and its fixtures
@@ -125,13 +125,38 @@ played, and `NEXT FIXTURES` are the ones still to come, soonest first, from the
 open season's clock or the snapshot's remaining schedule — an unplayed fixture
 never reads as a `0 – 0` result ([DR-20261125-10](dr-20261125-10)).
 
+## Availability
+
+Every club carries its absentees through the season, on both outcome paths
+([DR-20261125-14](dr-20261125-13)).
+
+- **Injuries** are graded when they land (knock → muscle → ligament → severe),
+  carry a hidden day count and heal on a **month tick** of the season clock. The
+  player reads weeks or months; the days stay in the save. Full table:
+  [Injuries](injuries).
+- **Suspensions** follow the Premier League 2026-27 disciplinary table — five
+  yellows by gameweek 19, ten by 32, fifteen at any time, plus straight and
+  second yellows — and are served by the club's next fixtures. Full table:
+  [Suspensions](suspensions).
+- Both paths settle a finished fixture the same way (`LeagueSettle`), so an
+  auto-simmed match and a watched one leave identical availability.
+- The auto path has no fatigue model, so it synthesises injuries at the engine's
+  own rate rather than risk-free seasons.
+- Rows live in `league_absence`, one per absent player; the thresholds already
+  punished live in `league_discipline`. A save written before this feature gets
+  both tables on open and starts with nobody out.
+- The pre-match briefing is the only screen that reads them
+  ([UX — Pre-match](ux/pre-match)).
+
 ## Lineups
 
 Every club fields the strongest eligible player in each slot of its preferred
 formation: the exact role first, then another role on the same line, then the
-best remaining player (a keeper only keeps). The chosen eleven is written into
-the save's own player rows, so the Poisson path and the match engine field the
-same side all season.
+best remaining player (a keeper only keeps). A player the season has ruled out
+(injured or suspended) is skipped; if fewer than eleven are fit, the remaining
+slots take the best ruled-out bodies so the side still kicks off with eleven.
+The chosen eleven is written into the save's own player rows, so the Poisson path
+and the match engine field the same side all season.
 
 ## Outcomes
 

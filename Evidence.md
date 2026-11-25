@@ -12,6 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #154 Pre-match briefing + season availability (container; covers #155, #156, #157) | in progress (PR #161) | [evidence/issue-154](evidence/issue-154) |
 | #158 Match HUD toggle + mobile default follow camera | ready for review (merged #160) | [evidence/issue-158](https://github.com/waigore/footballsim/wiki/issue-158) |
 | #103 Teams of Interest + left nav (container; covers #105, #106, #108, #110) | ready for review (merged #142, #148, #149, #150) | [evidence/issue-103](https://github.com/waigore/footballsim/wiki/issue-103) |
 | #126 Sub-10-unit non-match captions are hairlines | fix merged (PR #135, #152); awaiting review | [evidence/issue-126](https://github.com/waigore/footballsim/wiki/issue-126) |

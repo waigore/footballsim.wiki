@@ -1,0 +1,57 @@
+# UX — Pre-match
+
+| Field | Value |
+|-------|-------|
+| **Purpose** | Give a watched match its broadcast context before the sim starts: the expected elevens, who is out, a manager line each and a desk blurb |
+| **Entry** | League **CONTINUE** when the day's next fixture is on **Watch**, or the fixture picker's **KICK OFF** |
+| **Exits** | **CONTINUE** / **KICK OFF** (or the ten-second auto-advance) → the match; **BACK** / `Esc` → the league hub or the picker, with the match **not** started |
+| **Rules** | [Season](season), [Injuries](injuries), [Suspensions](suspensions) |
+
+Established by [DR-20261125-14](dr-20261125-13).
+
+## Regions
+
+| Region | Contents |
+|--------|----------|
+| Header | Product wordmark, `PRE-MATCH`, and `PREMIER LEAGUE · MATCHDAY n · D/MMM/YYYY · HH:MM`; `BACK` top-left |
+| Club strip (per side) | Club colour bar, abbreviation, full name, table place (`7TH`) and the last five results (`W D L W W`, oldest first) |
+| Pitch (per side) | The expected XI in the club's own shape and kit, facing the other side; shirt number in each disc, the armband ringed in gold, surnames under the discs when the pitch is wide enough |
+| `OUT` (per side) | One line per absentee, `INJ` or `BAN` with the player's name and a public return: injuries in weeks or months, bans in matches. No absence reads `NO ABSENCES`; a long list shows four (three on a phone) and counts the rest `+n MORE` |
+| Quote (per side) | The manager's name and one line — derby, recent form, table pressure or the plain respect line |
+| News strip | `◈` and a short desk blurb: derby day, title race, survival watch or the plain matchday briefing |
+| Doors | `KICK OFF` (single match) or `CONTINUE` (league Watch) as the gold primary, `SKIP`, `BACK`, and the countdown line |
+
+## Actions
+
+| Control | Does |
+|---------|------|
+| `KICK OFF` / `CONTINUE`, `Enter`, `Space` | Start the match |
+| Auto-advance | Starts the match on its own after **ten seconds**, with the countdown in the caption |
+| `SKIP`, `S` | **Cancels** the auto-advance: the briefing stays on screen until the player kicks off, and the caption reads `BRIEFING HELD · CONTINUE WHEN READY` |
+| `BACK`, `Esc`, `Backspace` | Leave without starting: the league returns to its hub on the same day and the fixture keeps its `WATCH`; the picker returns with the same two clubs |
+
+- The XI is **read-only**: the strongest available eleven, minus anyone the
+  season has ruled out. There is no editing, no bench list and no swap.
+- `SKIP` never starts a match. It is the "let me read this" door beside the
+  clock, not a second kick-off.
+- Nothing on this screen needs hover; every door is a tap target on a phone.
+
+## States
+
+| State | Reads |
+|-------|-------|
+| League watch | `PREMIER LEAGUE · MATCHDAY n`, `CONTINUE`, absences and form from the save |
+| Single match | `FRIENDLY · SINGLE MATCH`, `KICK OFF`, no date and no season absences |
+| Nobody out | `OUT · 0` and `NO ABSENCES` on each side |
+| Held | The countdown is gone; the briefing waits |
+| Long absence list | Three rows on a phone, four on desktop, then `+n MORE` |
+
+## Platform notes
+
+- One reading surface at every size, like the rest of the non-match chrome: type
+  is lifted by the shared density floor and scales with the window.
+- Side by side on every size — the two pitches always face each other; the
+  pitches shrink and the names drop out (numbers only) on a narrow window rather
+  than stacking the sides.
+- Touch has no keyboard, so `SKIP` and `BACK` are always visible doors; the
+  `ENTER` hint under the primary is desktop-only.

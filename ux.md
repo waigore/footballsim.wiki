@@ -18,6 +18,7 @@ Established by [DR-20261122-01](dr-20261122-01).
 | Team dashboard | [ux/team-dashboard](ux/team-dashboard) | One club: season, tactics, squad, results, sim record |
 | Player dashboard | [ux/player-dashboard](ux/player-dashboard) | One player: attributes, season, career, sim line |
 | League season | [ux/league-season](ux/league-season) | New/Load League, the left panel (tables, calendar, Teams of Interest, Stats, System), hub planner, reports, podium |
+| Pre-match | [ux/pre-match](ux/pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
 
 _(add `ux/<screen>` and link here)_
 
@@ -32,6 +33,8 @@ _(none yet — add `ux/flows/<name>` and link here)_
 | Prefs: music level, match HUD | [ux/settings](ux/settings) | menu → settings → back |
 | Browse the encyclopedia | this page | picker or match → league / club / player → back stack |
 | Play a league season | [ux/league-season](ux/league-season) | menu → New League → wizard → hub → Continue/report → podium |
+| Watch a match | [ux/pre-match](ux/pre-match) | hub → Continue → **briefing** → match → FULL TIME card → hub |
+| Single match | [ux/pre-match](ux/pre-match) | menu → Start Sim → picker → KICK OFF → **briefing** → match |
 
 **Cold-start flow.** Launch opens the [main menu](ux/main-menu), not the fixture
 picker. **Start Sim** opens the picker; its **Back** returns to the menu, and
@@ -40,6 +43,13 @@ only prefs surface — the menu music level and the match HUD switch; **Quit** a
 `Esc` always raise a confirm first. From the match, the bar's `MENU` door (or
 `M`) returns to the menu with the match paused and `RESUME MATCH` waiting; `Esc`
 on the match raises the same quit confirm.
+
+**Match flow.** Nothing that is watched starts on the press that asks for it
+any more: a league **Continue** that reaches a **Watch**, and the picker's
+**KICK OFF**, both raise the [pre-match briefing](ux/pre-match) first. Its
+`CONTINUE` / `KICK OFF` or its ten-second auto-advance starts the sim; `SKIP`
+holds the briefing; `BACK` / `Esc` returns to the hub or the picker without
+starting. A Continue day with nothing to watch still settles on the same press.
 
 **Browse flow.** The sheet is a modal surface: opening it pauses the match (or
 keeps the fixture picker underneath) and closing restores exactly what was

@@ -1,14 +1,14 @@
 # Injuries
 
-In-match law. Parent: [Match](match).
+In-match law, and the season that carries it. Parent: [Match](match).
 
 | Field | Value |
 |-------|-------|
 | **Domain** | availability / substitutions |
-| **Status** | live |
-| **Code** | `scripts/sim/match_engine_rules.gd` (`_tick_injuries`, `_injure`) |
+| **Status** | live ([DR-20261125-14](dr-20261125-13)) |
+| **Code** | `scripts/sim/match_engine_rules.gd` (`_tick_injuries`, `_injure`), `scripts/sim/season_availability.gd` |
 
-## Causes
+## Causes (in match)
 
 | Cause | Rule |
 |-------|------|
@@ -17,18 +17,48 @@ In-match law. Parent: [Match](match).
 
 Both feed the same path: tired legs late in the match are the likeliest to break down, so injuries cluster in the second half.
 
-## Consequence
+## Consequence (in match)
 
 An injured player **never continues**:
 
-1. He is marked `injured`, counted in `stats[team]["injuries"]`, and an `injury` event names him.
+1. He is marked `injured`, counted in `stats[team][\"injuries\"]`, and an `injury` event names him.
 2. If the side has a change left **and** the bench has cover for his role, a substitute comes straight on into his slot (same role, formation slot and position). This consumes one of the five changes and does **not** wait for the substitution window.
 3. Otherwise he leaves and the side plays a man short for the rest of the match.
 
 The substitute is a fresh body at full stamina; the injured player cannot return.
+
+## Season carryover
+
+A body that goes down in a league fixture is out of the **season**, not only the
+match ([DR-20261125-14](dr-20261125-13)).
+
+| Severity | Days out (hidden) | Share |
+|----------|-------------------|-------|
+| Knock | 3–9 | 55 % |
+| Muscle | 10–28 | 28 % |
+| Ligament | 29–84 | 13 % |
+| Severe | 85–240 | 4 % |
+
+- The exact day count is **hidden**: the player reads a return in weeks or
+  months (`1 WEEK`, `3 WEEKS`, `4 MONTHS`) on the pre-match briefing and nowhere
+  else. The count and its expected date stay in the save
+  (`league_absence.days_left`, `due_on`).
+- Each injury carries its own **recovery rate** (0.8–1.2), drawn when it lands.
+  When the season clock crosses a **calendar month** boundary, every body heals
+  by the days that passed × its rate: fast healers come back early, slow ones
+  late, and no injury ever jumps.
+- A knock can therefore last until the next month boundary — recovery is
+  settled monthly, not daily.
+- The auto path (Poisson) synthesises injuries at the engine's own rate
+  (**22 %** a side per fixture) so an auto-simmed season loses players the way a
+  watched one does; the event is graded by the same table.
+- An injured player is **unavailable**: the expected XI skips him
+  ([Season — Lineups](season)), and the briefing lists him under `OUT`.
 
 ## Interactions
 
 - Injuries never carry a card: `red` stays false, so no card marker is drawn.
 - A side without a keeper is repaired first, as for a sent-off keeper.
 - Replay snapshots store the `injured` flag and the injury timer, so a rewind resumes the same injury state.
+- A club with fewer than eleven fit bodies fields who it has: the remaining
+  slots take the best ruled-out players, so a side always kicks off with eleven.
