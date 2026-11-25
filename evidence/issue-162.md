@@ -1,8 +1,10 @@
 # Evidence — issue #162
 
 - Issue: https://github.com/waigore/footballsim/issues/162
-- PR: [#170](https://github.com/waigore/footballsim/pull/170) — auto goal clips
-  are simulated, and BACK sits top-left on the report
+- PRs: [#170](https://github.com/waigore/footballsim/pull/170) — auto goal clips
+  are simulated, and BACK sits top-left on the report;
+  [#177](https://github.com/waigore/footballsim/pull/177) — the clip clock reads
+  the report's minute at the crossing
 - Platform(s) exercised: macOS desktop, real windowed run at 1600×900
   (`chrome_scale = 1.250`, design space 1280×720); suites, smoke and the clip
   packs headless.
