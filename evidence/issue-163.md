@@ -1,8 +1,8 @@
 # Evidence — issue #163
 
 - Issue: https://github.com/waigore/footballsim/issues/163
-- PR: [#176](https://github.com/waigore/footballsim/pull/176) — BACK top-left
-  and CONTINUE top-right on every sheet
+- PR: [#176](https://github.com/waigore/footballsim/pull/176) — merged as
+  `7735286`
 - Platform(s) exercised: macOS desktop, real windowed run at 1600×900
   (`chrome_scale = 1.250`, design space 1280×720) plus the handheld design
   space on the same window (730×411); suites and the season headless.
