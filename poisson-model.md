@@ -182,5 +182,6 @@ Earlier readings, kept for the record: the n = 40 census (23 Nov) read MCI v BUR
 envelope — a top home λ of 2.46 and an even fixture at 2.40 — without touching the
 engine. Dispersion is a shape question the retune does not change, but every table row
 above was read against the old λ (3.34 / 1.56): the mean and xG columns will now sit
-high until the engine is retuned toward the new model. That retune is a separate
-follow-up on #172; run the dispatch census after it, not before.
+high until the engine is retuned toward the new model. That retune is tracked as
+[#192](https://github.com/waigore/footballsim/issues/192); run the dispatch census
+after it, not before.

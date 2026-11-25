@@ -119,7 +119,7 @@ python tools/lint_arch.py                           OK
 The engine is untouched: its constants did not move. A 2-match probe
 (`tests/check_poisson_agreement.gd -- MCI IPS 2 8100`) reads engine xG 3.69 v 0.17
 against the new λ 2.46 v 0.63 — the engine now overshoots the model, which is the
-retune direction the census follow-up on #172 will close. Dispersion is untouched;
+retune direction #192 closes. Dispersion is untouched;
 the tier-2 census is not a PR gate.
 
 ## Logs
