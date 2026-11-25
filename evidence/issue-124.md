@@ -1,6 +1,8 @@
 # Evidence — issue #124
 
 - Issue: https://github.com/waigore/footballsim/issues/124
+- PR: [#131](https://github.com/waigore/footballsim/pull/131) (merged into
+  `main` as `5e1359a`)
 - Design record: [DR-20261125-03](dr-20261125-03)
 - Rules: [Season](season) · [UX — League season](ux/league-season) ·
   [UX — Match screen](ux/match-screen)
@@ -56,3 +58,20 @@ fixture is still in the day's plan, and the next Continue moves the clock on.
 `tests/test_league_sheets.gd` fixes the reading: a played row lays out without a
 chip, and `LeagueSheet.watch_pending()` stops promising CONTINUE opens a watch
 once that watch has a result.
+
+## Verification on merged `main`
+
+Re-run on `main` at `5e1359a` (the squash of PR #131) on Linux desktop under a
+virtual display at 1600×900:
+
+```
+WATCH date=2026-08-15 fixture=gw01-ARS-BOU viewer=ARS v BOU paused=false
+WHISTLE phase=full_time score=[0, 0] holding=true result_hold=true hud=true paused=false
+HUB date=2026-08-15 holding=false hub_open=true played=true score=[0, 0]
+EXIT ok fixture=gw01-ARS-BOU
+```
+
+The sheet's doors after the dismissal contain no `toggle:` entry — every row on
+the played day is `FT` with its score. `gd-tools test tests/test_league_ui.gd
+tests/test_league_sheets.gd tests/test_hud_chrome.gd tests/test_league_season.gd`
+passed **99 / 99** (16.0 s), so the acceptance holds on the merged tree.
