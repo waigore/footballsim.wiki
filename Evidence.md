@@ -12,6 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #123 QUIT in the season System sheet raises a hidden confirmation | fix merged (PR #136); awaiting review | [issue-123](https://github.com/waigore/footballsim/wiki/issue-123) |
 | #107 Long-press team context menu and yellow interest mark | fix merged (PR #149, #150); awaiting review | [evidence/issue-107](evidence/issue-107) |
 | #125 Roundup scorer lines do not say which club scored | fix merged (PR #138); awaiting review | [evidence/issue-125](evidence/issue-125) |
 | #104 Teams of Interest: a followed club's games stay on Watch | fix merged (PR #142); awaiting review | [evidence/issue-104](evidence/issue-104) |
