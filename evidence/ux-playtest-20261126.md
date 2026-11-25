@@ -106,6 +106,11 @@
 
 ## Clean / not filed
 
+- Non-match type: at both phone sizes every caption stays inside its panel, and
+  the phone chrome draws at roughly one design unit per density point, so the
+  smallest painted captions (league footers, row hints) measure about 10 dp of
+  type — the design's 10-unit floor, not a hairline. The match HUD's own sizing
+  was left alone and is not judged here.
 - Full-time card, match stats, scoreboard, commentary and the two-team results
   cards read correctly on the phone; the results event icons (goal ring, card
   bar, cyan sub cross) are distinguishable without a legend.
