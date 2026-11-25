@@ -26,8 +26,8 @@
 A settled `AUTO` matchday, Arsenal 7–1 Bournemouth. The three tagged penalties
 read on the scorer's name — `23' V. Gyökeres (PEN)`, `24' B. Saka (PEN)`,
 `87' M. Ødegaard (PEN)` — with no assist row under them, and the commentary line
-says `FROM THE SPOT!` / "holds his nerve from twelve yards". The other five goals
-keep their assists. The score is still the Poisson sample's own 7–1.
+says `PENALTY! … scores from the spot`. The other five goals keep their assists.
+The score is still the Poisson sample's own 7–1.
 
 ![Desktop match report with (PEN) rows](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-171-report-desktop.png)
 
@@ -50,7 +50,7 @@ Ndoye, Isak, Welbeck and Haaland elsewhere.
 Playing that goal's ▶ shows the taker alone over the ball at the spot, the keeper
 on his line and everyone else outside the area. One strike later the ball is in
 the net, the keeper is beaten, and the broadcast clock reads the report's minute
-(22:53 = 23') as the scoreboard moves to 2–0.
+(23:00) as the scoreboard moves to 2–0.
 
 ![Penalty setup in the auto clip](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-171-clip-setup.png)
 
