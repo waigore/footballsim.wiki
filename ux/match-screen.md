@@ -12,7 +12,7 @@
 | Region | Contents |
 |--------|----------|
 | Top centre | Score, clock (`45:00 +mm:ss` in added time), half, possession bar. The two club names are doors to their pages, and a **held** name raises the Teams of Interest card while a league season is open — a followed club's abbreviation is gold, the same mark the season's lists carry ([DR-20261125-12](dr-20261125-12)) |
-| Top left | `FOOTBALL SIM` wordmark, venue · city, competition, attendance, **referee name**, `CHANGE TEAMS` |
+| Top left | `FOOTBALL SIM` wordmark, venue · city, **the match's own competition** (`PREMIER LEAGUE` for a league watch, `FRIENDLY` for a single match, from the same binding the briefing prints — [DR-20261126-06](dr-20261126-06)), attendance, **referee name**, `CHANGE TEAMS` |
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change |
 | Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
 | Pitch | Players, ball, movement trail for the pinned player, the named official |

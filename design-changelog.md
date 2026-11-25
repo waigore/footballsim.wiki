@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261126-06 — One match names one competition
+- **Change:** A match's competition is resolved once, when the match starts (`MatchBilling`): a league Watch binds the home club's own competition and matchday from the file, a picker match binds a friendly with no league and no round. The briefing's caption, its desk blurb, the broadcast's fixture panel and the opening team sheet all print that one binding, so a single match no longer reads `FRIENDLY` on the briefing and `PREMIER LEAGUE` on the broadcast. A friendly's blurb announces no matchday and no table, and a friendly derby promises bragging rights rather than three points. The picker's footer ("20 CLUBS") and every chrome league name come from the file instead of a literal. Table places read as real ordinals (`1st`, `2nd`, `3rd`, `11th`, `21st`), caps (`2ND`) on the club strip.
+- **Impact:** UX — Pre-match, UX — Match screen; new `scripts/data/match_billing.gd`; `pl_repository.gd`, `pre_match_model.gd`, `pre_match_copy.gd`, `pre_match.gd`, `hud_top_band.gd`, `hud_banners_band.gd`, `hud.gd`, `league_host.gd`, `fixture_sheet.gd`, `team_select.gd`, `main.gd`; `test_pre_match.gd`, `test_hud_chrome.gd`, `tests/impact_map.toml`; evidence #209; issues #209, #207.
+- **Record:** [DR-20261126-06](dr-20261126-06)
+
 ## DR-20261126-05 — A phone's rows and the drawer door are thumb-sized
 - **Change:** A touch sheet lays the table's club rows at 49 design units (48 of hit area plus the sheet's one-unit divider) and its column band as a 48-unit handhold, so a header press is aimable and a fingertip no longer covers two clubs; the desktop table keeps its 22-unit pitch and one-line caption, unchanged. The pose carries the device (`view["touch"]`), so layout and hit test cannot disagree. The left panel's drawer handle becomes a labelled 48-unit `NAV` square set inboard of Android's gesture strip on touch; a desktop keeps the tall edge sliver, which a mouse finds and which covers no club row. A phone now shows fewer clubs per screen and scrolls, as a long division already did.
 - **Impact:** UX — League season; new `league_table_head.gd`, `league_table_view.gd`, `league_panel.gd`, `league_screen.gd`, `league_view.gd`; new `test_league_touch_targets.gd`, new `tools/league_touch_shots.gd`; evidence #204; issue #204.
