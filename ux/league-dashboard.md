@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | **Purpose** | Browse the whole league: table, leaders, clubs, results |
-| **Entry** | Fixture picker → **◈ LEAGUE**; in-match bar → **LEAGUE** (or `L`); any club page's league crumb |
+| **Entry** | Fixture picker → **◈ LEAGUE** (opens the default competition, the Premier League in the shipped seed); in-match bar → **LEAGUE** (or `L`); any club page's league crumb; another competition's chip on a hub |
 | **Exits** | `‹ BACK` / `Esc` (no crumb left) → returns to the picker or the paused match; `✕` |
 | **Rules** | None — presentation only. Data: [DR-20261123-01](dr-20261123-01) |
 
@@ -13,14 +13,16 @@
 |--------|----------|
 | Top bar | `‹ BACK`, `✕`, snapshot label |
 | Header | `PREMIER LEAGUE · 2026-27`, club count and snapshot date |
-| Crumb trail | Earlier pages; each crumb is a tap target |
-| Body (scrolls) | League table (20 rows), top scorers, club index, latest results, in-sim scorers when matches exist |
+| Crumb trail | Earlier pages; each crumb is a tap target, and a league crumb names its competition |
+| Competition index | A chip per competition the database carries, above the table: the league being read is the gold badge (no press), every other one opens its own hub ([DR-20261126-01](dr-20261126-01)) |
+| Body (scrolls) | League table (every club of this competition), top scorers, club index, latest results, in-sim scorers when matches exist |
 | Season readings | While a save is open the table, the results (`LATEST RESULTS · SEASON`) and the in-sim scorer chart are the season's own; the real-world top scorers keep `· SNAPSHOT` |
 | Footer | Input hint left, snapshot date right; scrollbar at the body's right edge |
 
 ## Actions
 
 - Tap a table row, club chip, scorer or result → that club's or player's page.
+- Tap another competition's chip → that competition's hub: its own table, scorers, clubs and results. With one competition in the file the index is the single badge for the page being read.
 - Wheel / trackpad pan / drag / `W`–`S` / arrows / `PgUp`–`PgDn` / `Home`–`End` scroll; the list is never paginated.
 - No hover-only control: every row and crumb is a tap, the footer prints the
   keys, and the body scrolls on touch.

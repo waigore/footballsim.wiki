@@ -11,6 +11,7 @@
 
 | Region | Contents |
 |--------|----------|
+| Competition chip | The competition the club plays in, at the top of the page; tap to walk to its hub ([DR-20261126-01](dr-20261126-01)) |
 | Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager; while a league season is open, a `FOLLOW` door (`FOLLOWING`, gold, on the shortlist) beside `‹ BACK`. The door is absent with no save loaded |
 | Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
@@ -29,7 +30,7 @@
   [DR-20261125-09](dr-20261125-09)). A page opened outside a season carries no door.
 - Holding the page's own title does the same thing, without leaving the page:
   the same card the season's lists raise ([DR-20261125-12](dr-20261125-12)).
-- Crumb trail shows the path taken (e.g. `LEAGUE › MUN`).
+- Crumb trail shows the path taken (e.g. `PREMIER LEAGUE › MUN`).
 - Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
 ## States

@@ -18,10 +18,11 @@
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
 | In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded. While a season is open it is the save's own line — `IN FOOTBALLSIM · SEASON`: apps, goals, assists, cards (the season keeps no per-match shots or rating) |
 | Club chip | Tap to walk to the club page |
+| Competition chip | The competition the player's club plays in, under the club chip; tap to walk to that hub ([DR-20261126-01](dr-20261126-01)) |
 
 ## Actions
 
-- The club chip is the only link out of the page besides back.
+- The club chip and the competition chip are the links out of the page besides back.
 - Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
 ## States

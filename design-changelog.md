@@ -2,6 +2,10 @@
 
 Newest first.
 
+## DR-20261126-01 — The encyclopedia's hubs are per competition
+- **Change:** The league hub is one competition's page, built from the `competition` row the database carries (title, season, club count, id) instead of a hard-coded "Premier League / 20 CLUBS / LEAGUE". Its table, scorers, club index, results and upcoming reads are competition-scoped; the live-season overlay answers only for a competition the save is playing. A new competition index sits at the top of the hub — the league being read is a gold badge, every other competition is a chip that opens its own hub — and club/player pages carry a chip back to their competition. The crumb names the league. The shipped one-league seed reads as before with the competition named.
+- **Impact:** UX — League dashboard; new `pl_competitions.gd`, new `wiki_competitions.gd`, `pl_repository.gd`, `wiki_model.gd`, impact map; new `test_pl_competitions.gd` (builds a second competition and proves two hubs); issue #190 (parent #185).
+- **Record:** [DR-20261126-01](dr-20261126-01)
 ## DR-20261125-21 — The load list keeps every save, and deleting asks first
 - **Change:** The Load League sheet lays out every named save and scrolls a library longer than the window, instead of stopping after the seventh row. The row's `X` now raises `DELETE SAVE?` over the list — the save's name, `DELETE` / `CANCEL` — and only that answer removes the file; `CANCEL`, `Esc`, `Backspace` and `BACK` put the question away, `Enter` answers DELETE, and the dialog swallows presses, scroll and keys behind it.
 - **Impact:** UX — League season (load row, actions, states); `league_sheet.gd`, new `league_delete.gd`, `league_overlay.gd`, `league_screen.gd`, `league_doors.gd`; `test_league_doors.gd`, `test_league_sheets.gd`, `test_league_ui.gd`.

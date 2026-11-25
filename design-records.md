@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-01](dr-20261126-01) | The encyclopedia's hubs are per competition | accepted | data-and-browsing |
 | [DR-20261125-21](dr-20261125-21) | The load list keeps every save, and deleting asks first | accepted | god-mode-season |
 | [DR-20261125-20](dr-20261125-20) | Goals only: the third match view | accepted | presentation |
 | [DR-20261125-19](dr-20261125-19) | Poisson λ is fitted to the last-10 PL scoring envelope | accepted | match-outcomes |
