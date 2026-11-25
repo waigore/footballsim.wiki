@@ -18,7 +18,7 @@ Established by [DR-20261122-01](dr-20261122-01).
 | Team dashboard | [ux/team-dashboard](ux/team-dashboard) | One club: season, tactics, squad, results, sim record |
 | Player dashboard | [ux/player-dashboard](ux/player-dashboard) | One player: attributes, season, career, sim line |
 | League season | [ux/league-season](ux/league-season) | New/Load League, the left panel (tables, calendar, Teams of Interest, Stats, System), hub planner, reports, podium |
-| Pre-match | [ux/pre-match](ux/pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
+| Pre-match | [Pre-match](Pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
 
 _(add `ux/<screen>` and link here)_
 

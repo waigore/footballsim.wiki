@@ -95,7 +95,7 @@ suites, 250+ tests) also passes locally.
   (season carryover), new [Suspensions](https://github.com/waigore/footballsim/wiki/suspensions),
   [Season](https://github.com/waigore/footballsim/wiki/season) (availability,
   save tables, lineups), [UX](https://github.com/waigore/footballsim/wiki/ux)
-  (screen map, match flow), new [UX — Pre-match](https://github.com/waigore/footballsim/wiki/pre-match),
+  (screen map, match flow), new [UX — Pre-match](https://github.com/waigore/footballsim/wiki/Pre-match),
   [UX — League season](https://github.com/waigore/footballsim/wiki/league-season),
   [Simulation rules](https://github.com/waigore/footballsim/wiki/simulation-rules),
   and [DR-20261125-14](https://github.com/waigore/footballsim/wiki/dr-20261125-13).
