@@ -75,6 +75,25 @@ full-time summary, encyclopedia and fixture picker.
 Evaluation bar: `RUB-P1-07` in the repository rubric. Established by
 [DR-20261124-03](dr-20261124-03).
 
+## Sheet chrome
+
+Every non-match sheet keeps its exits in the same corners
+([issue #163](https://github.com/waigore/footballsim/issues/163)):
+
+- **`BACK` is top-left** on every sheet that shows one: the league hub, table,
+  calendar, report and roundup, System, Stats, Teams of Interest, the podium,
+  the pre-match briefing, settings and the fixture picker.
+- **A primary door is top-right** on the same header band: `CONTINUE` on the
+  league hub, and `CONTINUE` / `KICK OFF` on the pre-match briefing. A title or
+  caption never runs under it; the line stops short of the door.
+- **Secondary actions stay secondary.** The pre-match `SKIP`, the table's
+  `COMPACT` / `FULL` and the podium's `TABLE` / `MAIN MENU` keep their own bar;
+  only the primary door takes the top-right corner.
+- The fixture picker's `LEAGUE` encyclopedia door takes the corner opposite
+  `BACK`, and the settings sheet keeps its centred title below the same corner.
+- The main menu's door stack and the quit confirm are unchanged: they carry no
+  `BACK` / `CONTINUE` chrome.
+
 ## Modals
 
 A confirmation draws **over** the sheet that raised it and answers first

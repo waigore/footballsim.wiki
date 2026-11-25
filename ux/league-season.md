@@ -13,16 +13,16 @@
 |--------|----------|
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
-| Hub | Save name, date and gameweek, played/total; today's fixtures — `AUTO`/`WATCH` chip on each unplayed game, `FT` and the score in the chip's place on a played one (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
-| Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page |
-| Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` |
+| Hub | Save name, date and gameweek, played/total; today's fixtures — `AUTO`/`WATCH` chip on each unplayed game, `FT` and the score in the chip's place on a played one (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `BACK` top-left and `CONTINUE` top-right, with the date/gameweek caption stopping short of CONTINUE and every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
+| Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
+| Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading: `SEARCH CLUBS` filters the league's clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK` |
 | Stats | `MATCHDAY REPORTS` and, under it, every played day as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once the season is complete (a season with no played day says "No matchdays played yet."); `BACK` |
 | Roundup | Every result from the matchday just played, with its scorers in minute order, each one labelled with the club that scored it (`BOU 35' T. Adams`; `no goals` for a blank scoreline); a run too long for the row counts what it cannot list (`+n`); tap a row for the report |
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)) |
-| Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip; a goal with no stored clip shows the text only. An empty report says "No goals or cards." |
-| System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` |
-| Podium | Champion, runner-up, European places, relegated clubs, top scorer, `TABLE`, `MAIN MENU` |
+| Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip; a goal with no stored clip shows the text only. An empty report says "No goals or cards."; `BACK` top-left |
+| System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` top-left |
+| Podium | Champion, runner-up, European places, relegated clubs, top scorer, `BACK` top-left, `TABLE`, `MAIN MENU` |
 
 ## League chrome
 
@@ -50,8 +50,12 @@ press away in the left panel.
 - Picking a row closes the panel and opens its sheet; the sheet keeps the
   scroll position it had, and `BACK` returns to the hub.
 - The hub's fixtures and table now run to the window's bottom edge, because no
-  bar is reserved for doors. The table sheet keeps its own bottom doors
-  (`BACK`, `COMPACT`, `FULL`) — they belong to that reading, not to the hub.
+  bar is reserved for doors. The table sheet keeps its own bottom bar with only
+  its two reading doors (`COMPACT`, `FULL`); `BACK` is in the header like every
+  other sheet, and the podium carries `BACK` beside `TABLE` / `MAIN MENU`.
+- Every sheet hangs its `BACK` in the top-left corner, and only a primary door
+  (`CONTINUE` on the hub) shares that header band on the right; the product rule
+  is in [UX sheet chrome](ux).
 
 ## Table readings
 
@@ -188,7 +192,7 @@ See [UX date display](ux).
   doors stay fixed. Drag, wheel, trackpad pan and the scroll keys all move it
   ([ux](ux) scroll contract).
 - On a narrow sheet the zone legend moves up beside the title, because the bottom
-  bar belongs to `BACK` and the two reading doors.
+  bar belongs to the two reading doors.
 - The `▶ PLAY` chip is 44×26 design units beside its goal, and the number keys
   do the same job, so neither touch nor keyboard depends on hover.
 - A date's weekday bubble answers a hover with a mouse and a held press on a

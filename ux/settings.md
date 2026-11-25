@@ -11,11 +11,11 @@
 
 | Region | Contents |
 |--------|----------|
-| Header | `FOOTBALL SIM` wordmark, `PREFS` kicker, centred `SETTINGS` title |
+| Header | Centred `SETTINGS` title; `BACK` sits in the top-left corner the wordmark used to hold |
 | Card, first row | `MENU MUSIC` with the current percentage, a `−` / `+` step pair and a draggable track |
 | Card, second row | `MATCH HUD` with an `ON` / `OFF` switch ([DR-20261125-13](dr-20261125-13)) |
 | Footer hint | `0% MUTES THE MENU MUSIC · CROWD IS UNAFFECTED` under the volume track |
-| Back | Top-right `‹ BACK` door (44 units tall) |
+| Back | Top-left `‹ BACK` door (44 units tall) |
 
 ## Actions
 

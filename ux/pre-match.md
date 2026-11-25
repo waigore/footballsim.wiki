@@ -13,13 +13,13 @@ Established by [DR-20261125-14](dr-20261125-13).
 
 | Region | Contents |
 |--------|----------|
-| Header | Product wordmark, `PRE-MATCH`, and `PREMIER LEAGUE · MATCHDAY n · D/MMM/YYYY · HH:MM`; `BACK` top-left |
+| Header | Product wordmark, `PRE-MATCH`, and `PREMIER LEAGUE · MATCHDAY n · D/MMM/YYYY · HH:MM`; `BACK` top-left and the gold `CONTINUE` / `KICK OFF` door top-right, with the caption stopping short of it |
 | Club strip (per side) | Club colour bar, abbreviation, full name, and the shape on the pitch with the table place and the last five results (`4-2-3-1 · 7TH · W D L W W`, oldest first) |
 | Pitch (per side) | The expected XI in the club's own shape and kit, facing the other side; shirt number in each disc, the armband ringed in gold, surnames under the discs when the pitch is wide enough (numbers only on a narrow window) |
 | `OUT` (per side) | One line per absentee, `INJ` or `BAN` with the player's name and a public return: injuries in weeks or months, bans in matches. No absence reads `NO ABSENCES`; a long list shows four (three on a phone) and counts the rest `+n MORE` |
 | Quote (per side) | The manager's name and one line — derby, recent form, table pressure or the plain respect line |
 | News strip | `◈` and a short desk blurb: derby day, title race, survival watch or the plain matchday briefing |
-| Doors | `KICK OFF` (single match) or `CONTINUE` (league Watch) as the gold primary, `SKIP`, `BACK`, and the countdown line |
+| Doors | `KICK OFF` (single match) or `CONTINUE` (league Watch) as the gold primary in the top-right corner, `SKIP` as the secondary door in the bottom bar, `BACK` top-left, and the countdown line under the briefing |
 
 ## Actions
 
@@ -54,4 +54,4 @@ Established by [DR-20261125-14](dr-20261125-13).
   pitches shrink and the names drop out (numbers only) on a narrow window rather
   than stacking the sides.
 - Touch has no keyboard, so `SKIP` and `BACK` are always visible doors; the
-  `ENTER` hint under the primary is desktop-only.
+  `ENTER` / `ESC` key line in the bottom bar is desktop-only.
