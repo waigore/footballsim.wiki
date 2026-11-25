@@ -14,8 +14,8 @@ Established by [DR-20261125-14](dr-20261125-13).
 | Region | Contents |
 |--------|----------|
 | Header | Product wordmark, `PRE-MATCH`, and `PREMIER LEAGUE · MATCHDAY n · D/MMM/YYYY · HH:MM`; `BACK` top-left |
-| Club strip (per side) | Club colour bar, abbreviation, full name, table place (`7TH`) and the last five results (`W D L W W`, oldest first) |
-| Pitch (per side) | The expected XI in the club's own shape and kit, facing the other side; shirt number in each disc, the armband ringed in gold, surnames under the discs when the pitch is wide enough |
+| Club strip (per side) | Club colour bar, abbreviation, full name, and the shape on the pitch with the table place and the last five results (`4-2-3-1 · 7TH · W D L W W`, oldest first) |
+| Pitch (per side) | The expected XI in the club's own shape and kit, facing the other side; shirt number in each disc, the armband ringed in gold, surnames under the discs when the pitch is wide enough (numbers only on a narrow window) |
 | `OUT` (per side) | One line per absentee, `INJ` or `BAN` with the player's name and a public return: injuries in weeks or months, bans in matches. No absence reads `NO ABSENCES`; a long list shows four (three on a phone) and counts the rest `+n MORE` |
 | Quote (per side) | The manager's name and one line — derby, recent form, table pressure or the plain respect line |
 | News strip | `◈` and a short desk blurb: derby day, title race, survival watch or the plain matchday briefing |
