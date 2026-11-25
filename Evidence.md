@@ -12,6 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #126 Sub-10-unit non-match captions are hairlines | fix merged (PR #135, #152); awaiting review | [evidence/issue-126](https://github.com/waigore/footballsim/wiki/issue-126) |
 | #123 QUIT in the season System sheet raises a hidden confirmation | fix merged (PR #136); awaiting review | [issue-123](https://github.com/waigore/footballsim/wiki/issue-123) |
 | #107 Long-press team context menu and yellow interest mark | fix merged (PR #149, #150); awaiting review | [evidence/issue-107](evidence/issue-107) |
 | #125 Roundup scorer lines do not say which club scored | fix merged (PR #138); awaiting review | [evidence/issue-125](evidence/issue-125) |
