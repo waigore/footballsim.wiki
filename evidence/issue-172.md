@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/172 (container; tools
   #173, retune #174, skill #175)
-- PRs: [#181](https://github.com/waigore/footballsim/pull/181) — λ fits the
-  last-10 PL scoring envelope (code + tools + tests);
+- PRs: [#181](https://github.com/waigore/footballsim/pull/181) — merged
+  (3942e2d); envelope, calibration tools and the retune;
   [#182](https://github.com/waigore/footballsim/pull/182) — merged (8bfd347),
   `calibrate-poisson-model` skill.
 - Platform exercised: macOS desktop, headless Godot 4.7.2; no physics render, no UI.
@@ -54,6 +54,21 @@ Last-10 PL envelope — football-data.co.uk Premier League full-time results (E0
 
 PASS: 8 of 8 gates passed
 ```
+
+The frozen pre-tune constants fail the same gates, which is what gives the
+envelope teeth — `-- 20 7000 home_xg=1.65 away_xg=1.45
+attack_elasticity=1.15 defence_elasticity=1.15 rho=-0.10`:
+
+```text
+  goals per game                    3.54   2.68 .. 3.28         FAIL
+  champion GF (mean)                 140   68 .. 106            FAIL
+  champion best 15 GF (mean)          63   32 .. 51             FAIL
+  blowout rate (margin 3+)         0.294   0.158 .. 0.205       FAIL
+FAIL: 4 of 8 gates passed
+```
+
+`MCI v IPS` at those constants is `λ 3.34 – 0.71`; a 140-goal champion is the
+"52 goals in 15 games" shape the owner reported.
 
 Same candidate at other seeds and lengths (all 8/8): seed 9000 (2.72 gpg,
 champion 96), seed 12345 (2.75, champion 92), 10 seasons (2.78), 40 seasons (2.76).
