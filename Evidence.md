@@ -17,6 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #199 Main menu title block vs the door column | ready for review | [evidence/issue-199](evidence/issue-199) |
 | #180 RESULTS carries CONTINUE; header chrome clears the title | ready for review (merged #183) | [evidence/issue-180](evidence/issue-180) |
 | #172 Poisson λ fits the last-10 PL scoring envelope (container; covers #173, #174, #175) | ready for review (merged #181, #182) | [evidence/issue-172](evidence/issue-172) |
 | #164 Match view: Goals only mode (container; covers #165, #166) | ready for review (merged #184) | [evidence/issue-164](evidence/issue-164) |

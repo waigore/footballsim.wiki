@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261126-04 — The main menu's title block yields to its doors
+- **Change:** The wordmark, its tagline and the door column are placed by one `MenuScreen.layout` instead of two independent offsets, so a phone's `START SIM` panel can no longer climb over the title (#199). The doors keep their 44-unit tap height first; the title is then lifted into the band above the column, the tagline dropped, the wordmark stepped down a 96 → 32 ladder, and only a window shorter than any handset keeps its doors and drops the wordmark. The tagline now reads on a landscape handset with five or six doors, and the wordmark never paints past the sheet's right edge, so a portrait window shows a smaller one.
+- **Impact:** UX — Main menu; `scripts/ui/menu_screen.gd`, `tests/test_menu_nav.gd`; evidence #199; issue #199.
+- **Record:** [DR-20261126-04](dr-20261126-04)
+
 ## DR-20261126-03 — A real-fixture gameweek is the weekend it was played on
 - **Change:** `FixtureCalendar.real_rows` stops rebuilding the 38 rounds from the pairings (circle-method decomposition, ordered by mean date) and reads the gameweek off the snapshot's dates instead. A new `date_rounds(rows, per_round)` walks the rows by date, a whole date joins one round, and a round closes when it would pass ten games or when a club on the date already plays in it. The opening weekend is gameweek one, every date carries one gameweek, no round is wider than three days, and the round number only moves forward with the clock. Generated mode is untouched.
 - **Impact:** Season — fixtures (real mode); `scripts/sim/fixture_calendar.gd`; `test_fixture_calendar.gd`; issue #206.
