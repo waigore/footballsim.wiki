@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261125-20](dr-20261125-20) | Goals only: the third match view | accepted | presentation |
 | [DR-20261125-19](dr-20261125-19) | Poisson λ is fitted to the last-10 PL scoring envelope | accepted | match-outcomes |
 | [DR-20261125-18](dr-20261125-18) | BACK is the season's own page history | accepted | god-mode-season |
 | [DR-20261125-17](dr-20261125-17) | A fixture reads as two teams, not a run | accepted | presentation |

@@ -11,7 +11,7 @@ Established by [DR-20261122-01](dr-20261122-01).
 | Screen | Page | Purpose |
 |--------|------|---------|
 | Main menu | [ux/main-menu](ux/main-menu) | Cold-start entry: Start Sim, Resume, Settings, Quit |
-| Settings | [ux/settings](ux/settings) | Menu music volume and the match HUD show/hide switch, persisted in `user://` |
+| Settings | [ux/settings](ux/settings) | Menu music volume, the match HUD show/hide switch and the match view (Highlights / Goals only / Full Match), persisted in `user://` |
 | Fixture picker | (documented on the match page) | Choose the two clubs and kick off; doors to the encyclopedia |
 | Match viewer | [ux/match-screen](ux/match-screen) | Watch the simulated match as a broadcast |
 | League dashboard | [ux/league-dashboard](ux/league-dashboard) | Table, leaders, clubs, results |
@@ -30,7 +30,7 @@ _(none yet — add `ux/flows/<name>` and link here)_
 |------|------|---------|
 | Cold start → match | this page | menu → Start Sim → fixture picker → KICK OFF → match |
 | Back out | this page | match → `M`/`MENU` → menu; `Esc` → quit confirm |
-| Prefs: music level, match HUD | [ux/settings](ux/settings) | menu → settings → back |
+| Prefs: music level, match HUD, match view | [ux/settings](ux/settings) | menu → settings → back |
 | Browse the encyclopedia | this page | picker or match → league / club / player → back stack |
 | Play a league season | [ux/league-season](ux/league-season) | menu → New League → wizard → hub → Continue/report → podium |
 | Watch a match | [ux/pre-match](ux/pre-match) | hub → Continue → **briefing** → match → FULL TIME card → hub |

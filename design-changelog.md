@@ -2,6 +2,10 @@
 
 Newest first.
 
+## DR-20261125-20 — Goals only: the third match view
+- **Change:** The broadcast gains a third view. `H` and the bar's mode door cycle Highlights → Goals only → Full Match (the door printing the view it is on), and Goals only rewinds on scored goals alone — converted penalties and own goals included — fast-forwarding every shot, corner, card and missed penalty at the Highlights rate. The choice is saved to `ui/match_mode` and restored on launch; the Settings sheet gains a `MATCH VIEW` row of three 44-unit segments (with `1`/`2`/`3` on desktop), its card grown and made to fit a short design space. The simulating chip reads `NEXT GOAL`, the status line `GOALS ONLY · SIMMING 24x` / `· LIVE`, and report clips are still cut for every goal in either replay mode.
+- **Impact:** UX — Match screen, UX — Settings, UX; `prefs.gd`, `highlight_director.gd`, `match_view.gd`, `main.gd`, `hud_controls_band.gd`, `hud_roster_band.gd`, `hud_top_band.gd`, `hud_commentary.gd`, `settings_screen.gd`, `app_shell.gd`, `menu_host.gd`; new `test_match_mode.gd`, new `tools/match_mode_shots.gd`; issues #164/#165/#166.
+- **Record:** [DR-20261125-20](dr-20261125-20)
 ## DR-20261125-19 — Poisson λ is fitted to the last-10 PL scoring envelope
 - **Change:** Poisson baselines and elasticities now fit the last-10 Premier League scoring bands (2015-16 … 2024-25) instead of the physics census: `HOME_XG` 1.65 → 1.35, `AWAY_XG` 1.45 → 1.16, both elasticities 1.15 → 0.98, `RHO` −0.10 → +0.08 so the sampled 1X2 stays on the pre-tune mix. A checked-in envelope (`data/pl_scoring_envelope.json`), a headless λ-audit + Monte Carlo tool (`tools/poisson_calibrate.gd`, ~0.6 s for 20 fixed-seed seasons) and a tier-1 gate replace "does it look right" tuning.
 - **Impact:** Poisson outcome model; `poisson_model.gd`, new `data/pl_scoring_envelope.json`, new `tools/poisson_calibration.gd` and `tools/poisson_calibrate.gd`, `docs/data.md`; `test_poisson_model.gd`; issues #172–#175; physics census retune is a separate follow-up.

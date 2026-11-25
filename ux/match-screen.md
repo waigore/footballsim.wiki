@@ -16,9 +16,9 @@
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change |
 | Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
 | Pitch | Players, ball, movement trail for the pinned player, the named official |
-| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart, **menu** (touch/compact adds teams, eight) |
+| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart, **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)) |
 | Bottom left, above the ticker | The **HUD show/hide pill** — the one door that never hides ([DR-20261125-13](dr-20261125-13)) |
-| Bottom right | Match-mode status and the hover/track hint |
+| Bottom right | Match-view status (`HIGHLIGHTS · SIMMING 24x`, `GOALS ONLY · LIVE`, `FULL MATCH · 2x`) and the hover/track hint |
 
 ## Manager feedback
 
@@ -60,6 +60,32 @@ The commentary ticker **never** covers a control:
 
 Anything else anchored to the bottom (the "simulating · next chance" chip, the intro card) sits above the ticker, never over it.
 
+## Match views
+
+The broadcast has three views and one preference
+([DR-20261125-20](dr-20261125-20)):
+
+| View | Between moments | What rewinds it |
+|------|-----------------|-----------------|
+| **Highlights** (default) | 24× fast-forward | a shot, a penalty, a corner, a card or a goal |
+| **Goals only** | 24× fast-forward | a scored goal — a converted penalty and an own goal included; shots, corners, cards and a missed penalty stay in the sim |
+| **Full Match** | the player's speed (1×, 2×, 4×, 8×) | nothing: the match plays through |
+
+- **Cycle.** Highlights → Goals only → Full Match → Highlights, from the bar's
+  mode door or `H`. The door prints the view it is on; the gold rule under it
+  marks Highlights, the view a cold start opens in.
+- **Remembered.** The choice is saved to `user://prefs.cfg` under `ui/match_mode`
+  the moment it changes, and restored on the next launch and the next match. It
+  is a player preference, not season state; the launcher's `--clear-cache`
+  returns it to Highlights.
+- **Same fast-forward budget.** Goals only sims at the Highlights rate — nothing
+  new is simulated, only the moments that rewind change — and `SKIP` advances ten
+  seconds or ends the live replay in both replay views. Inside a stored report
+  clip, `SKIP` still ends the clip and hands the report back.
+- **Report clips are mode-agnostic.** A watched season fixture stores one clip
+  per goal whichever view the player is watching in; the capture runs before the
+  director decides whether to replay.
+
 ## HUD show/hide
 
 The broadcast can be cleared to the pitch ([DR-20261125-13](dr-20261125-13)). The
@@ -77,8 +103,9 @@ choice is one preference, reachable three ways, and it never costs the score:
   numbers on the pitch fade with them.
 - **What stays.** The scoreboard (score, clock, half, possession), the goal
   card, the half/full-time whistle card, the opening team sheet, the paused
-  banner, and the `SIMULATING · NEXT CHANCE` / `◀ REPLAY` flags. A hidden HUD
-  still tells the player what is happening.
+  banner, the simulating chip (`NEXT CHANCE` in Highlights, `NEXT GOAL` in Goals
+  only) and the `◀ REPLAY` flag. A hidden HUD still tells the player what is
+  happening.
 - **Never blocking.** The slide is drawn, not waited on: the match keeps
   ticking under it, and a hidden band's doors stop answering presses the moment
   it is fully off.
@@ -118,8 +145,11 @@ made it.
 
 | State | Feedback |
 |-------|----------|
-| Highlights · simulating | pulsing "SIMULATING · NEXT CHANCE" chip; speed button reads `SIM` |
-| Highlights · live / replay | status line; replay banner; ticker gains `◀` |
+| Highlights · simulating | pulsing "SIMULATING · NEXT CHANCE" chip; status line `HIGHLIGHTS · SIMMING 24x`; speed button reads `SIM` |
+| Highlights · live / replay | status line `HIGHLIGHTS · LIVE`; replay banner; ticker gains `◀` |
+| Goals only · simulating | pulsing "SIMULATING · NEXT GOAL" chip; status line `GOALS ONLY · SIMMING 24x`; speed button reads `SIM` |
+| Goals only · live / replay | only scored goals rewind; status line `GOALS ONLY · LIVE`; replay banner; ticker gains `◀` |
+| Full Match | status line `FULL MATCH · <n>x`; the chosen speed runs the match; no replay |
 | Paused | `PAUSED` banner and status |
 | Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
 | Half / full time | centred whistle card: score, the goals that made it, and the hint; `R` replays |
@@ -132,4 +162,7 @@ made it.
 - The `MENU` door sits on the bar on every platform (phone bars also carry `TEAMS`); there is no hover-only exit.
 - A phone opens every match in the **follow** camera; the desktop opens wide. `C` / the `CAMERA` door switches either way on both platforms ([DR-20261125-13](dr-20261125-13)).
 - Menu music never plays under the match; leaving the match stops it before the shell reopens.
+- The mode door prints the full view name (`GOALS ONLY`) on both platforms; the
+  compact bar keeps the same three labels at its own width
+  ([DR-20261125-20](dr-20261125-20)).
 - No hover-only affordance: every button has a keyboard shortcut printed on it; the manager card is tappable anywhere on its surface.
