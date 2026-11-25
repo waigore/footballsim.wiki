@@ -12,6 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #171 Auto reports tag and show penalties | PR #178 open; awaiting merge | [evidence/issue-171](evidence/issue-171) |
 | #162 Auto goal clips are physics-simulated; report BACK top-left | fix merged (PR #170, #177); awaiting review | [evidence/issue-162](evidence/issue-162) |
 | #163 BACK top-left and CONTINUE top-right on every sheet | ready for review (merged #176) | [evidence/issue-163](evidence/issue-163) |
 | #154 Pre-match briefing + season availability (container; covers #155, #156, #157) | ready for review (merged #161) | [evidence/issue-154](evidence/issue-154) |

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-16 — An auto report can show a penalty
+- **Change:** A calibrated share of an `AUTO` fixture's synthetic goals is tagged as a converted penalty — about one goal in eight, matching the physics engine's own share of goals from spot kicks. A penalty row carries no assist, and the match report and the day's roundup mark it on the scorer's name (`V. Gyökeres (PEN)`), the shape the HUD gives an own goal. The auto clip of a tagged penalty is a spot kick: the taker alone over the ball, the keeper on his line, everyone else outside the area, one strike instead of a pass. The scoreline never moves — Poisson `sample()` stays the only source of goals — and watched matches keep the engine's real events. The tag is saved with the event and the clip, so a reopened report keeps its mark.
+- **Impact:** Season (synthetic reports, goal clips), Poisson outcome model, Design Records, Design Changelog, Evidence #171; `match_events.gd`, `league_roundup.gd`, `league_book.gd`, `league_highlights.gd`, `league_clips.gd`, `league_report.gd`, `league_save.gd`, `goal_highlight.gd`, `commentary.gd`, `goal_vignette.gd`; `test_league_rules.gd`, `test_league_sheets.gd`, `test_league_save.gd`, `test_goal_highlights.gd`; issue #171.
+- **Record:** [DR-20261125-16](dr-20261125-16)
+
 ## DR-20261125-15 — Auto report clips are simulated, not posed
 - **Change:** An `AUTO` fixture's report ▶ no longer plays a posed pack. A ten-second physics vignette simulates the chance — bodies steer with acceleration and a pace cap, the ball is dribbled, passed and struck with the engine's gravity, drag, swerve and bounce, and the keeper dives on a seeded reaction delay. Only the run, pass, aim, corner and delay come from the clip seed; the strike is solved against the flight it is then flown through, so the chance always ends with the report's scorer, assist and minute, and the clip's clock reads that minute at the crossing. `WATCH` clips still play the live capture. The match report also takes the league's header chrome: `BACK` top-left, no bottom bar.
 - **Impact:** Season (goal clips), UX — League season (report row, clip state); new `goal_vignette.gd`, plus `goal_highlight.gd`, `league_highlights.gd`, `league_book.gd`, `league_extra.gd`; `test_goal_highlights.gd`, `test_league_sheets.gd`; issue #162.

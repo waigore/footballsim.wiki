@@ -178,8 +178,16 @@ shape is:
 - goals: ST ~44%, wingers 15% each, CAM 11%, pivots 7%, full-backs 3%, centre-backs 1%
 - assists: 62% of goals carry one, favouring wide and creative roles
 - cards: ~1.8 yellows per side, 4% chance of a red, favouring pivots and the back line
+- penalties: about one goal in eight is a converted spot kick — the share the
+  physics engine's own matches produce (a 12-match seeded sample: 41 goals, 5
+  from penalties). A penalty carries no assist. The report and the roundup mark
+  the scorer `(PEN)`, the shape the HUD gives an own goal, and the auto clip is
+  a spot kick. The tag never moves the scoreline: it is one of the Poisson
+  sample's own goals, never an extra one.
 
-Every draw is seeded per fixture, so replaying a save reproduces the same report.
+Every draw is seeded per fixture, so replaying a save reproduces the same
+report — penalties included. The tag is saved with the event, so a reopened
+report still marks its spot kicks ([DR-20261125-16](dr-20261125-16)).
 
 ## Goal clips
 
@@ -192,6 +200,11 @@ a second. It is not an engine snapshot — see [DR-20261125-15](dr-20261125-15).
 |------|----------------------|
 | Auto | Simulated: a ten-second physics vignette of the chance — dribble, pass, strike, dive — constrained to finish with the report's scorer, assist and minute |
 | Watch | Cut from the live picture: the viewer's snapshot ring around the goal that was actually scored |
+
+- A tagged penalty's auto clip is a spot kick: the taker over the ball at the
+  spot, the keeper on his line, everyone else outside the area, one strike
+  instead of a pass. It still reads the report's scorer, minute and score
+  ([DR-20261125-16](dr-20261125-16)).
 
 - A simulated clip is not posed. Bodies steer with acceleration and a pace cap;
   the ball carries gravity, drag, swerve and bounce; the keeper dives on a seeded

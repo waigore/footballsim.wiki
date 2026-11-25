@@ -73,6 +73,11 @@ the plain model under-counts 0-0 and 1-1.
 - `sample()` → one scoreline, deterministic per seed
 - `outcomes()` → home / draw / away, over 2.5, both teams to score
 
+Poisson is **scoreline-only**: it does not model fouls, box duels or spot kicks.
+The season may tag a calibrated share of an auto report's goals as penalties for
+presentation ([Season](season)); the tag is applied to the scored goals after
+`sample()` and never changes λ, the scoreline or the census.
+
 ## Agreement with the engine (gated)
 
 The agreement is **CI-enforced**: a tier-2 census ([DR-20261123-02](dr-20261123-02), amended by

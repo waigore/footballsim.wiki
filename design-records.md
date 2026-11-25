@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261125-16](dr-20261125-16) | An auto report can show a penalty | accepted | god-mode-season |
 | [DR-20261125-15](dr-20261125-15) | Auto report clips are simulated, not posed | accepted (supersedes DR-20261124-04) | god-mode-season |
 | [DR-20261125-14](dr-20261125-14) | The briefing before kick-off, and a season that keeps its absentees | accepted | god-mode-season |
 | [DR-20261125-13](dr-20261125-13) | The match HUD hides; the score stays | accepted | presentation |
