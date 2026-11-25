@@ -84,8 +84,11 @@ Every non-match sheet keeps its exits in the same corners
   calendar, report and roundup, System, Stats, Teams of Interest, the podium,
   the pre-match briefing, settings and the fixture picker.
 - **A primary door is top-right** on the same header band: `CONTINUE` on the
-  league hub, and `CONTINUE` / `KICK OFF` on the pre-match briefing. A title or
-  caption never runs under it; the line stops short of the door.
+  league hub and on a settled day's `RESULTS`, and `CONTINUE` / `KICK OFF` on
+  the pre-match briefing. A title or caption never runs under it: the line stops
+  short of the door, and a title too long for the band is shortened with an
+  ellipsis rather than painted through ([issue
+  #180](https://github.com/waigore/footballsim/issues/180)).
 - **Secondary actions stay secondary.** The pre-match `SKIP`, the table's
   `COMPACT` / `FULL` and the podium's `TABLE` / `MAIN MENU` keep their own bar;
   only the primary door takes the top-right corner.

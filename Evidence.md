@@ -15,6 +15,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #180 RESULTS carries CONTINUE; header chrome clears the title | in progress (fix PR #183) | [evidence/issue-180](evidence/issue-180) |
 | #171 Auto reports tag and show penalties | ready for review (merged #178) | [evidence/issue-171](evidence/issue-171) |
 | #162 Auto goal clips are physics-simulated; report BACK top-left | fix merged (PR #170, #177); awaiting review | [evidence/issue-162](evidence/issue-162) |
 | #163 BACK top-left and CONTINUE top-right on every sheet | ready for review (merged #176) | [evidence/issue-163](evidence/issue-163) |
