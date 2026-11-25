@@ -4,6 +4,8 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-08](dr-20261126-08) | The chance quality reads how open the fixture is | accepted | match-outcomes |
+| [DR-20261126-07](dr-20261126-07) | The keeper dives on a carrier who has broken through | accepted | match-outcomes |
 | [DR-20261126-06](dr-20261126-06) | One match names one competition | accepted | presentation |
 | [DR-20261126-05](dr-20261126-05) | A phone's rows and the drawer door are thumb-sized | accepted | presentation |
 | [DR-20261126-04](dr-20261126-04) | The main menu's title block yields to its doors | accepted | presentation |

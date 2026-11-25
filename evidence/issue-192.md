@@ -76,8 +76,79 @@ identical to `origin/main` on this branch; the change is three constants in
 - `tools/e2e_smoke.gd` (MUN v MCI, seed 1000) still plays both halves to full
   time with the summary and the score agreeing.
 
-## Not landed
+## Not landed by that PR
 
 - The even fixture's level (~30% above λ) and the weak away side's thin chances
-  are chance **creation**, not pricing; they stay open on #192 and are ranked in
-  `docs/deferred.md`.
+  were left open on #192. The level half is closed below; the away side's thin
+  chances remain a creation question.
+
+# Follow-up — the keeper dive and the openness retune
+
+- PRs: [#213](https://github.com/waigore/footballsim/pull/213) (the keeper's dive
+  on a carrier), [#221](https://github.com/waigore/footballsim/pull/221) (the
+  chance reads the fixture's openness, refit) and
+  [#225](https://github.com/waigore/footballsim/pull/225) (the level centred on
+  the goals column) — all merged (squash), required checks green.
+- Design: [DR-20261126-07](dr-20261126-07) (the dive),
+  [DR-20261126-08](dr-20261126-08) (the openness refit).
+- Platform exercised: macOS desktop and GitHub's tier-2 runners (the census
+  dispatch); headless Godot 4.7.2.
+
+## What was still wrong
+
+The first refit (above) was measured with the walk-in leak in place: the keeper's
+dive on a carrier ran only after the ball came loose, so a carried ball over the
+line was a goal worth 0.85 xG about once a match at even strength — a goal source
+the model has no term for. With the dive reading the carrier, walk-ins fell to
+0.06 a match and the census read **24–53% under λ on three of the four cells**
+(MCI v IPS 2.31 – 0.25 against 2.46 – 0.63; MCI v MCI 0.88 – 1.12 against
+1.29 – 1.11, n = 32).
+
+The even fixture could not be fixed by the level alone: the engine's chance
+creation does not see the defence it faces, so its per-match xG total barely
+moves between a tight fixture and an open one while the model's λ total moves
+~30% between the anchors.
+
+## The big-n census (`census.yml` dispatch, n = 96)
+
+| Fixture | n | Engine goals | Model λ | Δ mean | Engine xG | Engine var | var/mean | Δ var | Band |
+|---------|---|--------------|---------|--------|-----------|------------|----------|-------|------|
+| MCI v IPS | 96 | 2.60 – 0.62 | 2.46 – 0.63 | **+6% / −2%** | 2.43 – 0.65 | 2.64 – 0.68 | 1.02 / 1.10 | +7% / +8% | ±41% / ±48% |
+| MCI v MCI | 96 | 1.35 – 1.06 | 1.29 – 1.11 | **+5% / −5%** | 1.17 – 1.08 | 1.58 – 1.09 | 1.17 / 1.03 | +23% / −1% | ±43% / ±44% |
+
+- **Every cell is inside the 10% mean target** on both anchors, and the xG column
+  (−1% / +3% and −9% / −2%) says the same thing with less noise.
+- **Dispersion is inside the gate** on both anchors: gaps of 7/8% and 23/−1%
+  against a 41–48% band at n = 96.
+- The run is
+  [#45712716249](https://github.com/waigore/footballsim/actions/runs/45712716249);
+  "slowest match" 77.5 s of the 120 s budget.
+
+## The default grid (tier-2's own, n = 32)
+
+| Fixture | n | Engine goals | Model λ | Δ mean | Engine var | Δ var | Band |
+|---------|---|--------------|---------|--------|------------|-------|------|
+| MCI v IPS | 32 | 2.84 – 0.56 | 2.46 – 0.63 | +15% / −11% | 2.78 – 0.58 | +13% / −8% | ±64% / ±76% |
+| MCI v MCI | 32 | 1.28 – 0.94 | 1.29 – 1.11 | −1% / −15% | 1.37 – 0.96 | +6% / −13% | ±68% / ±70% |
+
+Green ([#45712736155](https://github.com/waigore/footballsim/actions/runs/45712736155)).
+The wider cells are the grid's own noise at this n, not a different engine: the
+same constants read +6/−2 and +5/−5 at n = 96.
+
+## Watched play
+
+![MCI v IPS at 70 minutes](images/issue-192-watched-mci-ips-70.png)
+
+A watched MCI v IPS, played to 70 minutes through the real game scene at the
+retuned constants: 2-1, 13 shots to 8, 9 on target to 4, xG 1.45 to 0.55,
+possession 54/46, 1471 passes to 1244, one big chance, 309 events, and a live
+commentary line. Chance creation is untouched — the shot counts match the pre-
+retune census (21.7 v 7.6 over the whole match; this frame is mid-match) — so the
+retune priced chances, it did not deaden the play.
+
+## Model untouched
+
+`scripts/sim/poisson_model.gd` and `data/pl_scoring_envelope.json` are
+byte-identical to `origin/main`; the follow-up changes
+`scripts/sim/match_engine_squad.gd` (the constants and the per-match multiplier),
+`scripts/sim/match_engine_play.gd` (the keeper's dive) and two test suites.

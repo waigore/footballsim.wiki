@@ -145,47 +145,60 @@ asks the question its n can answer: has dispersion drifted further than sampling
 10% figure stays the calibration target, measured by big-n censuses (`tests/check_poisson_agreement.gd`,
 or dispatch `census.yml` with `n = 96`; the dispatch is a manual census, not the gate).
 
-**Current state, 26 Nov 2026 — after the finishing refit ([DR-20261126-02](dr-20261126-02)).**
-The multiplier now prices this page's λ: `XG_SCALE` 0.43 → 0.335,
-`XG_CONTEST_ELASTICITY` 0.95 → 0.78, and the venue premium in chance quality is gone —
-the engine's creation already gives the home side better positions, so pricing the venue
-again charged it twice. No creation, movement or AI constant moved: the shot counts are the
-same before and after (21.7 v 7.6 a match on the anchor), so a watched match keeps its
-rhythm and only what a chance is worth changed. `PoissonModel` is untouched.
+**Current state, 26 Nov 2026 — after the keeper dive and the openness retune**
+([DR-20261126-07](dr-20261126-07), [DR-20261126-08](dr-20261126-08)).
+Two engine sources sat between the census and λ. The keeper's dive on a carrier only ran
+once the ball had come loose, so a carried ball over the line was a goal worth a flat 0.85
+xG at about one a match at even strength — a goal source the model has no term for, and one
+that fell unevenly across the anchors. The dive now reads the carrier, so a walk-in survives
+only when the keeper is beaten. The first refit ([DR-20261126-02](dr-20261126-02)) had been
+measured with those walk-in goals in place and read 24–53% under λ once the dive landed; and
+the multiplier could not see the other half of the gap either — the engine's chance creation
+does not know the defence it faces, so a tight fixture's total barely moved while the model's
+λ total moves ~30% between the anchors. Both sides' multiplier now carries the model's own
+**openness** (λ total over the league baselines), and the constants are refitted:
+`XG_SCALE` 0.335 → 0.50, `XG_CONTEST_ELASTICITY` 0.78 → 0.13, the venue premium still zero.
+`PoissonModel` is untouched; creation, movement and AI constants did not move, so a watched
+match keeps its rhythm (21.7 v 7.6 shots on the anchor, 14 v 15 even).
 
 | Fixture | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
 |---------|---|--------------|---------|--------|------------|----------|-------|------|---------|
 | MCI v IPS, before | 32 | 3.00 – 0.66 | 2.46 – 0.63 | +22% / +4% | 2.90 – 0.56 | 0.97 / 0.85 | +18% / −12% | ±64% / ±76% | pass |
 | MCI v MCI, before | 32 | 2.06 – 1.38 | 1.29 – 1.11 | +60% / +24% | 2.00 – 1.34 | 0.97 / 0.97 | +55% / +21% | ±68% / ±70% | pass |
-| MCI v IPS, after | 32 | 2.53 – 0.66 | 2.46 – 0.63 | +3% / +4% | 1.55 – 0.68 | 0.61 / 1.04 | −37% / +9% | ±64% / ±76% | pass |
-| MCI v MCI, after | 32 | 1.78 – 1.44 | 1.29 – 1.11 | +38% / +30% | 1.79 – 1.54 | 1.00 / 1.07 | +39% / +40% | ±68% / ±70% | pass |
+| MCI v IPS | 96 | 2.60 – 0.62 | 2.46 – 0.63 | **+6% / −2%** | 2.64 – 0.68 | 1.02 / 1.10 | +7% / +8% | ±41% / ±48% | pass |
+| MCI v MCI | 96 | 1.35 – 1.06 | 1.29 – 1.11 | **+5% / −5%** | 1.58 – 1.09 | 1.17 / 1.03 | +23% / −1% | ±43% / ±44% | pass |
+| MCI v IPS | 32 | 2.84 – 0.56 | 2.46 – 0.63 | +15% / −11% | 2.78 – 0.58 | 0.98 / 1.04 | +13% / −8% | ±64% / ±76% | pass |
+| MCI v MCI | 32 | 1.28 – 0.94 | 1.29 – 1.11 | −1% / −15% | 1.37 – 0.96 | 1.07 / 1.02 | +6% / −13% | ±68% / ±70% | pass |
 
 Reading:
 
-- **The rating-gap anchor's level is on λ** (+3% / +4%). The champions' home fixture stops
-  reading three goals where the model asks 2.4, and blowouts come down with it.
-- **The even anchor is the honest limit of a pricing change.** It came down from +60% / +24%
-  to +38% / +30%, and a further 15% price cut left its home xG where it was (1.67 → 1.68):
-  an even fixture's level is set by chance *creation*, not by what a chance is worth.
-- **Dispersion stays inside the gate** on both anchors, before and after — the gate's
-  question is unchanged; the anchor's var now sits below λ (0.61 of the mean), which is the
-  price of pricing the level down.
-- A 32-match cell carries ~15% noise at λ ≈ 2.5 and ~20% at λ ≈ 0.65, and the engine's
-  per-match random stream depends on the xG values themselves, so a constant change
-  reshuffles every match rather than nudging it: the anchor's away cell reads 0.66 on the
-  gate grid and 0.23 on an independent seed block. That cell cannot be resolved at this n.
+- **Every cell of the big-n grid is inside the 10% mean target** — goals +6% / −2% and
+  +5% / −5%, xG −1% / +3% and −9% / −2%. This is the first census on either λ where both
+  anchors agree on both sides; the xG column is the low-noise read and the goals column is
+  what the eye sees.
+- **The walk-in was the uneven half.** Closing it took the even fixture from +38% / +30% to
+  +5% / −5% without touching creation; the first refit could not, because a level cut that
+  big would have deadened the open fixture instead.
+- **The openness term lets the two fixtures sit on different levels.** An even game between
+  two elite defences now prices each chance about 19% lower than the rating-gap fixture does,
+  which is the model's own split between the two λ totals.
+- **Dispersion stays inside the gate** on both grids, and the dispersion gaps on the big-n
+  grid (7/8% and 23/−1%) are what a Poisson shape looks like when the level is honest.
+- A 32-match cell carries ~15% noise at λ ≈ 2.5 and ~20% at λ ≈ 0.65, so its cells read
+  wider than the n = 96 ones in the same direction; the big-n grid is the level evidence.
 
 Earlier readings, kept for the record: the 24 Nov calibration
 ([DR-20261124-08](dr-20261124-08)) read +15% / −21% and +22% / +9% against the *old* λ
-(3.34 / 1.56); the n = 40 census (23 Nov) read MCI v BUR Δ var −22% / +26% and even strength
-+38% / +40%; a 48-match pool (22 Nov) had MCI v BUR variance within 2% of λ and means
-−14% / +22%; 12-match sub-samples read 3.47 and 3.75 before settling at 3.17 — 12-match
-censuses cannot resolve 10%.
+(3.34 / 1.56); the first PL-envelope refit ([DR-20261126-02](dr-20261126-02)) read
++3% / +4% and +38% / +30% at n = 32 before the keeper dive landed; the n = 40 census
+(23 Nov) read MCI v BUR Δ var −22% / +26% and even strength +38% / +40%; a 48-match pool
+(22 Nov) had MCI v BUR variance within 2% of λ and means −14% / +22%; 12-match sub-samples
+read 3.47 and 3.75 before settling at 3.17 — 12-match censuses cannot resolve 10%.
 
 **Retune history.** [DR-20261125-19](dr-20261125-19) moved λ onto the PL scoring envelope — a
 top home λ of 2.46 and an even fixture at 2.40 — without touching the engine, and said so:
 the engine's means would sit high until it was retuned toward the new model.
-[DR-20261126-02](dr-20261126-02) is that retune. What remains is chance *creation* — an even
-fixture's level and a weak away side's share of the chances — tracked on
-[#192](https://github.com/waigore/footballsim/issues/192); run the dispatch census
-(`n = 96`) before claiming a level on either.
+[DR-20261126-02](dr-20261126-02) was the first refit; [DR-20261126-07](dr-20261126-07) closed
+the walk-in leak it had been absorbing, and [DR-20261126-08](dr-20261126-08) refitted the
+level with the fixture's openness. Run the dispatch census (`n = 96`) before claiming a level
+on either anchor.

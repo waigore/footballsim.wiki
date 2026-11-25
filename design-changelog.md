@@ -1,7 +1,11 @@
-# Design Changelog
-
-Newest first.
-
+## DR-20261126-08 — The chance quality reads how open the fixture is
+- **Change:** Both sides' finishing multiplier is scaled by the model's openness — its λ total over the league baselines (`PoissonModel.side_exponents`) — so a tight fixture prices every chance lower and an open one higher. The constants are refitted on the census: `XG_SCALE` 0.335 → 0.50, `XG_CONTEST_ELASTICITY` 0.78 → 0.13, venue premium still zero. `PoissonModel` is untouched.
+- **Impact:** match-outcomes; `match_engine_squad.gd`, `test_finishing.gd` (`_openness`, the fixture-term case, the canonical chance's band); wiki poisson-model; evidence/issue-192; issue #192.
+- **Record:** [DR-20261126-08](dr-20261126-06)
+## DR-20261126-07 — The keeper dives on a carrier who has broken through
+- **Change:** A keeper within 2.1 m of a carrier inside a 3 m window at his own goal line now dives on the ball while the carrier still has it; handling decides hold or parry. A carrier the keeper cannot reach still walks the ball in and it is a goal. No dice are added — the walk-in was never a shot, so no xG is paid for it and no second roll is taken.
+- **Impact:** match-outcomes; `match_engine_play.gd` (the dive and its constants), `test_attributes.gd` (the dive on a carrier, and the walk-in it must still allow); issue #192.
+- **Record:** [DR-20261126-07](dr-20261126-07)
 ## DR-20261126-06 — One match names one competition
 - **Change:** A match's competition is resolved once, when the match starts (`MatchBilling`): a league Watch binds the home club's own competition and matchday from the file, a picker match binds a friendly with no league and no round. The briefing's caption, its desk blurb, the broadcast's fixture panel and the opening team sheet all print that one binding, so a single match no longer reads `FRIENDLY` on the briefing and `PREMIER LEAGUE` on the broadcast. A friendly's blurb announces no matchday and no table, and a friendly derby promises bragging rights rather than three points. The picker's footer ("20 CLUBS") and every chrome league name come from the file instead of a literal. Table places read as real ordinals (`1st`, `2nd`, `3rd`, `11th`, `21st`), caps (`2ND`) on the club strip.
 - **Impact:** UX — Pre-match, UX — Match screen; new `scripts/data/match_billing.gd`; `pl_repository.gd`, `pre_match_model.gd`, `pre_match_copy.gd`, `pre_match.gd`, `hud_top_band.gd`, `hud_banners_band.gd`, `hud.gd`, `league_host.gd`, `fixture_sheet.gd`, `team_select.gd`, `main.gd`; `test_pre_match.gd`, `test_hud_chrome.gd`, `tests/impact_map.toml`; evidence #209; issues #209, #207.
