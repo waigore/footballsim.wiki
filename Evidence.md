@@ -6,9 +6,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Run | Scope | Issues | Page |
 |-----|-------|--------|------|
-| #167 Fixture names, under-team events, league BACK stack (container; covers #168, #169) | in progress (PR #179) | [evidence/issue-167](evidence/issue-167) |
-| #168 Full club names and under-team match events with icons | in progress (PR #179) | [evidence/issue-168](evidence/issue-168) |
-| #169 League navigation stack — BACK never leaves the season | in progress (PR #179) | [evidence/issue-169](evidence/issue-169) |
+| #167 Fixture names, under-team events, league BACK stack (container; covers #168, #169) | ready for review (merged #179) | [evidence/issue-167](evidence/issue-167) |
+| #168 Full club names and under-team match events with icons | ready for review (merged #179) | [evidence/issue-168](evidence/issue-168) |
+| #169 League navigation stack — BACK never leaves the season | ready for review (merged #179) | [evidence/issue-169](evidence/issue-169) |
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages

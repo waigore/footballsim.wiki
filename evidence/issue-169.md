@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/169
 - Parent: [#167](https://github.com/waigore/footballsim/issues/167)
-- PR: [#179](https://github.com/waigore/footballsim/pull/179) (open)
+- PR: [#179](https://github.com/waigore/footballsim/pull/179) (squash-merged as 1ae620f)
 - Platform(s) exercised: macOS desktop and the phone design space (same headless/real-scene suite)
 
 ## Expected

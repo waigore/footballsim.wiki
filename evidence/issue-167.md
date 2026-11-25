@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/167 (container)
 - Child issues: [#168](https://github.com/waigore/footballsim/issues/168) fixture names and under-team events · [#169](https://github.com/waigore/footballsim/issues/169) league BACK stack
-- PR: [#179](https://github.com/waigore/footballsim/pull/179) (open)
+- PR: [#179](https://github.com/waigore/footballsim/pull/179) (squash-merged as 1ae620f)
 - Platform(s) exercised: macOS desktop at 1600×900 and the phone design space at 913×411 (landscape)
 
 ## Expected
