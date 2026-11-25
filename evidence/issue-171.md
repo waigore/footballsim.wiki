@@ -23,11 +23,11 @@
 
 ### The report marks the spot kick
 
-A settled `AUTO` matchday, Arsenal 7–1 Bournemouth. The three tagged penalties
-read on the scorer's name — `23' V. Gyökeres (PEN)`, `24' B. Saka (PEN)`,
-`87' M. Ødegaard (PEN)` — with no assist row under them, and the commentary line
-says `PENALTY! … scores from the spot`. The other five goals keep their assists.
-The score is still the Poisson sample's own 7–1.
+A settled `AUTO` matchday, Arsenal 7–1 Bournemouth, read as two club columns. The
+three tagged penalties read on the scorer's name — `23' V. Gyökeres (PEN)`,
+`24' B. Saka (PEN)`, `87' M. Ødegaard (PEN)` — with no assist in brackets, and
+the commentary line says `PENALTY! … scores from the spot`. The other five goals
+keep their assists. The score is still the Poisson sample's own 7–1.
 
 ![Desktop match report with (PEN) rows](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-171-report-desktop.png)
 
