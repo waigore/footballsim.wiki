@@ -1,7 +1,7 @@
 # Evidence — issue #154
 
 - Issue: https://github.com/waigore/footballsim/issues/154 (children #155, #156, #157)
-- PRs: [#161](https://github.com/waigore/footballsim/pull/161)
+- PRs: [#161](https://github.com/waigore/footballsim/pull/161) — merged as `b67363c`
 - Platform(s) exercised: Linux desktop (1280x720, OpenGL/Mesa) plus the handheld
   scale on the same window; sim/data layer headless.
 
