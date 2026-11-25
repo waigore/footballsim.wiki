@@ -75,6 +75,6 @@ the 27 suites the impact map selects for this change.
   from [#104](https://github.com/waigore/footballsim/issues/104) applies the
   moment the door is pressed: the followed club's unplayed games are on Watch
   before the card closes.
-- Follow-up fix (PR #150) made the scoreboard re-read the shortlist when the
-  season's state changes; the first pass read it once per season and could show a
-  stale gold.
+- Follow-up fix (merged, PR #150) made the scoreboard re-read the shortlist
+  when the season's state changes; the first pass read it once per season and
+  could show a stale gold.

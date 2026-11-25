@@ -12,7 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #107 Long-press team context menu and yellow interest mark | PR #149 merged, follow-up #150 open | [evidence/issue-107](evidence/issue-107) |
+| #107 Long-press team context menu and yellow interest mark | fix merged (PR #149, #150); awaiting review | [evidence/issue-107](evidence/issue-107) |
 | #125 Roundup scorer lines do not say which club scored | fix merged (PR #138); awaiting review | [evidence/issue-125](evidence/issue-125) |
 | #104 Teams of Interest: a followed club's games stay on Watch | fix merged (PR #142); awaiting review | [evidence/issue-104](evidence/issue-104) |
 | #124 Watched fixture never shows its result; hub row still says WATCH | fix merged (PR #131); awaiting review | [evidence/issue-124](evidence/issue-124) |
