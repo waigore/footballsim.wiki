@@ -15,6 +15,24 @@ Agents play the match without player control. The viewer watches; agency is else
 - Update cadence in open play: shape ~0.11s; marks ~0.45s; carrier decide with cooldown ~0.3–0.55s (+ pressure).
 - On restart: shapes refresh ~0.15s; taker driven by engine judgement.
 
+## One ball path per shape pass
+
+The ball does not move inside a shape pass, so every "who reaches it first"
+question in the pass is a question about **one** predicted path
+([DR-20261125-11](dr-20261125-11)):
+
+- `PitchQueries.ball_trajectory()` walks the ball forward over its 3.6 s horizon
+  once and returns the samples with their times.
+- `reach_time_on` / `intercept_on` read that shared walk, so the presser, the
+  second man and the emergency third man all ask it without re-walking it.
+- The defensive line is read once per side and handed to that side's backs. It
+  is **not** cached across ticks: bodies move between passes, so a per-tick
+  cache would hold a line the pitch no longer has.
+
+This changes no decision — the same reads answer the same way — it only stops
+computing the same path 22 times per pass. A seed still reproduces its match
+exactly.
+
 ## Manager agency
 
 | Trigger | Source | Typical response |

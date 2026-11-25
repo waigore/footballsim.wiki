@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-11 — The shape pass shares one ball path
+- **Change:** Every shape tick, both sides ask who reaches the ball first for all eleven outfielders. The ball does not move inside a pass, so the predicted path is walked **once** and shared: `PitchQueries.ball_trajectory()` returns the sample points and their times, and `reach_time_on` / `intercept_on` read them. The per-player `ball_reach_time` / `intercept_point` remain as wrappers, so other callers keep their answers. The defensive line is read once per side per pass and handed to that side's backs; it is not cached across ticks, because bodies move between passes.
+- **Impact:** Match AI (the shape pass's shared read); `pitch_queries.gd`, `match_ai.gd`; new `test_pitch_queries.gd` (pins every read against the per-player walk it replaced); impact map gains a `pitch_queries` domain. Behaviour identical: three seeded full matches fingerprint exactly.
+- **Record:** [DR-20261125-11](dr-20261125-11)
+
 ## DR-20261125-10 — The club page reads the season ahead
 - **Change:** A club's `RESULTS` are the games already played — an unplayed fixture never renders as a `0 – 0` result — and `NEXT FIXTURES` lists the games still to come, soonest first, from the open season's clock or the snapshot's remaining schedule: one row per fixture with its date, gameweek and `HOME v AWAY`, each row opening the opponent. A club with nothing left says so (`NO FIXTURES LEFT · THE SEASON IS COMPLETE`).
 - **Impact:** UX — Team dashboard (Results, Next fixtures, Actions, States), Season (the encyclopedia reading); `pl_repository.gd` (`fixtures` results-only, new `upcoming`), `league_ledger.gd` (season `upcoming`), `wiki_model.gd`; new `test_wiki_upcoming.gd`; impact map.
