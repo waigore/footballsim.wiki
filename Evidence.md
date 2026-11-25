@@ -17,6 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #185 Multi-league PL + La Liga (container; covers #186–#191) | ready for review | [evidence/issue-185](evidence/issue-185) |
 | #209 One match names one competition (+ #207: a place is an ordinal) | merged #222 | [evidence/issue-209](evidence/issue-209) |
 | #201 A touch player cannot type a save name | ready for review | [evidence/issue-201](evidence/issue-201) |
 | #204 League table rows and drawer handle below 48 dp | ready for review | [evidence/issue-204](evidence/issue-204) |

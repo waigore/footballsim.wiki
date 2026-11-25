@@ -1,20 +1,22 @@
 # Season (god-mode league)
 
-The whole-league game mode: a named save runs one Premier League season day by
-day. The player is god-like — no club to manage, no transfers, no finances. This
-page is the mechanics source of truth; the screens live in
-[UX — League season](ux/league-season) and the data model in
-[DR-20261124-01](dr-20261124-01).
+The whole-league game mode: a named save runs one or more top-flight
+competitions on one shared calendar, day by day. The player is god-like — no
+club to manage, no transfers, no finances. This page is the mechanics source of
+truth; the screens live in [UX — League season](ux/league-season) and the data
+model in [DR-20261124-01](dr-20261124-01) and
+[DR-20261126-10](dr-20261126-10).
 
 ## Save vs game data
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — competition, 20 clubs, squads, the 2026-27 snapshot calendar |
-| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `league_rules`, `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
+| Shipped game | `data/pl_seed.sqlite` — the Premier League and La Liga, 20 clubs each, squads, and the 2026-27 snapshot calendar |
+| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
-standings at its snapshot date (24 Nov 2026, eleven games in) and its fixtures
+standings at its snapshot date (25 Nov 2026: eleven games in for the Premier
+League, twelve or thirteen for La Liga) and its fixtures
 carry the results already played. Real mode imports the pairings and dates and
 clears those results, so a new save still starts at gameweek one. The club set
 follows the real league — see [DR-20261124-05](dr-20261124-05).
@@ -22,6 +24,27 @@ follows the real league — see [DR-20261124-05](dr-20261124-05).
 A save is created from the seed and never reads it again. Regulations are copied
 into the save at creation, so a later seed refresh or rule change cannot rewrite
 a season in progress. Single-match mode keeps using the cached seed.
+
+## Competitions
+
+A save runs **one or more active competitions**, chosen at New League from the
+shipped set (Premier League, La Liga). At least one is always active; the choice
+is stored in `save_competition`, and every season table carries
+`competition_id`.
+
+| Rule | Behaviour |
+|------|-----------|
+| Shared clock | One `current_date` for the whole save; Continue settles every active league's fixtures due on it |
+| Own calendar | Each competition keeps its own matchdays, dates and gameweek number from its own `league_rules` row |
+| Own rules | Points, European places, relegation and season window are per competition; both ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five |
+| Own table and ledger | Standings, results, scorers and player lines are read per competition; nothing sums across leagues |
+| Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
+| Second season | Not in v1: a save stops at its podium, and a new save is a new file |
+
+Club and fixture ids are namespaced (`LL-BAR`, `LL-…-01`), so a refresh can
+never collide a Spanish club or fixture with an English one. A cross-league
+friendly in single-match mode has no league table; its sides keep their own
+competition names in the caption and HUD.
 
 Play writes every result to the open save as it happens, so the file *is* the
 state: there is no pending buffer to lose. **Quick Save** stamps the save and
@@ -32,12 +55,12 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
 
 ## Season clock
 
-- A Continue plays the fixtures due on the current date. If that date still
-  holds a **Watch**, Continue then hands the viewer the next one; once no watch
-  is left the clock moves on.
+- A Continue plays the fixtures due on the current date in **every active
+  competition**. If that date still holds a **Watch**, Continue then hands the
+  viewer the next one; once no watch is left the clock moves on.
 - **Fixture days** (default): the clock jumps to the next date that has pending
-  fixtures. **Every day**: it walks one calendar day at a time, and matches are
-  played as their date arrives.
+  fixtures in any active league. **Every day**: it walks one calendar day at a
+  time, and matches are played as their date arrives.
 - A fixture marked **Watch** holds the clock on its date until the match engine
   returns a result; it cannot be skipped or double-counted.
 - That result lands with the clock still on its own date: the broadcast keeps its
@@ -47,13 +70,14 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
 - Leaving a watched match before full time does not cancel it: the engine plays
   the rest out at its fastest and the result is saved as if full time had been
   reached. Until it lands, the hub says it is finishing the match.
-- The season ends when no fixture is pending: the clock stops on the podium.
+- The season ends when no active competition has a fixture pending: the clock
+  stops on the podium, which reads one section per league.
 
 ## Teams of Interest
 
 A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
-ids; a save written before the feature opens with an empty one). Interest is a
-planning rule, not a filter:
+ids; a save written before the feature opens with an empty one). Interest spans
+every active league — one list, one set of rules:
 
 | Case | Behaviour |
 |------|-----------|
@@ -69,7 +93,7 @@ planning rule, not a filter:
 - On the hub the followed game's chip reads `FOLLOWED` and carries no door: the
   shortlist, not the chip, owns that flag.
 - The followed club's name is **gold** where the season lists clubs — the hub's
-  fixture rows, the hub's side table and both table readings.
+  fixture rows and both table readings, whichever league they belong to.
 - A club is marked on its team page — the header carries `FOLLOW` while a season
   is open, `FOLLOWING` once the club is on the shortlist — or from any club name
   the season prints: holding the name raises the same door
@@ -85,22 +109,24 @@ See [DR-20261125-09](dr-20261125-09).
 
 | Mode | Build |
 |------|-------|
-| Real | The snapshot's pairings and dates are imported, results cleared. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). |
-| Generated | A double round robin (each club home and away against every other) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. |
+| Real | Each active competition imports its own snapshot pairings and dates, results cleared. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). |
+| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
 
 ## Standings
 
-| Rule | Value (v1 template, in `league_rules`) |
-|------|----------------------------------------|
+| Rule | Value (each competition's own `league_rules` row) |
+|------|---------------------------------------------------|
 | Points | win 3, draw 1 |
 | Tiebreakers | points, then goal difference, then goals scored, then club name |
 | Europe | UCL places 1–4, UEL 5th, UECL 6th |
 | Relegation | 18th–20th |
 
-Cups are out of scope in v1, so the European cut is a place count, not a
-qualification path.
+Both shipped competitions use these integers (Spain's own band counts match
+England's in this window); the template is per competition, so they can diverge
+later without a schema change. Cups are out of scope in v1, so the European cut
+is a place count, not a qualification path.
 
 Every row keeps the official aggregates and, beside them, the same six figures
 **for home and for away** (played, won, drawn, lost, goals for, goals against).
@@ -113,12 +139,14 @@ figures; there is no separate home or away points total.
 
 ## The encyclopedia
 
-The club, player and league pages read the save while it is open: its standings,
-its played fixtures, its scorer chart and each player's own line (apps, goals,
-assists, cards). The real-world snapshot keeps its own sections, labelled
-`SNAPSHOT`, so a page never shows a season table beside snapshot results. The
-season keeps no per-match shots or rating — an auto result is synthetic — so a
-player's line does not promise them. See [DR-20261125-08](dr-20261125-08).
+The club, player and competition pages read the save while it is open: each
+competition's own standings, its played fixtures, its scorer chart and each
+player's own line (apps, goals, assists, cards). The real-world snapshot keeps
+its own sections, labelled `SNAPSHOT`, so a page never shows a season table
+beside snapshot results. The season keeps no per-match shots or rating — an auto
+result is synthetic — so a player's line does not promise them. See
+[DR-20261125-08](dr-20261125-08); the per-competition hub is
+[DR-20261126-01](dr-20261126-01).
 
 A club page also reads the season **ahead**: `RESULTS` are the games already
 played, and `NEXT FIXTURES` are the ones still to come, soonest first, from the
@@ -224,13 +252,15 @@ a second. It is not an engine snapshot — see [DR-20261125-15](dr-20261125-15).
 
 ## End of season
 
-The podium shows champion, runner-up, the European places and the relegated
-clubs, all read from the save's `league_rules`, plus the season top scorer.
-There is no new season in v1: the player returns to the main menu and starts a
-fresh save (or reloads an older one).
+The podium shows one section per active competition — champion, runner-up, the
+European places and the relegated clubs, all read from that competition's
+`league_rules` row — plus each league's season top scorer. It appears only when
+every active competition has no fixture pending. There is no new season in v1:
+the player returns to the main menu and starts a fresh save (or reloads an older
+one).
 
 ## Out of scope (v1)
 
-Club-manager career, cups, other leagues, transfers, finances, training, live
-data, mid-season seed refreshes of an existing save, and a second season inside
-one save.
+Club-manager career, cups, transfers, finances, training, live data, mid-season
+seed refreshes of an existing save, a second season inside one save, and any
+competition beyond the shipped Premier League and La Liga.
