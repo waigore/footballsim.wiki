@@ -39,6 +39,7 @@ xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --resolution 2560x1440 \
   --script res://tools/league_panel_shots.gd
 
 SHOT league_panel_closed
+SLIDE held at 0.64
 SHOT league_panel_sliding
 SHOT league_panel
 SHOT league_interest
@@ -50,7 +51,7 @@ SHOT league_stats
 SHOT league_system
 SHOT league_save
 SHOT league_stats_podium
-EXIT interest=["ARS", "AVL", "LIV"] slug=panel-evidence-6
+EXIT interest=["ARS", "AVL", "LIV"] slug=panel-evidence-9
 ```
 
 ### Hub chrome — no bottom door bar
@@ -63,8 +64,10 @@ the hub is a door any more.
 
 ### The panel and its motion
 
-The panel caught mid-slide (its own clock, held where the 0.22 s slide had
-reached) and then settled open with all six icon rows:
+The panel caught mid-slide and then settled open with all six icon rows. The
+sliding frame is the panel's own clock held at `slide` 0.64, frozen and
+repainted: its gold right edge sits at 262 px of the 374 px it reaches when
+settled (the closed hub paints only the 18 px edge tab).
 
 ![The panel part-way through its slide: its right edge is still inside the window](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-103-panel-sliding.jpg)
 
@@ -116,14 +119,15 @@ labels, and nothing overlaps or clips:
 
 ### Tests
 
-Six suites, 75 tests, all green on this tree:
+Eight suites, 120 tests, all green on this tree:
 
 ```
 gd-tools test tests/test_league_panel_ui.gd tests/test_league_interest.gd \
   tests/test_league_system.gd tests/test_league_save.gd \
-  tests/test_wiki_interest.gd tests/test_interest_long_press.gd --timeout 400
+  tests/test_wiki_interest.gd tests/test_interest_long_press.gd \
+  tests/test_league_doors.gd tests/test_league_sheets.gd
 
-Total 75 · Passed 75 · Failed 0 · Skipped 0 · 18.38s
+Total 120 · Passed 120 · Failed 0 · Skipped 0 · 29.48s
 ```
 
 | Suite | Covers |
@@ -134,6 +138,8 @@ Total 75 · Passed 75 · Failed 0 · Skipped 0 · 18.38s
 | `test_league_save.gd` | Self-contained saves, named copies, an older save gaining the side columns when it opens |
 | `test_wiki_interest.gd` | The team page's follow door: wording, geometry, target and its write against the open season |
 | `test_interest_long_press.gd` | The shared 0.45 s hold, its travel slop, and the card's follow/unfollow on the name surfaces |
+| `test_league_doors.gd` | The season's key map and press table: every door a press can reach on the hub, table, calendar and Stats |
+| `test_league_sheets.gd` | Sheet geometry with no renderer: empty hub, compact and wide, watched and suggested fixtures, a full load list, reports and roundups, a podium with and without a summary, calendar month edges |
 
 ## Notes
 
@@ -148,6 +154,9 @@ Total 75 · Passed 75 · Failed 0 · Skipped 0 · 18.38s
   the calendar, Stats, the shortlist and System.
 - The table sheet keeps its own bottom doors (`BACK`, `COMPACT`, `FULL`); only
   the hub lost its bar.
-- Captured with `tools/league_panel_shots.gd`, fixed in this pass: it had drifted
-  from the shipped API (`record.completed_matchdays`, `open_interest_at`,
-  `system:save`) and could not run as committed.
+- Captured with `tools/league_panel_shots.gd`. Two fixes landed on it in this
+  pass: it had drifted from the shipped API (`record.completed_matchdays`,
+  `open_interest_at`, `system:save`) and could not run as committed; and its
+  sliding pose advanced the panel clock without repainting, so the "mid-slide"
+  image was the closed hub pixel for pixel. The pose now holds the clock, asks
+  the overlay to redraw and prints the held value (PR #159).
