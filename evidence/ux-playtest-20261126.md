@@ -19,6 +19,7 @@
 
 ### F1 — On a normal phone the menu doors climb over the wordmark and hide the tagline
 - Kind: bug (layout) · Severity: major
+- Issue: https://github.com/waigore/footballsim/issues/199
 - With a match in progress (six doors) the `START SIM` panel starts at y=209 px,
   the wordmark's baseline ends at y=211 px and the whole
   `PREMIER LEAGUE MATCH SIMULATOR` tagline sits behind the panel: the menu reads
@@ -38,6 +39,7 @@
 
 ### F2 — The venue name runs out of the gap and over both club cards
 - Kind: bug (layout) · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/200
 - `OLD TRAFFORD` is centred in the narrow column between the home and away cards
   with no width limit, so it starts over the left card and ends over the right
   card at both phone sizes, cutting through both card borders.
@@ -48,6 +50,7 @@
 
 ### F3 — The New League save name cannot be edited on a phone: no keyboard ever opens
 - Kind: bug · Severity: major
+- Issue: https://github.com/waigore/footballsim/issues/201
 - Tapping the `SAVE NAME` field highlights it (gold border) and the field accepts
   hardware keystrokes, but the on-screen keyboard never appears: after the tap
   `dumpsys input_method` reports `mInputShown=false` and
@@ -61,6 +64,7 @@
 
 ### F4 — With the match HUD off, full time says "TAP RESTART" and there is no RESTART
 - Kind: bug (inconsistency) · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/202
 - Settings → `MATCH HUD` → `OFF` hides the whole control bar. At full time the
   card still reads `TAP RESTART TO PLAY AGAIN`, but `RESTART` is in the hidden
   bar and tapping the card itself does nothing (verified: the clock stays at
@@ -75,6 +79,7 @@
 
 ### F5 — Touch hints still talk about keys
 - Kind: bug (copy) · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/203
 - Every league/encyclopedia page footer on the phone reads
   `TAP A ROW TO OPEN · DRAG OR KEYS SCROLL` — `KEYS` on a device with no
   keyboard. The desktop branch of the same hint already switches its verb
@@ -86,6 +91,7 @@
 
 ### F6 — Two touch targets are far below Android's 48 dp minimum
 - Kind: enhancement · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/204
 - League table rows are **63 px = 24 dp** tall (row pitch measured between
   dividers), so a finger covers two rows and mis-taps open the wrong club.
 - The league hub's only navigation handle — the drawer tab that opens
