@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261126-03 — A real-fixture gameweek is the weekend it was played on
+- **Change:** `FixtureCalendar.real_rows` stops rebuilding the 38 rounds from the pairings (circle-method decomposition, ordered by mean date) and reads the gameweek off the snapshot's dates instead. A new `date_rounds(rows, per_round)` walks the rows by date, a whole date joins one round, and a round closes when it would pass ten games or when a club on the date already plays in it. The opening weekend is gameweek one, every date carries one gameweek, no round is wider than three days, and the round number only moves forward with the clock. Generated mode is untouched.
+- **Impact:** Season — fixtures (real mode); `scripts/sim/fixture_calendar.gd`; `test_fixture_calendar.gd`; issue #206.
+- **Record:** [DR-20261126-03](dr-20261126-03)
+
 ## DR-20261126-02 — The finishing multiplier is refitted to the PL-envelope λ
 - **Change:** The finishing calibration is refitted to the model's new λ: `XG_SCALE` 0.43 → 0.335, `XG_CONTEST_ELASTICITY` 0.95 → 0.78 and `XG_HOME_EDGE` 0.02 → 0.0. The level moves onto the PL-envelope λ, the contest multiplier carries only the part of the rating gradient the engine's chance creation does not, and the venue premium is no longer charged twice (creation already gives the home side better positions). No creation, movement or AI constant moved and `PoissonModel` is untouched, so watched matches keep their shot rhythm while a chance is worth what the model says. Tests pin the level at a canonical chance for both anchors and prove an even fixture carries no pricing edge.
 - **Impact:** Match (finishing calibration); `match_engine_core.gd`; `test_finishing.gd`; evidence #192; issue #192 (parent #172).

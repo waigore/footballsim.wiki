@@ -85,7 +85,7 @@ See [DR-20261125-09](dr-20261125-09).
 
 | Mode | Build |
 |------|-------|
-| Real | The snapshot's pairings and dates are imported, results cleared. Gameweeks are rebuilt from the pairings (circle-method decomposition), so each holds ten games with real dates. |
+| Real | The snapshot's pairings and dates are imported, results cleared. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). |
 | Generated | A double round robin (each club home and away against every other) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-03](dr-20261126-03) | A real-fixture gameweek is the weekend it was played on | accepted | god-mode-season |
 | [DR-20261126-02](dr-20261126-02) | The finishing multiplier is refitted to the PL-envelope λ | accepted | match-outcomes |
 | [DR-20261126-01](dr-20261126-01) | The encyclopedia's hubs are per competition | accepted | data-and-browsing |
 | [DR-20261125-21](dr-20261125-21) | The load list keeps every save, and deleting asks first | accepted | god-mode-season |
