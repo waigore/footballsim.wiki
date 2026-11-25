@@ -20,11 +20,11 @@ Screenshots and the run log live on the container page:
 
 | Check | Where |
 |-------|-------|
-| Hub block: full names, `FT`, two event columns | `images/issue-167-hub.png`, `images/issue-167-hub-phone.png` |
-| Calendar day rows | `images/issue-167-calendar.png`, `images/issue-167-calendar-phone.png` |
-| Report: club columns, icons, assist brackets, `(OG)` on the gaining side | `images/issue-167-report.png`, `images/issue-167-report-phone.png` |
-| Roundup rows | `images/issue-167-roundup.png`, `images/issue-167-roundup-phone.png` |
-| Table keeps abbreviations | `images/issue-167-table.png`, `images/issue-167-table-phone.png` |
+| Hub block: full names, `FT`, two event columns | `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-hub.png`, `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-hub-phone.png` |
+| Calendar day rows | `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-calendar.png`, `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-calendar-phone.png` |
+| Report: club columns, icons, assist brackets, `(OG)` on the gaining side | `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-report.png`, `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-report-phone.png` |
+| Roundup rows | `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-roundup.png`, `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-roundup-phone.png` |
+| Table keeps abbreviations | `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-table.png`, `https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-table-phone.png` |
 
 `tests/test_league_sheets.gd` pins the reading: sides split by club, minute order,
 assist folding, `(OG)` credit, an empty result block with no placeholder row, columns that

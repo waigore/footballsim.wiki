@@ -21,21 +21,21 @@ Desktop, generated season on a played day (`tools/league_fixture_shots.gd`):
 
 | Pose | Shot |
 |------|------|
-| Hub — full names, `FT`, under-team events, disabled BACK at the root | ![hub](images/issue-167-hub.png) |
-| Calendar day — full names and the same event columns | ![calendar](images/issue-167-calendar.png) |
-| Report — two club columns, icons, assists in brackets, `(OG)` on the gaining side, BACK top-left | ![report](images/issue-167-report.png) |
-| Roundup — every result as a block | ![roundup](images/issue-167-roundup.png) |
-| Table — the only pose that keeps abbreviations | ![table](images/issue-167-table.png) |
+| Hub — full names, `FT`, under-team events, disabled BACK at the root | ![hub](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-hub.png) |
+| Calendar day — full names and the same event columns | ![calendar](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-calendar.png) |
+| Report — two club columns, icons, assists in brackets, `(OG)` on the gaining side, BACK top-left | ![report](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-report.png) |
+| Roundup — every result as a block | ![roundup](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-roundup.png) |
+| Table — the only pose that keeps abbreviations | ![table](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-table.png) |
 
 Phone design space (913×411):
 
 | Pose | Shot |
 |------|------|
-| Hub | ![hub phone](images/issue-167-hub-phone.png) |
-| Calendar day | ![calendar phone](images/issue-167-calendar-phone.png) |
-| Report | ![report phone](images/issue-167-report-phone.png) |
-| Roundup | ![roundup phone](images/issue-167-roundup-phone.png) |
-| Table | ![table phone](images/issue-167-table-phone.png) |
+| Hub | ![hub phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-hub-phone.png) |
+| Calendar day | ![calendar phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-calendar-phone.png) |
+| Report | ![report phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-report-phone.png) |
+| Roundup | ![roundup phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-roundup-phone.png) |
+| Table | ![table phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-167-table-phone.png) |
 
 The capture run prints the BACK door it laid out on each pose, which is the root/enabled
 evidence beside the shots:
