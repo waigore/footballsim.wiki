@@ -4,7 +4,7 @@
 |-------|-------|
 | **Purpose** | Run a god-mode Premier League season: set it up, plan each matchday, watch what you choose, browse the season, finish on the podium |
 | **Entry** | Main menu → **NEW LEAGUE** or **LOAD LEAGUE** |
-| **Exits** | Left panel → `SYSTEM` → `MAIN MENU` (or `QUIT`) / `Esc` → main menu; BACK from the first page → main menu |
+| **Exits** | Left panel → `SYSTEM` → `MAIN MENU` (or `QUIT`). `BACK` / `Esc` / `Backspace` walk the season's own page history and stop at its root, where `BACK` is disabled ([DR-20261125-18](dr-20261125-18)) |
 | **Rules** | [Season](season) |
 
 ## Screens
@@ -13,14 +13,14 @@
 |--------|----------|
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
-| Hub | Save name, date and gameweek, played/total; today's fixtures — `AUTO`/`WATCH` chip on each unplayed game, `FT` and the score in the chip's place on a played one (the list scrolls when the day has more games than the phone shows); `SUGGEST WATCHES` after five rounds; the compact table (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `BACK` top-left and `CONTINUE` top-right, with the date/gameweek caption stopping short of CONTINUE and every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
-| Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, club and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
+| Hub | Save name, date and gameweek, played/total; today's fixtures — both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and on a played one `FT`, the score and each side's goals, cards and injuries in a column under its own name ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` after five rounds; the compact table in abbreviations (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
+| Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading: `SEARCH CLUBS` filters the league's clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK` |
 | Stats | `MATCHDAY REPORTS` and, under it, every played day as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once the season is complete (a season with no played day says "No matchdays played yet."); `BACK` |
-| Roundup | Every result from the matchday just played, with its scorers in minute order, each one labelled with the club that scored it (`BOU 35' T. Adams`; `no goals` for a blank scoreline); a run too long for the row counts what it cannot list (`+n`); tap a row for the report |
+| Roundup | Every result from the matchday just played, both clubs by full name, each side's goals, cards and injuries in a column under its own name in minute order with an icon; an assist rides the goal line in brackets and an own goal is marked `(OG)` under the side that gained it; no filler line for a blank scoreline; tap a row for the report |
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)) |
-| Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. An empty report says "No goals or cards."; `BACK` top-left |
+| Report | Big score line, then one column per club — its goals, cards and injuries in minute order, each with an icon; an assist rides its goal line in brackets and an own goal is marked `(OG)` under the side that gained it. A goal carries its commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. A report with no events prints the score line and nothing under it; `BACK` top-left |
 | System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` top-left |
 | Podium | Champion, runner-up, European places, relegated clubs, top scorer, `BACK` top-left, `TABLE`, `MAIN MENU` |
 
@@ -48,7 +48,13 @@ press away in the left panel.
   of the window and never more than 300 design units, so its rows keep their
   width while the sheet behind it stays partly visible.
 - Picking a row closes the panel and opens its sheet; the sheet keeps the
-  scroll position it had, and `BACK` returns to the hub.
+  scroll position it had, and `BACK` returns to the page it came from — the hub,
+  or the sheet it was opened over.
+- `BACK`, `Esc` and `Backspace` walk the season's own page history (up to thirty
+  pages, oldest dropped first): a report returns to the table, calendar or Stats
+  that opened it. At the root the door is dimmed and does nothing — it never
+  opens the main menu. Only `SYSTEM` → `MAIN MENU` (or the podium's own doors)
+  leaves the season ([DR-20261125-18](dr-20261125-18)).
 - The hub's fixtures and table now run to the window's bottom edge, because no
   bar is reserved for doors. The table sheet keeps its own bottom bar with only
   its two reading doors (`COMPACT`, `FULL`); `BACK` is in the header like every
@@ -126,11 +132,13 @@ See [UX date display](ux).
 6. **Browse**: table, calendar, any played fixture as a historical report — and
    any club row (on the hub's table column or the full table) opens that club's
    team page, whose `‹ BACK` / `Esc` / `✕` returns to the season exactly where it
-   was left.
-7. **System** (left panel → `SYSTEM`): `QUICK SAVE` stamps the save in place,
+   was left. Inside the season, `BACK` walks the pages already visited: a report
+   returns to the table, calendar or Stats that opened it, and the trail stops at
+   the hub ([DR-20261125-18](dr-20261125-18)).
+7. **Leave the season** with `SYSTEM` (left panel) → `MAIN MENU`; `BACK` never
+   does it. The dialog's other actions: `QUICK SAVE` stamps the save in place,
    `SAVE AS` writes a named copy and leaves the season on its own file, `LOAD`
-   swaps saves (the old one unloads first), `MAIN MENU` leaves the season and
-   `QUIT` opens the shell's quit confirm.
+   swaps saves (the old one unloads first), `QUIT` opens the shell's quit confirm.
 8. **Finish**: the last result's card is dismissed, the next Continue opens the
    podium. `MAIN MENU` ends the session;
    **Load league** reopens the save.
@@ -141,7 +149,8 @@ See [UX date display](ux).
 |--------|------------------|-------|
 | Choose a door or chip | Click, or `Enter` on the hub | Tap |
 | Type the save name | Keyboard while the wizard is open | On-screen keyboard |
-| Back / exit | `Esc`, `Backspace`, or the BACK door | Tap BACK |
+| Back / previous page | `Esc`, `Backspace`, or the BACK door → one page back inside the season; at its root the door is dimmed and the keys do nothing | Tap BACK |
+| Leave the season | `SYSTEM` in the left panel → `MAIN MENU` | Tap the panel tab, `SYSTEM`, `MAIN MENU` |
 | Continue on the hub | `Enter` | Tap CONTINUE |
 | Dismiss a full-time card | `Space`, `Enter`, `Esc` or a click → the hub, on that day | Tap anywhere |
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
@@ -167,13 +176,14 @@ See [UX date display](ux).
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the caption reads `CONTINUE OPENS THE NEXT WATCH` |
 | Watched match at full time | The broadcast keeps its `FULL TIME` card, its line reading `PRESS SPACE` / `TAP TO RETURN TO THE SEASON`; no match control acts on the ended game |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
-| Day played | Every row reads `FT` with its score; no `AUTO`/`WATCH` chip is left to press; CONTINUE moves the clock on |
+| Day played | Every row reads `FT` with its score, and each side's goals, cards and injuries sit in a column under its name; no `AUTO`/`WATCH` chip is left to press; CONTINUE moves the clock on |
+| Season root | The hub of an open season (or a reopened podium) is the first page: BACK is dimmed and takes no press, and the keys do nothing |
 | Broken save | The load screen reports that the save could not be opened |
 | Save written | The System sheet paints `SAVED <time>` or `SAVED AS <name>`, without a modal |
 | Save refused | The System sheet says the save could not be written, or asks for a name |
 | **QUIT** raised | The confirmation draws over the sheet that raised it and answers `Esc`, `CANCEL` and `QUIT`; cancelling returns to that sheet with the season still in memory |
 | Season complete | Reopening the save lands on the podium; the Stats sheet carries its `PODIUM` door |
-| Report with no goals | The report keeps the score and says "No goals or cards." — no empty `▶` |
+| Report with no events | The report keeps its score line and prints nothing under it — no filler text, no empty `▶` |
 | Goal clip playing | The pitch returns with a `◀ REPLAY` banner and the clip's own commentary in the ticker; the scoreboard moves exactly when the clip's ball crosses the line |
 
 ## Platform notes
@@ -182,6 +192,9 @@ See [UX date display](ux).
   overlay scales so a phone tap is about 44 real units.
 - The hub drops the table column on a short viewport, so the fixture list gets
   the width; the panel's tab stays on screen.
+- A result block splits its row into two equal event columns at every width,
+  captioned by the clubs above them; a long name or an assist bracket is
+  shortened inside its own column, never painted across the gutter.
 - The table's compact and full readings both aim to show every column on a phone
   in landscape: the club column takes what the record leaves, and a longer name is
   shortened with an ellipsis. Portrait phones and narrow windows pan sideways

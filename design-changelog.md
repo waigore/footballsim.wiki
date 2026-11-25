@@ -2,6 +2,16 @@
 
 Newest first.
 
+## DR-20261125-18 — BACK is the season's own page history
+- **Change:** BACK / Esc / Backspace walk a session-only page history inside the season (cap 30, oldest dropped), restoring the previous page's pose, day and scroll. At the root BACK is dimmed and does nothing; only System → MAIN MENU leaves the season and clears the trail.
+- **Impact:** UX — League season (exits, chrome, flow, actions, states); `league_nav_stack.gd` (new), `league_screen.gd`, `league_doors.gd`, `league_system_actions.gd`, `ui_chrome.gd`; `test_league_nav_stack.gd` (new) and the door/panel suites; issue #169.
+- **Record:** [DR-20261125-18](dr-20261125-18)
+
+## DR-20261125-17 — A fixture reads as two teams, not a run
+- **Change:** Results print both clubs in full and put each side's goals, cards and injuries in a column under its own name, minute-ordered and icon-marked; assists ride the goal line in brackets, an own goal is credited to the side that gained it and marked `(OG)`, and an empty list prints no filler. Abbreviations stay on the league table only.
+- **Impact:** UX — League season (hub, table, calendar, roundup, report, states); `league_roundup.gd`, `league_block.gd` (new), `league_marks.gd` (new), `league_report_sheet.gd` (new), `league_sheet.gd`, `league_book.gd`, `league_table_view.gd`, `league_report.gd`; `test_league_sheets.gd`; issue #168.
+- **Record:** [DR-20261125-17](dr-20261125-17)
+
 ## DR-20261125-16 — An auto report can show a penalty
 - **Change:** A calibrated share of an `AUTO` fixture's synthetic goals is tagged as a converted penalty — about one goal in eight, matching the physics engine's own share of goals from spot kicks. A penalty row carries no assist, and the match report and the day's roundup mark it on the scorer's name (`V. Gyökeres (PEN)`), the shape the HUD gives an own goal. The auto clip of a tagged penalty is a spot kick: the taker alone over the ball, the keeper on his line, everyone else outside the area, one strike instead of a pass. The scoreline never moves — Poisson `sample()` stays the only source of goals — and watched matches keep the engine's real events. The tag is saved with the event and the clip, so a reopened report keeps its mark.
 - **Impact:** Season (synthetic reports, goal clips), Poisson outcome model, Design Records, Design Changelog, Evidence #171; `match_events.gd`, `league_roundup.gd`, `league_book.gd`, `league_highlights.gd`, `league_clips.gd`, `league_report.gd`, `league_save.gd`, `goal_highlight.gd`, `commentary.gd`, `goal_vignette.gd`; `test_league_rules.gd`, `test_league_sheets.gd`, `test_league_save.gd`, `test_goal_highlights.gd`; issue #171.

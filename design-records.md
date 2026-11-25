@@ -4,6 +4,8 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261125-18](dr-20261125-18) | BACK is the season's own page history | accepted | god-mode-season |
+| [DR-20261125-17](dr-20261125-17) | A fixture reads as two teams, not a run | accepted | presentation |
 | [DR-20261125-16](dr-20261125-16) | An auto report can show a penalty | accepted | god-mode-season |
 | [DR-20261125-15](dr-20261125-15) | Auto report clips are simulated, not posed | accepted (supersedes DR-20261124-04) | god-mode-season |
 | [DR-20261125-14](dr-20261125-14) | The briefing before kick-off, and a season that keeps its absentees | accepted | god-mode-season |
