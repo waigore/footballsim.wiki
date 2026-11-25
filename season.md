@@ -186,15 +186,22 @@ Every draw is seeded per fixture, so replaying a save reproduces the same report
 Every goal on a report carries a short commentary line and a pitch clip, on both
 paths. The clip is a playback-only pack: ball and body positions, the clock, the
 score and whether the goal has landed, ten seconds of match time at twelve poses
-a second. It is not an engine snapshot — see
-[DR-20261124-04](dr-20261124-04) for why.
+a second. It is not an engine snapshot — see [DR-20261125-15](dr-20261125-15).
 
 | Path | How the clip is made |
 |------|----------------------|
-| Auto | Generated from the report: the recorded assist plays the final ball and the recorded scorer finishes, at the recorded minute |
+| Auto | Simulated: a ten-second physics vignette of the chance — dribble, pass, strike, dive — constrained to finish with the report's scorer, assist and minute |
 | Watch | Cut from the live picture: the viewer's snapshot ring around the goal that was actually scored |
 
-- Scorer, assist, minute and scoreline on a clip always match the report rows.
+- A simulated clip is not posed. Bodies steer with acceleration and a pace cap;
+  the ball carries gravity, drag, swerve and bounce; the keeper dives on a seeded
+  reaction delay. Only the run, the pass, the aim, the corner and the delay come
+  from the seed, so no two goals share a shape.
+- The finish is guaranteed: the strike is aimed inside the goal and solved
+  against the flight it is then flown through, a converted chance is never
+  intercepted before the line, and a deadline forces the shot.
+- Scorer, assist, minute and scoreline on a clip always match the report rows,
+  and the clip's clock reads the report's minute at the crossing.
 - An auto clip's seed is the save seed, the fixture id and the goal's ordinal in
   that fixture, so replaying a save reproduces the same clip and the same line.
 - Packs live in the save's `goal_highlight` table, one row per goal, gzipped.

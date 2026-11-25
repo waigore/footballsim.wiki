@@ -12,6 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #162 Auto goal clips are physics-simulated; report BACK top-left | fix merged (PR #170); awaiting review | [evidence/issue-162](evidence/issue-162) |
 | #163 BACK top-left and CONTINUE top-right on every sheet | fix in review (PR #176) | [evidence/issue-163](evidence/issue-163) |
 | #154 Pre-match briefing + season availability (container; covers #155, #156, #157) | ready for review (merged #161) | [evidence/issue-154](evidence/issue-154) |
 | #158 Match HUD toggle + mobile default follow camera | ready for review (merged #160) | [evidence/issue-158](https://github.com/waigore/footballsim/wiki/issue-158) |

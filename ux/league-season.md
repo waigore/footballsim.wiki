@@ -20,7 +20,7 @@
 | Stats | `MATCHDAY REPORTS` and, under it, every played day as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once the season is complete (a season with no played day says "No matchdays played yet."); `BACK` |
 | Roundup | Every result from the matchday just played, with its scorers in minute order, each one labelled with the club that scored it (`BOU 35' T. Adams`; `no goals` for a blank scoreline); a run too long for the row counts what it cannot list (`+n`); tap a row for the report |
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)) |
-| Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip; a goal with no stored clip shows the text only. An empty report says "No goals or cards."; `BACK` top-left |
+| Report | Big score line, then goals, assists and cards by minute. A goal carries its commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. An empty report says "No goals or cards."; `BACK` top-left |
 | System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` top-left |
 | Podium | Champion, runner-up, European places, relegated clubs, top scorer, `BACK` top-left, `TABLE`, `MAIN MENU` |
 
@@ -174,7 +174,7 @@ See [UX date display](ux).
 | **QUIT** raised | The confirmation draws over the sheet that raised it and answers `Esc`, `CANCEL` and `QUIT`; cancelling returns to that sheet with the season still in memory |
 | Season complete | Reopening the save lands on the podium; the Stats sheet carries its `PODIUM` door |
 | Report with no goals | The report keeps the score and says "No goals or cards." — no empty `▶` |
-| Goal clip playing | The pitch returns with a `◀ REPLAY` banner and the clip's own commentary in the ticker |
+| Goal clip playing | The pitch returns with a `◀ REPLAY` banner and the clip's own commentary in the ticker; the scoreboard moves exactly when the clip's ball crosses the line |
 
 ## Platform notes
 

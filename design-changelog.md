@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-15 — Auto report clips are simulated, not posed
+- **Change:** An `AUTO` fixture's report ▶ no longer plays a posed pack. A ten-second physics vignette simulates the chance — bodies steer with acceleration and a pace cap, the ball is dribbled, passed and struck with the engine's gravity, drag, swerve and bounce, and the keeper dives on a seeded reaction delay. Only the run, pass, aim, corner and delay come from the clip seed; the strike is solved against the flight it is then flown through, so the chance always ends with the report's scorer, assist and minute, and the clip's clock reads that minute at the crossing. `WATCH` clips still play the live capture. The match report also takes the league's header chrome: `BACK` top-left, no bottom bar.
+- **Impact:** Season (goal clips), UX — League season (report row, clip state); new `goal_vignette.gd`, plus `goal_highlight.gd`, `league_highlights.gd`, `league_book.gd`, `league_extra.gd`; `test_goal_highlights.gd`, `test_league_sheets.gd`; issue #162.
+- **Record:** [DR-20261125-15](dr-20261125-15)
+
 ## DR-20261125-14 — The briefing before kick-off, and a season that keeps its absentees
 - **Change:** Every watched league match and every single-match KICK OFF opens a pre-match briefing: both expected elevens on their own pitches (numbers, surnames, gold armband), an `OUT` list per side, one template manager quote each and a short desk blurb, then `CONTINUE`/`KICK OFF`, `SKIP` or a 10 s auto-advance; `BACK`/`Esc` leaves without starting. The season now keeps availability: injuries are graded (knock → severe) with hidden days and a recovery rate that settles on each month tick, the auto path synthesises injuries at the engine's rate, and cards become PL 2026-27 bans (5 by MD19, 10 by MD32, 15, straight and second yellows). The strongest XI skips anyone ruled out.
 - **Impact:** Injuries (season carryover), new Suspensions, Season (Availability, save tables, lineups), UX (screen map, flows), new UX — Pre-match, UX — League season, Simulation rules; new `season_availability.gd`/`league_settle.gd`/`pre_match_*.gd`, plus `match_events.gd`, `strongest_xi.gd`, `league_season.gd`, `league_save.gd`, `league_host.gd`, `fixture_sheet.gd`, `match_input.gd`, `main.gd`; new `test_season_availability.gd`, `test_pre_match.gd`; issues #154–#157.
