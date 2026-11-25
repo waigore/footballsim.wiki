@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Run | Scope | Issues | Page |
 |-----|-------|--------|------|
+| 2026-11-26 (Android 16, 411x914 dp + 360x640 dp) | Main menu, fixture picker, league table, club page, one match to full time, settings, quit confirm, New League wizard, hub / drawer / calendar / results | see page | [evidence/ux-playtest-20261126](evidence/ux-playtest-20261126) |
 | #167 Fixture names, under-team events, league BACK stack (container; covers #168, #169) | ready for review (merged #179) | [evidence/issue-167](evidence/issue-167) |
 | #168 Full club names and under-team match events with icons | ready for review (merged #179) | [evidence/issue-168](evidence/issue-168) |
 | #169 League navigation stack — BACK never leaves the season | ready for review (merged #179) | [evidence/issue-169](evidence/issue-169) |
