@@ -1,6 +1,8 @@
 # Evidence — issue #192
 
 - Issue: https://github.com/waigore/footballsim/issues/192 (follow-up to #172)
+- PR: [#211](https://github.com/waigore/footballsim/pull/211) — merged (squash), all required checks green
+  (`tests` 50 s, `e2e-smoke` 1 m 13 s, `build`, `arch-lint`, `docs-lint`, `skills-isolation`).
 - Design: [DR-20261126-02](dr-20261126-02)
 - Platform exercised: macOS desktop, headless Godot 4.7.2. No physics render, no UI.
 - Method: the census drive the tier-2 gate uses
