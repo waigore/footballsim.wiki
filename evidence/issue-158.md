@@ -1,7 +1,7 @@
 # Evidence — issue #158
 
 - Issue: https://github.com/waigore/footballsim/issues/158
-- PR: [#160](https://github.com/waigore/footballsim/pull/160) (`fix/match-hud-toggle-158`)
+- PR: [#160](https://github.com/waigore/footballsim/pull/160), merged `ccc0b13`
 - Platform(s) exercised: Linux desktop, real windowed run at 1600×900 (OpenGL
   compatibility renderer under Xvfb), and the same scene forced into the phone
   overlay (design space 727×409, `ui_scale = 2.2`, touch copy). No handset run
