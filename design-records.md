@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-09](dr-20261126-09) | A painted name field asks the platform for the keyboard | accepted | presentation |
 | [DR-20261126-08](dr-20261126-08) | The chance quality reads how open the fixture is | accepted | match-outcomes |
 | [DR-20261126-07](dr-20261126-07) | The keeper dives on a carrier who has broken through | accepted | match-outcomes |
 | [DR-20261126-06](dr-20261126-06) | One match names one competition | accepted | presentation |

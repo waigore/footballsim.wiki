@@ -168,7 +168,9 @@ See [UX date display](ux).
 | Action | Mouse / keyboard | Touch |
 |--------|------------------|-------|
 | Choose a door or chip | Click, or `Enter` on the hub | Tap |
-| Type the save name | Keyboard while the wizard is open | On-screen keyboard |
+| Type the save name | Keyboard while the wizard is open | Tap `SAVE NAME` → the on-screen keyboard opens on the name it holds; its gold caret marks the box the typing lands in |
+| Type a Save As name or a club search | Keyboard while the field is open | Tap `SAVE AS` (the keyboard opens at once) or `SEARCH CLUBS` |
+| Put the on-screen keyboard away | n/a | Tap anywhere else, press BACK, or leave the sheet; tap the field again to bring it back |
 | Back / previous page | `Esc`, `Backspace`, or the BACK door → one page back inside the season; at its root the door is dimmed and the keys do nothing | Tap BACK |
 | Leave the season | `SYSTEM` in the left panel → `MAIN MENU` | Tap the panel tab, `SYSTEM`, `MAIN MENU` |
 | Continue on the hub | `Enter` | Tap CONTINUE |
