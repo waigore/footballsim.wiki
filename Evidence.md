@@ -12,13 +12,14 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #103 Teams of Interest + left nav (container; covers #105, #106, #108, #110) | ready for review (merged #142, #148, #149, #150) | [evidence/issue-103](https://github.com/waigore/footballsim/wiki/issue-103) |
 | #126 Sub-10-unit non-match captions are hairlines | fix merged (PR #135, #152); awaiting review | [evidence/issue-126](https://github.com/waigore/footballsim/wiki/issue-126) |
 | #123 QUIT in the season System sheet raises a hidden confirmation | fix merged (PR #136); awaiting review | [issue-123](https://github.com/waigore/footballsim/wiki/issue-123) |
 | #107 Long-press team context menu and yellow interest mark | fix merged (PR #149, #150); awaiting review | [evidence/issue-107](evidence/issue-107) |
 | #125 Roundup scorer lines do not say which club scored | fix merged (PR #138); awaiting review | [evidence/issue-125](evidence/issue-125) |
 | #104 Teams of Interest: a followed club's games stay on Watch | fix merged (PR #142); awaiting review | [evidence/issue-104](evidence/issue-104) |
 | #124 Watched fixture never shows its result; hub row still says WATCH | fix merged (PR #131); awaiting review | [evidence/issue-124](evidence/issue-124) |
-| #109 System dialog: Quick Save, Save, Load unload, Main Menu, Quit | PR #119 open | [evidence/issue-109](evidence/issue-109) |
+| #109 System dialog: Quick Save, Save, Load unload, Main Menu, Quit | fix merged (PR #119); awaiting review | [evidence/issue-109](evidence/issue-109) |
 | #102 Compact league tables show the whole overall record | fix merged (PR #114); awaiting review | [evidence/issue-102](evidence/issue-102) |
 | #100 Continue does not start watched fixtures from today's list | fix merged (PR #115); awaiting review | [evidence/issue-100](evidence/issue-100) |
 | #99 One date form (`D/MMM/YYYY`) with the weekday on hover | fix merged (PR #101, #112); awaiting review | [evidence/issue-99](issue-99) |
