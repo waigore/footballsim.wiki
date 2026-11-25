@@ -94,6 +94,31 @@ player ages.
 Rule from [issue #99](https://github.com/waigore/footballsim/issues/99)
 (PR #101).
 
+## Holding a club name
+
+A club's name is a door to its shortlist, not only to its page. Holding one —
+press and hold on touch, click and hold with a mouse — raises the Teams of
+Interest card for that club: its name, the rule in one line, and one door
+(`FOLLOW <ABBR>` / `STOP FOLLOWING <ABBR>`), with a ✕ and a press anywhere else
+to dismiss.
+
+- **Short taps are unchanged.** A tap still opens the club, the fixture or the
+  card it always opened; a press only waits when a name is under it.
+- **A drag scrolls.** Travel past 8 design units turns the press into the sheet's
+  drag, so a list never opens a card because a finger slipped.
+- **One clock on every surface** — the league hub, its tables, the calendar,
+  reports and roundups, the encyclopedia, the fixture picker and the match
+  scoreboard all hold for the same 0.45 s, so the gesture reads the same wherever
+  a club is printed.
+- **Season only.** Without a league save there is no shortlist to edit: the hold
+  is an ordinary press and no card appears.
+- **The mark travels.** A followed club's name is gold on every surface that
+  prints it, and the card states the rule (`FOLLOWED · ITS GAMES STAY ON WATCH`)
+  rather than offering a switch the rule would refuse.
+
+Rule from [issue #107](https://github.com/waigore/footballsim/issues/107)
+([DR-20261125-12](dr-20261125-12)).
+
 ## Scroll contract
 
 A screen whose laid-out content is taller than the viewport **must** scroll. The

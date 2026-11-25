@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261125-12](dr-20261125-12) | A held club name is the shortlist's own door | accepted | god-mode-season |
 | [DR-20261125-11](dr-20261125-11) | The shape pass shares one ball path | accepted | match-outcomes |
 | [DR-20261125-10](dr-20261125-10) | The club page reads the season ahead | accepted | data-and-browsing |
 | [DR-20261125-09](dr-20261125-09) | Teams of Interest: a followed club's games stay on Watch | accepted | god-mode-season |

@@ -70,9 +70,11 @@ planning rule, not a filter:
   shortlist, not the chip, owns that flag.
 - The followed club's name is **gold** where the season lists clubs — the hub's
   fixture rows, the hub's side table and both table readings.
-- A club is marked on its team page: the header carries `FOLLOW` while a season
-  is open, `FOLLOWING` once the club is on the shortlist. The door is absent
-  with no save loaded, because the shortlist belongs to a save.
+- A club is marked on its team page — the header carries `FOLLOW` while a season
+  is open, `FOLLOWING` once the club is on the shortlist — or from any club name
+  the season prints: holding the name raises the same door
+  ([DR-20261125-12](dr-20261125-12)). The door is absent with no save loaded,
+  because the shortlist belongs to a save.
 - Unmarking is the release: a manual `WATCH` on one of that club's unplayed
   fixtures goes back to `Auto` with the rest. Mark the fixture again once the
   club is off the shortlist.

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-12 — A held club name is the shortlist's own door
+- **Change:** Holding a club name — long-press on touch, click-and-hold with a mouse — raises one Teams of Interest card under the finger: it names the club, states the rule and carries `FOLLOW <ABBR>` / `STOP FOLLOWING <ABBR>`. A short tap keeps the press it always ran, a drag scrolls instead, and with no league save open a hold is an ordinary press. Followed names print gold on every surface that prints a club: hub rows, side table, both table readings, calendar lines, report and roundup lines, encyclopedia league rows and club chips, picker cards and the match scoreboard.
+- **Impact:** UX — League season (flow, actions, states), UX — Match screen, UX — Team dashboard, UX, Season; new `interest_press.gd`/`interest_menu.gd`/`interest_hold.gd`/`interest_layer.gd`/`interest_names.gd`, plus `sheet_pointer.gd`, the league sheets and screen, the wiki body/model/screen, the picker, the overlay and the input router; new `test_interest_long_press.gd`; issue #107.
+- **Record:** [DR-20261125-12](dr-20261125-12)
+
 ## DR-20261125-11 — The shape pass shares one ball path
 - **Change:** Every shape tick, both sides ask who reaches the ball first for all eleven outfielders. The ball does not move inside a pass, so the predicted path is walked **once** and shared: `PitchQueries.ball_trajectory()` returns the sample points and their times, and `reach_time_on` / `intercept_on` read them. The per-player `ball_reach_time` / `intercept_point` remain as wrappers, so other callers keep their answers. The defensive line is read once per side per pass and handed to that side's backs; it is not cached across ticks, because bodies move between passes.
 - **Impact:** Match AI (the shape pass's shared read); `pitch_queries.gd`, `match_ai.gd`; new `test_pitch_queries.gd` (pins every read against the per-player walk it replaced); impact map gains a `pitch_queries` domain. Behaviour identical: three seeded full matches fingerprint exactly.

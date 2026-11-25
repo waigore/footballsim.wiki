@@ -27,6 +27,8 @@
 - `FOLLOW` / `FOLLOWING` marks or unmarks the club on the open season's Teams of
   Interest shortlist — its games then stay on Watch ([Season](season),
   [DR-20261125-09](dr-20261125-09)). A page opened outside a season carries no door.
+- Holding the page's own title does the same thing, without leaving the page:
+  the same card the season's lists raise ([DR-20261125-12](dr-20261125-12)).
 - Crumb trail shows the path taken (e.g. `LEAGUE › MUN`).
 - Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
