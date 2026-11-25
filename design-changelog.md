@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261126-02 — The finishing multiplier is refitted to the PL-envelope λ
+- **Change:** The finishing calibration is refitted to the model's new λ: `XG_SCALE` 0.43 → 0.335, `XG_CONTEST_ELASTICITY` 0.95 → 0.78 and `XG_HOME_EDGE` 0.02 → 0.0. The level moves onto the PL-envelope λ, the contest multiplier carries only the part of the rating gradient the engine's chance creation does not, and the venue premium is no longer charged twice (creation already gives the home side better positions). No creation, movement or AI constant moved and `PoissonModel` is untouched, so watched matches keep their shot rhythm while a chance is worth what the model says. Tests pin the level at a canonical chance for both anchors and prove an even fixture carries no pricing edge.
+- **Impact:** Match (finishing calibration); `match_engine_core.gd`; `test_finishing.gd`; evidence #192; issue #192 (parent #172).
+- **Record:** [DR-20261126-02](dr-20261126-02)
+
 ## DR-20261126-01 — The encyclopedia's hubs are per competition
 - **Change:** The league hub is one competition's page, built from the `competition` row the database carries (title, season, club count, id) instead of a hard-coded "Premier League / 20 CLUBS / LEAGUE". Its table, scorers, club index, results and upcoming reads are competition-scoped; the live-season overlay answers only for a competition the save is playing. A new competition index sits at the top of the hub — the league being read is a gold badge, every other competition is a chip that opens its own hub — and club/player pages carry a chip back to their competition. The crumb names the league. The shipped one-league seed reads as before with the competition named.
 - **Impact:** UX — League dashboard; new `pl_competitions.gd`, new `wiki_competitions.gd`, `pl_repository.gd`, `wiki_model.gd`, impact map; new `test_pl_competitions.gd` (builds a second competition and proves two hubs); issue #190 (parent #185).

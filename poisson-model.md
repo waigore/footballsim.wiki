@@ -145,43 +145,47 @@ asks the question its n can answer: has dispersion drifted further than sampling
 10% figure stays the calibration target, measured by big-n censuses (`tests/check_poisson_agreement.gd`,
 or dispatch `census.yml` with `n = 96`; the dispatch is a manual census, not the gate).
 
-**Current state, 24 Nov 2026 — after the finishing calibration ([DR-20261124-08](dr-20261124-08)).**
-The engine now prices a chance from the ratings (`expected_goals` = positional xG × the side's
-share of the model's exponent × a venue premium), and one chance carries one dice: a converted
-chance cannot be blocked, saved or headed away, and a priced-out chance is stopped at the line.
-The census's xG column therefore tracks the goals, and the level can be read from either.
+**Current state, 26 Nov 2026 — after the finishing refit ([DR-20261126-02](dr-20261126-02)).**
+The multiplier now prices this page's λ: `XG_SCALE` 0.43 → 0.335,
+`XG_CONTEST_ELASTICITY` 0.95 → 0.78, and the venue premium in chance quality is gone —
+the engine's creation already gives the home side better positions, so pricing the venue
+again charged it twice. No creation, movement or AI constant moved: the shot counts are the
+same before and after (21.7 v 7.6 a match on the anchor), so a watched match keeps its
+rhythm and only what a chance is worth changed. `PoissonModel` is untouched.
 
 | Fixture | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
 |---------|---|--------------|---------|--------|------------|----------|-------|------|---------|
-| MCI v IPS | 32 | 3.84 – 0.56 | 3.34 – 0.71 | +15% / −21% | 3.36 – 0.58 | 0.88 / 1.04 | +1% / −19% | ±63% / ±75% | pass |
-| MCI v MCI | 32 | 1.91 – 1.50 | 1.56 – 1.37 | +22% / +9% | 1.57 – 0.90 | 0.82 / 0.60 | +1% / −34% | ±67% / ±68% | pass |
-| MCI v IPS | 96 | 3.70 – 0.55 | 3.34 – 0.71 | +11% / −23% | 3.08 – 0.48 | 0.83 / 0.87 | −8% / −32% | ±40% / ±47% | pass |
-| MCI v MCI | 96 | 1.70 – 1.47 | 1.56 – 1.37 | +9% / +7% | 1.64 – 1.22 | 0.96 / 0.83 | +5% / −11% | ±43% / ±43% | pass |
-| MCI v BUR (previous anchor) | 96 | 3.45 – 0.55 | 3.67 – 0.58 | −6% / −5% | 3.34 – 0.54 | 0.97 / 0.98 | −9% / −7% | ±40% / ±49% | pass |
+| MCI v IPS, before | 32 | 3.00 – 0.66 | 2.46 – 0.63 | +22% / +4% | 2.90 – 0.56 | 0.97 / 0.85 | +18% / −12% | ±64% / ±76% | pass |
+| MCI v MCI, before | 32 | 2.06 – 1.38 | 1.29 – 1.11 | +60% / +24% | 2.00 – 1.34 | 0.97 / 0.97 | +55% / +21% | ±68% / ±70% | pass |
+| MCI v IPS, after | 32 | 2.53 – 0.66 | 2.46 – 0.63 | +3% / +4% | 1.55 – 0.68 | 0.61 / 1.04 | −37% / +9% | ±64% / ±76% | pass |
+| MCI v MCI, after | 32 | 1.78 – 1.44 | 1.29 – 1.11 | +38% / +30% | 1.79 – 1.54 | 1.00 / 1.07 | +39% / +40% | ±68% / ±70% | pass |
 
 Reading:
 
-- **Every cell of both anchors passes, including the big-n grid on the current squads.** The
-  even-strength away cell that failed at n = 96 before the calibration (1.84 v 1.38) now reads
-  1.70 v 1.56 home and 1.47 v 1.37 away, with dispersion gaps of 5% and 11%.
-- **The level moved onto λ.** Even strength was +30% (3.86 v 2.96) and is now +8% (3.17 v 2.96);
-  the rating-gap anchor went 4.20 v 4.25 to 4.25 v 4.05. The gradient is 1.26× in the engine
-  against the model's 1.44× — still flatter, but no longer from a flat per-shot model.
-- **Dispersion stayed Poisson-shaped**, var/mean 0.83–0.96 on the big-n grid. The gate's question
-  is unchanged; what changed is that it now measures the chance model rather than a save roll.
-- A 32-match cell carries ~15% noise at λ ≈ 3.3 and ~20% at λ ≈ 1.4, which is why the n = 32
-  cells read further from λ than the n = 96 ones in the same direction. The big-n grid is the
-  level evidence, as before.
+- **The rating-gap anchor's level is on λ** (+3% / +4%). The champions' home fixture stops
+  reading three goals where the model asks 2.4, and blowouts come down with it.
+- **The even anchor is the honest limit of a pricing change.** It came down from +60% / +24%
+  to +38% / +30%, and a further 15% price cut left its home xG where it was (1.67 → 1.68):
+  an even fixture's level is set by chance *creation*, not by what a chance is worth.
+- **Dispersion stays inside the gate** on both anchors, before and after — the gate's
+  question is unchanged; the anchor's var now sits below λ (0.61 of the mean), which is the
+  price of pricing the level down.
+- A 32-match cell carries ~15% noise at λ ≈ 2.5 and ~20% at λ ≈ 0.65, and the engine's
+  per-match random stream depends on the xG values themselves, so a constant change
+  reshuffles every match rather than nudging it: the anchor's away cell reads 0.66 on the
+  gate grid and 0.23 on an independent seed block. That cell cannot be resolved at this n.
 
-Earlier readings, kept for the record: the n = 40 census (23 Nov) read MCI v BUR Δ var
-−22% / +26% and even strength +38% / +40%; a 48-match pool (22 Nov) had MCI v BUR variance within
-2% of λ and means −14% / +22%; 12-match sub-samples read 3.47 and 3.75 before settling at 3.17 —
-12-match censuses cannot resolve 10%.
+Earlier readings, kept for the record: the 24 Nov calibration
+([DR-20261124-08](dr-20261124-08)) read +15% / −21% and +22% / +9% against the *old* λ
+(3.34 / 1.56); the n = 40 census (23 Nov) read MCI v BUR Δ var −22% / +26% and even strength
++38% / +40%; a 48-match pool (22 Nov) had MCI v BUR variance within 2% of λ and means
+−14% / +22%; 12-match sub-samples read 3.47 and 3.75 before settling at 3.17 — 12-match
+censuses cannot resolve 10%.
 
-**Retune, 25 Nov 2026.** [DR-20261125-19](dr-20261125-19) moved λ onto the PL scoring
-envelope — a top home λ of 2.46 and an even fixture at 2.40 — without touching the
-engine. Dispersion is a shape question the retune does not change, but every table row
-above was read against the old λ (3.34 / 1.56): the mean and xG columns will now sit
-high until the engine is retuned toward the new model. That retune is tracked as
+**Retune history.** [DR-20261125-19](dr-20261125-19) moved λ onto the PL scoring envelope — a
+top home λ of 2.46 and an even fixture at 2.40 — without touching the engine, and said so:
+the engine's means would sit high until it was retuned toward the new model.
+[DR-20261126-02](dr-20261126-02) is that retune. What remains is chance *creation* — an even
+fixture's level and a weak away side's share of the chances — tracked on
 [#192](https://github.com/waigore/footballsim/issues/192); run the dispatch census
-after it, not before.
+(`n = 96`) before claiming a level on either.
