@@ -31,11 +31,11 @@ SHOT long_press_hud
 EXIT season=long-press-season-3 interests=["BOU"] club=BOU
 ```
 
-![The held name raises the card: TEAMS OF INTEREST, the club, the rule, FOLLOW BOU](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue-107-hub-menu.jpg)
+![The held name raises the card: TEAMS OF INTEREST, the club, the rule, FOLLOW BOU](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-107-hub-menu.jpg)
 
-![After the door: BOU is gold in the fixture list, and its game's chip reads FOLLOWED](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue-107-hub-followed.jpg)
+![After the door: BOU is gold in the fixture list, and its game's chip reads FOLLOWED](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-107-hub-followed.jpg)
 
-![The same hold on the broadcast scoreboard, over a followed club: STOP FOLLOWING BOU](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue-107-hud-menu.jpg)
+![The same hold on the broadcast scoreboard, over a followed club: STOP FOLLOWING BOU](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-107-hud-menu.jpg)
 
 ### What the suite pins
 
