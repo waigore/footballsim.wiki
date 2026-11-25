@@ -6,8 +6,9 @@
 - Platform(s) exercised: macOS desktop, real windowed run at 1600×900
   (`chrome_scale = 1.250`, design space 1280×720) plus the handheld design
   space on the same window (730×411); suites and the season headless.
-- Related: #162 keeps the report AUTO-clip work; its report `BACK` half is
-  fixed here, once.
+- Related: #162's report work (AUTO clips and the report's BACK corner) landed
+  first in #170; this fix keeps that corner and carries the same rule to every
+  other sheet.
 
 ## Expected
 
