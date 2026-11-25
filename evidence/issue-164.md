@@ -2,8 +2,8 @@
 
 - Issue: [Feature] Match view: Goals only mode (container) —
   https://github.com/waigore/footballsim/issues/164 (sub-issues #165, #166)
-- PR: [#184](https://github.com/waigore/footballsim/pull/184) — goals only, the
-  third match view
+- PR: [#184](https://github.com/waigore/footballsim/pull/184) — merged
+  (7bc4e3b); goals only, the third match view
 - Platform(s) exercised: macOS desktop, real windowed run at 1600×900
   (`chrome_scale = 1.250`, design space 1280×720), and the phone design space
   727×409 and 913×411 by scaling the overlay; suites and the smoke run headless.
