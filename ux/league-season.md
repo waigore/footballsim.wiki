@@ -12,7 +12,7 @@
 | Screen | Contents |
 |--------|----------|
 | New league | Save name (typed on the keyboard), `REAL FIXTURES` / `GENERATED`, `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
-| Load league | One row per named save with its date and status; tap to open, `X` deletes; `BACK` |
+| Load league | One row per named save with its date and status, and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
 | Hub | Save name, date and gameweek, played/total; today's fixtures — both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and on a played one `FT`, the score and each side's goals, cards and injuries in a column under its own name ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` after five rounds; the compact table in abbreviations (the same `#`, club, `P W D L GF GA GD PTS` record as the TABLE sheet) with zone bands on wide screens, where each club row opens that club's team page; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
 | Table | Two readings switched by the `COMPACT` / `FULL` doors: **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, relegation) with a legend; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
 | Calendar | Month grid with a played/total count on fixture days, `<`/`>` month doors, the selected day's fixtures below; `BACK` top-left |
@@ -170,6 +170,8 @@ See [UX date display](ux).
 | Sort the table | Click a column header; click again to reverse | Tap the header |
 | Watch a goal | Click the `▶ PLAY` chip beside it, or press `1`–`9` for that goal | Tap the chip |
 | Leave a goal clip | `S` skips it, or it ends by itself → the report, where it was left | Tap skip, or wait |
+| Delete a save | Click the row's `X`, then `DELETE` (`Enter` answers it) | Tap `X`, then `DELETE` |
+| Put a delete away | `CANCEL`, `Esc`, `Backspace` or `BACK` → the list, untouched | Tap `CANCEL` |
 | Save or swap a save | Click `SYSTEM` in the left panel, then a row | Tap the panel tab, then `SYSTEM`, then the row |
 | Open or close the left panel | Click the tab on the left edge | Tap the tab |
 | Leave the team page | `‹ BACK`, `Esc`, `Backspace` or `✕` → the season, where it was left | Tap BACK or ✕ |
@@ -191,6 +193,7 @@ See [UX date display](ux).
 | Broken save | The load screen reports that the save could not be opened |
 | Save written | The System sheet paints `SAVED <time>` or `SAVED AS <name>`, without a modal |
 | Save refused | The System sheet says the save could not be written, or asks for a name |
+| Delete asked | `DELETE SAVE?` draws over the list and names the save; `DELETE` removes it (unloading the open season first), `CANCEL` / `Esc` / `BACK` leaves the list exactly as it was. A press, scroll or key behind the dialog does nothing |
 | **QUIT** raised | The confirmation draws over the sheet that raised it and answers `Esc`, `CANCEL` and `QUIT`; cancelling returns to that sheet with the season still in memory |
 | Season complete | Reopening the save lands on the podium; the Stats sheet carries its `PODIUM` door |
 | Report with no events | The report keeps its score line and prints nothing under it — no filler text, no empty `▶` |

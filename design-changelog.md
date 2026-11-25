@@ -2,6 +2,10 @@
 
 Newest first.
 
+## DR-20261125-21 — The load list keeps every save, and deleting asks first
+- **Change:** The Load League sheet lays out every named save and scrolls a library longer than the window, instead of stopping after the seventh row. The row's `X` now raises `DELETE SAVE?` over the list — the save's name, `DELETE` / `CANCEL` — and only that answer removes the file; `CANCEL`, `Esc`, `Backspace` and `BACK` put the question away, `Enter` answers DELETE, and the dialog swallows presses, scroll and keys behind it.
+- **Impact:** UX — League season (load row, actions, states); `league_sheet.gd`, new `league_delete.gd`, `league_overlay.gd`, `league_screen.gd`, `league_doors.gd`; `test_league_doors.gd`, `test_league_sheets.gd`, `test_league_ui.gd`.
+- **Record:** [DR-20261125-21](dr-20261125-21)
 ## DR-20261125-20 — Goals only: the third match view
 - **Change:** The broadcast gains a third view. `H` and the bar's mode door cycle Highlights → Goals only → Full Match (the door printing the view it is on), and Goals only rewinds on scored goals alone — converted penalties and own goals included — fast-forwarding every shot, corner, card and missed penalty at the Highlights rate. The choice is saved to `ui/match_mode` and restored on launch; the Settings sheet gains a `MATCH VIEW` row of three 44-unit segments (with `1`/`2`/`3` on desktop), its card grown and made to fit a short design space. The simulating chip reads `NEXT GOAL`, the status line `GOALS ONLY · SIMMING 24x` / `· LIVE`, and report clips are still cut for every goal in either replay mode.
 - **Impact:** UX — Match screen, UX — Settings, UX; `prefs.gd`, `highlight_director.gd`, `match_view.gd`, `main.gd`, `hud_controls_band.gd`, `hud_roster_band.gd`, `hud_top_band.gd`, `hud_commentary.gd`, `settings_screen.gd`, `app_shell.gd`, `menu_host.gd`; new `test_match_mode.gd`, new `tools/match_mode_shots.gd`; issues #164/#165/#166.
