@@ -2,9 +2,16 @@
 
 Physics-free scoreline model. Given two squads it returns **expected goals** and a
 **corrected score distribution**, so a fixture's likely outcomes can be read without
-running the match engine. The engine is calibrated against this model.
+running the match engine.
 
-Established by [DR-20261122-04](dr-20261122-04). Parent: [Match](match).
+λ is fitted to the **last-10 Premier League scoring envelope**
+([DR-20261125-19](dr-20261125-19)): the range ten real seasons (2015-16 … 2024-25)
+produced for goals, margins and the champion's scoring, while the sampled
+home / draw / away mix stays on the pre-tune shape the owner kept. The engine is
+calibrated toward this model, not the other way round.
+
+Established by [DR-20261122-04](dr-20261122-04); refitted to the PL envelope by
+[DR-20261125-19](dr-20261125-19). Parent: [Match](match).
 
 ## Inputs
 
@@ -24,14 +31,15 @@ ends: effective attack `0.65·attack + 0.35·midfield`, effective defence
 
 ## Expected goals
 
-`λ_home = 1.65 · exp(1.15·(att_h − Ā)/10 + 1.15·(D̄ − def_a)/10) · weather · mods`
+`λ_home = 1.35 · exp(0.98·(att_h − Ā)/10 + 0.98·(D̄ − def_a)/10) · weather · mods`
 
-`λ_away = 1.45 · exp(1.15·(att_a − Ā)/10 + 1.15·(D̄ − def_h)/10) · weather · mods`
+`λ_away = 1.16 · exp(0.98·(att_a − Ā)/10 + 0.98·(D̄ − def_h)/10) · weather · mods`
 
-Ā/D̄ are the league means; λ is clamped to 0.05…6.5. Elasticity 1.15 per 10 rating
-points is fitted to the physics engine's census: a 10-point squad gap lands near
-3.3 : 0.7, which is what the engine creates from those squads. An even fixture sits at
-1.56 : 1.37 (2.9 goals), close to the engine's flat venue split.
+Ā/D̄ are the league means; λ is clamped to 0.05…6.5. Baselines and elasticities are
+fitted to the scoring envelope, not the physics census: across a full round-robin
+sampled seasons average **2.77 goals a game**, and a top side at home against the
+weakest club sits at **2.46** — where the real league's best attacks sit. An even
+fixture is 1.29 : 1.11 (2.40 goals) because both sides are above the league mean.
 
 ## What the ratings produce
 
@@ -39,32 +47,65 @@ MCI (85.2 OVR) at home:
 
 | Opponent | OVR gap | λ home–away | H / D / A | P(home ≥ 2 goals) |
 |----------|---------|-------------|-----------|-------------------|
-| IPS | 10.1 | 3.34 – 0.71 | .86 / .10 / .04 | 0.85 |
-| COV | 9.4 | 3.00 – 0.77 | .81 / .13 / .06 | 0.80 |
-| EVE | 7.1 | 2.37 – 0.88 | .70 / .19 / .11 | 0.69 |
-| CRY | 6.7 | 2.31 – 0.94 | .67 / .20 / .13 | 0.67 |
-| NEW | 5.0 | 1.83 – 1.32 | .48 / .25 / .27 | 0.55 |
-| MUN | 4.3 | 2.37 – 1.00 | .67 / .20 / .13 | 0.69 |
-| ARS | 0.2 | 1.09 – 2.18 | .17 / .22 / .61 | 0.30 |
+| IPS | 10.1 | 2.46 – 0.63 | .78 / .14 / .08 | 0.70 |
+| COV | 9.4 | 2.24 – 0.67 | .74 / .16 / .10 | 0.66 |
+| EVE | 7.1 | 1.84 – 0.76 | .64 / .20 / .16 | 0.55 |
+| CRY | 6.7 | 1.80 – 0.80 | .62 / .21 / .17 | 0.54 |
+| NEW | 5.0 | 1.47 – 1.07 | .47 / .24 / .28 | 0.43 |
+| MUN | 4.3 | 1.84 – 0.84 | .62 / .21 / .18 | 0.55 |
+| ARS | 0.2 | 0.95 – 1.64 | .23 / .23 / .55 | 0.25 |
 
 λ follows the derived attack/defence profile, not OVR alone — MUN sit closer on OVR but
-carry a weaker defence than NEW, so MCI's λ is higher against them. The extremes are
-steep because the engine is: it creates 3.6 expected goals for a top side at home against
-the weakest club, where real football sits nearer 2.4.
+carry a weaker defence than NEW, so MCI's λ is higher against them. The extremes are now
+football-sized: 2.46 expected goals for the strongest side at home against the weakest,
+where the old census fit asked for 3.34.
+
+## Scoring envelope (fitted and gated)
+
+`data/pl_scoring_envelope.json` is the source of truth: per-season rows for
+2015-16 … 2024-25, the bands those rows produce, and the frozen pre-tune 1X2
+baseline. The retune ([DR-20261125-19](dr-20261125-19)) sits inside every band and
+keeps the mix:
+
+| Metric | Real seasons (band) | Retuned model | Pre-tune model |
+|--------|---------------------|---------------|----------------|
+| Goals per game | 2.68 – 3.28 | 2.77 | 3.54 |
+| Home share of goals | 0.502 – 0.573 | 0.535 | 0.532 |
+| Champion GF (mean) | 68 – 106 | 101 | 140 |
+| Champion's best 15 GF (mean) | 32 – 51 | 47 | 63 |
+| Blowout rate (margin ≥ 3) | 0.158 – 0.205 | 0.201 | 0.294 |
+| Home / draw / away | 0.445 / 0.233 / 0.322 | 0.438 / 0.202 / 0.360 | 0.441 / 0.189 / 0.371 |
+
+Model readings: 20 sampled seasons, seed 7000, 7600 matches, 0.6 s headless. A
+candidate passes only when every band holds **and** home, draw and away each sit
+within 2 points of the pre-tune mix — the owner's constraint, enforced so a retune
+cannot fix scoring by reshaping 1X2.
+
+```bash
+godot --headless --path . --script res://tools/poisson_calibrate.gd
+```
+
+The report audits λ for fixed pairings, then samples seasons. Overrides sweep a
+candidate without editing code (`-- 20 7000 home_xg=1.35 rho=0.08`); the same gates
+run in tier 1 (`tests/test_poisson_model.gd`).
 
 ## Dixon-Coles correction
 
 `P(x,y) = τ(x,y) · Poisson(x; λ_h) · Poisson(y; λ_a)`, normalised on the 0–9 grid:
 
-| Cell | τ | Effect at ρ = −0.10 |
+| Cell | τ | Effect at ρ = +0.08 |
 |------|---|---------------------|
-| 0-0 | 1 − λ_hλ_aρ | **lifted** |
-| 1-1 | 1 − ρ | **lifted** |
-| 1-0 | 1 + λ_aρ | trimmed |
-| 0-1 | 1 + λ_hρ | trimmed |
+| 0-0 | 1 − λ_hλ_aρ | trimmed |
+| 1-1 | 1 − ρ | trimmed |
+| 1-0 | 1 + λ_aρ | lifted |
+| 0-1 | 1 + λ_hρ | lifted |
 
-Low-scoring draws come out more often than independent Poisson allows, which is where
-the plain model under-counts 0-0 and 1-1.
+Damping λ to the PL envelope lifts 0-0 and 1-1 draws about five points at ρ = −0.10 —
+outside the owner's "keep the 1X2" constraint. The correction therefore leans the other
+way: it trims the two low-scoring draws and lifts 1-0 / 0-1, which holds the sampled
+home / draw / away mix within 2 points of the pre-tune shape. The cost is explicit —
+1-1 is slightly rarer than a plain Dixon-Coles fit at this λ — and it is the price of
+"dampen the scores, keep the result mix" ([DR-20261125-19](dr-20261125-19)).
 
 ## Outputs
 
@@ -136,3 +177,10 @@ Earlier readings, kept for the record: the n = 40 census (23 Nov) read MCI v BUR
 −22% / +26% and even strength +38% / +40%; a 48-match pool (22 Nov) had MCI v BUR variance within
 2% of λ and means −14% / +22%; 12-match sub-samples read 3.47 and 3.75 before settling at 3.17 —
 12-match censuses cannot resolve 10%.
+
+**Retune, 25 Nov 2026.** [DR-20261125-19](dr-20261125-19) moved λ onto the PL scoring
+envelope — a top home λ of 2.46 and an even fixture at 2.40 — without touching the
+engine. Dispersion is a shape question the retune does not change, but every table row
+above was read against the old λ (3.34 / 1.56): the mean and xG columns will now sit
+high until the engine is retuned toward the new model. That retune is a separate
+follow-up on #172; run the dispatch census after it, not before.

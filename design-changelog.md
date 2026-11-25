@@ -2,6 +2,11 @@
 
 Newest first.
 
+## DR-20261125-19 — Poisson λ is fitted to the last-10 PL scoring envelope
+- **Change:** Poisson baselines and elasticities now fit the last-10 Premier League scoring bands (2015-16 … 2024-25) instead of the physics census: `HOME_XG` 1.65 → 1.35, `AWAY_XG` 1.45 → 1.16, both elasticities 1.15 → 0.98, `RHO` −0.10 → +0.08 so the sampled 1X2 stays on the pre-tune mix. A checked-in envelope (`data/pl_scoring_envelope.json`), a headless λ-audit + Monte Carlo tool (`tools/poisson_calibrate.gd`, ~0.6 s for 20 fixed-seed seasons) and a tier-1 gate replace "does it look right" tuning.
+- **Impact:** Poisson outcome model; `poisson_model.gd`, new `data/pl_scoring_envelope.json`, new `tools/poisson_calibration.gd` and `tools/poisson_calibrate.gd`, `docs/data.md`; `test_poisson_model.gd`; issues #172–#175; physics census retune is a separate follow-up.
+- **Record:** [DR-20261125-19](dr-20261125-19)
+
 ## DR-20261125-18 — BACK is the season's own page history
 - **Change:** BACK / Esc / Backspace walk a session-only page history inside the season (cap 30, oldest dropped), restoring the previous page's pose, day and scroll. At the root BACK is dimmed and does nothing; only System → MAIN MENU leaves the season and clears the trail.
 - **Impact:** UX — League season (exits, chrome, flow, actions, states); `league_nav_stack.gd` (new), `league_screen.gd`, `league_doors.gd`, `league_system_actions.gd`, `ui_chrome.gd`; `test_league_nav_stack.gd` (new) and the door/panel suites; issue #169.
