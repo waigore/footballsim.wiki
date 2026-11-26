@@ -217,6 +217,11 @@
   only the encyclopedia's copy of the table is still small.
 - The pre-match briefing's pitch, names and footer fit at both sizes; labels sit
   clear of the markers.
+- Club page headers fit at 2400x1080: `BHA · THE SEAGULLS`, the club name, the
+  stadium line and the `X` all read cleanly with nothing clipped or overlapping —
+  the suspected season-range overlap from an earlier pass does not reproduce.
+- Pressing the third table row (MCI's band, y=803) opened **Brighton**, the row
+  above it — a third confirmation of F14.
 - The full-time card, 0–0 score, `RESTART` and the `LEAGUE` door all respond to
   touch.
 - Not filed: every cold start raised a `System UI isn't responding` dialog before
