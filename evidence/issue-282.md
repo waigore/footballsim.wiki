@@ -1,7 +1,7 @@
 # Evidence — issue #282
 
 - Issue: https://github.com/waigore/footballsim/issues/282
-- PRs: see the fix PR linked on the issue (merged); the hub's CONTINUE paint
+- PRs: https://github.com/waigore/footballsim/pull/296 (merged); the hub's CONTINUE paint
   defect the scan surfaced is issue #284, fixed by its own PR
 - Platform(s) exercised: macOS arm64, Godot 4.7.2, the real `scenes/main.tscn` at
   1600x900; `python3 tools/ux_vlm/check_screens.py --mode catalogue`
@@ -23,7 +23,7 @@ Both failing baselines were stale shots, not failing screens:
 
 Re-shooting the hub honestly also surfaced a real defect: its gold **CONTINUE**
 door was never painted (the body's row clip cut the pinned header door away).
-That is issue #284, fixed in its own PR; the refreshed baseline below is shot
+That is issue #284, fixed by #294; the refreshed baseline below is shot
 after that fix, so the door is part of the honest frame.
 
 ## Proof
