@@ -18,6 +18,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #286 E2E smoke: all-league 21-day auto-sim | ready for review (merged #290) | [evidence/issue-286](evidence/issue-286) |
 | #287 UX VLM: each flow screen must show its named primary CTA | ready for review (merged #288, #289) | [evidence/issue-287](evidence/issue-287) |
 | #276 | ready for review | [evidence/issue-276](evidence/issue-276) |
 | #277 | ready for review (merged #285) | [evidence/issue-277](evidence/issue-277) |
