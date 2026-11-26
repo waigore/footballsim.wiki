@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-22](dr-20261126-22) | The crossing lever chooses the cross as well as its error | accepted | match-outcomes |
 | [DR-20261126-20](dr-20261126-20) | The whistle ends the broadcast's live chrome | accepted | presentation |
 | [DR-20261126-19](dr-20261126-19) | A waiting match makes Resume the gold door | accepted | presentation |
 | [DR-20261126-16](dr-20261126-16) | The picker chooses whether a friendly must be won | accepted | match-lifecycle |

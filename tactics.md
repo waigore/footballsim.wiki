@@ -21,6 +21,11 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Set pieces | `set_pieces.corner` | `near_post` / `far_post` / `short` | corner aim, or a short restart |
 | Set pieces | `set_pieces.free_kick` | `direct` / `worked` | shoot vs work the free kick |
 
+`crossing` is read twice: the carrier's choice of a cross at all
+(`MatchAIPlanning.cross_pull`: `0.5` is the league default and reproduces the old
+flat pull exactly), and the ball's own aim error in `pass_ball`
+([DR-20261126-22](dr-20261126-22)).
+
 ## Defaults
 
 - Kick-off values come from the club `style` in squad data; **balanced** mentality applies a zero shift, so a match with no manager input plays exactly the documented club style.
@@ -38,7 +43,7 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Path | Fields read |
 |------|-------------|
 | `MatchAI` shape / press / marks | `width`, `line`, `press`, `press_trigger`, `marking`, `roles` |
-| `MatchAI` on-ball decisions | `possession`, `directness`, `roles` |
+| `MatchAI` on-ball decisions | `possession`, `directness`, `roles`, `crossing` (how much the cross is wanted) |
 | Passing (`pass_ball`) | `tempo` (pace), `crossing` (cross error) |
 | Goal kicks, corners, free kicks | `possession`, `set_pieces.corner`, `set_pieces.free_kick` |
 | Dead-ball patience | `time_wasting` |
