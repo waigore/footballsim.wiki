@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-11](dr-20261126-11) | A hidden HUD's card is the door it names | accepted | presentation |
 | [DR-20261126-10](dr-20261126-10) | One save, many active competitions | accepted | god-mode-season |
 | [DR-20261126-09](dr-20261126-09) | A painted name field asks the platform for the keyboard | accepted | presentation |
 | [DR-20261126-08](dr-20261126-08) | The chance quality reads how open the fixture is | accepted | match-outcomes |

@@ -106,6 +106,10 @@ choice is one preference, reachable three ways, and it never costs the score:
   banner, the simulating chip (`NEXT CHANCE` in Highlights, `NEXT GOAL` in Goals
   only) and the `◀ REPLAY` flag. A hidden HUD still tells the player what is
   happening.
+- **A kept card carries the press its doors lost** ([DR-20261126-11](dr-20261126-11)):
+  on a phone, a hidden chrome's full-time card plays again on a tap and its
+  paused banner resumes the match on a tap, and both say so. The pill's press is
+  read before every band's, so no card can take the corner back.
 - **Never blocking.** The slide is drawn, not waited on: the match keeps
   ticking under it, and a hidden band's doors stop answering presses the moment
   it is fully off.
@@ -125,7 +129,7 @@ made it.
 | Score | `2 – 1` |
 | Clubs | `MCI · IPS` on desktop metrics |
 | Goal rows | One row per goal, with the minute and the scorer; own goals are marked `(OG)` |
-| Hint | `SECOND HALF STARTS SHORTLY`, `PRESS R TO PLAY AGAIN`, or the season's `PRESS SPACE TO RETURN TO THE SEASON` |
+| Hint | `SECOND HALF STARTS SHORTLY`, `PRESS R TO PLAY AGAIN` on a keyboard, `TAP RESTART TO PLAY AGAIN` on a phone whose bar is up, `TAP THE CARD TO PLAY AGAIN` on a phone with the chrome hidden, or the season's `TAP` / `PRESS SPACE TO RETURN TO THE SEASON` ([DR-20261126-11](dr-20261126-11)) |
 
 - **Desktop** lists the goals in two columns: the home side left, the visitors
   right, one goal per line (`44' FODEN`), up to eight rows.
@@ -140,6 +144,13 @@ made it.
   it has, keeping the title and the score and dropping the goal rows and the hint.
 - A watched league fixture keeps this card until the player dismisses it
   ([DR-20261125-03](dr-20261125-03)), so the summary is read, not glimpsed.
+- **A hidden HUD's card is the door it names** ([DR-20261126-11](dr-20261126-11)).
+  With the chrome fully gone the bar's `RESTART` has left with it, so a phone's
+  full-time card says `TAP THE CARD TO PLAY AGAIN` and the whole card answers the
+  tap; a shown bar still reads `TAP RESTART TO PLAY AGAIN`, and the desktop keeps
+  `PRESS R TO PLAY AGAIN` because a key never leaves. A held league result keeps
+  its own tap to the season, and a squeezed card that prints no hint takes no
+  press.
 
 ## States
 
@@ -150,9 +161,9 @@ made it.
 | Goals only · simulating | pulsing "SIMULATING · NEXT GOAL" chip; status line `GOALS ONLY · SIMMING 24x`; speed button reads `SIM` |
 | Goals only · live / replay | only scored goals rewind; status line `GOALS ONLY · LIVE`; replay banner; ticker gains `◀` |
 | Full Match | status line `FULL MATCH · <n>x`; the chosen speed runs the match; no replay |
-| Paused | `PAUSED` banner and status |
+| Paused | `PAUSED` banner and status; with the chrome hidden its banner resumes the match on a phone ([DR-20261126-11](dr-20261126-11)) |
 | Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
-| Half / full time | centred whistle card: score, the goals that made it, and the hint; `R` replays |
+| Half / full time | centred whistle card: score, the goals that made it, and the hint; `R` replays, or the card itself on a phone whose chrome is hidden ([DR-20261126-11](dr-20261126-11)) |
 | League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger ([DR-20261125-03](dr-20261125-03)) |
 | Manager acts | commentary line, log entry and the dismissible manager card |
 

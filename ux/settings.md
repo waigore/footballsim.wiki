@@ -13,7 +13,7 @@
 |--------|----------|
 | Header | Centred `SETTINGS` title; `BACK` sits in the top-left corner the wordmark used to hold |
 | Card, first row | `MENU MUSIC` with the current percentage, a `−` / `+` step pair and a draggable track |
-| Card, second row | `MATCH HUD` with an `ON` / `OFF` switch ([DR-20261125-13](dr-20261125-13)) |
+| Card, second row | `MATCH HUD` with an `ON` / `OFF` switch and the line `ON SHOWS THE BARS · SCORE AND MATCH CARDS STAY`, so the caption and the switch agree on what `ON` means ([DR-20261125-13](dr-20261125-13), [DR-20261126-11](dr-20261126-11)) |
 | Card, third row | `MATCH VIEW` and three segments — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — the chosen one in gold with a rule under it ([DR-20261125-20](dr-20261125-20)) |
 | Footer hint | `0% MUTES THE MENU MUSIC · CROWD IS UNAFFECTED` under the volume track |
 | Back | Top-left `‹ BACK` door (44 units tall) |
@@ -38,7 +38,10 @@
 - **Match HUD.** The switch reads and writes the same preference as the match's
   `HIDE HUD` pill and the `U` key: chrome on shows every broadcast band, chrome
   off leaves the scoreboard, the match cards and the pill
-  ([UX — Match screen](ux/match-screen)). It applies to the match behind the
+  ([UX — Match screen](ux/match-screen)). The row's own line says what `ON` does
+  rather than what hiding does ([DR-20261126-11](dr-20261126-11)), and a hidden
+  chrome's full-time card and paused banner carry their own `RESTART` / `RESUME`
+  presses on a phone. It applies to the match behind the
   sheet at once — the overlay is hidden under the shell, so nothing animates —
   and is saved under `ui/hud_visible`, reloaded on the next launch.
 - **Match view.** The three segments are the same choice as the match bar's mode
