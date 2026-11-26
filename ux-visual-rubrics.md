@@ -15,10 +15,30 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | Id | Pass | Fail |
 |----|------|------|
 | `overflow` | Primary text, controls, icons, and doors stay inside the viewport | Content cut by the edge, a clip, or another panel |
-| `cta` | One clear primary action (CONTINUE, KICK OFF, Start Sim, or the screen’s main door). On browse/settings screens (`settings`, `league-table`, `league-calendar`, `encyclopedia`), **BACK** (or an equally clear leave/dismiss door) counts as the primary action when it is the main way out | Primary action missing, weak, or drowned by secondary noise |
+| `cta` | The screen's **defined primary CTA** is readable on one clear control, in the place the map below names. Screens with no defined CTA (`browse`, `overlay`) pass when one clear primary action stands out; **BACK** (or an equally clear leave/dismiss door) counts on browse/settings | The defined label is missing, unreadable, too weak, on the wrong side, or drowned by secondary noise — or a different door stands in for it |
 | `contrast` | Body text, labels, and icons read clearly on their background | Low contrast, busy underlay, or washed-out colour |
 | `clipping` | Layers are clear; interactive targets unobstructed | Overlap hides text or blocks taps; chrome covers content |
 | `spacing` | Gaps look intentional and readable | Crushed controls, colliding columns, or wild uneven gaps |
+
+## Primary CTA map
+
+`kind: flow` screens must show their door; the gate fails when the grader cannot read it. `browse` and `overlay` screens carry no label requirement.
+
+| Screen | Kind | Required visible CTA |
+|--------|------|----------------------|
+| `league-hub` | flow | **CONTINUE**, right-hand side |
+| `pre-match` | flow | **KICK OFF** or **CONTINUE** |
+| `fixture-picker` | flow | **KICK OFF** |
+| `main-menu` | flow | **START SIM** |
+| `quit-confirm` | flow | its live confirm door (**QUIT**) |
+| `match-hud` | overlay | none — other rubrics only |
+| `settings`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
+
+`tools/ux_vlm/screens.yaml` carries the same map as `kind` + `primary_cta` and
+is validated on load, so a flow screen cannot ship without a CTA. The grader
+prompt names that screen's label(s) and side, and the checker fails the `cta`
+rubric when the label it reports reading does not match. Visual only — no
+press/behaviour test.
 
 ## Screens (v1 catalogue)
 
@@ -29,7 +49,7 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | `fixture-picker` | Fixture picker | `team_select.gd` |
 | `pre-match` | Pre-match briefing | `pre_match*.gd` |
 | `match-hud` | Match HUD | `hud*.gd` |
-| `league-hub` | League hub | `league_screen.gd`, `league_host.gd`, … |
+| `league-hub` | League hub | `league_screen.gd`, `league_host.gd`, `league_sheet.gd`, … |
 | `league-table` | League table | `league_table_*.gd`, … |
 | `league-calendar` | League calendar | `league_calendar.gd`, … |
 | `encyclopedia` | Encyclopedia | `wiki_*.gd`, … |
