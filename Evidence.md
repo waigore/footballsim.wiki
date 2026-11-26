@@ -20,6 +20,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #286 E2E smoke: all-league 21-day auto-sim | ready for review (merged #290) | [evidence/issue-286](evidence/issue-286) |
 | #287 UX VLM: each flow screen must show its named primary CTA | ready for review (merged #288, #289) | [evidence/issue-287](evidence/issue-287) |
+| #274 Android: encyclopedia table rows half a fingertip tall | ready for review | [evidence/issue-274](evidence/issue-274) |
+| #273 Android: the drawer's NAV plate sat on the New League form | ready for review | [evidence/issue-273](evidence/issue-273) |
+| #266 Android: the picker's heading sat behind the league chips | ready for review | [evidence/issue-266](evidence/issue-266) |
+| #265 Android: the match bar's speed door read "SIMx" | ready for review | [evidence/issue-265](evidence/issue-265) |
 | #284 Today's Fixtures lost CONTINUE (pinned-door paint under the clip) | ready for review | [evidence/issue-284](evidence/issue-284) |
 | #276 | ready for review (merged #291) | [evidence/issue-276](evidence/issue-276) |
 | #277 | ready for review (merged #285) | [evidence/issue-277](evidence/issue-277) |
