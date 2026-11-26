@@ -17,6 +17,11 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #267 | in progress | [evidence/issue-267](evidence/issue-267) |
+| #268 | in progress | [evidence/issue-268](evidence/issue-268) |
+| #269 | in progress | [evidence/issue-269](evidence/issue-269) |
+| #270 | in progress | [evidence/issue-270](evidence/issue-270) |
+| #271 | in progress | [evidence/issue-271](evidence/issue-271) |
 | #244 Docs/wiki sweep: German pack, Relegation, extra time | ready for review | [evidence/issue-244](issue-244) |
 | #241 German season UI: one control, published order | ready for review (merged #253) | [evidence/issue-241](issue-241) |
 | #242 Fixture picker: German tiers | ready for review (merged #251) | [evidence/issue-242](issue-242) |
