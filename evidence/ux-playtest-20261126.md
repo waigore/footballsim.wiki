@@ -195,13 +195,14 @@
 
 ### F15 — At full time the state line still says "HIGHLIGHTS · SIMMING 24x"
 - Kind: bug (copy) · Severity: minor
-- Issue: https://github.com/waigore/footballsim/issues/275
+- Issue: https://github.com/waigore/footballsim/issues/276 — the Android instance was filed as #275 and closed into it (same locus, and #276 also covers the stale `PAUSE`/`SKIP` doors)
 - The full-time card reads `FULL TIME / 0 - 0 / TAP RESTART TO PLAY AGAIN`, and
   the line above the control bar still says `HIGHLIGHTS · SIMMING 24x` in the
   simming tone, with the ticker still adding lines.
 - The state line's wording is chosen from the paused flag and the match view only,
   so a match stopped because it finished is indistinguishable from one that is
-  fast-forwarding.
+  fast-forwarding. On the desktop, where the same match runs on `LIVE` rather than
+  a simming speed, the same line reads `HIGHLIGHTS · LIVE` (F17, desktop run 2).
 
 ![Full time: the card and the state line disagree](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-e1-ft.png)
 ![Crop: the state line under the full-time card](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-e1-ft-state.png)
