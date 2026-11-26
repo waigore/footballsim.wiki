@@ -49,7 +49,7 @@ press/behaviour test.
 | `fixture-picker` | Fixture picker | `team_select.gd` |
 | `pre-match` | Pre-match briefing | `pre_match*.gd` |
 | `match-hud` | Match HUD | `hud*.gd` |
-| `league-hub` | League hub | `league_screen.gd`, `league_host.gd`, `league_sheet.gd`, … |
+| `league-hub` | League hub | `league_screen.gd`, `league_host.gd`, `league_sheet.gd`, `league_start_sheet.gd`, `league_extra.gd`, … |
 | `league-table` | League table | `league_table_*.gd`, … |
 | `league-calendar` | League calendar | `league_calendar.gd`, … |
 | `encyclopedia` | Encyclopedia | `wiki_*.gd`, … |

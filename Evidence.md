@@ -108,5 +108,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #36 Main menu, settings, BGM, restyle, rename (container) | ready for review | [evidence/issue-36](issue-36) |
 | #46 Headless e2e smoke | ready for review | [evidence/issue-46](issue-46) |
 | #55 Wiki team page does not scroll (squad unreachable) | resolved (merged #56) | [evidence/issue-55](issue-55) |
+| #278 Desktop league chrome tells a mouse user to TAP | ready for review | [evidence/issue-278](issue-278) |
+| #279 Fixture picker advertises 1/2/3 LEAGUE over five chips | ready for review | [evidence/issue-279](issue-279) |
+| #280 Load League row prints the save's raw status token | ready for review | [evidence/issue-280](issue-280) |
+| #281 Stats month stepper's chevron reads as the GOALS arrow | ready for review | [evidence/issue-281](issue-281) |
+| #282 UX VLM catalogue: match-hud and league-hub baselines | ready for review | [evidence/issue-282](issue-282) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
