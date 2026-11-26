@@ -17,6 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #244 Docs/wiki sweep: German pack, Relegation, extra time | ready for review | [evidence/issue-244](issue-244) |
 | #241 German season UI: one control, published order | ready for review (merged #253) | [evidence/issue-241](issue-241) |
 | #242 Fixture picker: German tiers | ready for review (merged #251) | [evidence/issue-242](issue-242) |
 | #243 Encyclopedia: German hubs and swapped membership | ready for review (merged #252) | [evidence/issue-243](issue-243) |
