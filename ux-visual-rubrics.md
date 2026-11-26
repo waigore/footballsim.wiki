@@ -15,7 +15,7 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | Id | Pass | Fail |
 |----|------|------|
 | `overflow` | Primary text, controls, icons, and doors stay inside the viewport | Content cut by the edge, a clip, or another panel |
-| `cta` | One clear primary action (CONTINUE, KICK OFF, Start Sim, or the screen’s main door) | Primary action missing, weak, or drowned by secondary noise |
+| `cta` | One clear primary action (CONTINUE, KICK OFF, Start Sim, or the screen’s main door). On browse/settings screens (`settings`, `league-table`, `league-calendar`, `encyclopedia`), **BACK** (or an equally clear leave/dismiss door) counts as the primary action when it is the main way out | Primary action missing, weak, or drowned by secondary noise |
 | `contrast` | Body text, labels, and icons read clearly on their background | Low contrast, busy underlay, or washed-out colour |
 | `clipping` | Layers are clear; interactive targets unobstructed | Overlap hides text or blocks taps; chrome covers content |
 | `spacing` | Gaps look intentional and readable | Crushed controls, colliding columns, or wild uneven gaps |
