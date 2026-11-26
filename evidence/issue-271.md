@@ -1,7 +1,7 @@
 # Evidence — issue #271
 
 - Issue: https://github.com/waigore/footballsim/issues/271
-- PRs: (pending)
+- PRs: https://github.com/waigore/footballsim/pull/272
 - Platform(s) exercised: CI tooling (Ubuntu Actions); desktop wiki baseline images
 
 ## Expected
