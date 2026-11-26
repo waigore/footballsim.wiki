@@ -8,7 +8,7 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 
 | In | Out |
 |----|-----|
-| 90' + stoppage in **both** halves; HT/FT | Extra time, shootouts, VAR |
+| 90' + stoppage in **both** halves; HT/FT; extra time and shootouts when a winner is required ([DR-20261126-12](dr-20261126-12)) | VAR |
 | 22 agents + benches; Laws-style restarts | Player-controlled players; user tactics/XI |
 | [Injuries](injuries), [handball](handball), [added time](added-time) | Weather |
 | Seeded RNG; FC26 attrs; live [tactics](tactics) board | Multi-fixture calendar |
@@ -25,7 +25,7 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 3. Creates `MatchManager` (the dugout: identity profile + live [tactics](tactics) board) and `MatchAI` (the pitch brain); calls `setup_kickoff` (random kicking side).
 4. `start()` is a no-op — kick-off already armed.
 
-Caller advances with `tick()` every step. On `half_time`, caller must invoke `begin_second_half()`.
+Caller advances with `tick()` every step. On `half_time`, caller must invoke `begin_second_half()`; on `et_break` (after 90 or after the first extra-time period), it invokes `resume_after_break()`. A competition that cannot end level sets `requires_winner = true` before kick-off.
 
 ## Timing
 
@@ -34,12 +34,16 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | Step | `DT = 1/60` s of match clock per `tick()` |
 | Half 1 end | `clock >= 2700 + added[0]` |
 | Half 2 end | `clock >= 5400 + added[1]` |
-| Display | `45:00 +mm:ss` / `90:00 +mm:ss` once into added time |
+| Extra time | two 15-minute periods, `5400–6300` and `6300–7200`, each with its own added time |
+| Shootout | clock frozen at 7200; one kick every 3 s until decided |
+| Display | `45:00 +mm:ss` / `90:00 +mm:ss` once into added time; `91:00–105:00` and `106:00–120:00` in extra time; `PENALTIES` during a shootout |
 
 **Stoppage (current):** both halves earn their own added time ([Added time](added-time)). The board goes up at 45:00 and `added[0]` is written then; `added[1]` is set in `begin_second_half()` and the tally resets at half time:
 
 - `added[0] = 20 + U(0,50) + min(100, stoppages * 4)` seconds
 - `added[1] = 90 + U(0,90) + min(120, stoppages * 8)` seconds
+- `added[2] = 20 + U(0,40)` seconds, written when extra time starts
+- `added[3] = 15 + U(0,35)` seconds, written when its second period starts
 
 `stoppage_events` increments on goals, cards, and several restart kinds (throw-in, corner, free kick, penalty).
 
@@ -51,9 +55,13 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | `play` | Manager poll → AI → move → ball physics → interactions → rules → possession → trails → emergency keeper |
 | `goal` | Celebrate ~3.4s, then kick-off for conceding side |
 | `half_time` | `tick()` returns until `begin_second_half()` |
+| `et_break` | After 90 or after the first extra-time period; `tick()` returns until `resume_after_break()` |
+| `shootout` | Clock frozen; a kick every 3 s, best of five then sudden death, until one side cannot be caught |
 | `full_time` | `finished = true`; no further ticks |
 
-`begin_second_half()` swaps ends (`dir *= -1`), tops stamina (+0.06), other team kicks off.
+`begin_second_half()` swaps ends (`dir *= -1`), tops stamina (+0.06), other team kicks off. Extra time swaps ends at each period and tops stamina a little (+0.03).
+
+**Extra time:** a level tie that must be won plays two 15-minute periods. A goal in extra time settles it; level after 120 goes to penalties. The match score stays the 120-minute score and the shootout tally is separate (`shootout_score`, `shootout`, `winner`).
 
 ## Home advantage
 
@@ -61,7 +69,7 @@ Default `home_advantage = 0.05`. Home factor `1+ha`; away `1-0.5*ha` on pass/sho
 
 ## Determinism
 
-Same seed + same clubs + identical `tick` / `begin_second_half` sequence → same match. Manager decisions draw only from the match RNG, so the same seed reproduces the same tactics changes and changes from the bench. Snapshots store `rng.state`, both boards and the manager counters (`to_dict` / `from_dict`) for highlight rewind. Live commentary variants are deterministic (no RNG) so the HUD does not perturb the sim.
+Same seed + same clubs + identical `tick` / `begin_second_half` / `resume_after_break` sequence → same match. Manager decisions draw only from the match RNG, so the same seed reproduces the same tactics changes and changes from the bench; extra-time goals and every shootout kick do too. Snapshots store `rng.state`, both boards, the manager counters and the decider state (`to_dict` / `from_dict`) for highlight rewind. Live commentary variants are deterministic (no RNG) so the HUD does not perturb the sim.
 
 ## Managers
 
@@ -71,7 +79,7 @@ Each side is managed by its real named manager ([AI](ai), [Match AI](match-ai)) 
 
 | Output | Notes |
 |--------|-------|
-| Score | `score[0/1]` |
+| Score | `score[0/1]`; `shootout_score[0/1]` when penalties decided the tie |
 | Events | Typed log + `event_fired` (goal, shot, save, block, **woodwork**, foul, card, restarts, `tactics`, `substitution`, …) |
 | Team stats | Possession time, shots, OT, goals, xG, passes, tackles, **interceptions**, fouls, corners, offsides, saves, cards, big chances, **woodwork**, … |
 | Player stats | Passes/shots/goals/assists/tackles/**interceptions**/fouls/saves/touches/distance/involvements, **rating** |
