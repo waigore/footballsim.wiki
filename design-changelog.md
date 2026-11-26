@@ -1,4 +1,11 @@
-<<<<<<< HEAD
+## DR-20261126-18 — The New League wizard groups by country and cascades
+- **Change:** The New League sheet lists England, Spain and Germany under country headings with one toggle per league instead of a flat grid (and no fused `GERMAN FOOTBALL` chip). Turning a league on selects every league above it in its country; turning one off clears it and every league below it; the last selected league can never be turned off. Season creation closes a lower tier over its chain the same way.
+- **Impact:** UX — League season; `league_start_sheet.gd`, `league_wizard_actions.gd`, `league_chrome.gd`, `league_season.gd`; `test_league_sheets.gd`; wiki ux/league-season; evidence #261; issue #261.
+- **Record:** [DR-20261126-18](dr-20261126-18)
+## DR-20261126-17 — The English pyramid is one graph with real play-offs
+- **Change:** The seed ships the English pyramid (Championship, League One, League Two, National League — 24 clubs and a 46-round calendar each) beside the Premier League, and `LeagueTiers` makes the chains one graph. Each tier's `league_rules` row carries its place bands and a `playoff_format`; `LeaguePlayoffs` settles the 2026/27 brackets (six-team, four-team, National League ladder) from the save seed with extra time and penalties, and `LeaguePyramid` swaps memberships across every adjacent active pair. The deepest tier keeps its drop, no second season starts, and the settled end is stamped in the save so a reopened season reads the same brackets.
+- **Impact:** Season; new `league_tiers.gd`, `league_playoffs.gd`, `league_pyramid.gd`, `league_shootout.gd`; `league_rules.gd`, `league_season.gd`, `league_season_summary.gd`, `league_promotion.gd`, `league_relegation.gd`, `league_book.gd`, `league_table_chrome.gd`, `fixture_calendar.gd`, `tools/pl_snapshot.py`, `data/`; new `test_english_pyramid.gd`; wiki Season; evidence #259/#260; issues #258, #259, #260.
+- **Record:** [DR-20261126-17](dr-20261126-17)
 ## DR-20261126-16 — The picker chooses whether a friendly must be won
 - **Change:** The fixture picker gains two chips under the club cards, `ALLOW DRAW` (default) and `EXTRA TIME & PENS`; the choice rides that kick-off only and makes the engine require a winner, so a level friendly plays extra time and a shootout while `SKIP` fast-forwards the same engine.
 - **Impact:** Fixture picker, match start; `team_select.gd`, `league_chrome.gd`, `fixture_sheet.gd`; UX match screen; evidence #249; issue #249.
@@ -39,16 +46,6 @@
 - **Impact:** UX — League season; new `scripts/platform/soft_keyboard.gd`, new `scripts/ui/league_field_focus.gd`; `league_text_field.gd`, `league_screen.gd`, `league_doors.gd`, `league_view.gd`, `league_system_actions.gd`, `league_start_sheet.gd`, `league_system.gd`, `league_extra.gd`, `league_host.gd`, `sheet_pointer.gd`; new `test_league_text_fields.gd`; evidence #201; issue #201.
 - **Record:** [DR-20261126-09](dr-20261126-09)
 
-=======
-## DR-20261126-18 — The New League wizard groups by country and cascades
-- **Change:** The New League sheet lists England, Spain and Germany under country headings with one toggle per league instead of a flat grid (and no fused `GERMAN FOOTBALL` chip). Turning a league on selects every league above it in its country; turning one off clears it and every league below it; the last selected league can never be turned off. Season creation closes a lower tier over its chain the same way.
-- **Impact:** UX — League season; `league_start_sheet.gd`, `league_wizard_actions.gd`, `league_chrome.gd`, `league_season.gd`; `test_league_sheets.gd`; wiki ux/league-season; evidence #261; issue #261.
-- **Record:** [DR-20261126-18](dr-20261126-18)
-## DR-20261126-17 — The English pyramid is one graph with real play-offs
-- **Change:** The seed ships the English pyramid (Championship, League One, League Two, National League — 24 clubs and a 46-round calendar each) beside the Premier League, and `LeagueTiers` makes the chains one graph. Each tier's `league_rules` row carries its place bands and a `playoff_format`; `LeaguePlayoffs` settles the 2026/27 brackets (six-team, four-team, National League ladder) from the save seed with extra time and penalties, and `LeaguePyramid` swaps memberships across every adjacent active pair. The deepest tier keeps its drop, no second season starts, and the settled end is stamped in the save so a reopened season reads the same brackets.
-- **Impact:** Season; new `league_tiers.gd`, `league_playoffs.gd`, `league_pyramid.gd`, `league_shootout.gd`; `league_rules.gd`, `league_season.gd`, `league_season_summary.gd`, `league_promotion.gd`, `league_relegation.gd`, `league_book.gd`, `league_table_chrome.gd`, `fixture_calendar.gd`, `tools/pl_snapshot.py`, `data/`; new `test_english_pyramid.gd`; wiki Season; evidence #259/#260; issues #258, #259, #260.
-- **Record:** [DR-20261126-17](dr-20261126-17)
->>>>>>> 2b0b763 (The English pyramid: five linked tiers, their play-offs and the country wizard (#258))
 ## DR-20261126-08 — The chance quality reads how open the fixture is
 - **Change:** Both sides' finishing multiplier is scaled by the model's openness — its λ total over the league baselines (`PoissonModel.side_exponents`) — so a tight fixture prices every chance lower and an open one higher. The constants are refitted on the census: `XG_SCALE` 0.335 → 0.50, `XG_CONTEST_ELASTICITY` 0.78 → 0.13, venue premium still zero. `PoissonModel` is untouched.
 - **Impact:** match-outcomes; `match_engine_squad.gd`, `test_finishing.gd` (`_openness`, the fixture-term case, the canonical chance's band); wiki poisson-model; evidence/issue-192; issue #192.
