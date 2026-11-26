@@ -38,9 +38,11 @@
 - #279 holds: the picker's key legend now lists `1`–`9` for the nine chips.
 - #277 holds: `ENTER` at the in-match menu resumes the paused match.
 - #276 holds: at full time `PAUSE`, `1x` and `SKIP` are painted dead.
-- #278 holds for its named loci: the table footer reads `CLICK A COLUMN TO SORT`
-  and the hub caption no longer appends a `TAP`. (Two other loci were missed —
-  see F3.)
+- #278 holds for the table footer (verified on screen: `CLICK A COLUMN TO SORT ·
+  COLOURED BAND = PLACE`, with the `UCL / UEL / UECL / RELEGATION` legend beside
+  it). The hub caption's own `CLICK A GAME…` addendum did not print in this
+  session (it needs a day the planner can suggest on), so it was not exercised.
+  Two other loci were missed — see F3.
 - #124 holds: a watched league fixture records its result, the hub row drops to
   `FT 0 - 0`, the header counts `1 OF 380 PLAYED`, and the held card's own hint
   reads `PRESS SPACE TO RETURN TO THE SEASON`.
