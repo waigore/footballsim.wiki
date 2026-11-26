@@ -1,7 +1,7 @@
 # Evidence — issue #277
 
 - Issue: https://github.com/waigore/footballsim/issues/277
-- PRs: (linked when the fix PR opens)
+- PRs: https://github.com/waigore/footballsim/pull/285 (merged)
 - Platform(s) exercised: macOS arm64, Godot 4.7.2, real `scenes/main.tscn` at
   1600x900 and at the phone design space (913x411 units)
 
