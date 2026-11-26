@@ -1,7 +1,7 @@
 # Evidence — issue #287
 
 - Issue: https://github.com/waigore/footballsim/issues/287
-- PRs: https://github.com/waigore/footballsim/pull/288
+- PRs: https://github.com/waigore/footballsim/pull/288 (merged), https://github.com/waigore/footballsim/pull/289 (merged — cta_label fallback + tests)
 - Platform(s) exercised: desktop catalogue baselines (1600×900 wiki images), graded by the `ux-vlm` CI job on Ubuntu. No VLM key on this machine, so the grader's answer was stubbed for the probe below; the live call runs in CI (tier-2 every 8h and PR runs on UI paths).
 
 ## Expected
@@ -61,6 +61,9 @@ Elapsed: 0.0s for 10 image(s)
 $ python tools/ux_vlm/pr_gate.py --base origin/main --pr-body none
 No UI paths changed — ux-vlm no-op.
 ```
+
+PR #289 landed the follow-up that accepts a `cta_label` reported at the top of
+the reply as well as inside the `cta` row, with tests for both.
 
 The unit checks also prove a flow screen without `primary_cta`, a browse screen
 with one, an unknown `side`, and an empty label list are all rejected — so the
