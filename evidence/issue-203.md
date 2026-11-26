@@ -40,11 +40,11 @@ xvfb-run -a godot --path . --script res://tools/wiki_footer_shots.gd
 
 | Frame | Shows |
 |-------|-------|
-| ![phone league table](images/issue203_phone_league.png) | League table on the phone: `TAP A ROW TO OPEN · DRAG TO SCROLL` under real link rows |
-| ![phone club page top](images/issue203_phone_club_top.png) | Top of a club page: record and tactical bars only, footer reads `DRAG TO SCROLL` alone |
-| ![phone club page squad](images/issue203_phone_club_squad.png) | The same page scrolled onto the squad: the row hint comes back |
-| ![desktop league table](images/issue203_desktop_league.png) | Desktop table keeps its keys and the escape door |
-| ![desktop club page top](images/issue203_desktop_club_top.png) | Desktop club page top: no row clause, keys stay |
+| ![phone league table](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue203_phone_league.png) | League table on the phone: `TAP A ROW TO OPEN · DRAG TO SCROLL` under real link rows |
+| ![phone club page top](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue203_phone_club_top.png) | Top of a club page: record and tactical bars only, footer reads `DRAG TO SCROLL` alone |
+| ![phone club page squad](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue203_phone_club_squad.png) | The same page scrolled onto the squad: the row hint comes back |
+| ![desktop league table](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue203_desktop_league.png) | Desktop table keeps its keys and the escape door |
+| ![desktop club page top](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue203_desktop_club_top.png) | Desktop club page top: no row clause, keys stay |
 
 ### Tests
 
