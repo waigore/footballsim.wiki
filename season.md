@@ -1,17 +1,17 @@
 # Season (god-mode league)
 
-The whole-league game mode: a named save runs one or more top-flight
-competitions on one shared calendar, day by day. The player is god-like — no
-club to manage, no transfers, no finances. This page is the mechanics source of
-truth; the screens live in [UX — League season](ux/league-season) and the data
-model in [DR-20261124-01](dr-20261124-01) and
-[DR-20261126-10](dr-20261126-10).
+The whole-league game mode: a named save runs one season day by day, over one
+competition or a whole linked pyramid on one shared calendar. The player is
+god-like — no club to manage, no transfers, no finances. This page is the
+mechanics source of truth; the screens live in
+[UX — League season](ux/league-season) and the data model in
+[DR-20261124-01](dr-20261124-01) and [DR-20261126-10](dr-20261126-10).
 
 ## Save vs game data
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — the Premier League and La Liga (20 clubs each) and the Bundesliga and 2. Bundesliga (18 each), squads, and the 2026-27 snapshot calendar |
+| Shipped game | `data/pl_seed.sqlite` — eight competitions, 172 clubs and their squads, and the 2026-27 snapshot calendars |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -162,6 +162,77 @@ repair path for a save written before the side columns existed — and moved
 incrementally by each result. Points and goal difference stay official-league
 figures; there is no separate home or away points total.
 
+## Linked tiers
+
+The seed ships two countries as **chains**: England from the Premier League down
+to the National League, Germany as the Bundesliga pair. Spain is one league.
+Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
+run of it — the Premier League alone, the English pyramid, or a whole country
+next to another.
+
+| Chain | Tiers, top flight first |
+|-------|-------------------------|
+| England | Premier League (20) · Championship · League One · League Two · National League (24 each) |
+| Germany | Bundesliga · 2. Bundesliga (18 each) |
+| Spain | La Liga (20) |
+
+A save never starts a lower tier without the tiers above it: the New League
+wizard cascades the choice ([UX — League season](ux/league-season)), and naming
+a lower tier by hand closes over its chain at creation.
+
+### English place bands (2026/27)
+
+| Competition | Automatic up | Play-offs | Automatic down |
+|-------------|-------------:|-----------|----------------|
+| Premier League | — | — | 18–20 → Championship |
+| Championship | 1–2 | 3–8 (six teams, one place) | 22–24 → League One |
+| League One | 1–2 | 3–6 (four teams, one place) | 21–24 → League Two |
+| League Two | 1–3 | 4–7 (four teams, one place) | 23–24 → National League |
+| National League | 1 | 2–7 (six teams, one place) | 21–24: `RELEGATED` only |
+
+Every rule above is one row of `league_rules`, so the table's bands, the podium
+and the swap read the same numbers.
+
+### The play-offs
+
+A bracket is named by `playoff_format` and drawn from the places right under the
+automatic promotion places:
+
+| Format | Shape |
+|--------|-------|
+| `six_two_leg` (Championship) | one-leg eliminators 5v8 and 6v7 at the higher place, two-leg semi-finals for 3rd and 4th (the higher place hosts the second leg), one-off final |
+| `four_two_leg` (League One, League Two) | two-leg semi-finals 3v6 and 4v5, one-off final |
+| `six_one_leg` (National League) | one-leg eliminators 5v6 and 4v7, one-leg semi-finals, one-off final |
+
+- The better-placed club hosts a one-leg match and the second leg of a tie.
+- A level tie goes to extra time (half an hour at a third of the fixture's own
+  expected goals) and then to penalties, by the same shootout the Relegation
+  uses.
+- Every leg is drawn from the save's seed with the season's own Poisson model,
+  so a save settles its brackets the same way every time. A play-off is not a
+  league fixture: none is written to the calendar.
+- A bracket is settled only when its tier and the tier above it are both
+  playing; a play-off with nowhere to promote is not played.
+
+### Membership swap
+
+When every active calendar is played, each adjacent active pair swaps: the tier
+below sends its automatic promotions plus the play-off winner up, and the tier
+above sends exactly its relegation places down. The counts match by
+construction, so no tier grows or shrinks. The season's own fixtures and table
+rows stay with the competition that was played — only who belongs where moves.
+
+The deepest active tier keeps its drop: with no tier below it there is nowhere
+to go, so the National League's bottom four simply read `RELEGATED`.
+
+The outcome is stamped in the save (`linked_end`), so a reopened season reads the
+same brackets and never shuffles its clubs twice. No second season starts.
+
+Germany's extra place is a different mechanism: its 16th plays the 2.
+Bundesliga's 3rd over two legs, and the winner belongs to the top flight
+(`LeagueRelegation`). Both mechanisms read the same tier graph, which is how the
+two countries coexist in one save. See [DR-20261126-17](dr-20261126-17).
+
 ## The encyclopedia
 
 The club, player and competition pages read the save while it is open: each
@@ -288,5 +359,4 @@ one).
 
 Club-manager career, cups, transfers, finances, training, live data, mid-season
 seed refreshes of an existing save, a second season inside one save, and any
-competition beyond the shipped Premier League, La Liga, Bundesliga and
-2. Bundesliga.
+competition beyond the shipped chains.

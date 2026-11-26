@@ -17,6 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+<<<<<<< HEAD
 | #244 Docs/wiki sweep: German pack, Relegation, extra time | ready for review | [evidence/issue-244](issue-244) |
 | #241 German season UI: one control, published order | ready for review (merged #253) | [evidence/issue-241](issue-241) |
 | #242 Fixture picker: German tiers | ready for review (merged #251) | [evidence/issue-242](issue-242) |
@@ -31,6 +32,12 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #202 MATCH HUD off: the full-time card names a visible door | merged #236 | [evidence/issue-202](evidence/issue-202) |
 | #206 Real-fixture gameweeks follow the calendar | ready for review (merged #215) | [evidence/issue-206](evidence/issue-206) |
 | #185 Multi-league PL + La Liga (container; covers #186–#191) | ready for review | [evidence/issue-185](evidence/issue-185) |
+=======
+| #258 English pyramid (container; covers #259, #260, #261) | ready for review (merged #262) | [evidence/issue-258](evidence/issue-258) |
+| #259 Seed Championship through National League clubs and fixtures | ready for review (merged #262) | [evidence/issue-259](evidence/issue-259) |
+| #260 English promotion, 2026/27 play-offs and the membership swap | ready for review (merged #262) | [evidence/issue-260](evidence/issue-260) |
+| #261 New League wizard: country headers and cascade selection | ready for review (merged #262) | [evidence/issue-261](evidence/issue-261) |
+>>>>>>> 2b0b763 (The English pyramid: five linked tiers, their play-offs and the country wizard (#258))
 | #209 One match names one competition (+ #207: a place is an ordinal) | merged #222 | [evidence/issue-209](evidence/issue-209) |
 | #201 A touch player cannot type a save name | merged #228 | [evidence/issue-201](evidence/issue-201) |
 | #204 League table rows and drawer handle below 48 dp | ready for review (merged #219, #235) | [evidence/issue-204](evidence/issue-204) |

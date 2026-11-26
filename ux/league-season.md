@@ -11,10 +11,10 @@
 
 | Screen | Contents |
 |--------|----------|
-| New league | Save name (typed on the keyboard), the `LEAGUES` toggles (Premier League, La Liga, and one `GERMAN FOOTBALL` control that turns both German tiers on or off together, at least one always on), shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` ([DR-20261126-10](dr-20261126-10)) |
+| New league | Save name (typed on the keyboard), then one country heading per country — England, Spain, Germany — with a toggle per league under it (`PREMIER LEAGUE`, `CHAMPIONSHIP`, `LEAGUE ONE`, `LEAGUE TWO`, `NATIONAL LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`), the cascade below ([DR-20261126-18](dr-20261126-18)), shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date, status and an active-league badge (`PL`, `LL`, `BL`, `BL2`, `PL+LL`), and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
 | Hub | Save name, date, per-league `GW n` chips and overall played/total; today's fixtures grouped under a league heading when more than one is active, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and on a played one `FT`, the score and each side's goals, cards and injuries in a column under its own name ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
-| Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` reading and sort state. **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every column header sorts (tap again to reverse); a coloured band per place (UCL, UEL, UECL, promotion, playoff, relegation) with a legend; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
+| Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` reading and sort state. **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
 | Calendar | Month grid with a played/total count on fixture days and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league; `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league: `SEARCH CLUBS` filters the actives' clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK` |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
@@ -22,7 +22,7 @@
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)); the caption and desk copy name the fixture's own competition, and a mixed friendly names both sides' leagues |
 | Report | Big score line, then one column per club — its goals, cards and injuries in minute order, each with an icon; an assist rides its goal line in brackets and an own goal is marked `(OG)` under the side that gained it. A goal carries its commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. A report with no events prints the score line and nothing under it; `BACK` top-left |
 | System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `ADVANCE MODE` (switches `FIXTURE DAYS` / `EVERY DAY` mid-season and persists it), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` top-left |
-| Podium | One section per active league — champion, runner-up, European places (or, for a promoting tier, its promotion block with the playoff third marked), relegated clubs, top scorer — then one `RELEGATION` line for the two-leg tie when the save runs both German tiers, and `BACK` top-left, `TABLE`, `MAIN MENU` |
+| Podium | One section per active league — champion, runner-up, European places (or, for a promoting tier, its promotion block with the playoff third marked), relegated clubs, top scorer — then one `RELEGATION` line for the two-leg tie when the save runs both German tiers, a settled play-off bracket reads as one `PLAY-OFFS` line inside its own league's block naming the final's winner, and `BACK` top-left, `TABLE`, `MAIN MENU` |
 
 ## League chrome
 
@@ -122,10 +122,35 @@ report's kick-off line all show the date one way: `D/MMM/YYYY`, no zero padding
 
 See [UX date display](ux).
 
+## New league
+
+The wizard is one scrolling sheet: the save name, then the leagues, then the
+calendar and the clock choices.
+
+- The leagues are grouped under **country headings** — England, Spain, Germany,
+  in that order — and every league has its own toggle. A country the graph does
+  not know would still list its leagues under the seed's own country name.
+- The choice **cascades along the linked tiers** ([Season](season)):
+
+| Press | Result |
+|-------|--------|
+| A lower tier on (`LEAGUE TWO`, `NATIONAL LEAGUE`, `2. BUNDESLIGA`) | Every tier above it in that country turns on with it |
+| A higher tier off (`CHAMPIONSHIP`) | That tier and every tier below it turn off; the Premier League can stay on alone |
+| The top flight off (`PREMIER LEAGUE`) | The whole English pyramid turns off |
+| The last selected league off | Refused: at least one competition always stays selected |
+
+- The two calendar doors and the two advance doors are the save's own, shared by
+  whichever leagues are picked; `CREATE SEASON` starts it.
+- A phone scrolls the sheet: the country groups and every toggle stay reachable,
+  and the buttons keep their sized targets.
+
+See [DR-20261126-18](dr-20261126-18).
+
 ## Flow
 
-1. **New league** → name it, pick the calendar and the advance policy → the hub
-   opens on gameweek one.
+1. **New league** → name it, pick the countries and leagues (the cascade keeps
+   each chain whole), pick the calendar and the advance policy → the hub opens on
+   gameweek one.
 2. **Plan** the matchday: tap a fixture's chip to switch `AUTO`↔`WATCH`; tap a
    watched fixture to open the match viewer. `SUGGEST WATCHES` flags the games
    between clubs in the current top six. A club on the **Teams of Interest**
