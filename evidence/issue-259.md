@@ -1,7 +1,8 @@
 # Evidence — issue #259
 
 - Issue: https://github.com/waigore/footballsim/issues/259
-- PRs: https://github.com/waigore/footballsim/pull/262 (merged)
+- PRs: [262](https://github.com/waigore/footballsim/pull/262) (code, merged),
+  [263](https://github.com/waigore/footballsim/pull/263) (docs follow-up, merged)
 - Platform(s) exercised: macOS arm64 headless (seed tool + suite)
 
 ## Expected

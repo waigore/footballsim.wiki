@@ -1,7 +1,8 @@
 # Evidence — issue #260
 
 - Issue: https://github.com/waigore/footballsim/issues/260
-- PRs: https://github.com/waigore/footballsim/pull/262 (merged)
+- PRs: [262](https://github.com/waigore/footballsim/pull/262) (code, merged),
+  [263](https://github.com/waigore/footballsim/pull/263) (docs follow-up, merged)
 - Platform(s) exercised: macOS arm64, 1600x900 (headless suite + rendered shots)
 
 ## Expected
