@@ -23,10 +23,14 @@
 
 ## Clean passes worth recording
 
-- **Type scales with the window.** A caption painted at 10 design units measures
-  14 px of ink at 1600x900 and 24 px at 3024x1648 (≈1.7×, matching the window's
-  1.89×); the hub's `TODAY'S FIXTURES` line is 10 px tall at 1600x900 and 25 px
-  at 3024x1648. Nothing sits at a fixed pixel size on the large sheet.
+- **Type scales with the window.** Measured ink height of the same strings at
+  the two sizes: `TODAY'S FIXTURES` 10 px → 19 px (1.9×), the hub header line
+  16 px → 28 px (1.75×), the table footer block 47 px → 87 px (1.85×), the
+  picker footer 14/9/9 px → 24/19/18 px (for a window that grew 1.83× in
+  height). Nothing sits at a fixed pixel size on the large sheet. Note the
+  chrome scale itself stays 1.25 at both: 1600x900 is 800x450 density points and
+  3024x1648 is 1512x824, both under the 900-point reference, so the growth comes
+  from the viewport stretch rather than from `ChromeDensity`.
 - Nothing clipped or overlapped at either size: the picker's nine-key legend
   wraps to three centred lines at 3024 and stays inside the window; the drawer,
   the wizard chips, the calendar grid (all seven columns) and the settings sheet
