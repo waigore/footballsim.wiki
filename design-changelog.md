@@ -1,3 +1,7 @@
+## DR-20261126-19 — A waiting match makes Resume the gold door
+- **Change:** With a match waiting behind the menu, `RESUME MATCH` now leads the door column, takes the gold and the footer's advertised `ENTER`; `START SIM` follows it with `T`, the broadcast's own teams key, so no door is pointer-only. The confirm key resolves to `MenuScreen.primary_id(has_match)` and then takes the same click path a pointer does, so the key the sheet prints is the key that continues what the player was doing. A cold start is unchanged.
+- **Impact:** UX — Main menu, UX; `scripts/ui/menu_screen.gd`, `scripts/ui/app_shell.gd`, `tests/test_menu_nav.gd`; capture `tools/issue277_shots.gd`; evidence #277; issue #277.
+- **Record:** [DR-20261126-19](dr-20261126-19)
 ## DR-20261126-18 — The New League wizard groups by country and cascades
 - **Change:** The New League sheet lists England, Spain and Germany under country headings with one toggle per league instead of a flat grid (and no fused `GERMAN FOOTBALL` chip). Turning a league on selects every league above it in its country; turning one off clears it and every league below it; the last selected league can never be turned off. Season creation closes a lower tier over its chain the same way.
 - **Impact:** UX — League season; `league_start_sheet.gd`, `league_wizard_actions.gd`, `league_chrome.gd`, `league_season.gd`; `test_league_sheets.gd`; wiki ux/league-season; evidence #261; issue #261.

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-19](dr-20261126-19) | A waiting match makes Resume the gold door | accepted | presentation |
 | [DR-20261126-16](dr-20261126-16) | The picker chooses whether a friendly must be won | accepted | match-lifecycle |
 | [DR-20261126-15](dr-20261126-15) | German football is one control, and fixtures keep a published order | accepted | god-mode-season |
 | [DR-20261126-14](dr-20261126-14) | The Relegation decides who belongs in which German tier | accepted | god-mode-season |

@@ -18,6 +18,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #277 | in progress (fix PR open) | [evidence/issue-277](evidence/issue-277) |
 | #267 | ready for review | [evidence/issue-267](evidence/issue-267) |
 | #268 | ready for review | [evidence/issue-268](evidence/issue-268) |
 | #269 | ready for review | [evidence/issue-269](evidence/issue-269) |

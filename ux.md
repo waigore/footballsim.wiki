@@ -45,7 +45,8 @@ picker. **Start Sim** opens the picker; its **Back** returns to the menu, and
 **KICK OFF** closes the menu shell and stops the menu music. **Settings** is the
 only prefs surface — the menu music level and the match HUD switch; **Quit** and
 `Esc` always raise a confirm first. From the match, the bar's `MENU` door (or
-`M`) returns to the menu with the match paused and `RESUME MATCH` waiting; `Esc`
+`M`) returns to the menu with the match paused and `RESUME MATCH` waiting as the
+gold door under `Enter` ([DR-20261126-19](dr-20261126-19)); `Esc`
 on the match raises the same quit confirm.
 
 **Match flow.** Nothing that is watched starts on the press that asks for it
