@@ -231,3 +231,106 @@ Fixture picker:
   calendar, picker, club page and competition hub. The match overlay's own sizing was not judged.
 - Full time: `PRESS SPACE TO RETURN TO THE SEASON` works and lands on the hub with the result in the
   row and the table; the match report's goal minutes and names matched the save exactly.
+
+## Desktop run 2 — macOS arm64, 1600x900 + 2560x1440
+
+- Platform: desktop macOS 27.2, Godot 4.7.2, project at `6e3555d`.
+- Method: the real scene (`scenes/main.tscn`) was booted in-engine and driven with genuine
+  `InputEvent`s — pointer motion, clicks and key presses — through the game's own input routing;
+  every frame was read back from the viewport texture. This host has no Accessibility grant, so OS
+  input and OS screen capture were unavailable; the harness only delivers input to the running
+  window and reads the frame, and each click is resolved by the game's own `button_at()` hit-test,
+  so every door pressed is the door a player would press. No scene state is forced.
+- Session: main menu → settings → quit confirm → fixture picker (chips, keys `1`–`5`, both window
+  sizes) → pre-match briefing → one match watched at 1x then fast-simmed to full time → in-match
+  menu (sixteen key presses) → New League → hub → drawer → Tables → Calendar → Stats → System →
+  match report → Load League → a second picker at 2560x1440.
+- Numbering continues at F17: F11–F16 are cited by the Android issues #265 and #266 and are not on
+  this page.
+
+### F17 — A finished match still calls itself LIVE and keeps its PAUSE and SKIP doors
+- Kind: bug (inconsistency) · Severity: minor
+- The right-aligned play-state line is the live one. `state_label()`
+  (`scripts/ui/hud_roster_band.gd:148`) branches on `game.paused`, `game.mode` and
+  `game.fast_mode`, never on `engine.phase`, so under the whistle card it still prints
+  `HIGHLIGHTS  ·  LIVE` in the live green. Read out of the running game at `phase=full_time`:
+  `state=HIGHLIGHTS  ·  LIVE`.
+- The control bar keeps `PAUSE / SPACE`, `8x / 1-4`, `HIGHLIGHTS / H` and `SKIP / S` over a match
+  that has ended: PAUSE stamps `PAUSED` on the finished match, and SKIP has nothing left to skip.
+- The pulsing `SIMULATING  ·  NEXT CHANCE` chip is correctly gone at full time (it is gated on
+  `game.fast_mode`, which the engine drops), so it is the state line and the doors that go stale.
+
+![FULL TIME with the live state line and the live control bar](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f17-fulltime.png)
+![Zoom: HIGHLIGHTS · LIVE under the whistle card, PAUSE and SKIP still offered](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f17-status-zoom.png)
+![Zoom: the bar still sells PAUSE / 8x / HIGHLIGHTS / SKIP at 95' FULL TIME](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f17-controls-zoom.png)
+
+### F18 — The in-match MENU's highlighted key walks out of the match, and no key walks back in
+- Kind: bug (inconsistency) · Severity: major
+- Opened mid-match, the menu lists `RESUME MATCH` second with no key hint, while `START SIM` is the
+  gold primary and carries `ENTER` (`scripts/ui/menu_screen.gd:194-196`, `door_ids()` at line 86).
+- Pressing `ENTER` there opens the fixture picker — verified on the running game, `select=true`
+  immediately after the press — so the one advertised key leaves the match that is paused behind
+  the menu.
+- `ESC` offers only the quit confirm. Sixteen keys were tried at that menu (`escape r p enter space
+  m tab backspace 0 u c h l t n s`): `n`, `s` and `l` open other sheets, and no key resumes. A
+  keyboard-only player who presses `M` cannot get back to their match.
+
+![The in-match menu: RESUME MATCH has no key, START SIM is the ENTER door](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f18-menu-inmatch.png)
+
+### F19 — The desktop league chrome tells a mouse user to TAP
+- Kind: bug (copy) · Severity: minor
+- The league table's footer sentence is `TAP A COLUMN TO SORT · COLOURED BAND = PLACE`, painted
+  unconditionally (`scripts/ui/league_table_chrome.gd:26`, drawn at line 70) at both window sizes.
+- The hub caption adds `· TAP A GAME TO SWITCH AUTO / WATCH` whenever the season is far enough along
+  to suggest (`scripts/ui/league_sheet.gd:124`).
+- Two screens away the same desktop build says the opposite — the fixture picker's footer reads
+  `CLICK THE ARROWS OR USE ← →`. This is the mirror of #203, where the phone was told about keys.
+
+![League table footer on desktop: TAP A COLUMN TO SORT](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f19-table-footer.png)
+
+### F20 — The picker footer advertises "1/2/3 LEAGUE" over five chips and five working keys
+- Kind: bug (copy) · Severity: minor
+- The footer line reads `ENTER KICK OFF · TAB RANDOM · 1/2/3 LEAGUE · ESC MENU`
+  (`scripts/ui/league_chrome.gd:119`), while `_draw_league_chips()` lays out five chips: `ALL`,
+  `PREMIER LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`.
+- `team_select.gd:176-178` maps `KEY_1`–`KEY_9` onto that row: `1` is ALL, `2`–`5` are the four
+  leagues and `6`–`9` clamp onto the last. Pressing `4` moves the gold chip to `BUNDESLIGA` and `5`
+  to `2. BUNDESLIGA` — neither is advertised, and `1` is advertised as a league when it is ALL.
+- The clubs line below the hint does read the whole pool: `76 PREMIER LEAGUE + LA LIGA + BUNDESLIGA
+  + 2. BUNDESLIGA CLUBS`.
+
+![Picker footer: 1/2/3 LEAGUE beside a five-chip row](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f20-picker-footer.png)
+![The five chips the legend is describing](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f20-picker-chips.png)
+
+### F21 — The Load League row prints the save's raw status token
+- Kind: bug (copy) · Severity: minor
+- The save row reads `22/AUG/2026 · in_progress · PREMIER LEAGUE`.
+  `scripts/ui/league_start_sheet.gd:183` interpolates `str(save["status"])` straight into player
+  copy, and `scripts/data/league_save.gd:67` stores `in_progress`, so every unfinished save shows
+  snake_case in a list a player reads.
+
+![Load League: in_progress between the date and the league badge](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f21-load-row.png)
+
+### F22 — The stats month stepper's forward chevron belongs to nothing
+- Kind: bug (layout) · Severity: polish
+- The filter row places `<` at x=24, the month label in a 130-wide left-aligned box at x=64, `>` at
+  x=200, then `GOALS` at x=250 and `ASSISTS` at x=328 (`scripts/ui/league_extra.gd:111-123`).
+- `ALL MONTHS` is about 70 px wide, so the `>` floats some 65 px past the text and 50 px from GOALS
+  and reads as that chip's arrow. The label is a bare caption while both chevrons are panels, so the
+  three do not read as one control.
+
+![Stats filters: the right chevron sits nearer GOALS than ALL MONTHS](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126b-f22-stats-filters.png)
+
+### Desktop run 2 — clean / not filed
+
+- Legibility: the same caption measures 14 px at 1600x900 and 24 px at 2560x1440 — 1.6 percent of
+  window height at both — so non-match type scales with the window (`RUB-P1-07`). Menu, settings,
+  quit confirm, picker, briefing, hub, table, calendar, stats, system dialog, report and Load League
+  all rendered without a clipped caption at either size.
+- Data: the picker's `76 CLUBS` matches the seed (`BL 18, BL2 18, LL 20, PL 20`) and the runtime
+  cache.
+- The fixture row's WATCH two-step, the drawer, the report and the System dialog all behaved; the
+  hub's `CONTINUE OPENS THE NEXT WATCH` caption switched correctly once a watch was armed.
+- The fixture picker's `SELECT FIXTURE` heading is clipped on desktop as well. That is #266's
+  defect, so it is reported there as a comment (with the wide-branch arithmetic) rather than as a
+  finding here.
