@@ -2,6 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/202
 - Playtest finding: F4 on [ux-playtest-20261126](ux-playtest-20261126)
+- PR: [#236](https://github.com/waigore/footballsim/pull/236), merged `d68b147`
 - Change: [DR-20261126-11](dr-20261126-11) — a hidden HUD's card is the door it
   names, and the Settings row says what `ON` shows
 - Platform(s) exercised: Linux desktop, a real windowed run at 1600×900 (OpenGL
