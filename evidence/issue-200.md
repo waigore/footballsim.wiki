@@ -1,7 +1,7 @@
 # Evidence — issue #200
 
 - Issue: https://github.com/waigore/footballsim/issues/200
-- PRs: https://github.com/waigore/footballsim/pull/246 (open)
+- PRs: https://github.com/waigore/footballsim/pull/246 (merged)
 - Platform(s) exercised: desktop 1600x900; handset design spaces 411 dp and 360 dp
   (landscape, 2400x1080 and 1280x720 renders through the handheld chrome scale)
 
@@ -24,31 +24,31 @@ doors and the two card borders.
 
 Before — 411 dp handset, `MUN v MCI` (the pose the playtest reported):
 
-![Before: OLD TRAFFORD across both cards](images/issue-200-before-phone-411.png)
+![Before: OLD TRAFFORD across both cards](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-200-before-phone-411.png)
 
 After — the same pose:
 
-![After: the venue sits inside the column](images/issue-200-after-phone-411.png)
+![After: the venue sits inside the column](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-200-after-phone-411.png)
 
 Same crop of the centre column, before and after:
 
-![Before, zoomed](images/issue-200-before-zoom.png)
+![Before, zoomed](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-200-before-zoom.png)
 
-![After, zoomed](images/issue-200-after-zoom.png)
+![After, zoomed](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-200-after-zoom.png)
 
 After — 360 dp handset:
 
-![360 dp handset](images/issue-200-after-phone-360.png)
+![360 dp handset](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-200-after-phone-360.png)
 
 After — the seed's widest ground (`COVENTRY BUILDING SOCIETY ARENA`) on a 360 dp
 handset: the column cannot hold it, so it is shortened with an ellipsis rather
 than painted over the cards:
 
-![Widest ground shortened to the column](images/issue-200-after-phone-360-long.png)
+![Widest ground shortened to the column](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-200-after-phone-360-long.png)
 
 After — desktop 1600x900, unchanged reading:
 
-![Desktop](images/issue-200-after-desktop.png)
+![Desktop](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-200-after-desktop.png)
 
 ### Logs
 

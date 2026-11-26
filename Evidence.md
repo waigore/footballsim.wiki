@@ -19,7 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #208 Player page notes read as player copy | merged #245 | [evidence/issue-208](evidence/issue-208) |
 | #203 Touch footers name keys a phone does not have | merged #233 | [evidence/issue-203](evidence/issue-203) |
-| #200 Fixture picker's venue runs over both club cards | in progress (PR #246) | [evidence/issue-200](evidence/issue-200) |
+| #200 Fixture picker's venue runs over both club cards | ready for review (merged #246) | [evidence/issue-200](evidence/issue-200) |
 | #202 MATCH HUD off: the full-time card names a visible door | merged #236 | [evidence/issue-202](evidence/issue-202) |
 | #206 Real-fixture gameweeks follow the calendar | ready for review (merged #215) | [evidence/issue-206](evidence/issue-206) |
 | #185 Multi-league PL + La Liga (container; covers #186–#191) | ready for review | [evidence/issue-185](evidence/issue-185) |
