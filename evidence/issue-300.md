@@ -38,7 +38,7 @@ Pinned by `test_the_default_crossing_level_keeps_the_old_pull` and
 
 ### The slope was measured, not guessed
 
-The witness is a staged wide-carrier sweep (`tools/probe_cross_choice.gd`): 375
+The witness is a staged wide-carrier sweep (`tools/cross_choice_sweep.gd`): 375
 carrier/mate geometries, each asked which ball it plays at the lever's low and
 high end. A full-match cross count cannot resolve this — a match produces about
 five crosses.
