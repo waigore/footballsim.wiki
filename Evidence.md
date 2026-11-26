@@ -22,7 +22,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #185 Multi-league PL + La Liga (container; covers #186–#191) | ready for review | [evidence/issue-185](evidence/issue-185) |
 | #209 One match names one competition (+ #207: a place is an ordinal) | merged #222 | [evidence/issue-209](evidence/issue-209) |
 | #201 A touch player cannot type a save name | merged #228 | [evidence/issue-201](evidence/issue-201) |
-| #204 League table rows and drawer handle below 48 dp | ready for review | [evidence/issue-204](evidence/issue-204) |
+| #204 League table rows and drawer handle below 48 dp | ready for review (merged #219, #235) | [evidence/issue-204](evidence/issue-204) |
 | #199 Main menu title block vs the door column | resolved (merged #216) | [evidence/issue-199](evidence/issue-199) |
 | #180 RESULTS carries CONTINUE; header chrome clears the title | ready for review (merged #183) | [evidence/issue-180](evidence/issue-180) |
 | #172 Poisson λ fits the last-10 PL scoring envelope (container; covers #173, #174, #175) | ready for review (merged #181, #182) | [evidence/issue-172](evidence/issue-172) |
