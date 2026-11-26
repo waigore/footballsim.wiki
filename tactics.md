@@ -26,6 +26,13 @@ The Football Manager–style board a side carries into a match, and the levers i
 flat pull exactly), and the ball's own aim error in `pass_ball`
 ([DR-20261126-22](dr-20261126-22)).
 
+`aggression` is the club's own bar rather than a lever the dugout pulls: no
+manager profile lists it and the board has no delta for it. It is read twice in
+the same challenge — the tackle chance leans toward the more aggressive side and
+the foul risk of a lost challenge leans with it — and the league's mean
+(`0.535`) is the neutral point, so the shipped sides play on aggregate the
+football they always played ([DR-20261126-24](dr-20261126-24)).
+
 ## Defaults
 
 - Kick-off values come from the club `style` in squad data; **balanced** mentality applies a zero shift, so a match with no manager input plays exactly the documented club style.
@@ -46,4 +53,5 @@ flat pull exactly), and the ball's own aim error in `pass_ball`
 | `MatchAI` on-ball decisions | `possession`, `directness`, `roles`, `crossing` (how much the cross is wanted) |
 | Passing (`pass_ball`) | `tempo` (pace), `crossing` (cross error) |
 | Goal kicks, corners, free kicks | `possession`, `set_pieces.corner`, `set_pieces.free_kick` |
+| Challenge (`_attempt_tackle`) | `aggression` (tackle chance and foul risk) |
 | Dead-ball patience | `time_wasting` |

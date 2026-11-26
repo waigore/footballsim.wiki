@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-24](dr-20261126-24) | The aggression bar sets how hard a side goes into a challenge | accepted | match-outcomes |
 | [DR-20261126-23](dr-20261126-23) | The manager's patience sets how long he waits between changes | accepted | match-management |
 | [DR-20261126-22](dr-20261126-22) | The crossing lever chooses the cross as well as its error | accepted | match-outcomes |
 | [DR-20261126-20](dr-20261126-20) | The whistle ends the broadcast's live chrome | accepted | presentation |

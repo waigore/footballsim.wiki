@@ -63,6 +63,7 @@ The old baked `style` block is the **kickoff default**; the live board is the so
 | `directness` | Forward pass bias vs retain/dribble |
 | `tempo` | Pass pace (ball circulation) |
 | `crossing` | Cross preference and cross accuracy |
+| `aggression` | How hard the side goes into a challenge (wins and fouls) |
 | `roles` | Role duty push (attack higher, defend deeper) |
 | `marking` | Man-marking radius (zonal 26m / man 30m) |
 | `time_wasting` | How long a leading side holds dead balls |
