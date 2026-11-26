@@ -26,6 +26,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #266 Android: the picker's heading sat behind the league chips | ready for review | [evidence/issue-266](evidence/issue-266) |
 | #265 Android: the match bar's speed door read "SIMx" | ready for review | [evidence/issue-265](evidence/issue-265) |
 | #300 The crossing lever chooses the cross as well as its error | ready for review | [evidence/issue-300](evidence/issue-300) |
+| #311 A held league full-time card keeps a gold PLAY AGAIN door | ready for review | [evidence/issue-311](evidence/issue-311) |
 | #284 Today's Fixtures lost CONTINUE (pinned-door paint under the clip) | ready for review | [evidence/issue-284](evidence/issue-284) |
 | #276 | ready for review (merged #291) | [evidence/issue-276](evidence/issue-276) |
 | #277 | ready for review (merged #285) | [evidence/issue-277](evidence/issue-277) |

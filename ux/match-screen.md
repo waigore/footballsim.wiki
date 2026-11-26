@@ -177,7 +177,7 @@ made it.
 | Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
 | Half / full time | centred whistle card: score, the goals that made it, and the hint; `R` replays, or the card itself on a phone whose chrome is hidden ([DR-20261126-11](dr-20261126-11)) |
 | Full time | status line `FULL TIME · MATCH OVER` and no simulating chip; `PAUSE`, the speed door and `SKIP` are dimmed and answer nothing (their keys too), while the restart door reads `PLAY AGAIN`, takes the gold and still restarts — as do `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS`; the ticker keeps the whistle line ([DR-20261126-20](dr-20261126-20)) |
-| League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger ([DR-20261125-03](dr-20261125-03)) |
+| League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger. The card owns every press and every key, so the whole bar — the never-hiding HUD pill included — is painted dead: no door is gold, no key hint is printed, and a press there falls through to nothing ([DR-20261125-03](dr-20261125-03), [DR-20261127-02](dr-20261127-02)) |
 | Manager acts | commentary line, log entry and the dismissible manager card |
 
 ## Platform notes

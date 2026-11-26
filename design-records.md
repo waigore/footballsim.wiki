@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261127-02](dr-20261127-02) | A held league result paints the whole control bar dead | accepted | presentation |
 | [DR-20261127-01](dr-20261127-01) | The `marking` instruction sets who a defender picks up, and how far out | accepted | match-outcomes |
 | [DR-20261126-25](dr-20261126-25) | The keeper's KICKING bar sets his long ball | accepted | match-outcomes |
 | [DR-20261126-24](dr-20261126-24) | The aggression bar sets how hard a side goes into a challenge | accepted | match-outcomes |
