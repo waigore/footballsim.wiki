@@ -68,6 +68,11 @@ The old baked `style` block is the **kickoff default**; the live board is the so
 | `marking` | Man-marking radius (zonal 26m / man 30m) |
 | `time_wasting` | How long a leading side holds dead balls |
 
+The keeper's `KICKING` rating is not a team lever — it is the man's own boot,
+read into the goal kick and the punt from his hands ([Open play](open-play)):
+how far the ball carries and how truly it lands, neutral at the league's mean
+keeper ([DR-20261126-25](dr-20261126-25)).
+
 ## On-ball policy (summary)
 
 1. Consider shoot (angle, distance, block, SHO, pressure); clear chances and high shoot scores fire.

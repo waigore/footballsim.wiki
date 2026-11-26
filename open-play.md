@@ -82,6 +82,13 @@ carried the ball past the plane, so a post is where the shot actually went.
 
 Claim / parry / distribute in interactions; dive reaction delayed by GK attrs. Goal-line save chance from reach, handling, ball speed. GK distribution prefers short when style `possession > 0.58`.
 
+A keeper's long ball — the goal kick and the punt from his hands — is struck by
+his own **KICKING** bar: reach and truth, both monotone, neutral at the league
+mean ([DR-20261126-25](dr-20261126-25)). The shipped 49–79 starters' spread is
+worth ~13.5 m of ground across a ~59 m ball, and a boot under the mean also
+sprays it (up to 2.5 m). A boot at or above the mean lands the engine's own
+target exactly, so the league's mean keeper is unchanged.
+
 ## Expected goals
 
 `xg = clamp(exp(-0.125*d) * (0.22 + ang*0.55) * aim_penalty, 0.008, 0.86)`.
