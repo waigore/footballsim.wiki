@@ -122,6 +122,107 @@
   and `ARSENAL` when active; the commentary ticker still badges its last line
   `LIVE` under the `FULL TIME` card.
 
+## Second Android run — 6e3555d, 2400x1080 + 1280x720
+
+- Platform: same emulator, **2400x1080 at 420 dpi** (411x914 dp), re-checked at
+  **1280x720 at 320 dpi** (360x640 dp).
+- Build: debug APK exported from `main` at **`6e3555d`** with `tools/android_playtest.sh`,
+  installed with `adb install`.
+- Method: the live game driven with `adb shell input tap` and read with
+  `adb exec-out screencap`. Text and control sizes were measured from the pixels;
+  the NAV plate was mapped by tapping a grid of points and diffing each frame.
+- Session: main menu → fixture picker → New League wizard → encyclopedia league
+  table → club pages → pre-match briefing → one single match **watched to full
+  time** (MUN 0–0 MCI) → full-time card.
+- This pass re-walked the surfaces F1–F6 touched, to check the fixes landed, and
+  then went after the wizard and the encyclopedia.
+
+### F11 — The match bar's speed door reads "SIMx" while a replay view is simming
+- Kind: bug (copy) · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/265
+- The speed door is labelled by `"%sx" % speed_label(game)` and `speed_label()`
+  returns the word `SIM` whenever the match is fast-forwarding, so the door reads
+  **SIMx** — a word with a multiplier stuck on it — while the state line directly
+  above it correctly says `HIGHLIGHTS · SIMMING 24x`. The door is the only control
+  that names the speed, and it names it illegibly.
+- The state line and the door disagree about the same fact on the same frame.
+
+![The control bar: SIMx on the speed door, HIGHLIGHTS · SIMMING 24x above it](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-a1-hud.png)
+![Crop: the door's label](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-a1-simx-zoom.png)
+
+### F12 — The picker's SELECT FIXTURE title sits behind the league chips
+- Kind: bug (layout) · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/266
+- On the phone the picker's heading band and its league chips are laid out from
+  the same top edge: the heading is painted at `vp.y * 0.195` and the 24-unit
+  chips at `vp.y * 0.155`, so the `SELECT FIXTURE` title is only readable in the
+  gaps between pills. On the short layout the heading is behind them entirely.
+
+![Picker: the title runs behind the league chips](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-b1-picker.png)
+![Crop: the heading band and the chips](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-b2-picker-head.png)
+![Same screen at 360x640 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-b3-picker-short.png)
+
+### F13 — The league drawer's NAV plate sits on top of the New League form's first league chip
+- Kind: bug (layout) · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/273
+- On the New League wizard the nav plate is painted over the form. Its tap box
+  overlaps the left end of the `PREMIER LEAGUE` chip, so a press there opens the
+  drawer instead of choosing the league.
+- Mapped by probing a grid of points and diffing each frame on a 2400x1080
+  landscape screen: x 60–160 at y 480–600 → **drawer**; x 190–250 at y 480–600 →
+  **nothing**; x 220–250 at y 420–450 → **chip selects**. The painted square and
+  the area that answers a tap are not the same rectangle, both straddle the chip.
+- Cause: `league_panel.tab_rect()` centres the door on the viewport at `TAB_INSET`
+  and knows nothing about the sheet's rows, so on a form it lands on a control.
+
+![The wizard with the PREMIER LEAGUE chip and the NAV plate's box outlined](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-i1-nav-over-chip.png)
+![The New League wizard on the phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-i0-wizard.png)
+
+### F14 — The encyclopedia's table rows are half a fingertip tall, so taps land on the wrong club
+- Kind: bug (touch target) · Severity: major
+- Issue: https://github.com/waigore/footballsim/issues/274
+- Club rows on the encyclopedia's league page measure **63 px = 24 dp** apart at
+  420 dpi, so a finger covers two rows. Aiming by eye, presses at the second and
+  third rows opened Arsenal and Brighton — the row above each of them.
+- This is the same defect #204 fixed for the league surface's own table
+  (`TAP_ROW_H := 49.0` for touch), still live in the shared encyclopedia painter:
+  its row height depends only on whether the sheet is compact and never asks
+  whether the device is a phone.
+
+![Row bands marked at the measured 63 px pitch](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-h1-wiki-rows.png)
+![The league page's rows at 2400x1080](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-f1-table.png)
+![The same rows at 360x640 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-f3-table-short.png)
+
+### F15 — At full time the state line still says "HIGHLIGHTS · SIMMING 24x"
+- Kind: bug (copy) · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/275
+- The full-time card reads `FULL TIME / 0 - 0 / TAP RESTART TO PLAY AGAIN`, and
+  the line above the control bar still says `HIGHLIGHTS · SIMMING 24x` in the
+  simming tone, with the ticker still adding lines.
+- The state line's wording is chosen from the paused flag and the match view only,
+  so a match stopped because it finished is indistinguishable from one that is
+  fast-forwarding.
+
+![Full time: the card and the state line disagree](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-e1-ft.png)
+![Crop: the state line under the full-time card](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261126-and2-e1-ft-state.png)
+
+### Second Android run — clean / not filed
+
+- The main menu's title block and door column no longer collide (#199 holds) at
+  either size, and the tagline survives.
+- The venue line stays inside the picker's gap (#200 holds); league chips, pills
+  and footer all fit.
+- The league table on the hub side now scrolls with thumb-sized rows (#204 holds);
+  only the encyclopedia's copy of the table is still small.
+- The pre-match briefing's pitch, names and footer fit at both sizes; labels sit
+  clear of the markers.
+- The full-time card, 0–0 score, `RESTART` and the `LEAGUE` door all respond to
+  touch.
+- Not filed: every cold start raised a `System UI isn't responding` dialog before
+  the menu painted. It is a software-GL emulator artifact, not reproducible
+  headless, so it is not a product bug — but it is worth one check on a real
+  handset.
+
 ## Desktop run — macOS arm64, 1600x900 + 2560x1440
 
 - Platform: desktop macOS 27.2 (Apple M5), Godot 4.7.2 `gl_compatibility`; project at `ceae351e`.
