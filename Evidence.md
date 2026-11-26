@@ -17,7 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #239 Bundesliga + 2. Bundesliga snapshots and seed | in progress (PR #248) | [evidence/issue-239](issue-239) |
+| #239 Bundesliga + 2. Bundesliga snapshots and seed | ready for review (merged #248) | [evidence/issue-239](issue-239) |
 | #238 Extra time + penalty shootouts (match foundation) | ready for review (merged #247) | [evidence/issue-238](issue-238) |
 | #208 Player page notes read as player copy | merged #245 | [evidence/issue-208](evidence/issue-208) |
 | #203 Touch footers name keys a phone does not have | merged #233 | [evidence/issue-203](evidence/issue-203) |

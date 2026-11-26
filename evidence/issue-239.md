@@ -1,7 +1,7 @@
 # Evidence — issue #239
 
 - Issue: https://github.com/waigore/footballsim/issues/239
-- PRs: https://github.com/waigore/footballsim/pull/248 (open)
+- PRs: https://github.com/waigore/footballsim/pull/248 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 engine and season suites; snapshot
   tool on Python 3.11
 
@@ -74,4 +74,4 @@ league filters and club counts are asserted there.
   decision.
 - Deferred: the promotion/relegation graph, the Relegation playoff and the
   2.BL podium are #240; the season UI and match-sim coverage are #241/#242.
-- Status: in progress until the PR merges.
+- Status: ready for review; merged in #248.
