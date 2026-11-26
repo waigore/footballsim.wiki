@@ -1,3 +1,7 @@
+## DR-20261126-20 — The whistle ends the broadcast's live chrome
+- **Change:** A finished match's play-state line reads `FULL TIME · MATCH OVER` instead of `HIGHLIGHTS · LIVE`, and `PAUSE`, the speed door and `SKIP` keep their boxes but stop answering (a press falls through, their keys are inert). `RESTART`, `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS` still work, the simulating chip is suppressed and the ticker keeps its whistle line.
+- **Impact:** UX — Match screen; `hud_roster_band.gd`, `hud_controls_band.gd`, `hud_top_band.gd`, `hud_commentary.gd`, `hud.gd`, `view/match_input.gd`; `test_hud_chrome.gd`, `test_match_mode.gd`, `test_match_input.gd`; capture `tools/issue276_shots.gd`; evidence #276; issue #276.
+- **Record:** [DR-20261126-20](dr-20261126-20)
 ## DR-20261126-19 — A waiting match makes Resume the gold door
 - **Change:** With a match waiting behind the menu, `RESUME MATCH` now leads the door column, takes the gold and the footer's advertised `ENTER`; `START SIM` follows it with `T`, the broadcast's own teams key, so no door is pointer-only. The confirm key resolves to `MenuScreen.primary_id(has_match)` and then takes the same click path a pointer does, so the key the sheet prints is the key that continues what the player was doing. A cold start is unchanged.
 - **Impact:** UX — Main menu, UX; `scripts/ui/menu_screen.gd`, `scripts/ui/app_shell.gd`, `tests/test_menu_nav.gd`; capture `tools/issue277_shots.gd`; evidence #277; issue #277.

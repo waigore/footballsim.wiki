@@ -28,9 +28,9 @@ competition fixture leaves the choice at allow-draw. Then `KICK OFF`, `RANDOM`,
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change |
 | Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
 | Pitch | Players, ball, movement trail for the pinned player, the named official |
-| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart, **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)) |
+| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart, **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)). At full time `PAUSE`, the speed door and `SKIP` keep their places but dim and stop answering; the rest stay live ([DR-20261126-20](dr-20261126-20)) |
 | Bottom left, above the ticker | The **HUD show/hide pill** — the one door that never hides ([DR-20261125-13](dr-20261125-13)) |
-| Bottom right | Match-view status (`HIGHLIGHTS · SIMMING 24x`, `GOALS ONLY · LIVE`, `FULL MATCH · 2x`) and the hover/track hint |
+| Bottom right | Match-view status (`HIGHLIGHTS · SIMMING 24x`, `GOALS ONLY · LIVE`, `FULL MATCH · 2x`, and `FULL TIME · MATCH OVER` once the whistle has gone) and the hover/track hint ([DR-20261126-20](dr-20261126-20)) |
 
 ## Manager feedback
 
@@ -176,6 +176,7 @@ made it.
 | Paused | `PAUSED` banner and status; with the chrome hidden its banner resumes the match on a phone ([DR-20261126-11](dr-20261126-11)) |
 | Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
 | Half / full time | centred whistle card: score, the goals that made it, and the hint; `R` replays, or the card itself on a phone whose chrome is hidden ([DR-20261126-11](dr-20261126-11)) |
+| Full time | status line `FULL TIME · MATCH OVER` and no simulating chip; `PAUSE`, the speed door and `SKIP` are dimmed and answer nothing (their keys too), while `RESTART`, `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS` still work; the ticker keeps the whistle line ([DR-20261126-20](dr-20261126-20)) |
 | League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger ([DR-20261125-03](dr-20261125-03)) |
 | Manager acts | commentary line, log entry and the dismissible manager card |
 
