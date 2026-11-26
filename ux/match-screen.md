@@ -7,6 +7,18 @@
 | **Exits** | `M`/`MENU` → main menu (match paused); during a season fixture it hands the season back instead and the rest of the match finishes at its fastest and is saved; `T`/`Change teams` → picker; `R` restart; `Esc` → quit confirm |
 | **Rules** | [Simulation rules](simulation-rules) · [laws/officiating](laws/officiating) |
 
+## The fixture picker
+
+`Start Sim` opens the picker: the club pool is every competition the seed (or
+the open save) carries, with `ALL` and one chip per league, and a chip falls
+back to its code (`PL`, `LL`, `BL`, `2.BL`) when four leagues make the row too
+narrow to hold the names. Under the two club cards sit the winner chips —
+`ALLOW DRAW` (default) and `EXTRA TIME & PENS` — and the choice travels with the
+kick-off: **Extra time & pens** makes a level match play the two extra periods
+and, if still level, a shootout, and `SKIP` fast-forwards the same engine. Every
+competition fixture leaves the choice at allow-draw. Then `KICK OFF`, `RANDOM`,
+`◈ LEAGUE` and `‹ BACK` ([DR-20261126-16](dr-20261126-16)).
+
 ## Regions
 
 | Region | Contents |

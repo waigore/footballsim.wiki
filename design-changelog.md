@@ -1,3 +1,13 @@
+## DR-20261126-16 — The picker chooses whether a friendly must be won
+- **Change:** The fixture picker gains two chips under the club cards, `ALLOW DRAW` (default) and `EXTRA TIME & PENS`; the choice rides that kick-off only and makes the engine require a winner, so a level friendly plays extra time and a shootout while `SKIP` fast-forwards the same engine.
+- **Impact:** Fixture picker, match start; `team_select.gd`, `league_chrome.gd`, `fixture_sheet.gd`; UX match screen; evidence #249; issue #249.
+- **Record:** [DR-20261126-16](dr-20261126-16)
+
+## DR-20261126-15 — German football is one control, and fixtures keep a published order
+- **Change:** The wizard folds Bundesliga + 2. Bundesliga into one `GERMAN FOOTBALL` control, and a save orders its competitions canonically (PL, LL, BL, BL2) whatever the pick order, so fixtures, hub groups and the podium read the same way; the Relegation prints on the podium under the promoting tier.
+- **Impact:** Season setup and hub order; `league_start_sheet.gd`, `league_wizard_actions.gd`, `league_season.gd`; Season and UX league-season pages; evidence #241; issue #241.
+- **Record:** [DR-20261126-15](dr-20261126-15)
+
 ## DR-20261126-14 — The Relegation decides who belongs in which German tier
 - **Change:** Each competition now carries its own size and linked-tier places, so the Bundesliga is 18 clubs / 34 matchdays with 4/1/1 Europe, two direct relegation places and a Relegation 16th, while the 2. Bundesliga adds two promotion places, a Relegation third and two drops with no Europe. A save running both tiers plays the tie over two legs (no away goals, penalties from the season seed), then applies the movers to `competition_member` and `club.competition_id` once; the played ledger stays in the competition it was played in, and no second season starts. Table bands read `UP` / `PLO` / `REL`, and the podium paints a promotion block, the top tier's European places and one Relegation line.
 - **Impact:** Season mechanics, data, league UI; `league_rules.gd`, new `league_relegation.gd` and `league_promotion.gd`, `league_season_summary.gd`, `pl_repository.gd`, `pl_competitions.gd`, `league_book.gd`, `league_chrome.gd`; new `test_german_relegation.gd`; wiki [Season](season); evidence #240; issue #240.

@@ -17,6 +17,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #241 German season UI: one control, published order | ready for review (merged #253) | [evidence/issue-241](issue-241) |
+| #242 Fixture picker: German tiers | ready for review (merged #251) | [evidence/issue-242](issue-242) |
+| #243 Encyclopedia: German hubs and swapped membership | ready for review (merged #252) | [evidence/issue-243](issue-243) |
+| #249 Picker: allow draw or extra time & pens | ready for review (merged #254) | [evidence/issue-249](issue-249) |
 | #240 German rules, Relegation and membership swap | ready for review (merged #250) | [evidence/issue-240](issue-240) |
 | #239 Bundesliga + 2. Bundesliga snapshots and seed | ready for review (merged #248) | [evidence/issue-239](issue-239) |
 | #238 Extra time + penalty shootouts (match foundation) | ready for review (merged #247) | [evidence/issue-238](issue-238) |
