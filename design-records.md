@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261126-14](dr-20261126-14) | The Relegation decides who belongs in which German tier | accepted | god-mode-season |
 | [DR-20261126-13](dr-20261126-13) | The German pair ships in the same snapshot as England and Spain | accepted | data-and-browsing |
 | [DR-20261126-12](dr-20261126-12) | Extra time and penalties settle a tie that must be won | accepted | match-laws |
 | [DR-20261126-11](dr-20261126-11) | A hidden HUD's card is the door it names | accepted | presentation |
