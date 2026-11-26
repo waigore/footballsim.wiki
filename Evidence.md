@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Run | Scope | Issues | Page |
 |-----|-------|--------|------|
+| #240 German rules, Relegation and membership swap | ready for review (merged #250) | [evidence/issue-240](issue-240) |
 | 2026-11-26 (Android 16, 411x914 dp + 360x640 dp) | Main menu, fixture picker, league table, club page, one match to full time, settings, quit confirm, New League wizard, hub / drawer / calendar / results | #199, #200, #201, #202, #203, #204 | [evidence/ux-playtest-20261126](evidence/ux-playtest-20261126) |
 | 2026-11-26 (macOS arm64, 1600x900 + 2560x1440) | Main menu, settings, quit confirm, New League wizard, league hub / drawer / table / calendar / stats / system / teams of interest, club + player pages, competition hub, pre-match briefing, fixture picker, one league fixture watched to full time, one single match | #206, #207, #208, #209 | [evidence/ux-playtest-20261126](evidence/ux-playtest-20261126) |
 | #167 Fixture names, under-team events, league BACK stack (container; covers #168, #169) | ready for review (merged #179) | [evidence/issue-167](evidence/issue-167) |
