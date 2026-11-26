@@ -11,7 +11,7 @@ model in [DR-20261124-01](dr-20261124-01) and
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — the Premier League and La Liga, 20 clubs each, squads, and the 2026-27 snapshot calendar |
+| Shipped game | `data/pl_seed.sqlite` — the Premier League and La Liga (20 clubs each) and the Bundesliga and 2. Bundesliga (18 each), squads, and the 2026-27 snapshot calendar |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -28,21 +28,21 @@ a season in progress. Single-match mode keeps using the cached seed.
 ## Competitions
 
 A save runs **one or more active competitions**, chosen at New League from the
-shipped set (Premier League, La Liga). At least one is always active; the choice
-is stored in `save_competition`, and every season table carries
-`competition_id`.
+shipped set (Premier League, La Liga, Bundesliga, 2. Bundesliga). At least one is
+always active; the choice is stored in `save_competition`, and every season
+table carries `competition_id`.
 
 | Rule | Behaviour |
 |------|-----------|
 | Shared clock | One `current_date` for the whole save; Continue settles every active league's fixtures due on it |
 | Own calendar | Each competition keeps its own matchdays, dates and gameweek number from its own `league_rules` row |
-| Own rules | Points, European places, relegation and season window are per competition; both ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five |
+| Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands |
 | Own table and ledger | Standings, results, scorers and player lines are read per competition; nothing sums across leagues |
 | Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
 | Second season | Not in v1: a save stops at its podium, and a new save is a new file |
 
-Club and fixture ids are namespaced (`LL-BAR`, `LL-…-01`), so a refresh can
-never collide a Spanish club or fixture with an English one. A cross-league
+Club and fixture ids are namespaced (`LL-BAR`, `BL-FCB`, `BL2-BSC`, `LL-…-01`),
+so a refresh can never collide a club or fixture across competitions. A cross-league
 friendly in single-match mode has no league table; its sides keep their own
 competition names in the caption and HUD.
 
@@ -263,4 +263,5 @@ one).
 
 Club-manager career, cups, transfers, finances, training, live data, mid-season
 seed refreshes of an existing save, a second season inside one save, and any
-competition beyond the shipped Premier League and La Liga.
+competition beyond the shipped Premier League, La Liga, Bundesliga and
+2. Bundesliga.
