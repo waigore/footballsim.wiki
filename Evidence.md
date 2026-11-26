@@ -17,6 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #208 Player page notes read as player copy | merged #245 | [evidence/issue-208](evidence/issue-208) |
 | #203 Touch footers name keys a phone does not have | merged #233 | [evidence/issue-203](evidence/issue-203) |
 | #202 MATCH HUD off: the full-time card names a visible door | merged #236 | [evidence/issue-202](evidence/issue-202) |
 | #206 Real-fixture gameweeks follow the calendar | ready for review (merged #215) | [evidence/issue-206](evidence/issue-206) |
