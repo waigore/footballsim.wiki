@@ -3,7 +3,8 @@
 - Issue: https://github.com/waigore/footballsim/issues/258
 - Sub-issues: #259 (seed), #260 (promotion, play-offs, swap), #261 (wizard)
 - PRs: [262](https://github.com/waigore/footballsim/pull/262) (code, merged),
-  [263](https://github.com/waigore/footballsim/pull/263) (docs follow-up, merged)
+  [263](https://github.com/waigore/footballsim/pull/263) (docs follow-up, merged),
+  [264](https://github.com/waigore/footballsim/pull/264) (podium paint, merged)
 - Platform(s) exercised: macOS arm64, 1600x900 and a phone-scaled sheet
 
 ## Expected
