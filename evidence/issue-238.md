@@ -1,7 +1,7 @@
 # Evidence — issue #238
 
 - Issue: https://github.com/waigore/footballsim/issues/238
-- PRs: https://github.com/waigore/footballsim/pull/247 (open)
+- PRs: https://github.com/waigore/footballsim/pull/247 (merged)
 - Platform(s) exercised: headless engine at fixed seeds; HUD rendered at desktop
   1600x900 and handset 411 dp design metrics
 
@@ -74,4 +74,4 @@ SHORTLY`, `PENALTIES DECIDE IT`).
   decision.
 - The rule is opt-in (`requires_winner`), so Premier League and La Liga draws
   and old saves are unchanged.
-- Status: in progress until PR #247 is merged.
+- Status: ready for review; merged in #247.

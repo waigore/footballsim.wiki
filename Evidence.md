@@ -17,7 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #238 Extra time + penalty shootouts (match foundation) | in progress (PR #247) | [evidence/issue-238](issue-238) |
+| #238 Extra time + penalty shootouts (match foundation) | ready for review (merged #247) | [evidence/issue-238](issue-238) |
 | #208 Player page notes read as player copy | merged #245 | [evidence/issue-208](evidence/issue-208) |
 | #203 Touch footers name keys a phone does not have | merged #233 | [evidence/issue-203](evidence/issue-203) |
 | #200 Fixture picker's venue runs over both club cards | ready for review (merged #246) | [evidence/issue-200](evidence/issue-200) |
