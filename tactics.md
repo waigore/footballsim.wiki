@@ -21,6 +21,11 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Set pieces | `set_pieces.corner` | `near_post` / `far_post` / `short` | corner aim, or a short restart |
 | Set pieces | `set_pieces.free_kick` | `direct` / `worked` | shoot vs work the free kick |
 
+`marking` is the defending side's own instruction: it sizes the radius that
+*that* side's defenders reach out to pick a man up, and a defender handed a mark
+covers that man, still goal-side of the ball and inside the block's defensive
+line ([DR-20261127-01](dr-20261127-01)).
+
 `crossing` is read twice: the carrier's choice of a cross at all
 (`MatchAIPlanning.cross_pull`: `0.5` is the league default and reproduces the old
 flat pull exactly), and the ball's own aim error in `pass_ball`
