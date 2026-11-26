@@ -21,7 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #286 E2E smoke: all-league 21-day auto-sim | ready for review (merged #290) | [evidence/issue-286](evidence/issue-286) |
 | #287 UX VLM: each flow screen must show its named primary CTA | ready for review (merged #288, #289) | [evidence/issue-287](evidence/issue-287) |
 | #284 Today's Fixtures lost CONTINUE (pinned-door paint under the clip) | ready for review | [evidence/issue-284](evidence/issue-284) |
-| #276 | ready for review | [evidence/issue-276](evidence/issue-276) |
+| #276 | ready for review (merged #291) | [evidence/issue-276](evidence/issue-276) |
 | #277 | ready for review (merged #285) | [evidence/issue-277](evidence/issue-277) |
 | #267 | ready for review | [evidence/issue-267](evidence/issue-267) |
 | #268 | ready for review | [evidence/issue-268](evidence/issue-268) |

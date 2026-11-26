@@ -1,5 +1,5 @@
 ## DR-20261126-20 — The whistle ends the broadcast's live chrome
-- **Change:** A finished match's play-state line reads `FULL TIME · MATCH OVER` instead of `HIGHLIGHTS · LIVE`, and `PAUSE`, the speed door and `SKIP` keep their boxes but stop answering (a press falls through, their keys are inert). `RESTART`, `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS` still work, the simulating chip is suppressed and the ticker keeps its whistle line.
+- **Change:** A finished match's play-state line reads `FULL TIME · MATCH OVER` instead of `HIGHLIGHTS · LIVE`, and `PAUSE`, the speed door and `SKIP` keep their boxes but stop answering (a press falls through, their keys are inert). The restart door becomes `PLAY AGAIN` in gold and still restarts; `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS` still work, the simulating chip is suppressed and the ticker keeps its whistle line.
 - **Impact:** UX — Match screen; `hud_roster_band.gd`, `hud_controls_band.gd`, `hud_top_band.gd`, `hud_commentary.gd`, `hud.gd`, `view/match_input.gd`; `test_hud_chrome.gd`, `test_match_mode.gd`, `test_match_input.gd`; capture `tools/issue276_shots.gd`; evidence #276; issue #276.
 - **Record:** [DR-20261126-20](dr-20261126-20)
 ## DR-20261126-19 — A waiting match makes Resume the gold door
