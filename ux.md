@@ -8,7 +8,7 @@ Established by [DR-20261122-01](dr-20261122-01).
 
 ## Visual QA
 
-CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics). Keep that page and  in sync.
+CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics). Keep that page and `tools/ux_vlm/` YAML in sync.
 
 ## Screen map
 
