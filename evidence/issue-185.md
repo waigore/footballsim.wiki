@@ -2,9 +2,9 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | ready for review — branch `feat/185-multi-league` |
+| **Status** | merged — PR [#229](https://github.com/waigore/footballsim/pull/229), squash `888239e` |
 | **Sub-issues** | #186, #187, #188, #189, #190, #191 |
-| **Design** | [DR-20261126-02](dr-20261126-02), [DR-20261126-01](dr-20261126-01) |
+| **Design** | [DR-20261126-10](dr-20261126-10), [DR-20261126-01](dr-20261126-01) |
 
 ## What ships
 
@@ -34,9 +34,26 @@ verify: OK
 | PL | 20 | 380 |
 | LL | 20 | 380 |
 
+## Merged
+
+The branch predated the league-UI split on `main`, so the merge ports the feature
+onto the newer modules: the hub groups a mixed day under a league heading and
+keeps no side table (#189), the New League toggles live on `LeagueStartSheet`,
+the table tabs ride `LeagueTableHead` / `LeagueTableSort`, the STATS doors stay
+in `LeagueStatsActions` (a stats day opens through `LeagueSeasonDoors`), and the
+podium reads one section per league with that league's own rules.
+
+| Check | Result |
+|-------|--------|
+| Full suite (`gd-tools test`) | 796 passed |
+| Patch coverage (`coverage diff --patch --base origin/main`) | 85% (gate 80%) |
+| `e2e-smoke` | pass on CI |
+| `build`, `arch-lint`, `docs-lint`, `skills-isolation`, `ai-bench-report` | pass |
+| `tools/pl_snapshot.py verify` | 2 competitions, 40 clubs, 886 players, OK |
+
 ## Test proof
 
-- Full suite: see the run attached to the branch (`gd-tools test`, 36 suites).
+- Full suite: `gd-tools test` — 796 tests, 0 failed (merge head).
 - `tests/test_multi_league.gd`: create both leagues, 760 fixtures, shared
   Continue, per-league tables/leaders, mid-season advance-mode change, complete
   gate, PL-only save, per-competition rules, old-save migration, mixed roundup
