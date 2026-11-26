@@ -52,6 +52,10 @@ The suite pins, per tier and per seed:
 
 ## Notes
 
+- The tables on the shots are a **layout** sample: the shot tool writes a fixed
+  result into every fixture so the season can be read without playing 2 588
+  games, which is why one club shows 46 wins and no draws. The bands, the
+  play-off lines and the swap are the real ones.
 - The four brackets settled on the evidence seed (`brackets=4`, `swaps=4`):
   Championship → Premier League, League One → Championship, League Two → League
   One, National League → League Two.
