@@ -114,6 +114,31 @@ See [DR-20261125-09](dr-20261125-09).
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
 
+## Promotion and the Relegation
+
+Each competition's `league_rules` row carries its own size (`clubs`), its
+European places, its direct drop and the places that meet in a
+**Relegation**. The German pair is the shipped case: the Bundesliga's 16th
+plays the 2. Bundesliga's 3rd over two legs, the first at the top-flight club's
+ground, **no away goals**, and a level aggregate is settled on penalties from
+the season's seed. Both legs come from the same Poisson model and seed as an
+auto-simmed fixture, so the same save settles the same tie.
+
+Once both German calendars finish, the save applies the movers once — 17th and
+18th down, 1st and 2nd up, plus whoever wins the tie — by rewriting the clubs'
+`competition_member` and `club.competition_id`. The played ledger is untouched:
+a fixture, table row or player line still belongs to the competition it was
+played in, which is why a finished table keeps reading as that season. Applying
+the swap again is a no-op. Nothing starts a second season; the save stays
+complete.
+
+Table bands follow the same rules rows: `ucl` / `uel` / `uecl` for Europe,
+`promotion` for a promoting place, `playoff` for the Relegation place and
+`relegation` for a direct drop. The podium paints one block per active league —
+the top tier's European places, the second tier's promotion block with its
+playoff third marked — and one `RELEGATION` line under both with the aggregate
+and any shootout.
+
 ## Standings
 
 | Rule | Value (each competition's own `league_rules` row) |
