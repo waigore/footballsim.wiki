@@ -15,7 +15,7 @@
 | Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager; while a league season is open, a `FOLLOW` door (`FOLLOWING`, gold, on the shortlist) beside `‹ BACK`. The door is absent with no save loaded |
 | Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
-| Squad | Shirt number, name, position, overall — every row opens the player |
+| Squad | Shirt number, name, position, overall — every row opens the player. While a league season is open and somebody is out, the table gains a `STATUS` column: `INJ` or `BAN`, then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)), or `BACK AFTER SEASON` when a ban outlasts the calendar. Fit players keep the cell empty; a squad with nobody out keeps the four-column table |
 | Results | The club's most recent fixtures with scores — only games already played: the season's (`RESULTS · SEASON`) while a save is bound, otherwise the snapshot's (`RESULTS · SNAPSHOT`) |
 | Next fixtures | The fixtures the club still has to play, soonest first — the season's remaining schedule (`NEXT FIXTURES · SEASON`) while a save is bound, otherwise the snapshot's (`NEXT FIXTURES · SNAPSHOT`). One row per fixture: date and `HOME v AWAY`, with the gameweek (`GW 12`) beside the date while a save is open — the snapshot ships its schedule without gameweeks, so that column is absent rather than reading `GW 0`. A fixture ahead never carries a score |
 | In Footballsim | Record (P/W/D/L/GF/GA/PTS) and scorer chart, shown only once a match is recorded; in a season the record is already in the season block, so only the season scorer chart is appended |
@@ -42,6 +42,7 @@
 | No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` |
 | Nothing left to play | The fixtures block says `NO FIXTURES LEFT · THE SEASON IS COMPLETE` (a season) or `NO FIXTURES LEFT · THE SNAPSHOT ENDS HERE` (no save) |
 | Club followed | The header door reads `FOLLOWING` in gold; with no season open the door is not drawn |
+| Someone out | The squad table carries a `STATUS` column with the kind and the day he is back; a fit player's cell is empty and a squad with nobody out has no status column at all |
 
 ## Platform notes
 

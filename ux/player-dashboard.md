@@ -12,7 +12,7 @@
 | Region | Contents |
 |--------|----------|
 | Header | Club abbreviation, player name, `CLUB · POSITION · #NUMBER · AGE · NATIONALITY` |
-| Summary | Overall, position, role, height, starting XI or bench |
+| Summary | Overall, position, role, height, starting XI or bench; while the season has him out, one more cell reads `STATUS` — `INJ` or `BAN`, then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)) or `BACK AFTER SEASON` |
 | Attributes | Six bars (Pace…Physical) or five keeper bars (Diving…Speed) |
 | Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
@@ -33,6 +33,7 @@
 | No career totals | “No career totals in the snapshot” |
 | No sim matches | “No matches recorded yet — play a match to start this ledger” |
 | No season line | In a season, a player who has not played reads “No season line yet — he has not played in this save” |
+| Out of the squad | The summary carries a `STATUS` cell with the kind and his return day. A fit player shows no status at all, and a page opened outside a season never shows one |
 
 ## Platform notes
 

@@ -269,8 +269,14 @@ Every club carries its absentees through the season, on both outcome paths
 - Rows live in `league_absence`, one per absent player; the thresholds already
   punished live in `league_discipline`. A save written before this feature gets
   both tables on open and starts with nobody out.
-- The pre-match briefing is the only screen that reads them
-  ([UX — Pre-match](ux/pre-match)).
+- The pre-match briefing lists the absentees under `OUT`, with the weeks or
+  months he is out. The encyclopedia reads the same rows: a club page marks the
+  squad row and a player page adds a `STATUS` cell, both carrying the kind
+  (`INJ` / `BAN`) and the day he is back in the league's date form — `BACK
+  5/SEP/2026` — with a ban's day projected from the fixture that ends it
+  (`BACK AFTER SEASON` when none does). The saved day count is never printed on
+  either surface ([UX — Team dashboard](ux/team-dashboard),
+  [UX — Player dashboard](ux/player-dashboard)).
 
 ## Lineups
 

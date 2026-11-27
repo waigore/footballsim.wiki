@@ -39,8 +39,9 @@ bans.
   starts tomorrow. Only the league exists in v1, so "the next fixture" is
   always a league game.
 - A banned player is **unavailable**: the expected XI skips him
-  ([Season — Lineups](season)), and the pre-match briefing lists him under
-  `OUT` as `N MATCHES`.
+  ([Season — Lineups](season)), the pre-match briefing lists him under
+  `OUT` as `N MATCHES`, and the encyclopedia reads the day his ban ends
+  (`BACK 5/SEP/2026`, the fixture that serves the last match of it).
 
 ## Save
 

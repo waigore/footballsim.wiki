@@ -48,8 +48,9 @@ match ([DR-20261125-14](dr-20261125-13)).
 | Severe | 85–240 | 4 % |
 
 - The exact day count is **hidden**: the player reads a return in weeks or
-  months (`1 WEEK`, `3 WEEKS`, `4 MONTHS`) on the pre-match briefing and nowhere
-  else. The count and its expected date stay in the save
+  months (`1 WEEK`, `3 WEEKS`, `4 MONTHS`) on the pre-match briefing, and the day
+  he is back (`BACK 5/SEP/2026`) on the club and player encyclopedia pages. The
+  count and its expected date stay in the save
   (`league_absence.days_left`, `due_on`).
 - Each injury carries its own **recovery rate** (0.8–1.2), drawn when it lands.
   When the season clock crosses a **calendar month** boundary, every body heals
