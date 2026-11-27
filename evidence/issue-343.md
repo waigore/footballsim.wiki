@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/343
 - Sub-issue: https://github.com/waigore/footballsim/issues/344
-- PRs: https://github.com/waigore/footballsim/pull/345
+- PRs: https://github.com/waigore/footballsim/pull/345 (merged)
 - Platform(s) exercised: Linux CI / local Python 3 lints (repo hygiene)
 
 ## Expected
@@ -18,4 +18,4 @@ See [evidence/issue-344](evidence/issue-344) for the implementation proof (strip
 
 ## Status
 
-in progress (awaiting PR merge)
+ready for review (merged #345)
