@@ -1,7 +1,7 @@
 # Evidence — issue #333
 
 - Issue: https://github.com/waigore/footballsim/issues/333
-- PRs: https://github.com/waigore/footballsim/pull/335
+- PRs: https://github.com/waigore/footballsim/pull/335 (merged)
 - Platform(s) exercised: CI / docs (no game UI)
 
 ## Expected
@@ -37,3 +37,5 @@ All 12 docs ≤ 500 words.
 ## Notes
 
 Gate raise only; path excludes unchanged. Coverage already ≥90% on that trunk run, so #334 can confirm under `--min 90`.
+
+Status: ready for review after merged #335.

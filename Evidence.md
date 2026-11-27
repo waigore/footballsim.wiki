@@ -19,7 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #333 Raise tier-2 coverage gate to 90% + sticky todo | in progress | [evidence/issue-333](evidence/issue-333) |
+| #333 Raise tier-2 coverage gate to 90% + sticky todo | ready for review (merged #335) | [evidence/issue-333](evidence/issue-333) |
 | #334 Bring tier-2 overall coverage to 90% | in progress | [evidence/issue-334](evidence/issue-334) |
 | #332 Tier-2 coverage 90% + sticky todo (container) | in progress | [evidence/issue-332](evidence/issue-332) |
 | #310 Desktop league chrome still says TAP in the System sheet and the club popup | ready for review | [evidence/issue-310](evidence/issue-310) |
