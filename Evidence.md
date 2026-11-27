@@ -27,6 +27,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #265 Android: the match bar's speed door read "SIMx" | ready for review | [evidence/issue-265](evidence/issue-265) |
 | #300 The crossing lever chooses the cross as well as its error | ready for review | [evidence/issue-300](evidence/issue-300) |
 | #311 A held league full-time card keeps a gold PLAY AGAIN door | ready for review | [evidence/issue-311](evidence/issue-311) |
+| #323 Today's Fixtures hub title, short caption, always league headings, and default save name | in progress | [evidence/issue-323](evidence/issue-323) |
 | #308 The league table's place number sits on its zone band | ready for review | [evidence/issue-308](evidence/issue-308) |
 | #284 Today's Fixtures lost CONTINUE (pinned-door paint under the clip) | ready for review | [evidence/issue-284](evidence/issue-284) |
 | #276 | ready for review (merged #291) | [evidence/issue-276](evidence/issue-276) |

@@ -11,9 +11,9 @@
 
 | Screen | Contents |
 |--------|----------|
-| New league | Save name (typed on the keyboard), then one country heading per country — England, Spain, Germany — with a toggle per league under it (`PREMIER LEAGUE`, `CHAMPIONSHIP`, `LEAGUE ONE`, `LEAGUE TWO`, `NATIONAL LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`), the cascade below ([DR-20261126-18](dr-20261126-18)), shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
+| New league | Save name, opening on `My League Sim` (typed on the keyboard; a save already called `League 1` keeps its name), then one country heading per country — England, Spain, Germany — with a toggle per league under it (`PREMIER LEAGUE`, `CHAMPIONSHIP`, `LEAGUE ONE`, `LEAGUE TWO`, `NATIONAL LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`), the cascade below ([DR-20261126-18](dr-20261126-18)), shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date, status and an active-league badge (`PL`, `LL`, `BL`, `BL2`, `PL+LL`), and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
-| Hub | Save name, date, per-league `GW n` chips and overall played/total; today's fixtures grouped under a league heading when more than one is active, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and on a played one `FT`, the score and each side's goals, cards and injuries in a column under its own name ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
+| Hub | Title `Today's Fixtures` (the pose, never the save's name — title case, unlike every other sheet's caps kicker); caption `date · n OF m PLAYED` with `FINISHING THE WATCHED MATCH` while a left-behind watch settles and no per-league gameweek text; every league group under its own heading naming the competition and its gameweek (`PREMIER LEAGUE · GW 7`), a single-league day included, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and on a played one `FT`, the score and each side's goals, cards and injuries in a column under its own name ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
 | Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` reading and sort state. **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
 | Calendar | Month grid with a played/total count on fixture days and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league; `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league: `SEARCH CLUBS` filters the actives' clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK` |
@@ -78,6 +78,26 @@ press away in the left panel.
   ellipsis instead of being painted under it ([issue
   #180](https://github.com/waigore/footballsim/issues/180)).
 
+### The hub's own line
+
+The hub names its page, not the save ([DR-20261127-03](dr-20261127-03)).
+
+- The title is `Today's Fixtures` on every season, in title case — every other
+  league sheet's title is an upper-case kicker. The save's name never titles the
+  page, so a save called one thing can never read as another competition's hub.
+- The caption is the day and the ledger: `26/SEP/2026 · 60 OF 380 PLAYED`, with
+  `FINISHING THE WATCHED MATCH` while a left-behind watch settles. It carries no
+  per-league gameweek text, so it cannot grow one chip per active league.
+- Under the header is the hint line and nothing else: `CLICK A GAME TO SWITCH
+  AUTO / WATCH` on a desktop, `TAP …` on a phone, or `CONTINUE OPENS THE NEXT
+  WATCH` while a watch is pending. The title is never repeated there, and a day
+  with nothing to say paints no line.
+- Every fixture group opens with its league's heading — the competition's name
+  and its gameweek, `PREMIER LEAGUE · GW 7` — on a one-league day as much as on a
+  mixed one, so the list always says what is being simulated and which round of
+  it. The gameweek lives on that heading, which is why the caption no longer
+  lists it.
+
 ## Table readings
 
 | Reading | Columns | Default |
@@ -132,6 +152,10 @@ See [UX date display](ux).
 The wizard is one scrolling sheet: the save name, then the leagues, then the
 calendar and the clock choices.
 
+- The name field opens on `My League Sim`. A fresh save is not called `League
+  1`, because that reads as the English third tier the same sheet offers. A save
+  already named `League 1` keeps that name: the default is only the field's
+  opening text, and nothing renames a save on disk.
 - The leagues are grouped under **country headings** — England, Spain, Germany,
   in that order — and every league has its own toggle. A country the graph does
   not know would still list its leagues under the seed's own country name.
@@ -167,7 +191,7 @@ See [DR-20261126-18](dr-20261126-18).
    team page carries the same door in its header ([Season](season),
    [DR-20261125-12](dr-20261125-12)).
 3. **Continue** settles every `AUTO` fixture due today and then opens the next
-   **Watch** the day still holds — the caption reads `CONTINUE OPENS THE NEXT
+   **Watch** the day still holds — the hint line reads `CONTINUE OPENS THE NEXT
    WATCH` while one is pending, so the main door never looks idle. When the day
    has only `AUTO` fixtures left, Continue shows the roundup and moves the clock.
 4. **Full time** in a watched match keeps the broadcast's `FULL TIME` card
@@ -227,7 +251,7 @@ See [DR-20261126-18](dr-20261126-18).
 | No saves | The load list says to start a New League |
 | Followed club's game | The row's club name is gold and the chip reads `FOLLOWED`; a tap on the row opens the match, there is no AUTO switch |
 | Follow card open | The card sits under the held name (above it when there is no room), naming the club and stating `FOLLOWED · ITS GAMES STAY ON WATCH` or `NOT FOLLOWED · FOLLOW TO KEEP ITS GAMES ON WATCH`; every press belongs to it — the door writes, anything else dismisses, `Esc` puts it away |
-| Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the caption reads `CONTINUE OPENS THE NEXT WATCH` |
+| Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the hint line under the title reads `CONTINUE OPENS THE NEXT WATCH` |
 | Watched match at full time | The broadcast keeps its `FULL TIME` card, its line reading `PRESS SPACE` / `TAP TO RETURN TO THE SEASON`; no match control acts on the ended game |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
 | Day played | Every row reads `FT` with its score, and each side's goals, cards and injuries sit in a column under its name; no `AUTO`/`WATCH` chip is left to press; CONTINUE moves the clock on |
