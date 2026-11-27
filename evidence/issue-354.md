@@ -20,16 +20,16 @@
 An injured keeper, phone layout: the summary ends with `STATUS · INJ · BACK
 15/SEP/2026`, under `OVERALL`, `POSITION`, `ROLE`, `HEIGHT` and `SQUAD`.
 
-![Player page, injured](images/issue-352-player-injured-phone.png)
+![Player page, injured](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-player-injured-phone.png)
 
 A two-match ban, desktop: `STATUS · BAN · BACK 5/SEP/2026`.
 
-![Player page, banned](images/issue-352-player-banned-desktop.png)
+![Player page, banned](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-player-banned-desktop.png)
 
 A team-mate on the same save: the summary stops at `SQUAD`, with no status and
 no return promise.
 
-![Player page, fit](images/issue-352-player-fit-desktop.png)
+![Player page, fit](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-player-fit-desktop.png)
 
 ### Logs
 

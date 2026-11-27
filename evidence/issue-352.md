@@ -25,26 +25,26 @@ Desktop club page: the squad table carries `#`, `PLAYER`, `POS`, `OVR` and
 `STATUS`. The injured keeper reads `INJ · BACK 15/SEP/2026`, the suspended
 right-back `BAN · BACK 5/SEP/2026`, and every fit row keeps an empty cell.
 
-![Club squad, desktop](images/issue-352-club-squad-desktop.png)
+![Club squad, desktop](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-club-squad-desktop.png)
 
 The same table in the phone layout on the same window: the status column is
 readable and does not push the name out.
 
-![Club squad, phone](images/issue-352-club-squad-phone.png)
+![Club squad, phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-club-squad-phone.png)
 
 A player who is out: the summary's last cell reads `STATUS · INJ · BACK
 15/SEP/2026`.
 
-![Player page, injured](images/issue-352-player-injured-phone.png)
+![Player page, injured](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-player-injured-phone.png)
 
 A fit player on the same save: the summary stops at `SQUAD` — no `STATUS`, no
 `BACK`.
 
-![Player page, fit](images/issue-352-player-fit-desktop.png)
+![Player page, fit](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-player-fit-desktop.png)
 
 The two workstreams have their own pages:
-[evidence/issue-353](evidence/issue-353) (club squad table) and
-[evidence/issue-354](evidence/issue-354) (player page).
+[evidence/issue-353](issue-353) (club squad table) and
+[evidence/issue-354](issue-354) (player page).
 
 ### Logs
 

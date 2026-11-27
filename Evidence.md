@@ -19,9 +19,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #352 Club and player wiki absence status (container; covers #353, #354) | ready for review (merged #355) | [evidence/issue-352](evidence/issue-352) |
-| #353 Club wiki squad table — absence annotation + calendar return | ready for review (merged #355) | [evidence/issue-353](evidence/issue-353) |
-| #354 Player wiki page — absence status when out | ready for review (merged #355) | [evidence/issue-354](evidence/issue-354) |
+| #352 Club and player wiki absence status (container; covers #353, #354) | ready for review (merged #355) | [evidence/issue-352](issue-352) |
+| #353 Club wiki squad table — absence annotation + calendar return | ready for review (merged #355) | [evidence/issue-353](issue-353) |
+| #354 Player wiki page — absence status when out | ready for review (merged #355) | [evidence/issue-354](issue-354) |
 | #349 CI tier 2: gate failed on main | ready for review (merged #350) | [evidence/issue-349](evidence/issue-349) |
 | #337 High-DPI phones show blurry UI text (Galaxy A56) | ready for review (merged #348) | [evidence/issue-337](evidence/issue-337) |
 | #339 Hide HUD keeps on-pitch action (container; covers #340, #341, #342) | ready for review (merged #347) | [evidence/issue-339](evidence/issue-339) |

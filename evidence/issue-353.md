@@ -25,12 +25,12 @@ Desktop: `STATUS` is appended to the squad table only because two bodies are
 out. `S. Lammens` reads `INJ · BACK 15/SEP/2026`, `N. Mazraoui` reads
 `BAN · BACK 5/SEP/2026`, and every other row is empty.
 
-![Club squad, desktop](images/issue-352-club-squad-desktop.png)
+![Club squad, desktop](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-club-squad-desktop.png)
 
 Phone layout, same table: the column stays readable and the player names keep
 their room.
 
-![Club squad, phone](images/issue-352-club-squad-phone.png)
+![Club squad, phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-352-club-squad-phone.png)
 
 ### Logs
 
