@@ -66,6 +66,8 @@ gate 80%). `lint_arch` and `lint_docs_words` clean.
 
 ## Notes
 
+- Merged in `4dd01b8` (PR [#330](https://github.com/waigore/footballsim/pull/330));
+  the Injuries and Substitutions pages were pushed with the fix.
 - Both paths are covered: the AUTO sheet is the one that drew the contradiction;
   the watched one books only bodies in a duel and drops a row it cannot map to a
   player, which the third test pins.
