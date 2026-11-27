@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-04](dr-20261128-04) | The match report is written as the match happens | accepted | data-and-browsing |
 | [DR-20261128-03](dr-20261128-03) | The Stats, calendar, Interest and New League controls are thumb-sized too | accepted | presentation |
 | [DR-20261128-02](dr-20261128-02) | The phone's other controls are thumb-sized too | accepted | presentation |
 | [DR-20261128-01](dr-20261128-01) | The phone's Back key steps back; it never quits the game | accepted | presentation |

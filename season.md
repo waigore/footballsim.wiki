@@ -304,7 +304,11 @@ and the match engine field the same side all season.
 | Watch | The full [match engine](match), started from the same save |
 
 Both write the same ledger rows, so either way a fixture becomes a historical
-report. Watched matches keep the engine's own goals, cards and player lines.
+report. Watched matches keep the engine's own goals, cards and player lines,
+written as they happen: a goal or booking stays on the report when the man who
+made it is later replaced or sent off, and the live commentary's own trimming
+can never take a row with it, so the goal rows always total the stored score
+([DR-20261128-04](dr-20261128-04)).
 
 ## Synthetic reports (auto path)
 
