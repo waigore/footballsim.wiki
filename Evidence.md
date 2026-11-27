@@ -19,6 +19,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #344 Strip comments, CI ban, and document no-comment policy | in progress | [evidence/issue-344](evidence/issue-344) |
+| #343 Ban source comments in scripts and tests (container) | in progress | [evidence/issue-343](evidence/issue-343) |
 | #333 Raise tier-2 coverage gate to 90% + sticky todo | ready for review (merged #335) | [evidence/issue-333](evidence/issue-333) |
 | #334 Bring tier-2 overall coverage to 90% | ready for review (prove ≥90%; no code delta needed) | [evidence/issue-334](evidence/issue-334) |
 | #332 Tier-2 coverage 90% + sticky todo (container) | in progress | [evidence/issue-332](evidence/issue-332) |
