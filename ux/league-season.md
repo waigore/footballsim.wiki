@@ -305,3 +305,6 @@ See [DR-20261126-18](dr-20261126-18).
 - A date's weekday bubble answers a hover with a mouse and a held press on a
   touch screen, so a phone reaches the same information ([ux](ux) date display).
 - Nothing on the critical path needs hover.
+- On a phone the system Back key takes the `BACK` door's step — one page inside the
+  season, a dialog answered first, and nothing at the season root — and never ends
+  the session ([UX](ux#the-phones-back-key), [DR-20261128-01](dr-20261128-01)).

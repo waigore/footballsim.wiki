@@ -34,7 +34,7 @@ _(none yet — add `ux/flows/<name>` and link here)_
 | Flow | Page | Screens |
 |------|------|---------|
 | Cold start → match | this page | menu → Start Sim → fixture picker → KICK OFF → match |
-| Back out | this page | match → `M`/`MENU` → menu; `Esc` → quit confirm |
+| Back out | this page | match → `M`/`MENU` → menu; `Esc` → quit confirm; the phone's Back key takes the same steps, one per press |
 | Prefs: music level, match HUD, match view | [ux/settings](ux/settings) | menu → settings → back |
 | Browse the encyclopedia | this page | picker or match → league / club / player → back stack |
 | Play a league season | [ux/league-season](ux/league-season) | menu → New League → wizard → hub → Continue/report → podium |
@@ -121,6 +121,30 @@ exactly as it was left, and the season it was showing stays in memory.
 This holds for every surface that can raise the quit confirm — the menu, the
 broadcast, a season sheet — so the way out of the game is never behind
 something else. No sheet may take the dialog's click or its `Esc`.
+
+## The phone's back key
+
+The system Back key — the button or the back swipe — is the phone's own **Back
+door**, not an exit from the game: it takes exactly the step the sheet's `BACK`
+door takes, one press per step, and it never closes the process on a player who did
+not ask to leave ([DR-20261128-01](dr-20261128-01)).
+
+- **On a sheet** — the fixture picker, the pre-match briefing, the encyclopedia,
+  the league season, settings — back closes what is in front: the hold card or the
+  delete confirm first, then one page, then the sheet. It arrives as the same
+  `Esc` / `Backspace` step the `BACK` door answers, so the phone can never reach a
+  step the sheet has no door for.
+- **In a match** it is the match's own step out: the menu opens, the match pauses
+  and `RESUME MATCH` waits. It does not ask to quit — `Esc` does that on a desktop
+  keyboard, and the menu's own back asks it next.
+- **On the main menu** it raises the `QUIT FOOTBALL SIM?` confirm the `QUIT` door
+  raises; cancelling leaves the menu where it was.
+- **In a goal clip** it skips the clip, exactly as `S` does, and lands back on the
+  report or the broadcast the clip started from.
+- **One press is one step.** A second delivery inside 300 ms is swallowed, so the
+  platform's press-then-swipe can never close a sheet and then quit.
+- The engine's `Quit On Go Back` is off (`application/config/quit_on_go_back`), so
+  the OS hands the press to the game instead of ending the process.
 
 ## Date display
 

@@ -30,7 +30,9 @@
 
 The confirm key always presses the gold door, so the key the footer advertises
 is the key that continues what the player was doing; no door is pointer-only
-([DR-20261126-19](dr-20261126-19)).
+([DR-20261126-19](dr-20261126-19)). On a phone the system Back key raises the same
+`QUIT FOOTBALL SIM?` confirm the `QUIT` door raises
+([UX](ux#the-phones-back-key), [DR-20261128-01](dr-20261128-01)).
 
 ## States
 
