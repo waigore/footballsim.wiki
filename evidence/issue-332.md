@@ -1,7 +1,8 @@
 # Evidence — issue #332
 
 - Issue: https://github.com/waigore/footballsim/issues/332
-- PRs: https://github.com/waigore/footballsim/pull/335 (sub #333); #334 pending
+- Sub-issues: #333 (resolved), #334 (resolved)
+- PRs: https://github.com/waigore/footballsim/pull/335 (merged; gate + sticky todo)
 - Platform(s) exercised: CI / docs / tests
 
 ## Expected
@@ -13,8 +14,9 @@
 
 ## Proof
 
-See [evidence/issue-333](issue-333) and [evidence/issue-334](issue-334).
+- Gate + sticky labels: [evidence/issue-333](issue-333) via merged #335
+- Coverage ≥90%: [evidence/issue-334](issue-334) — local 90.4% and CI run 45942769864 green under `--min 90`
 
 ## Notes
 
-Container — mark ready for review only after #333 and #334 are resolved.
+Container acceptance met after both sub-issues resolved.

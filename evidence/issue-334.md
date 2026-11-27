@@ -3,8 +3,8 @@
 - Issue: https://github.com/waigore/footballsim/issues/334
 - PRs: none required (coverage already ≥90% on trunk after #335)
 - Companion gate: https://github.com/waigore/footballsim/pull/335 (merged)
-- Platform(s) exercised: local full suite + CI tier-2 dispatch
-- Tier-2 dispatch: https://github.com/waigore/footballsim/actions/runs/45942769864
+- Platform(s) exercised: local full suite + CI tier-2 on main
+- Tier-2 prove: https://github.com/waigore/footballsim/actions/runs/45942769864 (success)
 
 ## Expected
 
@@ -26,10 +26,10 @@ gd-tools coverage show --min 90 → exit 0
 
 Excludes unchanged (`pitch_view.gd`, `league_marks.gd`, `team_select_paint.gd` still skipped; `tools/` still out of scope via `gd-tools.toml`).
 
-### Prior CI trunk
+### CI tier-2 on main
 
-Run 45873192705 reported 90.3% under the old `--min 80` gate.
+Workflow dispatch run 45942769864: `tests-full` success under `gd-tools coverage show --min 90`; census and ux-vlm-catalogue success; sticky job skipped.
 
 ### Notes
 
-No new padding tests — measured coverage already clears 90% with meaningful existing cases. Fresh tier-2 dispatch confirms the live `--min 90` gate on main.
+No new padding tests — measured coverage already clears 90% with meaningful existing cases.
