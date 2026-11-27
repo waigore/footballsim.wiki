@@ -1,7 +1,7 @@
 # Evidence — issue #357
 
 - Issue: https://github.com/waigore/footballsim/issues/357
-- PRs: linked from the issue
+- PRs: [#365](https://github.com/waigore/footballsim/pull/365)
 - Platform(s) exercised: macOS arm64 desktop at 1600x900 (non-compact HUD);
   phone layout covered by the existing compact-HUD tests.
 

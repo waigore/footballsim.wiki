@@ -19,7 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #357 Fixture card's Change Teams control had no label on desktop | in progress | [evidence/issue-357](evidence/issue-357) |
+| #357 Fixture card's Change Teams control had no label on desktop | ready for review (merged #365) | [evidence/issue-357](evidence/issue-357) |
 | #352 Club and player wiki absence status (container; covers #353, #354) | ready for review (merged #355) | [evidence/issue-352](issue-352) |
 | #353 Club wiki squad table — absence annotation + calendar return | ready for review (merged #355) | [evidence/issue-353](issue-353) |
 | #354 Player wiki page — absence status when out | ready for review (merged #355) | [evidence/issue-354](issue-354) |
