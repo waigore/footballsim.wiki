@@ -283,10 +283,13 @@ See [DR-20261126-18](dr-20261126-18).
 - Every door, chip and row is a tap target of at least 24 design units; the
   overlay scales so a phone tap is about 44 real units. On a touch build the
   hub's fixture rows, their `AUTO`/`WATCH` doors and `SUGGEST WATCHES`, the
-  table's club rows and column headers, the panel's `NAV` door and every sheet's
-  `BACK` / header primary are laid at **44** design units or more; a desktop
-  keeps its dense pitch ([DR-20261126-05](dr-20261126-05),
-  [DR-20261128-02](dr-20261128-02), [UX](ux#tap-targets)).
+  table's club rows and column headers, the panel's `NAV` door, every sheet's
+  `BACK` / header primary, the Stats chips and month stepper, the calendar's day
+  cells and month doors, the Teams of Interest rows and their `REMOVE`, and the
+  New League toggles are laid at **44** design units or more; a desktop keeps its
+  dense pitch ([DR-20261126-05](dr-20261126-05),
+  [DR-20261128-02](dr-20261128-02), [DR-20261128-03](dr-20261128-03),
+  [UX](ux#tap-targets)).
 - The hub drops the table column on a short viewport, so the fixture list gets
   the width; the panel's tab stays on screen.
 - A result block splits its row into two equal event columns at every width,

@@ -130,6 +130,10 @@ thumb's room.
 | Pre-match briefing | `BACK`, `KICK OFF` / `CONTINUE` | 32 | 44 |
 | Encyclopedia | `‹ BACK`, `✕` | 30 / 34 | 44 |
 | Load league | a save row, its `✕` delete | 40 / 32 | 48 / 44 |
+| Stats | league chip, `GOALS` / `ASSISTS`, month `<` / `>` | 30, 28 | 44 |
+| Calendar | a day cell (height), `<` / `>` month doors | 30 / 34, 24 | 44, 44 |
+| Teams of Interest | a result or shortlist row, its `REMOVE` | 34, 26 | 48, 44 |
+| New League | a league, fixtures or advance toggle | 40 | 44 |
 
 - Raising a row **re-centres its ink**; it never grows the type. A caption keeps
   its size and its lane, and the row's own band carries the extra air.
@@ -141,13 +145,14 @@ thumb's room.
 - The hub's `SUGGEST WATCHES` takes its own band under the hint line on touch, so
   a raised door never covers the first fixture.
 - Room is made by **showing fewer rows and scrolling**, never by shrinking a
-  reading or clipping a column.
+  reading or clipping a column. A row with no width to spare **wraps**: the Stats
+  stat chips drop under the month stepper. A box whose width belongs to a grid —
+  a calendar day — carries the floor in its **height**.
 - Below **340 design units** of height a touch window keeps the dense picker
   pose; it cannot hold the phone one.
-- Still on the older pitch, and the next slice: the Stats league/stat chips and
-  month stepper, the calendar's day cells and `<` / `>` month doors, the Teams of
-  Interest rows and the New League toggles. They are reachable today; none of
-  them changes what the sim plays when missed.
+- Every non-match control is now at the floor on a touch pose; the list
+  [DR-20261128-02](dr-20261128-02) left open closed in
+  [DR-20261128-03](dr-20261128-03).
 
 ## Modals
 
