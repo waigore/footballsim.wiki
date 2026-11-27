@@ -77,6 +77,8 @@ pass.
 
 ## Notes
 
+- Merged in `c58771a` (PR [#329](https://github.com/waigore/footballsim/pull/329));
+  the UX — League season and UX sheet chrome pages were pushed with it.
 - `LeagueSeasonDoors.leave_results` is the Results door: it pops the reading's
   own page (Today's Fixtures, or Stats when that list opened the roundup) and
   refreshes. It never calls `season.advance()`, so it cannot settle a day.
