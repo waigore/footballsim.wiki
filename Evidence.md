@@ -29,6 +29,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #311 A held league full-time card keeps a gold PLAY AGAIN door | ready for review | [evidence/issue-311](evidence/issue-311) |
 | #323 Today's Fixtures hub title, short caption, always league headings, and default save name | ready for review (merged #325) | [evidence/issue-323](evidence/issue-323) |
 | #308 The league table's place number sits on its zone band | ready for review | [evidence/issue-308](evidence/issue-308) |
+| #309 A real-fixture plan row starts its clubs at the row's inset | in progress | [evidence/issue-309](evidence/issue-309) |
 | #284 Today's Fixtures lost CONTINUE (pinned-door paint under the clip) | ready for review | [evidence/issue-284](evidence/issue-284) |
 | #276 | ready for review (merged #291) | [evidence/issue-276](evidence/issue-276) |
 | #277 | ready for review (merged #285) | [evidence/issue-277](evidence/issue-277) |

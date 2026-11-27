@@ -97,6 +97,12 @@ The hub names its page, not the save ([DR-20261127-03](dr-20261127-03)).
   mixed one, so the list always says what is being simulated and which round of
   it. The gameweek lives on that heading, which is why the caption no longer
   lists it.
+- A pending row starts its clubs at the row's own inset when the season has no
+  kick-off time to print (a real-fixture save stores none), and after the time
+  itself when it has one — never a fixed empty slot. The result block that
+  replaces the row at full time puts its names on that same column, so the day
+  does not jump sideways at the whistle ([issue
+  #309](https://github.com/waigore/footballsim/issues/309)).
 
 ## Table readings
 
