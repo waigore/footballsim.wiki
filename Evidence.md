@@ -25,6 +25,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #334 Bring tier-2 overall coverage to 90% | ready for review (CI tier-2 green under --min 90) | [evidence/issue-334](evidence/issue-334) |
 | #332 Tier-2 coverage 90% + sticky todo (container) | ready for review (#333+#334 resolved) | [evidence/issue-332](evidence/issue-332) |
 | #310 Desktop league chrome still says TAP in the System sheet and the club popup | ready for review | [evidence/issue-310](evidence/issue-310) |
+| #320 Match report club names overlap the first event rows | ready for review | [evidence/issue-320](evidence/issue-320) |
 | #312 The Stats sheet blames the filters on an unplayed season | ready for review | [evidence/issue-312](evidence/issue-312) |
 | #321 Injured players still get yellow cards later in the match report | ready for review (merged #330) | [evidence/issue-321](evidence/issue-321) |
 | #326 Results Continue returns to Today's Fixtures; only the hub advances the day | ready for review | [evidence/issue-326](evidence/issue-326) |
