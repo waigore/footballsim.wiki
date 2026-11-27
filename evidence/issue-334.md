@@ -1,8 +1,9 @@
 # Evidence — issue #334
 
 - Issue: https://github.com/waigore/footballsim/issues/334
-- PRs: (pending)
-- Platform(s) exercised: CI / tests
+- PRs: none required (coverage already ≥90% on trunk after #335)
+- Companion gate: https://github.com/waigore/footballsim/pull/335 (merged)
+- Platform(s) exercised: local full suite + CI tier-2 dispatch
 
 ## Expected
 
@@ -12,16 +13,16 @@
 
 ## Proof
 
-### Logs
+### Local full suite (main @ 54ee57b, after #335)
 
-Prior trunk tier-2 (run 45873192705) already reported:
 
-```text
-90.3% line coverage (threshold: 80%)
-```
 
-Full prove under `--min 90` will be attached when the companion gate PR lands / a follow-up prove completes.
+Excludes unchanged (, ,  still skipped;  still out of scope).
 
-## Notes
+### Prior CI trunk
 
-In progress — waiting on gate PR #335 and a local/CI `--min 90` prove.
+Run 45873192705 reported 90.3% under the old  gate.
+
+### Notes
+
+No new padding tests — measured coverage already clears 90% with meaningful existing cases. A fresh tier-2 run was dispatched to confirm the live  gate on main.
