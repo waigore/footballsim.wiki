@@ -19,7 +19,7 @@ Engine APIs used by AI: `pass_ball`, `shoot_ball`, `clear_ball`, headers via aer
 | Action | Notes |
 |--------|-------|
 | Pass | Ground / lofted / through / cross; aim noise from PAS, distance, pressure, home factor |
-| Shot | Aim σ from SHO/dist/pressure; optional keeper “smother” redirects on-target non-penalties |
+| Shot | Aim σ from SHO/dist/pressure; one xG per shot, split into a clean finish, a live on-target shot the keeper must save, or a miss ([DR-20261127-08](dr-20261127-08)) |
 | Clear | Lofted away under pressure / deep |
 | Header | Contested when ball height invites aerial |
 
@@ -58,11 +58,40 @@ The goal mouth is a plane, and the frame around it is real geometry
 | Within `0.17 m` of a post, or the same band over the bar | **Woodwork**: credited to the shooting side, ball rebounds into play, no restart |
 | Anything else over the line | Corner or goal kick, by last touch |
 
-A chance the finishing roll priced as a goal is never denied by the frame. The
-chances the roll prices out are struck either at the keeper or — about one in
-five — at the frame: no swerve, 7 cm outside a post or just over the bar, with
-the keeper as the backstop. The crossing point is read back from the tick that
-carried the ball past the plane, so a post is where the shot actually went.
+## xG and on target
+
+**A team's xG is the goals its chances are worth.** Each shot carries exactly
+one xG value — the probability that chance becomes a goal (`expected_goals`,
+or the penalty conversion for a penalty) — and exactly one shot and one xG
+entry are recorded per chance, headers included
+([DR-20261127-08](dr-20261127-08)). A chance's expected goals are then its xG,
+which is what the tier-2 census hard-gates.
+
+The priced chance is split so the keeper is never a rubber stamp
+(`_shot_split`, `line_save_chance`):
+
+| Roll | Share of the chance | What the ball does |
+|------|--------------------|--------------------|
+| Clean finish | `xG − residual · (1 − save)` | Aimed inside a post; a **planned goal**, never denied by the frame or a save |
+| Live shot | `residual`, from `on_target = min(0.26 + xG, xG / (1 − save), 0.92)` | Aimed inside a post with no flag: the **goal line** rolls the keeper's own save chance; beat him and the shot is a goal |
+| Miss | the rest | Wide of the post, or (`WOODWORK_P`, about one in five of these) 7 cm off a post or just over the bar |
+
+Nothing is steered at the keeper and no save is forced: `save` is the keeper's
+line-save chance (dive reach, handling, shot speed and how far he is from the
+crossing point), the same number the goal line rolls. Solving the split from
+that save keeps `clean + live · (1 − save) = xG`, so mean goals equal mean
+displayed xG while a keeper caught out of position can still be beaten.
+
+| Reading | Meaning |
+|---------|---------|
+| **Shot xG** | the probability that chance becomes a goal |
+| **Team xG** | the sum of its chances' xG — its expected goals |
+| **On target** | a shot heading for the mouth between the posts and under the bar, so it can still be saved **or** scored; a shot that strikes the frame is not on target |
+| **Saves** | shots the keeper kept out at the line or in flight — never a scripted outcome |
+
+This is not Poisson λ. λ is the scoreline model's expected goals for a fixture
+([Poisson outcome model](poisson-model)); team xG is what the physics match
+itself created and priced.
 
 ## Interceptions and momentum
 

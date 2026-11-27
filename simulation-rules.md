@@ -7,7 +7,7 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Domain | Page | Status |
 |--------|------|--------|
 | Match lifecycle | [Match](match) | playable — code-faithful ([DR-20261122-02](dr-20261122-02)) |
-| Open play | [Open play](open-play) | playable |
+| Open play | [Open play](open-play) | playable — chance xG, on target and residual threat defined there ([DR-20261127-08](dr-20261127-08)) |
 | Restarts | [Restarts](restarts) | playable |
 | Live tactics | [Live tactics](tactics) | playable ([DR-20261122-05](dr-20261122-05)) |
 | Substitutions | [Substitutions](substitutions) | playable |

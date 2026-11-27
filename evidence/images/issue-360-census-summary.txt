@@ -1,0 +1,3 @@
+CENSUS mci_ips n=32  goals 3.09-0.41 (λ 2.46-0.63)  var 3.18-0.25 (band 64%/76%, gap 29%/60%)  xG 2.77-0.53 (gap 12%/24%, band 27%/42%)  slowest 100384 ms
+CENSUS mci_mci n=32  goals 1.09-1.22 (λ 1.29-1.11)  var 0.93-1.21 (band 68%/70%, gap 28%/9%)  xG 1.20-1.13 (gap 9%/8%, band 36%/40%)  slowest 101461 ms
+CENSUS-POOLED n=128  goals 1.45  xG 1.41  gap 3.2% (band 22.2%)  high-xG blanks 3% of 33

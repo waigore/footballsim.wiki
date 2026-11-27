@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261127-08](dr-20261127-08) | A chance's xG is its goal probability, and the keeper is a fair dice | accepted (supersedes the "struck at the keeper" clause of DR-20261125-01) | match-outcomes |
 | [DR-20261127-07](dr-20261127-07) | A live highlight plays the ring back; it does not re-sim | accepted | presentation |
 | [DR-20261127-06](dr-20261127-06) | The encyclopedia reads the season's absentees, with the day they are back | accepted | data-and-browsing |
 | [DR-20261127-05](dr-20261127-05) | Type is rasterized at the density it is drawn at | accepted | presentation |

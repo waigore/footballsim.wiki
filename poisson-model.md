@@ -136,14 +136,24 @@ retuning the engine toward it is expected work, never the reverse.
 - Dispersion: `|S² − λ| / λ ≤ 0.10 + 1.96 · sd(S²) / λ` — the **10% target** plus the two-sided
   95% sampling allowance at this n (≈±63–77% at n = 32).
 - Sim cost: every full match ≤ **120 s** (40–80 s measured on the CI runners).
-- Means and xG are logged, deliberately not gated.
+- Means: `|mean goals − mean xG| / mean xG ≤ 0.10 + 1.96 · sd(goals − xG) / √n / mean xG`, per
+  side and pooled ([DR-20261127-08](dr-20261127-08)) — again the **10% target** plus the 95%
+  allowance (≈±30% per side, ≈±22% pooled at n = 32). Pooled also gates the share of sides with
+  `xG ≥ 2` that were blanked (25% ceiling; the Poisson-implied rate is ~8%).
 
 **Why a band and not a 10% line.** The sample variance of 32 Poisson draws has a relative
 standard deviation of 27–29%, so a literal 10% assert fails a correctly calibrated engine about
 99% of runs — and could only be turned green by tuning to the fixed seeds. The grid therefore
 asks the question its n can answer: has dispersion drifted further than sampling explains? The
 10% figure stays the calibration target, measured by big-n censuses (`tests/check_poisson_agreement.gd`,
-or dispatch `census.yml` with `n = 96`; the dispatch is a manual census, not the gate).
+or dispatch `census.yml` with `n = 96`; the dispatch is a manual census, not the gate). The means
+band carries the same allowance for the same reason: 32 matches resolve ~30% on a 2.8-goal cell.
+
+**λ is not xG.** λ is this model's expected goals *for a fixture* — two numbers from the squad
+ratings, before a ball is kicked. A team's **xG** is what the physics match itself created and
+priced (one xG per chance, [Open play](open-play)); the census compares the goals the engine
+scored with the xG the engine displayed, so a shot mix that drifts from λ's assumption gets
+caught even while the scoreline stays inside the dispersion band.
 
 **Current state, 26 Nov 2026 — after the keeper dive and the openness retune**
 ([DR-20261126-07](dr-20261126-07), [DR-20261126-08](dr-20261126-08)).
