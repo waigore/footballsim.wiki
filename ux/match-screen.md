@@ -83,6 +83,12 @@ The broadcast has three views and one preference
 | **Goals only** | 24× fast-forward | a scored goal — a converted penalty and an own goal included; shots, corners, cards and a missed penalty stay in the sim |
 | **Full Match** | the player's speed (1×, 2×, 4×, 8×) | nothing: the match plays through |
 
+- **A replay is a playback, not a second try.** A live rewind plays the frames
+  the match actually produced back, then resumes from the real moment the
+  chance happened ([DR-20261127-07](dr-20261127-07)). The engine stands still
+  for the clip, so the chance is shown once: a shot that was saved is shown
+  being saved, and a goal stays on the board.
+
 - **Cycle.** Highlights → Goals only → Full Match → Highlights, from the bar's
   mode door or `H`. The door prints the view it is on; the gold rule under it
   marks Highlights, the view a cold start opens in.

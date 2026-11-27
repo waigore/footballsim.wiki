@@ -69,7 +69,7 @@ Default `home_advantage = 0.05`. Home factor `1+ha`; away `1-0.5*ha` on pass/sho
 
 ## Determinism
 
-Same seed + same clubs + identical `tick` / `begin_second_half` / `resume_after_break` sequence → same match. Manager decisions draw only from the match RNG, so the same seed reproduces the same tactics changes and changes from the bench; extra-time goals and every shootout kick do too. Snapshots store `rng.state`, both boards, the manager counters and the decider state (`to_dict` / `from_dict`) for highlight rewind. Live commentary variants are deterministic (no RNG) so the HUD does not perturb the sim.
+Same seed + same clubs + identical `tick` / `begin_second_half` / `resume_after_break` sequence → same match. Manager decisions draw only from the match RNG, so the same seed reproduces the same tactics changes and changes from the bench; extra-time goals and every shootout kick do too. Snapshots store `rng.state`, both boards, the manager counters and the decider state (`to_dict` / `from_dict`), and the broadcast's snapshot ring uses them to cut a goal's report clip; a live rewind does not restore one and carry on — it plays the recorded frames back and then returns to the real match state ([DR-20261127-07](dr-20261127-07)). Live commentary variants are deterministic (no RNG) so the HUD does not perturb the sim.
 
 ## Managers
 
