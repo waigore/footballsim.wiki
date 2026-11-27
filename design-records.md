@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-05](dr-20261128-05) | SKIP runs the match on to the next whistle | accepted | presentation |
 | [DR-20261128-04](dr-20261128-04) | The match report is written as the match happens | accepted | data-and-browsing |
 | [DR-20261128-03](dr-20261128-03) | The Stats, calendar, Interest and New League controls are thumb-sized too | accepted | presentation |
 | [DR-20261128-02](dr-20261128-02) | The phone's other controls are thumb-sized too | accepted | presentation |
@@ -43,7 +44,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 | [DR-20261126-02](dr-20261126-02) | The finishing multiplier is refitted to the PL-envelope λ | accepted | match-outcomes |
 | [DR-20261126-01](dr-20261126-01) | The encyclopedia's hubs are per competition | accepted | data-and-browsing |
 | [DR-20261125-21](dr-20261125-21) | The load list keeps every save, and deleting asks first | accepted | god-mode-season |
-| [DR-20261125-20](dr-20261125-20) | Goals only: the third match view | accepted | presentation |
+| [DR-20261125-20](dr-20261125-20) | Goals only: the third match view | accepted (the `SKIP` clause superseded by DR-20261128-05) | presentation |
 | [DR-20261125-19](dr-20261125-19) | Poisson λ is fitted to the last-10 PL scoring envelope | accepted | match-outcomes |
 | [DR-20261125-18](dr-20261125-18) | BACK is the season's own page history | accepted | god-mode-season |
 | [DR-20261125-17](dr-20261125-17) | A fixture reads as two teams, not a run | accepted | presentation |

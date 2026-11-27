@@ -97,9 +97,17 @@ The broadcast has three views and one preference
   is a player preference, not season state; the launcher's `--clear-cache`
   returns it to Highlights.
 - **Same fast-forward budget.** Goals only sims at the Highlights rate — nothing
-  new is simulated, only the moments that rewind change — and `SKIP` advances ten
-  seconds or ends the live replay in both replay views. Inside a stored report
+  new is simulated, only the moments that rewind change. Inside a stored report
   clip, `SKIP` still ends the clip and hands the report back.
+- **`SKIP` runs to the next whistle.** A press arms a skip: the engine runs on
+  inside one frame budget per frame until play stops at the match's own
+  landmark — the half-time whistle, the extra-time break or full time. While it
+  runs the door reads `STOP` and stays lit, and the status line reads
+  `SKIPPING · TO HALF TIME` / `TO FULL TIME`. A second press, or `PAUSE`, stops
+  it, and pressing `SKIP` while paused resumes the match and skips. Chances
+  crossed by a skip play no live rewind but still cut their report clips, so a
+  skip is never interrupted by its own highlights
+  ([DR-20261128-05](dr-20261128-05)).
 - **Report clips are mode-agnostic.** A watched season fixture stores one clip
   per goal whichever view the player is watching in; the capture runs before the
   director decides whether to replay.
