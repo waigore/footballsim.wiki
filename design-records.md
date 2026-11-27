@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-09](dr-20261128-09) | The calendar names the pair its day counters count | accepted | presentation |
 | [DR-20261128-08](dr-20261128-08) | A short New League sheet pins CREATE SEASON in a door bar | accepted | presentation |
 | [DR-20261128-07](dr-20261128-07) | A phone's drawer door hangs in the header, never over a row | accepted | presentation |
 | [DR-20261128-06](dr-20261128-06) | A phone's encyclopedia spends its band on the reading, not on chrome | accepted | presentation |

@@ -21,6 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #382 Calendar day counters need a legend | ready for review | [evidence/issue-382](evidence/issue-382) |
 | #371 A phone's drawer door covered rows and stole their press | ready for review | [evidence/issue-371](evidence/issue-371) |
 | #364 Live Highlights / Goals only re-sim instead of playing back the chance | ready for review (merged #366) | [evidence/issue-364](evidence/issue-364) |
 | #360 Match xG as goal expectation + residual OT threat (container; covers #361, #362, #363) | ready for review (#367) | [evidence/issue-360](evidence/issue-360) |
