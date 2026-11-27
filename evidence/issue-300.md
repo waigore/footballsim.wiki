@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/300
 - Change: [DR-20261126-22](dr-20261126-22) — the `crossing` lever now sets a
   side's preference for the cross, as `Live tactics` already promised
-- PR: _(filled in when the PR opens)_
+- PR: [feat(sim): the crossing lever chooses the cross, not only its error (#301)](https://github.com/waigore/footballsim/pull/301) — merged 2026-11-26
 - Platform exercised: macOS desktop, headless Godot 4.7.2. No render, no UI.
 
 ## Expected
@@ -66,6 +66,14 @@ CROSSING 1.0  crosses=23  passes=21420  per100passes=0.11
 Twice the crossings at the high end, on the same seeds and the same pass volume.
 The direction matches the staged sweep, which is the measurement with the
 resolution to see it.
+
+Re-run on `main` after the merge (375 cells, low vs high lever):
+
+```
+CELLS 375  cross@low=0  cross@high=91  CHOICE DIFFERS=91
+```
+
+`tests/test_match_ai_choices.gd` — 11/11 pass on the merged build.
 
 ### Nothing else moved
 
