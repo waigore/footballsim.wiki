@@ -187,6 +187,13 @@ calendar and the clock choices.
   whichever leagues are picked; `CREATE SEASON` starts it.
 - A phone scrolls the sheet: the country groups and every toggle stay reachable,
   and the buttons keep their sized targets.
+- A sheet too short to show the whole form **pins `CREATE SEASON` in a bar at
+  its foot** and scrolls the leagues, fixtures and advance rows between the
+  header and that bar, so the door that finishes the form is on screen from the
+  first frame. While rows remain below the fold the list paints a `MORE BELOW`
+  fade and rule; it goes once the last row is reached. A sheet that shows the
+  whole form keeps the door in the flow and draws no bar — a desktop window is
+  unchanged ([DR-20261128-08](dr-20261128-08)).
 
 See [DR-20261126-18](dr-20261126-18).
 
