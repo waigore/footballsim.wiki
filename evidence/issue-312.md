@@ -13,6 +13,11 @@ filters, and an empty `LEADERS` section does not print a bare heading.
 
 ### Screenshots
 
+The hub surface the UX catalogue grades, with its `CONTINUE` door, on the new
+season's first day.
+
+![Hub, first day, 1600x900](images/issue-312-hub-1600.png)
+
 A brand-new season, drawer → STATS, 1600x900: `PLAYED MATCHDAYS` says
 `No matchday has been played yet.` and the sheet ends there — no dangling
 `LEADERS · GOALS` heading.
