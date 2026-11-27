@@ -1,7 +1,7 @@
 # Evidence — issue #337
 
 - Issue: https://github.com/waigore/footballsim/issues/337
-- PRs: (link the fix PR here once opened)
+- PRs: [#348](https://github.com/waigore/footballsim/pull/348) (merged)
 - Platform(s) exercised: Linux xvfb, Godot 4.7.2, the real `scenes/main.tscn`
   at a phone window (2400x1080, overlay scale 2.19), a desktop window
   (1600x900, 1.0) and a tall desktop window (2560x1440, 1.0); headless suites
@@ -61,6 +61,20 @@ seam on a desktop window:
 
 ![Tall desktop menu after](images/issue-337-tall-menu-fixed.png)
 
+The eleven UX VLM catalogue screens at 1600x900 with the fix active, so the PR
+gate grades the whole catalogue rather than one surface (all PASS the `overflow`,
+`cta`, `contrast`, `clipping` and `spacing` rubrics):
+
+![Main menu](images/ux337-main-menu-1600.png)
+
+![League table](images/ux337-league-table-1600.png)
+
+![Match HUD](images/ux337-match-hud-1600.png)
+
+The rest are under `images/ux337-*-1600.png` — `settings`, `quit-confirm`,
+`fixture-picker`, `pre-match`, `match-hud-hidden`, `league-hub`,
+`league-calendar`, `encyclopedia`.
+
 ### Measurements
 
 `xvfb-run -a --server-args="-screen 0 2560x1440x24" godot --path . --resolution 1600x900 --script res://tools/issue337_shots.gd`
@@ -117,6 +131,8 @@ gd-tools coverage diff --patch --base origin/main       88% (80% required) PASS
 python tools/lint_arch.py                               arch-lint OK
 python tools/lint_docs_words.py                         all 12 docs <= 500 words
 python tools/select_impacted_tests.py --check-complete   impact map complete (265 paths)
+python tools/ux_vlm/pr_gate.py (real grading, 11 screens)  All screens passed
+python tools/ux_vlm/test_catalogue.py                      test_catalogue: OK
 ```
 
 The mystery is pinned, not just fixed: `test_the_density_does_not_move_glyph_metrics`
