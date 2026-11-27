@@ -1,7 +1,7 @@
 # Evidence — issue #323
 
 - Issue: https://github.com/waigore/footballsim/issues/323
-- PRs: (fix PR opens with this evidence; link added on merge)
+- PRs: https://github.com/waigore/footballsim/pull/325 (merged)
 - Platform(s) exercised: Linux desktop, 1600x900 design space; the same poses at a
   handset's 411 design-unit height
 - Record: [DR-20261127-03](dr-20261127-03)
