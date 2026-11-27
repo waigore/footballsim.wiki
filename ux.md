@@ -76,6 +76,11 @@ full-time summary, encyclopedia and fixture picker.
   ([DR-20261125-05](dr-20261125-05)).
 - They grow with the window. A larger window enlarges them; a window with fewer
   density points than the reference never shrinks them below the reading base.
+- **Chrome never crowds out the reading.** A non-match header is measured from
+  the doors and the band it draws, not fixed to a desktop number, so on a phone
+  the body starts where the chrome ends: a strip of territory doors belongs
+  in that band rather than at the top of the scroll
+  ([DR-20261128-06](dr-20261128-06)).
 - They are drawn at device pixels. Every surface here, and the broadcast HUD
   with it, is laid out in the design space and then scaled up by the window
   stretch and a layer transform; glyph atlases follow the scale of the surface

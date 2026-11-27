@@ -12,9 +12,9 @@
 | Region | Contents |
 |--------|----------|
 | Top bar | `‹ BACK`, `✕`, snapshot label |
-| Header | `PREMIER LEAGUE · 2026-27`, club count and snapshot date |
+| Header | `PREMIER LEAGUE · 2026-27`, club count and snapshot date. On a phone the title shares the door row and the competition index becomes the header's own strip, so the body keeps the table ([DR-20261128-06](dr-20261128-06)) |
 | Crumb trail | Earlier pages; each crumb is a tap target, and a league crumb names its competition |
-| Competition index | A chip per competition the database carries, above the table: the league being read is the gold badge (no press), every other one opens its own hub ([DR-20261126-01](dr-20261126-01)) |
+| Competition index | A chip per competition the database carries: the league being read is the gold badge (no press), every other one opens its own hub ([DR-20261126-01](dr-20261126-01)). On desktop it is the first block of the body |
 | Body (scrolls) | League table (every club of this competition), top scorers, club index, latest results, in-sim scorers when matches exist |
 | Season readings | While a save is open the table, the results (`LATEST RESULTS · SEASON`) and the in-sim scorer chart are the season's own; the real-world top scorers keep `· SNAPSHOT` |
 | Footer | Input hint left, snapshot date right; scrollbar at the body's right edge |
@@ -35,10 +35,16 @@
 | No in-sim matches | The in-sim section is absent (not an empty table) |
 | No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` instead of an empty table |
 | Scrollable | Thin scrollbar appears only when content exceeds the body |
+| Narrow strip | When the competition names will not fit one row of a phone's band, the chips fall back to their short names (`2.BL`, `CHAMP`, `NL`) rather than ellipsizing; the strip never takes more than two rows |
 
 ## Platform notes
 
 - The sheet draws in design space (main.gd scales it), so `24` is a real tap
   margin on a phone; the body is a 1160-unit document column on desktop.
-- On a phone the header shrinks to 136 units and the table keeps the top of the
-  screen; the same rows scroll.
+- On a phone the header is measured from what it draws — the doors, the crumb
+  band (or the title), then the competition strip — so it lands about 84 units
+  and the table keeps the top of the screen: five club rows at 411 dp, four at
+  640 × 360, seven on a 914 × 514 window. The competition index moves into that
+  band; the same rows scroll ([DR-20261128-06](dr-20261128-06)).
+- A desktop header stays a fixed 168 units with the 34-unit title and the chips
+  opening the body.
