@@ -12,7 +12,7 @@
 | Region | Contents |
 |--------|----------|
 | Competition chip | The competition the club plays in, at the top of the page; tap to walk to its hub ([DR-20261126-01](dr-20261126-01)) |
-| Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager; while a league season is open, a `FOLLOW` door (`FOLLOWING`, gold, on the shortlist) beside `‹ BACK`. The door is absent with no save loaded |
+| Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager; a manager chip under the competition chip opens his page ([DR-20261127-09](dr-20261127-09)); while a league season is open, a `FOLLOW` door (`FOLLOWING`, gold, on the shortlist) beside `‹ BACK`. The door is absent with no save loaded |
 | Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
 | Squad | Shirt number, name, position, overall — every row opens the player. While a league season is open and somebody is out, the table gains a `STATUS` column: `INJ` or `BAN`, then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)), or `BACK AFTER SEASON` when a ban outlasts the calendar. Fit players keep the cell empty; a squad with nobody out keeps the four-column table |
@@ -24,7 +24,8 @@
 
 - Squad row → player page; result row → the opponent's page; a fixture ahead →
   the opponent's page too, so the next game is one tap from the club that plays
-  it ([DR-20261125-10](dr-20261125-10)).
+  it ([DR-20261125-10](dr-20261125-10)). The manager chip opens his page, which
+  reads the same profile the dugout runs on ([DR-20261127-09](dr-20261127-09)).
 - `FOLLOW` / `FOLLOWING` marks or unmarks the club on the open season's Teams of
   Interest shortlist — its games then stay on Watch ([Season](season),
   [DR-20261125-09](dr-20261125-09)). A page opened outside a season carries no door.

@@ -21,6 +21,7 @@ CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics)
 | League dashboard | [ux/league-dashboard](ux/league-dashboard) | Table, leaders, clubs, results |
 | Team dashboard | [ux/team-dashboard](ux/team-dashboard) | One club: season, tactics, squad, results, sim record |
 | Player dashboard | [ux/player-dashboard](ux/player-dashboard) | One player: attributes, season, career, sim line |
+| Manager dashboard | [ux/manager-dashboard](ux/manager-dashboard) | One manager: his club, the board his side opens with, the temperament that runs the dugout |
 | League season | [ux/league-season](ux/league-season) | New/Load League, the left panel (tables, calendar, Teams of Interest, Stats, System), hub planner, reports, podium |
 | Pre-match | [Pre-match](Pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
 

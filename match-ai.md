@@ -6,6 +6,13 @@ Non-player systems on the pitch and in the dugout: the team brain (`MatchAI`) an
 
 Agents play the match without player control. The viewer watches; agency is elsewhere (god-actions / UX), not on-pitch puppeteering. Each side is run by its **real named manager** with an identity profile (reactive, stubborn, risk, patience, sub style, preferred levers), so fixtures feel club- and manager-specific rather than static.
 
+The profile is a reading, not a hidden model: the encyclopedia's
+[manager dashboard](ux/manager-dashboard) prints the same five temperament bars,
+the preferred levers, the one-line trait and the board a side opens with, read
+from `ManagerData.profile` and `Tactics.from_team` ([DR-20261127-09](dr-20261127-09)).
+A club with no authored temperament (every league outside the Premier League
+snapshot) says so on the page instead of drawing five flat 50s.
+
 ## Architecture / determinism
 
 - `MatchAI` is constructed by `MatchEngine`; all reads/writes go through the engine (`e`).
