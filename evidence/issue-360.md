@@ -53,7 +53,7 @@ Reading:
 
 | Claim | Measured |
 |-------|----------|
-| mean goals inside the ±10%-target band of displayed xG | **all four cells pass** (+12% / −24%, −9% / +8% against bands of 27–42%); pooled **+3.2%** against ±22% |
+| mean goals inside the ±10%-target band of displayed xG | **all four cells pass** here (+12% / −24%, −9% / +8% against bands of 27–42%; pooled **+3.2%** against ±22%) and again on the CI runners (+16% / −10%, +5% / +6%; pooled **+9.5%** against ±24.1%) |
 | dispersion vs λ still inside its gate | 3.18 – 0.25 vs 2.46 – 0.63 (±64% / ±76%); 0.93 – 1.21 vs 1.29 – 1.11 (±68% / ±70%) |
 | high-xG blanks uncommon | **1 of 33** sides with xG ≥ 2 was blanked (3%; Poisson-implied ~8%) |
 | on-target is not a wall of scripted saves | 46–47% of shots (was 53% / 71%); saves are keeper saves, credited only when the line roll beat the shot |
@@ -99,6 +99,22 @@ SMOKE OK MUN 0-3 MCI seed=1000 ticks=339414 wall=41.2s
 
 ### CI enforcement (which job)
 
+**CI run on `main` after the merge**
+([run 46034081330](https://github.com/waigore/footballsim/actions/runs/46034081330),
+the whole `census` workflow, all eight shards plus the assert job: **success**):
+
+```text
+CENSUS mci_ips n=32  goals 3.22-0.50 (λ 2.46-0.63)  var 3.53-0.32 (band 64%/76%, gap 43%/49%)  xG 2.76-0.56 (gap 16%/10%, band 30%/43%)  slowest 76206 ms
+CENSUS mci_mci n=32  goals 1.22-1.12 (λ 1.29-1.11)  var 1.47-1.21 (band 68%/70%, gap 14%/9%)  xG 1.16-1.06 (gap 5%/6%, band 45%/40%)  slowest 65924 ms
+CENSUS-POOLED n=128  goals 1.52  xG 1.38  gap 9.5% (band 24.1%)  high-xG blanks 6% of 35
+[OK] All 1 test(s) passed.
+```
+
+Every cell is inside its band on the CI runners too, and the pooled figure
+(+9.5% against a ±24.1% band) is a second independent draw of the same grid —
+the goals↔xG gap moves with the seeds, which is why the band carries a sampling
+allowance at all. Slowest full match 76 s against the 120 s budget.
+
 The band is enforced by the **`assert pooled dispersion + budget` job** in
 `.github/workflows/census.yml`, which tier 2 (`tier2.yml`) calls as its `census`
 job. `test_census_aggregate.gd` runs there with `CENSUS_REQUIRE=1` and now
@@ -113,6 +129,7 @@ A breach fails that job, so the ±10% calibration band is not a manual check.
 
 ### Files
 
+- [CI census run (all eight shards + assert, success)](https://github.com/waigore/footballsim/actions/runs/46034081330)
 - [Census rows, all 64 matches](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-360-census-grid.tsv)
 - [Pooled summary, n = 32 grid](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-360-census-summary.txt)
 
