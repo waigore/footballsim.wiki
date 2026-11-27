@@ -72,8 +72,8 @@ The priced chance is split so the keeper is never a rubber stamp
 
 | Roll | Share of the chance | What the ball does |
 |------|--------------------|--------------------|
-| Clean finish | `xG − residual · (1 − save)` | Aimed inside a post; a **planned goal**, never denied by the frame or a save |
-| Live shot | `residual`, from `on_target = min(0.26 + xG, xG / (1 − save), 0.92)` | Aimed inside a post with no flag: the **goal line** rolls the keeper's own save chance; beat him and the shot is a goal |
+| Clean finish | `(xG − on_target · (1 − save)) / save` | Aimed inside a post; a **planned goal**, never denied by the frame or a save |
+| Live shot | `residual = on_target − clean`, with `on_target = min(0.26 + xG, xG / (1 − save), 0.92)` | Aimed inside a post with no flag: the **goal line** rolls the keeper's own save chance; beat him and the shot is a goal |
 | Miss | the rest | Wide of the post, or (`WOODWORK_P`, about one in five of these) 7 cm off a post or just over the bar |
 
 Nothing is steered at the keeper and no save is forced: `save` is the keeper's
