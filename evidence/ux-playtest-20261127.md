@@ -1,4 +1,4 @@
-# UX playtest — 2026-11-27 (desktop, 1600x900 + 3024x1648)
+# UX playtest — 2026-11-27 (desktop 1600x900 + 3024x1648; Android 411x914 dp + 640x360 dp)
 
 - Platform: macOS 27.2 arm64, Godot 4.7.2 — two separate launches, **1600x900**
   and **3024x1648** (Retina).
@@ -145,3 +145,171 @@
 
 ![Stats at 1600x900: note blames filters, LEADERS is empty](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127-f5-stats-1600.png)
 ![The same sheet at 3024x1648](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127-f5-stats-3024.png)
+
+
+---
+
+# Second pass — Android (same day, emulator)
+
+- Platform: Android 16 (API 36) emulator `sdk_gphone64_arm64`, **2400x1080 at
+  420 dpi** (411x914 dp, landscape). One part of the pass was re-run after
+  `wm size 1280x720; wm density 320` (**640x360 dp**) to judge the compact
+  branch, the way the desktop pass judges two window sizes.
+- Build: debug APK exported from `f4269ec` (`main`) by
+  `tools/android_playtest.sh` and installed with `adb install -r
+  --no-incremental` (streamed install answered `Success`); package
+  `com.waigore.footballsim.debug`.
+- Method: the real APK on the device, driven with `adb shell input tap` /
+  `swipe` / `keyevent 4`; frames read with `adb exec-out screencap -p` and
+  each press confirmed by diffing the next frame (the league-hub row probes
+  used `scripts/tap_probe.py`). No game code or scene state was set for a
+  screenshot.
+- Session: main menu → `START SIM` → fixture picker (nine competition chips,
+  arrows, both winner pills) → `KICK OFF` → pre-match briefing → **one friendly
+  to full time** (0–0 at 95:00, held `FULL TIME` card) → `◈ LEAGUE` encyclopedia
+  league table (opened, dragged, scrolled) → `MENU` → `SETTINGS` → `QUIT`
+  confirm → `NEW LEAGUE` wizard (scrolled twice to `CREATE SEASON`) → league hub
+  (`Today's Fixtures`, `TABLES`, `CALENDAR`) → `LOAD LEAGUE` → a league
+  fixture's pre-match briefing.
+
+## Clean passes worth recording
+
+- **One design unit is one density point on this panel.** Measured ink heights
+  match the authored size (a 13-unit tagline draws 24 px, a 64-unit wordmark
+  120 px on a 420 dpi screen), which is the mapping `docs/android-debug.md`
+  claims — so the sizing numbers below are dp and can be read directly.
+- **The type floor holds.** Nothing paints below
+  `ChromeDensity.read_size`'s 10-unit minimum; the smallest captions (picker
+  hints, absence rows, hub `AUTO` chip, wiki column heads) are 10 dp and read
+  at both sizes. This is the #126 contract, still green.
+- **The match HUD at 411 dp.** Nine doors in one row with every caption
+  complete and unclipped — `PAUSE / SIM / HIGHLIGHTS / SKIP / FOLLOW / LEAGUE /
+  RESTART / MENU / TEAMS`. The speed door is live and shows its value (`1x` →
+  `2x` after a tap). The held card read `FULL TIME / 0 - 0 / TAP PLAY AGAIN`
+  and the state line `FULL TIME · MATCH OVER` (#275 holds).
+- **Settings at 411 dp.** `−`/`+` 44x44 dp, `MATCH HUD` switch 96x44 dp, three
+  44 dp mode segments, `BACK` 116x44 dp: every control at or above 44 dp, no
+  clipping, both sizes.
+- **The picker's labels are complete** at both sizes: `ALL PL CHAMP L1 L2 NL LL
+  BL 2.BL`, `ALLOW DRAW`, `EXTRA TIME & PENS`, both club cards, both footers.
+- **Overflow scrolls** (#69 holds): the New League wizard scrolls on a drag, and
+  the encyclopedia body scrolls (four club rows visible once the chips scroll
+  off the top).
+- **No duplicate of #273's form bug:** on `NEW LEAGUE` the NAV plate sits clear
+  of the form's chips and their presses all select (probed at 411 dp).
+
+## Findings
+
+### F6 — The phone's Back key closes the game from every screen, mid-match included
+- Kind: bug · Severity: major
+- Issue: https://github.com/waigore/footballsim/issues/368
+- One `keyevent 4` ends the process wherever the player is: the main menu, the
+  fixture picker, the pre-match briefing, and a running match. There is no
+  confirmation, no return to the sheet underneath, and nothing is saved: after
+  relaunching, the menu offers `START SIM` only (no `RESUME MATCH`) and the
+  match in progress is gone.
+- Measured, `pidof com.waigore.footballsim.debug` empty and
+  `dumpsys window | grep mCurrentFocus` on
+  `com.google.android.apps.nexuslauncher` after a single Back press:
+  - from the fixture picker (briefing one second from kick-off): process gone;
+  - from a live match at `01:01` 1st half: process gone;
+  - same press on the main menu: process gone.
+- Locus: no back handling exists anywhere. `project.godot` sets no
+  `application/config/quit_on_go_back` and no script handles
+  `NOTIFICATION_WM_GO_BACK_REQUEST`, so Godot's default (quit) applies to every
+  screen. Note the desktop keeps a confirm dialog for the same action
+  (`QUIT FOOTBALL SIM? / The game will close.`), which the phone's Back gesture
+  bypasses.
+
+![A live match one press before the Back key ended the process](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-back-before.png)
+
+### F7 — Touch targets on the picker and the league hub are 22–32 dp, not 44+
+- Kind: bug · Severity: major
+- Issue: https://github.com/waigore/footballsim/issues/369
+- #204/#274 fixed the two rows they named (league table, encyclopedia table).
+  The rest of the non-match chrome is still authored at desktop pitch and the
+  compact branch never raises it:
+
+  | Surface | Control | Authored | Measured on device |
+  |---------|---------|----------|--------------------|
+  | Fixture picker | league chip (`ALL … 2.BL`) | `PICKER_CHIP_H` 24, 8 gap | 24 dp tall, 8 dp apart |
+  | Fixture picker | `ALLOW DRAW` / `EXTRA TIME & PENS` | `WINNER_H` 24 | 24 dp tall |
+  | League hub | fixture row (opens the briefing) | `ROW_H` 26 + 5 gap | pitch 81 px = 31 dp |
+  | League hub | `AUTO`/`WATCH` chip (own door) | 68 x 22 | 22 dp tall |
+  | Pre-match briefing | `BACK`, `KICK OFF` | 32 | 83 px = 32 dp |
+  | Encyclopedia | `‹ BACK`, `✕` | 30 (compact) | 30 dp |
+  | Load League | save `✕` delete | 40 x 32 | 32 dp |
+
+- The picker packs all nine chips into one row on a phone, so each chip is
+  87 x 24 dp with 8 dp of air; the two winner pills are 24 dp. A thumb aimed at
+  `EXTRA TIME & PENS` sits on two controls at once, and on the hub a row and its
+  `AUTO`/`WATCH` chip are a 31 dp band, so a confirm tap on one fixture's toggle
+  can land on the fixture above or below (which sims instead of being watched).
+
+![Nine 24 dp chips in one row at 411 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-picker-chips.png)
+![The 24 dp winner pills](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-picker-pills.png)
+![Pre-match `BACK` and `KICK OFF` at 32 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-prematch-header.png)
+![Hub rows at 31 dp pitch with 22 dp `AUTO` chips](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-hub-auto-chips.png)
+
+### F8 — The encyclopedia league table opens showing one club of twenty
+- Kind: bug (surfacing) · Severity: major
+- Issue: https://github.com/waigore/footballsim/issues/370
+- At 411 dp the encyclopedia body is `411 - 150 - 34 = 227` units tall. Above
+  the table sit the eight competition chips (two rows of 34), the `LEAGUE TABLE`
+  heading (30) and a note (24) — **140 of the 227 units**. Club rows are 49
+  units since #274, so the table opens with **one complete row** (a second is
+  clipped by the body's bottom edge); four rows are reachable once the chips
+  scroll off the top, which is 3+ screens of dragging for a 20-club table.
+- Measured at 411 dp: club-name ink at 852–872 px, next row at 981 px (129 px =
+  49 dp pitch), body bottom 990 px. Font/pixels: the same at 640x360 dp.
+- Locus: `scripts/ui/wiki_screen.gd` (`body_rect`, fixed `header` 150/168) with
+  `scripts/ui/wiki_body.gd` (chips `per := 4 if compact`, `row_h = TAP_ROW_H`).
+  Nothing shrinks the chip block or the header once the sheet is the phone's.
+
+![Opened league page at 411 dp: chips, heading, one club](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-wiki-table-411.png)
+![The same page at 640x360 dp: still one row](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-wiki-table-360.png)
+
+### F9 — The league's NAV plate covers the hub's own rows
+- Kind: bug · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/371
+- On the hub the floating drawer door (`NAV`, 48x48 at design x 16, centred on
+  the viewport) is painted over the list it opens: it hides the kick-off time
+  and the first characters of the club name on whichever row sits at mid-screen
+  — `ottingham Forest`, `ottenham Hotspur` — and presses there open the drawer
+  instead of the row. The same plate covers the calendar's `9` day cell.
+- Measured at 411 dp: plate rect x 42–168 px, y 477–603 px; fixture rows span
+  x from 63 px with the kick-off time drawn at 84 px, so the plate covers the
+  time column and ~40 px of the club column on the two rows it crosses.
+  #273 accepted this plate over the *body's* rows ("the rows scroll under it");
+  this report is about it cutting row content, not about the form it used to
+  sit on.
+- Locus: `scripts/ui/league_panel.gd` (`tab_rect` touch branch, `TAB_INSET` 16)
+  against `scripts/ui/league_plan_sheet.gd` / `league_sheet.gd` rows that start
+  at the body's own margin.
+
+![The NAV plate over the third fixture row and its kick-off time](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-nav-over-rows.png)
+![The same plate over the calendar's day cell](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-nav-over-calendar.png)
+
+### F10 — New League opens with `CREATE SEASON` below the fold and no scroll affordance
+- Kind: enhancement · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/372
+- The wizard lays its rows out from `HEADER + 30` down: name field, nine league
+  chips over three country groups, the fixtures/advance rows and `CREATE
+  SEASON` total ~620 units on a 411-unit screen. It opens mid-list — `GERMANY`
+  is cut at the bottom edge with its chips missing — and there is no scrollbar,
+  gutter cue or "more below" marker. The primary action needs two full swipes to
+  appear, and a first-time player sees a form that ends at `GERMANY`.
+- The sheet does scroll (#69), so this is discoverability, not reachability.
+
+![Opened wizard: cut at GERMANY, no CREATE SEASON](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-newleague-open.png)
+![After two swipes: CREATE SEASON reachable](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-newleague-scrolled.png)
+
+## Legibility pass at two phone sizes
+
+Menu and picker were captured at 411 dp and again at 640x360 dp. Type is
+density-mapped at both (nothing sits at a fixed pixel size), every caption stays
+inside its panel, and the compact/short branches both draw the whole door column
+— nothing clipped, nothing overlapping.
+
+![Main menu at 411 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-menu-411.png)
+![Main menu at 640x360 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261127a-menu-360.png)
