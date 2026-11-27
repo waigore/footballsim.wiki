@@ -1,6 +1,7 @@
 # Evidence — issue #312
 
 - Issue: https://github.com/waigore/footballsim/issues/312
+- PR: https://github.com/waigore/footballsim/pull/338 (merged, `f36da40`)
 - Platform(s) exercised: Linux xvfb, Godot 4.7.2, the real `scenes/main.tscn` at
   1600x900 and 3024x1648, plus the headless suite (`test_league_sheets.gd`)
 

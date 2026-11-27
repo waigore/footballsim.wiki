@@ -24,9 +24,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #333 Raise tier-2 coverage gate to 90% + sticky todo | ready for review (merged #335) | [evidence/issue-333](evidence/issue-333) |
 | #334 Bring tier-2 overall coverage to 90% | ready for review (CI tier-2 green under --min 90) | [evidence/issue-334](evidence/issue-334) |
 | #332 Tier-2 coverage 90% + sticky todo (container) | ready for review (#333+#334 resolved) | [evidence/issue-332](evidence/issue-332) |
-| #310 Desktop league chrome still says TAP in the System sheet and the club popup | ready for review | [evidence/issue-310](evidence/issue-310) |
-| #320 Match report club names overlap the first event rows | ready for review | [evidence/issue-320](evidence/issue-320) |
-| #312 The Stats sheet blames the filters on an unplayed season | ready for review | [evidence/issue-312](evidence/issue-312) |
+| #310 Desktop league chrome still says TAP in the System sheet and the club popup | ready for review (merged #336) | [evidence/issue-310](evidence/issue-310) |
+| #320 Match report club names overlap the first event rows | ready for review (merged #346) | [evidence/issue-320](evidence/issue-320) |
+| #312 The Stats sheet blames the filters on an unplayed season | ready for review (merged #338) | [evidence/issue-312](evidence/issue-312) |
 | #321 Injured players still get yellow cards later in the match report | ready for review (merged #330) | [evidence/issue-321](evidence/issue-321) |
 | #326 Results Continue returns to Today's Fixtures; only the hub advances the day | ready for review | [evidence/issue-326](evidence/issue-326) |
 | #286 E2E smoke: all-league 21-day auto-sim | ready for review (merged #290) | [evidence/issue-286](evidence/issue-286) |
@@ -36,7 +36,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #266 Android: the picker's heading sat behind the league chips | ready for review | [evidence/issue-266](evidence/issue-266) |
 | #265 Android: the match bar's speed door read "SIMx" | ready for review | [evidence/issue-265](evidence/issue-265) |
 | #300 The crossing lever chooses the cross as well as its error | ready for review | [evidence/issue-300](evidence/issue-300) |
-| #311 A held league full-time card keeps a gold PLAY AGAIN door | ready for review | [evidence/issue-311](evidence/issue-311) |
+| #311 A held league full-time card keeps a gold PLAY AGAIN door | ready for review (merged #322) | [evidence/issue-311](evidence/issue-311) |
 | #323 Today's Fixtures hub title, short caption, always league headings, and default save name | ready for review (merged #325) | [evidence/issue-323](evidence/issue-323) |
 | #308 The league table's place number sits on its zone band | ready for review | [evidence/issue-308](evidence/issue-308) |
 | #309 A real-fixture plan row starts its clubs at the row's inset | in progress | [evidence/issue-309](evidence/issue-309) |
