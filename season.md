@@ -244,6 +244,14 @@ result is synthetic — so a player's line does not promise them. See
 [DR-20261125-08](dr-20261125-08); the per-competition hub is
 [DR-20261126-01](dr-20261126-01).
 
+A player page also reads the season **match by match**: under his season line,
+`IN FOOTBALLSIM · MATCH BY MATCH` lists the fixtures he scored, assisted, was
+booked or was hurt in, newest first, with the day, the gameweek, the opponent and
+the score. It is the same `match_event` rows the report and the goal clips read,
+so a watched game — which stores goals and cards but no assist row — shows one
+fewer kind than an auto game. The season line stays the total; the log is where
+it came from ([DR-20261127-10](dr-20261127-10)).
+
 A club page also reads the season **ahead**: `RESULTS` are the games already
 played, and `NEXT FIXTURES` are the ones still to come, soonest first, from the
 open season's clock or the snapshot's remaining schedule — an unplayed fixture

@@ -17,12 +17,15 @@
 | Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
 | In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded. While a season is open it is the save's own line — `IN FOOTBALLSIM · SEASON`: apps, goals, assists, cards (the season keeps no per-match shots or rating) |
+| Match by match | While a league season is open, his own goals, assists, cards and injuries fixture by fixture under `IN FOOTBALLSIM · MATCH BY MATCH`: the day, the gameweek, the opponent as `ARS (H)` / `ARS (A)`, the score and what he did (`2 GOALS (1 PEN)`, `1 ASSIST`, `BOOKED`, `SENT OFF`, `INJURED` — the minutes stay in the report). Newest first, ten matches; each row opens the club he played ([DR-20261127-10](dr-20261127-10)) |
 | Club chip | Tap to walk to the club page |
 | Competition chip | The competition the player's club plays in, under the club chip; tap to walk to that hub ([DR-20261126-01](dr-20261126-01)) |
 
 ## Actions
 
 - The club chip and the competition chip are the links out of the page besides back.
+- A log row opens the opponent's club page, the same door a result row carries on the
+  club page ([DR-20261127-10](dr-20261127-10)).
 - Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
 ## States
@@ -34,6 +37,9 @@
 | No sim matches | “No matches recorded yet — play a match to start this ledger” |
 | No season line | In a season, a player who has not played reads “No season line yet — he has not played in this save” |
 | Out of the squad | The summary carries a `STATUS` cell with the kind and his return day. A fit player shows no status at all, and a page opened outside a season never shows one |
+| Nothing in the log yet | The block says `NO GOALS OR CARDS YET  ·  HE HAS NOT SCORED, ASSISTED OR BEEN BOOKED IN THIS SAVE` |
+| More than ten logged matches | The block lists the ten most recent and adds `EARLIER MATCHES NOT LISTED  ·  ONLY THE MOST RECENT ARE SHOWN` |
+| No league season open | The match-by-match block is not drawn at all: a snapshot page keeps its own sections |
 
 ## Platform notes
 
