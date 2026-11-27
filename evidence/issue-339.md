@@ -2,6 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/339
   (sub-issues #340 behaviour, #341 wiki, #342 CI gate)
+- PRs: [#347](https://github.com/waigore/footballsim/pull/347) (merged)
 - Platform(s) exercised: Linux xvfb, Godot 4.7.2, the real `scenes/main.tscn`
   at 1600x900 and at a phone's design space (727x409 units, `ui_scale` 2.2);
   headless suites `test_hud_toggle.gd` / `test_hud_chrome.gd` /

@@ -19,6 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #339 Hide HUD keeps on-pitch action (container; covers #340, #341, #342) | ready for review (merged #347) | [evidence/issue-339](evidence/issue-339) |
 | #344 Strip comments, CI ban, and document no-comment policy | in progress | [evidence/issue-344](evidence/issue-344) |
 | #343 Ban source comments in scripts and tests (container) | in progress | [evidence/issue-343](evidence/issue-343) |
 | #333 Raise tier-2 coverage gate to 90% + sticky todo | ready for review (merged #335) | [evidence/issue-333](evidence/issue-333) |
