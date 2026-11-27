@@ -74,6 +74,13 @@ after the measured glyphs at a desktop and a phone row width.
 
 Full impacted set with coverage: 394 passed, patch coverage 4/4 (100%).
 
+### Screen gallery (UX VLM)
+
+The calendar screen shares `LeaguePlanRows`, so it is shot from the same run —
+the played day selected, its result block below the month:
+
+![league calendar, 1600x900](images/issue-309-league-calendar-1600.png)
+
 ## Notes
 
 Wiki rules are silent on this (it is layout), so `ux/league-season` gains one
