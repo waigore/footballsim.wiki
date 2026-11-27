@@ -82,7 +82,7 @@
 
 - Kind: bug (the same match reads two different scorelines and a scorer list
   that adds up to neither) · Severity: major
-- Issue: filed from this run — see the run's issues below.
+- Issue: https://github.com/waigore/footballsim/issues/380
 - The watched fixture stored **Aston Villa 3 – 3 Liverpool**. At the whistle the
   live `FULL TIME` card listed six scorers, including an early **38' Watkins**
   goal for Aston Villa (that card was not retained as a still; the surviving
@@ -117,7 +117,7 @@
 
 - Kind: bug (a control that does not do what its label promises) · Severity:
   major
-- Issue: filed from this run — see the run's issues below.
+- Issue: https://github.com/waigore/footballsim/issues/381
 - The HUD bar offers `SKIP · S` while a match is running. In three runs at `8x`
   highlights, five presses moved the match clock by **11.5 s, 11.7 s and
   12.4 s** — roughly 2.3–2.5 s of match time per press, so skipping a half
@@ -134,7 +134,7 @@
 ### F3 — Calendar day counters `0/10` / `10/10` have no legend
 
 - Kind: enhancement · Severity: polish
-- Issue: filed from this run — see the run's issues below.
+- Issue: https://github.com/waigore/footballsim/issues/382
 - Every fixture day in the month grid carries a small counter (`0/10` before
   the day is played, `10/10` after). Nothing on the sheet says what it counts —
   the hub's own wording is `0 OF 380 PLAYED`, while the calendar prints a bare
@@ -157,6 +157,6 @@
 
 ## Issues filed
 
-- F1 — see issues below.
-- F2 — see issues below.
-- F3 — see issues below.
+- #380 — F1, a watched match can lose a goal between the full-time card and the record
+- #381 — F2, `SKIP` moves the match on by about two seconds a press
+- #382 — F3, calendar day counters need a legend
