@@ -19,17 +19,18 @@
 Desktop match HUD, 1600x900. The fixture card now reads `CHANGE TEAMS` on the
 left of the strip and `T` on the right, under `REFEREE · M. OLIVER`:
 
-![Match HUD, Change Teams label](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-357-match-hud-desktop.png)
+![Match HUD, Change Teams label](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-357-match-hud-desktop-1600.png)
 
 The same strip with the pointer over it: the plate lifts and the caption takes
 the brighter ink, so the control still reads as live:
 
-![Match HUD, Change Teams hovered](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-357-match-hud-door-hover.png)
+![Match HUD, Change Teams hovered](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-357-match-hud-door-hover-1600.png)
 
 The hidden-chrome pose is unchanged: the fixture card travels away with the
-bands, leaving the scoreboard and the HUD pill over the pitch.
+bands, leaving the scoreboard, the pause card and the SHOW HUD pill over the
+pitch.
 
-![Match HUD hidden](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-357-match-hud-hidden-desktop.png)
+![Match HUD hidden](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-357-match-hud-hidden-desktop-1600.png)
 
 ### Logs
 
