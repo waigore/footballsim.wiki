@@ -1,7 +1,7 @@
 # Evidence — issue #326
 
 - Issue: https://github.com/waigore/footballsim/issues/326
-- PRs: fix PR (pending) — `fix/326-results-continue`
+- PRs: https://github.com/waigore/footballsim/pull/329
 - Platform(s) exercised: Linux desktop (xvfb, 1600×900) and the same pose at a
   handset's 411 design units
 
