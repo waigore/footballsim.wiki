@@ -19,6 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #326 Results Continue returns to Today's Fixtures; only the hub advances the day | ready for review | [evidence/issue-326](evidence/issue-326) |
 | #286 E2E smoke: all-league 21-day auto-sim | ready for review (merged #290) | [evidence/issue-286](evidence/issue-286) |
 | #287 UX VLM: each flow screen must show its named primary CTA | ready for review (merged #288, #289) | [evidence/issue-287](evidence/issue-287) |
 | #274 Android: encyclopedia table rows half a fingertip tall | ready for review | [evidence/issue-274](evidence/issue-274) |

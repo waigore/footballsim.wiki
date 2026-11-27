@@ -18,7 +18,7 @@
 | Calendar | Month grid with a played/total count on fixture days and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league; `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league: `SEARCH CLUBS` filters the actives' clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK` |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
-| Roundup | Every result from the matchday just played, both clubs by full name, each side's goals, cards and injuries in a column under its own name in minute order with an icon; a mixed day carries a league heading before each league's block; an assist rides the goal line in brackets and an own goal is marked `(OG)` under the side that gained it; no filler line for a blank scoreline; tap a row for the report; `BACK` top-left and `CONTINUE` top-right, reading the same as the hub's door |
+| Roundup | Every result from the matchday just played, both clubs by full name, each side's goals, cards and injuries in a column under its own name in minute order with an icon; a mixed day carries a league heading before each league's block; an assist rides the goal line in brackets and an own goal is marked `(OG)` under the side that gained it; no filler line for a blank scoreline; tap a row for the report; `BACK` top-left and `CONTINUE` top-right, which leaves the roundup for Today's Fixtures (or Stats, when that opened it) and settles nothing ([issue #326](https://github.com/waigore/footballsim/issues/326)) |
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)); the caption and desk copy name the fixture's own competition, and a mixed friendly names both sides' leagues |
 | Report | Big score line, then one column per club — its goals, cards and injuries in minute order, each with an icon; an assist rides its goal line in brackets and an own goal is marked `(OG)` under the side that gained it. A goal carries its commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. A report with no events prints the score line and nothing under it; `BACK` top-left |
 | System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `ADVANCE MODE` (switches `FIXTURE DAYS` / `EVERY DAY` mid-season and persists it), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` top-left |
@@ -67,12 +67,14 @@ press away in the left panel.
 - Every sheet hangs its `BACK` in the top-left corner, and only a primary door
   (`CONTINUE` on the hub and on a settled day's `RESULTS`) shares that header
   band on the right; the product rule is in [UX sheet chrome](ux).
-- A settled day's `RESULTS` carries `CONTINUE` in the same corner with the hub's
-  meaning: the press settles the next day and shows its results, opens a pending
-  watch, or reaches the podium — whichever page opened the results, the hub or
-  `STATS` ([issue #180](https://github.com/waigore/footballsim/issues/180)).
-  `BACK` stays the door that leaves the sheet. A single match report has no
-  `CONTINUE`: it reads one fixture, not a day to move on from.
+- A settled day's `RESULTS` carries `CONTINUE` in the same corner, but it only
+  leaves the sheet: the press returns to Today's Fixtures for the day the clock
+  already stands on, or to the `STATS` list when that opened the roundup, and
+  settles nothing. Season-settling Continue is the hub's own door ([issue
+  #326](https://github.com/waigore/footballsim/issues/326) reverses [issue
+  #180](https://github.com/waigore/footballsim/issues/180)). `BACK` stays the
+  door that leaves the sheet. A single match report has no `CONTINUE`: it reads
+  one fixture, not a day to move on from.
 - The header band belongs to the title. `BACK` ends where the title starts, and
   a title or caption that would reach the right-hand door is shortened with an
   ellipsis instead of being painted under it ([issue
@@ -200,6 +202,10 @@ See [DR-20261126-18](dr-20261126-18).
    **Watch** the day still holds — the hint line reads `CONTINUE OPENS THE NEXT
    WATCH` while one is pending, so the main door never looks idle. When the day
    has only `AUTO` fixtures left, Continue shows the roundup and moves the clock.
+   The roundup's own `CONTINUE` leaves it for Today's Fixtures on the day the
+   clock already stands on — the next fixtures are read and set to Watch/Auto
+   before anything else is played ([issue
+   #326](https://github.com/waigore/footballsim/issues/326)).
 4. **Full time** in a watched match keeps the broadcast's `FULL TIME` card
    (`PRESS SPACE` / `TAP TO RETURN TO THE SEASON`). The result is already saved;
    dismissing the card hands the hub that same day, played rows reading `FT` and
@@ -234,6 +240,7 @@ See [DR-20261126-18](dr-20261126-18).
 | Back / previous page | `Esc`, `Backspace`, or the BACK door → one page back inside the season; at its root the door is dimmed and the keys do nothing | Tap BACK |
 | Leave the season | `SYSTEM` in the left panel → `MAIN MENU` | Tap the panel tab, `SYSTEM`, `MAIN MENU` |
 | Continue on the hub | `Enter` | Tap CONTINUE |
+| Leave a roundup | Click `CONTINUE` → Today's Fixtures for the next day, or the `STATS` list that opened it; nothing is settled | Tap CONTINUE |
 | Dismiss a full-time card | `Space`, `Enter`, `Esc` or a click → the hub, on that day | Tap anywhere |
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
