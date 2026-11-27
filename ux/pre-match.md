@@ -56,3 +56,6 @@ Established by [DR-20261125-14](dr-20261125-13).
   than stacking the sides.
 - Touch has no keyboard, so `SKIP` and `BACK` are always visible doors; the
   `ENTER` / `ESC` key line in the bottom bar is desktop-only.
+- On a phone `BACK` and the gold `KICK OFF` / `CONTINUE` are laid 44 design
+  units high, in the same corners and clear of the caption
+  ([UX](ux#tap-targets), [DR-20261128-02](dr-20261128-02)).

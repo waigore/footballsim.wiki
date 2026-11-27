@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-02](dr-20261128-02) | The phone's other controls are thumb-sized too | accepted | presentation |
 | [DR-20261128-01](dr-20261128-01) | The phone's Back key steps back; it never quits the game | accepted | presentation |
 | [DR-20261127-10](dr-20261127-10) | The player page reads his season match by match | accepted | data-and-browsing |
 | [DR-20261127-09](dr-20261127-09) | The encyclopedia opens the manager, and reads the temper that runs the dugout | accepted | data-and-browsing |

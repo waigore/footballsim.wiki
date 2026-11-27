@@ -111,6 +111,44 @@ Every non-match sheet keeps its exits in the same corners
 - The main menu's door stack and the quit confirm are unchanged: they carry no
   `BACK` / `CONTINUE` chrome.
 
+## Tap targets
+
+A phone's finger is the size it is, so on a **touch** build every non-match
+control is at least **44 design units high** — the box the press lands in, not
+the label inside it ([DR-20261128-02](dr-20261128-02)). One helper computes the
+floor (`UiChrome.tap_h`), and every sheet asks its own touch flag, so a desktop
+window keeps the pitch it always had: a mouse has a cursor and does not need a
+thumb's room.
+
+| Surface | Control | Desktop | Touch |
+|---------|---------|--------:|------:|
+| Fixture picker | league chip, `ALLOW DRAW`, `EXTRA TIME & PENS` | 24 | 44 |
+| Fixture picker | `KICK OFF`, `RANDOM`, `MENU`, `LEAGUE` | 44–50 | 44–50 |
+| League hub | fixture row, its `AUTO` / `WATCH` door | 26, 22 | 48, 44 |
+| League hub | `SUGGEST WATCHES` | 20 | 44 |
+| League sheets | `BACK`, the header primary | 32 | 44 |
+| Pre-match briefing | `BACK`, `KICK OFF` / `CONTINUE` | 32 | 44 |
+| Encyclopedia | `‹ BACK`, `✕` | 30 / 34 | 44 |
+| Load league | a save row, its `✕` delete | 40 / 32 | 48 / 44 |
+
+- Raising a row **re-centres its ink**; it never grows the type. A caption keeps
+  its size and its lane, and the row's own band carries the extra air.
+- The picker **re-flows** its header on touch: the wordmark, the clubs ledger,
+  the chip band and the rule stack from the top of the sheet, below the two
+  header doors, and the club cards start under the rule. The keyboard line
+  (`TAP THE ARROWS…`) is desktop-only; the clubs ledger takes its place in the
+  header lane.
+- The hub's `SUGGEST WATCHES` takes its own band under the hint line on touch, so
+  a raised door never covers the first fixture.
+- Room is made by **showing fewer rows and scrolling**, never by shrinking a
+  reading or clipping a column.
+- Below **340 design units** of height a touch window keeps the dense picker
+  pose; it cannot hold the phone one.
+- Still on the older pitch, and the next slice: the Stats league/stat chips and
+  month stepper, the calendar's day cells and `<` / `>` month doors, the Teams of
+  Interest rows and the New League toggles. They are reachable today; none of
+  them changes what the sim plays when missed.
+
 ## Modals
 
 A confirmation draws **over** the sheet that raised it and answers first
