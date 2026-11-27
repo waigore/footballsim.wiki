@@ -1,7 +1,7 @@
 # Evidence — issue #349
 
 - Issue: https://github.com/waigore/footballsim/issues/349
-- PRs: https://github.com/waigore/footballsim/pull/350
+- PRs: https://github.com/waigore/footballsim/pull/350 (merged)
 - Platform(s) exercised: Linux desktop (local gd-tools + Godot 4.7.2)
 
 ## Expected

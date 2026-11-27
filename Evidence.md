@@ -19,7 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #349 CI tier 2: gate failed on main | in progress (PR #350) | [evidence/issue-349](evidence/issue-349) |
+| #349 CI tier 2: gate failed on main | ready for review (merged #350) | [evidence/issue-349](evidence/issue-349) |
 | #337 High-DPI phones show blurry UI text (Galaxy A56) | ready for review (merged #348) | [evidence/issue-337](evidence/issue-337) |
 | #339 Hide HUD keeps on-pitch action (container; covers #340, #341, #342) | ready for review (merged #347) | [evidence/issue-339](evidence/issue-339) |
 | #344 Strip comments, CI ban, and document no-comment policy | ready for review (merged #345) | [evidence/issue-344](evidence/issue-344) |
