@@ -27,7 +27,7 @@ competition fixture leaves the choice at allow-draw. Then `KICK OFF`, `RANDOM`,
 | Top left | `FOOTBALL SIM` wordmark, venue · city, **the match's own competition** (`PREMIER LEAGUE` for a league watch, `FRIENDLY` for a single match, from the same binding the briefing prints — [DR-20261126-06](dr-20261126-06)), attendance, **referee name**, `CHANGE TEAMS` |
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change |
 | Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
-| Pitch | Players, ball, movement trail for the pinned player, the named official |
+| Pitch | Players with their **kit tokens, shirt numbers and near-ball surnames**, ball and its trail, movement trail for the pinned player, the named official — all of it survives Hide HUD ([DR-20261127-04](dr-20261127-04)) |
 | Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart (**`PLAY AGAIN` at full time**), **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)). At full time `PAUSE`, the speed door and `SKIP` keep their places but dim and stop answering; `PLAY AGAIN` takes the gold ([DR-20261126-20](dr-20261126-20)) |
 | Bottom left, above the ticker | The **HUD show/hide pill** — the one door that never hides ([DR-20261125-13](dr-20261125-13)) |
 | Bottom right | Match-view status (`HIGHLIGHTS · SIMMING 24x`, `GOALS ONLY · LIVE`, `FULL MATCH · 2x`, and `FULL TIME · MATCH OVER` once the whistle has gone) and the hover/track hint ([DR-20261126-20](dr-20261126-20)) |
@@ -109,15 +109,20 @@ choice is one preference, reachable three ways, and it never costs the score:
 | Key | `U` toggles the same state |
 | Settings | The **MATCH HUD** switch on the [Settings](ux/settings) sheet reads and writes the same pref |
 
-- **What leaves.** The fixture panel, the match-stats card, the manager card,
-  the commentary ticker, the play-state line, the control bar and the player
-  dossier. The top row lifts and the bottom strip drops over 0.22 s; the token
-  numbers on the pitch fade with them.
-- **What stays.** The scoreboard (score, clock, half, possession), the goal
-  card, the half/full-time whistle card, the opening team sheet, the paused
-  banner, the simulating chip (`NEXT CHANCE` in Highlights, `NEXT GOAL` in Goals
-  only) and the `◀ REPLAY` flag. A hidden HUD still tells the player what is
-  happening.
+- **What leaves.** The fixture panel, the match-stats card with its momentum
+  footer, the manager card, the commentary ticker, the play-state line, the
+  control bar and the player dossier. The top row lifts and the bottom strip
+  drops over 0.22 s.
+- **What stays — the pitch's own action.** Everything happening on the grass is
+  painted whether the chrome is up or gone, at full strength and with no fade
+  ([DR-20261127-04](dr-20261127-04)): the kit tokens, their **shirt numbers**,
+  the **near-ball surnames** (under the same name/zoom rules as always), the
+  ball and its trail, the focus ring and the named official.
+- **What stays — the match's own events.** The scoreboard (score, clock, half,
+  possession), the goal card, the half/full-time whistle card, the opening team
+  sheet, the paused banner, the simulating chip (`NEXT CHANCE` in Highlights,
+  `NEXT GOAL` in Goals only) and the `◀ REPLAY` flag. A hidden HUD still tells
+  the player what is happening.
 - **A kept card carries the press its doors lost** ([DR-20261126-11](dr-20261126-11)):
   on a phone, a hidden chrome's full-time card plays again on a tap and its
   paused banner resumes the match on a tap, and both say so. The pill's press is

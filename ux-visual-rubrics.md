@@ -19,6 +19,7 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | `contrast` | Body text, labels, and icons read clearly on their background | Low contrast, busy underlay, or washed-out colour |
 | `clipping` | Layers are clear; interactive targets unobstructed | Overlap hides text or blocks taps; chrome covers content |
 | `spacing` | Gaps look intentional and readable | Crushed controls, colliding columns, or wild uneven gaps |
+| `pitch-action` | On a screen with a live pitch: tokens carry shirt numbers and the kits read against the turf | Numbers missing or washed out so the pitch reads as empty of action (passes on screens with no pitch) |
 
 ## Primary CTA map
 
@@ -32,6 +33,7 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | `main-menu` | flow | **START SIM** |
 | `quit-confirm` | flow | its live confirm door (**QUIT**) |
 | `match-hud` | overlay | none — other rubrics only |
+| `match-hud-hidden` | overlay | none — other rubrics only; chrome gone, pitch action present ([DR-20261127-04](dr-20261127-04)) |
 | `settings`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
 
 `tools/ux_vlm/screens.yaml` carries the same map as `kind` + `primary_cta` and
@@ -49,6 +51,7 @@ press/behaviour test.
 | `fixture-picker` | Fixture picker | `team_select.gd` |
 | `pre-match` | Pre-match briefing | `pre_match*.gd` |
 | `match-hud` | Match HUD | `hud*.gd` |
+| `match-hud-hidden` | Match HUD hidden | `hud*.gd` |
 | `league-hub` | League hub | `league_screen.gd`, `league_host.gd`, `league_sheet.gd`, `league_start_sheet.gd`, `league_extra.gd`, … |
 | `league-table` | League table | `league_table_*.gd`, … |
 | `league-calendar` | League calendar | `league_calendar.gd`, … |
