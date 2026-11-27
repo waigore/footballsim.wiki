@@ -75,6 +75,12 @@ full-time summary, encyclopedia and fixture picker.
   ([DR-20261125-05](dr-20261125-05)).
 - They grow with the window. A larger window enlarges them; a window with fewer
   density points than the reference never shrinks them below the reading base.
+- They are drawn at device pixels. Every surface here, and the broadcast HUD
+  with it, is laid out in the design space and then scaled up by the window
+  stretch and a layer transform; glyph atlases follow the scale of the surface
+  on screen, so type is rasterized at the density it is really drawn at rather
+  than magnified from a smaller one. Sharpness is a raster rule: it never moves a
+  glyph, so no caption re-flows ([DR-20261127-05](dr-20261127-05)).
 - The broadcast HUD keeps its own sizing and is **not** part of this principle.
 
 Evaluation bar: `RUB-P1-07` in the repository rubric. Established by

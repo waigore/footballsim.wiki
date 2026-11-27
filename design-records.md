@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261127-05](dr-20261127-05) | Type is rasterized at the density it is drawn at | accepted | presentation |
 | [DR-20261127-04](dr-20261127-04) | Hide HUD clears chrome only; the pitch keeps its action | accepted (supersedes the token-fade clause of DR-20261125-13) | presentation |
 | [DR-20261127-03](dr-20261127-03) | The hub names its page, not the save | accepted | presentation |
 | [DR-20261127-02](dr-20261127-02) | A held league result paints the whole control bar dead | accepted | presentation |
