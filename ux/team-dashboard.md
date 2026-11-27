@@ -14,6 +14,7 @@
 | Competition chip | The competition the club plays in, at the top of the page; tap to walk to its hub ([DR-20261126-01](dr-20261126-01)) |
 | Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager; a manager chip under the competition chip opens his page ([DR-20261127-09](dr-20261127-09)); while a league season is open, a `FOLLOW` door (`FOLLOWING`, gold, on the shortlist) beside `‹ BACK`. The door is absent with no save loaded |
 | Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
+| Position race | `POSITION · n FIXTURE DAYS` and a chart of the club's place after every day the competition has played ([DR-20261128-10](dr-20261128-10)). `BEST n` and `WORST n` sit on the block's first line, the division's `1` and club count beside the plot, and the current place in gold after a gold dot at the line's end. The line takes the club's accent colour and draws a dot per played day; a compact body's chart is 78 units against the desktop's 96 |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
 | Squad | Shirt number, name, position, overall — every row opens the player. While a league season is open and somebody is out, the table gains a `STATUS` column: `INJ` or `BAN`, then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)), or `BACK AFTER SEASON` when a ban outlasts the calendar. Fit players keep the cell empty; a squad with nobody out keeps the four-column table |
 | Results | The club's most recent fixtures with scores — only games already played: the season's (`RESULTS · SEASON`) while a save is bound, otherwise the snapshot's (`RESULTS · SNAPSHOT`) |
@@ -41,6 +42,7 @@
 | No sim matches yet | The in-sim block is absent rather than an empty table |
 | Snapshot missing a figure | A dash, never a zero |
 | No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` |
+| Fewer than two fixture days | The position race has no section and no chart: one played day is a dot, not a race |
 | Nothing left to play | The fixtures block says `NO FIXTURES LEFT · THE SEASON IS COMPLETE` (a season) or `NO FIXTURES LEFT · THE SNAPSHOT ENDS HERE` (no save) |
 | Club followed | The header door reads `FOLLOWING` in gold; with no season open the door is not drawn |
 | Someone out | The squad table carries a `STATUS` column with the kind and the day he is back; a fit player's cell is empty and a squad with nobody out has no status column at all |

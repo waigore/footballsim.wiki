@@ -257,6 +257,16 @@ played, and `NEXT FIXTURES` are the ones still to come, soonest first, from the
 open season's clock or the snapshot's remaining schedule — an unplayed fixture
 never reads as a `0 – 0` result ([DR-20261125-10](dr-20261125-10)).
 
+A club page also draws the season's **shape**: `POSITION · n FIXTURE DAYS` charts
+the club's place after every day the competition has played, from the open
+season's ledger or the snapshot's played results. The table is recomputed one
+date at a time under the same order as the standings (points → goal difference →
+goals for → club name), so the last day always equals the club's own table row;
+`BEST n` and `WORST n` sit above the line and the current place in gold at its
+end. The axis is the whole division, and a club with fewer than two played days
+has no chart, because one point is not a race. The reading is presentation only:
+no table, calendar or save changes ([DR-20261128-10](dr-20261128-10)).
+
 ## Availability
 
 Every club carries its absentees through the season, on both outcome paths
