@@ -14,6 +14,11 @@ for the table footer and the hub caption.
 
 ### Screenshots
 
+The hub surface the UX catalogue grades, with its `CONTINUE` door, from the same
+run that took the two loci.
+
+![Hub, desktop](images/issue-310-hub-desktop.png)
+
 Desktop: the System sheet's `ADVANCE: FIXTURE DAYS` row now says
 `click to switch to every day`.
 
