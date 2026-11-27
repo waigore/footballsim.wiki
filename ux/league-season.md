@@ -39,13 +39,18 @@ press away in the left panel.
 | `STATS` | Matchday reports and the podium |
 | `SYSTEM` | Quick Save, Save As, Load, Main Menu, Quit |
 
-- A tab on the left edge (three lines) opens the panel. It stays in place over
-  the open panel, so closing is the same press as opening.
-- On a phone the tab is a labelled `NAV` square — three gold rules with the word
-  under them — 48 design units on a side and set inboard of the system gesture
-  strip, so a thumb can aim at it; a desktop keeps the tall sliver against the
-  edge, where a mouse finds it and it covers no club row
-  ([DR-20261126-05](dr-20261126-05)).
+- A door opens the panel. On a phone it is a labelled `NAV` square — three gold
+  rules with the word under them — hung in the header band beside `BACK`, 44
+  design units on a side, so it never sits over a row, a cell or a chip and a
+  thumb can aim at it; a desktop keeps the tall sliver against the edge, where a
+  mouse finds it and it covers no club row ([DR-20261126-05](dr-20261126-05),
+  [DR-20261128-07](dr-20261128-07)).
+- A phone's header band shares its width: `BACK`, the drawer door, the page name
+  and the primary door. On a tight sheet the primary door gives way first — it
+  narrows to its label (96 units) before the page name is shortened with an
+  ellipsis, and only a header with less than 40 units left for the name drops it
+  ([DR-20261128-07](dr-20261128-07)). A window narrower than 300 units keeps the
+  mid-edge plate, which is the only sheet too narrow for the header cluster.
 - The panel slides in from the left edge over a dimmed sheet and settles in
   about a fifth of a second; a press beside it, the tab, or `Esc` puts it away
   without changing the reading underneath. Once settled it costs no input.
@@ -66,7 +71,9 @@ press away in the left panel.
   other sheet, and the podium carries `BACK` beside `TABLE` / `MAIN MENU`.
 - Every sheet hangs its `BACK` in the top-left corner, and only a primary door
   (`CONTINUE` on the hub and on a settled day's `RESULTS`) shares that header
-  band on the right; the product rule is in [UX sheet chrome](ux).
+  band on the right; the product rule is in [UX sheet chrome](ux). A phone also
+  hangs the drawer's `NAV` door beside `BACK`, so nothing in the body sits under
+  it ([DR-20261128-07](dr-20261128-07)).
 - A settled day's `RESULTS` carries `CONTINUE` in the same corner, but it only
   leaves the sheet: the press returns to Today's Fixtures for the day the clock
   already stands on, or to the `STATS` list when that opened the roundup, and
@@ -75,10 +82,10 @@ press away in the left panel.
   #180](https://github.com/waigore/footballsim/issues/180)). `BACK` stays the
   door that leaves the sheet. A single match report has no `CONTINUE`: it reads
   one fixture, not a day to move on from.
-- The header band belongs to the title. `BACK` ends where the title starts, and
-  a title or caption that would reach the right-hand door is shortened with an
-  ellipsis instead of being painted under it ([issue
-  #180](https://github.com/waigore/footballsim/issues/180)).
+- The header band belongs to the title. `BACK` ends where the title starts, the
+  phone's drawer door in between, and a title or caption that would reach the
+  right-hand door is shortened with an ellipsis instead of being painted under
+  it ([issue #180](https://github.com/waigore/footballsim/issues/180)).
 
 ### The hub's own line
 
@@ -252,7 +259,7 @@ See [DR-20261126-18](dr-20261126-18).
 | Delete a save | Click the row's `X`, then `DELETE` (`Enter` answers it) | Tap `X`, then `DELETE` |
 | Put a delete away | `CANCEL`, `Esc`, `Backspace` or `BACK` → the list, untouched | Tap `CANCEL` |
 | Save or swap a save | Click `SYSTEM` in the left panel, then a row | Tap the `NAV` door, then `SYSTEM`, then the row |
-| Open or close the left panel | Click the tab on the left edge | Tap the `NAV` door on the left edge |
+| Open or close the left panel | Click the tab on the left edge | Tap the `NAV` door in the header |
 | Leave the team page | `‹ BACK`, `Esc`, `Backspace` or `✕` → the season, where it was left | Tap BACK or ✕ |
 | Scroll a sheet | Wheel, trackpad pan, drag, `↑`/`↓`, `Page Up/Down`, `Home/End` | Drag a finger |
 | Pan a wide table sideways | Drag, or a trackpad pan | Drag a finger |
@@ -291,7 +298,7 @@ See [DR-20261126-18](dr-20261126-18).
   [DR-20261128-02](dr-20261128-02), [DR-20261128-03](dr-20261128-03),
   [UX](ux#tap-targets)).
 - The hub drops the table column on a short viewport, so the fixture list gets
-  the width; the panel's tab stays on screen.
+  the width; the drawer door stays in the header, clear of the rows.
 - A result block splits its row into two equal event columns at every width,
   captioned by the clubs above them; a long name or an assist bracket is
   shortened inside its own column, never painted across the gutter.

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-07](dr-20261128-07) | A phone's drawer door hangs in the header, never over a row | accepted | presentation |
 | [DR-20261128-06](dr-20261128-06) | A phone's encyclopedia spends its band on the reading, not on chrome | accepted | presentation |
 | [DR-20261128-05](dr-20261128-05) | SKIP runs the match on to the next whistle | accepted | presentation |
 | [DR-20261128-04](dr-20261128-04) | The match report is written as the match happens | accepted | data-and-browsing |
