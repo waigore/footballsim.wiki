@@ -14,6 +14,11 @@ both a yellow and a red mark does not stack its icons on one row.
 
 ### Screenshots
 
+The hub surface the UX catalogue grades, with its `CONTINUE` door, on the same
+played day.
+
+![Hub, desktop](images/issue-320-hub-1600.png)
+
 Arsenal 4-1 AFC Bournemouth, the fixture of the played day with the most
 events, at 1600x900. `Arsenal` and `AFC Bournemouth` each caption their own
 column, and every event starts on its own line under it.
