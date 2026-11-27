@@ -89,6 +89,11 @@ press away in the left panel.
 - Tap any column header to sort by it; tap it again to reverse. `#` is never
   sorted: it always shows the official league place, and the coloured zone bands
   stay on that place whatever the list order.
+- The place number sits beside its band, never on it: both readings put the band
+  at the row's own edge, the number one indent in, then the club column. Ranks
+  1–6 are the rows a player reads first, so their digits are painted on the panel
+  like every other row's ([issue
+  #308](https://github.com/waigore/footballsim/issues/308)).
 - The reading, the sorted column and the direction are remembered **in the save**,
   so leaving the table or reopening the season brings them back. A save that has
   never been changed opens Compact on a phone and Full on a desktop.
