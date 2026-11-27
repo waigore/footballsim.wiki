@@ -27,6 +27,14 @@ An injured player **never continues**:
 
 The substitute is a fresh body at full stamina; the injured player cannot return.
 
+The **report** obeys the same rule, on both paths. A watched match writes only
+what the engine did with the bodies still on the pitch, and an auto-simmed one
+draws its exits first: no synthetic row — card, goal or assist — names a player
+at or after the minute he went off, and a sent-off player is held to it as well.
+The season's card and goal totals are read from those rows, so a man who has left
+is never credited again. The scoreline is unaffected: the Poisson sample still
+owns how many goals there are, and a goal only moves to a player still on.
+
 ## Season carryover
 
 A body that goes down in a league fixture is out of the **season**, not only the

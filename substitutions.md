@@ -19,7 +19,7 @@ A substitute inherits the replaced player's role, formation slot and position; s
 
 ## Injury changes
 
-An [injured](injuries) player leaves at once. The manager's replacement uses a normal change and a normal window (half-time free). With no change or no window left, the player goes off and the side plays short — the referee does not add a special injury window.
+An [injured](injuries) player leaves at once. The manager's replacement uses a normal change and a normal window (half-time free). With no change or no window left, the player goes off and the side plays short — the referee does not add a special injury window. Either way he takes no further part: the match report never lists a card, goal or assist for him after the minute he went off.
 
 ## Timing
 
