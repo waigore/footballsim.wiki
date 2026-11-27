@@ -275,8 +275,8 @@ Every club carries its absentees through the season, on both outcome paths
   (`INJ` / `BAN`) and the day he is back in the league's date form — `BACK
   5/SEP/2026` — with a ban's day projected from the fixture that ends it
   (`BACK AFTER SEASON` when none does). The saved day count is never printed on
-  either surface ([UX — Team dashboard](ux/team-dashboard),
-  [UX — Player dashboard](ux/player-dashboard)).
+  either surface ([UX — Team dashboard](team-dashboard),
+  [UX — Player dashboard](player-dashboard)).
 
 ## Lineups
 
