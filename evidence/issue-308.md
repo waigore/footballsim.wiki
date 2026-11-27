@@ -1,7 +1,8 @@
 # Evidence — issue #308
 
 - Issue: https://github.com/waigore/footballsim/issues/308
-- PRs: (this fix's PR)
+- PRs: https://github.com/waigore/footballsim/pull/324 (merged)
+- Merged: 2026-11-27 (squash, PR #324)
 - Platform(s) exercised: Linux x86-64 (Xvfb, Mesa llvmpipe), Godot 4.7.2, the real
   `scenes/main.tscn` at 1600x900 and 3024x1648; headless suite
   (`test_league_table_chrome.gd`)
