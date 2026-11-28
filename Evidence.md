@@ -38,7 +38,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #441 Transfer market L2: contracts | ready for review (merged #501) | [evidence/issue-441](evidence/issue-441) |
 | #442 Transfer market L3: club finances and ledger | in progress (this PR) | [evidence/issue-442](evidence/issue-442) |
 | #443 Transfer market L4: windows and association calendars | in progress (merged #495; hub gate waits on #453) | [evidence/issue-443](evidence/issue-443) |
-| #444 Transfer market L5: deal engine | ready for review (PR #523) | [evidence/issue-444](evidence/issue-444) |
+| #444 Transfer market L5: deal engine | ready for review (merged #519) | [evidence/issue-444](evidence/issue-444) |
 | #435 Data: UEFA competitions, 2025/26 entrants and stub clubs | ready for review (merged #474) | [evidence/issue-435](evidence/issue-435) |
 | #436 Sim: UEFA full path, draws, league phase and knockouts | ready for review (merged #482) | [evidence/issue-436](evidence/issue-436) |
 | #437 UX: Europe hub, stages, calendar and animated draws | ready for review (#485) | [evidence/issue-437](evidence/issue-437) |
