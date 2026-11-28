@@ -4,6 +4,8 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-16](dr-20261128-16) | The outcome model follows the real rating spread | accepted | match-outcomes |
+| [DR-20261128-15](dr-20261128-15) | A player's card is derived, and the rules say so | accepted | data-and-browsing |
 | [DR-20261128-14](dr-20261128-14) | A league watch keeps no picker and no reseed | accepted | presentation |
 | [DR-20261128-13](dr-20261128-13) | A table names its clubs in full, everywhere | accepted | presentation |
 | [DR-20261128-12](dr-20261128-12) | The table reads a club's form, not just its totals | accepted | presentation |

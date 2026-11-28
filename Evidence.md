@@ -21,6 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #411 FC full player sub-stats (container; covers #413, #414, #415, #416) | ready for review | [evidence/issue-411](evidence/issue-411) |
 | #418 A league watch still offered Change teams and Restart | ready for review | [evidence/issue-418](evidence/issue-418) |
 | #407 Full club names on every table | ready for review (merged #419) | [evidence/issue-407](evidence/issue-407) |
 | #406 RESULTS roundup filters by league and Teams of Interest | ready for review | [evidence/issue-406](evidence/issue-406) |
