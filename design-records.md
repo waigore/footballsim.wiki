@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-22](dr-20261128-22) | A cup is a destination, and its watch holds the clock | accepted | season-surface |
 | [DR-20261128-21](dr-20261128-21) | The outcome model follows the real rating spread | accepted | match-outcomes |
 | [DR-20261128-20](dr-20261128-20) | A player's card is derived, and the rules say so | accepted | data-and-browsing |
 | [DR-20261128-19](dr-20261128-19) | A watched goal keeps the assist that made it | accepted | rules-fidelity |
