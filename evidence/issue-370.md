@@ -21,13 +21,13 @@ body's 227 units. Desktop reading is unchanged and the body stays scrollable.
 Five club rows are fully visible under the column heads at the page's opening
 scroll position, with the eight-competition strip on one row in the header:
 
-![league page at 411 dp](images/issue-370-league-411.png)
+![league page at 411 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-370-league-411.png)
 
 ### 640×360 dp
 
 Four club rows at the narrowest phone pose the issue measured:
 
-![league page at 640x360 dp](images/issue-370-league-360.png)
+![league page at 640x360 dp](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-370-league-360.png)
 
 ### Desktop, 1600×900
 
@@ -35,7 +35,7 @@ The desktop pose is unchanged: the 168-unit header keeps its title block and
 crumbs, the chips are still the body's first block, and all 20 club rows are on
 the sheet:
 
-![league page at 1600x900](images/issue-370-league-1600.png)
+![league page at 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-370-league-1600.png)
 
 ### Geometry log
 
@@ -80,8 +80,10 @@ How #392 meets the issue's three acceptance bullets:
 The compact header is no longer a constant: `WikiHeader.metrics(..., has_strip)`
 adds the strip's own height to the `‹ BACK` / `✕` row and the crumb band, and
 `body_rect` reads that same number, so the band and the body cannot disagree
-(#392). The wiki side is [UX](ux) §Reading size, [UX — League
-dashboard](ux/league-dashboard), and [DR-20261128-06](dr-20261128-06).
+(#392). The wiki side is [UX](https://github.com/waigore/footballsim/wiki/ux)
+§Reading size, [UX — League
+dashboard](https://github.com/waigore/footballsim/wiki/league-dashboard), and
+[DR-20261128-06](https://github.com/waigore/footballsim/wiki/dr-20261128-06).
 
 Evidence was captured on the current `main` (after the #393 refactor and the
 #399 club-page work that touched the same screen), so the result is not a
