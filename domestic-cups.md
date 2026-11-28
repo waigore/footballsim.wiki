@@ -1,4 +1,4 @@
-# Domestic cups and supercups (2026/27)
+# Domestic cups and supercups
 
 The domestic cups run **beside the leagues on the same season clock**: England's
 FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
