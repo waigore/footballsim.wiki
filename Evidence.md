@@ -21,6 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #380 A watched match can lose a goal between the full-time card and the record | ready for review (merged #387; regression #404) | [evidence/issue-380](evidence/issue-380) |
 | DR-20261128-10 The club page draws the season's position race | design record | [evidence/position-race-20261128](evidence/position-race-20261128) |
 | #382 Calendar day counters need a legend | ready for review | [evidence/issue-382](evidence/issue-382) |
 | #372 Android: New League opens with CREATE SEASON below the fold and no scroll cue | ready for review (merged #397) | [evidence/issue-372](evidence/issue-372) |
