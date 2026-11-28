@@ -6,7 +6,7 @@
   [#428](https://github.com/waigore/footballsim/issues/428) data-access CI,
   [#429](https://github.com/waigore/footballsim/issues/429) runtime cutover,
   [#430](https://github.com/waigore/footballsim/issues/430) wiki Design Record.
-- PRs: [footballsim#461](https://github.com/waigore/footballsim/pull/461)
+- PRs: [footballsim#461](https://github.com/waigore/footballsim/pull/461) (merged 2026-11-28)
 - Platform(s) exercised: Linux x86_64 headless (Godot 4.7.2) and an Xvfb window
   at 1600 × 900 for the picker shot
 - Design: [DR-20261128-16](dr-20261128-16)
