@@ -21,6 +21,12 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #425 Country-stable club IDs + UUID players (container; covers #426–#430) | ready for review (#461) | [evidence/issue-425](evidence/issue-425) |
+| #426 Club id remap to FIFA country + abbr suffix + seed verify | ready for review (#461) | [evidence/issue-425](evidence/issue-425) |
+| #427 Player ids as UUIDs detached from club + seed verify | ready for review (#461) | [evidence/issue-425](evidence/issue-425) |
+| #428 Data-access CI: no abbr club lookup; UUID player ids | ready for review (#461) | [evidence/issue-425](evidence/issue-425) |
+| #429 Runtime defaults, managers and tests cutover to new ids | ready for review (#461) | [evidence/issue-425](evidence/issue-425) |
+| #430 Wiki Design Record: country-stable club ids and UUID players | ready | [evidence/issue-425](evidence/issue-425) |
 | #434 UEFA 2026/27 rules and UX | rules accepted ([DR-20261128-15](dr-20261128-15)); repo docs in [#460](https://github.com/waigore/footballsim/pull/460) | [evidence/issue-434](issue-434) |
 | #418 A league watch still offered Change teams and Restart | ready for review (merged #431) | [evidence/issue-418](evidence/issue-418) |
 | #407 Full club names on every table | ready for review (merged #419) | [evidence/issue-407](evidence/issue-407) |

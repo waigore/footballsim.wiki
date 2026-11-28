@@ -1,3 +1,8 @@
+## DR-20261128-16 — A club's id is its country and its name; a player's id is a UUID
+- **Change:** Club ids are minted once as `{FIFA country}-{abbr}{N}` (`ENG-MUN1`, `WAL-CAR1`) and player ids are UUIDs, so promotion, relegation and roster refreshes never rewrite an identity; abbreviations are display-only, no data API looks a club up by abbreviation, and a new `data-ids` CI job enforces both.
+- **Impact:** Data-and-browsing; `tools/pl_snapshot.py` (mint, remap, verify), the rebuilt seed at `db_version` 9, the repository and every runtime default, new `tools/lint_data_ids.py`, `docs/data.md`, wiki Design Records.
+- **Record:** [DR-20261128-16](dr-20261128-16)
+
 ## DR-20261128-15 — Europe is three tournaments on the domestic clock, frozen at 2026/27
 - **Change:** The Champions League, Europa League and Conference League are now three competitions a save can run beside its domestic leagues — 2026/27 access list frozen, real entrants for England, Spain, Germany and Italy and one stub club per other association's entrant, qualifying with champions and league paths and the drops between the three, a 36-club league phase of eight (UCL, UEL) or six (UECL) matches, and knockouts from a play-off round to a one-off final. Every draw is settled from the season seed before it is shown, so the skippable ceremony cannot change a competition.
 - **Impact:** Rules fidelity; new wiki UEFA club competitions and UX — Europe; `scripts/data/` competition catalog and entrants, new `league_uefa_*` sim modules, `LeagueSeason`/`LeagueSeasonBoot`/`LeaguePlayoffs` extension, Europe UI surfaces, `tools/pl_snapshot.py`; issues #433, #434.
