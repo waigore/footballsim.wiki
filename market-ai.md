@@ -42,7 +42,7 @@ and position:
 
 | Rule | Value |
 |------|-------|
-| Deals per club per day | about 0.012 |
+| Deals per club per day | about 0.028 |
 | Deals per window | 100–150 |
 | Rounds | 1–3, across consecutive dates |
 
