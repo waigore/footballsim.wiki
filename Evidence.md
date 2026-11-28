@@ -18,6 +18,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #481 UEFA after season one: entrants, pots and squad-list reading | in progress (code + wiki PR open; squad-list item waits on #448) | [evidence/issue-481](evidence/issue-481) |
 | #492 Clarify availability across league, cups and Europe | in progress (PR pending) | [evidence/issue-492](evidence/issue-492) |
 | #497 Wiki: Spanish pyramid, Segunda play-offs, B-team block, floor | ready for review (wiki `c6e2017`, docs merged #502) | [evidence/issue-497](evidence/issue-497) |
 | #480 Italian cups: Coppa Italia and Supercoppa Italiana | ready for review (merged #487) | [evidence/issue-480](issue-480) |

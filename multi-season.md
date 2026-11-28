@@ -40,7 +40,7 @@ therefore never skip a window ([Registration and associations](registration)).
 4. expire contracts, open free agency, run AI renewals;
 5. youth intake and the AI squad top-up ([Youth intake](youth-intake));
 6. rebuild fixtures for the new season, with membership from the applied pyramid;
-7. regenerate cup and UEFA entry pools (the access list itself stays frozen);
+7. regenerate cup and UEFA entry pools (the access list and its pot bands stay frozen);
 8. write the windows, prize money and opening balances;
 9. bump `season_label` and `season_index`, set the clock to the first fixture,
    and set status `in_progress`.

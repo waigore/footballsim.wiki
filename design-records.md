@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-35](dr-20261128-35) | Season two keeps the shape: places and cups pick the entrants, a stored band picks the pot | accepted | rules-fidelity |
 | [DR-20261128-34](dr-20261128-34) | Injuries are body-wide; a ban belongs to the competition that booked it | accepted | god-mode-season |
 | [DR-20261128-33](dr-20261128-33) | Spain is a pair: La Liga drops three and La Liga 2 promotes through its own bracket | accepted | god-mode-season |
 | [DR-20261128-32](dr-20261128-32) | A contract is a span, and its wage fits the club's own envelope | accepted | transfer-market |

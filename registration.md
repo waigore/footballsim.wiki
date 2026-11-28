@@ -61,6 +61,14 @@ the three UEFA competitions now, and each cup when its tie state exists.
   not block play — the alternative was a save where most clubs were illegal on
   day one.
 - **Lists freeze at window close.** A registration outside a window is refused.
+- **A UEFA list is this list.** The Champions League, Europa League and
+  Conference League carry the same 25 slots under their own `competition_id`,
+  with four association-trained places and **no non-EU cap** — the cap is an
+  association rule and stays on the domestic list. Association-trained means the
+  player's association matches the club's; no career history is invented to
+  manufacture the quota. A stub entrant has no squad to publish, so its playable
+  eleven is registered automatically, and **force never skips a list or a
+  permit** ([UEFA club competitions](uefa)).
 
 ## Two layers: the list and the permit
 

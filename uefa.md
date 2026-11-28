@@ -13,17 +13,19 @@ page covers only what is continental.
 
 ## The frozen access list
 
-The entry list is **frozen at 2026/27**. It is not recomputed from live
-coefficients, it does not roll on with results, and a save never recalculates it.
-The reason is the same one that keeps the season to one year: a coefficient table
-is a multi-season object, and the game ships one season of football.
+The entry **shape** is **frozen at 2026/27**: which association gets how many
+places, in which round, and which domestic source fills each place. It is not
+recomputed from live coefficients, it does not roll on with results, and a save
+never recalculates it. A coefficient table is a multi-season object, and the game
+ships none — so the bands are minted once and stored, and only the membership
+changes from season to season.
 
 | What is frozen | Where it comes from |
 |----------------|---------------------|
-| Which association gets how many places, and in which round | The published 2026/27 access list |
-| Which clubs fill the shipped countries' places | Real 2025/26 league finishes and cup winners |
-| Which clubs fill every other association's places | Stub clubs, one per entrant |
-| Which pot a league-phase club sits in | A frozen club coefficient band per club |
+| Which association gets how many places, in which round | The published 2026/27 access list, per competition's `access` and `shape` |
+| Which pot a league-phase club sits in | A frozen coefficient band per entrant, in the competition's `pot_bands` |
+| Which clubs fill the shipped countries' places, season one | Real 2025/26 league finishes and cup winners |
+| Which clubs fill every other association's places | Stub clubs, one per entrant, the same ids every season |
 
 A later seed refresh replaces the list wholesale; an open save keeps the copy it
 was created with, exactly as `league_rules` works for the domestic leagues.
@@ -43,12 +45,32 @@ Spanish, seven German, seven Italian — and the other 206 are stubs drawn from 
 associations. Every entrant is a club the encyclopedia can open: a foreign club
 the shipped countries never play still has a name, a country and eleven starters.
 
-**Cup places.** Season one fills the access list's cup-winner slots with the real
-2025/26 cup winners of the shipped associations. A winner already qualified for a
-higher competition passes the place down its league table, as the published
-2026/27 notes do, and the cascade is named on the entrants reading rather than
-hidden. A later season is not modelled: the save ships one season. The cups
-themselves are [Domestic cups and supercups](domestic-cups).
+**Season one** fills the shipped associations' places from the 2025/26 outcomes
+in the seed. A cup winner already qualified for a higher competition passes the
+place down its league table, and the cascade is named on the entrants reading
+rather than hidden. The cups themselves are
+[Domestic cups and supercups](domestic-cups).
+
+**Season two and later** keeps the shape and replaces the membership at the
+rollover ([Multi-season](multi-season)):
+
+| Association | Filled from |
+|-------------|-------------|
+| England, Spain, Germany, Italy | That season's final league places and its cup winners, in the published cascade |
+| Every other association | The same stub club ids in the same slots, season after season |
+| An association whose league is not active | Last season's entrants, labelled **carried over** |
+| A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named |
+
+- League places are spent in order across the three competitions: England's five
+  Champions League places are its top five, its Europa League cup slot is the FA
+  Cup winner, and its Conference League slot is the League Cup winner.
+- **A club is entered once.** The place it takes is consumed, so a cup winner who
+  finished in a higher competition's places passes the cup place down.
+- **No title-holder slot.** The previous Champions League and Europa League
+  winners enter through their association's places like any other club; the seed
+  has no separate space for them.
+- The entrants reading names every club with its place: `PL 3RD`,
+  `FA CUP WINNER`, `CARRIED OVER`, `STUB SLOT`, newest round first.
 
 ## The path
 
@@ -109,6 +131,21 @@ band. A club plays two opponents from each pot — one at home, one away — and
 never meets a club from its own association. The Conference League plays three
 pots' worth of pairs and leaves one pot unpaired, so its six games are spread
 across the same four bands as evenly as six allows.
+
+The band is **stored, not measured**: the seed mints each entrant's band once —
+the top nine entrants of a competition are band 1, the next nine band 2, the next
+nine band 3, and the rest band 4 — and the draw ranks the field by that band,
+never by squad strength, filling pots of nine from the ranked field. The rules
+are:
+
+| Case | Band |
+|------|------|
+| The club already carries one | It keeps it, across every season |
+| The club enters without one | The **median** band of its association's other entrants in that competition |
+| Its association has no other entrant | Pot three of four |
+
+A band inherited this way is written into the save, so the club carries it from
+then on.
 
 | Place after the league phase | What happens |
 |------------------------------|--------------|
@@ -193,9 +230,15 @@ ends for the club carries into next season ([Suspensions](suspensions),
 
 - **No coefficient roll.** The access list is frozen at 2026/27, so a later
   season's entrants come from the rollover's regenerated entry pools, not from a
-  coefficient table ([Multi-season](multi-season)).
-- **No prize money, no squad registration, no home-grown quotas.** Those belong to
-  the club-management career the game does not have.
+  coefficient table, and the bands themselves never move
+  ([Multi-season](multi-season)).
+- **No separate UEFA financial rule set, no home-grown chores and no career
+  inbox.** Squad registration itself is real and lives in
+  [Registration and associations](registration): the Champions League, Europa
+  League and Conference League each carry a 25-slot list with four
+  association-trained places and no non-EU cap, frozen at window close, and the
+  god **force** cannot skip a list or a permit. A stub entrant has no squad to
+  register, so its playable eleven is registered automatically.
 - **No dropped club returning to its domestic league mid-season.** A European
   fixture is separate from the domestic one; a club plays both.
 - **No Super Cup.** The two winners are named on their own podiums and no fixture
