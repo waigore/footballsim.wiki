@@ -2,9 +2,9 @@
 
 The domestic cups run **beside the leagues on the same season clock**: England's
 FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
-Germany's DFB-Pokal and DFL-Supercup; and, when the Italian pyramid ships, the
-Coppa Italia and Supercoppa Italiana. Each is a competition in the save, with
-its own entrants, rounds, draws, fixtures and winner. The screens live in
+Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
+Italiana. Each is a competition in the save, with its own entrants, rounds,
+draws, fixtures and winner. The screens live in
 [UX — Cups](ux/cups) and the data model in
 [DR-20261128-17](dr-20261128-17).
 
@@ -46,7 +46,7 @@ The entry pools are the real 2026/27 ones, cut to the clubs the seed carries.
 | Carabao Cup | Preliminary: the four lowest League Two clubs; round 1: the remaining 88 EFL clubs; round 2: 11 Premier League clubs not in Europe; round 3: 9 Premier League clubs in Europe |
 | Copa del Rey | Preliminary: 20 fifth-tier stubs; round 1: 16 La Liga clubs (all except the Supercopa four) + 86 lower-tier stubs; round 32: the four Supercopa clubs |
 | DFB-Pokal | Round 1: 18 Bundesliga + 18 2. Bundesliga + 4 3. Liga stubs + 24 regional stubs |
-| Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight seeded Serie A clubs |
+| Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs |
 
 A **stub** is a club record with a name, an association, colours and a playable
 rating band, and no licensed squad: the engine synthesises its eleven from that
@@ -67,6 +67,7 @@ results are **frozen priors** in the seed, not a roll-forward:
 | Community Shield | Premier League champion **Arsenal** v FA Cup winner **Manchester City** |
 | DFL-Supercup | Bundesliga champion **Bayern Munich** v the runners-up **Borussia Dortmund** (Bayern won the double) |
 | Supercopa de España | La Liga champion **Barcelona**, runners-up **Real Madrid**, Copa del Rey winner **Real Sociedad**, runners-up **Atlético Madrid** |
+| Supercoppa Italiana | Serie A champion **Internazionale** v the runners-up **Napoli** (Inter won the double) |
 | UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter** |
 
 A cup winner already qualified for a higher European competition passes its
@@ -108,6 +109,7 @@ La Cartuja, the Olympiastadion, or the Supercup's host venue.
 | Copa single leg | extra time, then penalties | — |
 | Copa preliminary and semi-finals | — | extra time, then penalties |
 | DFB-Pokal every round | extra time, then penalties | — |
+| Coppa Italia preliminary | extra time, then penalties | — |
 | Coppa Italia R1–QF | extra time, then penalties | — |
 | Coppa Italia semi-finals | — | extra time, then penalties |
 | Coppa Italia final | extra time, then penalties | — |
