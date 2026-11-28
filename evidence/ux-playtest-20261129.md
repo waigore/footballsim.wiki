@@ -1,4 +1,4 @@
-# UX playtest — 2026-11-29 (Android, 411x914 dp + 640x360 dp)
+# UX playtest — 2026-11-29 (Android 411x914 dp + 640x360 dp · desktop 1600x900 + 3024x1648)
 
 - Platform: Android 16 (API 36) emulator `sdk_gphone64_arm64`, **2400x1080 at
   420 dpi** (411x914 dp, landscape). Second pass after
@@ -128,3 +128,118 @@
   headings; the desktop sheet holds twenty rows and hides the same problem.
 - Locus: `scripts/ui/wiki_body.gd:138-146` appends the `thead` row into the
   scrolling row list rather than painting it above the body.
+
+---
+
+## Desktop run — macOS, 1600x900 + 3024x1648
+
+- Platform: macOS 27.2 arm64, Godot 4.7.2, desktop build from `cf3d0b1`
+  (`docs(deferred): clear Spanish pair and season-two UEFA entrants (#542)`) on `main`.
+- Method: the real `res://scenes/main.tscn` booted in-engine and driven with genuine
+  `InputEventKey` / `InputEventMouseButton` objects through `main._input`, so every
+  press went through the game's own hit tables and router; frames were read from the
+  live viewport. The host session was screen-locked, so no OS screenshot or synthetic
+  input was possible, and no scene state was written directly to move the session on.
+  Each run used its own Godot user dir.
+- Session: main menu (hover `NEW LEAGUE`) → `SETTINGS` → `QUIT` confirm (Esc, cancel)
+  → `START SIM` picker → `NEW LEAGUE` wizard (defaults: Premier League + England cups
+  + UEFA, generated calendar) → `CREATE SEASON` → hub → drawer → `TABLES` (settled)
+  → club page → hub → `CALENDAR` → hub → arm a `CHAMPIONS LEAGUE · Q1` row (`WATCH`)
+  → `CONTINUE` briefing → kick off → **one UEFA tie watched to full time** (`8x`,
+  highlights; pause, hover, names probed) → held `FULL TIME` card → hub with the
+  result. The same non-match surfaces were then re-shot at 3024x1648.
+
+### Desktop legibility pass (`RUB-P1-07`)
+
+- 1600x900 runs on a 1600x900 canvas with the chrome scale at 1.25 (design space
+  1280x720); 3024x1648 keeps the scale at 1.25 on a 1651x900 canvas (design space
+  1320.8x720) and upscales it 1.83x to the window, so every caption lands ~1.8x
+  larger in pixels.
+- Menu, settings, quit confirm, wizard, picker, hub, drawer, table, calendar, club
+  page and the pre-match briefing were compared side by side: captions, hints and
+  secondary copy stay inside their panels at both sizes and nothing is painted at a
+  fixed pixel size. The match overlay's own sizing is not judged.
+
+### Desktop clean passes worth recording
+
+- Drawer closes on navigation: after `TABLES` the panel slides out and the table's
+  `#`/`CLUB` columns are fully visible with no overlap.
+- Table, calendar and club page are clean at both sizes: rank + place bands + full
+  club names; the calendar carries the `FIXTURES PLAYED / TOTAL` legend (#382's fix
+  is in); AFC Bournemouth's page renders season, finances and the currency toggle
+  without clipping.
+- The pre-match `CONTINUE IN 10 s` countdown really does kick the watch off when
+  left alone.
+- Watch → whistle → record: Drita 0–0 KuPS (UCL Q1, 1st leg) played to
+  `90:00 +04:06` in highlights at 8x; the held `FULL TIME` card lists the scoreline
+  and its return prompt; dismissing it returns to the hub where the same row reads
+  `FT · Drita · KuPS · 0–0` with both yellow cards. `CHANGE TEAMS` is painted
+  disabled for the league watch (#418 holds).
+
+![Desktop main menu, 1600x900](images/ux-20261129-menu-1600.png)
+![Desktop league hub, 1600x900](images/ux-20261129-hub-1600.png)
+![The same hub at 3024x1648 — type and chrome grow with the window](images/ux-20261129-hub-3024.png)
+![Match HUD while watching](images/ux-20261129-match-hud-1600.png)
+![Held full-time card](images/ux-20261129-full-time-1600.png)
+![Hub after the whistle: the watched tie is FT](images/ux-20261129-hub-after-ft-1600.png)
+![League table, settled](images/ux-20261129-table-1600.png)
+![Calendar with the played/total legend](images/ux-20261129-calendar-1600.png)
+![Club page in the encyclopedia](images/ux-20261129-club-1600.png)
+![Pre-match briefing](images/ux-20261129-prematch-1600.png)
+
+### Desktop findings
+
+#### D1 — The picker's `ALL` footer runs the club count into the league list
+
+- Kind: bug (copy/format) · Severity: minor
+- Issue: duplicate of #557 (same `clubs_line` caption, same locus
+  `scripts/ui/team_select.gd:221` fed by `scripts/ui/league_chrome.gd:241`); desktop
+  evidence added to that issue. The first report on this run's page listed it as F1;
+  the issue raised for it (#560) was closed in #557's favour.
+- At 1600x900 and 3024x1648 the whole sentence fits and reads
+  `234 PREMIER LEAGUE + CHAMPIONSHIP + LEAGUE ONE + LEAGUE TWO + NATIONAL LEAGUE + LA LIGA + BUNDESLIGA + 2. BUNDESLIGA + SERIE A + SERIE B + LA LIGA 2 CLUBS`:
+  the count is glued to the first competition and `CLUBS` trails the list.
+
+![Picker at 1600x900](images/ux-20261129-picker-1600.png)
+![The ALL footer line](images/ux-20261129-f1-picker-foot.png)
+![The same picker at 3024x1648](images/ux-20261129-picker-3024.png)
+
+#### D2 — A Q1 first leg is captioned `MATCHDAY 1`; the HUD then drops the round
+
+- Kind: inconsistency · Severity: minor
+- Issue: https://github.com/waigore/footballsim/issues/561
+- The same Drita v KuPS tie is labelled three ways:
+  - hub header `UEFA NIGHT · CHAMPIONS LEAGUE · Q1`, row sub-label `1st Leg`;
+  - briefing `CHAMPIONS LEAGUE · MATCHDAY 1 · 7/JUL/2026 · 12:30`;
+  - match HUD `CHAMPIONS LEAGUE · ATT. 17,000` (no round at all).
+- A first qualifying round tie is a two-legged tie, not a matchday.
+- Locus: `MatchBilling.caption()` always emits `"%s · MATCHDAY %d"` for non-friendly
+  fixtures, defaulting the matchday to 1 when the fixture has none.
+
+![Hub label for the same tie](images/ux-20261129-f2-hub-head.png)
+![Briefing header](images/ux-20261129-f2-brief-head.png)
+![HUD competition line](images/ux-20261129-f2-hud-head.png)
+
+#### D3 — `0 OF 380 PLAYED` does not move when a cup tie is played
+
+- Kind: enhancement · Severity: polish
+- Issue: https://github.com/waigore/footballsim/issues/562
+- After the watched UEFA tie is recorded (`FT · Drita · KuPS · 0–0` on the same
+  sheet) the hub header still reads `7/JUL/2026 · 0 OF 380 PLAYED`. The 380 is the
+  Premier League's fixture count; the cup and UEFA fixtures listed beside it are not
+  in the number, and nothing says so.
+
+![Header counter beside the played row](images/ux-20261129-f3-head.png)
+![The played row](images/ux-20261129-f3-row.png)
+
+### Desktop smaller observations (not filed)
+
+- The hub repeats an identical competition header after each kickoff slot (12:30
+  Champions League Q1 → 12:30 Conference Q1 → 15:00 Champions League Q1) with no time
+  marker on the header, so the list looks duplicated.
+- The HUD's `ATT.` prints the home club's stadium capacity (Drita 17,000 is the
+  seed's capacity), so every match is a full house — likely placeholder data.
+- The hub's `BACK` is painted as a live door at the stack root even though #169 makes
+  it intentionally inert.
+- A league watch keeps a disabled `CHANGE TEAMS` door; disabled, so recorded rather
+  than filed (#418's fix).
