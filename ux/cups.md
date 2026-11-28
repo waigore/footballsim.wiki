@@ -22,7 +22,7 @@ difference is named.
 |--------|----------|
 | Cups hub | The save's domestic cup state at a glance: one card per cup and supercup of each active country, with its stage (`ROUND 1`, `ROUND OF 16`, `SEMI-FINALS`, `FINAL`), the date of its next cup night, and the count of clubs still in it. `TONIGHT` lists the day's cup fixtures with the same `AUTO` / `WATCH` grammar the league hub uses. The pending-draw door appears when a draw has been settled but not yet shown. `BACK` top-left, `CONTINUE` top-right |
 | Cup hub | One competition on its own page: the stage rail (every round, played and ahead), the draw door, the next tie with both clubs by full name, and the list of that cup's fixtures. A supercup opens on its single match or its semi-final pair |
-| Bracket | The knockout rounds as a bracket, the first round at the edge through to the final. Each tie carries its legs and scores, the aggregate, and any extra time or shootout. A `WATCH` chip sits on an unplayed tie and a `▶` on a played one, opening the report exactly as a league fixture does |
+| Bracket | The knockout rounds as a bracket, the first round at the edge through to the final. Each tie carries its legs and scores, the aggregate, and any extra time or shootout. An unplayed tie reads its date; a played one carries a `▶` that opens its report. A cup tie is auto-simmed, so it carries no `WATCH` chip |
 | Draw | The ceremony: pots on their own rail, one club revealed at a time with its pot and its new opponent, the fixture list filling in beside it. `SKIP` settles the whole draw at once and lands on the same cup. A draw already shown reads as a settled list with `RUN AGAIN` absent — a settled draw is not redrawn |
 | Podium | `DOMESTIC HONOURS` as its own block: one line per cup and supercup naming its winner and runner-up, the final's score and any shootout. Absent from a save that does not run that country's cups |
 
@@ -34,7 +34,7 @@ difference is named.
 | Cups hub → cup card | That cup's hub |
 | Cup hub → draw door | The draw ceremony for the round waiting to be drawn |
 | Cup hub → stage rail | The bracket, positioned at that round |
-| Cup hub / bracket → tie | The report of a played tie, or its pre-match briefing when `WATCH` is set |
+| Cup hub / bracket → tie | The report of a played tie |
 | Tie → club name | The club's team page |
 | Calendar → a cup day | That night's fixtures, captioned with the cup |
 
@@ -47,7 +47,7 @@ and never leaks into the league pages' history.
 |---------|-------------|
 | Today's Fixtures | Cup fixtures appear under their own competition heading beside the leagues, on the day they are due |
 | Calendar | A cup day carries the cup's caption, its fixtures in the day's list, and the cup chip beside the existing competition chips |
-| Teams of interest | A stub club can be followed, watched and removed like any other; every one of its cup fixtures keeps the same `WATCH` grammar |
+| Teams of interest | A stub club can be followed and removed like any other; its cup fixtures appear on Today's Fixtures with the cup's own caption |
 | Results roundup | A cup night's results group under their competition heading and appear in the roundup with the same score line, scorers and report door |
 | Stats | `GOALS` and `ASSISTS` read each competition's own ledger; nothing sums across leagues and cups |
 | Encyclopedia | A hub per cup — results, scorer chart, fixtures ahead — beside the domestic hubs. A cup hub has no table; it has a bracket |

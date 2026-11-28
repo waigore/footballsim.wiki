@@ -128,9 +128,10 @@ slot. The supercups open their season — the Community Shield and DFL-Supercup 
 August, the Supercopa and Supercoppa in January.
 
 `Continue` settles a cup night in the same chunk a league matchday uses, so a
-124-club round cannot freeze the screen. A cup fixture marked **Watch** holds the
-clock exactly as a league fixture does, and the result lands on the hub when the
-match returns.
+124-club round cannot freeze the screen. A cup tie is **auto-simmed**: it settles
+on its date with the season's Poisson model, and its report opens from the hub
+and the bracket. A cup fixture cannot be marked Watch in this slice — the live
+broadcast stays a league and friendly surface.
 
 Cup fixtures never enter a league table. A cup competition has no table: its
 standing is its bracket.
