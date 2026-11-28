@@ -9,7 +9,7 @@
 - PRs: [footballsim#461](https://github.com/waigore/footballsim/pull/461)
 - Platform(s) exercised: Linux x86_64 headless (Godot 4.7.2) and an Xvfb window
   at 1600 × 900 for the picker shot
-- Design: [DR-20261128-16](dr-20261128-15)
+- Design: [DR-20261128-16](dr-20261128-16)
 
 ## Expected
 
@@ -102,7 +102,7 @@ Capture: `xvfb-run -a godot --path . --resolution 1600x900 --script res://tools/
 
 ### Wiki (#430)
 
-- Record: [DR-20261128-16](dr-20261128-15)
+- Record: [DR-20261128-16](dr-20261128-16)
 - Design Changelog: first entry
 - `docs/data.md` points at the record and documents `remap`.
 
