@@ -44,8 +44,10 @@ their own round and tie state ([Domestic cups and supercups](domestic-cups)).
 | Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
 | Second season | Not in v1: a save stops at its podium, and a new save is a new file |
 
-Club and fixture ids are namespaced (`LL-BAR`, `BL-FCB`, `BL2-BSC`, `SA-INT`, `SB-PAL`),
-so a refresh can never collide a club or fixture across competitions. A cross-league
+Club ids are country-stable (`ENG-MUN1`, `WAL-CAR1`, `ITA-INT1`) and player ids are
+UUIDs, both minted once and kept, so promotion and relegation never rewrite an
+identity ([DR-20261128-16](dr-20261128-16)); fixture ids carry their competition
+(`ll-espn-…`, `sb-espn-…`), so a refresh can never collide one across leagues. A cross-league
 friendly in single-match mode has no league table; its sides keep their own
 competition names in the caption and HUD.
 
