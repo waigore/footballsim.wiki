@@ -1,7 +1,7 @@
 # Evidence — issue #439
 
 - Issue: https://github.com/waigore/footballsim/issues/439
-- PR: https://github.com/waigore/footballsim/pull/479 (docs, open)
+- PR: https://github.com/waigore/footballsim/pull/479 (merged 2026-11-28)
 - Platform(s) exercised: not applicable — rules, wiki and docs only; no runtime surface changes
 
 ## Expected
