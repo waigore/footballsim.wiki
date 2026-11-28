@@ -42,3 +42,22 @@ Two defects were found by reading these frames and fixed before the PR:
 2. The result line named the winner and the runner-up but the score's order was
    the tie's home side, so a card could read `Arsenal BEAT Manchester City 0–1`.
    The score now reads from the winner's side, with any shootout appended.
+
+## The rest of the surface (this branch)
+
+The bracket, the draw ceremony, the calendar cup night, the wizard's cup
+switches and the encyclopedia cup page were captured on the same season:
+
+![New League with a country's domestic-cups switch](images/ux-20261128-cup-wizard.png)
+
+![Cups hub from this branch](images/ux-20261128-cup-hub.png)
+
+![Cup bracket with both clubs and TO PLAY or the score](images/ux-20261128-cup-bracket.png)
+
+![Draw ceremony, settled before it opens](images/ux-20261128-cup-draw.png)
+
+![A cup night on the calendar](images/ux-20261128-cup-calendar.png)
+
+![Domestic honours on the podium](images/ux-20261128-cup-podium.png)
+
+![The cup page in the encyclopedia](images/ux-20261128-cup-encyclopedia.png)
