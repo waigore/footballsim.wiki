@@ -1,7 +1,7 @@
 # Evidence — issue #481
 
 - Issue: https://github.com/waigore/footballsim/issues/481
-- PR: https://github.com/waigore/footballsim/pull/0000 (code + this wiki)
+- PR: https://github.com/waigore/footballsim/pull/509 (code + this wiki)
 - Platforms exercised: desktop 1600x900 and phone pose 913x411 (touch layout), both
   captured in-engine by `tools/uefa_season_shots.gd`
 - Wiki SoT: [UEFA club competitions](uefa) · [Registration and associations](registration) · [Multi-season](multi-season)
