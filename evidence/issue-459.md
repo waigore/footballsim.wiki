@@ -3,7 +3,8 @@
 | Field | Value |
 |-------|-------|
 | **Issue** | [#459](https://github.com/waigore/footballsim/issues/459) |
-| **Record** | [DR-20261128-22](dr-20261128-22) |
+| **Record** | [DR-20261128-17](dr-20261128-17); the watched-tie rule of [DR-20261128-22](dr-20261128-22) is still ahead of code (#475) |
+| **PR** | [#477](https://github.com/waigore/footballsim/pull/477) (merged) |
 | **Capture** | `godot --path . --resolution 1600x900 --script res://tools/cups_shots.gd` |
 
 A generated Premier League season with England's cups on, played to 26 December
