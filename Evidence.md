@@ -147,5 +147,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #280 Load League row prints the save's raw status token | resolved (merged #296) | [evidence/issue-280](issue-280) |
 | #281 Stats month stepper's chevron reads as the GOALS arrow | resolved (merged #296) | [evidence/issue-281](issue-281) |
 | #282 UX VLM catalogue: match-hud and league-hub baselines | resolved (merged #296) | [evidence/issue-282](issue-282) |
+| #370 Encyclopedia league page opens on one club row on a phone | resolved (merged #392) | [evidence/issue-370](issue-370) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
