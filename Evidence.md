@@ -18,6 +18,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #512 UI architecture: Controls, reactive bus, Theme, CI | in progress (DR-20261128-37) | [evidence/issue-512](evidence/issue-512) |
 | #506 Domestic cups after NEW SEASON: entry pools and supercup pairings | in progress (code PR open) | [evidence/issue-506](evidence/issue-506) |
 | #481 UEFA after season one: entrants, pots and squad-list reading | entrants/pots shipped (#509); the squad-list force item waits on #448 | [evidence/issue-481](evidence/issue-481) |
 | #492 Clarify availability across league, cups and Europe | ready for review (merged #503) | [evidence/issue-492](evidence/issue-492) |

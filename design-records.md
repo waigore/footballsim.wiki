@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-37](dr-20261128-37) | Chrome is Controls; the HUD and pitch paint | accepted | presentation |
 | [DR-20261128-36](dr-20261128-36) | The domestic cups refill from the season that filled them | accepted | rules-fidelity |
 | [DR-20261128-35](dr-20261128-35) | Season two keeps the shape: places and cups pick the entrants, a stored band picks the pot | accepted | rules-fidelity |
 | [DR-20261128-34](dr-20261128-34) | Injuries are body-wide; a ban belongs to the competition that booked it | accepted | god-mode-season |

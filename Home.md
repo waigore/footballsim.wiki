@@ -8,6 +8,7 @@ Sources of truth for product behavior. In-repo `docs/` stay short (pillars, rubr
 | [AI](ai) | Non-player systems (cite rules; do not redefine them) |
 | [UX](ux) | Screens, flows, control behavior SoT |
 | [Design Records](design-records) | Accepted design decisions |
+| [UI architecture](dr-20261128-37) | Controls-first chrome, reactive bus, one Theme, canvas budget |
 | [Design Changelog](design-changelog) | Newest-first digest of records |
 | [Evidence](Evidence) | Issue proof (screenshots, logs) |
 
