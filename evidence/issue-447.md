@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/447
 - Platform(s) exercised: macOS desktop and a handset pose (the player page's
-  TRANSFER block shows `CLEARANCE` as a state); headless for the suites and the
-  isolated run.
+  TRANSFER block shows `CLEARANCE` with its `CLEARS` date); headless for the
+  suites and the isolated run.
 
 ## Expected
 
@@ -46,9 +46,19 @@ agreed: clearance_pending, clears on 2026-08-25
 outcome: failed (window_closed)
 ```
 
+### Player page (the inspector)
+
+A cross-association move paused for clearance reads `STATE CLEARANCE` with a
+`CLEARS 2026-08-22` line — the state and the date on the deal's inspector.
+
+![Player page clearance block, desktop](images/market-20261128-inspector-clearance-1600.png)
+
+![Player page clearance block, handset pose](images/market-20261128-inspector-clearance-phone-1826.png)
+
 ### Suites
 
-`tests/test_market_clearance.gd` (8 tests) pins the cross-association wait, the
-domestic exception, the no-money failure, the window-close failure, the
-deterministic length, the pending-then-registered registration, the cleared
-signing and the verb.
+`tests/test_market_clearance.gd` pins the cross-association wait, the domestic
+exception, the no-money failure, the window-close failure, the deterministic
+length, the pending-then-registered registration, the cleared signing, and the
+player page's clearance line — `test_the_player_page_shows_clearance_with_a_date`
+reads the TRANSFER block and asserts the `CLEARS` date — plus the verb.

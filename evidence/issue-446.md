@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/446
 - Platform(s) exercised: macOS desktop and a handset pose (the player page's
-  TRANSFER block, unchanged grammar); headless for the suites and the isolated
-  run.
+  TRANSFER block itemises fee, agent, bonus, sell-on and solidarity); headless
+  for the suites and the isolated run.
 
 ## Expected
 
@@ -39,8 +39,21 @@ market_sim clauses: {"buyer_cost":45000000,"clause":35000000,"clause_met":true,
 The ten-percent sell-on is 4.0M on a 40M fee; the five-percent solidarity is
 2.0M; the buyer cost is fee + agent + bonus + the attributed shares.
 
+### Player page (the inspector)
+
+After a second permanent sale the TRANSFER block reads `FEE £8.0M`,
+`AGENT £800K`, `BONUS £500K`, `SELL-ON £800K TO ARSENAL (10%)` and
+`SOLIDARITY £400K` — every extra on the surface, not only in the ledger.
+
+![Player page transfer block, desktop](images/market-20261128-inspector-terms-1600.png)
+
+![Player page transfer block, handset pose](images/market-20261128-inspector-terms-phone-1826.png)
+
 ### Suites
 
-`tests/test_market_clauses.gd` (9 tests) pins the clause consent, the sell-on,
-the agent and bonus ledger lines, the solidarity split and its 5% sum, training
-on a first move only, the bootstrap fiction, the inspector extras and the verb.
+`tests/test_market_clauses.gd` pins the clause consent, the sell-on, the agent
+and bonus ledger lines, the solidarity split and its 5% sum, training on a first
+move only, the bootstrap fiction, and the player page's own TRANSFER block —
+`test_the_inspector_itemises_fee_agent_bonus_sell_on_and_solidarity` reads the
+block and asserts the fee, agent, bonus, sell-on and solidarity lines — plus the
+verb and the attribution edges.
