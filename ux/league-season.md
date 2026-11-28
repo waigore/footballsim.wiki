@@ -14,7 +14,7 @@
 | New league | Save name, opening blank with `My League Sim` painted in the box as a hint (typed on the keyboard; an untouched form saves as `My League Sim`, a save already called `League 1` keeps its name) ([DR-20261128-11](dr-20261128-11)), then one country heading per country — England, Spain, Germany — with a toggle per league under it (`PREMIER LEAGUE`, `CHAMPIONSHIP`, `LEAGUE ONE`, `LEAGUE TWO`, `NATIONAL LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`), the cascade below ([DR-20261126-18](dr-20261126-18)), shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date, status and an active-league badge (`PL`, `LL`, `BL`, `BL2`, `PL+LL`), and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
 | Hub | Title `Today's Fixtures` (the pose, never the save's name — title case, unlike every other sheet's caps kicker); caption `date · n OF m PLAYED` with `FINISHING THE WATCHED MATCH` while a left-behind watch settles and no per-league gameweek text; every league group under its own heading naming the competition and its gameweek (`PREMIER LEAGUE · GW 7`), a single-league day included, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and on a played one `FT`, the score and each side's goals, cards and injuries in a column under its own name ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
-| Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` reading and sort state. **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
+| Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` / `FORM` reading and sort state. **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits; **Form** is `#`, club, the club's last five results as `W` / `D` / `L` pips, and `PTS` ([DR-20261128-12](dr-20261128-12)). The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every number column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier; every club row opens that club's team page; `BACK` top-left and the three reading doors alone in the bottom bar |
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league; `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league: `SEARCH CLUBS` filters the actives' clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK` |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
@@ -67,7 +67,7 @@ press away in the left panel.
   leaves the season ([DR-20261125-18](dr-20261125-18)).
 - The hub's fixtures and table now run to the window's bottom edge, because no
   bar is reserved for doors. The table sheet keeps its own bottom bar with only
-  its two reading doors (`COMPACT`, `FULL`); `BACK` is in the header like every
+  its three reading doors (`COMPACT`, `FULL`, `FORM`); `BACK` is in the header like every
   other sheet, and the podium carries `BACK` beside `TABLE` / `MAIN MENU`.
 - Every sheet hangs its `BACK` in the top-left corner, and only a primary door
   (`CONTINUE` on the hub and on a settled day's `RESULTS`) shares that header
@@ -119,12 +119,14 @@ The hub names its page, not the save ([DR-20261127-03](dr-20261127-03)).
 |---------|---------|---------|
 | **Compact** | `#`, club, `P W D L GF GA GD PTS` | Phone |
 | **Full** | `#`, club; **OVERALL** `P W D L GF GA GD PTS`; **HOME** `P W D L GF GA`; **AWAY** `P W D L GF GA` | Desktop |
+| **Form** | `#`, club, the last five results as `W` / `D` / `L` pips, `PTS` | — |
 
-- The gold door in the bottom bar is the reading on screen; the other one switches to it.
-- Tap any column header to sort by it; tap it again to reverse. `#` is never
+- The gold door in the bottom bar is the reading on screen; the other two switch
+  to theirs.
+- Tap any number column header to sort by it; tap it again to reverse. `#` is never
   sorted: it always shows the official league place, and the coloured zone bands
   stay on that place whatever the list order.
-- The place number sits beside its band, never on it: both readings put the band
+- The place number sits beside its band, never on it: every reading puts the band
   at the row's own edge, the number one indent in, then the club column. Ranks
   1–6 are the rows a player reads first, so their digits are painted on the panel
   like every other row's ([issue
@@ -132,12 +134,23 @@ The hub names its page, not the save ([DR-20261127-03](dr-20261127-03)).
 - The reading, the sorted column and the direction are remembered **in the save**,
   so leaving the table or reopening the season brings them back. A save that has
   never been changed opens Compact on a phone and Full on a desktop.
-- A sort chosen in Full is kept when the reading switches to Compact, but Compact
-  lists the official order while that column is hidden: the strip never sorts by
-  a number the player cannot see.
-- Both readings show the same overall record; Full only adds the home and away
+- A sort chosen in Full is kept when the reading switches to Compact or Form, but
+  those readings list the official order while that column is hidden: the strip
+  never sorts by a number the player cannot see.
+- Compact and Full show the same overall record; Full only adds the home and away
   splits. The numbers share the row's width, so eight of them fill it instead of
   crowding one end and leaving a dead gap before points.
+- **Form** answers one question the record cannot: who is on a run. Each row
+  carries the club's **last five** results as one pip each, `W` in green, `D` in
+  grey, `L` in red, **oldest first** with the most recent beside the points they
+  earned; a caption under the head band, `LAST 5 · OLDEST FIRST`, names the
+  order. A club with fewer than five results shows the pips it has, and a club
+  with none shows an em dash — nothing is invented and no placeholder box reads
+  as a defeat ([DR-20261128-12](dr-20261128-12)).
+- The form comes from the save's own played fixtures in calendar order — the
+  same rows the table, the roundup and the club page read — so the pips never
+  disagree with the record. The `FORM` head carries no sort door: the reading
+  lists the official order, and `PTS` still sorts when a player asks.
 - A phone sheet keeps the whole record on one line: the number boxes and the air
   between them tighten before the club name does. Below that floor — a window
   narrower than a phone — the sheet pans sideways.
@@ -262,7 +275,7 @@ See [DR-20261126-18](dr-20261126-18).
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
 | Follow / unfollow a club | Hold a club's name (`FOLLOW` / `STOP FOLLOWING` on its card), or the team page's header door, while a season is open | Press and hold the name; tap the card's door, or the header door |
-| Switch the table reading | Click `COMPACT` or `FULL` in the table's bottom bar | Tap the door |
+| Switch the table reading | Click `COMPACT`, `FULL` or `FORM` in the table's bottom bar | Tap the door |
 | Sort the table | Click a column header; click again to reverse | Tap the header |
 | Watch a goal | Click the `▶ PLAY` chip beside it, or press `1`–`9` for that goal | Tap the chip |
 | Leave a goal clip | `S` skips it, or it ends by itself → the report, where it was left | Tap skip, or wait |
@@ -312,7 +325,7 @@ See [DR-20261126-18](dr-20261126-18).
 - A result block splits its row into two equal event columns at every width,
   captioned by the clubs above them; a long name or an assist bracket is
   shortened inside its own column, never painted across the gutter.
-- The table's compact and full readings both aim to show every column on a phone
+- The table's compact, full and form readings all aim to show every column on a phone
   in landscape: the club column takes what the record leaves, and a longer name is
   shortened with an ellipsis. Portrait phones and narrow windows pan sideways
   instead.
@@ -322,7 +335,7 @@ See [DR-20261126-18](dr-20261126-18).
   doors stay fixed. Drag, wheel, trackpad pan and the scroll keys all move it
   ([ux](ux) scroll contract).
 - On a narrow sheet the zone legend moves up beside the title, because the bottom
-  bar belongs to the two reading doors.
+  bar belongs to the three reading doors.
 - The `▶ PLAY` chip is 44×26 design units beside its goal, and the number keys
   do the same job, so neither touch nor keyboard depends on hover.
 - A date's weekday bubble answers a hover with a mouse and a held press on a
