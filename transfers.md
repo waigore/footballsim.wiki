@@ -3,7 +3,7 @@
 A save runs a working transfer market across its active associations: every
 player holds a contract, every club holds money and a squad list, and clubs buy,
 sell and loan beside the season clock. The screens live in
-[UX — Transfer hub](ux/transfer-hub); the records and the deal lifecycle are
+[UX — Transfer hub](transfer-hub); the records and the deal lifecycle are
 recorded in [DR-20261128-23](dr-20261128-23).
 
 The market is part of the **world sim**, not a career mode (see §Posture).

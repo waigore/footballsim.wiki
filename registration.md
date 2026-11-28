@@ -4,7 +4,7 @@ A transfer is not complete until the player can be **picked**. Registration is
 the eligibility layer, separate from the contract and the deal: per competition,
 with squad slots, homegrown and association-trained quotas, and a labour-permit
 layer that can leave a signed player ineligible. The screens live in
-[UX — Transfer hub](ux/transfer-hub); the three records are
+[UX — Transfer hub](transfer-hub); the three records are
 [DR-20261128-23](dr-20261128-23), and the free-agent exception is
 [DR-20261128-27](dr-20261128-27).
 

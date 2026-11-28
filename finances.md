@@ -2,7 +2,7 @@
 
 Every club holds cash, a reputation and a ledger: every movement of money in the
 market is a row, and nothing moves by a side effect. The screens live in
-[UX — Transfer hub](ux/transfer-hub). Currency display and the FFP measure are
+[UX — Transfer hub](transfer-hub). Currency display and the FFP measure are
 recorded in [DR-20261128-24](dr-20261128-24) and
 [DR-20261128-29](dr-20261128-29).
 

@@ -3,7 +3,7 @@
 The world sim runs a market whether or not the player touches it: clubs value
 players, shortlist, bid, negotiate and sign across the season, on about 150 deals
 a window. The same numbers drive the UI, so a player never reads a valuation the
-AI disagrees with. The screens live in [UX — Transfer hub](ux/transfer-hub); the sandbox contract is
+AI disagrees with. The screens live in [UX — Transfer hub](transfer-hub); the sandbox contract is
 [DR-20261128-31](dr-20261128-31).
 
 ## Valuation

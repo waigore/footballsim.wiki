@@ -4,7 +4,7 @@ Squads must be replenished and the player pool must have an exit, or a save that
 runs season after season fills with the same faces and the free-agent list grows
 without bound. Each rollover every club generates **2–8 youth players**, and
 ageing **retires** the oldest. The screens live in
-[UX — Transfer hub](ux/transfer-hub); retirement and the no-development rule are
+[UX — Transfer hub](transfer-hub); retirement and the no-development rule are
 [DR-20261128-25](dr-20261128-25).
 
 ## Intake

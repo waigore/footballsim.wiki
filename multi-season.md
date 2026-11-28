@@ -2,7 +2,7 @@
 
 A save runs **season after season**, not one podium and stop. Season 2 is the
 same save with season 1 archived; the rollover is one idempotent step on the
-shared clock. The screens live in [UX — Transfer hub](ux/transfer-hub) and
+shared clock. The screens live in [UX — Transfer hub](transfer-hub) and
 [UX — League season](ux/league-season); the schema and rollover order are
 [DR-20261128-30](dr-20261128-30), and ageing is
 [DR-20261128-25](dr-20261128-25).
