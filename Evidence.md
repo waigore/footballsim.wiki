@@ -23,6 +23,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | DR-20261128-10 The club page draws the season's position race | design record | [evidence/position-race-20261128](evidence/position-race-20261128) |
 | #382 Calendar day counters need a legend | ready for review | [evidence/issue-382](evidence/issue-382) |
+| #372 Android: New League opens with CREATE SEASON below the fold and no scroll cue | ready for review (merged #397) | [evidence/issue-372](evidence/issue-372) |
 | #371 A phone's drawer door covered rows and stole their press | ready for review | [evidence/issue-371](evidence/issue-371) |
 | #364 Live Highlights / Goals only re-sim instead of playing back the chance | ready for review (merged #366) | [evidence/issue-364](evidence/issue-364) |
 | #360 Match xG as goal expectation + residual OT threat (container; covers #361, #362, #363) | ready for review (#367) | [evidence/issue-360](evidence/issue-360) |
