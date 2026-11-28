@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-39](dr-20261128-39) | The sim tree is declared packages with a one-way dependency DAG | accepted | architecture |
 | [DR-20261128-38](dr-20261128-38) | A UEFA list is twenty-five slots, and force signs past it but cannot pick the player | accepted | transfer-market |
 | [DR-20261128-37](dr-20261128-37) | Chrome is Controls; the HUD and pitch paint | accepted | presentation |
 | [DR-20261128-36](dr-20261128-36) | The domestic cups refill from the season that filled them | accepted | rules-fidelity |
