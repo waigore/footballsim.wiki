@@ -31,6 +31,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #439 Transfer market L0: scope lift, wiki domains and Design Records | ready for review (merged #479) | [issue-439](issue-439) |
 | #440 Transfer market L1: multi-season continuity and rollover | ready for review (merged #491) | [evidence/issue-440](evidence/issue-440) |
 | #441 Transfer market L2: contracts | ready for review | [evidence/issue-441](evidence/issue-441) |
+| #443 Transfer market L4: windows and association calendars | in progress (#495) | [evidence/issue-443](evidence/issue-443) |
 | #435 Data: UEFA competitions, 2025/26 entrants and stub clubs | ready for review (merged #474) | [evidence/issue-435](evidence/issue-435) |
 | #436 Sim: UEFA full path, draws, league phase and knockouts | ready for review (merged #482) | [evidence/issue-436](evidence/issue-436) |
 | #437 UX: Europe hub, stages, calendar and animated draws | ready for review (#485) | [evidence/issue-437](evidence/issue-437) |

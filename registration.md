@@ -15,17 +15,28 @@ Four associations ship: England (FA), Spain (RFEF), Germany (DFB) and Italy
 
 ## Windows
 
-| Association | First window | Second window |
-|-------------|--------------|---------------|
-| All four | 10 June – 1 September | 1 January – 2 February |
+The 2026/27 dates are real, per association; a later season's dates are
+generated from the defaults and labelled `generated`.
 
-- The real 2026/27 dates override the defaults; a later season's dates are
-  generated and labelled as generated.
+| Association | Summer 2026/27 | Winter 2026/27 |
+|-------------|----------------|----------------|
+| England (FA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
+| Spain (RFEF) | 1 July – 1 September 2026 | 2 January – 2 February 2027 |
+| Germany (DFB) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
+| Italy (FIGC) | 1 July – 1 September 2026 | 2 January – 2 February 2027 |
+| Generated season | 10 June – 1 September | 1 January – 2 February |
+
 - Window state is **derived from the date and the rules**. There is no window
-  state table; each deal stores the `window_id` it was signed in.
+  state table; each deal stores the `window_id` it was signed in — the season and
+  the window, `2026-27-summer`.
+- A closed window answers with the day it opens, so the hub and the deal
+  inspector can name it rather than refuse silently.
 - The market ticks every calendar date in `(from, to]`, so a window that opens
-  and closes between two fixture dates still runs. `market_day` guards a reload.
-- The **buying club's** association window governs a cross-association deal.
+  and closes between two fixture dates still runs. `market_day` guards a reload,
+  and the per-date draw is keyed `(save seed, "market", date, key)`.
+- The **buying club's** association window governs a cross-association deal: on
+  1 January an English buyer may sign from Spain, and a Spanish buyer may not
+  sign from England until 2 January.
 - Free agents are registrable outside a window; a deal that moves a fee is
   in-window only ([DR-20261128-27](dr-20261128-27)).
 - Stub cup entrants are not market participants.
@@ -84,4 +95,8 @@ checklist names the list or permit reason a move was refused.
 
 - Code: registration rows in the save, the list and permit validators in
   `scripts/sim/market/`, `StrongestXI` and the match-engine filter.
+- Windows (L4): `MarketWindows` (`scripts/data/market_windows.gd`) reads
+  `data/market_windows.json`; `MarketTick.walk` ticks every calendar date.
+  Isolated run:
+  `godot --headless --path . --script res://tools/market_sim.gd -- windows --date 2026-09-02`.
 - Rules landed by #439; code by #443 (L4), #447 (L8), #448 (L9) and #454 (L17).
