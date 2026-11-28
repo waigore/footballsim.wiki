@@ -22,7 +22,7 @@ From the issue's acceptance list:
 | Page | Change |
 |------|--------|
 | [UEFA club competitions](uefa) | New rules SoT: frozen access list, entrants and stub policy, champions and league paths with their drops, league phase, knockouts, draws, calendar, and what Europe does not do |
-| [UX — Europe](ux/europe) | New UX SoT: hub, league phase, qualifying with drop badges, bracket, draw ceremony, continental podium, navigation, where Europe meets the domestic pages, the New League toggle |
+| [UX — Europe](europe) | New UX SoT: hub, league phase, qualifying with drop badges, bracket, draw ceremony, continental podium, navigation, where Europe meets the domestic pages, the New League toggle |
 | [DR-20261128-15](dr-20261128-15) | New record: Europe is three tournaments on the domestic clock, frozen at 2026/27 |
 | [Design Changelog](design-changelog) | Newest-first entry for the record |
 | [Design Records](design-records) | Index row |

@@ -23,7 +23,7 @@ CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics)
 | Player dashboard | [ux/player-dashboard](ux/player-dashboard) | One player: attributes, season, career, sim line |
 | Manager dashboard | [ux/manager-dashboard](ux/manager-dashboard) | One manager: his club, the board his side opens with, the temperament that runs the dugout |
 | League season | [ux/league-season](ux/league-season) | New/Load League, the left panel (tables, calendar, Teams of Interest, Stats, System), hub planner, reports, podium |
-| Europe | [ux/europe](ux/europe) | The three UEFA club competitions beside the season: hub, league-phase tables, qualifying with drop badges, knockout bracket, skippable draw ceremony, continental podium. Reached from the season's left panel `EUROPE` row; Europe keeps its own page history |
+| Europe | [UX — Europe](europe) | The three UEFA club competitions beside the season: hub, league-phase tables, qualifying with drop badges, knockout bracket, skippable draw ceremony, continental podium. Reached from the season's left panel `EUROPE` row; Europe keeps its own page history |
 | Pre-match | [Pre-match](Pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
 
 _(add `ux/<screen>` and link here)_

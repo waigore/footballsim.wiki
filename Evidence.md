@@ -21,7 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #434 UEFA 2026/27 rules and UX | rules accepted ([DR-20261128-15](dr-20261128-15)); repo docs in [#460](https://github.com/waigore/footballsim/pull/460) | [evidence/issue-434](evidence/issue-434) |
+| #434 UEFA 2026/27 rules and UX | rules accepted ([DR-20261128-15](dr-20261128-15)); repo docs in [#460](https://github.com/waigore/footballsim/pull/460) | [evidence/issue-434](issue-434) |
 | #418 A league watch still offered Change teams and Restart | ready for review (merged #431) | [evidence/issue-418](evidence/issue-418) |
 | #407 Full club names on every table | ready for review (merged #419) | [evidence/issue-407](evidence/issue-407) |
 | #406 RESULTS roundup filters by league and Teams of Interest | ready for review | [evidence/issue-406](evidence/issue-406) |

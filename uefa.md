@@ -5,7 +5,7 @@ season clock: the **Champions League** (`UCL`), the **Europa League** (`UEL`) an
 the **Conference League** (`UECL`). Each is a full tournament — qualifying with
 two paths, a 36-club league phase, and knockouts through to a one-off final — and
 each keeps its own table, fixtures and ledger. The screens live in
-[UX — Europe](ux/europe); the data model in
+[UX — Europe](europe); the data model in
 [DR-20261128-15](dr-20261128-15).
 
 The domestic pages stay the mechanics source of truth for their own leagues. This
