@@ -1,7 +1,7 @@
 # Evidence — issue #450
 
 - Issue: https://github.com/waigore/footballsim/issues/450
-- PRs: (open — link added on merge)
+- PRs: https://github.com/waigore/footballsim/pull/547
 - Platform(s) exercised: macOS arm64 (godot 4.7.2 headless + display); 1600x900
   and 913x411 @2x handset pose for the page.
 
