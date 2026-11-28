@@ -171,6 +171,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #421 Wiki: Italian pyramid, Serie B bracket, playout, 14-point skip | ready for review | [evidence/issue-421](issue-421) |
 | #422 Sim: Italy tiers, Serie B bracket + playout, pyramid swaps | resolved (merged #464) | [evidence/issue-422](issue-422) |
 | #423 UX: Italian leagues in New League, table, podium, encyclopedia | resolved (merged #464) | [evidence/issue-423](issue-423) |
-| #424 Data: ESPN seed for Serie A and Serie B | resolved (merged #464) | [evidence/issue-424](issue-424) |
+| #424 Data: ESPN seed for Serie A and Serie B | resolved (merged #464, remapped #468) | [evidence/issue-424](issue-424) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
