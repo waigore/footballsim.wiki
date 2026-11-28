@@ -27,6 +27,7 @@
 | In-match card, Simplified: six bars, `SIMPLE` / `FULL` pair above `PROFILE ›` | [card simplified](images/issue411_match_simplified.png) |
 | In-match card, Full: the whole sheet in a four-column grid | [card full](images/issue411_match_full.png) |
 | In-match card on a phone: `FULL SHEET ›` beside `PROFILE ›`, bars intact | [card phone](images/issue411_match_full_phone.png) |
+| Hide HUD: the pitch keeps its tokens and names, the card and panels leave | [hidden](images/issue411_match_hud_hidden.png) |
 
 ### Geometry, as printed by the capture tool
 
