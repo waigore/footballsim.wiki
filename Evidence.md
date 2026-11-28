@@ -18,7 +18,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #478 CI tier 2: gate failed on main | in progress (PR #483) | [evidence/issue-478](evidence/issue-478) |
+| #478 CI tier 2: gate failed on main | ready for review (merged #483) | [evidence/issue-478](evidence/issue-478) |
 | #456 Wiki: domestic cup rules and UX | ready for review (merged #462) | [evidence/issue-456](evidence/issue-456) |
 | #457 Data: cup competitions, stubs and priors | ready for review (merged #467) | [evidence/issue-457](evidence/issue-457) |
 | #458 Sim: cup formats, draws, calendar and Europe link | ready for review (merged #467, #471) | [evidence/issue-458](evidence/issue-458) |
