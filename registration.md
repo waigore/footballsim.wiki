@@ -131,4 +131,11 @@ the club's UEFA rows, so the two lists cannot disagree about the same signing.
   `data/market_windows.json`; `MarketTick.walk` ticks every calendar date.
   Isolated run:
   `godot --headless --path . --script res://tools/market_sim.gd -- windows --date 2026-09-02`.
+- Domestic lists and permits (rest of L9): `MarketEligibility` owns the counts,
+  `MarketRegistration` owns the rows, the season-one bootstrap and the window
+  freeze; `MarketDealRules.list_check` asks it after the UEFA lists; a permit
+  failure writes `ineligible`; `StrongestXI` drops him. The club page block is
+  `WikiRegistration`/`WikiTeam`. Isolated run:
+  `godot --headless --path . --script res://tools/market_sim.gd -- register --competition PL --inject homegrown_min`
+  ([DR-20261128-42](dr-20261128-42)).
 - Rules landed by #439; code by #443 (L4), #447 (L8), #448 (L9) and #454 (L17).

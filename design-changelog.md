@@ -1,3 +1,13 @@
+## DR-20261128-42 — The domestic list is per competition, and a permit never voids a deal
+- **Change:** Registration rows carry `homegrown_club_id`, `association`, `permit_state` and `permit_reason`; the domestic list is per `competition_id` with 25 slots, an 8-homegrown floor, the association's non-EU cap, the U21 exemption and the Italy 4 club + 8 association rule; season one grandfathers the seed as `registered` or `provisional`; a failed permit signs the player and leaves him `ineligible`, and the XI drops him; the club page shows a REGISTRATION block and a SQUAD LIST flag.
+- **Impact:** Wiki: Registration and associations, Transfers, Design Records, Design Changelog; code: `market_eligibility.gd`, `market_registration.gd`, `market_deal_rules.gd`, `market_deal_commit.gd`, `market_loans.gd`, `strongest_xi.gd`, `wiki_registration.gd`, `wiki_team.gd`, `tools/market_sim/register.gd`; issue #448.
+- **Record:** [DR-20261128-42](dr-20261128-42)
+
+## DR-20261128-41 — FFP is one headroom number, and the deduction lands next season
+- **Change:** FFP becomes the rolling three-year measure (revenue − wages − amortisation − agent fees) with a per-association allowed loss; `MarketFinance.ffp_headroom` is the same number the commit check reads; a non-compliant club is refused incoming registrations, and a breach books a `season_penalty` deduction applied once at the next season's table start. Season one is monitored only.
+- **Impact:** Wiki: Finances, Transfers, Design Records, Design Changelog; code: `market_ffp.gd`, `market_finance.gd`, `market_deal_rules.gd`, `market_tick.gd`, `market_registration.gd`, `market_loan_rules.gd`, `league_standings.gd`, `season_rollover.gd`, `tools/market_sim/ffp.gd`; issue #449.
+- **Record:** [DR-20261128-41](dr-20261128-41)
+
 ## DR-20261128-40 — The market AI prices, shortlists and bids, and never moves a match
 - **Change:** One `MarketValuation.value` prices a player for both the player page's `VALUE` block and the AI's bid; need comes from position-group depth and quality against the tier median, budget is `cash − reserve`, and a per-season shortlist caps a club at 50 candidates. Every draw is keyed `(seed, "market", date, key)` so `LeagueSeason.rng` is untouched, and a canonical per-day tick makes `every_day` and `fixture_days` one transcript. `market_sim ai` proves the volume, spread and equivalence.
 - **Impact:** Wiki: Market AI, this record, Design Records, Design Changelog, Evidence; code: `market_valuation.gd`, `market_ai.gd`, `market_needs.gd`, `market_shortlist.gd`, `market_completeness.gd`, `market_tick.gd`, `tools/market_sim/ai.gd`, `wiki_player.gd`, `tests/impact_map.toml`; issue #450.

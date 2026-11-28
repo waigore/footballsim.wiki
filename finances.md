@@ -124,6 +124,10 @@ league podium names the season's prize money.
 - Rules landed by #439; code by #442 (L3), #449 (L10) and their siblings.
 - Shipped in L3 (#442): the opening envelope, gate and month stubs, the prize
   and TV curve at rollover, amortisation, the GBP/EUR/USD display and the club
-  page's FINANCES block. Until #449, FFP headroom is the single-season measure
-  `revenue − wages − amortisation`; the rolling three-year rules and sanctions
-  replace it there, not before.
+  page's FINANCES block.
+- Shipped in L10 (#449): the rolling three-year measure is the finance sheet's
+  headroom and the commit check's value; per-association allowed loss; the
+  embargo on incoming registrations; the `season_penalty` deduction applied once
+  at the next table start. Isolated run:
+  `godot --headless --path . --script res://tools/market_sim.gd -- ffp --inject deduction`
+  ([DR-20261128-41](dr-20261128-41)).

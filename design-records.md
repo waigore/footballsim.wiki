@@ -4,6 +4,8 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-42](dr-20261128-42) | The domestic list is per competition, and a permit never voids a deal | accepted | transfer-market |
+| [DR-20261128-41](dr-20261128-41) | FFP is one headroom number, and the deduction lands next season | accepted | transfer-market |
 | [DR-20261128-40](dr-20261128-40) | The market AI prices, shortlists and bids, and never moves a match | accepted | transfer-market |
 | [DR-20261128-39](dr-20261128-39) | The sim tree is declared packages with a one-way dependency DAG | accepted | architecture |
 | [DR-20261128-38](dr-20261128-38) | A UEFA list is twenty-five slots, and force signs past it but cannot pick the player | accepted | transfer-market |

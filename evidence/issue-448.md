@@ -64,6 +64,47 @@ tests/test_squad_list.gd — [OK] All 9 test(s) passed
 
 This is L9's UEFA slice: the 25-slot cap, the under-21 exemption, the
 association-trained count, the refusal code and the force floor, plus the club
-page block. Domestic list parameters, homegrown and labour permits remain open on
-#448. The same code closes #481's fourth acceptance item — a real club's SQUAD
-showing a UEFA list that blocks an over-quota force.
+page block. The same code closes #481's fourth acceptance item — a real club's
+SQUAD showing a UEFA list that blocks an over-quota force.
+
+## Domestic lists, homegrown and permits (the rest of #448)
+
+- Design Record: [DR-20261128-42](dr-20261128-42).
+- Code: `market_eligibility.gd` (the counts), `market_registration.gd` (the rows,
+  the season-one bootstrap, the permit layer and the window freeze),
+  `MarketDealRules.list_check` (the domestic gate after the UEFA lists),
+  `MarketDealCommit._write_registration` (the domestic row and its permit),
+  `StrongestXI` (drops `ineligible`), `wiki_registration.gd`/`wiki_team.gd` (the
+  club page block and LIST flag).
+
+Season one grandfathers the shipped seed (`registered` or `provisional`); the
+quota binds only on new signings, so no club is blocked from playing.
+
+```text
+$ gd-tools test tests/test_market_registration.gd
+[OK] All 14 test(s) passed.
+```
+
+Covers season-one legality, the `list_full` refusal, the homegrown floor, the
+permit that leaves a man ineligible and the XI filter, the U21 exemption, the
+UCL declaration, the Italy 4+8 rule, the window freeze, cup-tied staying off, the
+deal engine writing a registration, and the club page's REGISTRATION block and
+LIST flag.
+
+```text
+$ godot --headless --path . --script res://tools/market_sim.gd -- register --competition PL --inject permit
+register: inject 'permit' -> {"code":"ok","state":"ineligible"}
+market_sim register: {"injected":"permit",...,"ok":true}
+```
+
+Squad LIST flag on the club page (d. Luna reads INELIGIBLE):
+
+![registration squad desktop](images/issue-448-registration-squad-desktop.png)
+
+The REGISTRATION block: state, slots, homegrown, association:
+
+![registration block desktop](images/issue-448-registration-block-desktop.png)
+
+Phone pose:
+
+![registration squad phone](images/issue-448-registration-squad-phone.png)

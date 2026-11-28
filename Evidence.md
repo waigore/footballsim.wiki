@@ -201,5 +201,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | resolved (merged #507) | [evidence/issue-499](issue-499) |
 | #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
 | #448 | ready for review | [evidence/issue-448](issue-448) |
+| #449 | ready for review | [evidence/issue-449](evidence/issue-449) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
