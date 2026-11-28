@@ -353,20 +353,30 @@ Every club carries its absentees through the season, on both outcome paths
   [Injuries](injuries).
 - **Suspensions** follow the Premier League 2026-27 disciplinary table — five
   yellows by gameweek 19, ten by 32, fifteen at any time, plus straight and
-  second yellows — and are served by the club's next fixtures. Full table:
-  [Suspensions](suspensions).
+  second yellows — and are served by the club's next fixture **in the
+  competition that booked them**. A league ban does not touch a cup XI, and a
+  cup or European red does not touch the league XI
+  ([DR-20261128-34](dr-20261128-34)). Full table: [Suspensions](suspensions).
+- **Injuries are body-wide**: a knock in any fixture keeps the player out of
+  every competition until his return date. **Bans are not**: cups and Europe book
+  a straight red or second yellow for one match of their own, and a ban still
+  unserved when the competition runs out of fixtures carries into next season.
 - Both paths settle a finished fixture the same way (`LeagueSettle`), so an
-  auto-simmed match and a watched one leave identical availability.
+  auto-simmed match and a watched one leave identical availability — including a
+  watched cup tie and the UEFA league phase, which settle their own tournament's
+  cards.
 - The auto path has no fatigue model, so it synthesises injuries at the engine's
   own rate rather than risk-free seasons.
-- Rows live in `league_absence`, one per absent player; the thresholds already
-  punished live in `league_discipline`. A save written before this feature gets
-  both tables on open and starts with nobody out.
+- Rows live in `league_absence`, one per absent player **per competition**; the
+  league's yellow counts and thresholds live in `league_discipline`, per player
+  and competition. A save written before competitions were recorded gets both
+  tables rebuilt on open and starts with nobody out.
 - The pre-match briefing lists the absentees under `OUT`, with the weeks or
-  months he is out. The encyclopedia reads the same rows: a club page marks the
-  squad row and a player page adds a `STATUS` cell, both carrying the kind
+  months he is out — and only the bans that apply to the fixture being played.
+  The encyclopedia reads the same rows: a club page marks the squad row and a
+  player page adds a `STATUS` cell, both carrying the kind
   (`INJ` / `BAN`) and the day he is back in the league's date form — `BACK
-  5/SEP/2026` — with a ban's day projected from the fixture that ends it
+  5/SEP/2026` — with a ban's day projected from that competition's next fixture
   (`BACK AFTER SEASON` when none does). The saved day count is never printed on
   either surface ([UX — Team dashboard](team-dashboard),
   [UX — Player dashboard](player-dashboard)).

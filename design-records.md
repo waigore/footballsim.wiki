@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-34](dr-20261128-34) | Injuries are body-wide; a ban belongs to the competition that booked it | accepted | god-mode-season |
 | [DR-20261128-33](dr-20261128-33) | Spain is a pair: La Liga drops three and La Liga 2 promotes through its own bracket | accepted | god-mode-season |
 | [DR-20261128-32](dr-20261128-32) | A contract is a span, and its wage fits the club's own envelope | accepted | transfer-market |
 | [DR-20261128-31](dr-20261128-31) | The market sandbox runs one verb at a time | accepted | transfer-market |
@@ -78,7 +79,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 | [DR-20261125-17](dr-20261125-17) | A fixture reads as two teams, not a run | accepted (the "abbreviations stay on the league table only" clause superseded by DR-20261128-13) | presentation |
 | [DR-20261125-16](dr-20261125-16) | An auto report can show a penalty | accepted | god-mode-season |
 | [DR-20261125-15](dr-20261125-15) | Auto report clips are simulated, not posed | accepted (supersedes DR-20261124-04) | god-mode-season |
-| [DR-20261125-14](dr-20261125-14) | The briefing before kick-off, and a season that keeps its absentees | accepted | god-mode-season |
+| [DR-20261125-14](dr-20261125-14) | The briefing before kick-off, and a season that keeps its absentees | accepted (the "next fixture serves a ban" clause narrowed by DR-20261128-34) | god-mode-season |
 | [DR-20261125-13](dr-20261125-13) | The match HUD hides; the score stays | accepted | presentation |
 | [DR-20261125-12](dr-20261125-12) | A held club name is the shortlist's own door | accepted | god-mode-season |
 | [DR-20261125-11](dr-20261125-11) | The shape pass shares one ball path | accepted | match-outcomes |

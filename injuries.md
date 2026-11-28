@@ -37,8 +37,12 @@ owns how many goals there are, and a goal only moves to a player still on.
 
 ## Season carryover
 
-A body that goes down in a league fixture is out of the **season**, not only the
-match ([DR-20261125-14](dr-20261125-13)).
+A body that goes down in **any** fixture — league, domestic cup or Europe — is
+out of the **season**, not only the match
+([DR-20261125-14](dr-20261125-14), [DR-20261128-34](dr-20261128-34)). An injury
+is body-wide: it keeps the player out of every competition in the calendar until
+his return date, while a ban belongs to the competition that booked it
+([Suspensions](suspensions)).
 
 | Severity | Days out (hidden) | Share |
 |----------|-------------------|-------|
@@ -61,8 +65,9 @@ match ([DR-20261125-14](dr-20261125-13)).
 - The auto path (Poisson) synthesises injuries at the engine's own rate
   (**22 %** a side per fixture) so an auto-simmed season loses players the way a
   watched one does; the event is graded by the same table.
-- An injured player is **unavailable**: the expected XI skips him
-  ([Season — Lineups](season)), and the briefing lists him under `OUT`.
+- An injured player is **unavailable in every competition**: the expected XI
+  skips him ([Season — Lineups](season)), and the briefing lists him under `OUT`
+  for whichever fixture is next, league or cup.
 
 ## Interactions
 

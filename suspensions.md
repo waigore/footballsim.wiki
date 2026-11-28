@@ -7,7 +7,7 @@ bans.
 | Field | Value |
 |-------|-------|
 | **Domain** | availability / disciplinary |
-| **Status** | live ([DR-20261125-14](dr-20261125-13)) |
+| **Status** | live ([DR-20261125-14](dr-20261125-14), competition-scoped by [DR-20261128-34](dr-20261128-34)) |
 | **Code** | `scripts/sim/season_availability.gd`, `scripts/sim/league_settle.gd` |
 
 ## The table (Premier League 2026-27)
@@ -20,8 +20,8 @@ bans.
 | Straight red | any matchday | **1** match |
 | Second yellow in one match | any matchday | **1** match |
 
-- Yellow cards **accumulate** across the season; serving a ban does not reset the
-  count, so a player on five carries on towards ten.
+- Yellow cards **accumulate** across the league season; serving a ban does not
+  reset the count, so a player on five carries on towards ten.
 - A threshold reached **after** its cut-off spends itself without a ban: five
   cards on matchday 25 ban nobody, and the next threshold the player can pay is
   ten. The mark is kept, so ten never pays twice for five.
@@ -30,25 +30,49 @@ bans.
 - The sims do not separate types of red card, so every straight red is the same
   one-match ban.
 
+## Which competition a ban belongs to
+
+A ban is booked by the competition the card was shown in and served only in
+that competition ([DR-20261128-34](dr-20261128-34)).
+
+| Competition | Yellows recorded | What bans | Served by |
+|-------------|------------------|-----------|-----------|
+| League | counted towards the 5 / 10 / 15 table above | a threshold, a straight red, a second yellow | the club's next fixture **in the league** |
+| Domestic cups and supercups ([Domestic cups](domestic-cups)) | recorded per competition for the encyclopedia, no threshold | a straight red or a second yellow only, **1** match | the club's next fixture in **that** cup |
+| Europe ([UEFA](uefa)) | recorded per competition, no threshold | a straight red or a second yellow only, **1** match | the club's next fixture in **that** tournament |
+
+- A league ban never empties a cup XI, and a cup or European red never empties
+  the league XI.
+- **Injuries are body-wide**: a knock keeps the player out of every competition
+  until his return date ([Injuries](injuries)).
+- **An unserved ban carries.** When the competition has no fixture left for the
+  club this season — an early cup exit, a European elimination — the remaining
+  matches stay on the player and are served in that competition's next fixture
+  the club plays, including next season.
+- One player can hold an injury and bans in two competitions at once: each is
+  its own row.
+
 ## When a ban applies
 
 - After **every** finished fixture, on both outcome paths, for both clubs
-  (`LeagueSettle.auto` and `LeagueSettle.watch` hand the squad to
-  `SeasonAvailability.apply_fixture`).
-- The club's **next** fixture serves one match of the ban: a ban taken today
-  starts tomorrow. Only the league exists in v1, so "the next fixture" is
-  always a league game.
-- A banned player is **unavailable**: the expected XI skips him
-  ([Season — Lineups](season)), the pre-match briefing lists him under
-  `OUT` as `N MATCHES`, and the encyclopedia reads the day his ban ends
-  (`BACK 5/SEP/2026`, the fixture that serves the last match of it).
+  (`LeagueSettle.auto` and `LeagueSettle.watch` hand the squad and the fixture's
+  competition to `SeasonAvailability.apply_fixture`). A watched cup tie and the
+  UEFA league phase settle the same way as a league game.
+- The club's **next** fixture **of the same competition** serves one match of
+  the ban: a ban taken today starts tomorrow, in that competition.
+- A banned player is **unavailable for that competition**: the expected XI for
+  the fixture skips him ([Season — Lineups](season)), the pre-match briefing
+  lists him under `OUT` as `N MATCHES`, and the encyclopedia reads the day his
+  ban ends (`BACK 5/SEP/2026`, the fixture that serves the last match of it, or
+  `BACK AFTER SEASON` when the competition has none left).
 
 ## Save
 
 | Table | Holds |
 |-------|-------|
-| `league_absence` | one row per absent player: `kind = 'suspension'`, the reason in `grade` (`red`, `second_yellow`, `yellow`) and `matches_left` |
-| `league_discipline` | `yellow_mark` — the highest threshold already punished, so accumulation pays once |
+| `league_absence` | one row per absent player **per competition**: `kind = 'suspension'`, the competition that booked it, the reason in `grade` (`red`, `second_yellow`, `yellow`) and `matches_left`. An injury is the same table with an empty competition. |
+| `league_discipline` | per player and competition: `yellows` counted from the fixtures, and `yellow_mark` — the highest league threshold already punished, so accumulation pays once |
 
 The rows live in the save, so a suspension survives Save, Load and a resumed
-season; a save written before this feature gets both tables on open.
+season; a save written before competitions were recorded gets both tables
+rebuilt on open, taking a suspension's competition from the club's league.

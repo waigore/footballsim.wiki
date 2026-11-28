@@ -178,6 +178,17 @@ competition order, in chunks — a midweek round is settled the same way a domes
 matchday is, so a full UEFA night does not freeze the screen. The calendar page
 filters `ALL` / `UCL` / `UEL` / `UECL` and captions a European day `UEFA NIGHT`.
 
+## Cards and availability
+
+A watched European tie settles its cards on its own tournament. A straight red or
+a second yellow bans one match **of that competition only** — a Champions League
+red costs the next Champions League fixture, not the next league game — and
+European yellows are recorded per competition without a threshold, so the
+league's 5 / 10 / 15 table never sees them. An injury is body-wide, keeps the
+player out of every competition, and a ban still unserved when the tournament
+ends for the club carries into next season ([Suspensions](suspensions),
+[Injuries](injuries), [DR-20261128-34](dr-20261128-34)).
+
 ## What Europe does not do
 
 - **No coefficient roll.** The access list is frozen at 2026/27, so a later

@@ -165,6 +165,17 @@ recomputed. A save written before this feature opens with no cups and stays
 valid. A save rolls on: each season's rollover regenerates the cup entry pools
 from that season's own leagues and priors ([Multi-season](multi-season)).
 
+## Cards and availability
+
+A watched cup tie settles cards and injuries through the same path as a league
+game. A straight red or a second yellow bans one match **of that cup only**, and
+is served by the club's next fixture in the same competition; ordinary cup
+yellows are recorded per competition and never count towards the league's
+5 / 10 / 15 table. An injury is body-wide and keeps the player out of every
+competition, and a ban still unserved when the cup runs out of fixtures carries
+into next season ([Suspensions](suspensions), [Injuries](injuries),
+[DR-20261128-34](dr-20261128-34)).
+
 ## Out of scope
 
 - Qualifying rounds below the first round proper: the seed's 32 FA Cup qualifiers
