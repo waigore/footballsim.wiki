@@ -1,9 +1,10 @@
 # Evidence — issue #443
 
 - Issue: https://github.com/waigore/footballsim/issues/443
-- PRs: https://github.com/waigore/footballsim/pull/495 (the window rules) and
+- PRs: https://github.com/waigore/footballsim/pull/495 (the window rules),
   https://github.com/waigore/footballsim/pull/553 (the Transfer Hub that paints
-  the board).
+  the board) and https://github.com/waigore/footballsim/pull/568 (the isolated
+  verb's automated gate).
 - Platform(s) exercised: headless Linux (suites, isolated verb), plus the desktop
   and phone poses of the Transfer Hub.
 
@@ -45,6 +46,9 @@ gd-tools test tests/test_market_windows.gd
 
 gd-tools test tests/test_market_ui.gd tests/test_market_windows.gd
 25 tests, 25 passed, 1.7s
+
+gd-tools test tests/test_market_windows.gd
+13 tests, 13 passed, 2.0s
 ```
 
 | Gate | Test |
@@ -59,6 +63,7 @@ gd-tools test tests/test_market_ui.gd tests/test_market_windows.gd
 | No window state table exists | `test_no_window_state_table_exists` |
 | A cup stub is not a participant | `test_stub_entrants_are_not_market_participants` |
 | The per-date market draw is keyed `(save, date, key)` | `test_the_market_roll_is_keyed_by_the_save_and_the_date` |
+| The isolated verb answers open/closed and names no deal or ledger module | `test_the_isolated_verb_reports_open_and_closed_and_names_no_deal_or_ledger` |
 | The hub shows a band per association, with news, free agents and movers | `test_the_hub_surfaces_windows_news_free_agents_and_movers` |
 | A closed window disables the god panel and names the opening date | `test_a_closed_window_disables_the_panel_with_its_reason_and_opening_date` |
 | A phone market sheet keeps every door finger-sized and scrolls | `test_a_phone_market_sheet_keeps_every_door_finger_sized_and_scrolls` |
