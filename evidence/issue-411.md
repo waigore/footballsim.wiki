@@ -19,15 +19,15 @@
 
 | Check | Where |
 |-------|-------|
-| Player page, Simplified: the six face bars as shipped | [player simplified](images/issue411_player_simplified.png) |
-| Player page, Full: six bands in three columns, then the card extras | [player full](images/issue411_player_full.png) |
-| Player page, Full on a phone: the same six bands in two columns | [player full phone](images/issue411_player_full_phone.png) |
-| Club squad table, Full: `PAC SHO PAS DRI DEF PHY` after `OVR` | [club full](images/issue411_club_full.png) |
-| Club squad table, Full on a phone | [club full phone](images/issue411_club_full_compact.png) |
-| In-match card, Simplified: six bars, `SIMPLE` / `FULL` pair above `PROFILE ›` | [card simplified](images/issue411_match_simplified.png) |
-| In-match card, Full: the whole sheet in a four-column grid | [card full](images/issue411_match_full.png) |
-| In-match card on a phone: `FULL SHEET ›` beside `PROFILE ›`, bars intact | [card phone](images/issue411_match_full_phone.png) |
-| Hide HUD: the pitch keeps its tokens and names, the card and panels leave | [hidden](images/issue411_match_hud_hidden.png) |
+| Player page, Simplified: the six face bars as shipped | [player simplified](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_player_simplified.png) |
+| Player page, Full: six bands in three columns, then the card extras | [player full](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_player_full.png) |
+| Player page, Full on a phone: the same six bands in two columns | [player full phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_player_full_phone.png) |
+| Club squad table, Full: `PAC SHO PAS DRI DEF PHY` after `OVR` | [club full](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_club_full.png) |
+| Club squad table, Full on a phone | [club full phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_club_full_compact.png) |
+| In-match card, Simplified: six bars, `SIMPLE` / `FULL` pair above `PROFILE ›` | [card simplified](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_match_simplified.png) |
+| In-match card, Full: the whole sheet in a four-column grid | [card full](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_match_full.png) |
+| In-match card on a phone: `FULL SHEET ›` beside `PROFILE ›`, bars intact | [card phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_match_full_phone.png) |
+| Hide HUD, paused: `PAUSED` beside a real `RESUME` door; the pitch keeps its tokens and names | [hidden](https://raw.githubusercontent.com/wiki/waigore/footballsim/images/issue411_match_hud_hidden.png) |
 
 ### Geometry, as printed by the capture tool
 
