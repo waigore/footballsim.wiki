@@ -200,3 +200,12 @@ silent no-op. The matrix is [DR-20261128-28](dr-20261128-28).
   UI sheets under `scripts/ui/market_*`.
 - Rules landed by #439; code by #440–#454 and #473.
 - Sandbox contract: [DR-20261128-31](dr-20261128-31).
+- Each refusal is a **reason code** the inspector and the player page print:
+  `window_closed`, `not_at_club`, `live_deal`, `terms_incomplete`,
+  `refused_consent`, `no_cash`, `ffp`, `list_refused`, `no_clearance`,
+  `god_blocked`. A code is stable; the sentence around it is copy.
+- Shipped in L5 (#444): the `deal` and `player_registration` rows, the state
+  machine, the validator pipeline, the one-transaction commit, the clearance
+  wait, god's three verbs through the same engine, the player page's TRANSFER
+  block and `market_sim deal`. The list check always passes until #448, and
+  clearance is a date plus a deterministic pass share until #447.
