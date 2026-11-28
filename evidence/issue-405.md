@@ -1,7 +1,7 @@
 # Evidence — issue #405
 
 - Issue: https://github.com/waigore/footballsim/issues/405
-- PRs: https://github.com/waigore/footballsim/pull/409
+- PRs: https://github.com/waigore/footballsim/pull/409 (merged)
 - Platform(s) exercised: Godot 4.7.2 windowed render on macOS arm64 at
   1600x900 (design space 1280x720) and in the 411 dp handset design space
   (730.7x411).
