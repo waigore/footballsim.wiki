@@ -31,6 +31,11 @@ generated from the defaults and labelled `generated`.
   the window, `2026-27-summer`.
 - A closed window answers with the day it opens, so the hub and the deal
   inspector can name it rather than refuse silently.
+- **The season hub carries the board.** Today's Fixtures shows one chip per
+  association above the fixtures: `FA DEAL TODAY` when its window is open, and
+  `FA NO DEAL · OPENS 1/JAN/2027` when it is closed, so a player sees whether a
+  fee deal is possible today without opening anything else. The chips are drawn
+  from `MarketWindows.board(date)`; nothing is stored.
 - The market ticks every calendar date in `(from, to]`, so a window that opens
   and closes between two fixture dates still runs. `market_day` guards a reload,
   and the per-date draw is keyed `(save seed, "market", date, key)`.
