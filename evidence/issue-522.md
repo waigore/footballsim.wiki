@@ -44,9 +44,12 @@ A seeded-match fingerprint over six seeds — scores, event types, event text an
 invert and the market retype:
 
 ```text
+# identical on this branch and on origin/main (merged 2315703+) —
+# seeds 1001/1200 moved vs the older main only because #554 changed
+# gameplay, not because of this refactor
 SEED 1000 score 3-3 events 438 rng 7782389917417861545
-SEED 1001 score 1-3 events 430 rng 1780680138817549574
-SEED 1200 score 1-2 events 330 rng 1706307726577806239
+SEED 1001 score 1-4 events 417 rng 2377327893875741647
+SEED 1200 score 1-2 events 349 rng 3762768416730753750
 SEED 7    score 0-1 events 385 rng -8510956199830007888
 SEED 99   score 0-3 events 356 rng -9189519964211010688
 SEED 555  score 4-3 events 350 rng -9188903997072810564
