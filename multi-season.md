@@ -17,7 +17,7 @@ an archive row set:
 | `season_index` | on every market table; a season 1 line never reads as season 2 |
 | `league_player_stat` key | `(player_id, competition_id, club_id)` — a line belongs to the club he played for |
 | Archive | `season_archive` (final table per competition) and `player_season_archive` (per-player season line) |
-| History | `player_history` — spells across clubs and seasons |
+| History | `player_history` — spells across clubs and seasons, and a retired player's exit |
 | Rules | `competition.season_label` and each `league_rules` row rewritten per season |
 | Clock | `save_meta.season_index` and `season_label` bump **together** |
 
@@ -53,6 +53,8 @@ therefore never skip a window ([Registration and associations](registration)).
 - **No development:** OVR is static across seasons. A 24-year-old and a
   34-year-old with the same card play the same. Training and player growth stay
   out of scope ([DR-20261128-25](dr-20261128-25)).
+- **A clean treatment room:** a rolled-over season carries no injury or
+  suspension from the one before it; every squad opens fit.
 
 ## New season on the podium
 
