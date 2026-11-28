@@ -33,7 +33,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #439 Transfer market L0: scope lift, wiki domains and Design Records | ready for review (merged #479) | [issue-439](issue-439) |
 | #440 Transfer market L1: multi-season continuity and rollover | ready for review (merged #491) | [evidence/issue-440](evidence/issue-440) |
-| #441 Transfer market L2: contracts | ready for review | [evidence/issue-441](evidence/issue-441) |
+| #441 Transfer market L2: contracts | ready for review (merged #501) | [evidence/issue-441](evidence/issue-441) |
 | #442 Transfer market L3: club finances and ledger | in progress (this PR) | [evidence/issue-442](evidence/issue-442) |
 | #443 Transfer market L4: windows and association calendars | in progress (merged #495; hub gate waits on #453) | [evidence/issue-443](evidence/issue-443) |
 | #435 Data: UEFA competitions, 2025/26 entrants and stub clubs | ready for review (merged #474) | [evidence/issue-435](evidence/issue-435) |
