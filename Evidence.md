@@ -21,7 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 ## Issue pages
 | #512 UI architecture: Controls, reactive bus, Theme, CI | base landed (DR-20261128-37; #518, #528, #530, #536, #537); Controls sweep open | [evidence/issue-512](evidence/issue-512) |
 | #506 Domestic cups after NEW SEASON: entry pools and supercup pairings | ready for review (merged #520) | [evidence/issue-506](evidence/issue-506) |
-| #481 UEFA after season one: entrants, pots and squad-list reading | entrants/pots shipped (#509); the squad-list force item waits on #448 | [evidence/issue-481](evidence/issue-481) |
+| #481 UEFA after season one: entrants, pots and squad-list reading | resolved (merged #509, squad list #543) | [evidence/issue-481](evidence/issue-481) |
 | #492 Clarify availability across league, cups and Europe | ready for review (merged #503) | [evidence/issue-492](evidence/issue-492) |
 | #497 Wiki: Spanish pyramid, Segunda play-offs, B-team block, floor | ready for review (wiki `c6e2017`, docs merged #502) | [evidence/issue-497](evidence/issue-497) |
 | #480 Italian cups: Coppa Italia and Supercoppa Italiana | ready for review (merged #487) | [evidence/issue-480](issue-480) |
@@ -200,7 +200,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #498 Sim: Spain LL2 tiers, Spanish bracket, pyramid swaps, B-team gate | resolved (merged #507) | [evidence/issue-498](issue-498) |
 | #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | resolved (merged #507) | [evidence/issue-499](issue-499) |
 | #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
-| #448 | ready for review | [evidence/issue-448](issue-448) |
+| #448 | resolved (merged #543) | [evidence/issue-448](issue-448) |
 | #449 | ready for review | [evidence/issue-449](evidence/issue-449) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.

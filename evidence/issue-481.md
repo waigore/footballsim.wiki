@@ -113,7 +113,8 @@ $ gd-tools test tests/test_league_europe.gd tests/test_league_europe_ui.gd \
 The fourth acceptance item ("Real club SQUAD shows a UEFA list that blocks an
 over-quota force the same way a domestic list does") needed the registration list
 engine, which is **#448's** code, so it landed there rather than here. The list
-now exists: `SquadList`, DR-20261128-38, PR `feat/448-ucl-squad-list`.
+now exists: `SquadList`, DR-20261128-38, merged in
+https://github.com/waigore/footballsim/pull/543.
 
 ![A real club's Champions League list at 25 of 25](images/issue448-uefa-list.png)
 
