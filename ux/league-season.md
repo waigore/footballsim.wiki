@@ -11,7 +11,7 @@
 
 | Screen | Contents |
 |--------|----------|
-| New league | Save name, opening on `My League Sim` (typed on the keyboard; a save already called `League 1` keeps its name), then one country heading per country — England, Spain, Germany — with a toggle per league under it (`PREMIER LEAGUE`, `CHAMPIONSHIP`, `LEAGUE ONE`, `LEAGUE TWO`, `NATIONAL LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`), the cascade below ([DR-20261126-18](dr-20261126-18)), shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
+| New league | Save name, opening blank with `My League Sim` painted in the box as a hint (typed on the keyboard; an untouched form saves as `My League Sim`, a save already called `League 1` keeps its name) ([DR-20261128-11](dr-20261128-11)), then one country heading per country — England, Spain, Germany — with a toggle per league under it (`PREMIER LEAGUE`, `CHAMPIONSHIP`, `LEAGUE ONE`, `LEAGUE TWO`, `NATIONAL LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`), the cascade below ([DR-20261126-18](dr-20261126-18)), shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date, status and an active-league badge (`PL`, `LL`, `BL`, `BL2`, `PL+LL`), and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
 | Hub | Title `Today's Fixtures` (the pose, never the save's name — title case, unlike every other sheet's caps kicker); caption `date · n OF m PLAYED` with `FINISHING THE WATCHED MATCH` while a left-behind watch settles and no per-league gameweek text; every league group under its own heading naming the competition and its gameweek (`PREMIER LEAGUE · GW 7`), a single-league day included, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and on a played one `FT`, the score and each side's goals, cards and injuries in a column under its own name ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
 | Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` reading and sort state. **Compact** is `#`, the club's abbreviation and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits. The table is the one season pose that keeps abbreviations ([DR-20261125-17](dr-20261125-17)). Every column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier; every club row opens that club's team page; `BACK` top-left and the two reading doors alone in the bottom bar |
@@ -167,10 +167,13 @@ See [UX date display](ux).
 The wizard is one scrolling sheet: the save name, then the leagues, then the
 calendar and the clock choices.
 
-- The name field opens on `My League Sim`. A fresh save is not called `League
-  1`, because that reads as the English third tier the same sheet offers. A save
-  already named `League 1` keeps that name: the default is only the field's
-  opening text, and nothing renames a save on disk.
+- The name field **opens blank**: the box paints `My League Sim` in dim type as
+  a hint, and the first letter a player types is capitalised because the field
+  starts empty ([DR-20261128-11](dr-20261128-11)). An untouched form saves as
+  `My League Sim`; a typed name has its ends trimmed. A fresh save is not called
+  `League 1`, because that reads as the English third tier the same sheet
+  offers. A save already named `League 1` keeps that name: nothing renames a
+  save on disk.
 - The leagues are grouped under **country headings** — England, Spain, Germany,
   in that order — and every league has its own toggle. A country the graph does
   not know would still list its leagues under the seed's own country name.

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-11](dr-20261128-11) | The New League name field opens blank, its default a hint | accepted | god-mode-season |
 | [DR-20261128-10](dr-20261128-10) | The club page draws the season's position race | accepted | data-and-browsing |
 | [DR-20261128-09](dr-20261128-09) | The calendar names the pair its day counters count | accepted | presentation |
 | [DR-20261128-08](dr-20261128-08) | A short New League sheet pins CREATE SEASON in a door bar | accepted | presentation |
