@@ -1,7 +1,8 @@
 # Evidence — issue #440
 
 - Issue: https://github.com/waigore/footballsim/issues/440
-- PRs: https://github.com/waigore/footballsim/pull/491 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/491 (merged;
+  https://github.com/waigore/footballsim/pull/531 adds the remaining gates)
 - Platform(s) exercised: Linux desktop (xvfb, 1600x900) and a handset pose
   (913x411 design units at 2x, touch on); headless for the isolated run and the
   suites.
@@ -16,8 +17,8 @@ Transfer market L1 — a save runs past its first podium:
 - `SeasonSettle.apply` is idempotent, and building the summary mutates no row;
 - retirement at 35+ with chance `0.4 + 0.15 × (age − 35)`, certain at 40, with
   OVR static across the rollover;
-- season 2 fixtures, cups and UEFA pools generated, `season_label` and
-  `season_index` bumped together;
+- season 2 fixtures, cups, UEFA pools, generated windows and the finished
+  season's prize money, with `season_label` and `season_index` bumped together;
 - NEW SEASON on the podium, mouse and touch;
 - a pre-theme save refuses to open with the new-save message and writes nothing;
 - both advance paths route through `LeagueClock.move`, and the market tick fires
@@ -50,13 +51,13 @@ PLAYED`, with the promoted clubs in the top flight.
 `godot --headless --path . --script res://tools/market_sim.gd -- season
 --seasons 3 --seed 7001` — three seasons, three rollovers, and the season 0
 archive printed at the end. A second run of the same seed writes the same
-fingerprints (`784079412`, `2790700047`, `1055995736`), so the rollover is
+fingerprints (`784079412`, `1346975321`, `3125692451`), so the rollover is
 deterministic.
 
 ```text
-season 0: clubs 20, players 316, retired 301, next 2027-28 from 2027-08-21
-season 1: clubs 20, players 315, retired 398, next 2028-29 from 2028-08-19
-season 2: clubs 20, players 302, retired 479, next 2029-30 from 2029-08-18
+season 0: clubs 20, players 316, retired 318, next 2027-28 from 2027-08-21
+season 1: clubs 20, players 307, retired 408, next 2028-29 from 2028-08-19
+season 2: clubs 20, players 284, retired 490, next 2029-30 from 2029-08-18
 archive:
   ENG-MCI1  1 PL    93 pts  Manchester City
   ENG-LIV1  2 PL    85 pts  Liverpool
@@ -82,16 +83,18 @@ archive:
 
 ### Suites
 
-`tests/test_season_rollover.gd` pins every gate above: the season-scoped schema,
-the byte-identical repeated settle, the pure summary build, the retirement
-formula, static OVR, the two-season archive, the third-season rollover, the cup
-redraw with shifted dates, both advance paths and the market tick, the podium
-door on both layouts, the door landing on the hub, the refused old save and the
-refused unfinished rollover.
+`tests/test_season_rollover.gd` pins every gate above: the season-scoped schema
+(including the contract and finance tables), the byte-identical repeated settle,
+the pure summary build, the retirement formula, static OVR, the two-season
+archive, the third-season rollover, the cup redraw with shifted dates, both
+advance paths and the market tick, the podium door on both layouts, the door
+landing on the hub with season two's calendar and label, the season's prize
+curve and its generated windows, the headless two-rollover run repeating itself,
+the refused old save and the refused unfinished rollover.
 
 ```text
 gd-tools test tests/test_season_rollover.gd
-[OK] All 16 test(s) pass.
+[OK] All 21 test(s) pass.
 ```
 
 ## Notes
@@ -100,9 +103,11 @@ gd-tools test tests/test_season_rollover.gd
   ordered rollover (settle → archive → age and retire → rebuild fixtures and
   rules → regenerate cup and UEFA pools → bump the label and clock), the clock
   seam and the podium door.
-- Contracts, free agency, windows, prize money and youth intake in the rollover
-  order belong to L2–L4 and L13; they are not in this level. The ledger across
-  seasons (per-match results and moves) belongs to L17.
+- Contracts (#441), club money and prize (#442) and the windows (#443) have
+  since landed in the rollover it was ordered for: expiry and free agency, the
+  prize curve and the rolled balances, and each season's own generated windows.
+  Youth intake (L13/#451) and the ledger across seasons (L17/#454) are still
+  their own levels.
 - Cups and UEFA keep their frozen access list; each rollover shifts the round
   dates by a year and redraws the pools from the applied pyramid, and clears the
   previous season's drop routing.
