@@ -11,7 +11,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — eight competitions, 172 clubs and their squads, and the 2026-27 snapshot calendars |
+| Shipped game | `data/pl_seed.sqlite` — ten competitions, 212 clubs and their squads, and the 2026-27 snapshot calendars |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -28,7 +28,8 @@ a season in progress. Single-match mode keeps using the cached seed.
 ## Competitions
 
 A save runs **one or more active competitions**, chosen at New League from the
-shipped set (Premier League, La Liga, Bundesliga, 2. Bundesliga). At least one is
+shipped set (Premier League, La Liga, Bundesliga, 2. Bundesliga, Serie A,
+Serie B). At least one is
 always active; the choice is stored in `save_competition`, and every season
 table carries `competition_id`. A save may also run its countries' domestic cups
 and supercups: they share the clock, the fixture table and the ledger, and keep
@@ -38,12 +39,12 @@ their own round and tie state ([Domestic cups and supercups](domestic-cups)).
 |------|-----------|
 | Shared clock | One `current_date` for the whole save; Continue settles every active league's fixtures due on it |
 | Own calendar | Each competition keeps its own matchdays, dates and gameweek number from its own `league_rules` row |
-| Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands |
+| Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands. The Italian pair plays 38 matchdays over 20 clubs: Serie A ships 4 / 1 / 1 with three direct relegation places, Serie B ships no European bands, three direct drops and a 16th–17th play-out |
 | Own table and ledger | Standings, results, scorers and player lines are read per competition; nothing sums across leagues |
 | Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
 | Second season | Not in v1: a save stops at its podium, and a new save is a new file |
 
-Club and fixture ids are namespaced (`LL-BAR`, `BL-FCB`, `BL2-BSC`, `LL-…-01`),
+Club and fixture ids are namespaced (`LL-BAR`, `BL-FCB`, `BL2-BSC`, `SA-INT`, `SB-PAL`),
 so a refresh can never collide a club or fixture across competitions. A cross-league
 friendly in single-match mode has no league table; its sides keep their own
 competition names in the caption and HUD.
@@ -171,8 +172,9 @@ figures; there is no separate home or away points total.
 
 ## Linked tiers
 
-The seed ships two countries as **chains**: England from the Premier League down
-to the National League, Germany as the Bundesliga pair. Spain is one league.
+The seed ships three countries as **chains**: England from the Premier League
+down to the National League, Germany as the Bundesliga pair and Italy as the
+Serie A pair. Spain is one league.
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -181,6 +183,7 @@ next to another.
 |-------|-------------------------|
 | England | Premier League (20) · Championship · League One · League Two · National League (24 each) |
 | Germany | Bundesliga · 2. Bundesliga (18 each) |
+| Italy | Serie A · Serie B (20 each) |
 | Spain | La Liga (20) |
 
 A save never starts a lower tier without the tiers above it: the New League
@@ -200,6 +203,20 @@ a lower tier by hand closes over its chain at creation.
 Every rule above is one row of `league_rules`, so the table's bands, the podium
 and the swap read the same numbers.
 
+### Italian place bands (2026/27)
+
+| Competition | Automatic up | Play-offs | Automatic down |
+|-------------|-------------:|-----------|----------------|
+| Serie A | — | — | 18–20 → Serie B |
+| Serie B | 1–2 | 3–8 (own six-team bracket, one place) | 18–20: `RELEGATED` only, plus a 16th–17th play-out |
+
+Serie A's European band is the 4 / 1 / 1 cut. Serie B has no European places.
+Serie B's bottom is Italian, not German: its 18th–20th read `RELEGATED` with
+nowhere to go (Serie C is out of scope), and its 16th plays its 17th over two
+legs for one more `RELEGATED` label. The play-out's better-placed club hosts
+the second leg and survives a level aggregate on its league place — no extra
+time, no penalties.
+
 ### The play-offs
 
 A bracket is named by `playoff_format` and drawn from the places right under the
@@ -210,11 +227,15 @@ automatic promotion places:
 | `six_two_leg` (Championship) | one-leg eliminators 5v8 and 6v7 at the higher place, two-leg semi-finals for 3rd and 4th (the higher place hosts the second leg), one-off final |
 | `four_two_leg` (League One, League Two) | two-leg semi-finals 3v6 and 4v5, one-off final |
 | `six_one_leg` (National League) | one-leg eliminators 5v6 and 4v7, one-leg semi-finals, one-off final |
+| `serie_b_six` (Serie B) | one-leg preliminaries 5v8 and 6v7 at the higher place, two-leg semi-finals for 3rd and 4th, two-leg final |
 
 - The better-placed club hosts a one-leg match and the second leg of a tie.
 - A level tie goes to extra time (half an hour at a third of the fixture's own
   expected goals) and then to penalties, by the same shootout the Relegation
-  uses.
+  uses. Serie B's bracket is the exception: its preliminaries settle level
+  games on the higher league place, and a level semi-final goes to the higher
+  place after points and goal difference. Only a final between two clubs that
+  finished the league on equal points goes to extra time and penalties.
 - Every leg is drawn from the save's seed with the season's own Poisson model,
   so a save settles its brackets the same way every time. A play-off is not a
   league fixture: none is written to the calendar.
@@ -234,6 +255,11 @@ to go, so the National League's bottom four simply read `RELEGATED`.
 
 The outcome is stamped in the save (`linked_end`), so a reopened season reads the
 same brackets and never shuffles its clubs twice. No second season starts.
+
+**The 14-point skip.** Serie B promotes its 3rd directly when that club is more
+than 14 points clear of the 4th, and the six-team bracket is not played. The
+third promotee is the 3rd-placed club either way, so the swap still sends
+exactly three up and three down.
 
 Germany's extra place is a different mechanism: its 16th plays the 2.
 Bundesliga's 3rd over two legs, and the winner belongs to the top flight
@@ -394,7 +420,9 @@ one).
 
 Club-manager career, transfers, finances, training, live data, mid-season seed
 refreshes of an existing save, a second season inside one save, and any domestic
-competition beyond the shipped chains.
+competition beyond the shipped chains. Serie C below Italy's pair and a
+German-style cross-tier Relegation for Italy stay out of scope: Italy's end of
+season is the bracket, the 14-point skip and the 16th–17th play-out.
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the

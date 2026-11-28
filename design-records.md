@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-18](dr-20261128-18) | Italy joins the world: Serie A and Serie B as one pyramid | accepted | god-mode-season |
 | [DR-20261128-16](dr-20261128-16) | A club's id is its country and its name; a player's id is a UUID | accepted | data-and-browsing |
 | [DR-20261128-17](dr-20261128-17) | Domestic cups run beside the leagues on the same clock | accepted | rules-fidelity |
 | [DR-20261128-15](dr-20261128-15) | Europe is three tournaments on the domestic clock, frozen at 2026/27 | accepted | rules-fidelity |

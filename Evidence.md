@@ -163,5 +163,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #281 Stats month stepper's chevron reads as the GOALS arrow | resolved (merged #296) | [evidence/issue-281](issue-281) |
 | #282 UX VLM catalogue: match-hud and league-hub baselines | resolved (merged #296) | [evidence/issue-282](issue-282) |
 | #370 Encyclopedia league page opens on one club row on a phone | resolved (merged #392) | [evidence/issue-370](issue-370) |
+| #420 Italian Serie A + Serie B pyramid (container) | ready for review | [evidence/issue-420](issue-420) |
+| #421 Wiki: Italian pyramid, Serie B bracket, playout, 14-point skip | ready for review | [evidence/issue-421](issue-421) |
+| #422 Sim: Italy tiers, Serie B bracket + playout, pyramid swaps | ready for review | [evidence/issue-422](issue-422) |
+| #423 UX: Italian leagues in New League, table, podium, encyclopedia | ready for review | [evidence/issue-423](issue-423) |
+| #424 Data: ESPN seed for Serie A and Serie B | ready for review | [evidence/issue-424](issue-424) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
