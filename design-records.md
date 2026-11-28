@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-19](dr-20261128-19) | A watched goal keeps the assist that made it | accepted | rules-fidelity |
 | [DR-20261128-18](dr-20261128-18) | Italy joins the world: Serie A and Serie B as one pyramid | accepted | god-mode-season |
 | [DR-20261128-16](dr-20261128-16) | A club's id is its country and its name; a player's id is a UUID | accepted | data-and-browsing |
 | [DR-20261128-17](dr-20261128-17) | Domestic cups run beside the leagues on the same clock | accepted | rules-fidelity |
@@ -22,7 +23,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 | [DR-20261128-03](dr-20261128-03) | The Stats, calendar, Interest and New League controls are thumb-sized too | accepted | presentation |
 | [DR-20261128-02](dr-20261128-02) | The phone's other controls are thumb-sized too | accepted | presentation |
 | [DR-20261128-01](dr-20261128-01) | The phone's Back key steps back; it never quits the game | accepted | presentation |
-| [DR-20261127-10](dr-20261127-10) | The player page reads his season match by match | accepted | data-and-browsing |
+| [DR-20261127-10](dr-20261127-10) | The player page reads his season match by match | accepted (ambiguity 2 superseded by DR-20261128-19) | data-and-browsing |
 | [DR-20261127-09](dr-20261127-09) | The encyclopedia opens the manager, and reads the temper that runs the dugout | accepted | data-and-browsing |
 | [DR-20261127-08](dr-20261127-08) | A chance's xG is its goal probability, and the keeper is a fair dice | accepted (supersedes the "struck at the keeper" clause of DR-20261125-01) | match-outcomes |
 | [DR-20261127-07](dr-20261127-07) | A live highlight plays the ring back; it does not re-sim | accepted | presentation |

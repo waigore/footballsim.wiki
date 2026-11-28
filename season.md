@@ -281,9 +281,11 @@ A player page also reads the season **match by match**: under his season line,
 `IN FOOTBALLSIM · MATCH BY MATCH` lists the fixtures he scored, assisted, was
 booked or was hurt in, newest first, with the day, the gameweek, the opponent and
 the score. It is the same `match_event` rows the report and the goal clips read,
-so a watched game — which stores goals and cards but no assist row — shows one
-fewer kind than an auto game. The season line stays the total; the log is where
-it came from ([DR-20261127-10](dr-20261127-10)).
+so a game the player watched and one the save auto-settled show the same kinds:
+a watched goal is written with the helper the engine validated, so it carries its
+`1 ASSIST` cell as an auto goal does. The season line stays the total; the log is
+where it came from ([DR-20261127-10](dr-20261127-10),
+[DR-20261128-19](dr-20261128-19)).
 
 A club page also reads the season **ahead**: `RESULTS` are the games already
 played, and `NEXT FIXTURES` are the ones still to come, soonest first, from the
@@ -347,11 +349,13 @@ and the match engine field the same side all season.
 | Watch | The full [match engine](match), started from the same save |
 
 Both write the same ledger rows, so either way a fixture becomes a historical
-report. Watched matches keep the engine's own goals, cards and player lines,
-written as they happen: a goal or booking stays on the report when the man who
-made it is later replaced or sent off, and the live commentary's own trimming
+report. Watched matches keep the engine's own goals, assists, cards and player
+lines, written as they happen: a goal or booking stays on the report when the man
+who made it is later replaced or sent off, and the live commentary's own trimming
 can never take a row with it, so the goal rows always total the stored score
-([DR-20261128-04](dr-20261128-04)).
+([DR-20261128-04](dr-20261128-04)). The helper the engine validates on a goal is
+written with it, so a watched fixture records an `assist` row exactly as an auto
+one does ([DR-20261128-19](dr-20261128-19)).
 
 ## Synthetic reports (auto path)
 
