@@ -1,7 +1,7 @@
 # Evidence — issue #443
 
 - Issue: https://github.com/waigore/footballsim/issues/443
-- PRs: https://github.com/waigore/footballsim/pull/495
+- PRs: https://github.com/waigore/footballsim/pull/495 (merged)
 - Platform(s) exercised: headless (Linux), which is every platform this slice
   touches — the windows are rules and a clock walk, with no screen yet.
 
