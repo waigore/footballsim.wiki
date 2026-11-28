@@ -1,0 +1,41 @@
+# Evidence — #459: the cups destination
+
+| Field | Value |
+|-------|-------|
+| **Issue** | [#459](https://github.com/waigore/footballsim/issues/459) |
+| **Record** | [DR-20261128-22](dr-20261128-22) |
+| **Capture** | `godot --path . --resolution 1600x900 --script res://tools/cups_shots.gd` |
+
+A generated Premier League season with England's cups on, played to 26 December
+2026 so the FA Cup stands in the third round and the Community Shield is settled.
+Each shot is the real scene at 1600×900, not a mock.
+
+| Pose | What it shows |
+|------|---------------|
+| Panel | The left drawer with the `CUPS` row between Calendar and Teams of Interest, its own trophy icon |
+| Cups hub | One card per cup: FA Cup `THIRD ROUND · 64 CLUBS IN`, Carabao `SEMI-FINALS · 4 CLUBS IN`, Community Shield `COMPLETE · Arsenal BEAT Manchester City · 1–0` |
+| Cup page | The FA Cup's page, its caption reading the live stage, and the round rail with played rounds at `40 OF 40` and the open round at `0 OF 32` |
+| Round rail | The third round selected, its eight fixtures listed with both clubs and a kick-off |
+| Supercup | The Community Shield's own page, one round, one tie |
+
+## Screenshots
+
+![The panel with its CUPS row](evidence/images/dr-20261128-22-panel-1600.png)
+
+![The cups hub: one card per cup](evidence/images/dr-20261128-22-hub-1600.png)
+
+![The FA Cup page and its round rail](evidence/images/dr-20261128-22-cup_page-1600.png)
+
+![The third round selected](evidence/images/dr-20261128-22-round_rail-1600.png)
+
+![The Community Shield's own page](evidence/images/dr-20261128-22-supercup-1600.png)
+
+## What the capture caught
+
+Two defects were found by reading these frames and fixed before the PR:
+
+1. A settled cup still read `2 CLUBS IN` under `COMPLETE` — the count of the
+   final's two entrants is not a live figure. It now reads the result line.
+2. The result line named the winner and the runner-up but the score's order was
+   the tie's home side, so a card could read `Arsenal BEAT Manchester City 0–1`.
+   The score now reads from the winner's side, with any shootout appended.
