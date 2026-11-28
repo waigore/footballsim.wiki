@@ -89,23 +89,21 @@ Phone pose, 913x411 touch layout:
 ```text
 $ gd-tools test tests/test_league_europe.gd tests/test_league_europe_ui.gd \
     tests/test_season_rollover.gd tests/test_uefa_seed.gd tests/test_uefa_season.gd
-45 passed, 0 failed
+42 passed, 0 failed
 ```
 
-- `test_season_two_fills_england_from_last_seasons_places` — top five to UCL,
-  places six to eight to UEL, place nine to UECL when the cup did not run, and
-  the frozen shape is unchanged after the rollover.
+- `test_season_two_fills_the_places_and_keeps_every_other_slot` — top five to UCL,
+  places six to eight to UEL, place nine to UECL when the cup did not run, the
+  frozen shape unchanged after the rollover, the inactive association's entrants
+  carried over and labelled, and a stub association's ids still in place.
 - `test_a_cup_winner_takes_its_slot_and_a_taken_one_passes_down` — the FA Cup
   winner enters the UEL, the League Cup winner already in Europe passes its
   place down, and the reading and hub summary name both.
-- `test_an_inactive_association_carries_its_entrants_over` — Spain's entrants are
-  the same clubs, each labelled `CARRIED OVER`.
-- `test_stub_associations_keep_the_same_clubs_in_the_same_slots` — a stub
-  association's ids do not move.
-- `test_the_league_phase_seeds_from_the_frozen_bands` — the four pots are filled
-  in band order, not by squad strength.
 - `test_an_unbanded_club_takes_its_association_median_or_pot_three` — a new
   entrant inherits its association's median band, the band sticks in the save,
   and a club with no peers takes pot three.
-- `test_the_stage_names_every_entrant_and_the_hub_says_where_they_came_from` —
-  the ENTRANTS tab lays out on desktop and phone with no row off-screen.
+- `test_a_complete_bracket_keeps_its_table_and_names_three_winners` — the four
+  league-phase pots are filled in stored-band order, not by squad strength.
+- `test_the_hub_and_draw_lay_out_on_desktop_and_phone` — the ENTRANTS tab lays
+  out on desktop and phone with every row named by its source and none off-screen,
+  and the hub card says where its entrants came from.
