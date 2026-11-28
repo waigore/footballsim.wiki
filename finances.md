@@ -27,6 +27,10 @@ per-club or per-association currency and no live exchange rate.
 - **Rules stay in pounds.** FFP thresholds, wage budgets, valuation bands and
   prize money are evaluated in pounds, so compliance is identical in all three
   settings. The display setting can never make a club compliant.
+- **Where the player switches it** — the club page's FINANCES block carries a
+  GBP / EUR / USD door row beside the ledger tail, with the active code lit.
+  A press re-renders the block and the tail at the new setting; nothing stored
+  moves.
 
 ## Club finance
 
@@ -101,9 +105,10 @@ A domestic rolling **three-year** test. A club's measure is
 
 ## What the player reads
 
-The club's **FINANCES** block shows cash, wage bill, FFP headroom and the ledger
-tail; the deal inspector itemises the fee, agent fee, signing bonus, sell-on and
-solidarity shares; the league podium names the season's prize money.
+The club's **FINANCES** block shows cash, wage bill, FFP headroom, reputation and
+the ledger tail, with a GBP / EUR / USD switch beneath it; the deal inspector
+itemises the fee, agent fee, signing bonus, sell-on and solidarity shares; the
+league podium names the season's prize money.
 
 ## What finances do not do
 

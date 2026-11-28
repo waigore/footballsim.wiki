@@ -1,10 +1,10 @@
 # Evidence — issue #442
 
 - Issue: https://github.com/waigore/footballsim/issues/442
-- PRs: (this PR)
-- Platform(s) exercised: Linux desktop (xvfb, 1600x900) and a handset pose
-  (913x411 design units at 2x, touch on); headless for the isolated run and the
-  suites.
+- PRs: https://github.com/waigore/footballsim/pull/505 (L3 code); the currency
+  switch and its gates follow in a later PR on the same issue.
+- Platform(s) exercised: desktop (1600x900) and a handset pose (913x411 design
+  units at 2x, touch on); headless for the isolated run and the suites.
 
 ## Expected
 
@@ -59,6 +59,24 @@ market_sim ledger: {"amortisation":10000000,"cash":255713825,"currency":"GBP",
 The same run with `--currency EUR` prints euros through `MarketCurrency` and
 stores the identical pound integers.
 
+### The currency switch
+
+The club page's FINANCES block carries a GBP / EUR / USD door row under the five
+facts. GBP is lit by default:
+
+![finances switch on GBP](images/market-20261128-finances-switch-gbp-1600.png)
+
+Pressing USD re-renders the same block and ledger tail in dollars — every symbol
+changes, no stored integer does. The same run prints `cash=97525864` in both
+poses, so the setting moves the display and nothing else:
+
+![finances switch on USD](images/market-20261128-finances-switch-usd-1600.png)
+
+The nine-hundred-unit handset pose keeps the row on the card, full width, with
+the active code lit and every amount legible:
+
+![finances switch on a phone](images/market-20261128-finances-switch-phone-1826.png)
+
 ### Suites
 
 `gd-tools test tests/test_market_finance.gd` — the opening envelope for all
@@ -66,21 +84,30 @@ twenty Premier League clubs (cash at or above zero, wage bill at or under 55%
 of the anchor, FFP headroom at or above zero), every ledger kind, the fee's cash
 movement, the 40m-over-four-years amortisation and its FFP bite, a home
 fixture's gate on the tick and not twice, a month's commercial and wage lines,
-the prize curve by place
-with season one's index, the currency display and conversion, the setting
-leaving stored amounts alone, and the club page block.
+the prize curve by place with season one's index, the currency display and
+conversion, the setting leaving stored amounts alone, and the club page block.
+
+The currency switch is asserted rather than described: the club page lays out
+three currency doors with GBP lit, the euro door answers its own press, and a
+press moves the stored cash and budget by zero while the rendered CASH line
+gains the euro symbol. A second case runs one fee through all three settings and
+pins the same FFP headroom, the same affordability verdict and the same base
+amount after entry and conversion. A third pins reputation at rollover: bounded
+1–99 by the purse, recomputed from the archived place, champion above
+last place.
 
 ```text
-[OK] All 9 test(s) passed.
+[OK] All 15 test(s) passed.
 ```
 
 ## Notes
 
 - What L3 lands: `club_finance`, `club_ledger`, the bootstrap envelope, gate
   and month revenue stubs, the prize/TV curve at rollover, amortisation,
-  the currency display and the club page block. Deals still cannot move money;
-  the deal engine (#444) is the next level and will call `MarketFinance.post`
-  on `signed`.
+  the currency display and the club page block. The display is switchable from
+  the club page's own FINANCES block, so the setting is reachable without a
+  console flag. Deals still cannot move money; the deal engine (#444) is the
+  next level and will call `MarketFinance.post` on `signed`.
 - FFP here is the headroom measure (`revenue − wages − amortisation`) the commit
   check will read; the rolling three-year rules, embargo and points deduction are
   [#449](https://github.com/waigore/footballsim/issues/449).
