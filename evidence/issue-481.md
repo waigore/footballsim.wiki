@@ -107,3 +107,23 @@ $ gd-tools test tests/test_league_europe.gd tests/test_league_europe_ui.gd \
 - `test_the_hub_and_draw_lay_out_on_desktop_and_phone` — the ENTRANTS tab lays
   out on desktop and phone with every row named by its source and none off-screen,
   and the hub card says where its entrants came from.
+
+## Acceptance item 4 — the UEFA list on a real club's squad
+
+The fourth acceptance item ("Real club SQUAD shows a UEFA list that blocks an
+over-quota force the same way a domestic list does") needed the registration list
+engine, which is **#448's** code, so it landed there rather than here. The list
+now exists: `SquadList`, DR-20261128-38, PR `feat/448-ucl-squad-list`.
+
+![A real club's Champions League list at 25 of 25](images/issue448-uefa-list.png)
+
+![A forced signing past the cap reads ineligible](images/issue448-ineligible.png)
+
+- `test_force_never_skips_the_list` — a full list refuses an ordinary deal with
+  `list_refused`; a god **force** signs the player anyway, his UEFA row reads
+  `ineligible`, and `StrongestXI.pick` passes over him.
+- `test_the_club_page_shows_the_uefa_list` — the club page publishes the list
+  with its slots, trained count and every player's state.
+- Desktop 1600×900 and phone 914×411 both captured; proof and logs on
+  [evidence/issue-448](issue-448).
+

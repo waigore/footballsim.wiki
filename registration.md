@@ -99,10 +99,34 @@ A club's **SQUAD** block shows slots used, homegrown count, each player's
 registration state and any permit flag; the deal inspector's validation
 checklist names the list or permit reason a move was refused.
 
+A club that is in Europe also shows a **UEFA list** block under its squad: one
+section per competition it entered, headed with the slots used out of 25
+(`CHAMPIONS LEAGUE LIST · 18 / 25`), then the list state, the
+association-trained count against its floor of four, and every registered player
+with whether he is association-trained and whether he is exempt as under 21. The
+block reads the same registration rows the deal engine writes, so a player the
+list refused reads `INELIGIBLE` there and is passed over by the eleven.
+
+## What landed
+
+The **UEFA list engine** (L9's first slice) registers every continental entrant
+at the boot: a real club's whole squad, a stub entrant's playable eleven. The
+list states are `registered`, `provisional` (the squad breaks the slot cap on day
+one, and still plays), and `ineligible` (a signing the list refused). A signing
+past a full list is refused with `list_full`; a god **force** signs him anyway
+and leaves him `ineligible`, so the deal completes but the eleven cannot pick
+him. Under-21 players take no slot. A refused domestic registration also refuses
+the club's UEFA rows, so the two lists cannot disagree about the same signing.
+
 ## For agents
 
 - Code: registration rows in the save, the list and permit validators in
   `scripts/sim/market/`, `StrongestXI` and the match-engine filter.
+- UEFA list (part of L9): `SquadList` (`scripts/sim/market/squad_list.gd`) reads
+  its parameters from `data/market_rules.json` §`list.uefa`, bootstraps the rows
+  in `LeagueSeasonBoot`, is consulted by `MarketDealRules.list_check` and writes
+  through `MarketDeals._write_registration`. The club page block is
+  `WikiTeam.uefa_lists`.
 - Windows (L4): `MarketWindows` (`scripts/data/market_windows.gd`) reads
   `data/market_windows.json`; `MarketTick.walk` ticks every calendar date.
   Isolated run:
