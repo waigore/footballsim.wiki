@@ -13,7 +13,7 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Substitutions | [Substitutions](substitutions) | playable |
 | Added time | [Added time](added-time) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Injuries | [Injuries](injuries) | playable ([DR-20261122-03](dr-20261122-03), season carryover [DR-20261125-14](dr-20261125-13)) |
-| Suspensions | [Suspensions](suspensions) | playable ([DR-20261125-14](dr-20261125-13)) |
+| Suspensions | [Suspensions](suspensions) | playable ([DR-20261125-14](dr-20261125-14), competition-scoped [DR-20261128-34](dr-20261128-34)) |
 | Handball | [Handball](handball) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Officiating | [Officiating](officiating) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Outcome model | [Poisson outcome model](poisson-model) | playable ([DR-20261122-04](dr-20261122-04)) |
