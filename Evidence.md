@@ -19,8 +19,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #456 Wiki: domestic cup rules and UX | ready for review (merged #462) | [evidence/issue-456](evidence/issue-456) |
-| #457 Data: cup competitions, stubs and priors | in progress (#467) | [evidence/issue-457](evidence/issue-457) |
-| #458 Sim: cup formats, draws, calendar and Europe link | in progress (#467) | [evidence/issue-458](evidence/issue-458) |
+| #457 Data: cup competitions, stubs and priors | ready for review (merged #467) | [evidence/issue-457](evidence/issue-457) |
+| #458 Sim: cup formats, draws, calendar and Europe link | ready for review (merged #467, #471) | [evidence/issue-458](evidence/issue-458) |
 
 | Issue | Status | Page |
 |-------|--------|------|

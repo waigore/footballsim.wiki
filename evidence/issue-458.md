@@ -1,7 +1,7 @@
 # Evidence — issue #458
 
 - Issue: https://github.com/waigore/footballsim/issues/458
-- PRs: https://github.com/waigore/footballsim/pull/467 (carries the sim), https://github.com/waigore/footballsim/pull/469 (merged into the cup branch)
+- PRs: https://github.com/waigore/footballsim/pull/467 (merged), https://github.com/waigore/footballsim/pull/471 (merged; regional draw balance)
 - Platform(s) exercised: headless Godot 4.7, seed build
 
 ## Expected
