@@ -16,7 +16,8 @@ Transfer market L3 — club finances and the ledger:
 - `club_finance` carries cash, reputation, `revenue_base`, `wage_budget` and
   `updated_on`; `club_ledger` carries a season, a date, a kind, a signed amount,
   a counterparty and the player or deal it belongs to;
-- gate per home fixture, commercial monthly, prize and TV at season end, plus
+- gate per home fixture (written on the market tick from the fixtures played
+  since the last one), commercial monthly, prize and TV at season end, plus
   fee, wage, agent and amortisation lines;
 - amortisation is fee ÷ contract years on the buyer's books and is not a cash
   movement;
@@ -64,7 +65,8 @@ stores the identical pound integers.
 twenty Premier League clubs (cash at or above zero, wage bill at or under 55%
 of the anchor, FFP headroom at or above zero), every ledger kind, the fee's cash
 movement, the 40m-over-four-years amortisation and its FFP bite, a home
-fixture's gate, a month's commercial and wage lines, the prize curve by place
+fixture's gate on the tick and not twice, a month's commercial and wage lines,
+the prize curve by place
 with season one's index, the currency display and conversion, the setting
 leaving stored amounts alone, and the club page block.
 
