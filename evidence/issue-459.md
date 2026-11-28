@@ -20,6 +20,9 @@ Each shot is the real scene at 1600×900, not a mock.
 
 ## Screenshots
 
+The catalogue's own eleven screens were re-shot on this branch for the ux-vlm
+gate; they are unchanged by the cups work except where the panel gained a row.
+
 ![The panel with its CUPS row](evidence/images/dr-20261128-22-panel-1600.png)
 
 ![The cups hub: one card per cup](evidence/images/dr-20261128-22-hub-1600.png)
