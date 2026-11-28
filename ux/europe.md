@@ -53,10 +53,10 @@ never leaks into the domestic pages' history.
 
 The wizard gains one toggle under its own `EUROPE` heading: **`UEFA CLUB
 COMPETITIONS (2026/27)`**. It ships **off** for now: the engine's own default is
-off, and a save created by the wizard starts on the domestic clock exactly as it
-did before Europe existed. The toggle is the way into Europe for a new save
-until the `Continue` and watch fixes the continental fixture list depends on
-have landed; then it flips back to defaulting on.
+off and the wizard follows it, so a new save starts on the domestic clock
+exactly as it did before Europe existed. Turning the toggle on adds `UCL`, `UEL`
+and `UECL`. Defaulting it on is a product decision for the owner, not a code
+gap.
 Turning it off creates a domestic-only save; turning it on adds `UCL`, `UEL` and
 `UECL` to the save's active competitions without touching the country cascade
 below it. The toggle is not a competition in the cascade: it cannot be switched
@@ -91,7 +91,7 @@ folds to one round per screen on a phone with the same `BACK` history.
 | Surface | What ships now |
 |---------|----------------|
 | Draw ceremony | The settled draw only: pots, reveal and `SKIP` are not painted yet |
-| `WATCH` on a UEFA fixture | Every UEFA fixture settles with the clock; a tie offers its report once played |
+| WATCH chip | A continental fixture can be marked `WATCH` from Today's Fixtures or the calendar and `Continue` opens it; the Europe page itself has no chip yet |
 | Calendar filters | The `UEFA NIGHT` caption ships; the `ALL` / `UCL` / `UEL` / `UECL` chips do not |
 | Encyclopedia | The three competitions have no hub page yet |
 | Painted bracket tree | Rounds are read as a list of ties, not as connected columns |
