@@ -7,7 +7,8 @@
 
 The snapshot tool ships `SA` and `SB` from ESPN (`ita.1` / `ita.2`), 20 clubs
 each with valid 2026–27 calendars, the seed is rebuilt at a new `db_version` and
-`verify` is green.
+`verify` is green. The pair lands on top of the cups and the country-stable id
+scheme that shipped while it was open: `ITA-` club ids, UUID players.
 
 ## Proof
 
@@ -21,7 +22,7 @@ fetched SA: 380 fixtures
 $ python tools/pl_snapshot.py fetch --source espn --season 2026 --competition SB --bump-version
 fetched SB: 380 fixtures
 $ python tools/pl_snapshot.py build && python tools/pl_snapshot.py verify
-seed: 10 competitions, 212 clubs, 5349 players, starters 2332, db_version 9
+seed: 17 competitions, 354 clubs, 7905 players, starters 3894, db_version 14
 verify: OK
 ```
 

@@ -11,7 +11,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — ten competitions, 212 clubs and their squads, and the 2026-27 snapshot calendars |
+| Shipped game | `data/pl_seed.sqlite` — ten leagues (212 clubs and their squads), their seven cups and 142 cup-pool stubs, and the 2026-27 snapshot calendars |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the

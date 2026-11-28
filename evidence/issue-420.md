@@ -35,8 +35,8 @@ bands, both calendars, the bracket shape, the play-out, the swap, the 14-point
 skip and the reopen.
 
 $ python tools/pl_snapshot.py verify
-seed: 10 competitions, 212 clubs, 5349 players, starters 2332,
-      metadata {'schema_version': '2', 'db_version': '9', ...}
+seed: 17 competitions, 354 clubs, 7905 players, starters 3894,
+      metadata {'schema_version': '3', 'db_version': '14', ...}
 verify: OK
 
 $ godot --headless --path . --script res://tools/smoke/all_leagues.gd
@@ -52,7 +52,7 @@ wall=10.2s
 | #421 wiki | New [DR-20261128-18](dr-20261128-18); [Season](season) lists the pair, its bands, the bracket, the 14-point skip and the play-out, and names Serie C / a German-style Relegation / cups as out of scope |
 | #422 sim | `LeagueTiers` Italian chain; `SA`/`SB` rules rows; `serie_b_six` bracket and the play-out in `LeagueSerieB`; three-up/three-down swap stamped once |
 | #423 UX | New League lists Italy and cascades B over A; the table paints `UP`/`PLO`/`PLAY-OUT`/`RELEGATION`; the podium lists the bracket (or the skip) and the play-out; the encyclopedia carries both hubs |
-| #424 data | `SA` (`ita.1`) and `SB` (`ita.2`) in the snapshot with country-stable `ITA-` ids and UUID players, Italian grounds and the sim's own rules; seed rebuilt at `db_version` 9 and verified |
+| #424 data | `SA` (`ita.1`) and `SB` (`ita.2`) in the snapshot with country-stable `ITA-` ids and UUID players, Italian grounds and the sim's own rules; seed rebuilt at `db_version` 14 and verified |
 
 One deviation from #424's own dependency note: the pair is seeded through the
 same shared ESPN path every shipped competition used, with the game's own
