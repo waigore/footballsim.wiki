@@ -37,7 +37,7 @@ league watch (phone): doors=["hud", "pause", "speed", "mode", "skip", "camera",
   "league", "menu", "team_0", "team_1"]
   card=T@[P: (36.0, 92.0), S: (262.0, 20.0)] card_answers=not on this pose
   R_reseeded=false T_picker=false
-LEFT settling=false slices=1020 played=true shell=false season_open=true
+LEFT settling=false slices=1710 played=true shell=false season_open=true
 EXIT ok fixture=gw01-ARS-CHE
 ```
 
@@ -53,7 +53,7 @@ EXIT ok fixture=gw01-ARS-CHE
   (desktop-only), so the bar's own `TEAMS` tile is the one that must not answer.
 - `LEFT` is `MENU` pressed mid-watch: the season came straight back
   (`season_open=true`), played the match out at speed (`settling=false` after
-  1020 slices) and saved it (`played=true`). The full-time card's own return is
+  1710 slices) and saved it (`played=true`). The full-time card's own return is
   [DR-20261127-02](dr-20261127-02), unchanged.
 
 ### Screenshots
