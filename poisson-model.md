@@ -31,50 +31,58 @@ ends: effective attack `0.65·attack + 0.35·midfield`, effective defence
 
 ## Expected goals
 
-`λ_home = 1.35 · exp(0.98·(att_h − Ā)/10 + 0.98·(D̄ − def_a)/10) · weather · mods`
+`λ_home = 1.35 · exp(0.78·(att_h − Ā)/10 + 0.78·(D̄ − def_a)/10) · weather · mods`
 
-`λ_away = 1.16 · exp(0.98·(att_a − Ā)/10 + 0.98·(D̄ − def_h)/10) · weather · mods`
+`λ_away = 1.16 · exp(0.78·(att_a − Ā)/10 + 0.78·(D̄ − def_h)/10) · weather · mods`
 
 Ā/D̄ are the league means; λ is clamped to 0.05…6.5. Baselines and elasticities are
 fitted to the scoring envelope, not the physics census: across a full round-robin
 sampled seasons average **2.77 goals a game**, and a top side at home against the
-weakest club sits at **2.46** — where the real league's best attacks sit. An even
-fixture is 1.29 : 1.11 (2.40 goals) because both sides are above the league mean.
+weakest club sits at **3.68** — where the real league's best attacks sit. An even
+fixture is 1.63 : 1.40 (3.03 goals) because both sides are above the league mean.
+
+The elasticities fell from 0.98 when the ratings became FC-derived
+([Player attributes](player-attributes)): the old hand-made set squeezed the league
+into a ten-point band, while real player ratings separate top from bottom by about
+thirteen, which pushed the blowout band out of its envelope. Lower elasticity, with
+ρ compensating the draws, brought every band back inside
+([DR-20261128-21](dr-20261128-21)).
 
 ## What the ratings produce
 
-MCI (85.2 OVR) at home:
+MCI (83.2 OVR XI) at home:
 
 | Opponent | OVR gap | λ home–away | H / D / A | P(home ≥ 2 goals) |
 |----------|---------|-------------|-----------|-------------------|
-| IPS | 10.1 | 2.46 – 0.63 | .78 / .14 / .08 | 0.70 |
-| COV | 9.4 | 2.24 – 0.67 | .74 / .16 / .10 | 0.66 |
-| EVE | 7.1 | 1.84 – 0.76 | .64 / .20 / .16 | 0.55 |
-| CRY | 6.7 | 1.80 – 0.80 | .62 / .21 / .17 | 0.54 |
-| NEW | 5.0 | 1.47 – 1.07 | .47 / .24 / .28 | 0.43 |
-| MUN | 4.3 | 1.84 – 0.84 | .62 / .21 / .18 | 0.55 |
-| ARS | 0.2 | 0.95 – 1.64 | .23 / .23 / .55 | 0.25 |
+| IPS | 10.3 | 3.68 – 0.64 | .90 / .06 / .03 | 0.88 |
+| COV | 10.6 | 3.63 – 0.60 | .91 / .06 / .03 | 0.88 |
+| EVE | 4.7 | 2.11 – 0.76 | .69 / .17 / .13 | 0.62 |
+| CRY | 3.7 | 2.12 – 0.83 | .68 / .18 / .14 | 0.63 |
+| NEW | 2.3 | 1.86 – 0.99 | .59 / .20 / .21 | 0.56 |
+| MUN | 3.1 | 2.07 – 1.09 | .61 / .19 / .20 | 0.61 |
+| ARS | −1.5 | 1.40 – 1.26 | .41 / .23 / .35 | 0.41 |
 
-λ follows the derived attack/defence profile, not OVR alone — MUN sit closer on OVR but
-carry a weaker defence than NEW, so MCI's λ is higher against them. The extremes are now
-football-sized: 2.46 expected goals for the strongest side at home against the weakest,
-where the old census fit asked for 3.34.
+λ follows the derived attack/defence profile, not OVR alone: COV edge MCI on paper and
+still sit behind IPS in λ, because the model reads their defence. The spread is wider
+than the old hand-made set produced — a ten-point XI gap is now a real rout — and the
+envelope's blowout band is what keeps a season from filling with them.
 
 ## Scoring envelope (fitted and gated)
 
 `data/pl_scoring_envelope.json` is the source of truth: per-season rows for
 2015-16 … 2024-25, the bands those rows produce, and the frozen pre-tune 1X2
-baseline. The retune ([DR-20261125-19](dr-20261125-19)) sits inside every band and
-keeps the mix:
+baseline. The current constants sit inside every band and keep the mix
+([DR-20261125-19](dr-20261125-19), refitted for FC ratings by
+[DR-20261128-21](dr-20261128-21)):
 
-| Metric | Real seasons (band) | Retuned model | Pre-tune model |
+| Metric | Real seasons (band) | Current model | Pre-tune model |
 |--------|---------------------|---------------|----------------|
 | Goals per game | 2.68 – 3.28 | 2.77 | 3.54 |
-| Home share of goals | 0.502 – 0.573 | 0.535 | 0.532 |
-| Champion GF (mean) | 68 – 106 | 101 | 140 |
-| Champion's best 15 GF (mean) | 32 – 51 | 47 | 63 |
-| Blowout rate (margin ≥ 3) | 0.158 – 0.205 | 0.201 | 0.294 |
-| Home / draw / away | 0.445 / 0.233 / 0.322 | 0.438 / 0.202 / 0.360 | 0.441 / 0.189 / 0.371 |
+| Home share of goals | 0.502 – 0.573 | 0.537 | 0.532 |
+| Champion GF (mean) | 68 – 106 | 85 | 140 |
+| Champion's best 15 GF (mean) | 32 – 51 | 41 | 63 |
+| Blowout rate (margin ≥ 3) | 0.158 – 0.205 | 0.190 | 0.294 |
+| Home / draw / away | 0.445 / 0.233 / 0.322 | 0.435 / 0.204 / 0.361 | 0.441 / 0.189 / 0.371 |
 
 Model readings: 20 sampled seasons, seed 7000, 7600 matches, 0.6 s headless. A
 candidate passes only when every band holds **and** home, draw and away each sit
@@ -86,14 +94,14 @@ godot --headless --path . --script res://tools/poisson_calibrate.gd
 ```
 
 The report audits λ for fixed pairings, then samples seasons. Overrides sweep a
-candidate without editing code (`-- 20 7000 home_xg=1.35 rho=0.08`); the same gates
+candidate without editing code (`-- 20 7000 home_xg=1.35 rho=0.10`); the same gates
 run in tier 1 (`tests/test_poisson_model.gd`).
 
 ## Dixon-Coles correction
 
 `P(x,y) = τ(x,y) · Poisson(x; λ_h) · Poisson(y; λ_a)`, normalised on the 0–9 grid:
 
-| Cell | τ | Effect at ρ = +0.08 |
+| Cell | τ | Effect at ρ = +0.10 |
 |------|---|---------------------|
 | 0-0 | 1 − λ_hλ_aρ | trimmed |
 | 1-1 | 1 − ρ | trimmed |
@@ -170,6 +178,11 @@ does not know the defence it faces, so a tight fixture's total barely moved whil
 `XG_SCALE` 0.335 → 0.50, `XG_CONTEST_ELASTICITY` 0.78 → 0.13, the venue premium still zero.
 `PoissonModel` is untouched; creation, movement and AI constants did not move, so a watched
 match keeps its rhythm (21.7 v 7.6 shots on the anchor, 14 v 15 even).
+
+Measured at the pre-FC constants (λ 2.46 / 1.29 on the anchors); the census follows
+the model, so it needs its own pass at the current λ
+([DR-20261128-21](dr-20261128-21)) — the engine is calibrated toward the model, never
+the other way round.
 
 | Fixture | n | Engine goals | Model λ | Δ mean | Engine var | var/mean | Δ var | Band | Verdict |
 |---------|---|--------------|---------|--------|------------|----------|-------|------|---------|
