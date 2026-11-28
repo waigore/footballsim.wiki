@@ -1,7 +1,7 @@
 # Evidence — issue #440
 
 - Issue: https://github.com/waigore/footballsim/issues/440
-- PRs: (opening)
+- PRs: https://github.com/waigore/footballsim/pull/491 (merged)
 - Platform(s) exercised: Linux desktop (xvfb, 1600x900) and a handset pose
   (913x411 design units at 2x, touch on); headless for the isolated run and the
   suites.
