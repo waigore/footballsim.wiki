@@ -38,10 +38,12 @@ card — a keeper can still be quick or strong.
 
 `overall = round(Σ weight·sub / 100 + position bias + reputation bonus)`
 
-Each of the twelve positions carries its own weight row that sums to 100 and a
-small bias (GK +1, CB 0, RB/LB +2, CDM +1, CM/CAM 0, LM/RM +1, RW/LW 0, ST +1,
-CF 0). The position is the player's **own** slot, so a centre-back is judged on
-defending and a striker on finishing. A reputation of 4 or 5 adds exactly one
+Each of the thirteen positions carries its own weight row that sums to 100 and a
+small bias (GK +1, CB 0, RB/LB +2, CDM +1, CM/CAM 0, LM/RM +1, RW/LW 0, ST/CF +1).
+The position is the player's **own** slot, so a centre-back is judged on
+defending and a striker on finishing; a role the seed uses but the table missed
+would silently borrow another row, which is why a test walks every mapped
+position. A reputation of 4 or 5 adds exactly one
 point; nothing else does.
 
 The pinned tables live in `data/fc_ratings.json` and are read by both the build
