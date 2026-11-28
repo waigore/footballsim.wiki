@@ -1,0 +1,181 @@
+# Domestic cups and supercups (2026/27)
+
+The domestic cups run **beside the leagues on the same season clock**: England's
+FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
+Germany's DFB-Pokal and DFL-Supercup; and, when the Italian pyramid ships, the
+Coppa Italia and Supercoppa Italiana. Each is a competition in the save, with
+its own entrants, rounds, draws, fixtures and winner. The screens live in
+[UX — Cups](ux/cups) and the data model in
+[DR-20261128-17](dr-20261128-17).
+
+The domestic league pages stay the mechanics source of truth for their own
+leagues. This page covers only the cups, and its tie rules are the ones the
+league play-offs already use — extra time and penalties, no away goals.
+
+## What a save runs
+
+| Country | Cup (`id`) | Clubs | Shape | Winner enters |
+|---------|-----------|------:|-------|---------------|
+| England | FA Cup (`FAC`) | 124 | 8 single-leg rounds | UEL league phase |
+| England | Carabao Cup (`EFLC`) | 92 | 7 rounds, two-leg semi-finals | UECL play-off round |
+| England | Community Shield (`CS`) | 2 | one match | no place |
+| Spain | Copa del Rey (`CDR`) | 126 | preliminary (two legs), 6 single-leg rounds, two-leg semis | UEL league phase |
+| Spain | Supercopa de España (`SCE`) | 4 | semi-finals and final | no place |
+| Germany | DFB-Pokal (`DFBP`) | 64 | 6 single-leg rounds | UEL league phase |
+| Germany | DFL-Supercup (`DFLS`) | 2 | one match | no place |
+| Italy | Coppa Italia (`CI`) | 44 | 7 rounds, two-leg semi-finals | UEL league phase |
+| Italy | Supercoppa Italiana (`SCI`) | 2 | one match | no place |
+
+A country's cups are active when its **Domestic cups** toggle is on in New
+League (`DOMESTIC CUPS — ENGLAND`, `— SPAIN`, `— GERMANY`), default on whenever a
+competition of that country is active. The Italian pair needs the Italian
+pyramid ([#420](https://github.com/waigore/footballsim/issues/420)) and a
+country's own active league; a save without `SA` cannot run them.
+
+Cups are **not** in the league cascade. A player may run the Premier League with
+or without the FA Cup, and turning a cup off never changes which leagues are
+active. When a cup is off, nothing about it is written to the save.
+
+## Entrants
+
+The entry pools are the real 2026/27 ones, cut to the clubs the seed carries.
+
+| Cup | Entry pool |
+|-----|------------|
+| FA Cup | Round 1: 24 League One + 24 League Two + 32 non-league qualifiers (the 24 National League clubs, plus 8 tier-6 stubs) |
+| Carabao Cup | Preliminary: the four lowest League Two clubs; round 1: the remaining 88 EFL clubs; round 2: 11 Premier League clubs not in Europe; round 3: 9 Premier League clubs in Europe |
+| Copa del Rey | Preliminary: 20 fifth-tier stubs; round 1: 16 La Liga clubs (all except the Supercopa four) + 86 lower-tier stubs; round 32: the four Supercopa clubs |
+| DFB-Pokal | Round 1: 18 Bundesliga + 18 2. Bundesliga + 4 3. Liga stubs + 24 regional stubs |
+| Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight seeded Serie A clubs |
+
+A **stub** is a club record with a name, an association, colours and a playable
+rating band, and no licensed squad: the engine synthesises its eleven from that
+band with the save's seed. A stub draws, plays, can be followed and watched, and
+can win a cup. It is not licensed data, and no page claims otherwise. The same
+policy as the continental stubs in [UEFA club competitions](uefa) §Entrants.
+
+Every cup tie is played by the seeded clubs' real squads where the seed carries
+them, and by a synthesised stub eleven where it does not.
+
+### Season one's priors
+
+The save ships one season of football, so the slots that need last season's
+results are **frozen priors** in the seed, not a roll-forward:
+
+| Slot | 2025/26 reading |
+|------|-----------------|
+| Community Shield | Premier League champion **Arsenal** v FA Cup winner **Manchester City** |
+| DFL-Supercup | Bundesliga champion **Bayern Munich** v the runners-up **Borussia Dortmund** (Bayern won the double) |
+| Supercopa de España | La Liga champion **Barcelona**, runners-up **Real Madrid**, Copa del Rey winner **Real Sociedad**, runners-up **Atlético Madrid** |
+| UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter** |
+
+A cup winner already qualified for a higher European competition passes its
+place down the league table — the same cascade the published 2026/27 access list
+names (Bayern's DFB-Pokal place went to sixth, the Bundesliga's Conference League
+place to seventh). The cascade is data, not a recomputation: the save reads the
+frozen list.
+
+## The draw
+
+Every round is **drawn when the previous one settles**, from the season seed, and
+the draw is settled before its ceremony opens — a reload can never show a
+half-run draw, and `SKIP` cannot change the outcome.
+
+| Cup | Draw rules |
+|-----|-----------|
+| FA Cup | Open draw, no seeding; the lower-division club hosts |
+| Carabao Cup | Rounds 1–2 split into north and south sections; the lower-division club hosts |
+| Copa del Rey | Early rounds pair the lowest tier with La Liga clubs by region; the lower-division club hosts; Supercopa clubs are a separate pot in the round of 32 and round of 16 |
+| DFB-Pokal | Open draw; an amateur club hosts a professional one where the draw can pair them |
+| Coppa Italia | Seeded Serie A clubs enter the round of 16; the lower-division club hosts |
+
+"Region" is the club's own north/south band from the seed. Proximity is
+approximated by that band, not by geography: the game does not store coordinates.
+The approximation is named on the draw reading rather than hidden.
+
+Two-leg ties put the first leg at the club drawn first (Carabao semi-finals) or
+at the lower-ranked club (Copa semi-finals). The final is neutral: Wembley,
+La Cartuja, the Olympiastadion, or the Supercup's host venue.
+
+## Settling a tie
+
+| Round type | Level after 90 | Level after two legs |
+|------------|----------------|----------------------|
+| FA Cup R1–final | extra time, then penalties | — |
+| Carabao R1–QF | penalties, no extra time | — |
+| Carabao semi-final | — | extra time, then penalties |
+| Carabao final | extra time, then penalties | — |
+| Copa single leg | extra time, then penalties | — |
+| Copa preliminary and semi-finals | — | extra time, then penalties |
+| DFB-Pokal every round | extra time, then penalties | — |
+| Coppa Italia R1–QF | extra time, then penalties | — |
+| Coppa Italia semi-finals | — | extra time, then penalties |
+| Coppa Italia final | extra time, then penalties | — |
+| Community Shield | penalties, no extra time | — |
+| DFL-Supercup | penalties, no extra time | — |
+| Supercopa de España | extra time, then penalties | — |
+| Supercoppa Italiana | extra time, then penalties | — |
+
+There are **no replays** and **no away goals**. A two-leg tie is level only when
+the aggregate is level; extra time is played in the second leg, and the shootout
+follows it. The methods match the league play-offs ([Season](season) §Play-offs)
+and reuse `LeagueShootout`.
+
+## The calendar
+
+Cup nights are midweek: Tuesday and Wednesday, with the final in its own weekend
+slot. The supercups open their season — the Community Shield and DFL-Supercup in
+August, the Supercopa and Supercoppa in January.
+
+`Continue` settles a cup night in the same chunk a league matchday uses, so a
+124-club round cannot freeze the screen. A cup fixture marked **Watch** holds the
+clock exactly as a league fixture does, and the result lands on the hub when the
+match returns.
+
+Cup fixtures never enter a league table. A cup competition has no table: its
+standing is its bracket.
+
+## Cup winners and Europe
+
+The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
+([UEFA club competitions](uefa) §Entrants):
+
+- FA Cup winner → Europa League league phase
+- Carabao Cup winner → Conference League play-off round
+- Copa del Rey winner → Europa League league phase
+- DFB-Pokal winner → Europa League league phase
+- Coppa Italia winner → Europa League league phase
+
+A winner already placed in the Champions League or Europa League through its
+league passes the place down that league's table, exactly as the access list's
+own notes do. The cascade is shown on the entrants reading, naming the club that
+took the place and why. When the UEFA feature is off, the cup winner is still
+crowned and still appears on the podium; it simply earns nothing continental.
+
+## Save, load and the second season
+
+Cup state is written as it happens, like every other result: the round, the
+ties, the legs and the winner live in the save and are read back, never
+recomputed. A save written before this feature opens with no cups and stays
+valid. A save stops on its podium after one season, so the next season's cups are
+a new save's business.
+
+## Out of scope
+
+- Qualifying rounds below the first round proper: the seed's 32 FA Cup qualifiers
+  are the National League clubs plus eight tier-6 stubs, and the Copa's
+  preliminary round is ten stub ties.
+- Replays, away goals, and a second leg in a round the real competition plays
+  over one.
+- Geography beyond the seed's north/south band.
+- A roll-forward of cup winners into a second season.
+
+## For agents
+
+- Code: `scripts/data/` cup catalog and entrant seed; `scripts/sim/league_cup_*.gd`;
+  `LeagueSeasonBoot` and `LeagueSeason` for the shared clock; the season hub and
+  bracket UI in `scripts/ui/`.
+- Data: `tools/pl_snapshot.py` adds the cup competitions, stub clubs and priors;
+  `competition_member` marks the entry pools.
+- Tests: `tests/` cup format, draw determinism, tie settlement, calendar chunking,
+  save/load and Europe cascade.

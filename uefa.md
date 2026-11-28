@@ -38,10 +38,11 @@ it plays, it can be followed and watched, and it can win a competition. It is no
 licensed data, and no page claims otherwise.
 
 **Cup places.** Season one fills the access list's cup-winner slots with the real
-2025/26 cup winners of the shipped associations. Because domestic cups are a
-separate feature, a cup slot in a later season falls back to the next league place
-from that association's own table, and the fallback is named on the entrants
-reading rather than hidden.
+2025/26 cup winners of the shipped associations. A winner already qualified for a
+higher competition passes the place down its league table, as the published
+2026/27 notes do, and the cascade is named on the entrants reading rather than
+hidden. A later season is not modelled: the save ships one season. The cups
+themselves are [Domestic cups and supercups](domestic-cups).
 
 ## The path
 

@@ -30,7 +30,9 @@ a season in progress. Single-match mode keeps using the cached seed.
 A save runs **one or more active competitions**, chosen at New League from the
 shipped set (Premier League, La Liga, Bundesliga, 2. Bundesliga). At least one is
 always active; the choice is stored in `save_competition`, and every season
-table carries `competition_id`.
+table carries `competition_id`. A save may also run its countries' domestic cups
+and supercups: they share the clock, the fixture table and the ledger, and keep
+their own round and tie state ([Domestic cups and supercups](domestic-cups)).
 
 | Rule | Behaviour |
 |------|-----------|
@@ -153,9 +155,10 @@ England's in this window); the template is per competition, so they can diverge
 later without a schema change. A place is also an **entry** once the save runs
 the UEFA club competitions: the access list, not the place count alone, decides
 which competition and which round, and a club that loses a European tie drops
-into the competition below rather than going out. Domestic cups remain out of
-scope, so a cup-winner slot falls back to the next league place from season two.
-See [UEFA club competitions](uefa).
+into the competition below rather than going out. The domestic cups fill the
+access list's cup-winner slots with a real winner ([Domestic cups and
+supercups](domestic-cups)); a winner already placed higher passes the place down
+the league table. See [UEFA club competitions](uefa).
 
 Every row keeps the official aggregates and, beside them, the same six figures
 **for home and for away** (played, won, drawn, lost, goals for, goals against).
@@ -389,12 +392,14 @@ one).
 
 ## Out of scope (v1)
 
-Club-manager career, **domestic cups and supercups**, transfers, finances,
-training, live data, mid-season seed refreshes of an existing save, a second
-season inside one save, and any domestic competition beyond the shipped chains.
+Club-manager career, transfers, finances, training, live data, mid-season seed
+refreshes of an existing save, a second season inside one save, and any domestic
+competition beyond the shipped chains.
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the
 same clock ([UEFA club competitions](uefa), [DR-20261128-15](dr-20261128-15)).
-What stays out is the domestic cup a club would win to enter them, its supercup,
-and any coefficient roll into a second season.
+The domestic cups are **not** in this list either: each shipped country's cups and
+supercups run beside its leagues, and the Italian pair ships with the Italian
+pyramid ([Domestic cups and supercups](domestic-cups),
+[DR-20261128-17](dr-20261128-17)). What stays out is any coefficient roll into a second season.

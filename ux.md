@@ -24,6 +24,7 @@ CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics)
 | Manager dashboard | [ux/manager-dashboard](ux/manager-dashboard) | One manager: his club, the board his side opens with, the temperament that runs the dugout |
 | League season | [ux/league-season](ux/league-season) | New/Load League, the left panel (tables, calendar, Teams of Interest, Stats, System), hub planner, reports, podium |
 | Europe | [UX — Europe](europe) | The three UEFA club competitions beside the season: hub, league-phase tables, qualifying with drop badges, knockout bracket, skippable draw ceremony, continental podium. Reached from the season's left panel `EUROPE` row; Europe keeps its own page history |
+| Cups | [ux/cups](ux/cups) | The domestic cups beside the season: cups hub, cup hub, knockout bracket, skippable draw ceremony, cup nights on the calendar, domestic honours on the podium. Reached from the season's left panel `CUPS`; cups keep their own page history |
 | Pre-match | [Pre-match](Pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
 
 _(add `ux/<screen>` and link here)_
@@ -39,6 +40,7 @@ _(none yet — add `ux/flows/<name>` and link here)_
 | Prefs: music level, match HUD, match view | [ux/settings](ux/settings) | menu → settings → back |
 | Browse the encyclopedia | this page | picker or match → league / club / player → back stack |
 | Play a league season | [ux/league-season](ux/league-season) | menu → New League → wizard → hub → Continue/report → podium |
+| Follow a domestic cup | [ux/cups](ux/cups) | hub → left panel `CUPS` → cup hub → draw / bracket → watch / report → podium |
 | Watch a match | [ux/pre-match](ux/pre-match) | hub → Continue → **briefing** → match → FULL TIME card → hub |
 | Single match | [ux/pre-match](ux/pre-match) | menu → Start Sim → picker → KICK OFF → **briefing** → match |
 
