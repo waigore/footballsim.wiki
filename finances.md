@@ -54,7 +54,10 @@ more cash than a club holds fails its cash validator**.
 
 Bootstrap puts opening cash at **15% of `revenue_base` plus projected prize**,
 and every club's wage bill at **or under 55% of revenue**. No club opens in
-breach ([DR-20261128-26](dr-20261128-26)).
+breach ([DR-20261128-26](dr-20261128-26)). Until the ledger owns
+`revenue_base`, the anchor is the club's own stadium arithmetic —
+`capacity × home fixtures × tier ticket price × tier multiplier`, from
+`data/market_rules.json` ([DR-20261128-32](dr-20261128-32)).
 
 ## The ledger
 

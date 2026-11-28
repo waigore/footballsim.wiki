@@ -55,6 +55,10 @@ therefore never skip a window ([Registration and associations](registration)).
   out of scope ([DR-20261128-25](dr-20261128-25)).
 - **A clean treatment room:** a rolled-over season carries no injury or
   suspension from the one before it; every squad opens fit.
+- **The contract review:** an expiring player stays if he is one of his club's
+  eleven highest rated or above his competition's median rating — an option year
+  is exercised first (+10% wage) — and the rest become free agents
+  ([DR-20261128-32](dr-20261128-32)).
 
 ## New season on the podium
 

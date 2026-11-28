@@ -49,6 +49,13 @@ records, and only the deal is an event ([DR-20261128-23](dr-20261128-23)):
 - A move keeps the per-club stat key, so a mid-season mover holds a line for
   each club ([DR-20261128-23](dr-20261128-23)).
 
+**Every player holds one.** A save bootstraps a contract for every player when
+it is created, never on load: a wage from his rating and his club's own revenue
+anchor, a term of one to four years keyed from `(seed, player_id)`, an option
+year on roughly a third of them, and a clause of two years' wages. A club's wage
+bill never exceeds 55% of its anchor ([Finances](finances),
+[DR-20261128-32](dr-20261128-32)).
+
 ## The deal lifecycle
 
 One state machine and one validator pipeline commit every permanent, loan and
@@ -97,6 +104,13 @@ He may be **registered outside a window** — that is the free-agent exception
 ([DR-20261128-27](dr-20261128-27)). A deal that moves a fee is in-window only.
 A free-agent signing runs the same validator pipeline with the window check
 satisfied by the exception.
+
+The **end-of-season review** decides who reaches that point. An expiring player
+is kept if he is one of his club's eleven highest rated or above his
+competition's median rating: an option year is exercised first (+10% wage, one
+year), otherwise the club renews him on a two-year term at the same wage. God
+may force or decline an option, and a declined contract expires even if the club
+wanted him ([DR-20261128-32](dr-20261128-32)).
 
 ## Loans
 

@@ -1,3 +1,8 @@
+## DR-20261128-32 — A contract is a span, and its wage fits the club's own envelope
+- **Change:** Every player holds a `player_contract` keyed by his signing day and the season he signed in; the bootstrap writes it once at save creation from `(seed, player_id)` inside a 55%-of-anchor wage budget; the end-of-season review exercises an option (+10%), renews a player in the eleven or above the median, and lets the rest go as free agents; `db_version` 19.
+- **Impact:** Wiki: Transfers, Multi-season, Finances, Registration and associations, Simulation rules; code: `player_contract`, `MarketContracts`, `MarketWages`, `MarketRules`, `MarketSeed`, the rollover's contract step, the player page's contract block, `market_sim contracts`; supersedes DR-20261128-26's seed-build clause; issue #441.
+- **Record:** [DR-20261128-32](dr-20261128-32)
+
 ## DR-20261128-31 — The market sandbox runs one verb at a time
 - **Change:** Each market subsystem runs headless through `market_sim <verb>` on a scratch save with its clock, RNG, ledger, window, registration, clearance and news injected — one verb file per subsystem, an allowlist of loaded modules per verb, and a CLI that prints and holds no rule.
 - **Impact:** Wiki: Transfers, Market AI, Finances, Registration and associations; code: `scripts/sim/market/market_sandbox.gd`, `scripts/sim/market/verbs/`, `tools/market_sim.gd`, `tools/market_sim.sh`, `docs/market-sim.md`, `tests/support/market_fixture.gd`, `tests/impact_map.toml`; issue #439 (code #473).
