@@ -33,8 +33,9 @@ Transfer market L2 — contracts:
 
 ![desktop](evidence/images/ux-20261128-desk-l-contract-1600.png)
 
-The CONTRACT section reads CLUB / WAGE / EXPIRES / STATUS / CLAUSE in the sheet's
-own three-column key-value grammar, and on a handset it folds to two columns.
+The CONTRACT section reads CLUB / WAGE / EXPIRES / EMPLOYMENT / CLAUSE in the
+sheet's own three-column key-value grammar, and on a handset it folds to two
+columns. Availability keeps the `STATUS` word to itself.
 
 ### Isolated run
 
