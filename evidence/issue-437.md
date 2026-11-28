@@ -32,6 +32,10 @@ the competition's own cut in the legend.
 
 ![League phase](images/issue437-league-phase.png)
 
+A club's next fixtures open under its row on tap.
+
+![League phase expanded](images/issue437-table-expanded.png)
+
 Qualifying — round columns, both paths, both legs, the aggregate, and a drop badge
 (`↓ UEL Q3`) that is itself a door to the other competition.
 
