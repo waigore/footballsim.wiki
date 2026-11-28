@@ -37,6 +37,12 @@ and nothing else. A stub is first class everywhere a player meets it: it draws,
 it plays, it can be followed and watched, and it can win a competition. It is not
 licensed data, and no page claims otherwise.
 
+The seed fills **237 places**: 81 in the Champions League, 45 in the Europa League
+and 111 in the Conference League. Thirty-one are real clubs — nine English, eight
+Spanish, seven German, seven Italian — and the other 206 are stubs drawn from 50
+associations. Every entrant is a club the encyclopedia can open: a foreign club
+the shipped countries never play still has a name, a country and eleven starters.
+
 **Cup places.** Season one fills the access list's cup-winner slots with the real
 2025/26 cup winners of the shipped associations. A winner already qualified for a
 higher competition passes the place down its league table, as the published
