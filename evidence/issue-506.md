@@ -1,7 +1,7 @@
 # Evidence — issue #506
 
 - Issue: https://github.com/waigore/footballsim/issues/506
-- PRs: (code PR — linked from the issue comment)
+- PRs: https://github.com/waigore/footballsim/pull/520
 - Platform(s) exercised: desktop headless Godot 4.7 (rollover suite). Pool rebuild is
   sim-only and shared with mobile.
 
