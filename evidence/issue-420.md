@@ -1,7 +1,7 @@
 # Evidence — issue #420
 
 - Issue: https://github.com/waigore/footballsim/issues/420
-- PRs: (filled once merged)
+- PRs: https://github.com/waigore/footballsim/pull/464 (merged, squash `b90c99b`)
 - Platform(s) exercised: desktop Linux (1600 × 900 real window); the same code
   paths run on Android/iOS (the league sheets are shared, containers + anchors;
   the phone poses are pinned by `tests/test_league_sheets.gd` and

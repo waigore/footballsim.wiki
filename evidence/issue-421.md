@@ -1,7 +1,7 @@
 # Evidence — issue #421
 
 - Issue: https://github.com/waigore/footballsim/issues/421
-- Parent: #420 — see [evidence/issue-420](issue-420) for the shipped proof.
+- Parent: #420 — shipped by [PR #464](https://github.com/waigore/footballsim/pull/464); see [evidence/issue-420](issue-420) for the full proof.
 
 ## Expected
 
