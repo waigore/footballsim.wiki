@@ -18,6 +18,7 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Officiating | [Officiating](officiating) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Outcome model | [Poisson outcome model](poisson-model) | playable ([DR-20261122-04](dr-20261122-04)) |
 | Season (god-mode league) | [Season](season) | playable ([DR-20261124-01](dr-20261124-01)) |
+| UEFA club competitions | [UEFA club competitions](uefa) | playable — UCL, UEL, UECL ([DR-20261128-15](dr-20261128-15)) |
 
 ## Conventions
 

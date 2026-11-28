@@ -1,0 +1,183 @@
+# UEFA club competitions (2026/27)
+
+The three continental competitions run beside the domestic leagues on the same
+season clock: the **Champions League** (`UCL`), the **Europa League** (`UEL`) and
+the **Conference League** (`UECL`). Each is a full tournament — qualifying with
+two paths, a 36-club league phase, and knockouts through to a one-off final — and
+each keeps its own table, fixtures and ledger. The screens live in
+[UX — Europe](ux/europe); the data model in
+[DR-20261128-15](dr-20261128-15).
+
+The domestic pages stay the mechanics source of truth for their own leagues. This
+page covers only what is continental.
+
+## The frozen access list
+
+The entry list is **frozen at 2026/27**. It is not recomputed from live
+coefficients, it does not roll on with results, and a save never recalculates it.
+The reason is the same one that keeps the season to one year: a coefficient table
+is a multi-season object, and the game ships one season of football.
+
+| What is frozen | Where it comes from |
+|----------------|---------------------|
+| Which association gets how many places, and in which round | The published 2026/27 access list |
+| Which clubs fill the shipped countries' places | Real 2025/26 league finishes and cup winners |
+| Which clubs fill every other association's places | Stub clubs, one per entrant |
+| Which pot a league-phase club sits in | A frozen club coefficient band per club |
+
+A later seed refresh replaces the list wholesale; an open save keeps the copy it
+was created with, exactly as `league_rules` works for the domestic leagues.
+
+## Entrants
+
+Only the four shipped associations enter real clubs: England, Spain, Germany and
+Italy. Every other association that appears in the 2026/27 list enters a **stub**
+— a club record with a name, an association, colours and a playable rating band,
+and nothing else. A stub is first class everywhere a player meets it: it draws,
+it plays, it can be followed and watched, and it can win a competition. It is not
+licensed data, and no page claims otherwise.
+
+**Cup places.** Season one fills the access list's cup-winner slots with the real
+2025/26 cup winners of the shipped associations. Because domestic cups are a
+separate feature, a cup slot in a later season falls back to the next league place
+from that association's own table, and the fallback is named on the entrants
+reading rather than hidden.
+
+## The path
+
+Each competition runs its own qualifying, and a club that loses its tie **drops**
+into the competition below rather than going out. The three tables below are the
+2026/27 shape.
+
+### Champions League
+
+| Round | Enters here | Arrives from | Leaves to |
+|-------|-------------|--------------|-----------|
+| First qualifying round | 26 champions, associations 30–55 | — | 12 losers → UECL Q2 champions path, 2 → UECL Q3 |
+| Second qualifying round (champions path) | 10 champions, associations 20–29 | 13 Q1 winners | 12 losers → UEL Q3 champions path |
+| Second qualifying round (league path) | 8 runners-up and 2 third-placed, associations 7–15 | — | 2 losers → UEL Q3 main path |
+| Third qualifying round (champions path) | 2 champions, associations 18–19 | 11 Q2 champions-path winners | 6 losers → UEL play-off round |
+| Third qualifying round (league path) | 4 clubs, associations 5–6 | 4 Q2 league-path winners | 4 losers → UEL league phase |
+| Play-off round (champions path) | 6 champions, associations 11–17 | 7 Q3 champions-path winners | 5 losers → UEL league phase |
+| Play-off round (league path) | 2 clubs, associations 4–5 | 2 Q3 league-path winners | 2 losers → UEL league phase |
+| League phase | 29 clubs by place, champions and title holders | 3 play-off winners (2 champions path, 1 league path) | 25th–36th out |
+
+A qualifying tie is two legs, the better-ranked club hosting the second, with
+extra time and then penalties when the aggregate is level.
+
+### Europa League
+
+| Round | Enters here | Arrives from | Leaves to |
+|-------|-------------|--------------|-----------|
+| First qualifying round | 12 cup winners, associations 21–33 | — | 12 losers → UECL Q2 main path |
+| Second qualifying round | 5 cup winners, associations 16–20; 6 third-placed, associations 7–12; 1 fourth-placed, association 6 | 6 Q1 winners | 9 losers → UECL Q3 main path |
+| Third qualifying round (champions path) | — | 12 UCL Q2 champions-path losers | 6 losers → UECL play-off round |
+| Third qualifying round (main path) | 3 cup winners, associations 13–15 | 9 Q2 winners; 2 UCL Q2 league-path losers | 7 losers → UECL play-off round |
+| Play-off round | 5 cup winners, associations 8–12 | 13 Q3 winners; 6 UCL Q3 champions-path losers | 12 losers → UECL league phase |
+| League phase | 36 clubs by place and cup | 12 play-off winners | 25th–36th out |
+
+### Conference League
+
+| Round | Enters here | Arrives from | Leaves to |
+|-------|-------------|--------------|-----------|
+| First qualifying round | 12 cup winners, associations 34–50 | — | losers out |
+| Second qualifying round | 3 per association, associations 34–50, plus the rest of the list | 12 UEL Q1 losers; 12 UCL Q1 losers | losers out |
+| Third qualifying round | — | UEL Q2 losers; UCL Q1 losers with a bye | losers out |
+| Play-off round | — | UEL Q3 losers; UCL Q2 champions-path losers | losers out |
+| League phase | 36 clubs by place and cup | 12 play-off winners; 9 UEL play-off losers; 9 UCL play-off round losers | 25th–36th out |
+
+The Conference League is the floor: nothing drops out of it into another
+competition, and a club that loses there is out of Europe.
+
+## League phase
+
+| Competition | Clubs | Matches each | Home | Away |
+|-------------|------:|-------------:|-----:|-----:|
+| Champions League | 36 | 8 | 4 | 4 |
+| Europa League | 36 | 8 | 4 | 4 |
+| Conference League | 36 | 6 | 3 | 3 |
+
+Each club is seeded into one of four **pots** of nine by its frozen coefficient
+band. A club plays two opponents from each pot — one at home, one away — and
+never meets a club from its own association. The Conference League plays three
+pots' worth of pairs and leaves one pot unpaired, so its six games are spread
+across the same four bands as evenly as six allows.
+
+| Place after the league phase | What happens |
+|------------------------------|--------------|
+| 1st–8th | Straight to the round of 16, seeded |
+| 9th–16th | Knockout play-off, **seeded** — hosts the second leg |
+| 17th–24th | Knockout play-off, unseeded |
+| 25th–36th | Out of the competition |
+
+The table ranks by points, then goal difference, then goals for, then club name —
+the same order the domestic tables use, so one table order serves the whole game.
+UEFA's own longer list (away goals, wins, away wins, disciplinary points, club
+coefficient) is **not** modelled, and the table page says so rather than
+pretending to a fuller sort.
+
+## Knockouts
+
+| Round | Clubs | Legs |
+|-------|------:|------|
+| Knockout play-off | 16 (9th–24th) | 2 |
+| Round of 16 | 16 (1st–8th + 8 play-off winners) | 2 |
+| Quarter-final | 8 | 2 |
+| Semi-final | 4 | 2 |
+| Final | 2 | 1 |
+
+The higher seed hosts the second leg of every two-legged round and is the nominal
+home side of the final. A level aggregate goes to extra time — half an hour at a
+third of the fixture's own expected goals — and then to the same shootout the
+domestic play-offs and the Relegation use. A one-off final level after ninety
+plays extra time and penalties from the same seed.
+
+A European tie is **not** written to the domestic calendar. It is drawn from the
+save's seed with the season's own Poisson model, so a save settles its brackets
+the same way every time it is reopened.
+
+## Draws
+
+Every draw is **deterministic from the save's season seed**: the same save at the
+same season always draws the same fixtures, and reopening a save never reshuffles
+a competition.
+
+| Draw | Constraint |
+|------|-----------|
+| League phase | Pots honoured, two opponents per pot, one home and one away, no same-association pairing |
+| Knockout play-off | 9th–16th seeded against 17th–24th, no same-association pairing |
+| Round of 16 onward | Seeded bracket — the higher seed hosts the second leg, no same-association pairing before the quarter-final |
+
+Each draw also produces its **ceremony**: the pot a club is drawn from, the order
+it is revealed and the pairs it creates. The ceremony is presentation only — the
+league phase's fixtures exist as soon as the draw is settled, which is why a
+skipped ceremony still leaves the same competition.
+
+## Calendar
+
+UEFA nights sit on the shared clock beside the domestic leagues.
+
+| Window | Nights |
+|--------|--------|
+| Qualifying | July–August, Tuesday and Wednesday |
+| League phase | September–January, Wednesday for the UCL, Thursday for the UEL and UECL |
+| Knockout play-off | February, Tuesday and Wednesday |
+| Round of 16 | March, Tuesday and Wednesday |
+| Quarter-final, semi-final | April, Tuesday and Wednesday |
+| Final | Late May / early June, one Wednesday |
+
+`Continue` settles every UEFA fixture due on the day being advanced, in
+competition order, in chunks — a midweek round is settled the same way a domestic
+matchday is, so a full UEFA night does not freeze the screen. The calendar page
+filters `ALL` / `UCL` / `UEL` / `UECL` and captions a European day `UEFA NIGHT`.
+
+## What Europe does not do
+
+- **No second season.** The access list is frozen, so there is no coefficient
+  roll and no next year's entrants. A save still ends at its podium.
+- **No prize money, no squad registration, no home-grown quotas.** Those belong to
+  the club-management career the game does not have.
+- **No dropped club returning to its domestic league mid-season.** A European
+  fixture is separate from the domestic one; a club plays both.
+- **No Super Cup.** The two winners are named on their own podiums and no fixture
+  is created between them.

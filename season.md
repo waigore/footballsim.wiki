@@ -150,8 +150,12 @@ and any shootout.
 
 Both shipped competitions use these integers (Spain's own band counts match
 England's in this window); the template is per competition, so they can diverge
-later without a schema change. Cups are out of scope in v1, so the European cut
-is a place count, not a qualification path.
+later without a schema change. A place is also an **entry** once the save runs
+the UEFA club competitions: the access list, not the place count alone, decides
+which competition and which round, and a club that loses a European tie drops
+into the competition below rather than going out. Domestic cups remain out of
+scope, so a cup-winner slot falls back to the next league place from season two.
+See [UEFA club competitions](uefa).
 
 Every row keeps the official aggregates and, beside them, the same six figures
 **for home and for away** (played, won, drawn, lost, goals for, goals against).
@@ -385,6 +389,12 @@ one).
 
 ## Out of scope (v1)
 
-Club-manager career, cups, transfers, finances, training, live data, mid-season
-seed refreshes of an existing save, a second season inside one save, and any
-competition beyond the shipped chains.
+Club-manager career, **domestic cups and supercups**, transfers, finances,
+training, live data, mid-season seed refreshes of an existing save, a second
+season inside one save, and any domestic competition beyond the shipped chains.
+
+The UEFA club competitions are **not** in this list: a save may run the Champions
+League, Europa League and Conference League beside its domestic leagues on the
+same clock ([UEFA club competitions](uefa), [DR-20261128-15](dr-20261128-15)).
+What stays out is the domestic cup a club would win to enter them, its supercup,
+and any coefficient roll into a second season.
