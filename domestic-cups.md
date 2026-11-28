@@ -38,7 +38,9 @@ active. When a cup is off, nothing about it is written to the save.
 
 ## Entrants
 
-The entry pools are the real 2026/27 ones, cut to the clubs the seed carries.
+The entry pools below are the real 2026/27 ones, cut to the clubs the seed
+carries; season one plays them as frozen priors and every later season refills
+them (§Season two and later).
 
 | Cup | Entry pool |
 |-----|------------|
@@ -76,10 +78,11 @@ names (Bayern's DFB-Pokal place went to sixth, the Bundesliga's Conference Leagu
 place to seventh). The cascade is data, not a recomputation: the save reads the
 frozen list.
 
-Season two and later keep the cup pools and the European entry pools moving (the
-rollover redraws them and regenerates the UEFA places — [Multi-season](multi-season),
-[UEFA club competitions](uefa)), but a supercup's pairing stays the seed's prior:
-no page pretends the Community Shield re-pairs itself.
+Season two and later keep the cup pools and the European entry pools moving: the
+rollover refills every pool from the finished season and re-pairs each supercup
+(§Season two and later below), and regenerates the UEFA places
+([Multi-season](multi-season), [UEFA club competitions](uefa)). Only season one
+reads the frozen priors above.
 
 ## The draw
 
@@ -167,8 +170,35 @@ crowned and still appears on the podium; it simply earns nothing continental.
 Cup state is written as it happens, like every other result: the round, the
 ties, the legs and the winner live in the save and are read back, never
 recomputed. A save written before this feature opens with no cups and stays
-valid. A save rolls on: each season's rollover regenerates the cup entry pools
-from that season's own leagues and priors ([Multi-season](multi-season)).
+valid. A save rolls on: the rollover rebuilds every entry pool from the season
+that just finished ([DR-20261128-36](dr-20261128-36)).
+
+### Season two and later
+
+| Cup | Entry pool after a rollover |
+|-----|-----------------------------|
+| FA Cup | Round 3: that season's Premier League and Championship; round 1: League One, League Two, the National League and the eight tier-6 stubs |
+| Carabao Cup | Preliminary: the four lowest League Two clubs of the finished table; round 1: the Championship, League One and the rest of League Two; round 2: the Premier League clubs not in Europe; round 3: the Premier League clubs in that season's UEFA pools, the next league places filling a short list |
+| Copa del Rey | Round 1: La Liga minus the Supercopa four, beside the 86 stubs; round 32: that season's Supercopa four |
+| DFB-Pokal | Round 1: both Bundesligas beside the 28 stubs |
+| Coppa Italia | Preliminary: the four lowest Serie B clubs beside the four Serie C stubs; round 1: the other twelve Serie A and sixteen Serie B clubs; round 16: the eight highest-placed Serie A clubs |
+
+Every stub keeps its cup and its slot, so a followed underdog is the same club
+in every season. Within a tier the finished table decides the order; a country
+whose league did not run keeps its seeded pools.
+
+The supercups open with last season's results:
+
+| Supercup | Who plays |
+|----------|-----------|
+| Community Shield | previous Premier League champion v previous FA Cup winner |
+| DFL-Supercup | previous Bundesliga champion v previous DFB-Pokal winner |
+| Supercoppa Italiana | previous Serie A champion v previous Coppa Italia winner |
+| Supercopa de España | previous La Liga 1st and 2nd, previous Copa winner and runner-up; an overlap is filled by the next La Liga place |
+
+A club that won both its league and its cup sends the league runner-up, and a
+cup that did not run or left no winner sends the next league place; the pairing
+reading names that fallback.
 
 ## Cards and availability
 
@@ -193,8 +223,9 @@ into next season ([Suspensions](suspensions), [Injuries](injuries),
 ## For agents
 
 - Code: `scripts/data/` cup catalog and entrant seed; `scripts/sim/league_cup_*.gd`;
-  `LeagueSeasonBoot` and `LeagueSeason` for the shared clock; the season hub and
-  bracket UI in `scripts/ui/`.
+  `LeagueCupPools` for the entry pool a rollover rebuilds; `LeagueSeasonBoot` and
+  `LeagueSeason` for the shared clock; the season hub and bracket UI in
+  `scripts/ui/`.
 - Data: `tools/pl_snapshot.py` adds the cup competitions, stub clubs and priors;
   `competition_member` marks the entry pools.
 - Tests: `tests/` cup format, draw determinism, tie settlement, calendar chunking,
