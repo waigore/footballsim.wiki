@@ -1,7 +1,7 @@
 # Evidence — issue #418
 
 - Issue: https://github.com/waigore/footballsim/issues/418
-- PRs: the `fix(ui)` PR opened from `fix/418-league-watch-doors`
+- PRs: [footballsim#431](https://github.com/waigore/footballsim/pull/431) (merged 2026-11-28)
 - Platform(s) exercised: macOS arm64, real window — 1600 × 900 desktop and a
   1826 × 822 window read as a 913-unit handset space (touch pose, scale 2.2)
 - Design: [DR-20261128-14](dr-20261128-14)
