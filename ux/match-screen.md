@@ -211,4 +211,7 @@ made it.
   compact bar keeps the same three labels at its own width
   ([DR-20261125-20](dr-20261125-20)).
 - No hover-only affordance: every button has a keyboard shortcut printed on it; the manager card is tappable anywhere on its surface.
+- With the chrome hidden, the paused panel carries a real `RESUME` door beside
+  `PAUSED` on every platform: the panel was keyboard-only before, so a phone
+  reader had no visible control and a desktop reader had to guess `SPACE`.
 - On a phone the system Back key opens the menu — the match pauses and `RESUME MATCH` waits — instead of asking to quit; the menu's own back then raises the confirm ([UX](ux#the-phones-back-key), [DR-20261128-01](dr-20261128-01)).
