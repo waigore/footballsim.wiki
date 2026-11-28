@@ -21,6 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #405 RESULTS cards center their score between the home and away columns | ready for review | [evidence/issue-405](evidence/issue-405) |
 | DR-20261128-12 The table reads a club's form, not just its totals | design record | [evidence/form-table-20261128](evidence/form-table-20261128) |
 | #380 A watched match can lose a goal between the full-time card and the record | ready for review (merged #387; regression #404) | [evidence/issue-380](evidence/issue-380) |
 | DR-20261128-10 The club page draws the season's position race | design record | [evidence/position-race-20261128](evidence/position-race-20261128) |
