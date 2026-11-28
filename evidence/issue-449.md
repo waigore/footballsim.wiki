@@ -1,6 +1,7 @@
 # Evidence — issue #449
 
 - Issue: https://github.com/waigore/footballsim/issues/449
+- PR: https://github.com/waigore/footballsim/pull/563 (merged)
 - Platforms exercised: desktop 1600x900 and phone pose 913x411 (touch layout),
   both captured in-engine by `tools/ffp_shots.gd`
 - Wiki SoT: [Finances](finances) · [Transfers](transfers)

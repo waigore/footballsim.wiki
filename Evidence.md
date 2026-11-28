@@ -201,7 +201,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #498 Sim: Spain LL2 tiers, Spanish bracket, pyramid swaps, B-team gate | resolved (merged #507) | [evidence/issue-498](issue-498) |
 | #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | resolved (merged #507) | [evidence/issue-499](issue-499) |
 | #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
-| #448 | resolved (merged #543) | [evidence/issue-448](issue-448) |
-| #449 | ready for review | [evidence/issue-449](evidence/issue-449) |
+| #448 | resolved (merged #543, #563) | [evidence/issue-448](issue-448) |
+| #449 | resolved (merged #563) | [evidence/issue-449](evidence/issue-449) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.

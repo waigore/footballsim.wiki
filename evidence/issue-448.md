@@ -1,7 +1,8 @@
 # Evidence — issue #448 (UEFA list slice)
 
 - Issue: https://github.com/waigore/footballsim/issues/448
-- PR: https://github.com/waigore/footballsim/pull/543 (merged)
+- PR: https://github.com/waigore/footballsim/pull/543 (merged, UEFA slice)
+- PR: https://github.com/waigore/footballsim/pull/563 (merged, domestic lists, homegrown, permits)
 - Platforms exercised: desktop 1600×900 and phone pose 914×411 (touch), both
   captured in-engine by `tools/squad_list_shots.gd`
 - Wiki SoT: [Registration and associations](registration) ·
