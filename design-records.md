@@ -4,6 +4,15 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-31](dr-20261128-31) | The market sandbox runs one verb at a time | accepted | transfer-market |
+| [DR-20261128-30](dr-20261128-30) | A season rollover is one idempotent step, and the schema arrives in new saves only | accepted | transfer-market |
+| [DR-20261128-29](dr-20261128-29) | FFP is domestic and rolling three years | accepted | transfer-market |
+| [DR-20261128-28](dr-20261128-28) | God forces, blocks or rewrites, and force has a floor | accepted | transfer-market |
+| [DR-20261128-27](dr-20261128-27) | A free agent signs outside a window | accepted | transfer-market |
+| [DR-20261128-26](dr-20261128-26) | A new save opens legal and solvent | accepted | transfer-market |
+| [DR-20261128-25](dr-20261128-25) | Ageing only retires; nothing develops | accepted | transfer-market |
+| [DR-20261128-24](dr-20261128-24) | Money is one pound, shown in three currencies | accepted | transfer-market |
+| [DR-20261128-23](dr-20261128-23) | A player holds three records, and `player.club_id` is where he plays | accepted | transfer-market |
 | [DR-20261128-22](dr-20261128-22) | A cup is a destination, and its watch holds the clock | accepted | season-surface |
 | [DR-20261128-21](dr-20261128-21) | The outcome model follows the real rating spread | accepted | match-outcomes |
 | [DR-20261128-20](dr-20261128-20) | A player's card is derived, and the rules say so | accepted | data-and-browsing |

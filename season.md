@@ -1,8 +1,10 @@
 # Season (god-mode league)
 
 The whole-league game mode: a named save runs one season day by day, over one
-competition or a whole linked pyramid on one shared calendar. The player is
-god-like — no club to manage, no transfers, no finances. This page is the
+competition or a whole linked pyramid on one shared calendar — and rolls on to
+the next. The player is god-like — no club to manage. The market has its own
+domains: [Transfers](transfers), [Finances](finances), [Multi-season](multi-season)
+and [Registration and associations](registration). This page is the
 mechanics source of truth; the screens live in
 [UX — League season](ux/league-season) and the data model in
 [DR-20261124-01](dr-20261124-01) and [DR-20261126-10](dr-20261126-10).
@@ -42,7 +44,7 @@ their own round and tie state ([Domestic cups and supercups](domestic-cups)).
 | Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands. The Italian pair plays 38 matchdays over 20 clubs: Serie A ships 4 / 1 / 1 with three direct relegation places, Serie B ships no European bands, three direct drops and a 16th–17th play-out |
 | Own table and ledger | Standings, results, scorers and player lines are read per competition; nothing sums across leagues |
 | Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
-| Second season | Not in v1: a save stops at its podium, and a new save is a new file |
+| Second season | A save rolls on: the podium's **NEW SEASON** runs one ordered rollover ([Multi-season](multi-season)) |
 
 Club ids are country-stable (`ENG-MUN1`, `WAL-CAR1`, `ITA-INT1`) and player ids are
 UUIDs, both minted once and kept, so promotion and relegation never rewrite an
@@ -134,8 +136,8 @@ Once both German calendars finish, the save applies the movers once — 17th and
 `competition_member` and `club.competition_id`. The played ledger is untouched:
 a fixture, table row or player line still belongs to the competition it was
 played in, which is why a finished table keeps reading as that season. Applying
-the swap again is a no-op. Nothing starts a second season; the save stays
-complete.
+the swap again is a no-op. The season is complete; the podium's NEW SEASON door
+is what starts the next one ([Multi-season](multi-season)).
 
 Table bands follow the same rules rows: `ucl` / `uel` / `uecl` for Europe,
 `promotion` for a promoting place, `playoff` for the Relegation place and
@@ -257,7 +259,8 @@ The deepest active tier keeps its drop: with no tier below it there is nowhere
 to go, so the National League's bottom four simply read `RELEGATED`.
 
 The outcome is stamped in the save (`linked_end`), so a reopened season reads the
-same brackets and never shuffles its clubs twice. No second season starts.
+same brackets and never shuffles its clubs twice. The next season is the podium's
+rollover, not a second pass of this one ([Multi-season](multi-season)).
 
 **The 14-point skip.** Serie B promotes its 3rd directly when that club is more
 than 14 points clear of the 4th, and the six-team bracket is not played. The
@@ -419,17 +422,17 @@ a second. It is not an engine snapshot — see [DR-20261125-15](dr-20261125-15).
 The podium shows one section per active competition — champion, runner-up, the
 European places and the relegated clubs, all read from that competition's
 `league_rules` row — plus each league's season top scorer. It appears only when
-every active competition has no fixture pending. There is no new season in v1:
-the player returns to the main menu and starts a fresh save (or reloads an older
-one).
+every active competition has no fixture pending. **NEW SEASON** beside `TABLE`
+and `MAIN MENU` runs one ordered rollover and sets the clock to season 2's first
+fixture ([Multi-season](multi-season)).
 
 ## Out of scope (v1)
 
-Club-manager career, transfers, finances, training, live data, mid-season seed
-refreshes of an existing save, a second season inside one save, and any domestic
-competition beyond the shipped chains. Serie C below Italy's pair and a
-German-style cross-tier Relegation for Italy stay out of scope: Italy's end of
-season is the bracket, the 14-point skip and the 16th–17th play-out.
+Club-manager career, training, live data, mid-season seed refreshes of an
+existing save, and any domestic competition beyond the shipped chains. Serie C
+below Italy's pair and a German-style cross-tier Relegation for Italy stay out of
+scope: Italy's end of season is the bracket, the 14-point skip and the 16th–17th
+play-out.
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the
@@ -437,4 +440,10 @@ same clock ([UEFA club competitions](uefa), [DR-20261128-15](dr-20261128-15)).
 The domestic cups are **not** in this list either: each shipped country's cups and
 supercups run beside its leagues, and the Italian pair ships with the Italian
 pyramid ([Domestic cups and supercups](domestic-cups),
-[DR-20261128-17](dr-20261128-17)). What stays out is any coefficient roll into a second season.
+[DR-20261128-17](dr-20261128-17)).
+
+Nor are transfers, club finances or a second season: a save holds contracts,
+registrations, windows, club money and the season rollover beside its football
+([Transfers](transfers), [Finances](finances),
+[Multi-season](multi-season), [Registration and associations](registration)).
+What stays out is any coefficient roll into a second season.

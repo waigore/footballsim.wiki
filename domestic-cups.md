@@ -160,8 +160,8 @@ crowned and still appears on the podium; it simply earns nothing continental.
 Cup state is written as it happens, like every other result: the round, the
 ties, the legs and the winner live in the save and are read back, never
 recomputed. A save written before this feature opens with no cups and stays
-valid. A save stops on its podium after one season, so the next season's cups are
-a new save's business.
+valid. A save rolls on: each season's rollover regenerates the cup entry pools
+from that season's own leagues and priors ([Multi-season](multi-season)).
 
 ## Out of scope
 
@@ -171,7 +171,6 @@ a new save's business.
 - Replays, away goals, and a second leg in a round the real competition plays
   over one.
 - Geography beyond the seed's north/south band.
-- A roll-forward of cup winners into a second season.
 
 ## For agents
 

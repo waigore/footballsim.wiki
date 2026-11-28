@@ -1,3 +1,48 @@
+## DR-20261128-31 — The market sandbox runs one verb at a time
+- **Change:** Each market subsystem runs headless through `market_sim <verb>` on a scratch save with its clock, RNG, ledger, window, registration, clearance and news injected — one verb file per subsystem, an allowlist of loaded modules per verb, and a CLI that prints and holds no rule.
+- **Impact:** Wiki: Transfers, Market AI, Finances, Registration and associations; code: `scripts/sim/market/market_sandbox.gd`, `scripts/sim/market/verbs/`, `tools/market_sim.gd`, `tools/market_sim.sh`, `docs/market-sim.md`, `tests/support/market_fixture.gd`, `tests/impact_map.toml`; issue #439 (code #473).
+- **Record:** [DR-20261128-31](dr-20261128-31)
+
+## DR-20261128-30 — A season rollover is one idempotent step, and the schema arrives in new saves only
+- **Change:** Season close is one idempotent `SeasonSettle.apply` step, both clock paths route through `LeagueClock.move`, every market table is season-scoped with archive tables, and a `db_version` bump admits only new saves — a pre-theme save refuses to open rather than being backfilled.
+- **Impact:** Wiki: Multi-season, Season, Transfers, Youth intake, Simulation rules; code: `SeasonSettle`, `LeagueClock`, archive tables, `db_version`, the podium's NEW SEASON door; supersedes DR-20261124-01's no-second-season clause; issues #439, #440.
+- **Record:** [DR-20261128-30](dr-20261128-30)
+
+## DR-20261128-29 — FFP is domestic and rolling three years
+- **Change:** A club is measured on rolling three-year football earnings (revenue minus wages, amortisation and agent fees) against per-association thresholds, with an embargo and a once-only points deduction; season one is monitored only and UEFA entrants are not assessed against a UEFA rule set.
+- **Impact:** Wiki: Finances, Transfers, Registration and associations, Simulation rules; code: the FFP measure, `season_penalty`, the finance headroom; issue #439 (code #442, #449).
+- **Record:** [DR-20261128-29](dr-20261128-29)
+
+## DR-20261128-28 — God forces, blocks or rewrites, and force has a floor
+- **Change:** God has exactly three market verbs — force skips consent, cash and FFP but never the window or the list and permit; block kills the deal and vetoes that player to that buyer for the window; rewrite re-runs the whole pipeline — all through one stateless panel with no club, inbox or tasks.
+- **Impact:** Wiki: Transfers, UX — Transfer hub, Registration and associations, Simulation rules; code: the three verbs through the deal engine and the god panel; issue #439 (code #453).
+- **Record:** [DR-20261128-28](dr-20261128-28)
+
+## DR-20261128-27 — A free agent signs outside a window
+- **Change:** A player with no contract is registrable outside a transfer window; a deal that moves a fee is in-window only, in the buying club's association window, and the exception is the deal engine's first named validator.
+- **Impact:** Wiki: Transfers, Registration and associations, Finances, UX — Transfer hub; code: the window validator and the hub's free-agent list; issue #439 (code #443, #444).
+- **Record:** [DR-20261128-27](dr-20261128-27)
+
+## DR-20261128-26 — A new save opens legal and solvent
+- **Change:** Bootstrap runs in the seed build: opening cash is 15% of revenue plus projected prize, every wage bill is at or under 55% of revenue, every player holds a contract, and a squad that breaks a quota opens as `provisional` rather than illegal.
+- **Impact:** Wiki: Finances, Registration and associations, Transfers, Simulation rules; code: the seed's contract, finance and registration rows and the bootstrap invariant; issue #439 (code #441, #442, #448).
+- **Record:** [DR-20261128-26](dr-20261128-26)
+
+## DR-20261128-25 — Ageing only retires; nothing develops
+- **Change:** Age derives from date of birth, retirement is `0.4 + 0.15 × (age − 35)` from 35 and certain at 40, every OVR is static across seasons, and youth intake is the only source of new players.
+- **Impact:** Wiki: Multi-season, Youth intake, Transfers, Season, Simulation rules; code: the rollover's ageing and retirement step and youth intake; issue #439 (code #440, #451).
+- **Record:** [DR-20261128-25](dr-20261128-25)
+
+## DR-20261128-24 — Money is one pound, shown in three currencies
+- **Change:** Amounts are stored as integer pounds; the player picks a global GBP, EUR or USD display at fixed rates from `data/market_rules.json`, entered amounts convert once and record their currency and rate, and every rule is evaluated in pounds.
+- **Impact:** Wiki: Finances, Transfers, UX — Transfer hub, Simulation rules; code: the currency formatter, `Prefs`, deal terms, the finance sheet; issue #439 (code #442, #453).
+- **Record:** [DR-20261128-24](dr-20261128-24)
+
+## DR-20261128-23 — A player holds three records, and `player.club_id` is where he plays
+- **Change:** Employment, eligibility and the event are separate records: a contract names the employer, a registration names the club and competition he may be picked for, and a deal is the event; `player.club_id` is the registered club and `league_player_stat` keys on `(player_id, competition_id, club_id)`.
+- **Impact:** Wiki: Transfers, Registration and associations, Multi-season, UX — Transfer hub, Simulation rules; code: the market schema, the deal engine and every read that names a club; issue #439 (code #440, #444, #445, #448, #454).
+- **Record:** [DR-20261128-23](dr-20261128-23)
+
 ## DR-20261128-22 — A cup is a destination, and its watch holds the clock
 - **Change:** The cup engine shipped whole in #457 — draws, the regional split, two legs, extra time, the shootout, the honours — and nothing read it: no save could switch `cups` on, no surface listed a cup, and `set_watch` refused every staged fixture, so the wiki's "a watched cup tie holds the clock" was unreachable. The wizard now draws one `DOMESTIC CUPS` toggle per country with a league, defaulting on and dying when the country's league leaves the cascade; the save records `cup_countries`; the panel gains `CUPS` with its own icon; a hub lists a card per cup, a cup page carries the round rail and the round's fixtures, and the podium gains `DOMESTIC HONOURS`. The clock now starts on the earliest pending fixture of any competition, so a season with cups opens on its first cup night instead of skipping to the league's Gameweek 1 with months of cup rounds pending. `LeagueFixtures.set_watch` writes the flag for any fixture; a watched cup tie routes through `LeagueCupTie.record_engine` (the aggregate half of `simulate`) and `LeagueCupState.after_played`, so the next round draws as after an auto tie, and it saves its result with a null standings so no league table moves. The bracket's painted tree, the draw ceremony's reveal and a per-tie `WATCH` chip remain ahead; they read the same bracket the page does.
 - **Impact:** Season surface and rules fidelity; `scripts/sim/league_cup.gd`, `league_cup_hub.gd`, `league_cup_tie.gd`, `league_season_boot.gd`, `league_season.gd`, `league_season_watch.gd`, `scripts/data/league_fixtures.gd`, `scripts/ui/league_cup_sheet.gd`, `league_cup_actions.gd`, `league_wizard_actions.gd`, `league_start_sheet.gd`, `league_panel.gd`, `league_panel_doors.gd`, `league_doors.gd`, `league_view.gd`, `league_screen.gd`, `league_screen_pages.gd`, `league_podium_sheet.gd`, `assets/ui/league/cups.png`; wiki UX — Cups and Domestic cups.

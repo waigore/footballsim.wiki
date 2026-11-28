@@ -21,6 +21,12 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Player attributes | [Player attributes](player-attributes) | specified — sub-stats derive the face bars and overall ([DR-20261128-20](dr-20261128-20)) |
 | UEFA club competitions | [UEFA club competitions](uefa) | playable — UCL, UEL, UECL ([DR-20261128-15](dr-20261128-15)) |
 | Domestic cups and supercups | [Domestic cups and supercups](domestic-cups) | playable — FA Cup, Carabao Cup, Community Shield, Copa del Rey, Supercopa, DFB-Pokal, DFL-Supercup ([DR-20261128-17](dr-20261128-17)) |
+| Transfers | [Transfers](transfers) | specified — three records, the deal lifecycle, loans, clauses, clearance and the god verbs ([DR-20261128-23](dr-20261128-23), [DR-20261128-27](dr-20261128-27), [DR-20261128-28](dr-20261128-28)) |
+| Finances | [Finances](finances) | specified — one pound unit and three displays, the ledger, domestic FFP ([DR-20261128-24](dr-20261128-24), [DR-20261128-29](dr-20261128-29)) |
+| Multi-season | [Multi-season](multi-season) | specified — season-scoped schema and one ordered rollover ([DR-20261128-30](dr-20261128-30)) |
+| Registration and associations | [Registration and associations](registration) | specified — windows, per-competition lists, homegrown, permits ([DR-20261128-23](dr-20261128-23)) |
+| Market AI | [Market AI](market-ai) | specified — valuation, shortlists, activity, determinism ([DR-20261128-31](dr-20261128-31)) |
+| Youth intake | [Youth intake](youth-intake) | specified — intake, retirement, no development ([DR-20261128-25](dr-20261128-25)) |
 
 ## Conventions
 

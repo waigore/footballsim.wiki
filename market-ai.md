@@ -1,0 +1,83 @@
+# Market AI
+
+The world sim runs a market whether or not the player touches it: clubs value
+players, shortlist, bid, negotiate and sign across the season, on about 150 deals
+a window. The same numbers drive the UI, so a player never reads a valuation the
+AI disagrees with. The screens live in [UX — Transfer hub](ux/transfer-hub); the sandbox contract is
+[DR-20261128-31](dr-20261128-31).
+
+## Valuation
+
+A value is a **band by overall**, multiplied by age, contract years left, form
+and position:
+
+| OVR | Value |
+|-----|------:|
+| 85+ | 90m |
+| 80–84 | 45m |
+| 75–79 | 22m |
+| 70–74 | 10m |
+| 65–69 | 4.5m |
+| 60–64 | 1.8m |
+| below 60 | 0.4m |
+
+- The **ask** is value × need; a **bid** is value × a discount. Both are
+  deterministic from the same inputs.
+- A weekly wage is the value in millions × 2200, floored at the player's current
+  wage × 1.05 — a renewal never cuts a wage.
+- Every band, multiplier and boundary is pinned by a unit test at its edge,
+  because the band table is the whole valuation.
+
+## Shortlists and needs
+
+- One **shortlist index per date**, built once and read by every club. A club
+  evaluates about **50 candidates**, never all 4,300.
+- Need comes from position-group depth and quality against the tier median.
+- A club's budget is `cash − reserve`, so a club can want a player it cannot
+  afford and does not bid.
+- The **seller** accepts on fee, its own group depth and the player's OVR rank.
+  The **player** consents on wage and the buying club's reputation.
+
+## Activity
+
+| Rule | Value |
+|------|-------|
+| Deals per club per day | about 0.012 |
+| Deals per window | 100–150 |
+| Rounds | 1–3, across consecutive dates |
+
+- A rumour is written when a deal reaches `negotiating` and is worth at least 5m
+  or involves a top-6 reputation club; news on `signed`, `blocked`, `failed` and
+  `forced` ([Transfers](transfers)).
+- Before each fixture date every club is topped up to **11 available plus a
+  goalkeeper**, from free agents, with news. A club is never stranded by a
+  market it did not win.
+
+## Determinism and the clock
+
+- RNG is keyed `(save seed, "market", date, key)`. `LeagueSeason.rng` is **never
+  consumed**, so a market tick cannot shift a match's outcome.
+- `every_day` and `fixture_days` produce an **identical deal transcript** from
+  the same seed. A window that opens and closes between fixture dates still
+  runs ([Registration and associations](registration)).
+
+## Performance
+
+- Continue budget: **150 ms typical, 400 ms ceiling**, chunked by association,
+  with a progress band reading `RESOLVING THE MARKET`.
+- The market never blocks the screen and never silently skips a day.
+
+## What market AI does not do
+
+- No hidden information: the AI reads no squad, wage or deal the player cannot
+  read.
+- No full scan per club, no unbounded loop, no per-frame work.
+- No intelligence beyond its own inputs — the same seed and the same world give
+  the same window.
+
+## For agents
+
+- Code: shortlist index, valuation, negotiating rounds and squad-completeness
+  top-up under `scripts/sim/market/`; the market domain in
+  `tests/impact_map.toml`.
+- Rules landed by #439; code by #450 (L11–L12), #452 (L14) and #473 (L18).

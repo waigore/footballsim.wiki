@@ -1,0 +1,114 @@
+# Finances
+
+Every club holds cash, a reputation and a ledger: every movement of money in the
+market is a row, and nothing moves by a side effect. The screens live in
+[UX — Transfer hub](ux/transfer-hub). Currency display and the FFP measure are
+recorded in [DR-20261128-24](dr-20261128-24) and
+[DR-20261128-29](dr-20261128-29).
+
+## One pound, three displays
+
+Money is stored in **one base unit: the pound**, as integer amounts. There is no
+per-club or per-association currency and no live exchange rate.
+
+| Setting | Value |
+|---------|-------|
+| Stored unit | GBP, integer |
+| Display | a global app-wide setting: GBP (default), EUR, USD |
+| Fixed rates | `1 GBP = EUR 1.17 = USD 1.27`, from `data/market_rules.json` |
+| Where the setting lives | `Prefs` — `user://prefs.cfg`, section `ui`, key `currency` |
+
+- Display converts at render: one decimal of millions at or above 1m, whole
+  thousands below, ledger lines in whole units. Historical lines re-display at
+  the current setting; a stored amount never changes.
+- **Input** — god enters fees, wages, bonuses and clauses in the selected
+  currency. The value converts once to base units, rounded half-up, and the deal
+  records the entered amount, its currency and the rate.
+- **Rules stay in pounds.** FFP thresholds, wage budgets, valuation bands and
+  prize money are evaluated in pounds, so compliance is identical in all three
+  settings. The display setting can never make a club compliant.
+
+## Club finance
+
+`club_finance`, one row per club:
+
+| Column | Meaning |
+|--------|---------|
+| `cash` | spendable balance, in pounds |
+| `reputation` | 0–100; recomputed at rollover from tier, capacity and last place |
+| `revenue_base` | the club's season revenue anchor |
+| `wage_budget` | the season wage ceiling |
+| `updated_on` | the market day the row was written |
+
+Reputation drives valuation, wages, youth quality and the FFP base. A club's
+`cash` and `wage_budget` bound what its AI can do, and **a deal that would need
+more cash than a club holds fails its cash validator**.
+
+## Revenue
+
+| Source | Rule |
+|--------|------|
+| Gate | capacity × attendance factor (0.92 base, ±0.06 by form) × tier ticket price |
+| Commercial | a monthly sum |
+| Prize and TV | at season end, on a per-competition place curve |
+
+Bootstrap puts opening cash at **15% of `revenue_base` plus projected prize**,
+and every club's wage bill at **or under 55% of revenue**. No club opens in
+breach ([DR-20261128-26](dr-20261128-26)).
+
+## The ledger
+
+`club_ledger`, one row per movement, season-scoped:
+
+| Column | Meaning |
+|--------|---------|
+| `season_index` | which season the line belongs to |
+| `date` | the market day |
+| `kind` | `gate`, `commercial`, `prize`, `fee`, `wage`, `agent`, `solidarity`, `training`, `ffp` |
+| `amount` | signed, in pounds |
+| `counterparty` | the other club, association or the league |
+| `player`, `deal` | the subject, where the line has one |
+
+- Volume is about **9k rows per season**; there is no pruning before roughly 20
+  seasons.
+- **Amortisation** is fee ÷ contract years, spread on the buyer's books. It is
+  owned here and read by FFP; it is not a cash movement.
+- A wage line is written each market day for each player's share; a loan writes
+  two lines that sum to the weekly wage.
+
+## FFP
+
+A domestic rolling **three-year** test. A club's measure is
+
+    football earnings = revenue − wages − amortisation − agent fees
+
+- Per-association thresholds and rolling-year parameters.
+- **Domestic only.** UEFA entrants are not assessed against a UEFA rule set
+  ([DR-20261128-29](dr-20261128-29)).
+- **Two sanctions:** an embargo that refuses incoming registrations while the
+  club is non-compliant, and a points deduction booked in `season_penalty` and
+  applied once at the next table start.
+- **Season one is monitored only**: no club is sanctioned in its first season,
+  even one above a threshold.
+- Checks run at deal commit, at each window open and at each month tick. A
+  blocked deal names FFP and its reason code; the finance sheet shows the same
+  headroom the commit check uses.
+
+## What the player reads
+
+The club's **FINANCES** block shows cash, wage bill, FFP headroom and the ledger
+tail; the deal inspector itemises the fee, agent fee, signing bonus, sell-on and
+solidarity shares; the league podium names the season's prize money.
+
+## What finances do not do
+
+- No share prices, no stadium building, no sponsorship negotiation, no owner
+  board. Money is a constraint on the market, not a management game.
+- No live FX and no per-club currency.
+- No UEFA financial rule set, and no FFP sanction inside a club's first season.
+
+## For agents
+
+- Code: `club_finance`/`club_ledger` in the save, the revenue and amortisation
+  stubs under `scripts/sim/market/`, the currency formatter in `scripts/data/`.
+- Rules landed by #439; code by #442 (L3), #449 (L10) and their siblings.

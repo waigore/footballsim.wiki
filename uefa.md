@@ -180,8 +180,9 @@ filters `ALL` / `UCL` / `UEL` / `UECL` and captions a European day `UEFA NIGHT`.
 
 ## What Europe does not do
 
-- **No second season.** The access list is frozen, so there is no coefficient
-  roll and no next year's entrants. A save still ends at its podium.
+- **No coefficient roll.** The access list is frozen at 2026/27, so a later
+  season's entrants come from the rollover's regenerated entry pools, not from a
+  coefficient table ([Multi-season](multi-season)).
 - **No prize money, no squad registration, no home-grown quotas.** Those belong to
   the club-management career the game does not have.
 - **No dropped club returning to its domestic league mid-season.** A European

@@ -1,0 +1,188 @@
+# Transfers (god-mode market)
+
+A save runs a working transfer market across its active associations: every
+player holds a contract, every club holds money and a squad list, and clubs buy,
+sell and loan beside the season clock. The screens live in
+[UX — Transfer hub](ux/transfer-hub); the records and the deal lifecycle are
+recorded in [DR-20261128-23](dr-20261128-23).
+
+The market is part of the **world sim**, not a career mode (see §Posture).
+
+## Posture
+
+The player is **god-like over a league, and manages no club**.
+
+- There is no club to manage, no inbox, no tasks and no "my club". The market is
+  not a Football Manager career and no surface offers one.
+- What god can do is **force**, **block** or **rewrite** a deal while a window is
+  open, from the Transfer Hub or a deal's inspector. The verbs are in §God's
+  three verbs; the whole matrix is [DR-20261128-28](dr-20261128-28).
+- Everything else the market does is **world-sim AI**: clubs value players,
+  shortlist and negotiate on their own ([Market AI](market-ai)).
+- A deal the player never touches still happens, and a window can pass without
+  god's hand on it. Agency is the ability to intervene, not the duty to run a
+  squad.
+
+Cup-tied is **deferred**. Cups and Europe are playable, so registration is per
+competition from the start and a player may be registered for several; a later
+rule flip adds cup-tied without a schema change (§Cup-tied).
+
+## The three records
+
+A move is not one row. Employment, eligibility and the event are separate
+records, and only the deal is an event ([DR-20261128-23](dr-20261128-23)):
+
+| Record | Answers | Lives as |
+|--------|---------|----------|
+| **Contract** | who employs him, for how long, for what wage, on what terms | `player_contract` |
+| **Registration** | which competitions he may be picked in, for which club | registration row per `competition_id` |
+| **Deal** | what happened between two clubs and when | `deal` with a state and a timeline |
+
+- **`player.club_id` is the club he is registered to and plays for.** It is what
+  the squad, the XI, the scoreline and the encyclopedia read. A loan moves it to
+  the loanee; the return restores it.
+- **`player_contract.club_id` is the employer.** It is the club that pays his
+  wage and owns his registration. During a loan the two differ: the parent keeps
+  the contract, the loanee holds the registration.
+- Injuries and suspensions (`league_absence`, `league_discipline`) re-home on
+  every move, so a mover's absence follows him to his new club.
+- A move keeps the per-club stat key, so a mid-season mover holds a line for
+  each club ([DR-20261128-23](dr-20261128-23)).
+
+## The deal lifecycle
+
+One state machine and one validator pipeline commit every permanent, loan and
+free-agent move in a single transaction.
+
+| State | Meaning |
+|-------|---------|
+| `proposed` | a club has named a target |
+| `negotiating` | terms are being exchanged; a rumour may be written |
+| `agreed` | both clubs and the player have said yes |
+| `clearance_pending` | an association change waits for clearance (1–5 days) |
+| `signed` | the contract is signed; the money may move |
+| `withdrawn` | a party walked away; nothing moved |
+| `failed(reason)` | a validator refused; nothing moved |
+| `blocked` | god vetoed it; nothing moved |
+
+`clearance_pending` is optional and only appears on a move between
+associations.
+
+**Commit order, in one transaction:** re-validate, move the money, write the
+contract, write the registration, write the history, write the news, stamp the
+market day.
+
+**Validators, in order**, each with a reason code:
+
+1. the window is open, or the free-agent exception applies;
+2. the player is still at the from-club and is not in another live deal;
+3. the terms are complete;
+4. the player consents;
+5. the buying club has the cash;
+6. the buying club passes its FFP check;
+7. the squad list, homegrown and permit checks;
+8. international clearance, where it applies.
+
+Money moves **only** on `signed`. A failed clearance or a refused registration
+leaves every balance unchanged.
+
+`signing` is not `playing`: a signed player may still be `pending` or
+`ineligible` on a competition list, and the XI never picks him then
+([Registration and associations](registration)).
+
+## Free agents
+
+A player whose contract has ended is a free agent the day after his `end_date`.
+He may be **registered outside a window** — that is the free-agent exception
+([DR-20261128-27](dr-20261128-27)). A deal that moves a fee is in-window only.
+A free-agent signing runs the same validator pipeline with the window check
+satisfied by the exception.
+
+## Loans
+
+A loan is a **temporary registration**: the parent keeps the contract, the
+loanee holds `player.club_id`, and the return restores both.
+
+| Term | Rule |
+|------|------|
+| Dates | start and end, inside a window |
+| Wage split | the two ledger shares sum exactly to the weekly wage; the parent pays the remainder |
+| Fee | optional |
+| Buy terms | optional-to-buy or obligation-to-buy at a pre-agreed fee |
+| Caps | 6 in, 6 out, 2 from any one club per season (tunable) |
+| Obligation triggers | `appearances_n`, `club_promoted`, `league_position`, `season_end`; god may trigger by hand |
+
+- A triggered obligation converts through the permanent path. It commits even if
+  the loanee's cash goes negative; the FFP and embargo consequence follows.
+- The same window, registration and clearance gates apply as for a permanent
+  move.
+- A loan ends on its end date or after the loanee's last fixture. The return
+  writes history and news and re-homes absence.
+
+## Clauses, sell-ons, agents and solidarity
+
+| Term | Rule |
+|------|------|
+| Release clause | a fee at or above the clause signs **without seller consent**, when the buyer can register and the window is open; god may still force consent |
+| Sell-on | a share of the next permanent sale goes to the former club; the buyer pays gross and the seller distributes |
+| Agent fee | a ledger cost on the deal |
+| Signing bonus | a contract cost, paid on `signed` |
+| Solidarity | 5% of the fee spread over `player_history` spells aged 12–23 |
+| Training compensation | a flat age-band fee on a first professional move |
+
+Seeded players have no history, so `homegrown_club_id` is the seed club and
+solidarity is meaningful only for youth-generated players. No career history is
+invented to make the arithmetic look older.
+
+## International clearance
+
+- Clearance applies **only** to a move between associations (England, Spain,
+  Germany, Italy). A domestic move never enters it.
+- After the clubs agree, the deal pends for **1–5 days**, keyed by the deal; the
+  registration row reads `pending` and becomes `registered` on clearance.
+- If the buying association's window closes during clearance, the deal fails and
+  no money moves.
+- There is no FIFA TMS screen: clearance is a state on the deal and one line on
+  the inspector. Dates and failure rates are data-driven.
+
+## God's three verbs
+
+| Action | Skips consent | Skips cash | Skips FFP | Skips window | Skips list or permit |
+|--------|:---:|:---:|:---:|:---:|:---:|
+| **force** | yes | yes | yes, logged `ffp_override` | no | no — signs, may be ineligible |
+| **block** | — | — | — | — | kills the instance; records a veto for this player and buyer this window |
+| **rewrite** | no | no | no | no | no — re-runs the whole pipeline |
+
+A force can never bypass the window or the list and permit checks. A closed
+window disables the panel with the reason and the opening date; it is never a
+silent no-op. The matrix is [DR-20261128-28](dr-20261128-28).
+
+## Cup-tied and the lists
+
+- Registration is **per competition** from the first season: domestic leagues,
+  UCL, UEL and UECL now, and each cup when its tie state exists.
+- Cup-tied is **deferred**: a player who appeared for another club in a
+  competition stays selectable. Per-competition appearances already exist
+  (`fixture.competition_id` with `match_event`), so the rule is a later flip
+  with no schema change.
+- Squad-list parameters, homegrown, association-trained and permits are on
+  [Registration and associations](registration).
+
+## What the market does not do
+
+- **No player development.** An OVR is static across seasons; ageing retires a
+  player and never improves or declines him ([Multi-season](multi-season),
+  [DR-20261128-25](dr-20261128-25)).
+- **No live FX.** One pound base unit; display currency is a setting, not a rate
+  movement ([Finances](finances), [DR-20261128-24](dr-20261128-24)).
+- **No UEFA financial rule set.** FFP is domestic only
+  ([Finances](finances), [DR-20261128-29](dr-20261128-29)).
+- **No mid-season seed refresh, no pre-theme save migration.** The schema
+  arrives in new saves only ([DR-20261128-30](dr-20261128-30)).
+
+## For agents
+
+- Code: `scripts/sim/market/` (one verb per subsystem), `scripts/data/market_*`;
+  UI sheets under `scripts/ui/market_*`.
+- Rules landed by #439; code by #440–#454 and #473.
+- Sandbox contract: [DR-20261128-31](dr-20261128-31).
