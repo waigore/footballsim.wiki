@@ -18,7 +18,7 @@
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league; `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league: `SEARCH CLUBS` filters the actives' clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK` |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
-| Roundup | Every result from the matchday just played, both clubs by full name, each side's goals, cards and injuries in a column under its own name in minute order with an icon; a mixed day carries a league heading before each league's block; an assist rides the goal line in brackets and an own goal is marked `(OG)` under the side that gained it; no filler line for a blank scoreline; tap a row for the report; `BACK` top-left and `CONTINUE` top-right, which leaves the roundup for Today's Fixtures (or Stats, when that opened it) and settles nothing ([issue #326](https://github.com/waigore/footballsim/issues/326)) |
+| Roundup | Every result from the matchday just played, both clubs by full name, each side's goals, cards and injuries in a column under its own name in minute order with an icon; a mixed day carries a league heading before each league's block; a mixed day also carries sticky competition chips (`ALL` + one per competition with results) and a `FOLLOWED` filter over them ([Results filters](#results-filters)); an assist rides the goal line in brackets and an own goal is marked `(OG)` under the side that gained it; no filler line for a blank scoreline; tap a row for the report; `BACK` top-left and `CONTINUE` top-right, which leaves the roundup for Today's Fixtures (or Stats, when that opened it) and settles nothing ([issue #326](https://github.com/waigore/footballsim/issues/326)) |
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)); the caption and desk copy name the fixture's own competition, and a mixed friendly names both sides' leagues |
 | Report | Big score line, then one column per club — its goals, cards and injuries in minute order, each with an icon; an assist rides its goal line in brackets and an own goal is marked `(OG)` under the side that gained it. A goal carries its commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. A report with no events prints the score line and nothing under it; `BACK` top-left |
 | System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `ADVANCE MODE` (switches `FIXTURE DAYS` / `EVERY DAY` mid-season and persists it), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` top-left |
@@ -159,6 +159,22 @@ The hub names its page, not the save ([DR-20261127-03](dr-20261127-03)).
   aimed; the reading shows fewer clubs per screen and scrolls. A desktop keeps
   the dense pitch, twenty clubs and the whole record above the fold
   ([DR-20261126-05](dr-20261126-05)).
+
+## Results filters
+
+A settled day's `RESULTS` opens on the whole day. When that day spans more than
+one competition, a strip of chips sits under the header and stays there while
+the list scrolls: `ALL` plus one chip per competition that has results, labelled
+the way the Stats chips are and shortened to `PL` / `LL` when the chip is
+narrow. Choosing a chip cuts the list to that league and keeps its league
+heading; choosing it again, or `ALL`, restores the whole day. A `FOLLOWED` chip
+appears when the day has a match with a shortlisted club and keeps only those
+matches; it combines with a league chip, and a league with no followed club then
+says `No results match these filters.`. A single-league day hides the
+competition chips — there is nothing to choose — and offers `FOLLOWED` only when
+it can change the list. The filters belong to the visit, not the save: opening
+another roundup starts on `ALL` with `FOLLOWED` off ([issue
+#406](https://github.com/waigore/footballsim/issues/406)).
 
 ## Dates
 
