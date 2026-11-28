@@ -18,6 +18,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #497 Wiki: Spanish pyramid, Segunda play-offs, B-team block, floor | ready for review (wiki `c6e2017`, docs #502) | [evidence/issue-497](evidence/issue-497) |
 | #480 Italian cups: Coppa Italia and Supercoppa Italiana | ready for review (merged #487) | [evidence/issue-480](issue-480) |
 | #478 CI tier 2: gate failed on main | ready for review (merged #483) | [evidence/issue-478](evidence/issue-478) |
 | #456 Wiki: domestic cup rules and UX | ready for review (merged #462) | [evidence/issue-456](evidence/issue-456) |
