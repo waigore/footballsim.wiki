@@ -197,8 +197,7 @@ The supercups open with last season's results:
 | Supercopa de España | previous La Liga 1st and 2nd, previous Copa winner and runner-up; an overlap is filled by the next La Liga place |
 
 A club that won both its league and its cup sends the league runner-up, and a
-cup that did not run or left no winner sends the next league place; the pairing
-reading names that fallback.
+cup that did not run or left no winner sends the next league place.
 
 ## Cards and availability
 
