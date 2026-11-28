@@ -208,5 +208,14 @@ silent no-op. The matrix is [DR-20261128-28](dr-20261128-28).
 - Shipped in L5 (#444): the `deal` and `player_registration` rows, the state
   machine, the validator pipeline, the one-transaction commit, the clearance
   wait, god's three verbs through the same engine, the player page's TRANSFER
-  block and `market_sim deal`. The list check always passes until #448, and
-  clearance is a date plus a deterministic pass share until #447.
+  block and `market_sim deal`.
+- Shipped in L6 (#445): the `player_loan` row, the wage split, the 6/6/2 caps,
+  the four obligation triggers through the permanent path, the return with its
+  history and re-home, and `market_sim loan`.
+- Shipped in L7 (#446): release-clause consent, sell-on, agent and bonus costs,
+  solidarity over youth spells, training compensation on a first move,
+  `homegrown_club_id` as the seed club and `market_sim clauses`.
+- Shipped in L8 (#447): clearance as `clearance_pending` with a `pending`
+  registration, the buying-association window-close failure, a deterministic
+  length and outcome, and `market_sim clearance`. The list check always passes
+  until #448.
