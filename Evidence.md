@@ -28,6 +28,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #439 Transfer market L0: scope lift, wiki domains and Design Records | ready for review (merged #479) | [issue-439](issue-439) |
 | #435 Data: UEFA competitions, 2025/26 entrants and stub clubs | ready for review (merged #474) | [evidence/issue-435](evidence/issue-435) |
+| #436 Sim: UEFA full path, draws, league phase and knockouts | ready for review (merged #482) | [evidence/issue-436](evidence/issue-436) |
 | #411 FC full player sub-stats (container; covers #413, #414, #415, #416) | shipped (merged #468) | [evidence/issue-411](evidence/issue-411) |
 | #425 Country-stable club IDs + UUID players (container; covers #426–#430) | ready for review (merged #461) | [evidence/issue-425](evidence/issue-425) |
 | #426 Club id remap to FIFA country + abbr suffix + seed verify | ready for review (merged #461) | [evidence/issue-425](evidence/issue-425) |
