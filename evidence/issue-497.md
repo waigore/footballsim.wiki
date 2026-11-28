@@ -1,7 +1,7 @@
 # Evidence — issue #497
 
 - Issue: https://github.com/waigore/footballsim/issues/497 (container #496)
-- PRs: wiki `master` `c6e2017` (rules + record) and this page; repo docs
+- PRs: wiki `master` `c6e2017` (rules + record) and this page; repo docs merged
   [footballsim#502](https://github.com/waigore/footballsim/pull/502)
 - Design: [DR-20261128-33](dr-20261128-33)
 - Platform(s) exercised: none — documentation only, so no screen and no runtime
