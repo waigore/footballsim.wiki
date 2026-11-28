@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261128-33](dr-20261128-33) | Spain is a pair: La Liga drops three and La Liga 2 promotes through its own bracket | accepted | god-mode-season |
 | [DR-20261128-32](dr-20261128-32) | A contract is a span, and its wage fits the club's own envelope | accepted | transfer-market |
 | [DR-20261128-31](dr-20261128-31) | The market sandbox runs one verb at a time | accepted | transfer-market |
 | [DR-20261128-30](dr-20261128-30) | A season rollover is one idempotent step, and the schema arrives in new saves only | accepted | transfer-market |
