@@ -90,8 +90,9 @@ market day.
 7. the squad list, homegrown and permit checks;
 8. international clearance, where it applies.
 
-Money moves **only** on `signed`. A failed clearance or a refused registration
-leaves every balance unchanged.
+Money moves **only** on `signed`. A failed clearance leaves every balance
+unchanged. A refused registration still signs the deal and moves the fee, but
+the player reads `ineligible` and the XI never picks him.
 
 `signing` is not `playing`: a signed player may still be `pending` or
 `ineligible` on a competition list, and the XI never picks him then
