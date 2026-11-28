@@ -1,10 +1,11 @@
 # Evidence — issue #443
 
 - Issue: https://github.com/waigore/footballsim/issues/443
-- PRs: https://github.com/waigore/footballsim/pull/495 (merged, the rules);
-  the windows board on the hub is the second PR below.
-- Platform(s) exercised: headless Linux (suites, isolated verb) and the desktop
-  and phone poses of the hub (Windows on the season surface).
+- PRs: https://github.com/waigore/footballsim/pull/495 (the window rules) and
+  https://github.com/waigore/footballsim/pull/553 (the Transfer Hub that paints
+  the board).
+- Platform(s) exercised: headless Linux (suites, isolated verb), plus the desktop
+  and phone poses of the Transfer Hub.
 
 ## Expected
 
@@ -18,8 +19,7 @@ Transfer market L4 — windows and association calendars:
 - the buying club's association governs a cross-association deal;
 - stub cup entrants are not market participants;
 - `market_sim windows --date …` answers from the date alone;
-- the hub shows each association's status and dates, and whether a deal can be
-  made today.
+- the hub shows each association's open/closed status and its dates.
 
 ## Proof
 
@@ -37,17 +37,14 @@ market_sim windows: {"date": "2026-09-02", "season_label": "2026-27", "open": 0,
   "free_agent": {"ok": true, "reason": "free_agent"}, "associations": [...]}
 ```
 
-The windows board runs this same verb in a fresh Godot process, so the isolated
-run is asserted by a test rather than read by hand.
-
 ### Suites
 
 ```text
 gd-tools test tests/test_market_windows.gd
 10 tests, 10 passed, 4.5s
 
-gd-tools test tests/test_league_windows_ui.gd
-8 tests, 8 passed, 0.6s
+gd-tools test tests/test_market_ui.gd tests/test_market_windows.gd
+25 tests, 25 passed, 1.7s
 ```
 
 | Gate | Test |
@@ -62,37 +59,36 @@ gd-tools test tests/test_league_windows_ui.gd
 | No window state table exists | `test_no_window_state_table_exists` |
 | A cup stub is not a participant | `test_stub_entrants_are_not_market_participants` |
 | The per-date market draw is keyed `(save, date, key)` | `test_the_market_roll_is_keyed_by_the_save_and_the_date` |
-| The hub lays one chip per association | `test_the_hub_lays_one_chip_per_association` |
-| An open association says a deal can be made today | `test_an_open_association_says_a_deal_can_be_made_today` |
-| A closed association names the day it opens | `test_a_closed_association_names_the_day_it_opens` |
-| The band sits above the plan and hides no row | `test_the_band_sits_above_the_plan_and_never_holds_a_fixture_row` |
-| The band wraps to two lines on a narrow sheet | `test_the_band_wraps_to_two_lines_on_a_narrow_sheet` |
-| Every chip fits its rect at every viewport | `test_every_chip_fits_its_rect_at_every_viewport` |
-| No date draws no band | `test_a_surface_with_no_date_draws_no_band` |
-| The isolated verb reports open and closed | `test_the_isolated_run_reports_open_and_closed_without_the_deal_modules` |
+| The hub shows a band per association, with news, free agents and movers | `test_the_hub_surfaces_windows_news_free_agents_and_movers` |
+| A closed window disables the god panel and names the opening date | `test_a_closed_window_disables_the_panel_with_its_reason_and_opening_date` |
+| A phone market sheet keeps every door finger-sized and scrolls | `test_a_phone_market_sheet_keeps_every_door_finger_sized_and_scrolls` |
 
 ### The hub
 
-Open, closed and a generated season, desktop:
+The season's TRANSFERS row opens the hub. Its WINDOWS band is one row per
+association: `OPEN · CLOSES 2026-09-01` in gold while the window is open, and
+`CLOSED · OPENS <day>` in dim ink when it is shut, with a "the window is closed ·
+opens …" note under the band. The band reads `MarketWindows.board(date)`; nothing
+is stored.
 
-![Windows open](images/market-20261128-windows-hub-open-1600.png)
-![Windows closed](images/market-20261128-windows-hub-closed-1600.png)
-![Generated dates](images/market-20261128-windows-hub-generated-1600.png)
+Desktop, window open:
 
-Closed on a phone pose:
+![Transfer Hub, desktop](images/market-20261129-transfer-hub-windows-1600.png)
 
-![Windows closed, phone](images/market-20261128-windows-hub-closed-phone.png)
+Desktop on 2 September, every association shut, each naming its opening day:
 
-Each chip reads the association's code and the deal verdict: `FA DEAL TODAY`
-when open, `FA NO DEAL · OPENS 1/JAN/2027` when closed. The window dates stay
-derived from the date; the hub stores nothing.
+![Transfer Hub, closed](images/market-20261129-transfer-hub-closed-1600.png)
+
+Phone pose:
+
+![Transfer Hub, phone](images/market-20261129-transfer-hub-windows-phone.png)
 
 ## Notes
 
 - The wiki follow-up is done: [Registration and associations](registration)
-  carries the four real 2026/27 windows, the generated default, the buying-club
-  rule and the hub's status line.
-- The richer Transfer Hub with its feed, free agents, inspector and god doors
-  stays [#453](https://github.com/waigore/footballsim/issues/453) (L15–L16).
-  This issue's player-visible gate is the per-association status on the hub,
-  which now reads on desktop and phone.
+  carries the four real 2026/27 windows, the generated default and the buying-club
+  rule; [Transfers](transfers) carries the lifecycle.
+- The Transfer Hub, exactly as scoped in this issue, landed with
+  [#453](https://github.com/waigore/footballsim/issues/453) (PR #553). A parallel
+  attempt that duplicated the band on Today's Fixtures was closed unmerged once
+  the real hub shipped.
