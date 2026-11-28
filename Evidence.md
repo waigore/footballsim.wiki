@@ -18,6 +18,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #456 Wiki: domestic cup rules and UX | ready for review (merged #462) | [evidence/issue-456](evidence/issue-456) |
+| #457 Data: cup competitions, stubs and priors | in progress (#467) | [evidence/issue-457](evidence/issue-457) |
+| #458 Sim: cup formats, draws, calendar and Europe link | in progress (#467) | [evidence/issue-458](evidence/issue-458) |
 
 | Issue | Status | Page |
 |-------|--------|------|
