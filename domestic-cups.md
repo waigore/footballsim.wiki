@@ -59,8 +59,8 @@ them, and by a synthesised stub eleven where it does not.
 
 ### Season one's priors
 
-The save ships one season of football, so the slots that need last season's
-results are **frozen priors** in the seed, not a roll-forward:
+Season one's slots that need last season's results are **frozen priors** in the
+seed, not a roll-forward:
 
 | Slot | 2025/26 reading |
 |------|-----------------|
@@ -75,6 +75,11 @@ place down the league table — the same cascade the published 2026/27 access li
 names (Bayern's DFB-Pokal place went to sixth, the Bundesliga's Conference League
 place to seventh). The cascade is data, not a recomputation: the save reads the
 frozen list.
+
+Season two and later keep the cup pools and the European entry pools moving (the
+rollover redraws them and regenerates the UEFA places — [Multi-season](multi-season),
+[UEFA club competitions](uefa)), but a supercup's pairing stays the seed's prior:
+no page pretends the Community Shield re-pairs itself.
 
 ## The draw
 
