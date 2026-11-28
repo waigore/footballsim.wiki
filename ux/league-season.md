@@ -332,7 +332,8 @@ See [DR-20261126-18](dr-20261126-18).
   table's club rows and column headers, the panel's `NAV` door, every sheet's
   `BACK` / header primary, the Stats chips and month stepper, the calendar's day
   cells and month doors, the Teams of Interest rows and their `REMOVE`, and the
-  New League toggles are laid at **44** design units or more; a desktop keeps its
+  New League toggles and the table's three reading doors are laid at **44** design
+  units or more; a desktop keeps its
   dense pitch ([DR-20261126-05](dr-20261126-05),
   [DR-20261128-02](dr-20261128-02), [DR-20261128-03](dr-20261128-03),
   [UX](ux#tap-targets)).

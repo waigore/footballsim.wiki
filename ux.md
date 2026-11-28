@@ -132,6 +132,7 @@ thumb's room.
 | League hub | fixture row, its `AUTO` / `WATCH` door | 26, 22 | 48, 44 |
 | League hub | `SUGGEST WATCHES` | 20 | 44 |
 | League sheets | `BACK`, the header primary | 32 | 44 |
+| League table | its reading doors (`COMPACT`, `FULL`, `FORM`) | 38 | 44 |
 | Pre-match briefing | `BACK`, `KICK OFF` / `CONTINUE` | 32 | 44 |
 | Encyclopedia | `‹ BACK`, `✕` | 30 / 34 | 44 |
 | Load league | a save row, its `✕` delete | 40 / 32 | 48 / 44 |
