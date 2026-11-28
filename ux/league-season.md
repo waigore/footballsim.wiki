@@ -260,7 +260,10 @@ See [DR-20261126-18](dr-20261126-18).
 5. **Leave a watched match** with `MENU` (or the match's own menu door): the hub
    comes straight back and plays the rest of that match out at its fastest behind
    the sheet. The caption reads `FINISHING THE WATCHED MATCH` until the result is
-   saved, then today's fixtures and reports carry it like any other watch.
+   saved, then today's fixtures and reports carry it like any other watch. The
+   broadcast's single-match doors do not apply here: `Change teams`/`TEAMS`/`T`
+   and `Restart`/`R` are dimmed and answer nothing, so `MENU` and the full-time
+   card are the two ways out ([DR-20261128-14](dr-20261128-14)).
 6. **Browse**: table, calendar, any played fixture as a historical report — and
    any club row (on the hub's table column or the full table) opens that club's
    team page, whose `‹ BACK` / `Esc` / `✕` returns to the season exactly where it

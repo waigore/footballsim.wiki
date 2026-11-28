@@ -4,7 +4,7 @@
 |-------|-------|
 | **Purpose** | Watch a full 90-minute match as a broadcast viewer |
 | **Entry** | Main menu → **Start Sim** → fixture picker → **KICK OFF** |
-| **Exits** | `M`/`MENU` → main menu (match paused); during a season fixture it hands the season back instead and the rest of the match finishes at its fastest and is saved; `T`/`Change teams` → picker; `R` restart; `Esc` → quit confirm |
+| **Exits** | `M`/`MENU` → main menu (match paused); during a season fixture it hands the season back instead and the rest of the match finishes at its fastest and is saved; `T`/`Change teams` → picker (single match only); `R` restart (single match only); a watched league fixture has neither picker nor reseed — `MENU` and the held full-time card are its only ways out ([DR-20261128-14](dr-20261128-14)); `Esc` → quit confirm |
 | **Rules** | [Simulation rules](simulation-rules) · [laws/officiating](laws/officiating) |
 
 ## The fixture picker
@@ -24,11 +24,11 @@ competition fixture leaves the choice at allow-draw. Then `KICK OFF`, `RANDOM`,
 | Region | Contents |
 |--------|----------|
 | Top centre | Score, clock (`45:00 +mm:ss` in added time), half, possession bar. The two club names are doors to their pages, and a **held** name raises the Teams of Interest card while a league season is open — a followed club's abbreviation is gold, the same mark the season's lists carry ([DR-20261125-12](dr-20261125-12)) |
-| Top left | `FOOTBALL SIM` wordmark, venue · city, **the match's own competition** (`PREMIER LEAGUE` for a league watch, `FRIENDLY` for a single match, from the same binding the briefing prints — [DR-20261126-06](dr-20261126-06)), attendance, **referee name**, `CHANGE TEAMS` |
+| Top left | `FOOTBALL SIM` wordmark, venue · city, **the match's own competition** (`PREMIER LEAGUE` for a league watch, `FRIENDLY` for a single match, from the same binding the briefing prints — [DR-20261126-06](dr-20261126-06)), attendance, **referee name**, `CHANGE TEAMS` — dimmed and inert on a league watch ([DR-20261128-14](dr-20261128-14)) |
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change |
 | Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
 | Pitch | Players with their **kit tokens, shirt numbers and near-ball surnames**, ball and its trail, movement trail for the pinned player, the named official — all of it survives Hide HUD ([DR-20261127-04](dr-20261127-04)) |
-| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart (**`PLAY AGAIN` at full time**), **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)). At full time `PAUSE`, the speed door and `SKIP` keep their places but dim and stop answering; `PLAY AGAIN` takes the gold ([DR-20261126-20](dr-20261126-20)) |
+| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart (**`PLAY AGAIN` at full time**), **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)). At full time `PAUSE`, the speed door and `SKIP` keep their places but dim and stop answering; `PLAY AGAIN` takes the gold ([DR-20261126-20](dr-20261126-20)). On a league watch `RESTART` and (touch/compact) `TEAMS` keep their places and dim, printing no key ([DR-20261128-14](dr-20261128-14)) |
 | Bottom left, above the ticker | The **HUD show/hide pill** — the one door that never hides ([DR-20261125-13](dr-20261125-13)) |
 | Bottom right | Match-view status (`HIGHLIGHTS · SIMMING 24x`, `GOALS ONLY · LIVE`, `FULL MATCH · 2x`, and `FULL TIME · MATCH OVER` once the whistle has gone) and the hover/track hint ([DR-20261126-20](dr-20261126-20)) |
 
@@ -195,7 +195,8 @@ made it.
 | Paused | `PAUSED` banner and status; with the chrome hidden its banner resumes the match on a phone ([DR-20261126-11](dr-20261126-11)) |
 | Menu / quit confirm | The shell covers the paused match; `Esc` asks before quitting |
 | Half / full time | centred whistle card: score, the goals that made it, and the hint; `R` replays, or the card itself on a phone whose chrome is hidden ([DR-20261126-11](dr-20261126-11)) |
-| Full time | status line `FULL TIME · MATCH OVER` and no simulating chip; `PAUSE`, the speed door and `SKIP` are dimmed and answer nothing (their keys too), while the restart door reads `PLAY AGAIN`, takes the gold and still restarts — as do `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS`; the ticker keeps the whistle line ([DR-20261126-20](dr-20261126-20)) |
+| Full time | status line `FULL TIME · MATCH OVER` and no simulating chip; `PAUSE`, the speed door and `SKIP` are dimmed and answer nothing (their keys too), while the restart door reads `PLAY AGAIN`, takes the gold and still restarts — as do `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS` (a watched league fixture's whistle keeps none of them; see the two league rows below); the ticker keeps the whistle line ([DR-20261126-20](dr-20261126-20)) |
+| League watch · live | the bar and the fixture card carry no way to reseed or rebind the match: `CHANGE TEAMS` / `TEAMS` / `T` and `RESTART` / `R` keep their places, dim and answer nothing, print no key and are refused by the router; `PAUSE`, the speed door, `SKIP`, the mode door, the camera, `LEAGUE`, the club names and `MENU` are untouched, and `MENU` is the season's own way out ([DR-20261128-14](dr-20261128-14)) |
 | League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger. The card owns every press and every key, so the whole bar — the never-hiding HUD pill included — is painted dead: no door is gold, no key hint is printed, and a press there falls through to nothing ([DR-20261125-03](dr-20261125-03), [DR-20261127-02](dr-20261127-02)) |
 | Manager acts | commentary line, log entry and the dismissible manager card |
 
