@@ -19,7 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #512 UI architecture: Controls, reactive bus, Theme, CI | in progress (DR-20261128-37) | [evidence/issue-512](evidence/issue-512) |
-| #506 Domestic cups after NEW SEASON: entry pools and supercup pairings | in progress (code PR open) | [evidence/issue-506](evidence/issue-506) |
+| #506 Domestic cups after NEW SEASON: entry pools and supercup pairings | in progress | [evidence/issue-506](evidence/issue-506) |
 | #481 UEFA after season one: entrants, pots and squad-list reading | entrants/pots shipped (#509); the squad-list force item waits on #448 | [evidence/issue-481](evidence/issue-481) |
 | #492 Clarify availability across league, cups and Europe | ready for review (merged #503) | [evidence/issue-492](evidence/issue-492) |
 | #497 Wiki: Spanish pyramid, Segunda play-offs, B-team block, floor | ready for review (wiki `c6e2017`, docs merged #502) | [evidence/issue-497](evidence/issue-497) |
