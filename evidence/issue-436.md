@@ -17,6 +17,9 @@ The season suite boots a save with Europe on, advances it to completion and chec
 ```text
 $ gd-tools test tests/test_uefa_season.gd
 6 passed, 0 failed
+
+tier-1 on PR #482 (impacted suites + patch coverage):
+501 passed, 0 failed
 ```
 
 The rules checks added to the full-season test failed on `main` before the fix and pass after it:
