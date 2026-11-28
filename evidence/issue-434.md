@@ -1,7 +1,7 @@
 # Evidence — issue #434
 
 - Issue: https://github.com/waigore/footballsim/issues/434 (container #433)
-- PRs: [footballsim#460](https://github.com/waigore/footballsim/pull/460) (repo docs)
+- PRs: [footballsim#460](https://github.com/waigore/footballsim/pull/460), [footballsim#463](https://github.com/waigore/footballsim/pull/463) (repo docs)
 - Wiki: pushed to `master` as `55ab268`
 - Design: [DR-20261128-15](dr-20261128-15)
 - Platform(s) exercised: none — documentation only, so no screen and no runtime
@@ -30,7 +30,7 @@ From the issue's acceptance list:
 | [Simulation rules](simulation-rules) | New domain row |
 | [UX](ux) | New Europe screen row |
 | [UX — League season](ux/league-season) | Rules pointer; the New League wizard's `EUROPE` toggle named in the screens table |
-| `docs/deferred.md` | The out-of-scope row reads **domestic** cups; a new row carries the continental tournaments, the record and the #420 block |
+| `docs/deferred.md` | The out-of-scope row reads **domestic** cups and supercups; a new row carries the continental tournaments and the record (#463) |
 | `docs/requirements.md` | Licensed-data non-goal names the stub policy |
 
 ## How the rules were grounded
@@ -63,6 +63,19 @@ Every relative wiki link on the new pages resolves to a page in the wiki
 (`uefa.md`, `ux/europe.md`, `dr-20261128-15.md`, `season.md`,
 `simulation-rules.md`, `ux/league-season.md`, `design-records.md`,
 `design-changelog.md`).
+
+## Correction
+
+The first pass claimed the `docs/deferred.md` split landed in #460. It did not:
+the new rows were dropped when the file was re-trimmed for the 500-word budget, and
+only the "Already live" word trims survived into the merge. #463 lands the split
+itself — `Domestic cups, supercups` in one row and the continental tournaments in
+their own — one minute after the issue was returned to `todo`. `main` now reads:
+
+```text
+| Domestic cups, supercups, transfers, finances, training, second season in one save, mid-season seed refresh of a save | Season Out of scope (v1); DR-20261124-01 |
+| UEFA club competitions (UCL / UEL / UECL) | Rules accepted (DR-20261128-15); [code #433](...) |
+```
 
 ## What this does not do
 
