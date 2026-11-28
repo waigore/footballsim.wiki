@@ -15,10 +15,10 @@ extra time); B sides never promote or enter the bracket; the English and German
 
 ```text
 $ gd-tools test tests/test_spanish_pyramid.gd
-15 tests, 15 passed (1.3 s)
+16 tests, 16 passed (1.3 s)
 
-$ gd-tools test --parallel 4 <the 59 tier-1 suites>
-839 tests, 839 passed (85 s)
+$ gd-tools test --parallel 4 <the 48 tier-1 suites>
+851 tests, 851 passed (76 s)
 
 $ gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
 scripts/sim/league_segunda.gd 102 changed, 97 covered (95%)
@@ -45,4 +45,4 @@ TOTAL 152 changed, 145 covered (95%) — PASS (80% required)
 
 German and English paths: `tests/test_german_relegation.gd`,
 `tests/test_german_season.gd`, `tests/test_english_pyramid.gd` and
-`tests/test_italian_pyramid.gd` all pass in the 839-test run above.
+`tests/test_italian_pyramid.gd` all pass in the 851-test run above.

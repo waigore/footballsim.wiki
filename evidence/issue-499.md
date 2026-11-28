@@ -58,10 +58,10 @@ PODIUM sections=2 lower=LL2 ladder=2/4 bracket=Córdoba beat Leganés in the fin
 
 ```text
 $ gd-tools test tests/test_spanish_pyramid.gd
-15 tests, 15 passed
+16 tests, 16 passed
 
 $ gd-tools test tests/test_league_sheets.gd tests/test_multi_ui.gd tests/test_pl_competitions.gd
-137 tests, 137 passed
+141 tests, 141 passed
 ```
 
 - `tests/test_league_sheets.gd` pins the wizard: eleven league doors, `SPAIN`

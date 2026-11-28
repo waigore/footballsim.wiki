@@ -188,9 +188,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #422 Sim: Italy tiers, Serie B bracket + playout, pyramid swaps | resolved (merged #464) | [evidence/issue-422](issue-422) |
 | #423 UX: Italian leagues in New League, table, podium, encyclopedia | resolved (merged #464) | [evidence/issue-423](issue-423) |
 | #424 Data: ESPN seed for Serie A and Serie B | resolved (merged #464, remapped #468) | [evidence/issue-424](issue-424) |
-| #496 Spanish La Liga + La Liga 2 pyramid (container) | open (PR #507) | [evidence/issue-496](issue-496) |
-| #498 Sim: Spain LL2 tiers, Spanish bracket, pyramid swaps, B-team gate | open (PR #507) | [evidence/issue-498](issue-498) |
-| #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | open (PR #507) | [evidence/issue-499](issue-499) |
-| #500 Data: ESPN seed for La Liga 2 | open (PR #507) | [evidence/issue-500](issue-500) |
+| #496 Spanish La Liga + La Liga 2 pyramid (container) | resolved (merged #507) | [evidence/issue-496](issue-496) |
+| #498 Sim: Spain LL2 tiers, Spanish bracket, pyramid swaps, B-team gate | resolved (merged #507) | [evidence/issue-498](issue-498) |
+| #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | resolved (merged #507) | [evidence/issue-499](issue-499) |
+| #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
