@@ -1,8 +1,9 @@
 # Evidence — issue #442
 
 - Issue: https://github.com/waigore/footballsim/issues/442
-- PRs: https://github.com/waigore/footballsim/pull/505 (L3 code); the currency
-  switch and its gates follow in a later PR on the same issue.
+- PRs: https://github.com/waigore/footballsim/pull/505 (L3 code);
+  https://github.com/waigore/footballsim/pull/532 (currency switch and gates);
+  https://github.com/waigore/footballsim/pull/535 (isolated-run assertion).
 - Platform(s) exercised: desktop (1600x900) and a handset pose (913x411 design
   units at 2x, touch on); headless for the isolated run and the suites.
 
@@ -96,8 +97,13 @@ amount after entry and conversion. A third pins reputation at rollover: bounded
 1–99 by the purse, recomputed from the archived place, champion above
 last place.
 
+The isolated run is asserted too, not only pasted here: the suite loads
+`tools/market_sim/ledger.gd`, pins `ok`, every revenue kind plus amortisation, a
+prize paid, no deal fee line, and the same stored cash and row count in pounds
+and in euros.
+
 ```text
-[OK] All 15 test(s) passed.
+[OK] All 16 test(s) passed.
 ```
 
 ## Notes
