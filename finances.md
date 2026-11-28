@@ -54,7 +54,9 @@ more cash than a club holds fails its cash validator**.
 
 Bootstrap puts opening cash at **15% of `revenue_base` plus projected prize**,
 and every club's wage bill at **or under 55% of revenue**. No club opens in
-breach ([DR-20261128-26](dr-20261128-26)). Until the ledger owns
+breach ([DR-20261128-26](dr-20261128-26)). It runs in the save's first write,
+beside the contracts, so a new save is funded before its first fixture; the
+shipped seed itself is never rewritten. Until the ledger owns
 `revenue_base`, the anchor is the club's own stadium arithmetic —
 `capacity × home fixtures × tier ticket price × tier multiplier`, from
 `data/market_rules.json` ([DR-20261128-32](dr-20261128-32)).
@@ -115,3 +117,8 @@ solidarity shares; the league podium names the season's prize money.
 - Code: `club_finance`/`club_ledger` in the save, the revenue and amortisation
   stubs under `scripts/sim/market/`, the currency formatter in `scripts/data/`.
 - Rules landed by #439; code by #442 (L3), #449 (L10) and their siblings.
+- Shipped in L3 (#442): the opening envelope, gate and month stubs, the prize
+  and TV curve at rollover, amortisation, the GBP/EUR/USD display and the club
+  page's FINANCES block. Until #449, FFP headroom is the single-season measure
+  `revenue − wages − amortisation`; the rolling three-year rules and sanctions
+  replace it there, not before.
