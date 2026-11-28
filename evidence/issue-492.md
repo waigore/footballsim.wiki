@@ -1,7 +1,7 @@
 # Evidence — issue #492
 
 - Issue: https://github.com/waigore/footballsim/issues/492
-- PR: (pending)
+- PR: [#503](https://github.com/waigore/footballsim/pull/503) — merged into `main` as `292639a`
 - Platform(s) exercised: macOS arm64 — Godot 4.7.2 headless suites, plus one
   windowed 1600×900 run for the poses below.
 
