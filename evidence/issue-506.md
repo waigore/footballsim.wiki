@@ -48,11 +48,22 @@ The shield field is the rebuilt champion and cup winner:
 
 ![FA Cup page in season two](images/issue-506-fa-cup.png)
 
+The supercup page now draws the `FIELD` line from the stored sources, so the
+pairing names why each club is there (`PL 1ST`, `FAC WINNER`, and the double or
+missing-cup fallbacks):
+
+![Community Shield field line on a rolled-over season](images/issue-506-field.png)
+
+![The same field line on a phone](images/issue-506-field-phone.png)
+
 ## Notes
 
 - Code: `LeagueCupPools.rebuild` rewrites domestic `competition_member` rows after
   `LeagueEuropeEntries.regenerate` and before `LeagueCupState.start`. Sources live
   in `save_meta.cup_pools`.
+- `LeagueCupPools.field_line` reads those sources back as the supercup page's
+  `FIELD` line; `LeagueCupView.cup` carries it and `LeagueCupSheet` paints it. A
+  main cup draws none.
 - Season-one priors stay frozen: rebuild runs only on rollover when that country's
   top table is archived.
 - Wiki and [DR-20261128-36](../dr-20261128-36) already carried the season-two rules.
