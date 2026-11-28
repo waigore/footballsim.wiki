@@ -21,7 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #407 Full club names on every table | in progress | [evidence/issue-407](evidence/issue-407) |
+| #407 Full club names on every table | ready for review (merged #419) | [evidence/issue-407](evidence/issue-407) |
 | #406 RESULTS roundup filters by league and Teams of Interest | ready for review | [evidence/issue-406](evidence/issue-406) |
 | #405 RESULTS cards center their score between the home and away columns | ready for review (merged #409) | [evidence/issue-405](evidence/issue-405) |
 | DR-20261128-12 The table reads a club's form, not just its totals | design record | [evidence/form-table-20261128](evidence/form-table-20261128) |

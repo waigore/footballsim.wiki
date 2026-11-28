@@ -1,7 +1,7 @@
 # Evidence — issue #407
 
 - Issue: https://github.com/waigore/footballsim/issues/407
-- PR: (linked when opened)
+- PR: [#419](https://github.com/waigore/footballsim/pull/419) (squash-merged as b2e9b44)
 - Platform(s) exercised: macOS desktop at 1600 × 900, and the handset design space at 914 × 411
 - Capture: `tools/club_name_shots.gd` (generated season, seed 4070, eight matchdays played)
 
