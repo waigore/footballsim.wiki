@@ -19,6 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #544 CI tier 2: gate failed on main | in progress (PR #572) | [evidence/issue-544](evidence/issue-544) |
 | #512 UI architecture: Controls, reactive bus, Theme, CI | base landed (DR-20261128-37; #518, #528, #530, #536, #537); Controls sweep open | [evidence/issue-512](evidence/issue-512) |
 | #522 Sim package subdivision and one-way dependency CI | code complete (DR-20261128-39); PR #546 open on tier-1 job timeout | [evidence/issue-522](evidence/issue-522) |
 | #506 Domestic cups after NEW SEASON: entry pools and supercup pairings | ready for review (merged #520) | [evidence/issue-506](evidence/issue-506) |
