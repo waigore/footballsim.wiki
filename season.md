@@ -176,7 +176,7 @@ figures; there is no separate home or away points total.
 
 The seed ships three countries as **chains**: England from the Premier League
 down to the National League, Germany as the Bundesliga pair and Italy as the
-Serie A pair. Spain is one league.
+Serie A pair ([DR-20261128-18](dr-20261128-18)). Spain is one league.
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -217,7 +217,8 @@ Serie B's bottom is Italian, not German: its 18th–20th read `RELEGATED` with
 nowhere to go (Serie C is out of scope), and its 16th plays its 17th over two
 legs for one more `RELEGATED` label. The play-out's better-placed club hosts
 the second leg and survives a level aggregate on its league place — no extra
-time, no penalties.
+time, no penalties. The pair, its bands and its whole end of season are
+[DR-20261128-18](dr-20261128-18).
 
 ### The play-offs
 
