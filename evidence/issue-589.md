@@ -1,7 +1,7 @@
 # Evidence — issue #589
 
 - Issue: https://github.com/waigore/footballsim/issues/589
-- PRs: #627
+- PRs: #627 (merged)
 - Platform(s) exercised: Linux headless (Godot 4.7.2, gd-tools, `market_sim` CLI)
 
 ## Expected
