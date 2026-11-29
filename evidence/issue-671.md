@@ -103,7 +103,7 @@ ever comparing the saved XI.
   with `StrongestXI.pick` and `PreMatchModel`, with a drift control that must
   fail. The Tier A drift test remains.
 
-Revision PR: https://github.com/waigore/footballsim/pull/699
+Revision PR: https://github.com/waigore/footballsim/pull/699 (merged 2026-11-29)
 
 ```text
 $ python3 tools/check_lineup_constraints.py --check --print-summary
