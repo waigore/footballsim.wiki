@@ -20,6 +20,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #566 Extra-time bench budget and named bench size by competition | in progress | [evidence/issue-566](evidence/issue-566) |
+| #539 Squad list when young players age out of free slots | in progress | [evidence/issue-539](evidence/issue-539) |
 | #561 A UCL Q1 first leg is captioned MATCHDAY 1 | in progress | [evidence/issue-561](evidence/issue-561) |
 | #558 The full-time card hides goals without naming their club | in progress | [evidence/issue-558](evidence/issue-558) |
 | #559 The league table heading scrolls away from its rows | in progress | [evidence/issue-559](evidence/issue-559) |

@@ -94,9 +94,9 @@ Money moves **only** on `signed`. A failed clearance leaves every balance
 unchanged. A refused registration still signs the deal and moves the fee, but
 the player reads `ineligible` and the XI never picks him.
 
-`signing` is not `playing`: a signed player may still be `pending` or
-`ineligible` on a competition list, and the XI never picks him then
-([Registration and associations](registration)).
+`signing` is not `playing`: a signed player may still be `pending`,
+`ineligible` or `unlisted` on a competition list, and the XI never picks him
+then ([Registration and associations](registration)).
 
 ## Free agents
 

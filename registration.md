@@ -55,12 +55,30 @@ the three UEFA competitions now, and each cup when its tie state exists.
 |-----------|------|
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
-| U21 exemption | a player under 21 consumes no slot |
+| U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
 | Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0, England a GBE-style points check |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
 - **Homegrown:** a seeded player counts as club-trained at his seed club; no
   career history is invented to manufacture a quota.
+- **The exemption freezes at submission.** The under-21 slot count is read when
+  a list is submitted — at season boot, at each rollover, and whenever a club
+  submits in a window — and frozen until the next submission. A player who turns
+  21 mid-season keeps his free slot until the window closes; at that submission
+  he takes a slot. Re-counting on a birthday would strip a free slot mid-season,
+  which is why the count is frozen instead
+  ([DR-20261129-02](dr-20261129-02)).
+- **`provisional` is the over-quota list state.** A list is `provisional` when
+  its frozen slot count is over the ceiling — the season-one auto-registration,
+  intake past the ceiling, or exemptions that lapsed together. It blocks new
+  registrations with `list_full` only: existing registrations, selection and play
+  keep working, and it lasts across seasons until a legal submission.
+- **Repair is leaving a player off the list.** At a window a club may leave a
+  registered player off its list. He becomes `unlisted`: still employed, still
+  under contract, still in the squad, but unselectable through the same filter as
+  `ineligible`. That frees a slot and can bring the list back under the ceiling.
+  Releasing him at season end remains the other repair. No contract, money or
+  consent changes.
 - **Season one is provisional.** Every contracted player is auto-registered, and
   a club whose squad breaks a quota is marked `provisional`. `provisional` does
   not block play — the alternative was a save where most clubs were illegal on
@@ -85,7 +103,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 - A **permit failure never voids a deal.** It signs the player and leaves him
   unselectable, which is the honest reading: he is employed and cannot play.
 - Selection filters on registration state. The strongest XI and the match engine
-  ignore `pending` and `ineligible` players.
+  ignore `pending`, `ineligible` and `unlisted` players.
 - Registration rows are written by the deal engine with `kind` (permanent or
   loan) and no caps, so loans, clauses and later levels extend the row without
   rewriting the engine.
@@ -100,8 +118,13 @@ already give per-competition appearances.
 
 ## What the player reads
 
-A club's **SQUAD** block shows slots used, homegrown count, each player's
-registration state and any permit flag; the deal inspector's validation
+A club's **SQUAD LIST** block shows the list state (`REGISTERED` or
+`PROVISIONAL`), slots used out of 25, the homegrown count, each player's
+registration state, and any permit flag. When the next submission would take the
+list over the ceiling it adds a projection line, for example
+`NEXT LIST 1/9/2026 · 26 / 25 · 2 EXEMPT TURN 21`. A player left off the list
+reads `UNLISTED` on that block and on his own page. A player on a provisional
+club's page offers the `UNLIST` repair door. The deal inspector's validation
 checklist names the list or permit reason a move was refused.
 
 A club that is in Europe also shows a **UEFA list** block under its squad: one
@@ -116,12 +139,14 @@ list refused reads `INELIGIBLE` there and is passed over by the eleven.
 
 The **UEFA list engine** (L9's first slice) registers every continental entrant
 at the boot: a real club's whole squad, a stub entrant's playable eleven. The
-list states are `registered`, `provisional` (the squad breaks the slot cap on day
-one, and still plays), and `ineligible` (a signing the list refused). A signing
-past a full list is refused with `list_full`; a god **force** signs him anyway
-and leaves him `ineligible`, so the deal completes but the eleven cannot pick
-him. Under-21 players take no slot. A refused domestic registration also refuses
-the club's UEFA rows, so the two lists cannot disagree about the same signing.
+list states are `registered`, `provisional` (the squad breaks the slot cap, and
+still plays), `ineligible` (a signing the list refused) and `unlisted` (a player
+left off the list to repair the quota). A signing past a full list is refused
+with `list_full`; a god **force** signs him anyway and leaves him `ineligible`,
+so the deal completes but the eleven cannot pick him. Under-21 players take no
+slot until the submission after their 21st birthday. A refused domestic
+registration also refuses the club's UEFA rows, so the two lists cannot disagree
+about the same signing.
 
 ## For agents
 
@@ -132,6 +157,15 @@ the club's UEFA rows, so the two lists cannot disagree about the same signing.
   in `LeagueSeasonBoot`, is consulted by `MarketDealRules.list_check` and writes
   through `MarketDeals._write_registration`. The club page block is
   `WikiTeam.uefa_lists`.
+- Quotas (#539): `MarketLists` (`scripts/sim/market/market_lists.gd`) owns
+  `submit`/`submit_all` (the freeze), `repair` (the unlist shed) and
+  `projection`; `MarketRegistration` owns the `unlisted` state, the provisional
+  `state_of` and the selection filter. `SeasonRollover` and `LeagueSeasonBoot`
+  run `submit_all`; `YouthIntake` signs past the ceiling. The club block is
+  `WikiTeam.squad_list_block`; the repair door is `WikiPlayer.repair_block` and
+  `WikiScreenInput._unlist`. Isolated run:
+  `godot --headless --path . --script res://tools/market_sim.gd -- register --competition PL --inject list_full`
+  ([DR-20261129-02](dr-20261129-02)).
 - Windows (L4): `MarketWindows` (`scripts/data/market_windows.gd`) reads
   `data/market_windows.json`; `MarketTick.walk` ticks every calendar date.
   Isolated run:
@@ -143,4 +177,5 @@ the club's UEFA rows, so the two lists cannot disagree about the same signing.
   `WikiRegistration`/`WikiTeam`. Isolated run:
   `godot --headless --path . --script res://tools/market_sim.gd -- register --competition PL --inject homegrown_min`
   ([DR-20261128-42](dr-20261128-42)).
-- Rules landed by #439; code by #443 (L4), #447 (L8), #448 (L9) and #454 (L17).
+- Rules landed by #439; code by #443 (L4), #447 (L8), #448 (L9), #454 (L17) and
+  #539 (quotas).

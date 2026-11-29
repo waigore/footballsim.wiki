@@ -18,15 +18,20 @@ At each rollover, every club generates 2–8 youth, weighted by reputation:
 | Overall | drawn from a tier distribution |
 | Contract | a three-year youth contract |
 | `homegrown_club_id` | the generating club |
-| Registration | U21-exempt, so no slot is consumed |
+| Registration | U21-exempt at signing, so no slot is consumed until the submission after the 21st birthday |
 
 - Names come from `data/youth_names.json` by nationality, picked
   deterministically — a fixed seed produces the same names.
 - A generated player enters the contract, registration and market systems like
   any other player: he can be picked, valued, loaned and sold.
 - About **860 new players per season** across the shipped world.
-- After intake no club exceeds its list; a club already at the ceiling signs its
-  intake and marks the list `provisional` rather than dropping a boy.
+- **Intake never drops a boy.** A club at or past its ceiling still signs every
+  boy it generates. The list reads `provisional` rather than illegal, new
+  signings are refused with `list_full` until it is repaired, and selection and
+  play carry on. From season four the exemptions lapse in bulk, so a club opens
+  some seasons `provisional`; it repairs by leaving a player off its list, who
+  then reads `unlisted` ([Registration and associations](registration) §Squad
+  lists, [DR-20261129-02](dr-20261129-02)).
 
 ## Retirement
 

@@ -24,7 +24,7 @@ a club being selected first ([DR-20261128-28](dr-20261128-28)).
 | Transfer hub | The save's market at a glance: a **window band per association** (open with its closing date, or closed with its opening date), the day's news and rumours, the free-agent list with each player's last club, and the top movers by fee. A closed window reads as a disabled panel with its reason and its opening date — never a silent no-op |
 | Deal inspector | One deal end to end: the two clubs and the player, the terms (fee, wage, bonuses, clauses, sell-on, agent fee, solidarity), a timeline of its states, the validator checklist with the reason code of any refusal, and the god doors `FORCE` / `BLOCK` / `REWRITE`. A clearance-pending deal reads its state and date |
 | Club finances | Cash, wage bill, FFP headroom and the ledger tail for one club, each figure in the player's currency setting |
-| Club squad | Slots used and the ceiling, homegrown and association-trained counts, and each player's registration state (`registered`, `pending`, `ineligible`) with a permit flag where there is one |
+| Club squad | The list state (`REGISTERED` or `PROVISIONAL`), slots used and the ceiling, homegrown and association-trained counts, and each player's registration state (`registered`, `pending`, `ineligible`, `unlisted`) with a permit flag where there is one. When the next submission would go over, a projection line names the date and how many exemptions lapse (`NEXT LIST 1/9/2026 · 26 / 25 · 2 EXEMPT TURN 21`). On a provisional club's player page the `UNLIST` door leaves him off the list to repair the quota |
 | Player contract | Wage, expiry, status, release clause, option years and value, plus the deal that last moved him |
 | Player history | Career and transfer history: each spell with its club, dates and fee; a mid-season mover shows both clubs' season lines |
 | News sheet | A capped feed of rumours and done deals, each item a door to the inspector, the player and his club |
@@ -55,6 +55,7 @@ a club being selected first ([DR-20261128-28](dr-20261128-28)).
 | Busy | Continue raises a `RESOLVING THE MARKET` progress band, chunked by association |
 | Refused | the inspector names the reason code (`list_full`, `homegrown_min`, `permit`, `ffp`, `window_closed`, `clearance`) |
 | Ineligible | the player reads signed-but-unselectable, with the reason |
+| Provisional | the club's list is over its ceiling; new signings are refused `list_full`, and leaving a player off the list reads him `UNLISTED` |
 
 ## Platform notes
 

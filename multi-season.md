@@ -43,9 +43,12 @@ therefore never skip a window ([Registration and associations](registration)).
 7. refill the domestic cup pools from the finished season's tables and cup finals
    ([Domestic cups](domestic-cups) §Season two and later) and regenerate the UEFA
    entry pools from the frozen access list (its pot bands stay put);
-8. write the windows, prize money and opening balances;
-9. bump `season_label` and `season_index`, set the clock to the first fixture,
-   and set status `in_progress`.
+8. submit every club list, freezing the under-21 slot count for the new season;
+   a club whose exemptions have lapsed reads `provisional`
+   ([Registration and associations](registration) §Squad lists);
+9. write the windows, prize money and opening balances;
+10. bump `season_label` and `season_index`, set the clock to the first fixture,
+    and set status `in_progress`.
 
 ## Ageing, retirement and no development
 
