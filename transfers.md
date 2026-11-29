@@ -163,6 +163,29 @@ war never survives into the next season even if its window never reached an eve.
 - A settled war stays readable in the hub for **7 days**
   ([UX — Transfer hub](transfer-hub)).
 
+### War news
+
+Every war event writes one feed row, and the row carries `war_id`, so it opens
+that war's sheet rather than a dead end.
+
+| Event | Kind |
+|-------|------|
+| a bid opens interest | `interest_open` |
+| a rival joins, or a bidder raises | `bid_raised` |
+| a bidder walks away | `bid_withdrawn` |
+| the seller picks a winner | `war_resolved` |
+| the war dies with no active bid | `war_collapsed` |
+| god vetoes the player for the window | `war_blocked` |
+| god forces a winner | `forced` (the ordinary forced-signing voice) |
+
+- **One headline per event.** A war row is keyed `war_id|kind|bidder_id`; while
+  a deal carries `war_id`, the plain `rumour` and `signed` rows are suppressed,
+  so a resolved war reads once instead of as a war line and a deal line.
+- **The Continue digest** lists the day's headlines plus one row per still-open
+  war (kind `war_live`, never stored), newest activity first, so interest opened
+  days ago stays visible until it settles. Rows stay inside the 500-row season
+  cap and the usual prune.
+
 ## Free agents
 
 A player whose contract has ended is a free agent the day after his `end_date`.

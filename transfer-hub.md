@@ -109,17 +109,20 @@ inspector.
 - Nothing here is hover-dependent, so the desktop and phone readings are the
   same page with a larger row pitch on touch.
 
-## The war addition — LIVE INTEREST (not yet shipped)
+## The war band — LIVE INTEREST
 
 Bidding wars make the hub's core surface **live interest**: a meaningful bid
 opens a war, rivals join and raise until window eve, and the seller picks. The
-shipped hub above is the page the war lands on; when it does, the hub gains:
+`LIVE INTEREST` band sits between `WINDOWS` and `NEWS`: one row per live war —
+the player, the bidding clubs, the standing high bid and `CLOSES <date>`, sorted
+by fee — and every row opens the **war sheet**. Wars that closed inside the last
+7 days sit under the open ones as `war_closed` rows reading their outcome.
 
-| Addition | Where | What it shows |
-|----------|-------|---------------|
-| `LIVE INTEREST` band | between `WINDOWS` and `NEWS` | one row per live war: the player, the bidding clubs, the standing high bid and `CLOSES <date>`, sorted by fee; a row opens the **war sheet** |
-| war sheet door | the deal inspector | once a war settles, the winner's deal carries a `WAR` link back to its war sheet |
-| `IN DEMAND` / war rows | club and player pages | a club's wars, and a player's live interest, from the same war records |
+The **NEWS** band is the same feed as the market-news sheet: each row is one
+event, a war row opens its war sheet (`war:<id>`) and a plain deal row opens the
+inspector (`deal:<id>`), so no headline is a dead end. The same war rows appear
+on the Continue roundup digest, where a still-open war reads `STILL IN DEMAND`
+so interest opened days earlier stays visible.
 
 The **war sheet** is the inspector's sibling, with the same skeleton:
 
@@ -135,4 +138,5 @@ The **war sheet** is the inspector's sibling, with the same skeleton:
 
 A resolved war stays readable in the hub for **7 days** after it closes, then
 leaves the band. The lifecycle, both weight matrices and the tunables are pinned
-in [DR-20261129-05](dr-20261129-05); the schema and AI land in #615–#619.
+in [DR-20261129-05](dr-20261129-05); the schema, AI and the news kinds shipped
+with the war ([Transfers](transfers)).

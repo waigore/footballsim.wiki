@@ -82,8 +82,9 @@ bilateral seal is unchanged — that is the volume the market keeps.
 - **Resolve is one tick**, inside the same Continue budget, and the winner commits
   through `MarketDealCommit` like any other signing; the losers leave no `deal`
   rows behind.
-- The war news kinds (`war_open`, `war_join`, `war_raise`, `war_settle`,
-  `war_block`) land in #617, the hub band in #618 and `market_sim war` in #619.
+- The war news kinds are `interest_open`, `bid_raised`, `bid_withdrawn`,
+  `war_resolved`, `war_collapsed` and `war_blocked`, and a forced winner reuses
+  `forced`; each row opens its war sheet ([Transfers](transfers)).
 
 ## Determinism and the clock
 
