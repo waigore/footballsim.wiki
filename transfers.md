@@ -23,9 +23,9 @@ The player is **god-like over a league, and manages no club**.
   god's hand on it. Agency is the ability to intervene, not the duty to run a
   squad.
 
-Cup-tied is **deferred**. Cups and Europe are playable, so registration is per
-competition from the start and a player may be registered for several; a later
-rule flip adds cup-tied without a schema change (§Cup-tied).
+Cup-tied is **live**. Registration stays per competition, and cup-tied is a
+selection filter over those rows, not a new registration state
+([Registration and associations](registration), [DR-20261129-09](dr-20261129-09)).
 
 ## The three records
 
@@ -301,10 +301,11 @@ While a war is open, god holds two:
 
 - Registration is **per competition** from the first season: domestic leagues,
   UCL, UEL and UECL now, and each cup when its tie state exists.
-- Cup-tied is **deferred**: a player who appeared for another club in a
-  competition stays selectable. Per-competition appearances already exist
-  (`fixture.competition_id` with `match_event`), so the rule is a later flip
-  with no schema change.
+- Cup-tied is **live**: appearances are recorded from pitch entry
+  (`fixture.competition_id` with `match_event`), and the strongest XI and engine
+  skip a barred player. The deal inspector names `cup_tied` as information, never
+  a refusal; force never clears it. The rules are on
+  [Registration and associations](registration) §Cup-tied.
 - Squad-list parameters, homegrown, association-trained and permits are on
   [Registration and associations](registration).
 

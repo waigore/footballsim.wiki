@@ -110,11 +110,36 @@ the three UEFA competitions now, and each cup when its tie state exists.
 
 ## Cup-tied
 
-**Deferred.** Cups and Europe are playable, so registration is per competition
-from the start, and a player may hold a row for each. Cup-tied — a player who
-appeared for another club in a competition being unselectable in it — is a later
-rule flip with **no schema change**: `match_event` and `fixture.competition_id`
-already give per-competition appearances.
+Cup-tied is live. It is a **selection filter**, not a registration state: the
+rows stay as the deal engine writes them, and the strongest XI and the match
+engine skip a barred player the way they skip `ineligible` and `unlisted`.
+
+- **What counts.** Pitch entry in a played cup or UEFA fixture — starter or used
+  substitute, AUTO or WATCH. An unused substitute and a friendly never count.
+  League fixtures never cup-tie, and one domestic cup never bars another; a
+  single-match supercup never cup-ties.
+- **Domestic cups.** Up to two clubs in the same competition in a season; a third
+  club is barred. Only one club may appear in any given round, so a former club's
+  same-round appearance bars the new club in that round.
+- **EFL Cup.** The two-club cap and one further bar: a player who appeared for a
+  different club in the **semi-final stage** cannot appear for the new club in a
+  remaining semi-final leg. He may still play the final while inside the cap.
+- **UEFA.** Champions League, Europa League and Conference League share **one**
+  pool. A player fielded for one club is barred from another in that pool, unless
+  he was fielded only in qualifying or play-offs — then he is free from the
+  league phase — or he was added on a post-league-phase List A. An unused UEFA
+  substitute does not count.
+- **Loans.** Appearances follow the club he played for. A loan that uses his first
+  domestic-cup club leaves one domestic-cup club free; the UEFA pool rules apply
+  on loan and on return.
+- **Season.** The current season of that competition (or the UEFA pool) only. A
+  new season clears the tie; it does not carry like a ban.
+- **Where the player reads it.** Pre-match `OUT` names him
+  `CUP-TIED · <competition>` (or `CUP-TIED · UEFA`); the deal inspector carries
+  the informational reason `cup_tied` when a move would leave him unselectable
+  and never refuses the deal. God force never clears the tie.
+
+[DR-20261129-09](dr-20261129-09).
 
 ## What the player reads
 

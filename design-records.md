@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261129-09](dr-20261129-09) | Cup-tied: two clubs in domestic cups, one club across UEFA | accepted | transfer-market |
 | [DR-20261129-08](dr-20261129-08) | Every crown pays one named prize line | accepted | transfer-market |
 | [DR-20261129-07](dr-20261129-07) | A club in the red is in arrears, and registration waits for the black | accepted | transfer-market |
 | [DR-20261129-06](dr-20261129-06) | The printed wage budget is a hard signing ceiling | accepted | transfer-market |

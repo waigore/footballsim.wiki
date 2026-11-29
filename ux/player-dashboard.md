@@ -12,7 +12,7 @@
 | Region | Contents |
 |--------|----------|
 | Header | Club abbreviation, player name, `CLUB · POSITION · #NUMBER · AGE · NATIONALITY` |
-| Summary | Overall, position, role, height, starting XI or bench; while the season has him out, one more cell reads `STATUS` — `INJ` or `BAN`, then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)) or `BACK AFTER SEASON` |
+| Summary | Overall, position, role, height, starting XI or bench; while the season has him out, one more cell reads `STATUS` — `INJ`, `BAN` or `CUP` (a `CUP-TIED · <competition>` reading), then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)) or `BACK AFTER SEASON` |
 | Attributes | One shared `SIMPLIFIED` / `FULL` preference ([DR-20261128-20](dr-20261128-20)). **Simplified** (the default): six bars (Pace…Physical) or five keeper bars (Diving…Speed). **Full**: the whole sub-stat sheet as a compact multi-column grid — `ATTACKING`, `SKILL`, `MOVEMENT`, `POWER`, `MENTALITY`, `DEFENDING` (three columns on a desktop body, two on a phone), then a `CARD` block naming the source (`SOFIFA` or `SYNTHESIZED`) with potential, weak foot, skill moves and international reputation. The `SIMPLIFIED` / `FULL` door sits under the section head |
 | Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
