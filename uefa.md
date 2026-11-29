@@ -215,6 +215,21 @@ competition order, in chunks — a midweek round is settled the same way a domes
 matchday is, so a full UEFA night does not freeze the screen. The calendar page
 filters `ALL` / `UCL` / `UEL` / `UECL` and captions a European day `UEFA NIGHT`.
 
+## Prize money
+
+Europe is where the money is. Three payments, all one `prize` ledger line each:
+
+| Payment | Line tag | When |
+|---------|----------|------|
+| League-phase place | `UCL:place:7` | the phase completes, on the same place curve the leagues use |
+| Win bonus | `UCL:win:<fixture>` | the day a league-phase win is recorded; a draw pays nothing |
+| Knockout round | `UCL:R16` | the day the round settles, the round's pot split between the clubs that played it |
+
+The place pool, the win bonus and each round's pot live in
+`data/market_rules.json` §`prize` under `uefa` ([Finances](finances),
+[DR-20261129-08](dr-20261129-08)). A win cannot pay twice, so replaying a
+fixture or reopening a save leaves the ledger alone.
+
 ## Cards and availability
 
 A watched European tie settles its cards on its own tournament. A straight red or

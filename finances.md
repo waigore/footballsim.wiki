@@ -87,7 +87,29 @@ posted; the first tick with `cash >= 0` clears it.
 |--------|------|
 | Gate | capacity × attendance factor (0.92 base, ±0.06 by form) × tier ticket price |
 | Commercial | a monthly sum |
-| Prize and TV | at season end, on a per-competition place curve |
+| Prize | one line per crown, on the shape that competition pays by (below) |
+
+## Prize by competition
+
+Every competition that crowns a winner pays prize money, and each payment is
+**one `kind=prize` ledger line** whose counterparty names the competition and the
+place or round it paid for: `PL:1` for a league place, `FAC:R4` for a cup round,
+`FAC:champion` for the cup itself, `UCL:place:7`, `UCL:win:<fixture>`,
+`UCL:R16`. There is no separate competition TV line; the pool is the whole
+payment ([DR-20261129-08](dr-20261129-08); predicates `C-PRIZE-01` and
+`C-PRIZE-02`).
+
+| Shape | Pays | When |
+|-------|------|------|
+| Domestic league | place curve `pool × (0.5 + 0.5 × (clubs − place + 1) / clubs)` | season end, at the rollover |
+| Domestic cup and supercup | a round pot split between the clubs that played the round, plus the champion share | the day the round settles |
+| UEFA | league-phase place curve, a per-win bonus after each league-phase win, a pot per knockout round | phase end, per result, and each round's settle |
+
+Pools, the cup round weight and the UEFA place pool, win bonus and knockout pots
+all live in `data/market_rules.json` §`prize` as balance knobs. `LL2` has its own
+named pool instead of the default. A crown pays once: the settle hooks are
+idempotent on club, counterparty and season, so replaying a round or reopening a
+save never books a second line.
 
 Bootstrap puts opening cash at **15% of `revenue_base` plus projected prize**,
 and every club's wage bill at **or under 55% of revenue**. No club opens in
@@ -162,7 +184,10 @@ The club's **FINANCES** block shows cash, wage bill, FFP headroom, reputation an
 the ledger tail, with a GBP / EUR / USD switch beneath it, plus **IN ARREARS**
 and the shortfall while the flag is set; the deal inspector
 itemises the fee, agent fee, signing bonus, sell-on and solidarity shares; the
-league podium names the season's prize money.
+league podium names the prize each crown actually paid — the league champion's
+place money beside its points, a cup's champion share on its honours line, a
+continental winner's total on its row — and a competition that paid nothing shows
+no money at all.
 
 ## What finances do not do
 
@@ -179,6 +204,12 @@ league podium names the season's prize money.
 - Shipped in L3 (#442): the opening envelope, gate and month stubs, the prize
   and TV curve at rollover, amortisation, the GBP/EUR/USD display and the club
   page's FINANCES block.
+- Shipped in L4 (#597): prize by competition — the league place curve without a
+  TV twin line, cup and supercup round pots plus the champion share paid as each
+  round settles, and UEFA place, per-win bonus and knockout pots. Code:
+  `scripts/sim/market/market_prize.gd` owns every amount from the rules data,
+  `scripts/sim/league/league_prize_settle.gd` owns the shape and the participant
+  list. Isolated run: `tools/market_sim.sh prize`.
 - Shipped in L10 (#449): the rolling three-year measure is the finance sheet's
   headroom and the commit check's value; per-association allowed loss; the
   embargo on incoming registrations; the `season_penalty` deduction applied once

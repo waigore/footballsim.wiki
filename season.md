@@ -465,7 +465,10 @@ a second. It is not an engine snapshot — see [DR-20261125-15](dr-20261125-15).
 
 The podium shows one section per active competition — champion, runner-up, the
 European places and the relegated clubs, all read from that competition's
-`league_rules` row — plus each league's season top scorer. It appears only when
+`league_rules` row — plus each league's season top scorer. Beside the champion's
+points it names the **prize that place actually paid**, and each cup and
+continental honour carries the money its crown paid; a competition that paid
+nothing shows none ([Finances](finances)). It appears only when
 every active competition has no fixture pending. **NEW SEASON** beside `TABLE`
 and `MAIN MENU` runs one ordered rollover and sets the clock to season 2's first
 fixture ([Multi-season](multi-season)).

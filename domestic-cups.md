@@ -213,6 +213,16 @@ competition, and a ban still unserved when the cup runs out of fixtures carries
 into next season ([Suspensions](suspensions), [Injuries](injuries),
 [DR-20261128-34](dr-20261128-34)).
 
+## Prize money
+
+Every round that settles pays: the round's pot is split between the clubs that
+played it, paid the day the round completes, and the winner takes the champion
+share on top when the final settles. Each payment is one `prize` ledger line
+tagged `FAC:R4` or `FAC:champion`. Supercups pay from their own smaller pool.
+Amounts are balance knobs in `data/market_rules.json` §`prize`;
+[Finances](finances) holds the shape table and
+[DR-20261129-08](dr-20261129-08) the reasoning.
+
 ## Out of scope
 
 - Qualifying rounds below the first round proper: the seed's 32 FA Cup qualifiers
@@ -225,6 +235,7 @@ into next season ([Suspensions](suspensions), [Injuries](injuries),
 ## For agents
 
 - Code: `scripts/data/` cup catalog and entrant seed; `scripts/sim/league_cup_*.gd`;
+  `LeaguePrizeSettle.cup_round` pays each round as it settles;
   `LeagueCupPools` for the entry pool a rollover rebuilds; `LeagueSeasonBoot` and
   `LeagueSeason` for the shared clock; the season hub and bracket UI in
   `scripts/ui/`.
