@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/514
 - Parent: #512 (UI architecture: Controls, reactive bus, Theme, CI)
-- Status: sixth slice; hub plan rows on Controls, PR open
-- PRs: https://github.com/waigore/footballsim/pull/684
+- Status: sixth slice; hub plan rows on Controls, merged
+- PRs: https://github.com/waigore/footballsim/pull/684 (merged)
 - Platform(s) exercised: macOS arm64, 1600x900 window; phone pose forced at
   `--ui-scale=2.0` (design space 800x450)
 
