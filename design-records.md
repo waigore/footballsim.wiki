@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261129-03](dr-20261129-03) | Extra-time periods own their own added time | accepted | match-laws |
 | [DR-20261129-02](dr-20261129-02) | The under-21 exemption freezes at each list submission, and an over-quota club sheds to unlisted | accepted | transfer-market |
 | [DR-20261129-01](dr-20261129-01) | Extra time carries each competition's own bench budget | accepted | rules-fidelity |
 | [DR-20261128-42](dr-20261128-42) | The domestic list is per competition, and a permit never voids a deal | accepted | transfer-market |

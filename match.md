@@ -38,12 +38,7 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | Shootout | clock frozen at 7200; one kick every 3 s until decided |
 | Display | `45:00 +mm:ss` / `90:00 +mm:ss` once into added time; `91:00–105:00` and `106:00–120:00` in extra time; `PENALTIES` during a shootout |
 
-**Stoppage (current):** both halves earn their own added time ([Added time](added-time)). The board goes up at 45:00 and `added[0]` is written then; `added[1]` is set in `begin_second_half()` and the tally resets at half time:
-
-- `added[0] = 20 + U(0,50) + min(100, stoppages * 4)` seconds
-- `added[1] = 90 + U(0,90) + min(120, stoppages * 8)` seconds
-- `added[2] = 20 + U(0,40)` seconds, written when extra time starts
-- `added[3] = 15 + U(0,35)` seconds, written when its second period starts
+**Stoppage (current):** every period earns its own added time. The bands and the tally resets live on [Added time](added-time) ([DR-20261129-03](dr-20261129-03)); Match only cites them. The ninety's stoppage tally does not carry into extra time.
 
 `stoppage_events` increments on goals, cards, and several restart kinds (throw-in, corner, free kick, penalty).
 
@@ -61,7 +56,16 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 
 `begin_second_half()` swaps ends (`dir *= -1`), tops stamina (+0.06), other team kicks off. Extra time swaps ends at each period and tops stamina a little (+0.03).
 
-**Extra time:** a level tie that must be won plays two 15-minute periods. When it begins the engine grants the competition's own extra change and/or stoppage ([Substitutions](substitutions)); unused changes and stoppages carry in. A goal in extra time settles it; level after 120 goes to penalties. The match score stays the 120-minute score and the shootout tally is separate (`shootout_score`, `shootout`, `winner`).
+**Extra time:** a level tie that must be won plays two 15-minute periods. When it begins the engine grants the competition's own extra change and/or stoppage ([Substitutions](substitutions)); unused changes and stoppages carry in. A goal in extra time settles it; level after 120 goes to penalties.
+
+## Kicks from the penalty mark
+
+Settled by [DR-20261126-12](dr-20261126-12) — stated here so Simulation rules carry the law, not only the record:
+
+- Best of five, then sudden death; kicks alternate.
+- **Best takers first** (outfielders sorted by shooting and overall).
+- **Outfield players only** until none remain; the **keeper is a last resort**.
+- A kick that finds the net is **not a goal** in player or team stats. `score` stays the 120-minute score; `shootout_score` / `shootout` / `winner` carry the pens.
 
 ## Home advantage
 

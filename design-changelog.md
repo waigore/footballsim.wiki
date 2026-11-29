@@ -1,3 +1,8 @@
+## DR-20261129-03 — Extra-time periods own their own added time
+- **Change:** Added time owns the bands for both extra periods (about 20–60s then 15–50s); the stoppage tally resets when extra time begins and again at the second period, so no period inherits another's count; Match cites that page instead of restating the figures.
+- **Impact:** Wiki: Added time, Match, Design Records, Design Changelog; code: `match_engine_decider.gd`; issue #604.
+- **Record:** [DR-20261129-03](dr-20261129-03)
+
 ## DR-20261129-02 — The under-21 exemption freezes at each list submission, and an over-quota club sheds to unlisted
 - **Change:** The under-21 slot count is read at each list submission (season boot, rollover, window) and frozen until the next, so a boy who turns 21 mid-season keeps his free slot until the window closes; a list over its ceiling reads `provisional`, which blocks new signings with `list_full` only and lasts until a legal submission; a club repairs by leaving a registered player off its list, who reads `unlisted` (employed, unselectable); youth intake never drops a boy; the club page shows the state, ceiling and a projection line.
 - **Impact:** Wiki: Registration and associations, Youth intake, Multi-season, UX — Transfer hub, Design Records, Design Changelog; code: `market_lists.gd`, `market_registration.gd`, `squad_list_eligibility.gd`, `squad_list_bootstrap.gd`, `squad_list.gd`, `market_eligibility.gd`, `market_registration_gate.gd`, `youth_intake.gd`, `season_rollover.gd`, `league_season_boot.gd`, `wiki_team.gd`, `wiki_player.gd`, `wiki_registration.gd`, `wiki_screen_input.gd`; issue #539.
