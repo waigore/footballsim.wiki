@@ -44,7 +44,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #513 UI architecture: reactive bus and screen state extraction | ready for review (merged #530, #584) | [evidence/issue-513](evidence/issue-513) |
 | #512 UI architecture: Controls, reactive bus, Theme, CI | base landed (DR-20261128-37; #518, #528, #530, #536, #537); Controls sweep open | [evidence/issue-512](evidence/issue-512) |
 | #516 arch-lint gates for Controls, reactivity, canvas budget | in progress (merged #536; #582 new-file enforcement); ceiling flip waits on #514 | [evidence/issue-516](evidence/issue-516) |
-| #514 UI architecture: Controls composition and reusable widgets | in progress (merged #600; settings slice open); quit + delete + settings on Controls; 9 surfaces remain | [evidence/issue-514](evidence/issue-514) · [settings slice](evidence/issue-514-settings) |
+| #514 UI architecture: Controls composition and reusable widgets | in progress (merged #600, #610; menu slice PR #629 open); quit + delete + settings + menu on Controls; remaining surfaces open | [evidence/issue-514](evidence/issue-514) · [settings slice](evidence/issue-514-settings) · [menu slice](evidence/issue-514-menu) |
 | #522 Sim package subdivision and one-way dependency CI | code complete (DR-20261128-39); PR #546 open on tier-1 job timeout | [evidence/issue-522](evidence/issue-522) |
 | #506 Domestic cups after NEW SEASON: entry pools and supercup pairings | ready for review (merged #520) | [evidence/issue-506](evidence/issue-506) |
 | #481 UEFA after season one: entrants, pots and squad-list reading | resolved (merged #509, squad list #543) | [evidence/issue-481](evidence/issue-481) |

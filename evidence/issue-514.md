@@ -2,8 +2,9 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/514
 - Parent: #512 (UI architecture: Controls, reactive bus, Theme, CI)
-- Status: first screen converted; issue stays open for the remaining surfaces
-- PRs: https://github.com/waigore/footballsim/pull/600 (merged)
+- Status: confirm + settings + menu converted; issue stays open for the remaining surfaces
+- PRs: https://github.com/waigore/footballsim/pull/600 (merged); settings #610 (merged); menu #629 (open)
+- Menu slice: [issue-514-menu](issue-514-menu)
 - Platform(s) exercised: macOS arm64, 1600x900; phone overlay forced at
   `--ui-scale=2.19` (headless, design space 730x411)
 
