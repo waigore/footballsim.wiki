@@ -58,8 +58,10 @@ therefore never skip a window ([Registration and associations](registration)).
 - **No development:** OVR is static across seasons. A 24-year-old and a
   34-year-old with the same card play the same. Training and player growth stay
   out of scope ([DR-20261128-25](dr-20261128-25)).
-- **A clean treatment room:** a rolled-over season carries no injury or
-  suspension from the one before it; every squad opens fit.
+- **The treatment room opens fit; the book does not fully close:** a rolled-over
+  season clears every injury and resets every yellow tally, but an **unserved
+  ban carries** into that competition's next fixture, including next season
+  ([DR-20261129-12](dr-20261129-12)).
 - **The contract review:** an expiring player stays if he is one of his club's
   eleven highest rated or above his competition's median rating — an option year
   is exercised first (+10% wage) — and the rest become free agents

@@ -355,11 +355,12 @@ Every club carries its absentees through the season, on both outcome paths
   carry a hidden day count and heal on a **month tick** of the season clock. The
   player reads weeks or months; the days stay in the save. Full table:
   [Injuries](injuries).
-- **Suspensions** follow the Premier League 2026-27 disciplinary table — five
-  yellows by gameweek 19, ten by 32, fifteen at any time, plus straight and
-  second yellows — and are served by the club's next fixture **in the
-  competition that booked them**. A league ban does not touch a cup XI, and a
-  cup or European red does not touch the league XI
+- **Suspensions** follow one house table for every domestic league — five
+  yellows by gameweek 19, ten by 32, fifteen by the league's own last matchday
+  (19 and 32 clamp down for a shorter league), plus straight and second yellows —
+  and are served by the club's next fixture **in the competition that booked
+  them** ([DR-20261129-12](dr-20261129-12)). A league ban does not touch a cup
+  XI, and a cup or European red does not touch the league XI
   ([DR-20261128-34](dr-20261128-34)). Full table: [Suspensions](suspensions).
 - **Injuries are body-wide**: a knock in any fixture keeps the player out of
   every competition until his return date. **Bans are not**: cups and Europe book

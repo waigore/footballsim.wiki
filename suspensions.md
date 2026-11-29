@@ -7,19 +7,29 @@ bans.
 | Field | Value |
 |-------|-------|
 | **Domain** | availability / disciplinary |
-| **Status** | live ([DR-20261125-14](dr-20261125-14), competition-scoped by [DR-20261128-34](dr-20261128-34)) |
-| **Code** | `scripts/sim/season_availability.gd`, `scripts/sim/league_settle.gd` |
+| **Status** | live ([DR-20261125-14](dr-20261125-14), competition-scoped by [DR-20261128-34](dr-20261128-34), house table by [DR-20261129-12](dr-20261129-12)) |
+| **Code** | `scripts/sim/league/season_availability.gd`, `scripts/sim/league/league_settle.gd` |
 
-## The table (Premier League 2026-27)
+## The table (every domestic league)
+
+Card counts and ban lengths are one house table for every domestic league in the
+save — the Premier League, the Championship, La Liga, the Bundesliga and every
+other league you can open. What changes per league is the cut-off the cards must
+reach before the league season ends.
 
 | Offence | Cut-off | Ban |
 |---------|---------|-----|
-| 5 yellows | by matchday **19** | **1** match |
-| 10 yellows | by matchday **32** | **2** matches |
-| 15 yellows | any matchday | **3** matches |
+| 5 yellows | by matchday **19** (or the league's last matchday, if shorter) | **1** match |
+| 10 yellows | by matchday **32** (or the league's last matchday, if shorter) | **2** matches |
+| 15 yellows | by the league's **last matchday** | **3** matches |
 | Straight red | any matchday | **1** match |
 | Second yellow in one match | any matchday | **1** match |
 
+- Matchday 19 and matchday 32 are absolute where the league runs that long; when
+  a league is shorter, the cut-off becomes that league's last scheduled
+  matchday. The fifteen-card step is always the league's own last matchday, never
+  a fixed matchday 38, so a 46-game Championship pays a fifteen-card ban on
+  matchday 40 and a 34-game Bundesliga never pretends matchday 38 exists.
 - Yellow cards **accumulate** across the league season; serving a ban does not
   reset the count, so a player on five carries on towards ten.
 - A threshold reached **after** its cut-off spends itself without a ban: five
