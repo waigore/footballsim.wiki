@@ -75,8 +75,11 @@ rollover ([Multi-season](multi-season)):
 ## The path
 
 Each competition runs its own qualifying, and a club that loses its tie **drops**
-into the competition below rather than going out. The three tables below are the
-2026/27 shape.
+into the competition below rather than going out. A club holds at most one
+**live** entry — a non-`drop:` membership — so a club that drops in keeps its
+original entry and adds a `drop:` row below; that invariant is `C-GEOM-02` in
+[Season geometry constraints](season-geometry-constraints). The three tables
+below are the 2026/27 shape.
 
 ### Champions League
 

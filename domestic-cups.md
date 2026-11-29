@@ -55,6 +55,8 @@ rating band, and no licensed squad: the engine synthesises its eleven from that
 band with the save's seed. A stub draws, plays, can be followed and watched, and
 can win a cup. It is not licensed data, and no page claims otherwise. The same
 policy as the continental stubs in [UEFA club competitions](uefa) §Entrants.
+The per-round pool counts and their no-double-entry rule are `C-GEOM-05` in
+[Season geometry constraints](season-geometry-constraints).
 
 Every cup tie is played by the seeded clubs' real squads where the seed carries
 them, and by a synthesised stub eleven where it does not.

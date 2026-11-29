@@ -287,10 +287,14 @@ below sends its automatic promotions plus the play-off winner up, and the tier
 above sends exactly its relegation places down. The counts match by
 construction, so no tier grows or shrinks. The season's own fixtures and table
 rows stay with the competition that was played — only who belongs where moves.
+The five membership and access facts are named and proved in
+[Season geometry constraints](season-geometry-constraints).
 
 The deepest active tier keeps its drop: with no tier below it there is nowhere
 to go, so the National League's bottom four, and La Liga 2's bottom four when
-Spain runs both tiers, simply read `RELEGATED`.
+Spain runs both tiers, simply read `RELEGATED`. That kept membership is
+`C-GEOM-03`, and the equal-size swap is `C-GEOM-04`, in
+[Season geometry constraints](season-geometry-constraints).
 
 The outcome is stamped in the save (`linked_end`), so a reopened season reads the
 same brackets and never shuffles its clubs twice. The next season is the podium's

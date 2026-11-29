@@ -1,0 +1,98 @@
+# Season geometry constraints
+
+The season's membership and access invariants: which clubs belong to which
+league, which enter Europe and which cup pools they fill. This page is the prose
+source of truth. The machine view is `data/season_geometry_constraints.json`, and
+the repo mirrors this page at `data/season_geometry_constraints.md`, so both move
+in the same change. The checker `python
+tools/check_season_geometry_constraints.py --check --print-summary` fails when an
+ID is on one side and not the other, when an ID repeats, when an entry has
+neither tiers nor a deferral, or when a tier is not A, B or C.
+
+The geometry reads club membership and competition entries but does not own
+them: the pyramid swap ([Season](season)), the European entry regeneration
+([UEFA club competitions](uefa)) and the cup pool rebuild ([Domestic cups and
+supercups](domestic-cups)) are the writers, and this domain only proves their
+result.
+
+## The predicates
+
+Tiers name the proof that owns the predicate:
+
+| Tier | Proof | Runs |
+|------|-------|------|
+| A | Runtime oracle, check only | sandbox and tests now; debug builds assert |
+| B | Seeded property fuzz | CI tier 2, never the merge gate |
+| C | Alloy model at `tools/formal/season_geometry/` | CI tier 2, never the merge gate |
+
+| ID | Meaning | Tiers |
+|----|---------|-------|
+| C-GEOM-01 | Every active league competition holds exactly the club count its rules declare. | A, B, C |
+| C-GEOM-02 | A club holds at most one live European entry; a drop-down row is the named exception. | A, C |
+| C-GEOM-03 | A club relegated out of the deepest active tier keeps its membership: no club sits outside a known league tier. | A, B, C |
+| C-GEOM-04 | A promotion and relegation pair swaps equal sizes. | A, C |
+| C-GEOM-05 | Cup pool membership matches the designed seeding rules: per-round counts, no double entry, real clubs. | A, C |
+
+## The silent drift this domain fixes
+
+Club counts, unique membership and access bands are facts spread across the
+pyramid swap, the playoffs, the relegation tie, the European entry list and the
+cup pools. A silent extra club, a double European entry or a cup pool that drops
+a stub looks exactly like a result. The oracle reads the committed tables after
+the settle and the entry regeneration and reports any id the writers break.
+
+Two exceptions are named, not breaches. The **deepest tier** has no tier below
+it, so a relegation there changes no membership and only the zone label reads
+`RELEGATED` (`C-GEOM-03`). The **European drop-down** lets an eliminated club
+keep its original live entry and add a `drop:` row in the competition below, so
+only non-drop rows count (`C-GEOM-02`).
+
+## The defect the cup invariant catches
+
+The pyramid swap rewrites a moved club's `competition_member` and
+`club.competition_id`; it does not carry the club's cup or European rows, which
+the rollover's entry regeneration and cup pool rebuild repopulate afterwards. So
+the cup pool is only consistent at the end of a rollover, which is why the
+dispatch point belongs there and lands with the shared hook in #676
+(`C-GEOM-05`). The suite proves the committed pools match the designed per-round
+counts, that no club enters a cup twice, and that every member is a real club.
+
+## Plant corpus
+
+`data/season_geometry_plants.json` names every known-defect plant once: `name`,
+its expected `C-*` id, the `scope`, `sql`, and, for the tier-C plants, an
+`alloy.broken` stem under `tools/formal/season_geometry/broken/`. A plant flagged
+`miss` is the must-miss control: its SQL touches no checked column, so it must
+never report its id. `--plants` fails when a plant id is absent from the
+registry, a scope is unknown, a mapped broken variant is missing, a variant has
+no plant, or the corpus holds no control.
+
+## Tier C: the Alloy model
+
+`tools/formal/season_geometry/model.als` declares every tier-C ID and checks it
+at a finite scope: a `League` with its declared and actual member sets, a `Cup`
+with entrants and a club-to-round relation, a `Club` with its league and European
+memberships, and a `Link` with its promotes and relegates sets. Each file under
+`broken/` removes one fact and must produce a counterexample; the model must also
+be satisfiable. It runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never
+during gameplay.
+
+## Where the rules live
+
+- The pyramid swap and the tie: [Season](season) and
+  [Multi-season](multi-season).
+- Who enters Europe and where they drop: [UEFA club competitions](uefa).
+- Cup pools and their seeding: [Domestic cups and supercups](domestic-cups).
+
+## For agents
+
+- Registry: `data/season_geometry_constraints.json`; mirror: this page.
+- Checker: `python tools/check_season_geometry_constraints.py --check
+  --print-summary`, `--plants`, `--alloy
+  tools/formal/season_geometry/model.als`, `--oracle
+  scripts/sim/league/geometry_constraints.gd`.
+- Domain id `season-geometry`; family token `GEOM`. Owns the five `C-GEOM-*`;
+  cites the pyramid, European and cup writers. Cross-domain resolution and the
+  settle/rollover dispatch hook land with the ownership map in #676.
+- Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
+  the machine view.
