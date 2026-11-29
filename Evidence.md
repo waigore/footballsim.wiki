@@ -19,6 +19,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #592 Market constraints L5: Tier C Alloy model on CI tier 2 | in progress | [evidence/issue-592](evidence/issue-592) |
+| #591 Market constraints L4: Tier B property fuzz on CI tier 2 | in progress | [evidence/issue-591](evidence/issue-591) |
 | #630 CI tier 2: gate failed on main (SKIP stayed armed at the whistle) | ready for review (merged #633) | [evidence/issue-630](evidence/issue-630) |
 | #597 Club money: prize by competition | ready for review | [evidence/issue-597](evidence/issue-597) |
 | #599 Club money: IN ARREARS when cash is below zero | merged #634 | [evidence/issue-599](evidence/issue-599) |

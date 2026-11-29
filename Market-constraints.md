@@ -98,6 +98,38 @@ the wage, the agent fee, the signing bonus, solidarity and training; the commit
 gate and the oracle read the same function. Before this level a bonus-only
 signing passed the FFP gate and still moved headroom.
 
+## Tier B: the seeded property fuzz
+
+`tools/market_sim/fuzz.gd` drives one seeded corpus of legal propose, agree,
+seal, clearance, force, block, loan-obligation and month-tick steps over a
+scratch save. The corpus stream is independent of the per-date market RNG, so
+the same seed prints the same transcript hash in `every_day` and `fixture_days`
+modes. After every step the run calls the Tier A oracle and records the
+deferred count; a deferred ID is never reported as a breach. A failure prints
+the seed, the step and the minimal replay command, and `--bench` exits `1`
+above 120 s.
+
+`tools/check_market_fuzz.py` proves the gate on CI tier 2: same transcript
+twice, mode parity, `--plant signed_after_commit` (C-MONEY-02) with a stop-at
+replay, and the bench budget. Tier 1 runs `test_market_constraints.gd` only for
+oracle edits; the fuzz never enters the merge gate.
+
+## Tier C: the Alloy model
+
+`tools/formal/market/model.als` declares every tier-C ID and checks it at a
+finite scope: `4 Deal, 3 Club, 3 Player, 4 Season, 6 Row, 8 Slice, 4 Event,
+3 Registration, 2 Rollback, 3 ForceStamp, 8 Int`. Each file under `broken/`
+removes one fact and must produce a counterexample: `signed_after_commit`
+(C-MONEY-02), `one_shot_amort` (C-AMORT-01) and `bonus_uncounted` (C-FFP-02).
+The model must also be satisfiable, so a `sanity` run must find an instance.
+
+`tools/check_alloy.py` runs the proof against a pinned Alloy 6.2.0 jar whose
+SHA-256 the tier-2 workflow verifies, inside a 10-minute job. The drift gate
+`python tools/check_market_constraints.py --check --alloy
+tools/formal/market/model.als` fails when a tier-C ID is missing, when the
+model declares an unknown ID, or when an assert carries no ID. Alloy never
+runs during gameplay or on the PR merge gate.
+
 ## Where the rules live
 
 - Deals and the commit: [Transfers](transfers).
