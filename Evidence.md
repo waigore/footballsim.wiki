@@ -19,6 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #630 CI tier 2: gate failed on main (SKIP stayed armed at the whistle) | ready for review (merged #633) | [evidence/issue-630](evidence/issue-630) |
 | #613 Transfer bidding wars (container) | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #615 Bidding wars L1: war/bid schema and lifecycle | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #616 Bidding wars L2: AI join, raise, withdraw, eve resolve | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
