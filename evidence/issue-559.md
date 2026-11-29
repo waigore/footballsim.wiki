@@ -1,6 +1,6 @@
 # Evidence — issue #559
 
-- Issue: https://github.com/waigore/footballsim_all/issues/559
+- Issue: https://github.com/waigore/footballsim/issues/559
 - PRs: (opening)
 - Platform(s) exercised: macOS arm64 render at the 411x914 dp and 640x360 dp handset design spaces, and the desktop 1600x900 sheet
 
