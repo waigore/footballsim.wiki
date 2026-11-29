@@ -69,7 +69,26 @@ exit 0
   and the wiki page is kept in step by the same change.
 - Design Record [DR-20261129-04](dr-20261129-04).
 
+## Revision — wiki ↔ registry sync restored
+
+A later edit to the wiki (a wage-gate design draft for #598, code not yet
+merged) moved `C-WAGE-01/02` to tier `A` and `C-WAGE-03` to `deferred #593`
+while the registry still defers all three to #598. The three rows are back to
+`deferred #598`; the registry, the repo mirror and the wiki page now agree
+row for row (31 IDs, 24 with tiers, 7 deferred). When #598 or #593 merges, its
+PR must move the registry and the wiki page together.
+
+```text
+$ python3 tools/check_market_constraints.py --check --print-summary
+31 predicates, 24 with tiers, 7 deferred
+exit 0
+
+wiki ids 31   mirror ids 31   registry ids 31
+mismatches: none
+```
+
 ## Status
 
 Merged in #621 on 2026-11-29 (squash, `a6d34dc`). Tier-1 checks green:
 `market-constraints-lint`, `tests` (31 suites, 4m10s), `e2e-smoke`, and every lint.
+Wiki↔registry parity restored on the same day; ready for verification.
