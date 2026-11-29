@@ -1,7 +1,7 @@
 # Evidence — issue #588
 
 - Issue: https://github.com/waigore/footballsim/issues/588
-- PRs: #621 (merged)
+- PRs: #621, #623 (merged)
 - Platform(s) exercised: Linux headless (Godot 4.7.2)
 
 ## Expected
@@ -23,7 +23,15 @@
 
 ## Proof
 
-### The isolated walk
+### The isolated walk (`ledger --amort`)
+
+```text
+$ tools/market_sim.sh ledger --amort --fee 10000001 --years 3
+  slices: 3333333 3333333 3333335 (sum 10000001)
+exit 0
+```
+
+### The standalone walk
 
 ```text
 $ tools/market_sim.sh amort --fee 10000001 --years 3 --json
@@ -62,5 +70,5 @@ conversion and the commit's single first slice.
 
 ## Status
 
-Merged in #621 on 2026-11-29 (squash, `a6d34dc`). Tier-1 checks green:
+Merged in #621 (core) and #623 (`ledger --amort` spelling) on 2026-11-29. Tier-1 checks green:
 `market-constraints-lint`, `tests` (31 suites, 4m10s), `e2e-smoke`, and every lint.
