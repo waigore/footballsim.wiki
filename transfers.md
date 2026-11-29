@@ -139,7 +139,9 @@ keeps about 150 deals a window. The whole contract is
 
 - **Exclusivity is per war, one live war per player.** Open is open-or-join and
   idempotent, so the old "not in another live deal" rule reads as "not in another
-  live war" ([DR-20261129-05](dr-20261129-05)).
+  live war" ([DR-20261129-05](dr-20261129-05)). The gate cuts both ways: a live
+  war refuses a bilateral seal with `live_war`, and a live deal refuses a new
+  war with `live_deal`.
 - **The war closes on the first bidder's window eve**, not the seller's: the war
   stores that `window_id` and `closes_on`, a bid from a shut association is
   refused `window_closed` at join, and every bid re-validates its own window at
@@ -299,7 +301,7 @@ While a war is open, god holds two:
 - Rules landed by #439; code by #440–#454 and #473.
 - Sandbox contract: [DR-20261128-31](dr-20261128-31).
 - Each refusal is a **reason code** the inspector and the player page print:
-  `window_closed`, `not_at_club`, `live_deal`, `terms_incomplete`,
+  `window_closed`, `not_at_club`, `live_deal`, `live_war`, `terms_incomplete`,
   `refused_consent`, `no_cash`, `wage_budget`, `arrears`, `ffp`, `list_refused`,
   `no_clearance`, `god_blocked`. A code is stable; the sentence around it is
   copy.
