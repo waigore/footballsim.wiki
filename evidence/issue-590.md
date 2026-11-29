@@ -52,6 +52,15 @@ tests/test_market_constraints.gd — 13 passed, 0 failed
 `deal`, `player_registration` and `amort_schedule` (count plus rowid sum) around
 a world scan and asserts they are unchanged.
 
+## Follow-ups after this evidence
+
+#651 (L6/L8 wage and arrears) extended the same oracle to 29 tiered
+predicates with 2 deferred, and #647/#656 updated the sandbox verb table and
+the verb's allowlist. On current `main` the suite is 19 tests and
+`test_market_constraints`, `test_every_verb_is_registered_and_has_its_own_file`
+and `test_every_light_verb_is_byte_identical_on_a_repeat` are green; the counts
+quoted above are this level's snapshot.
+
 ## Logs
 
 ```text
