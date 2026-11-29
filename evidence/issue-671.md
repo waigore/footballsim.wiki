@@ -1,7 +1,7 @@
 # Evidence — issue #671
 
 - Issue: https://github.com/waigore/footballsim/issues/671
-- PRs: https://github.com/waigore/footballsim/pull/685 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/685 (merged), https://github.com/waigore/footballsim/pull/688 (merged, Tier B)
 - Platform(s) exercised: macOS arm64 headless (Godot 4.7.2, Java 21 for the Tier C Alloy run). The change is sim-side with no new screen, so desktop and mobile run the same code.
 
 ## Expected
@@ -66,6 +66,18 @@ injured or suspended body, and only when the fit list is short of eleven.
 Impacted tier-1 selection (119 suites) — all pass.
 Patch coverage vs origin/main: 88% (gate 80%).
 ```
+
+### Tier B fuzz (PR #688)
+
+```text
+$ gd-tools test tests/test_lineup_fuzz.gd
+[OK] All 2 test(s) passed.
+```
+
+A seeded corpus of eligibility and availability masks proves the pick never
+fields an ineligible or unavailable player and holds exactly one keeper when one
+is fit; a same-seed run reproduces the same masks. Runs on CI tier 2, never the
+merge gate.
 
 ## Notes
 
