@@ -58,6 +58,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #452 Transfer market L14: news and rumours | ready for review (merged #553) | [evidence/issue-452](evidence/issue-452) |
 | #453 Transfer market L15–L16: god interventions and UX surfaces | ready for review (merged #553) | [evidence/issue-453](evidence/issue-453) |
 | #454 Transfer market L17: encyclopedia, XI and ledger across moves | ready for review (merged #581) | [evidence/issue-454](evidence/issue-454) |
+| #473 Transfer market L18: partial-sim sandbox and market_sim CLI | ready for review (merged #585) | [evidence/issue-473](evidence/issue-473) |
 | #435 Data: UEFA competitions, 2025/26 entrants and stub clubs | ready for review (merged #474) | [evidence/issue-435](evidence/issue-435) |
 | #436 Sim: UEFA full path, draws, league phase and knockouts | ready for review (merged #482) | [evidence/issue-436](evidence/issue-436) |
 | #437 UX: Europe hub, stages, calendar and animated draws | ready for review (#485) | [evidence/issue-437](evidence/issue-437) |
