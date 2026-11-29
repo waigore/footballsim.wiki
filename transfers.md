@@ -37,6 +37,7 @@ records, and only the deal is an event ([DR-20261128-23](dr-20261128-23)):
 | **Contract** | who employs him, for how long, for what wage, on what terms | `player_contract` |
 | **Registration** | which competitions he may be picked in, for which club | registration row per `competition_id` |
 | **Deal** | what happened between two clubs and when | `deal` with a state and a timeline |
+| **War and bid** | who is contesting a player, until when, and at what | `war` and `market_bid` rows; the winner becomes a `deal` ([DR-20261129-05](dr-20261129-05)) |
 
 - **`player.club_id` is the club he is registered to and plays for.** It is what
   the squad, the XI, the scoreline and the encyclopedia read. A loan moves it to
@@ -106,6 +107,53 @@ the player reads `ineligible` and the XI never picks him.
 `signing` is not `playing`: a signed player may still be `pending`,
 `ineligible` or `unlisted` on a competition list, and the XI never picks him
 then ([Registration and associations](registration)).
+
+## Bidding wars
+
+A **meaningful bid** opens a war instead of sealing a deal: `fee ≥ war.min_fee`
+(5m), or a top-6 reputation buyer, or a clause-met bid, or a loan carrying an
+obligation. Anything below that keeps the same-day bilateral seal, which is what
+keeps about 150 deals a window. The whole contract is
+[DR-20261129-05](dr-20261129-05); the properties are
+[C-DEAL-03](Market-constraints).
+
+| War state | Meaning |
+|-----------|---------|
+| `open` | at least one active bid; it closes on the first bidder's window eve |
+| `settled` | the seller picked; the winner's deal is materialised and committed |
+| `collapsed` | every bid withdrew, or no active bid stood on the eve |
+| `blocked` | god vetoed the player for that window |
+| `expired` | the eve passed unresolved; a guard state, never a silent drop |
+
+| Bid state | Meaning |
+|-----------|---------|
+| `active` | standing |
+| `withdrawn` | the bidder walked away; nothing moved |
+| `lost` | a rival won |
+| `won` | picked; the deal is materialised |
+| `blocked` | god's block ended the war under it |
+| `invalid` | a validator refused it at resolve |
+
+- **Exclusivity is per war, one live war per player.** Open is open-or-join and
+  idempotent, so the old "not in another live deal" rule reads as "not in another
+  live war" ([DR-20261129-05](dr-20261129-05)).
+- **The war closes on the first bidder's window eve**, not the seller's: the war
+  stores that `window_id` and `closes_on`, a bid from a shut association is
+  refused `window_closed` at join, and every bid re-validates its own window at
+  resolve. The seller's window is not a gate.
+- **Sole bidder after 3 quiet days** is accepted early — no join and no raise for
+  three days ends the wait.
+- **A clause-met bid settles the next day** unless god blocks it: one day of
+  notice is the window god gets.
+- **Resolve is one tick:** the seller scores the active bids by
+  [the seller matrix](dr-20261129-05), the winner is materialised as a deal and
+  commits through the same pipeline, and the losers read `lost` in the same
+  transaction. Money moves only in that commit.
+- **Caps never degrade.** A club at `max_per_club`, a war at `max_bidders`, or a
+  world at `max_live` waits or loses the player; it never falls back to a
+  same-day seal.
+- A settled war stays readable in the hub for **7 days**
+  ([UX — Transfer hub](transfer-hub)).
 
 ## Free agents
 
@@ -197,6 +245,24 @@ failure still signs but leaves the player `ineligible`. The whole matrix is
 [DR-20261129-04](dr-20261129-04). A closed
 window disables the panel with the reason and the opening date; it is never a
 silent no-op. The matrix is [DR-20261128-28](dr-20261128-28).
+
+### God's verbs on a war
+
+While a war is open, god holds two:
+
+| Verb | Effect | Still refused |
+|------|--------|---------------|
+| **force winner** | picks a bidder and materialises his bid as the deal; the commit runs the normal pipeline | the window, and the list or permit checks — a forced signing may still land `ineligible` |
+| **block window** | kills the war and records a **player-level veto for that window for every buyer**, not just the bidders | nothing is signed under it, and a clause sale cannot slip through the next day |
+
+- **The force floor is intact.** Force never skips the window and never picks the
+  player for a list: a force winner is still refused `window_closed`, and a
+  forced signing with a failing list check signs and reads `ineligible`.
+- A block is a **player-level veto for the window**, not a per-buyer one: that is
+  the difference from the deal-level `block`, whose veto is scoped
+  `(player, buyer, window)`.
+- Both verbs are recorded on the war's timeline, and a resolved war stays
+  readable in the hub for 7 days ([UX — Transfer hub](transfer-hub)).
 
 ## Cup-tied and the lists
 

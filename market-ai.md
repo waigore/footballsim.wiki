@@ -53,6 +53,32 @@ and position:
   goalkeeper**, from free agents, with news. A club is never stranded by a
   market it did not win.
 
+## Wars
+
+A **meaningful bid** opens or joins a war instead of sealing: `fee ≥ war.min_fee`
+(5m), a top-6 reputation buyer, a clause-met bid, or a loan carrying an
+obligation ([DR-20261129-05](dr-20261129-05)). Below the threshold the same-day
+bilateral seal is unchanged — that is the volume the market keeps.
+
+| Step | When | What the AI does |
+|------|------|------------------|
+| **open / join** | a bidding club's market tick | the need and budget matrices decide whether it bids; a meaningful bid opens the war, a second club joins it |
+| **raise** | once per bidder per day | one raise of 4% of the player's value, only while it can still afford the fee and stay inside `wage_budget` |
+| **withdraw** | any day it is outbid past its ceiling | a bidder whose reasoning fee passes 1.15 × value withdraws and reads `withdrawn` |
+| **resolve** | the war's eve | the seller scores every active bid — fee against ask dominant, buyer reputation minor, domestic plus, derby rival minus — and picks a winner |
+| **early accept** | after 3 quiet days with one bidder | the sole bidder is accepted instead of waiting |
+| **caps** | always | at `max_live` (60), `max_per_club` (3) or `max_bidders` (6) a club **waits or loses the player**; it never falls back to a same-day seal |
+
+- **Wage is not a seller term.** It is the player's consent gate, and a loan bid
+  weighs its obligation and its wage split rather than a fee.
+- **The derby term is English-only:** `PreMatchCopy.DERBIES` lists seven pairs, so
+  outside England the term is zero rather than implied.
+- **Resolve is one tick**, inside the same Continue budget, and the winner commits
+  through `MarketDealCommit` like any other signing; the losers leave no `deal`
+  rows behind.
+- The war news kinds (`war_open`, `war_join`, `war_raise`, `war_settle`,
+  `war_block`) land in #617, the hub band in #618 and `market_sim war` in #619.
+
 ## Determinism and the clock
 
 - RNG is keyed `(save seed, "market", date, key)`. `LeagueSeason.rng` is **never

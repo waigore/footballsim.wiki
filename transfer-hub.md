@@ -1,0 +1,135 @@
+# UX — Transfer hub
+
+| Field | Value |
+|-------|-------|
+| **Purpose** | The transfer market beside the season: which windows are open, what the market has done, who is available, and a deal's whole story with god's three verbs on it |
+| **Entry** | the season screen's left panel `TRANSFERS` row (`nav:transfers`); the market is a page family of its own |
+| **Exits** | `BACK` returns one step inside the market, then to the season page it was opened from |
+| **Rules** | [Transfers](transfers), [Finances](finances), [Registration and associations](registration), [Market constraints](Market-constraints) |
+| **Design** | [DR-20261128-23](dr-20261128-23) (records), [DR-20261128-28](dr-20261128-28) (god's verbs), [DR-20261129-05](dr-20261129-05) (bidding wars) |
+
+The hub is a **reading surface**. It never starts a deal, never offers a
+"manage my club" task and never asks the player to negotiate: the AI market
+moves on its own and god intervenes. Code: `scripts/ui/league_transfer_sheet.gd`,
+`league_news_sheet.gd`, `league_deal_sheet.gd`, `league_market_view.gd`,
+`league_market_doors.gd`.
+
+## Regions
+
+The hub header reads `TRANSFERS` with the market day top-right, and `BACK`
+top-left. Four bands follow, in this order, top to bottom:
+
+| Band | Rows | A row is |
+|------|------|----------|
+| `WINDOWS` | one per active association, in calendar order | a plate: the association's window name, and `OPEN · CLOSES <date>` in gold or `CLOSED · OPENS <date>` in dim |
+| `NEWS` | up to **8** headlines, newest first | a headline plate; it opens that deal's inspector |
+| `FREE AGENTS` | up to **8**, best rated first | `name` plus `POS · OVR · last club`, a reading only |
+| `TOP MOVERS` | up to **6** signed deals this season, biggest fee first | `FROM → TO` with `player · fee` on the right; it opens that deal's inspector |
+
+- The `NEWS` caption carries the `OPEN FEED` door on its right, which pushes the
+  **MARKET NEWS** sheet: the same band, up to **100** items, each row opening its
+  deal.
+- When every association window is shut, one dim line under the window band
+  names the earliest opening (`THE WINDOW IS CLOSED · OPENS <date>`); the panel
+  is never silent about a closed market.
+- A closed window does not hide the bands: news, free agents and movers still
+  read, because the market keeps moving outside a window only through the
+  free-agent exception ([Transfers](transfers)).
+
+### The deal inspector
+
+`DEAL` header with the market day. One player's move, in four blocks:
+
+| Block | Contents |
+|-------|----------|
+| **Title + state line** | the player's name; then `state · reason · date`, where a deal with no refusal reads `NO REFUSAL` |
+| `TERMS` | `PLAYER`, `FROM`, `TO`, `FEE`, `WAGE`, `YEARS`, `AGENT`, `BONUS`, `SELL-ON` — each a label with its value right-aligned |
+| `VALIDATION` | the seven validators in engine order, each `OK` in gold or its reason code in red |
+| `TIMELINE` | one line per event: `date  state`, with the reason in dim on the right |
+
+The seven validation rows are the pipeline of
+[Transfers](transfers), in order: `window`, `club`, `terms`, `consent`, `cash`,
+`ffp`, `list`. A free agent's `window` row reads `OK` with the note `free agent`
+because the exception satisfies it. Clearance is not a row: it is a state on the
+deal, and a pending clearance reads in the state line and the timeline.
+
+### God's three verbs
+
+| Door | Pressing it | Disabled when |
+|------|-------------|---------------|
+| `FORCE` (primary) | signs the deal past consent, cash and FFP, logging `ffp_override` | the deal is already `signed`, or the window is shut for a fee-paying move |
+| `BLOCK` | kills the instance and records a veto for this player and buyer this window | the same |
+| `REWRITE` | re-runs the whole pipeline on the deal's own terms | the same |
+
+When the doors are disabled the sheet says why in one line:
+`THE WINDOW IS CLOSED · OPENS <date>`, or `A FREE AGENT MAY STILL SIGN` when the
+free-agent exception is what keeps god's hand in. A refusal after a press is
+written into the state line, so the reason is never a silent no-op.
+
+## Actions (incl. god-actions)
+
+| Control id | Kind | Effect |
+|------------|------|--------|
+| `nav:transfers` (left panel) | door | opens the hub |
+| `transfer:news` | door | pushes **MARKET NEWS** |
+| `deal:<deal_id>` | row door | pushes the inspector for that deal |
+| `god:force:<deal_id>` | god door | `MarketDeals.force` |
+| `god:block:<deal_id>` | god door | `MarketDeals.block` |
+| `god:rewrite:<deal_id>` | god door | `MarketDeals.rewrite` on the deal's terms |
+| `back` | door | one step back in the market's own history |
+
+**The market keeps its own page history.** Hub → feed → inspector → `BACK`
+returns to the feed, then the hub, then the season page that opened it. The nav
+stack stores the mode and the open deal id, so a restored page reopens the same
+inspector.
+
+## States
+
+| State | How it reads |
+|-------|--------------|
+| **default** | the four bands, the feed door, the doors enabled on an actionable deal |
+| **empty** | `The window has not moved yet.` under `NEWS`, and on a feed with no items |
+| **closed window** | every window plate reads `CLOSED · OPENS <date>`, one dim line names the earliest opening, and a fee-paying deal's doors are disabled with the reason |
+| **free agent** | the inspector's `window` row reads `OK · free agent`, and the doors stay live while the window is shut |
+| **deal gone** | `That deal is no longer in the book.` and `BACK` only |
+| **refused press** | the state line carries the verb's outcome `state:reason`; nothing else on the page changes |
+
+## Platform notes
+
+- The hub is a **scrolling sheet**, not a grid: bands are full-width rows inside
+  the standard scroll contract ([UX](ux)), and every row is a whole-width target
+  (≥48 dp on touch, ≤44 dp on desktop pointer).
+- No control is hover-only: `OPEN FEED`, the rows and the three doors are all
+  pressable, and the disabled reason is text on the page rather than a tooltip.
+- Long club, player and association names truncate mid-word at the row's right
+  inset; the right-hand value column never steals the left label's space.
+- Nothing here is hover-dependent, so the desktop and phone readings are the
+  same page with a larger row pitch on touch.
+
+## The war addition — LIVE INTEREST (not yet shipped)
+
+Bidding wars make the hub's core surface **live interest**: a meaningful bid
+opens a war, rivals join and raise until window eve, and the seller picks. The
+shipped hub above is the page the war lands on; when it does, the hub gains:
+
+| Addition | Where | What it shows |
+|----------|-------|---------------|
+| `LIVE INTEREST` band | between `WINDOWS` and `NEWS` | one row per live war: the player, the bidding clubs, the standing high bid and `CLOSES <date>`, sorted by fee; a row opens the **war sheet** |
+| war sheet door | the deal inspector | once a war settles, the winner's deal carries a `WAR` link back to its war sheet |
+| `IN DEMAND` / war rows | club and player pages | a club's wars, and a player's live interest, from the same war records |
+
+The **war sheet** is the inspector's sibling, with the same skeleton:
+
+- **title** — the player and `open · closes <date>`, or the outcome
+  (`settled`, `collapsed`, `blocked`, `expired`);
+- **RANKED BIDS** — the seller's ranking with each bidder, fee, kind (`permanent`,
+  `loan`, `free_agent`), clause flag, wage split for a loan, and the bid state;
+- **TIMELINE** — every bid, raise, withdrawal and the resolution, on the day it
+  happened;
+- **doors** — `FORCE WINNER` and `BLOCK WINDOW`; a block kills the war and vetoes
+  that player for **every** buyer that window, and the reason is written on the
+  page like any other god press.
+
+A resolved war stays readable in the hub for **7 days** after it closes, then
+leaves the band. The lifecycle, both weight matrices and the tunables are pinned
+in [DR-20261129-05](dr-20261129-05); the schema and AI land in #615–#619.
