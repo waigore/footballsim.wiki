@@ -63,6 +63,19 @@ $ gd-tools test tests/test_league_cups.gd tests/test_cup_season.gd
 [OK] All 18 test(s) passed.
 ```
 
+
+## Screens
+
+The league hub (the surface the podium sheet rides) and the season-complete
+podium, both captured from this build at 1600x900 under `xvfb-run`:
+
+![League hub](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-597-league-hub-1600.png)
+
+![Podium naming the champion's prize](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-597-league-podium-1600.png)
+
+The podium reads `£120.0M` beside the champion's 89 points: that is the
+`PL:1` line the season-complete settle booked, not a computed display value.
+
 ## Notes
 
 - `MarketPrize` owns every amount from `data/market_rules.json` §`prize`;
