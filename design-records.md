@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261129-07](dr-20261129-07) | A club in the red is in arrears, and registration waits for the black | accepted | transfer-market |
 | [DR-20261129-06](dr-20261129-06) | The printed wage budget is a hard signing ceiling | accepted | transfer-market |
 | [DR-20261129-05](dr-20261129-05) | A war is a span: bids until the window's eve, one seller pick | accepted | transfer-market |
 | [DR-20261129-04](dr-20261129-04) | The market's invariants are one registry, proved at three tiers | accepted | transfer-market |

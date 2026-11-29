@@ -55,7 +55,9 @@ and position:
   `forced` ([Transfers](transfers)).
 - Before each fixture date every club is topped up to **11 available plus a
   goalkeeper**, from free agents, with news. A club is never stranded by a
-  market it did not win.
+  market it did not win: the top-up skips the wage ceiling and the arrears gate,
+  and a signing that owes nothing also skips the cash validator
+  ([DR-20261129-07](dr-20261129-07)).
 
 ## Wars
 

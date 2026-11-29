@@ -42,6 +42,7 @@ per-club or per-association currency and no live exchange rate.
 | `reputation` | 0–100; recomputed at rollover from tier, capacity and last place |
 | `revenue_base` | the club's season revenue anchor |
 | `wage_budget` | the season wage ceiling |
+| `in_arrears` | 1 while the club's cash sat below zero at the last month tick |
 | `updated_on` | the market day the row was written |
 
 Reputation drives valuation, wages, youth quality and the FFP base. A club's
@@ -56,6 +57,29 @@ through it and stamps `wage_budget_override` on the deal's timeline; obligations
 and a completeness top-up (a squad below eleven) skip the check. A club at its
 ceiling therefore sells before it buys — the printed number is the ceiling it
 really is, not a label.
+
+## Arrears
+
+A club whose cash is **below zero after a month tick** is **IN ARREARS**
+(`club_finance.in_arrears`). The flag is written in the same transaction as the
+month's commercial and wage lines, so it always agrees with the cash that tick
+posted; the first tick with `cash >= 0` clears it.
+
+- **One consequence:** an incoming registration is refused with reason code
+  `arrears`, ahead of the FFP check, for as long as the flag is set. A deal
+  fails at its list step with `arrears` and nothing moves.
+- **Exempt:** the squad-completeness top-up — a club is never stranded by a
+  market it did not win, so a top-up that owes nothing also skips the cash
+  validator — and **force**, which signs and stamps `god = force` plus one
+  `deal_event` row with reason `arrears_override` inside the commit transaction.
+- **Obligations are not exempt:** a loan conversion still refuses `arrears`
+  unless it is forced. **Renewals stay allowed** — they are not registrations.
+- **No points deduction.** FFP owns that sanction. The repair is the market:
+  sell, or sell under force.
+- The club page's FINANCES block reads **IN ARREARS** with the shortfall beside
+  the cash line.
+
+([DR-20261129-07](dr-20261129-07); predicates `C-ARREARS-01` and `C-ARREARS-02`.)
 
 ## Revenue
 
@@ -129,7 +153,8 @@ A domestic rolling **three-year** test. A club's measure is
 ## What the player reads
 
 The club's **FINANCES** block shows cash, wage bill, FFP headroom, reputation and
-the ledger tail, with a GBP / EUR / USD switch beneath it; the deal inspector
+the ledger tail, with a GBP / EUR / USD switch beneath it, plus **IN ARREARS**
+and the shortfall while the flag is set; the deal inspector
 itemises the fee, agent fee, signing bonus, sell-on and solidarity shares; the
 league podium names the season's prize money.
 

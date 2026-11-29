@@ -95,10 +95,12 @@ written after commit. ([DR-20261129-04](dr-20261129-04).)
 8. the squad list, homegrown and permit checks;
 9. international clearance, where it applies.
 
-The `wage_budget` step and the arrears refusal are accepted design that lands
-with [#598](https://github.com/waigore/footballsim/issues/598) and
-[#599](https://github.com/waigore/footballsim/issues/599); the list above is the
-target order from [DR-20261129-04](dr-20261129-04), which names them at their
+The `wage_budget` step is accepted design that lands with
+[#598](https://github.com/waigore/footballsim/issues/598); the arrears refusal
+is live inside step 8 ([#599](https://github.com/waigore/footballsim/issues/599)):
+a move into a club in arrears fails there with reason `arrears`, ahead of the
+registration's FFP check, and nothing moves. The list above stays the target
+order from [DR-20261129-04](dr-20261129-04), which names the steps at their
 position so the pipeline never reshuffles when they land.
 
 Money moves **only** on `signed`. A failed clearance leaves every balance
@@ -234,9 +236,8 @@ invented to make the arithmetic look older.
 | list | refuse | refuse | signed + `ineligible` |
 | arrears | refuse | refuse | skip + stamp |
 
-The `wage_budget` row is live ([DR-20261129-06](dr-20261129-06)); the `arrears`
-row lands with [#599](https://github.com/waigore/footballsim/issues/599). Every
-other row is live today. The predicates behind them are tracked on
+The `wage_budget` row ([DR-20261129-06](dr-20261129-06)) and the `arrears` row
+([DR-20261129-07](dr-20261129-07)) are live; every other row is live today. The predicates behind them are tracked on
 [Market constraints](Market-constraints). A completeness top-up (a squad below
 eleven) signs with the `completeness` note instead of being refused, so the gate
 can never leave a club unable to field a side.
@@ -299,7 +300,7 @@ While a war is open, god holds two:
 - Sandbox contract: [DR-20261128-31](dr-20261128-31).
 - Each refusal is a **reason code** the inspector and the player page print:
   `window_closed`, `not_at_club`, `live_deal`, `terms_incomplete`,
-  `refused_consent`, `no_cash`, `wage_budget`, `ffp`, `list_refused`,
+  `refused_consent`, `no_cash`, `wage_budget`, `arrears`, `ffp`, `list_refused`,
   `no_clearance`, `god_blocked`. A code is stable; the sentence around it is
   copy.
 - Shipped in L5 (#444): the `deal` and `player_registration` rows, the state
@@ -316,3 +317,8 @@ While a war is open, god holds two:
   registration, the buying-association window-close failure, a deterministic
   length and outcome, and `market_sim clearance`. The list check always passes
   until #448.
+- Shipped with #599: `club_finance.in_arrears` written by the month tick, the
+  `arrears` refusal in the registration gate (ahead of FFP) and at the deal's
+  list step, the completeness exemption, the durable `arrears_override` stamp on
+  a forced signing, the club page's IN ARREARS line and
+  `market_sim ledger --arrears` ([DR-20261129-07](dr-20261129-07)).
