@@ -204,14 +204,18 @@ than inferred.
 
 ## Cards and availability
 
-A watched cup tie settles cards and injuries through the same path as a league
-game. A straight red or a second yellow bans one match **of that cup only**, and
-is served by the club's next fixture in the same competition; ordinary cup
-yellows are recorded per competition and never count towards the league's
-5 / 10 / 15 table. An injury is body-wide and keeps the player out of every
-competition, and a ban still unserved when the cup runs out of fixtures carries
-into next season ([Suspensions](suspensions), [Injuries](injuries),
-[DR-20261128-34](dr-20261128-34)).
+Every cup tie — watched or auto-simmed — settles cards, injuries and appearances
+through the same path as a league game ([DR-20261129-10](dr-20261129-10)). A
+straight red or a second yellow bans one match **of that cup only**, and is
+served by the club's next fixture in the same competition; ordinary cup yellows
+are recorded per competition for the encyclopedia and never count towards the
+league's 5 / 10 / 15 table. An injury is body-wide and keeps the player out of
+every competition, and a ban still unserved when the cup runs out of fixtures
+carries into next season ([Suspensions](suspensions), [Injuries](injuries),
+[DR-20261128-34](dr-20261128-34)). Each side's eleven is recorded in
+`league_player_stat` under the cup's own id, so a cup appearance and a cup goal
+read on the player's season line and the club's scorer list, while the league's
+leaders stay the league's own.
 
 ## Prize money
 
