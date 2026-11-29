@@ -13,6 +13,8 @@ The competition strip above `LEAGUE TABLE` should let a player tell the twenty c
 
 ![After a sideways swipe the remaining competitions are fully readable](images/issue-556-strip-end.png)
 
+![Desktop encyclopedia at 1600x900 is unchanged: competition chips in the body, league table, and no strip hint](images/issue-556-encyclopedia-desktop-1600.png)
+
 ### Logs
 ```text
 POSE issue556_league_411 band=[P: (140.0, 4.0), S: (694.0, 44.0)] cells=20 h=44 content=1505 view=694 scroll=0
