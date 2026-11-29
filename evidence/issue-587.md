@@ -1,7 +1,7 @@
 # Evidence — issue #587
 
 - Issue: https://github.com/waigore/footballsim/issues/587
-- PRs: (this branch)
+- PRs: #621 (merged)
 - Platform(s) exercised: Linux headless (Python 3.11; Godot 4.7.2 CI runner)
 
 ## Expected
@@ -68,3 +68,8 @@ exit 0
   tier-1 `market-constraints-lint` job compares the registry to the repo mirror,
   and the wiki page is kept in step by the same change.
 - Design Record [DR-20261129-04](dr-20261129-04).
+
+## Status
+
+Merged in #621 on 2026-11-29 (squash, `a6d34dc`). Tier-1 checks green:
+`market-constraints-lint`, `tests` (31 suites, 4m10s), `e2e-smoke`, and every lint.

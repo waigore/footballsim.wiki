@@ -1,7 +1,7 @@
 # Evidence — issue #588
 
 - Issue: https://github.com/waigore/footballsim/issues/588
-- PRs: (this branch)
+- PRs: #621 (merged)
 - Platform(s) exercised: Linux headless (Godot 4.7.2)
 
 ## Expected
@@ -59,3 +59,8 @@ conversion and the commit's single first slice.
 
 - Design Record [DR-20261129-04](dr-20261129-04); rules on
   [Finances](finances) and [Transfers](transfers).
+
+## Status
+
+Merged in #621 on 2026-11-29 (squash, `a6d34dc`). Tier-1 checks green:
+`market-constraints-lint`, `tests` (31 suites, 4m10s), `e2e-smoke`, and every lint.

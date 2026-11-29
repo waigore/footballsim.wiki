@@ -20,8 +20,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #614 Bidding wars L0: wiki domains and Design Record | ready for review | [evidence/issue-614](evidence/issue-614) |
-| #588 Market constraints L1: multi-season amortisation schedule | in progress | [evidence/issue-588](evidence/issue-588) |
-| #587 Market constraints L0: predicate registry, checker, Design Record | in progress | [evidence/issue-587](evidence/issue-587) |
+| #588 Market constraints L1: multi-season amortisation schedule | ready for review (merged #621) | [evidence/issue-588](evidence/issue-588) |
+| #587 Market constraints L0: predicate registry, checker, Design Record | ready for review (merged #621) | [evidence/issue-587](evidence/issue-587) |
 | #603 Extra-time match rules by competition (container) | ready for review | [evidence/issue-603](evidence/issue-603) |
 | #566 Extra-time bench budget and named bench size by competition | ready for review (merged #611) | [evidence/issue-566](evidence/issue-566) |
 | #604 Extra-time added time bands and stoppage tally | ready for review | [evidence/issue-604](evidence/issue-604) |
