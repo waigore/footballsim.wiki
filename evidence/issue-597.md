@@ -1,7 +1,7 @@
 # Evidence — issue #597
 
 - Issue: https://github.com/waigore/footballsim/issues/597 (#574 container)
-- PR: pending
+- PR: #639
 - Platform(s) exercised: Linux headless (Godot 4.7.2, gd-tools, `market_sim` CLI)
 
 ## Expected
@@ -40,7 +40,7 @@ competition TV twin line remains.
 
 ```text
 $ gd-tools test tests/test_market_prize.gd
-[OK] All 10 test(s) passed.
+[OK] All 12 test(s) passed.   (14.3s)
 ```
 
 `tests/test_market_prize.gd` covers: the league place curve paying one tagged
