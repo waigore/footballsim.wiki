@@ -76,6 +76,21 @@ PR #633 checks: `tests`, `build`, `e2e-smoke`, `ux-vlm`, `arch-lint`,
 `docs-lint`, `no-comments-lint`, `tools-hygiene`, `data-ids`,
 `skills-isolation`, `ai-bench-report`, `market-constraints-lint` — all pass.
 
+### The gate itself, re-run on main
+
+Tier 2 was dispatched against the merge commit `2a0466a` and came back green:
+
+```
+https://github.com/waigore/footballsim/actions/runs/46233590149   success
+  tests-full        success   [OK] All 1574 test(s) passed
+                              90.2% line coverage (threshold: 90%)
+  census/*          success   (all 8 shards + the Poisson assertion)
+  ux-vlm-catalogue  success
+```
+
+The previous run of the same gate was the failure quoted at the top
+(1 failed, 1548 passed).
+
 ## Notes
 
 - Behaviour is unchanged where it was already right: a skip that spends its
