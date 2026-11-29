@@ -46,13 +46,57 @@ deferred table may only name them.
 | C-LOAN-02 | A loan conversion amortises `buy_fee` over `deal.years`; the schedule has exactly `deal.years` slices. | A, C |
 | C-BOOT-01 | Bootstrap: cash >= 0, `annual_wages <= wage_budget`, FFP headroom >= 0 at `season_index = 0`. | A |
 | C-CASH-01 | After a non-force, non-obligation commit, buyer cash >= 0; force and obligation may go negative and surface as arrears at the next month tick. | A |
-| C-WAGE-01 | Agree and seal refuse when the projected annual bill exceeds `wage_budget` (reason `wage_budget`). | deferred #598 |
-| C-WAGE-02 | Force skips the wage check and records the override durably on the deal row (reason `wage_budget` plus `god = force`). | deferred #598 |
-| C-WAGE-03 | Posted month `wage` rows times 12 = `annual_wages` within rounding, and `wage_budget` is recomputed whenever `revenue_base` changes. | deferred #598 |
+| C-WAGE-01 | Agree and seal refuse when the projected annual bill exceeds `wage_budget` (reason `wage_budget`). | A |
+| C-WAGE-02 | Force skips the wage check and records the override durably on the deal row (reason `wage_budget` plus `god = force`). | A |
+| C-WAGE-03 | Posted month `wage` rows times 12 = `annual_wages` within rounding, and `wage_budget` is recomputed whenever `revenue_base` changes. | deferred #593 |
 | C-PRIZE-01 | Each paying competition posts prize per its shape and timing: league place at season end, cup and supercup by round as it settles, UEFA place, win and knockout as designed. | deferred #597 |
 | C-PRIZE-02 | Each payment is exactly one `kind=prize` line naming competition and place/round, and no other kind posts for the same competition event. | deferred #597 |
 | C-ARREARS-01 | After a month tick, cash < 0 means in arrears; cash >= 0 means clear. | deferred #599 |
 | C-ARREARS-02 | Arrears refuses an incoming registration (code `arrears`) unless the completeness exemption or a force stamp applies. | deferred #599 |
+
+## Tier A: the runtime oracle
+
+`scripts/sim/market/market_constraints.gd` reads the registry and delegates to
+one file per family under `scripts/sim/market/constraints/`. It is check only:
+it writes no ledger, deal or registration row, and it runs after the commit,
+never inside it, so it can never change an outcome.
+
+| Scope | Runs after | What it reads |
+|-------|-----------|---------------|
+| `deal` | a commit, and a clearance seal | one bundle: the deal row, its ledger rows, its schedule, its events |
+| `world` | a season rollover | every club and up to 400 signed deals |
+| `month` | a month tick | nothing yet: C-ARREARS-01 is deferred to #599 |
+| `rollback` | a rolled back commit | total cash and the ledger's high-water mark, armed before `BEGIN` |
+| `boot` | a save's bootstrap | C-BOOT-01 over the fresh finance rows |
+
+The oracle's `DEFERRED` table must equal the registry's deferred set:
+`python tools/check_market_constraints.py --check --oracle
+scripts/sim/market/market_constraints.gd` fails in either direction.
+
+**Severity.** Tests and the sandbox hard fail (non-zero exit, failed assert).
+Debug builds assert on the first breach. A release build records the breach
+once per `(predicate, deal_id)` in `save_meta['constraint_breaches']`, capped at
+64, and never crashes. `MarketConstraints.assert_on_breach` is the switch the
+sandbox and the suite turn off so a planted breach is reported, not fatal.
+
+**Proving it is not vacuous.** `tests/test_market_constraints.gd` plants a
+breach for every tiered ID and asserts the ID is reported; without the plant
+the same scan is clean. Two plants ship in the verb:
+
+```bash
+market_sim constraints --scope deal --plant signed_after_commit   # C-MONEY-02
+market_sim constraints --scope deal --plant one_shot_amort        # C-AMORT-01
+```
+
+**Cost.** `--bench` prints `after_deal` (best of nine) and the world scope (best
+of three). The bound is 2 ms and 400 ms. The deal scope reads one bundle of
+five statements; everything that needs a club-wide measure (C-AMORT-02,
+C-FFP-01, C-FFP-03, C-WAGE-*) runs at the rollover instead.
+
+**C-FFP-02 is now complete.** `MarketFFP.projected_cost` costs the amortisation,
+the wage, the agent fee, the signing bonus, solidarity and training; the commit
+gate and the oracle read the same function. Before this level a bonus-only
+signing passed the FFP gate and still moved headroom.
 
 ## Where the rules live
 
