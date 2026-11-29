@@ -46,20 +46,24 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #439 Transfer market L0: scope lift, wiki domains and Design Records | ready for review (merged #479) | [issue-439](issue-439) |
-| #440 Transfer market L1: multi-season continuity and rollover | ready for review (merged #491, #531) | [evidence/issue-440](evidence/issue-440) |
-| #441 Transfer market L2: contracts | ready for review (merged #501) | [evidence/issue-441](evidence/issue-441) |
-| #442 Transfer market L3: club finances and ledger | in progress (this PR) | [evidence/issue-442](evidence/issue-442) |
-| #443 Transfer market L4: windows and association calendars | in progress (merged #495; hub gate waits on #453) | [evidence/issue-443](evidence/issue-443) |
-| #444 Transfer market L5: deal engine | ready for review (merged #519) | [evidence/issue-444](evidence/issue-444) |
-| #445 Transfer market L6: loans with options and obligations | ready for review | [evidence/issue-445](evidence/issue-445) |
-| #446 Transfer market L7: clauses, sell-ons, agents and solidarity | ready for review | [evidence/issue-446](evidence/issue-446) |
-| #447 Transfer market L8: international clearance | ready for review | [evidence/issue-447](evidence/issue-447) |
-| #450 Transfer market L11–L12: market AI and valuation | in progress (PR open) | [evidence/issue-450](evidence/issue-450) |
-| #452 Transfer market L14: news and rumours | ready for review (merged #553) | [evidence/issue-452](evidence/issue-452) |
-| #453 Transfer market L15–L16: god interventions and UX surfaces | ready for review (merged #553) | [evidence/issue-453](evidence/issue-453) |
-| #454 Transfer market L17: encyclopedia, XI and ledger across moves | ready for review (merged #581) | [evidence/issue-454](evidence/issue-454) |
-| #473 Transfer market L18: partial-sim sandbox and market_sim CLI | ready for review (merged #585) | [evidence/issue-473](evidence/issue-473) |
+| #438 FM-style transfer and loan market (container) | ready for review (all 17 sub-issues closed) | [evidence/issue-438](evidence/issue-438) |
+| #439 Transfer market L0: scope lift, wiki domains and Design Records | resolved (merged #479) | [evidence/issue-439](evidence/issue-439) |
+| #440 Transfer market L1: multi-season continuity and rollover | resolved (merged #491, #531) | [evidence/issue-440](evidence/issue-440) |
+| #441 Transfer market L2: contracts | resolved (merged #501) | [evidence/issue-441](evidence/issue-441) |
+| #442 Transfer market L3: club finances and ledger | resolved (merged #505, #532, #535) | [evidence/issue-442](evidence/issue-442) |
+| #443 Transfer market L4: windows and association calendars | resolved (merged #495, #553, #568) | [evidence/issue-443](evidence/issue-443) |
+| #444 Transfer market L5: deal engine | resolved (merged #519, #523) | [evidence/issue-444](evidence/issue-444) |
+| #445 Transfer market L6: loans with options and obligations | resolved (merged #540) | [evidence/issue-445](evidence/issue-445) |
+| #446 Transfer market L7: clauses, sell-ons, agents and solidarity | resolved (merged #540, #551) | [evidence/issue-446](evidence/issue-446) |
+| #447 Transfer market L8: international clearance | resolved (merged #540, #551) | [evidence/issue-447](evidence/issue-447) |
+| #448 Transfer market L9: registration, homegrown and permits | resolved (merged #543, #563) | [evidence/issue-448](evidence/issue-448) |
+| #449 Transfer market L10: abstract FFP | resolved (merged #563) | [evidence/issue-449](evidence/issue-449) |
+| #450 Transfer market L11–L12: market AI and valuation | resolved (merged #547) | [evidence/issue-450](evidence/issue-450) |
+| #451 Transfer market L13: youth intake and retirement | resolved (merged #548) | [evidence/issue-451](evidence/issue-451) |
+| #452 Transfer market L14: news and rumours | resolved (merged #553) | [evidence/issue-452](evidence/issue-452) |
+| #453 Transfer market L15–L16: god interventions and UX surfaces | resolved (merged #553) | [evidence/issue-453](evidence/issue-453) |
+| #454 Transfer market L17: encyclopedia, XI and ledger across moves | resolved (merged #581) | [evidence/issue-454](evidence/issue-454) |
+| #473 Transfer market L18: partial-sim sandbox and market_sim CLI | resolved (merged #585) | [evidence/issue-473](evidence/issue-473) |
 | #435 Data: UEFA competitions, 2025/26 entrants and stub clubs | ready for review (merged #474) | [evidence/issue-435](evidence/issue-435) |
 | #436 Sim: UEFA full path, draws, league phase and knockouts | ready for review (merged #482) | [evidence/issue-436](evidence/issue-436) |
 | #437 UX: Europe hub, stages, calendar and animated draws | ready for review (#485) | [evidence/issue-437](evidence/issue-437) |
@@ -216,8 +220,5 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #498 Sim: Spain LL2 tiers, Spanish bracket, pyramid swaps, B-team gate | resolved (merged #507) | [evidence/issue-498](issue-498) |
 | #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | resolved (merged #507) | [evidence/issue-499](issue-499) |
 | #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
-| #448 | resolved (merged #543, #563) | [evidence/issue-448](issue-448) |
-| #449 | resolved (merged #563) | [evidence/issue-449](evidence/issue-449) |
-| #451 Transfer market L13: youth intake and retirement | ready for review (merged #548) | [evidence/issue-451](evidence/issue-451) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
