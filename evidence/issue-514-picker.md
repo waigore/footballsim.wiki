@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/514
 - Parent: #512 (UI architecture: Controls, reactive bus, Theme, CI)
-- Status: fourth screen converted; issue stays open for the remaining surfaces
-- PRs: https://github.com/waigore/footballsim/pull/630 (open)
+- Status: fourth screen converted and merged; issue stays open for the remaining surfaces
+- PRs: https://github.com/waigore/footballsim/pull/652 (merged)
 - Platform(s) exercised: Linux x64 under Xvfb, 1600x900; phone pose forced at
   `--ui-scale=2.0` (design space 800x450) and checked by eye
 
