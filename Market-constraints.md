@@ -82,8 +82,13 @@ sandbox and the suite turn off so a planted breach is reported, not fatal.
 **Proving it is not vacuous.** `tests/test_market_constraints.gd` plants a
 breach for every tiered ID and asserts the ID is reported; without the plant
 the same scan is clean. Every plant lives once in `data/market_plants.json`
-(30 plants) and is loaded by `MarketPlants`, so the sandbox, the fuzz verb, the
-suite and the Alloy gate share one name per defect:
+(31 plants) and is loaded by `MarketPlants`, so the sandbox, the fuzz verb, the
+suite and the Alloy gate share one name per defect. One plant, `control_noop`,
+is flagged `miss`: its SQL touches only `deal.war_id`, a column no family
+reads, so it must never report its id — the must-miss control that proves the
+other plants do not catch by accident. `--plant` runs the clean scan first; a
+save that already reports the expected id fails with `dirty_save` instead of
+counting the plant caught.
 
 ```bash
 market_sim constraints --plant signed_after_commit            # C-MONEY-02
@@ -91,6 +96,7 @@ market_sim constraints --plant one_shot_amort                 # C-AMORT-01
 market_sim constraints --plant missing_prize                  # C-PRIZE-01
 market_sim constraints --plant tv_twin                        # C-PRIZE-02
 market_sim constraints --plant silent_red_cash                # C-ARREARS-01
+market_sim constraints --plant control_noop                   # held, not caught
 market_sim constraints --plant ghost_plant                    # unknown_plant, exit 1
 ```
 
@@ -100,16 +106,19 @@ market_sim constraints --plant ghost_plant                    # unknown_plant, e
 defect, its `expected` `C-*` id(s), the `scope` it is scanned at, `sql` (a string
 binds `?` to the deal; a `{sql, binds}` object names its arguments), typed
 `overrides`, the sandbox drive flags (`month`, `red`, `silent`, `gate`,
-`prize`, `fuzz`) and, for tier-C plants, an `alloy.broken` stem under
-`tools/formal/market/broken/`. Alloy linkage is map-only — no stub generation
-from SQL — and `tools/check_alloy.py --broken-from data/market_plants.json`
-turns the maps into the tier-2 variant list, so no workflow keeps a second one.
+`prize`, `fuzz`), the `miss` control flag and, for tier-C plants, an
+`alloy.broken` stem under `tools/formal/market/broken/`. Alloy linkage is
+map-only — no stub generation from SQL — and
+`tools/check_alloy.py --broken-from data/market_plants.json` turns the maps into
+the tier-2 variant list, so no workflow keeps a second one.
 
-`python tools/check_market_constraints.py --check` fails when a plant id is not
-in the registry or is deferred, when a scope is not one the oracle declares,
-when a mapped broken variant is missing, when a broken variant has no plant, or
-when a consumer (`constraints.gd`, `fuzz.gd`, the constraint suite) drops the
-corpus, keeps its own plant table, or probes a name the corpus lacks.
+`python tools/check_market_constraints.py --check` and `--plants` fail when a
+plant id is not in the registry or is deferred, when a scope is not one the
+oracle declares, when a mapped broken variant is missing, when a broken variant
+has no plant, when the corpus holds no `miss` control, or when a consumer
+(`constraints.gd`, `fuzz.gd`, the constraint suite) drops the corpus, keeps its
+own plant table, or probes a name the corpus lacks. `--oracle` fails closed when
+the oracle file or its `DEFERRED` table is missing.
 
 **Cost.** `--bench` prints `after_deal` (best of nine) and the world scope (best
 of three). The bound is 2 ms and 400 ms. The deal scope reads one bundle of
@@ -172,6 +181,6 @@ runs during gameplay or on the PR merge gate.
 
 - Registry: `data/market_constraints.json`; mirror: this page.
 - Checker: `python tools/check_market_constraints.py --check --print-summary`,
-  `--alloy tools/formal/market/model.als`, `--oracle <file>`.
+  `--plants`, `--alloy tools/formal/market/model.als`, `--oracle <file>`.
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
   the machine view.
