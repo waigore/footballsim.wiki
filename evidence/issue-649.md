@@ -2,7 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/649
 - PRs: https://github.com/waigore/footballsim/pull/665 (merged),
-  https://github.com/waigore/footballsim/pull/679 (merged, review revision)
+  https://github.com/waigore/footballsim/pull/679 (merged, review revision),
+  https://github.com/waigore/footballsim/pull/682 (merged, resolver property)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2 CLI and gd-tools
   suite. No gameplay path is touched; the corpus is tooling and test data.
 
@@ -98,6 +99,15 @@ exit 0
 `ci.yml` runs `--plants` and `--oracle` beside `--check` in
 `market-constraints-lint`. The two new suite tests passed (`33/33` in
 `test_market_constraints.gd`; fuzz and sandbox suites `26/26`).
+
+### Resolver property (PR #682)
+
+`test_the_corpus_matches_the_registry` reads `MarketConstraints.FAMILIES` and
+fails when a plant names an id no family in the plant's own `scope` checks, so a
+plant cannot be "caught" by a family that never runs there. Owned-id counts by
+scope: `deal 31, world 37, month 7, rollback 5, boot 6`; no plant names an id
+its scope does not check. Full run on merged main: `37/37`
+(`test_market_constraints.gd` + `test_market_fuzz.gd`).
 
 An unknown name fails closed:
 
