@@ -19,7 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #614 Bidding wars L0: wiki domains and Design Record | in progress | [evidence/issue-614](evidence/issue-614) |
+| #614 Bidding wars L0: wiki domains and Design Record | ready for review | [evidence/issue-614](evidence/issue-614) |
 | #588 Market constraints L1: multi-season amortisation schedule | in progress | [evidence/issue-588](evidence/issue-588) |
 | #587 Market constraints L0: predicate registry, checker, Design Record | in progress | [evidence/issue-587](evidence/issue-587) |
 | #603 Extra-time match rules by competition (container) | ready for review | [evidence/issue-603](evidence/issue-603) |
