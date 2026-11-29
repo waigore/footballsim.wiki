@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/514
 - Parent: #512 (UI architecture: Controls, reactive bus, Theme, CI)
-- Status: third screen converted; issue stays open for the remaining surfaces
-- PRs: https://github.com/waigore/footballsim/pull/629 (open)
+- Status: third screen converted and merged; issue stays open for the remaining surfaces
+- PRs: https://github.com/waigore/footballsim/pull/629 (merged)
 - Platform(s) exercised: Linux x64 under Xvfb, 1600x900; phone overlay forced at
   `--ui-scale=2.22` (design space 913x411) and a compact pose at `--ui-scale=1.8`
   (design space ~889x500)
