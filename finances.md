@@ -139,6 +139,12 @@ A domestic rolling **three-year** test. A club's measure is
   `solidarity`, `training` and `ffp` are capital and sit outside the measure;
   `amortisation` is a cost. The assignment is the rules decision recorded in
   [DR-20261129-04](dr-20261129-04), not a code shortcut.
+- **The commit test costs the deal the way it posts**: the annual amortisation
+  of the fee, the wage bill ×52, the agent fee, the signing bonus, and the
+  solidarity and training shares. A deal with no fee and a £5m bonus is costed
+  at £5m, so nothing the deal posts can slip through the headroom gate; the
+  measure above is unchanged and still treats the capital kinds as capital.
+  ([Market constraints](Market-constraints): `C-FFP-02`, `C-FFP-03`.)
 - **Domestic only.** UEFA entrants are not assessed against a UEFA rule set
   ([DR-20261128-29](dr-20261128-29)).
 - **Two sanctions:** an embargo that refuses incoming registrations while the
