@@ -1,7 +1,7 @@
 # Evidence — issue #605
 
 - Issue: https://github.com/waigore/footballsim/issues/605
-- PRs: wiki-only (parent #603); no code change — live shootout already matches the settled law.
+- PRs: wiki via #612; no code change — live shootout already matches the settled law.
 - Platform(s) exercised: docs; engine behaviour already pinned by `test_extra_time.gd`.
 
 ## Expected

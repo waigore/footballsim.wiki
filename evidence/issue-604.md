@@ -1,7 +1,7 @@
 # Evidence — issue #604
 
 - Issue: https://github.com/waigore/footballsim/issues/604
-- PRs: (this run — parent #603)
+- PRs: https://github.com/waigore/footballsim/pull/612
 - Platform(s) exercised: headless Linux (desktop logic); shared with mobile.
 
 ## Expected

@@ -1,7 +1,7 @@
 # Evidence — issue #566
 
 - Issue: https://github.com/waigore/footballsim/issues/566
-- PRs: (this run — parent #603)
+- PRs: https://github.com/waigore/footballsim/pull/611 and https://github.com/waigore/footballsim/pull/612
 - Platform(s) exercised: headless Linux (desktop logic); the same engine and HUD paths are shared by Android/iOS.
 
 ## Expected

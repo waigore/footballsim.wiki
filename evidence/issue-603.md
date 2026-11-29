@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/603
 - Sub-issues: #566, #604, #605
-- PRs: (this run)
+- PRs: https://github.com/waigore/footballsim/pull/612
 - Platform(s) exercised: headless Linux; shared engine/HUD on mobile.
 
 ## Expected

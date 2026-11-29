@@ -19,10 +19,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #603 Extra-time match rules by competition (container) | in progress | [evidence/issue-603](evidence/issue-603) |
+| #603 Extra-time match rules by competition (container) | ready for review | [evidence/issue-603](evidence/issue-603) |
 | #566 Extra-time bench budget and named bench size by competition | ready for review (merged #611) | [evidence/issue-566](evidence/issue-566) |
-| #604 Extra-time added time bands and stoppage tally | in progress | [evidence/issue-604](evidence/issue-604) |
-| #605 State the shootout law on a rules page | in progress | [evidence/issue-605](evidence/issue-605) |
+| #604 Extra-time added time bands and stoppage tally | ready for review | [evidence/issue-604](evidence/issue-604) |
+| #605 State the shootout law on a rules page | ready for review | [evidence/issue-605](evidence/issue-605) |
 | #539 Squad list when young players age out of free slots | in progress | [evidence/issue-539](evidence/issue-539) |
 | #561 A UCL Q1 first leg is captioned MATCHDAY 1 | in progress | [evidence/issue-561](evidence/issue-561) |
 | #558 The full-time card hides goals without naming their club | in progress | [evidence/issue-558](evidence/issue-558) |
