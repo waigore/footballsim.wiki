@@ -1,7 +1,7 @@
 # Evidence — issue #670
 
 - Issue: https://github.com/waigore/footballsim/issues/670
-- PRs: https://github.com/waigore/footballsim/pull/700
+- PRs: https://github.com/waigore/footballsim/pull/700 (merged 2026-11-29)
 - Platform(s) exercised: sim-side only (no new chrome). Checker and GDScript
   suites on macOS arm64; Tier C with Alloy 6.2.0 on JDK 21. CI tier 1 (ubuntu)
   runs the registry lint; CI tier 2 (ubuntu) runs the Alloy model.
