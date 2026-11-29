@@ -1,7 +1,7 @@
 # Evidence — issue #672
 
 - Issue: https://github.com/waigore/footballsim/issues/672
-- PRs: https://github.com/waigore/footballsim/pull/695
+- PRs: https://github.com/waigore/footballsim/pull/695 (merged 2026-11-29)
 - Platform(s) exercised: sim-side only (no new chrome); checker + GDScript suites on macOS arm64, and CI tier 1 (ubuntu) + tier 2 (ubuntu).
 
 ## Expected
@@ -62,3 +62,20 @@ pinned Alloy 6.2.0 jar (`tools/check_alloy.py --broken-from
 data/season_geometry_plants.json`); the drift gate that the model declares every
 tier-C id runs in tier 1. The settle/rollover dispatch hook and cross-domain
 citation resolution stay with #676, as the issue's seam says.
+
+## Re-verification (2026-11-29)
+
+Re-ran the proof on `main` at `6472b1d`:
+
+```text
+$ python3 tools/check_season_geometry_constraints.py --self-test
+self-test: the bad registry, plant, oracle and model shapes were caught
+$ python3 tools/check_season_geometry_constraints.py --check --print-summary
+5 predicates, 5 with tiers, 0 deferred, 0 plants, 0 controls, 0 alloy maps
+$ python3 tools/check_season_geometry_constraints.py --plants --print-summary
+0 predicates, 0 with tiers, 0 deferred, 6 plants, 1 controls, 5 alloy maps
+$ python3 tools/check_season_geometry_constraints.py --oracle scripts/sim/league/geometry_constraints.gd
+$ python3 tools/check_season_geometry_constraints.py --alloy tools/formal/season_geometry/model.als
+$ gd-tools test tests/test_season_geometry_constraints.gd tests/test_season_geometry_fuzz.gd
+[OK] All 16 test(s) passed.
+```
