@@ -21,6 +21,7 @@ Tiers name the proof that owns the predicate:
 |------|-------|------|
 | A | Runtime oracle, check only | sandbox and tests now; debug builds assert |
 | B | Seeded property fuzz | CI tier 2, never the merge gate |
+| C | Alloy model at `tools/formal/match_report/` | CI tier 2, never the merge gate |
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
@@ -32,6 +33,8 @@ Tiers name the proof that owns the predicate:
 | C-MATCH-06 | The same seed rebuilds the same report, including penalty tags. | B |
 | C-MATCH-07 | A player has at most one exit minute; a red and an injury on one player share the earlier minute and both survive. | A, B |
 | C-MATCH-08 | No goal, assist or booking names a player at or after their exit minute. | A, B |
+| C-MATCH-09 | A second yellow in one match is a red send-off: no second-yellow red lacks an earlier booking, and a flagged second-yellow red removes the player at its own minute. | A, B, C |
+| C-MATCH-10 | A report carries at most one yellow per player; a second booking is folded into the red. | A, B, C |
 
 ## The defects this domain fixes
 
@@ -44,6 +47,12 @@ Tiers name the proof that owns the predicate:
   earlier row and discard the later outcome, losing either the ban or the
   injury. Both rows now survive at the player's earliest exit minute, so
   settlement applies both.
+- **Two yellows with no send-off.** The card draw was one flat loop that only
+  blocked the same minute and player twice. A player could be booked at 59' and
+  again at 63' with no red and stay on for later goals. The draw now keeps one
+  booking per player and turns the next into a red marked `second_yellow`, at a
+  later minute, and removes the player for the rest of the report. The flag is
+  stored in `match_event.second_yellow` so the oracle can check it.
 
 ## Plants and dispatch
 
@@ -53,8 +62,10 @@ control: its SQL touches no checked row, so it must never report its id.
 
 The runtime oracle exposes `MatchReportConstraints.scan("report")` and an inert
 `after_report()` gated by `audit_enabled`. The seeded fuzz lives in
-`tests/test_match_report_fuzz.gd`; both tiers run in CI tier 1 through the
-`match-report-constraints-lint` job.
+`tests/test_match_report_fuzz.gd`; the tier-1 `match-report-constraints-lint` job
+runs the registry, plant and oracle checks. The tier-C Alloy model at
+`tools/formal/match_report/` proves the send-off predicates; its broken variants
+produce a counterexample on CI tier 2.
 
 ## Where the rules live
 

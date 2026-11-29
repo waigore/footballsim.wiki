@@ -43,6 +43,11 @@ On miss, small foul probability (lower in the box). Foul in defending box → pe
 
 Sent-off players are removed from play. No separate referee agent — outcomes are probabilistic on the challenge.
 
+The background path (AUTO fixtures) follows the same laws. A second booking is a
+red, the player is removed for the rest of the match, and the report never lists
+one player booked twice without that send-off ([Match report
+constraints](match-report-constraints)).
+
 ## Offside
 
 Flagged at the **pass** (attacking x past ball + second-last defender + halfway). AI skips many offside targets; better PAS skips more often. Flagged receiver → free kick to defence.

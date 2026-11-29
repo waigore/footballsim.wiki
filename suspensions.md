@@ -26,7 +26,9 @@ bans.
   cards on matchday 25 ban nobody, and the next threshold the player can pay is
   ten. The mark is kept, so ten never pays twice for five.
 - A second yellow is a red card for the match and counts as **two** yellows
-  towards the accumulation table.
+  towards the accumulation table. Both
+  outcome paths count it the same way, so a watched send-off and a background one
+  ban alike ([Match report constraints](match-report-constraints)).
 - The sims do not separate types of red card, so every straight red is the same
   one-match ban.
 
