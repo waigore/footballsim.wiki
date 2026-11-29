@@ -8,14 +8,36 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 |------|-------|
 | Who decides | The club's real manager (`MatchManager`), from fatigue, cards and game state |
 | When | At a stoppage (any dead ball), at half-time, or when an injury forces one |
-| Limit | **5** changes per side per match (`subs_left`, `SUB_LIMIT`) |
-| Windows | **3** stoppages per side (`SUB_WINDOWS`); two changes at the same stoppage share one window |
+| Named bench | The match's own cap from the competition rules (nine in the FA Cup, twelve where the regulations allow it); only those players may come on |
+| Limit | The match's own changes per side (`subs_left`, `sub_limit`): **5** unless the competition says otherwise |
+| Windows | The match's own stoppages per side (`window_limit`): **3** unless the competition says otherwise; two changes at the same stoppage share one window |
 | Half-time | A free window: changes at the interval do not consume one |
+| Extra-time breaks | Both breaks after 90 and after the first extra period are free: changes there spend no stoppage |
 | Who off | The manager's pick — usually the most tired run-out outfielder; defenders are likelier when chasing; booked players carry a small nudge. Never a player already brought on |
 | Who on | Bench entry matching the role family when possible; otherwise the best available outfield body |
 | Emergency keeper | If no on-field keeper remains and a bench keeper exists, he comes on. This change is exempt from the **window** count (it still spends one of the five), so a side is never left without a keeper |
 
-A substitute inherits the replaced player's role, formation slot and position; stamina resets to 1.0. The engine emits a `substitution` event with the manager's name and the window number.
+A substitute inherits the replaced player's role, formation slot and position; stamina resets to 1.0. The engine emits a `substitution` event with the manager's name and the window number. At a break the card also names the break (`at the interval`, `at the extra-time break`), as a normal interval change does.
+
+## Extra time bench budget
+
+A competition's own regulations decide what extra time adds. The engine stores one `bench` block per competition (a round may override it) and reads it at match setup. The extra change and/or stoppage is granted only when extra time actually begins, so a round that settles on penalties after 90 grants nothing. Unused changes and stoppages carry into extra time.
+
+| Competition | Named | Changes | Stoppages | Extra time adds |
+|-------------|-------|---------|-----------|-----------------|
+| FA Cup (FAC) | 9 | 5 | 3 | +1 change, +1 stoppage |
+| Carabao Cup (EFLC) | 9 | 5 | 3 | +1 change, +1 stoppage (only rounds that play extra time) |
+| Community Shield (CS) | 9 | 5 | 3 | none (penalties after 90) |
+| Copa del Rey (CDR) | 12 | 5 | 3 | +1 change, +1 stoppage |
+| Supercopa (SCE) | 12 | 5 | 3 | +1 change, +1 stoppage |
+| DFB-Pokal (DFBP) | 9 | 5 | 3 | +0 change, +1 stoppage |
+| DFL-Supercup (DFLS) | 9 | 5 | 3 | none (penalties after 90) |
+| Coppa Italia (CI) | 12 | 5 | 3 | +1 change, +1 stoppage |
+| Supercoppa Italiana (SCI) | 12 | 5 | 3 | +1 change, +1 stoppage |
+| UEFA Champions/Europa/Conference League | 12 | 5 | 3 | +1 change, +1 stoppage (the leg that can settle the tie) |
+| Leagues (default) | 9 | 5 | 3 | none |
+
+The live-tactics board's three-change cap is unchanged: extra time grants bench changes and stoppages, never a fourth board change.
 
 ## Injury changes
 

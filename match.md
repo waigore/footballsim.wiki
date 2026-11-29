@@ -18,9 +18,9 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 
 ## Construction
 
-`MatchEngine.new(seed, home_id, away_id)`:
+`MatchEngine.new(seed, home_id, away_id, narrator, bench_rules)`:
 
-1. Seeds RNG; loads both clubs (default `MUN`/`MCI`); assigns kits.
+1. Seeds RNG; loads both clubs (default `MUN`/`MCI`); assigns kits. `bench_rules` is the competition bundle from `MatchBenchRules` (named bench, changes, stoppages, extra-time grants); empty uses five changes and three stoppages.
 2. Builds starters from team data and slots them in the club formation.
 3. Creates `MatchManager` (the dugout: identity profile + live [tactics](tactics) board) and `MatchAI` (the pitch brain); calls `setup_kickoff` (random kicking side).
 4. `start()` is a no-op — kick-off already armed.
@@ -55,13 +55,13 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | `play` | Manager poll → AI → move → ball physics → interactions → rules → possession → trails → emergency keeper |
 | `goal` | Celebrate ~3.4s, then kick-off for conceding side |
 | `half_time` | `tick()` returns until `begin_second_half()` |
-| `et_break` | After 90 or after the first extra-time period; `tick()` returns until `resume_after_break()` |
+| `et_break` | After 90 or after the first extra-time period; `tick()` returns until `resume_after_break()`. Both breaks are free dugout moments: the manager may change without spending a stoppage |
 | `shootout` | Clock frozen; a kick every 3 s, best of five then sudden death, until one side cannot be caught |
 | `full_time` | `finished = true`; no further ticks |
 
 `begin_second_half()` swaps ends (`dir *= -1`), tops stamina (+0.06), other team kicks off. Extra time swaps ends at each period and tops stamina a little (+0.03).
 
-**Extra time:** a level tie that must be won plays two 15-minute periods. A goal in extra time settles it; level after 120 goes to penalties. The match score stays the 120-minute score and the shootout tally is separate (`shootout_score`, `shootout`, `winner`).
+**Extra time:** a level tie that must be won plays two 15-minute periods. When it begins the engine grants the competition's own extra change and/or stoppage ([Substitutions](substitutions)); unused changes and stoppages carry in. A goal in extra time settles it; level after 120 goes to penalties. The match score stays the 120-minute score and the shootout tally is separate (`shootout_score`, `shootout`, `winner`).
 
 ## Home advantage
 

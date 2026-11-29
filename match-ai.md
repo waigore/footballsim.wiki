@@ -50,11 +50,12 @@ exactly.
 | Fatigue | slow poll after 55' | Leading/level sides slow tempo and press |
 | Chasing | slow poll after 70' | Push mentality, line and press; sometimes change shape |
 | Half-time | interval | Tactics change and free-window changes from the bench |
+| Extra-time break | `et_break` after 90 or after the first extra period | Tactics and free-window changes, with no stoppage spent |
 | Injury | injury event | Forced change from the bench |
 
 - A side may change tactics at most **three** times a match (`TACTICS_CAP`), with at least seven minutes between changes and nothing inside the first fifteen. How much longer than seven minutes is the manager's own `patience`: the league's neutral value sits on the floor and a patient hand waits up to about ten ([DR-20261126-23](dr-20261126-23)). Weighted urgency × profile reactivity/stubbornness is calibrated so a normal match lands on **2–3 changes per side** (see [DR-20261122-05](dr-20261122-05)).
 - Decisions are cheap algorithmic rolls with light randomness; nothing runs per tick. Stoppages, goals, cards, injuries and half-time are event hooks, and a 120-second poll covers fatigue and momentum.
-- Substitutions are a separate budget ([Substitutions](substitutions)); they never count against the tactics cap.
+- Substitutions are a separate budget ([Substitutions](substitutions)); they never count against the tactics cap. The manager reads the match's own named bench, changes and stoppages, including whatever extra time grants.
 - The manager's choice is always applied to the live board; MatchAI picks it up on its next shape or on-ball read.
 
 ## Style knobs (live tactics)

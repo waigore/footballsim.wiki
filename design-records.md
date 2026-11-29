@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261129-01](dr-20261129-01) | Extra time carries each competition's own bench budget | accepted | rules-fidelity |
 | [DR-20261128-42](dr-20261128-42) | The domestic list is per competition, and a permit never voids a deal | accepted | transfer-market |
 | [DR-20261128-41](dr-20261128-41) | FFP is one headroom number, and the deduction lands next season | accepted | transfer-market |
 | [DR-20261128-40](dr-20261128-40) | The market AI prices, shortlists and bids, and never moves a match | accepted | transfer-market |

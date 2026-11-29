@@ -1,3 +1,8 @@
+## DR-20261129-01 — Extra time carries each competition's own bench budget
+- **Change:** Every cup and UEFA competition stores a named bench, change and stoppage budget plus whether extra time adds one of each; match setup reads that bundle instead of a fixed five/three, grants only when extra time starts, and lets the manager change at both extra-time breaks without spending a stoppage (DFB-Pokal stays five changes with a fourth stoppage; FA Cup and UEFA gain a sixth change and fourth stoppage).
+- **Impact:** Wiki: Substitutions, Match AI, Match, Design Records, Design Changelog; code: `match_bench_rules.gd`, the match engine bench/clock/decider/snapshot, the manager, the manager card, league watch, the seed's competition rules; issue #566.
+- **Record:** [DR-20261129-01](dr-20261129-01)
+
 ## DR-20261128-42 — The domestic list is per competition, and a permit never voids a deal
 - **Change:** Registration rows carry `homegrown_club_id`, `association`, `permit_state` and `permit_reason`; the domestic list is per `competition_id` with 25 slots, an 8-homegrown floor, the association's non-EU cap, the U21 exemption and the Italy 4 club + 8 association rule; season one grandfathers the seed as `registered` or `provisional`; a failed permit signs the player and leaves him `ineligible`, and the XI drops him; the club page shows a REGISTRATION block and a SQUAD LIST flag.
 - **Impact:** Wiki: Registration and associations, Transfers, Design Records, Design Changelog; code: `market_eligibility.gd`, `market_registration.gd`, `market_deal_rules.gd`, `market_deal_commit.gd`, `market_loans.gd`, `strongest_xi.gd`, `wiki_registration.gd`, `wiki_team.gd`, `tools/market_sim/register.gd`; issue #448.
