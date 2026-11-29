@@ -18,12 +18,13 @@ and no fourth live-tactics board change is added.
 The laws suite pins the grants, the no-grant case and the free breaks:
 
 ```text
-[OK] All 22 test(s) passed.
+[OK] All 23 test(s) passed.
 test_extra_time.test_extra_time_grants_the_cup_bench            PASS
 test_extra_time.test_the_dfb_pokal_keeps_five_changes_but_earns_a_stoppage  PASS
 test_extra_time.test_the_carabao_early_rounds_play_no_extra_time PASS
 test_extra_time.test_a_two_legged_tie_waits_for_the_second_leg  PASS
 test_extra_time.test_both_extra_time_breaks_are_free_dugout_moments PASS
+test_extra_time.test_a_uefa_league_phase_match_plays_no_extra_time PASS
 test_extra_time.test_the_manager_card_reads_the_match_allowance PASS
 ```
 
