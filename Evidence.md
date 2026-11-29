@@ -204,5 +204,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
 | #448 | resolved (merged #543, #563) | [evidence/issue-448](issue-448) |
 | #449 | resolved (merged #563) | [evidence/issue-449](evidence/issue-449) |
+| #451 Transfer market L13: youth intake and retirement | ready for review (merged #548) | [evidence/issue-451](evidence/issue-451) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
