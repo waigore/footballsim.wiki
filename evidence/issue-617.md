@@ -3,7 +3,8 @@
 - Issue: https://github.com/waigore/footballsim/issues/617
 - PRs: https://github.com/waigore/footballsim/pull/642 (fixes this level);
   https://github.com/waigore/footballsim/pull/626 (the war feed kinds and doors
-  that landed first)
+  that landed first); https://github.com/waigore/footballsim/pull/640 (live war
+  and live deal exclusion, whose headline test this pass extends)
 - Parent: #613 (transfer bidding wars)
 - Platform(s) exercised: headless desktop (Godot 4.7) suites and the market
   sandbox. Mobile shares the same sim and feed code; no mobile-only file changed.
@@ -45,17 +46,21 @@ one `war_blocked` and one `forced` row.
 opening day carries the war's own `interest_open` headline; on a later day
 (2026-08-21) it carries one `war_live` row for the same war with a headline; once
 the war settles, the resolve day carries `war_resolved` and no `war_live` row.
-The digest never exceeds `MarketNews.DIGEST_ROWS`.
+The digest never exceeds `MarketNews.DIGEST_ROWS`; `test_the_digest_caps_live_wars_and_orders_them`
+opens 14 live wars and checks the cap, the newest-first order on the same day and
+across days, and that a war already present in the day's feed is not repeated as
+a live row.
 
 ### Suites
 
 ```
 $ gd-tools test tests/test_market_wars.gd
-20 passed
+21 passed
   every war step writes one feed item
   a war winner keeps one headline (the #640 test, extended with the on_state replay)
   every war feed row opens the war sheet
   the Continue digest lists live and newly resolved wars
+  the digest caps live wars and orders them
   (plus the 16 lifecycle, records and settle tests)
 
 $ gd-tools test tests/test_market_news.gd tests/test_market_ui.gd
