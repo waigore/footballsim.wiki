@@ -1,7 +1,7 @@
 # Evidence — issue #454
 
 - Issue: https://github.com/waigore/footballsim/issues/454
-- PR: https://github.com/waigore/footballsim/pull/581 (open at capture)
+- PR: https://github.com/waigore/footballsim/pull/581 (merged)
 - Platforms exercised: desktop 1600×900 and phone pose 1826×822 (913×411 at 2×),
   captured in-engine by `tools/market_history_shots.gd`
 - Wiki SoT: [UX — Transfer hub](ux/transfer-hub) · [Transfers](transfers)
