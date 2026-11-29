@@ -3,7 +3,8 @@
 - Issue: https://github.com/waigore/footballsim/issues/649
 - PRs: https://github.com/waigore/footballsim/pull/665 (merged),
   https://github.com/waigore/footballsim/pull/679 (merged, review revision),
-  https://github.com/waigore/footballsim/pull/682 (merged, resolver property)
+  https://github.com/waigore/footballsim/pull/682 (merged, resolver property),
+  https://github.com/waigore/footballsim/pull/683 (merged, consumer self-test)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2 CLI and gd-tools
   suite. No gameplay path is touched; the corpus is tooling and test data.
 
