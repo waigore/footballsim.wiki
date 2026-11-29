@@ -26,7 +26,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #615 Bidding wars L1: war/bid schema and lifecycle | ready for review (merged #626, #635) | [issue-615](issue-615) |
 | #616 Bidding wars L2: AI join, raise, withdraw, eve resolve | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #617 Bidding wars L3: news and roundup kinds | ready for review (merged #642) | [issue-617](issue-617) |
-| #618 Bidding wars L4: Transfer Hub, war sheet and god doors | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
+| #618 Bidding wars L4: Transfer Hub, war sheet and god doors | ready for review (PR #645, merged #626/#642) | [evidence/issue-618](evidence/issue-618) |
 | #619 Bidding wars L5: market_sim war verb and tests | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #589 Market constraints L3: commit atomicity | ready for review (merged #627) | [evidence-issue-589](evidence-issue-589) |
 | #614 Bidding wars L0: wiki domains and Design Record | ready for review | [evidence/issue-614](evidence/issue-614) |

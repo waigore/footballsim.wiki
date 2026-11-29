@@ -136,6 +136,11 @@ The **war sheet** is the inspector's sibling, with the same skeleton:
   that player for **every** buyer that window, and the reason is written on the
   page like any other god press.
 
+A full war — the registry allows six bidders at most — is taller than a phone
+screen, so the sheet scrolls inside the standard scroll contract: `RANKED BIDS`,
+`TIMELINE` and both doors keep their full width and tap height at 360 dp, and a
+door scrolled into view stays pressable rather than only drawn.
+
 A resolved war stays readable in the hub for **7 days** after it closes, then
 leaves the band. The lifecycle, both weight matrices and the tunables are pinned
 in [DR-20261129-05](dr-20261129-05); the schema, AI and the news kinds shipped
