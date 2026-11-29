@@ -81,17 +81,35 @@ sandbox and the suite turn off so a planted breach is reported, not fatal.
 
 **Proving it is not vacuous.** `tests/test_market_constraints.gd` plants a
 breach for every tiered ID and asserts the ID is reported; without the plant
-the same scan is clean. Seven plants ship in the verb:
+the same scan is clean. Every plant lives once in `data/market_plants.json`
+(30 plants) and is loaded by `MarketPlants`, so the sandbox, the fuzz verb, the
+suite and the Alloy gate share one name per defect:
 
 ```bash
 market_sim constraints --plant signed_after_commit            # C-MONEY-02
 market_sim constraints --plant one_shot_amort                 # C-AMORT-01
-market_sim constraints --plant wage_over_budget               # C-WAGE-01
-market_sim constraints --plant wage_override_missing_stamp    # C-WAGE-02
-market_sim constraints --plant wage_short_line                # C-WAGE-03
+market_sim constraints --plant missing_prize                  # C-PRIZE-01
+market_sim constraints --plant tv_twin                        # C-PRIZE-02
 market_sim constraints --plant silent_red_cash                # C-ARREARS-01
-market_sim constraints --plant arrears_admit_allowed          # C-ARREARS-02
+market_sim constraints --plant ghost_plant                    # unknown_plant, exit 1
 ```
+
+## Plant corpus
+
+`data/market_plants.json` is the cross-tier defect story: one `name` per known
+defect, its `expected` `C-*` id(s), the `scope` it is scanned at, `sql` (a string
+binds `?` to the deal; a `{sql, binds}` object names its arguments), typed
+`overrides`, the sandbox drive flags (`month`, `red`, `silent`, `gate`,
+`prize`, `fuzz`) and, for tier-C plants, an `alloy.broken` stem under
+`tools/formal/market/broken/`. Alloy linkage is map-only — no stub generation
+from SQL — and `tools/check_alloy.py --broken-from data/market_plants.json`
+turns the maps into the tier-2 variant list, so no workflow keeps a second one.
+
+`python tools/check_market_constraints.py --check` fails when a plant id is not
+in the registry or is deferred, when a scope is not one the oracle declares,
+when a mapped broken variant is missing, when a broken variant has no plant, or
+when a consumer (`constraints.gd`, `fuzz.gd`, the constraint suite) drops the
+corpus, keeps its own plant table, or probes a name the corpus lacks.
 
 **Cost.** `--bench` prints `after_deal` (best of nine) and the world scope (best
 of three). The bound is 2 ms and 400 ms. The deal scope reads one bundle of
@@ -131,9 +149,10 @@ oracle edits; the fuzz never enters the merge gate.
 `tools/formal/market/model.als` declares every tier-C ID and checks it at a
 finite scope: `4 Deal, 3 Club, 3 Player, 4 Season, 6 Row, 8 Slice, 4 Event,
 3 Registration, 2 Rollback, 3 ForceStamp, 8 Int`. Each file under `broken/`
-removes one fact and must produce a counterexample: `signed_after_commit`
-(C-MONEY-02), `one_shot_amort` (C-AMORT-01) and `bonus_uncounted` (C-FFP-02).
-The model must also be satisfiable, so a `sanity` run must find an instance.
+removes one fact and must produce a counterexample; the six variants are named
+by the plant corpus maps (`signed_after_commit`, `one_shot_amort`,
+`bonus_uncounted`, `wage_skipped`, `arrears_ignored`, `tv_twin`). The model must
+also be satisfiable, so a `sanity` run must find an instance.
 
 `tools/check_alloy.py` runs the proof against a pinned Alloy 6.2.0 jar whose
 SHA-256 the tier-2 workflow verifies, inside a 10-minute job. The drift gate
