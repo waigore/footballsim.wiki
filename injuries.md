@@ -67,7 +67,8 @@ his return date, while a ban belongs to the competition that booked it
   watched one does; the event is graded by the same table.
 - An injured player is **unavailable in every competition**: the expected XI
   skips him ([Season — Lineups](season)), and the briefing lists him under `OUT`
-  for whichever fixture is next, league or cup.
+  for whichever fixture is next, league or cup. The body-wide and OUT predicates
+  are [Availability constraints](availability-constraints).
 
 ## Interactions
 

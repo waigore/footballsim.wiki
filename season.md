@@ -385,6 +385,9 @@ Every club carries its absentees through the season, on both outcome paths
   either surface ([UX — Team dashboard](team-dashboard),
   [UX — Player dashboard](player-dashboard)).
 
+The named predicates and their tiers are [Availability
+constraints](availability-constraints).
+
 ## Lineups
 
 Every club fields the strongest eligible player in each slot of its preferred

@@ -51,6 +51,8 @@ that competition ([DR-20261128-34](dr-20261128-34)).
   the club plays, including next season.
 - One player can hold an injury and bans in two competitions at once: each is
   its own row.
+- The scoping, OUT-list and boundary predicates are [Availability
+  constraints](availability-constraints).
 
 ## When a ban applies
 

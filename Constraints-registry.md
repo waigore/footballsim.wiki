@@ -34,7 +34,7 @@ python tools/check_constraints_all.py --self-test
 python tools/check_constraints_all.py --bench
 ```
 
-Domains: [Availability constraints](availability-constraints) (#670, pending),
+Domains: [Availability constraints](availability-constraints),
 [Lineup constraints](lineup-constraints), [Season geometry constraints](season-geometry-constraints),
 [Rollover constraints](rollover-constraints), [Substitutions constraints](substitutions-constraints),
 [Fixtures constraints](fixtures-constraints), and [Market constraints](market-constraints).
