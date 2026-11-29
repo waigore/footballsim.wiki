@@ -20,7 +20,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #603 Extra-time match rules by competition (container) | in progress | [evidence/issue-603](evidence/issue-603) |
-| #566 Extra-time bench budget and named bench size by competition | in progress | [evidence/issue-566](evidence/issue-566) |
+| #566 Extra-time bench budget and named bench size by competition | ready for review (merged #611) | [evidence/issue-566](evidence/issue-566) |
 | #604 Extra-time added time bands and stoppage tally | in progress | [evidence/issue-604](evidence/issue-604) |
 | #605 State the shootout law on a rules page | in progress | [evidence/issue-605](evidence/issue-605) |
 | #539 Squad list when young players age out of free slots | in progress | [evidence/issue-539](evidence/issue-539) |
