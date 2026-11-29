@@ -1,6 +1,7 @@
 # Evidence — issue #595
 
 - Issue: https://github.com/waigore/footballsim/issues/595 (#586 container)
+- PR: #662
 - Platform(s) exercised: Linux headless (Godot 4.7.2, gd-tools, `market_sim` CLI)
 
 ## Expected
@@ -23,10 +24,10 @@
 
 ```text
 $ python tools/check_market_constraints.py --check --alloy tools/formal/market/model.als --print-summary
-31 predicates, 31 with tiers, 0 deferred
+39 predicates, 39 with tiers, 0 deferred
 ```
 
-The oracle's `DEFERRED` set is empty; `MarketConstraints.checked_ids()` names 31.
+The oracle's `DEFERRED` set is empty; `MarketConstraints.checked_ids()` names all of them.
 
 ### Tier A plants
 
@@ -60,16 +61,15 @@ Both `cup_settle` and `uefa_win` appear in the transcript each run.
 
 ```text
 $ gd-tools test tests/test_market_constraints.gd
-[OK] All 24 test(s) passed.
+[OK] All 23 test(s) passed.
 
 $ gd-tools test tests/test_market_fuzz.gd
 [OK] All 4 test(s) passed.
 ```
 
 `tests/test_market_constraints.gd` covers the clean paid league scanning green,
-the doubled crown reported as `C-PRIZE-02`, a `tv:PL` twin reported as
-`C-PRIZE-02`, both plants caught and deterministic, and the registry matching the
-oracle at 31 tiered / 0 deferred.
+the doubled crown reported as `C-PRIZE-02`, both plants caught and
+deterministic, and the registry matching the oracle at 39 tiered / 0 deferred.
 
 ## Notes
 
