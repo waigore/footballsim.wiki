@@ -32,6 +32,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #617 Bidding wars L3: news and roundup kinds | ready for review (merged #642) | [issue-617](issue-617) |
 | #618 Bidding wars L4: Transfer Hub, war sheet and god doors | ready for review (PR #645, merged #626/#642) | [evidence/issue-618](evidence/issue-618) |
 | #619 Bidding wars L5: market_sim war verb and tests | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
+| #593 Market constraints L6: C-WAGE predicates | ready for review (merged #651, #657) | [evidence/issue-593](evidence/issue-593) |
+| #596 Market constraints L8: C-ARREARS predicates | ready for review (merged #651, #657) | [evidence/issue-596](evidence/issue-596) |
 | #589 Market constraints L3: commit atomicity | ready for review (merged #627) | [evidence-issue-589](evidence-issue-589) |
 | #614 Bidding wars L0: wiki domains and Design Record | ready for review | [evidence/issue-614](evidence/issue-614) |
 | #588 Market constraints L1: multi-season amortisation schedule | ready for review (merged #621, #623, #624) | [evidence/issue-588](evidence/issue-588) |
