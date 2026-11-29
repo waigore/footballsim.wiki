@@ -19,6 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #671 Lineup constraint domain: the XI never fields an ineligible player | ready for review (merged #685) | [evidence/issue-671](evidence/issue-671) |
 | #622 Cup-tied: two clubs in domestic cups, one club across UEFA | resolved (merged #653, #659) | [evidence/issue-622](evidence/issue-622) |
 | #592 Market constraints L5: Tier C Alloy model on CI tier 2 | ready for review (merged #647) | [evidence/issue-592](evidence/issue-592) |
 | #591 Market constraints L4: Tier B property fuzz on CI tier 2 | ready for review (merged #647) | [evidence/issue-591](evidence/issue-591) |

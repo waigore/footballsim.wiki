@@ -64,7 +64,9 @@ that competition ([DR-20261128-34](dr-20261128-34)).
   the fixture skips him ([Season — Lineups](season)), the pre-match briefing
   lists him under `OUT` as `N MATCHES`, and the encyclopedia reads the day his
   ban ends (`BACK 5/SEP/2026`, the fixture that serves the last match of it, or
-  `BACK AFTER SEASON` when the competition has none left).
+  `BACK AFTER SEASON` when the competition has none left). The XI fields nobody
+  unavailable unless fewer than eleven are fit ([Lineup
+  constraints](lineup-constraints), `C-LINEUP-02`).
 
 ## Save
 

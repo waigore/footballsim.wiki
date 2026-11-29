@@ -1,0 +1,100 @@
+# Lineup constraints
+
+The lineup's named invariants: what the strongest XI must always hold true when
+it is composed from a squad, a competition and the day's availability. This page
+is the prose view. The machine view is `data/lineup_constraints.json`, and the
+repo mirrors this page at `data/lineup_constraints.md`, so both move in the same
+change. The checker `python tools/check_lineup_constraints.py --check
+--print-summary` fails when an ID is on one side and not the other, when an ID
+repeats, when an entry has neither tiers nor a deferral, or when a tier is not
+A, B or C.
+
+The lineup does not own eligibility or availability. It cites the facts another
+domain owns and must not restate them:
+
+| Cited id | Owner | What it says |
+|----------|-------|--------------|
+| C-ELIG-01, C-ELIG-07, C-ELIG-08 | market | who is selectable for a competition (registration, list, cup-tied) |
+| C-AVAIL-01, C-AVAIL-02, C-AVAIL-03 | availability | competition-scoped bans, body-wide injuries, the `OUT` list |
+
+So who may be picked is [Registration and associations](registration)'s answer
+and what a ban or knock costs is [Suspensions](suspensions) and
+[Injuries](injuries)' answer. This page only says the XI never breaks those
+answers.
+
+## The predicates
+
+Tiers name the proof that owns the predicate:
+
+| Tier | Proof | Runs |
+|------|-------|------|
+| A | Runtime oracle, check only | sandbox and tests now; debug builds assert |
+| B | Seeded property fuzz | CI tier 2, never the merge gate |
+| C | Alloy model at `tools/formal/lineup/` | CI tier 2, never the merge gate |
+
+| ID | Meaning | Tiers |
+|----|---------|-------|
+| C-LINEUP-01 | The XI never holds a player ineligible for that competition (registration, list or cup-tied), with no exception. | A, B, C |
+| C-LINEUP-02 | The XI holds no unavailable player unless fewer than eleven eligible players are fit; then it fills from injured and suspended only and may kick off short. | A, B, C |
+| C-LINEUP-03 | Exactly one keeper when a keeper is eligible and available; with none, an outfield player takes the slot. | A, B, C |
+| C-LINEUP-04 | The XI saved against the competition is the XI both outcome paths field. | A, B |
+
+## The defect this domain fixes
+
+`scripts/sim/league/strongest_xi.gd` used to refill the XI from one bucket that
+held availability and eligibility together. When fewer than eleven players were
+fit, a cup-tied or unlisted player could take a slot that `C-ELIG-08` says he
+must not — while the market said the XI skips him. The pick now drops every
+ineligible player before any refill, so `C-LINEUP-01` holds with no exception.
+Only the availability-only fallback (`C-LINEUP-02`) can field an injured or
+suspended body, and only when the fit list is short of eleven.
+
+## Tier A: the runtime oracle
+
+`scripts/sim/league/lineup_constraints.gd` reads the saved XI (the player rows
+with `squad = 'starters'`) and recomputes eligibility and availability on its
+own, so it cannot share the picker's own bucket. It is check only: it writes no
+player row, and it runs after the XI is saved, never inside the pick. With
+`audit_enabled` it runs from `StrongestXI.apply`; the suite and the plant probes
+turn it off so a planted breach is reported, not fatal. A breach is recorded
+once per `(predicate, detail)` in `save_meta['lineup_constraint_breaches']`,
+capped at 64, and a release build never aborts a match.
+
+## Plant corpus
+
+`data/lineup_plants.json` names every known-defect plant once: `name`, its
+expected `C-*` id, the `scope`, `sql` bound to the club, typed `overrides` and,
+for the tier-C plants, an `alloy.broken` stem under
+`tools/formal/lineup/broken/`. A plant flagged `miss` is the must-miss control:
+its SQL touches no checked column, so it must never report its id. `--plants`
+fails when a plant id is absent from the registry, a scope is unknown, a mapped
+broken variant is missing, a variant has no plant, or the corpus holds no
+control.
+
+## Tier C: the Alloy model
+
+`tools/formal/lineup/model.als` declares every tier-C ID and checks it at a
+finite scope: a `Player` with eligibility, availability and keeper bits, and a
+`Lineup` with its saved and fielded sets. Each file under `broken/` removes one
+fact and must produce a counterexample (`ineligible_fielded`,
+`unavailable_fielded`, `two_keepers`); the model must also be satisfiable. It
+runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during gameplay.
+
+## Where the rules live
+
+- Who is selectable: [Registration and associations](registration).
+- What a ban costs and how long: [Suspensions](suspensions).
+- Bodies out by injury: [Injuries](injuries).
+- The season loop that fields the XI: [Season](season).
+
+## For agents
+
+- Registry: `data/lineup_constraints.json`; mirror: this page.
+- Checker: `python tools/check_lineup_constraints.py --check --print-summary`,
+  `--plants`, `--alloy tools/formal/lineup/model.als`, `--oracle
+  scripts/sim/league/lineup_constraints.gd`.
+- Domain id `lineup`; family token `LINEUP`. Owns the four `C-LINEUP-*`; cites
+  `C-ELIG-*` and `C-AVAIL-*`. Cross-domain resolution lands with the ownership
+  map in #676.
+- Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
+  the machine view.

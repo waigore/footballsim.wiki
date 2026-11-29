@@ -385,11 +385,14 @@ Every club carries its absentees through the season, on both outcome paths
 
 Every club fields the strongest eligible player in each slot of its preferred
 formation: the exact role first, then another role on the same line, then the
-best remaining player (a keeper only keeps). A player the season has ruled out
-(injured or suspended) is skipped; if fewer than eleven are fit, the remaining
-slots take the best ruled-out bodies so the side still kicks off with eleven.
-The chosen eleven is written into the save's own player rows, so the Poisson path
-and the match engine field the same side all season.
+best remaining player (a keeper only keeps). A player **ineligible** for the
+competition — unregistered, unlisted or cup-tied — is never fielded, with no
+exception. A player the season has ruled out (injured or suspended) is skipped
+unless fewer than eleven eligible players are fit; then the remaining slots take
+the best ruled-out bodies so the side still kicks off, possibly short. The
+chosen eleven is written into the save's own player rows, so the Poisson path
+and the match engine field the same side all season. The four facts are named
+and proved in [Lineup constraints](lineup-constraints).
 
 ## Outcomes
 

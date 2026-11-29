@@ -198,7 +198,9 @@ about the same signing.
 - Domestic lists and permits (rest of L9): `MarketEligibility` owns the counts,
   `MarketRegistration` owns the rows, the season-one bootstrap and the window
   freeze; `MarketDealRules.list_check` asks it after the UEFA lists; a permit
-  failure writes `ineligible`; `StrongestXI` drops him. The club page block is
+  failure writes `ineligible`; `StrongestXI` drops him. The XI never fields an
+  ineligible player with no exception ([Lineup constraints](lineup-constraints),
+  `C-LINEUP-01`). The club page block is
   `WikiRegistration`/`WikiTeam`. Isolated run:
   `godot --headless --path . --script res://tools/market_sim.gd -- register --competition PL --inject homegrown_min`
   ([DR-20261128-42](dr-20261128-42)).
