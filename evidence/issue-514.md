@@ -2,7 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/514
 - Parent: #512 (UI architecture: Controls, reactive bus, Theme, CI)
-- PRs: this slice is the first screen conversion
+- Status: first screen converted; issue stays open for the remaining surfaces
+- PRs: https://github.com/waigore/footballsim/pull/600 (merged)
 - Platform(s) exercised: macOS arm64, 1600x900; phone overlay forced at
   `--ui-scale=2.19` (headless, design space 730x411)
 
