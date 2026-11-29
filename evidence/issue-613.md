@@ -32,7 +32,7 @@ From the container:
 
 ```
 $ gd-tools test tests/test_market_wars.gd
-8 passed
+13 passed
   open-or-join is one war per player
   open wars persist across a snapshot restore
   raise lifts the bid; withdraw clears the active bid
@@ -41,6 +41,17 @@ $ gd-tools test tests/test_market_wars.gd
   committed money nets off MarketNeeds.budget
   a block writes the player-level veto and stops another buyer
   the seller matrix excludes wage; derby is English-only
+  records and lifecycle guards; empty and closed refusals
+  a sole withdrawal collapses; force picks a bid
+  a clause bid and a quiet sole bid settle on the tick
+  loan obligations score on the seller matrix
+
+$ gd-tools test tests/test_market_ui.gd
+16 passed
+  the LIVE INTEREST band opens the war sheet
+  the war sheet lays out open and closed wars, and paints its body
+  the god doors force a winner and block the window
+  the player IN DEMAND and club LIVE INTEREST blocks read the war
 ```
 
 ### Existing market suites after the change
