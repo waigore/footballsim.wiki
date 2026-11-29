@@ -79,8 +79,9 @@ associations.
 **Commit order, in one transaction:** re-validate, move the money, write the
 contract, write the registration, write the history, stamp the market day.
 `signed` is written inside that transaction, so a rolled-back commit moves no
-cash and leaves no `signed` deal. News is a projection written after commit.
-([DR-20261129-04](dr-20261129-04).)
+cash and leaves no `signed` deal. Every write in it is checked: a contract or
+registration write that fails rolls the whole commit back. News is a projection
+written after commit. ([DR-20261129-04](dr-20261129-04).)
 
 **Validators, in order**, each with a reason code:
 
