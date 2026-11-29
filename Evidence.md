@@ -19,6 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #561 A UCL Q1 first leg is captioned MATCHDAY 1 | in progress | [evidence/issue-561](evidence/issue-561) |
 | #558 The full-time card hides goals without naming their club | in progress | [evidence/issue-558](evidence/issue-558) |
 | #559 The league table heading scrolls away from its rows | in progress | [evidence/issue-559](evidence/issue-559) |
 | #557 The picker club count is cut mid-word | in progress | [evidence/issue-557](evidence/issue-557) |
