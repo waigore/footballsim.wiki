@@ -60,6 +60,24 @@ turn it off so a planted breach is reported, not fatal. A breach is recorded
 once per `(predicate, detail)` in `save_meta['constraint_breaches']` under `lineup:`,
 capped at 64, and a release build never aborts a match.
 
+## Tier B: the seeded corpus
+
+`tests/test_lineup_fuzz.gd` draws eligibility and availability masks from a
+fixed seed. It proves the pick never fields an ineligible or unavailable player,
+holds exactly one keeper when one is fit, and — for `C-LINEUP-04` — applies the
+XI and compares the saved rows with the XI `StrongestXI.pick` returns and the XI
+the pre-match briefing shows. A drift control benches a saved starter and
+requires the parity check to fail, so the comparison cannot pass by accident.
+
+## Review revision (2026-11-29)
+
+The review found the registry said "eligible keeper" while the picker, the
+check and the page required a keeper who is also available. `C-LINEUP-03` now
+reads "eligible and available"; a new Tier A test suspends one of two keepers
+and requires the fit keeper to fill the slot. The saved-XI rule was also marked
+for the seeded check without being compared there; the Tier B corpus now does
+that comparison.
+
 ## Plant corpus
 
 `data/lineup_plants.json` names every known-defect plant once: `name`, its

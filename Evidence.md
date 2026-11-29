@@ -26,7 +26,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #673 Constraints domain: rollover | in progress (PR #696) | [evidence/issue-673](evidence/issue-673) |
 | #672 Season-geometry constraint domain: membership, access, cup pools | ready for review (merged #695) | [evidence/issue-672](evidence/issue-672) |
 | #680 RESULTS roundup: compact Home–score–Away grid | in progress | [evidence/issue-680](evidence/issue-680) |
-| #671 Lineup constraint domain: the XI never fields an ineligible player | ready for review (merged #685, #688) | [evidence/issue-671](evidence/issue-671) |
+| #671 Lineup constraint domain: the XI never fields an ineligible player | in progress (revision PR #699) | [evidence/issue-671](evidence/issue-671) |
 | #622 Cup-tied: two clubs in domestic cups, one club across UEFA | resolved (merged #653, #659) | [evidence/issue-622](evidence/issue-622) |
 | #592 Market constraints L5: Tier C Alloy model on CI tier 2 | ready for review (merged #647) | [evidence/issue-592](evidence/issue-592) |
 | #591 Market constraints L4: Tier B property fuzz on CI tier 2 | ready for review (merged #647) | [evidence/issue-591](evidence/issue-591) |

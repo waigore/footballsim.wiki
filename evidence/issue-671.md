@@ -88,3 +88,28 @@ merge gate.
 - The domain cites market eligibility and availability by id; cross-domain
   resolution lands with the ownership map in #676, so citations are
   shape-checked here until it lands.
+
+## Revision (2026-11-29) — reviewer defects fixed
+
+Review returned the issue because the registry's keeper rule said "eligible"
+while the picker, the check and the page require a keeper who is also
+available, and because `C-LINEUP-04` was marked Tier B without the seeded check
+ever comparing the saved XI.
+
+- `C-LINEUP-03` now reads "eligible and available". A new Tier A test
+  (`test_an_unavailable_keeper_does_not_count_as_the_one_keeper`) suspends one
+  of two keepers and requires the fit keeper to fill the slot.
+- `tests/test_lineup_fuzz.gd` now applies the XI and compares the saved rows
+  with `StrongestXI.pick` and `PreMatchModel`, with a drift control that must
+  fail. The Tier A drift test remains.
+
+Revision PR: https://github.com/waigore/footballsim/pull/699
+
+```text
+$ python3 tools/check_lineup_constraints.py --check --print-summary
+4 predicates, 4 with tiers, 0 deferred, 0 plants, 0 controls, 0 alloy maps
+$ python3 tools/check_lineup_constraints.py --plants --print-summary
+0 predicates, 0 with tiers, 0 deferred, 5 plants, 1 controls, 3 alloy maps
+$ gd-tools test tests/test_lineup_constraints.gd tests/test_lineup_fuzz.gd
+[OK] All 19 test(s) passed.
+```
