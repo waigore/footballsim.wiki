@@ -76,8 +76,10 @@ free-agent move in a single transaction.
 associations.
 
 **Commit order, in one transaction:** re-validate, move the money, write the
-contract, write the registration, write the history, write the news, stamp the
-market day.
+contract, write the registration, write the history, stamp the market day.
+`signed` is written inside that transaction, so a rolled-back commit moves no
+cash and leaves no `signed` deal. News is a projection written after commit.
+([DR-20261129-04](dr-20261129-04).)
 
 **Validators, in order**, each with a reason code:
 
@@ -86,9 +88,16 @@ market day.
 3. the terms are complete;
 4. the player consents;
 5. the buying club has the cash;
-6. the buying club passes its FFP check;
-7. the squad list, homegrown and permit checks;
-8. international clearance, where it applies.
+6. the projected annual wage fits the club's `wage_budget`;
+7. the buying club passes its FFP check;
+8. the squad list, homegrown and permit checks;
+9. international clearance, where it applies.
+
+The `wage_budget` step and the arrears refusal are accepted design that lands
+with [#598](https://github.com/waigore/footballsim/issues/598) and
+[#599](https://github.com/waigore/footballsim/issues/599); the list above is the
+target order from [DR-20261129-04](dr-20261129-04), which names them at their
+position so the pipeline never reshuffles when they land.
 
 Money moves **only** on `signed`. A failed clearance leaves every balance
 unchanged. A refused registration still signs the deal and moves the fee, but
@@ -162,13 +171,30 @@ invented to make the arithmetic look older.
 
 ## God's three verbs
 
-| Action | Skips consent | Skips cash | Skips FFP | Skips window | Skips list or permit |
-|--------|:---:|:---:|:---:|:---:|:---:|
-| **force** | yes | yes | yes, logged `ffp_override` | no | no — signs, may be ineligible |
-| **block** | — | — | — | — | kills the instance; records a veto for this player and buyer this window |
-| **rewrite** | no | no | no | no | no — re-runs the whole pipeline |
+| Check | Normal | Obligation | Force |
+|-------|--------|------------|-------|
+| window | refuse | skip | **refuse** |
+| club | refuse | player must be at the loanee | refuse |
+| terms | refuse | refuse | refuse |
+| consent | refuse | skip | skip |
+| cash | refuse | skip | skip |
+| wage_budget | refuse | skip | skip + stamp |
+| ffp | refuse | skip | skip + stamp |
+| list | refuse | refuse | signed + `ineligible` |
+| arrears | refuse | refuse | skip + stamp |
 
-A force can never bypass the window or the list and permit checks. A closed
+The `wage_budget` and `arrears` rows are deferred with
+[#598](https://github.com/waigore/footballsim/issues/598) and
+[#599](https://github.com/waigore/footballsim/issues/599); every other row is
+live today. The predicates behind them are marked deferred on
+[Market constraints](Market-constraints).
+
+**Force** is the only verb that skips a check to sign; **block** kills the
+instance and records a veto for this player and buyer this window; **rewrite**
+re-runs the whole pipeline. A force can never bypass the window, and a list
+failure still signs but leaves the player `ineligible`. The whole matrix is
+[DR-20261128-28](dr-20261128-28); the atomicity that binds it is
+[DR-20261129-04](dr-20261129-04). A closed
 window disables the panel with the reason and the opening date; it is never a
 silent no-op. The matrix is [DR-20261128-28](dr-20261128-28).
 

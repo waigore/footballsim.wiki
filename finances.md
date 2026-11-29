@@ -80,8 +80,16 @@ shipped seed itself is never rewritten. Until the ledger owns
 
 - Volume is about **9k rows per season**; there is no pruning before roughly 20
   seasons.
-- **Amortisation** is fee ÷ contract years, spread on the buyer's books. It is
-  owned here and read by FFP; it is not a cash movement.
+- **Amortisation** is the fee spread across the contract's seasons on the
+  buyer's books, and it is not a cash movement. A fee F over N years posts N
+  slices: `floor(F/N)` for each of the first `N-1` seasons and
+  `F - (N-1)·floor(F/N)` for the last, so the slices sum to exactly F. The first
+  slice posts in the deal's own season, not the season the save happens to be
+  in, and each later season boundary posts the next slice once. A permanent sale
+  or release stops the schedule: the unposted slices are voided and the remaining
+  book value is written off once in the disposal season, so the deal totals
+  exactly F over its life. There is no proration in v1 — a January signing takes
+  a full slice in its signing season. ([DR-20261129-04](dr-20261129-04).)
 - A wage line is written each market day for each player's share; a loan writes
   two lines that sum to the weekly wage.
 
@@ -92,6 +100,12 @@ A domestic rolling **three-year** test. A club's measure is
     football earnings = revenue − wages − amortisation − agent fees
 
 - Per-association thresholds and rolling-year parameters.
+- Each `club_ledger.kind` is total and single-valued against the measure:
+  `gate`, `commercial` and `prize` are revenue; `wage` is a cost; `agent` (which
+  also carries the signing bonus today) is a cost; `fee`, `sell_on`,
+  `solidarity`, `training` and `ffp` are capital and sit outside the measure;
+  `amortisation` is a cost. The assignment is the rules decision recorded in
+  [DR-20261129-04](dr-20261129-04), not a code shortcut.
 - **Domestic only.** UEFA entrants are not assessed against a UEFA rule set
   ([DR-20261128-29](dr-20261128-29)).
 - **Two sanctions:** an embargo that refuses incoming registrations while the

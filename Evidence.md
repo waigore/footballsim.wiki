@@ -19,6 +19,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #588 Market constraints L1: multi-season amortisation schedule | in progress | [evidence/issue-588](evidence/issue-588) |
+| #587 Market constraints L0: predicate registry, checker, Design Record | in progress | [evidence/issue-587](evidence/issue-587) |
 | #603 Extra-time match rules by competition (container) | ready for review | [evidence/issue-603](evidence/issue-603) |
 | #566 Extra-time bench budget and named bench size by competition | ready for review (merged #611) | [evidence/issue-566](evidence/issue-566) |
 | #604 Extra-time added time bands and stoppage tally | ready for review | [evidence/issue-604](evidence/issue-604) |

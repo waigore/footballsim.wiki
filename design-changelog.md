@@ -1,3 +1,8 @@
+## DR-20261129-04 — The market's invariants are one registry, proved at three tiers
+- **Change:** The market's named invariants become a machine-readable registry (`data/market_constraints.json`, 31 predicates, 24 with tiers and 7 deferred to #597/#598/#599) mirrored by a Market constraints wiki page and checked by `tools/check_market_constraints.py` on tier-1 CI; multi-season amortisation posts `floor(F/N)` per season with the remainder on the last slice in the deal's own season, and a permanent sale or release voids the remainder and writes the book value off once, so total amortisation is exactly the fee; the `KIND`→FFP assignment is recorded as total and single-valued.
+- **Impact:** Wiki: Market constraints (new), Finances, Transfers, Design Records, Design Changelog, Evidence; code: `data/market_constraints.json`, `tools/check_market_constraints.py`, `market_amortisation.gd`, `market_finance.gd`, `market_deal_commit.gd`, `market_loans.gd`, `season_rollover.gd`, `season_ageing.gd`, `league_save_schema.gd`, `pl_db.gd`, `tools/market_sim/amort.gd`, `.github/workflows/ci.yml`, `tests/impact_map.toml`; issues #587, #588.
+- **Record:** [DR-20261129-04](dr-20261129-04)
+
 ## DR-20261129-03 — Extra-time periods own their own added time
 - **Change:** Added time owns the bands for both extra periods (about 20–60s then 15–50s); the stoppage tally resets when extra time begins and again at the second period, so no period inherits another's count; Match cites that page instead of restating the figures.
 - **Impact:** Wiki: Added time, Match, Design Records, Design Changelog; code: `match_engine_decider.gd`; issue #604.
