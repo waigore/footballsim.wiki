@@ -20,7 +20,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #544 CI tier 2: gate failed on main | ready for review (merged #554) | [evidence/issue-544](evidence/issue-544) |
-| #513 UI architecture: reactive bus and screen state extraction | in progress (#530 merged; shell + encyclopedia on the bus, host ports #584) | [evidence/issue-513](evidence/issue-513) |
+| #513 UI architecture: reactive bus and screen state extraction | ready for review (merged #530, #584) | [evidence/issue-513](evidence/issue-513) |
 | #512 UI architecture: Controls, reactive bus, Theme, CI | base landed (DR-20261128-37; #518, #528, #530, #536, #537); Controls sweep open | [evidence/issue-512](evidence/issue-512) |
 | #516 arch-lint gates for Controls, reactivity, canvas budget | in progress (merged #536; #582 new-file enforcement); ceiling flip waits on #514 | [evidence/issue-516](evidence/issue-516) |
 | #522 Sim package subdivision and one-way dependency CI | code complete (DR-20261128-39); PR #546 open on tier-1 job timeout | [evidence/issue-522](evidence/issue-522) |

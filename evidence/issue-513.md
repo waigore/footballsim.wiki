@@ -1,7 +1,7 @@
 # Evidence — issue #513
 
 - Issue: https://github.com/waigore/footballsim/issues/513
-- PRs: [#530](https://github.com/waigore/footballsim/pull/530) (bus, hub state bag, season subscription), [#584](https://github.com/waigore/footballsim/pull/584) (shell + encyclopedia on the bus, narrow host ports)
+- PRs: [#530](https://github.com/waigore/footballsim/pull/530) (bus, hub state bag, season subscription, merged), [#584](https://github.com/waigore/footballsim/pull/584) (shell + encyclopedia on the bus, narrow host ports, merged)
 - Platform(s) exercised: macOS arm64 at 1600x900 (captures); headless suites and e2e smoke
 
 ## Expected
@@ -69,6 +69,13 @@ arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
 $ python3 tools/lint_ui.py
 ui-lint OK (RUB-P3-06: canvas, palette, fonts, hit-rects, reactive views).
 ```
+
+## Status
+
+The triage items on the issue are done: the shell and encyclopedia ride the
+bus, and every `*_host.gd` / `*_screen.gd` / `*_pages.gd` file is free of broad
+`game.*` reach-ins. The Design Record [DR-20261128-37](dr-20261128-37) already
+records the bus shape.
 
 ## Notes
 
