@@ -261,3 +261,8 @@ ends for the club carries into next season ([Suspensions](suspensions),
   fixture is separate from the domestic one; a club plays both.
 - **No Super Cup.** The two winners are named on their own podiums and no fixture
   is created between them.
+
+## Constraints
+
+European entry geometry is [Season geometry constraints](season-geometry-constraints);
+fixture date integrity is [Fixtures constraints](fixtures-constraints).

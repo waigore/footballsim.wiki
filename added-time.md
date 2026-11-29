@@ -36,3 +36,8 @@ The stoppage tally **resets when extra time begins** and again when the second e
 - A restart taker never holds play up past the half's limit (`_restart_patience` clamps to `2700 + added[0]` / `5400 + added[1]`).
 - The broadcast clock reads `45:00 +mm:ss` and `90:00 +mm:ss` once the limit is passed; the half only ends when added time is played out. Extra time reads `91:00–105:00` and `106:00–120:00` the same way.
 - The scoreboard label switches to **HALF TIME** / **FULL TIME** in the same tick the half ends.
+
+## Constraints
+
+The extra-time bench grant is [Substitutions constraints](substitutions-constraints)
+(`C-SUB-05`).

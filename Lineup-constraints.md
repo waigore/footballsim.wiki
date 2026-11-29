@@ -57,7 +57,7 @@ own, so it cannot share the picker's own bucket. It is check only: it writes no
 player row, and it runs after the XI is saved, never inside the pick. With
 `audit_enabled` it runs from `StrongestXI.apply`; the suite and the plant probes
 turn it off so a planted breach is reported, not fatal. A breach is recorded
-once per `(predicate, detail)` in `save_meta['lineup_constraint_breaches']`,
+once per `(predicate, detail)` in `save_meta['constraint_breaches']` under `lineup:`,
 capped at 64, and a release build never aborts a match.
 
 ## Plant corpus
@@ -94,7 +94,7 @@ runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during gameplay.
   `--plants`, `--alloy tools/formal/lineup/model.als`, `--oracle
   scripts/sim/league/lineup_constraints.gd`.
 - Domain id `lineup`; family token `LINEUP`. Owns the four `C-LINEUP-*`; cites
-  `C-ELIG-*` and `C-AVAIL-*`. Cross-domain resolution lands with the ownership
-  map in #676.
+  `C-ELIG-*` and `C-AVAIL-*`. Citations resolve against
+  `data/constraint_ownership.json` ([Constraint ownership](constraints-registry)).
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
   the machine view.

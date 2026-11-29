@@ -1,0 +1,40 @@
+# Constraint ownership and registry
+
+One schema, one checker, one owner per shared fact (#676). The market stack is
+the template; the six season domains reuse it.
+
+| Path | Role |
+|------|------|
+| `data/<domain>_constraints.json` | machine view, one per domain |
+| `data/<domain>_constraints.md` | offline mirror of the wiki page |
+| `data/<domain>_plants.json` | known-defect corpus |
+| `data/constraint_ownership.json` | one owner and its citing domains per fact |
+| `tools/constraints_registry.py` | the validation rules |
+| `tools/check_<domain>_constraints.py` | thin CLIs |
+| `tools/check_constraints_all.py` | cross-domain pass |
+| `scripts/sim/league/constraint_oracles.gd` | the one dispatch hook |
+
+A registry entry carries `owner` (defaulting to its file's domain) and an
+optional `cites` list. A citation resolves against the ownership map, never
+against another domain's registry, so no domain blocks a sibling. A citation to
+an owner registry that has not landed is reported `pending` while that owner
+issue is open; `--check` exits 0 and `--strict` exits 1. The theme closes at
+zero pending.
+
+`ConstraintOracles.after(commit, ctx)` is the only hook in the settle and
+rollover commits. A domain registers a check in `ConstraintOracles.REGISTRY`
+instead of editing a commit site. A breach records once per `<domain>:<C-ID>`
+under `save_meta['constraint_breaches']`, capped at 64 per domain, and never
+aborts a release match.
+
+```bash
+python tools/check_constraints_all.py --check
+python tools/check_constraints_all.py --check --strict
+python tools/check_constraints_all.py --self-test
+python tools/check_constraints_all.py --bench
+```
+
+Domains: [Availability constraints](availability-constraints) (#670, pending),
+[Lineup constraints](lineup-constraints), [Season geometry constraints](season-geometry-constraints),
+[Rollover constraints](rollover-constraints), [Substitutions constraints](substitutions-constraints),
+[Fixtures constraints](fixtures-constraints), and [Market constraints](market-constraints).

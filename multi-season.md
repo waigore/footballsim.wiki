@@ -91,3 +91,9 @@ new-save prompt; nothing is backfilled or migrated
 - Code: `SeasonSettle`, `LeagueClock`, the archive tables and the podium door;
   market tables gain `season_index`.
 - Rules landed by #439; code by #440 (L1) and #451 (L13).
+
+## Constraints
+
+The rollover's declared step order and its trace are
+[Rollover constraints](rollover-constraints); what survives the boundary is
+[Availability constraints](availability-constraints) (`C-AVAIL-05`).

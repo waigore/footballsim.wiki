@@ -54,3 +54,9 @@ An [injured](injuries) player leaves at once. The manager's replacement uses a n
 - Concussion substitutions and additional permanent concussion replacements.
 - Extra allotted stoppage for injuries beyond the global second-half added-time formula ([Added time](added-time)).
 - Player-triggered substitutions (the viewer watches; it does not manage).
+
+## Constraints
+
+The bench, change and window budget is proved by
+[Substitutions constraints](substitutions-constraints); the injury-substitution
+window is `C-SUB-04`.

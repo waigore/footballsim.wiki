@@ -249,3 +249,9 @@ Amounts are balance knobs in `data/market_rules.json` §`prize`;
   `competition_member` marks the entry pools.
 - Tests: `tests/` cup format, draw determinism, tie settlement, calendar chunking,
   save/load and Europe cascade.
+
+## Constraints
+
+Cup draw integrity — unique keys and no club on two dates — is
+[Fixtures constraints](fixtures-constraints); the cup pools the rollover
+rebuilds are [Season geometry constraints](season-geometry-constraints).

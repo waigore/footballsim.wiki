@@ -502,3 +502,10 @@ registrations, windows, club money and the season rollover beside its football
 ([Transfers](transfers), [Finances](finances),
 [Multi-season](multi-season), [Registration and associations](registration)).
 What stays out is any coefficient roll into a second season.
+
+## Constraints
+
+Season membership and access are proved by
+[Season geometry constraints](season-geometry-constraints); the boundary order
+is proved by [Rollover constraints](rollover-constraints), and schedule
+integrity by [Fixtures constraints](fixtures-constraints).

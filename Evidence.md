@@ -19,6 +19,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #676 Constraint domains: one owner per shared fact | in progress (PR #696) | [evidence/issue-676](evidence/issue-676) |
+| #675 Constraints domain: fixtures | in progress (PR #696) | [evidence/issue-675](evidence/issue-675) |
+| #674 Constraints domain: substitutions | in progress (PR #696) | [evidence/issue-674](evidence/issue-674) |
+| #673 Constraints domain: rollover | in progress (PR #696) | [evidence/issue-673](evidence/issue-673) |
 | #672 Season-geometry constraint domain: membership, access, cup pools | in progress (PR #695) | [evidence/issue-672](evidence/issue-672) |
 | #671 Lineup constraint domain: the XI never fields an ineligible player | ready for review (merged #685, #688) | [evidence/issue-671](evidence/issue-671) |
 | #622 Cup-tied: two clubs in domestic cups, one club across UEFA | resolved (merged #653, #659) | [evidence/issue-622](evidence/issue-622) |
