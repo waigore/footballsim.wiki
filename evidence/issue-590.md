@@ -1,7 +1,7 @@
 # Evidence — issue #590
 
 - Issue: https://github.com/waigore/footballsim/issues/590
-- PRs: open — `feat/590-market-constraints-oracle`
+- PRs: merged — [#641](https://github.com/waigore/footballsim/pull/641), [#644](https://github.com/waigore/footballsim/pull/644)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2
 
 ## Expected
@@ -45,8 +45,12 @@ self-test: 8 bad shapes caught, a clean registry and oracle passed
 ### Suite
 
 ```text
-tests/test_market_constraints.gd — 12 passed, 0 failed
+tests/test_market_constraints.gd — 13 passed, 0 failed
 ```
+
+`test_world_scan_writes_nothing` fingerprints `club_ledger`, `club_finance`,
+`deal`, `player_registration` and `amort_schedule` (count plus rowid sum) around
+a world scan and asserts they are unchanged.
 
 ## Logs
 
@@ -95,6 +99,5 @@ self-test: 8 bad shapes caught, a clean registry and oracle passed
 Every tiered ID has a plant in `tests/test_market_constraints.gd`; the same
 scan without the plant is clean, so a check that always reports would fail. The
 oracle's `DEFERRED` table equals the registry's, checked in both directions by
-`tools/check_market_constraints.py --oracle`. C-FFP-02 became true: the commit
-gate now costs the signing bonus, solidarity and training, not just the fee and
-the wage.
+`tools/check_market_constraints.py --oracle`. C-FFP-02 became true in the same lane (#637 landed the gate fix first; this
+level reads it through `MarketFFP.projected_cost` and `MarketFFP.term`).
