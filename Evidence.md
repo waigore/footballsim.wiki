@@ -19,6 +19,12 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #613 Transfer bidding wars (container) | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
+| #615 Bidding wars L1: war/bid schema and lifecycle | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
+| #616 Bidding wars L2: AI join, raise, withdraw, eve resolve | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
+| #617 Bidding wars L3: news and roundup kinds | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
+| #618 Bidding wars L4: Transfer Hub, war sheet and god doors | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
+| #619 Bidding wars L5: market_sim war verb and tests | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #614 Bidding wars L0: wiki domains and Design Record | ready for review | [evidence/issue-614](evidence/issue-614) |
 | #588 Market constraints L1: multi-season amortisation schedule | ready for review (merged #621, #623, #624) | [evidence/issue-588](evidence/issue-588) |
 | #587 Market constraints L0: predicate registry, checker, Design Record | ready for review (merged #621) | [evidence/issue-587](evidence/issue-587) |
