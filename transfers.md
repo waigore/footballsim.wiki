@@ -128,6 +128,9 @@ keeps about 150 deals a window. The whole contract is
 | `blocked` | god vetoed the player for that window |
 | `expired` | the eve passed unresolved; a guard state, never a silent drop |
 
+The season settle collapses any war still `open` with reason `season_end`, so a
+war never survives into the next season even if its window never reached an eve.
+
 | Bid state | Meaning |
 |-----------|---------|
 | `active` | standing |

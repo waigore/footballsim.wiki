@@ -44,20 +44,23 @@ top-left. Four bands follow, in this order, top to bottom:
 |-------|----------|
 | **Title + state line** | the player's name; then `state · reason · date`, where a deal with no refusal reads `NO REFUSAL` |
 | `TERMS` | `PLAYER`, `FROM`, `TO`, `FEE`, `WAGE`, `YEARS`, `AGENT`, `BONUS`, `SELL-ON` — each a label with its value right-aligned |
-| `VALIDATION` | the seven validators in engine order, each `OK` in gold or its reason code in red |
+| `VALIDATION` | the eight validators in engine order, each `OK` in gold or its reason code in red |
 | `TIMELINE` | one line per event: `date  state`, with the reason in dim on the right |
 
-The seven validation rows are the pipeline of
+The eight validation rows are the pipeline of
 [Transfers](transfers), in order: `window`, `club`, `terms`, `consent`, `cash`,
-`ffp`, `list`. A free agent's `window` row reads `OK` with the note `free agent`
-because the exception satisfies it. Clearance is not a row: it is a state on the
-deal, and a pending clearance reads in the state line and the timeline.
+`wage_budget`, `ffp`, `list`. A free agent's `window` row reads `OK` with the
+note `free agent` because the exception satisfies it. A club in arrears fails
+its `list` step with `arrears`, the gate refusing the registration ahead of the
+FFP check, and its FINANCES block reads **IN ARREARS** with the shortfall.
+Clearance is not a row: it is a state on the deal, and a pending clearance reads
+in the state line and the timeline.
 
 ### God's three verbs
 
 | Door | Pressing it | Disabled when |
 |------|-------------|---------------|
-| `FORCE` (primary) | signs the deal past consent, cash and FFP, logging `ffp_override` | the deal is already `signed`, or the window is shut for a fee-paying move |
+| `FORCE` (primary) | signs the deal past consent, cash, wage budget, FFP and arrears, logging the matching override (`ffp_override`, `wage_budget_override`, `arrears_override`) | the deal is already `signed`, or the window is shut for a fee-paying move |
 | `BLOCK` | kills the instance and records a veto for this player and buyer this window | the same |
 | `REWRITE` | re-runs the whole pipeline on the deal's own terms | the same |
 
