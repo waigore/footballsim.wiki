@@ -1,6 +1,7 @@
 # Evidence — issue #622
 
 - Issue: https://github.com/waigore/footballsim/issues/622
+- PR: [#653](https://github.com/waigore/footballsim/pull/653) (squash merged)
 - Design: [DR-20261129-09](dr-20261129-09)
 - Rules: [Registration and associations](registration) · [Transfers](transfers)
 - Platform(s) exercised: headless Godot 4.7.2 suite (desktop and mobile share the
@@ -16,6 +17,9 @@ and `MarketRegistration.selectable` never pick a barred player, and force never
 clears the tie.
 
 ## Proof
+
+The full impacted suite ran 933 tests green with 81% patch coverage; the
+tier-1 job's 36 selected suites passed in 4m57s.
 
 ```text
 $ gd-tools test tests/test_cup_tied.gd ...
