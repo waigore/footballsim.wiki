@@ -27,7 +27,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #673 Constraints domain: rollover | ready for review (merged #696) | [evidence/issue-673](evidence/issue-673) |
 | #692 Match-report constraints: the rules the AUTO report already holds | ready for review (merged #701) | [evidence/issue-692](evidence/issue-692) |
 | #691 AUTO report drops a red card or an injury when both hit one player | ready for review (merged #701) | [evidence/issue-691](evidence/issue-691) |
-| #681 AUTO match report showed two yellows with no send-off | ready for review (PR pending) | [evidence/issue-681](evidence/issue-681) |
+| #681 AUTO match report showed two yellows with no send-off | ready for review (merged #703) | [evidence/issue-681](evidence/issue-681) |
 | #690 Extra-time goals in AUTO reports are stamped inside 90 minutes | ready for review (merged #701) | [evidence/issue-690](evidence/issue-690) |
 | #672 Season-geometry constraint domain: membership, access, cup pools | ready for review (merged #695) | [evidence/issue-672](evidence/issue-672) |
 | #680 RESULTS roundup: compact Home–score–Away grid | in progress | [evidence/issue-680](evidence/issue-680) |

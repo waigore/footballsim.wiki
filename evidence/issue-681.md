@@ -1,7 +1,7 @@
 # Evidence — issue #681
 
 - Issue: https://github.com/waigore/footballsim/issues/681
-- PRs: <merged PR URL — added after merge>
+- PRs: https://github.com/waigore/footballsim/pull/703 (merged)
 - Platform(s) exercised: macOS arm64 (headless suite), Alloy 6.2.0 (local pinned jar)
 
 ## Expected
