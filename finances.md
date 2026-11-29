@@ -45,8 +45,17 @@ per-club or per-association currency and no live exchange rate.
 | `updated_on` | the market day the row was written |
 
 Reputation drives valuation, wages, youth quality and the FFP base. A club's
-`cash` and `wage_budget` bound what its AI can do, and **a deal that would need
-more cash than a club holds fails its cash validator**.
+`cash` and `wage_budget` bind every deal: **a deal that would need more cash than
+a club holds fails its cash validator**, and **a deal whose projected annual wage
+bill would pass `wage_budget` fails its wage-budget validator** with reason code
+`wage_budget` ([DR-20261129-06](dr-20261129-06)).
+
+The projected bill is the club's active bill, minus that player's own wage where
+the club already holds him, plus the new weekly wage × 52. God **force** signs
+through it and stamps `wage_budget_override` on the deal's timeline; obligations
+and a completeness top-up (a squad below eleven) skip the check. A club at its
+ceiling therefore sells before it buys — the printed number is the ceiling it
+really is, not a label.
 
 ## Revenue
 

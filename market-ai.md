@@ -35,6 +35,10 @@ and position:
 - Need comes from position-group depth and quality against the tier median.
 - A club's budget is `cash − reserve`, so a club can want a player it cannot
   afford and does not bid.
+- The wage offer is capped at the club's remaining `wage_budget` room, rounded
+  down to the wage step; when the cap would fall below the player's current
+  wage or the wage floor, the AI walks away instead of proposing a deal the
+  ceiling would refuse ([DR-20261129-06](dr-20261129-06)).
 - The **seller** accepts on fee, its own group depth and the player's OVR rank.
   The **player** consents on wage and the buying club's reputation.
 

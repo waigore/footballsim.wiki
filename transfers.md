@@ -166,8 +166,10 @@ satisfied by the exception.
 The **end-of-season review** decides who reaches that point. An expiring player
 is kept if he is one of his club's eleven highest rated or above his
 competition's median rating: an option year is exercised first (+10% wage, one
-year), otherwise the club renews him on a two-year term at the same wage. God
-may force or decline an option, and a declined contract expires even if the club
+year), otherwise the club renews him on a two-year term at the same wage. When
+the +10% step would pass the club's `wage_budget`, the option still extends the
+term but the wage stays where it is ([DR-20261129-06](dr-20261129-06)). God may
+force or decline an option, and a declined contract expires even if the club
 wanted him ([DR-20261128-32](dr-20261128-32)).
 
 ## Loans
@@ -231,11 +233,12 @@ invented to make the arithmetic look older.
 | list | refuse | refuse | signed + `ineligible` |
 | arrears | refuse | refuse | skip + stamp |
 
-The `wage_budget` and `arrears` rows are deferred with
-[#598](https://github.com/waigore/footballsim/issues/598) and
-[#599](https://github.com/waigore/footballsim/issues/599); every other row is
-live today. The predicates behind them are marked deferred on
-[Market constraints](Market-constraints).
+The `wage_budget` row is live ([DR-20261129-06](dr-20261129-06)); the `arrears`
+row lands with [#599](https://github.com/waigore/footballsim/issues/599). Every
+other row is live today. The predicates behind them are tracked on
+[Market constraints](Market-constraints). A completeness top-up (a squad below
+eleven) signs with the `completeness` note instead of being refused, so the gate
+can never leave a club unable to field a side.
 
 **Force** is the only verb that skips a check to sign; **block** kills the
 instance and records a veto for this player and buyer this window; **rewrite**
@@ -295,8 +298,9 @@ While a war is open, god holds two:
 - Sandbox contract: [DR-20261128-31](dr-20261128-31).
 - Each refusal is a **reason code** the inspector and the player page print:
   `window_closed`, `not_at_club`, `live_deal`, `terms_incomplete`,
-  `refused_consent`, `no_cash`, `ffp`, `list_refused`, `no_clearance`,
-  `god_blocked`. A code is stable; the sentence around it is copy.
+  `refused_consent`, `no_cash`, `wage_budget`, `ffp`, `list_refused`,
+  `no_clearance`, `god_blocked`. A code is stable; the sentence around it is
+  copy.
 - Shipped in L5 (#444): the `deal` and `player_registration` rows, the state
   machine, the validator pipeline, the one-transaction commit, the clearance
   wait, god's three verbs through the same engine, the player page's TRANSFER
