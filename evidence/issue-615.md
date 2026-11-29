@@ -1,7 +1,7 @@
 # Evidence — issue #615
 
 - Issue: https://github.com/waigore/footballsim/issues/615
-- PRs: #626 (merged; schema, records and lifecycle), #635 (season-settle collapse)
+- PRs: #626 (merged; schema, records and lifecycle), #635 (merged; season-settle collapse)
 - Platform(s) exercised: Linux headless (Godot 4.7.2, gd-tools)
 
 ## Expected
