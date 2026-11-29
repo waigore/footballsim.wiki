@@ -26,6 +26,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #630 CI tier 2: gate failed on main (SKIP stayed armed at the whistle) | ready for review (merged #633) | [evidence/issue-630](evidence/issue-630) |
 | #597 Club money: prize by competition | merged #639 | [evidence/issue-597](evidence/issue-597) |
 | #599 Club money: IN ARREARS when cash is below zero | merged #634 | [evidence/issue-599](evidence/issue-599) |
+| #598 Club money: wage-budget hard gate | merged #628 | [evidence/issue-598](evidence/issue-598) |
 | #613 Transfer bidding wars (container) | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #615 Bidding wars L1: war/bid schema and lifecycle | ready for review (merged #626, #635) | [issue-615](issue-615) |
 | #616 Bidding wars L2: AI join, raise, withdraw, eve resolve | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
