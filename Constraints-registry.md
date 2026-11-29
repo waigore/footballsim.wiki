@@ -37,4 +37,9 @@ python tools/check_constraints_all.py --bench
 Domains: [Availability constraints](availability-constraints),
 [Lineup constraints](lineup-constraints), [Season geometry constraints](season-geometry-constraints),
 [Rollover constraints](rollover-constraints), [Substitutions constraints](substitutions-constraints),
-[Fixtures constraints](fixtures-constraints), and [Market constraints](market-constraints).
+[Fixtures constraints](fixtures-constraints), [Market constraints](market-constraints), and
+[Match report constraints](match-report-constraints).
+
+The match-report domain joined the map after the six season domains. It owns the
+AUTO report's own invariants and cites none of the season facts, so it keeps a
+separate registry while sharing the same schema and checker.

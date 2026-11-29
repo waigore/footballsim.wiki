@@ -24,6 +24,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #675 Constraints domain: fixtures | ready for review (merged #696) | [evidence/issue-675](evidence/issue-675) |
 | #674 Constraints domain: substitutions | ready for review (merged #696) | [evidence/issue-674](evidence/issue-674) |
 | #673 Constraints domain: rollover | ready for review (merged #696) | [evidence/issue-673](evidence/issue-673) |
+| #692 Match-report constraints: the rules the AUTO report already holds | ready for review (merged #701) | [evidence/issue-692](evidence/issue-692) |
+| #691 AUTO report drops a red card or an injury when both hit one player | ready for review (merged #701) | [evidence/issue-691](evidence/issue-691) |
+| #690 Extra-time goals in AUTO reports are stamped inside 90 minutes | ready for review (merged #701) | [evidence/issue-690](evidence/issue-690) |
 | #672 Season-geometry constraint domain: membership, access, cup pools | ready for review (merged #695) | [evidence/issue-672](evidence/issue-672) |
 | #680 RESULTS roundup: compact Home–score–Away grid | in progress | [evidence/issue-680](evidence/issue-680) |
 | #671 Lineup constraint domain: the XI never fields an ineligible player | ready for review (merged #685, #688, #699) | [evidence/issue-671](evidence/issue-671) |
