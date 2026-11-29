@@ -19,6 +19,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #557 The picker club count is cut mid-word | in progress | [evidence/issue-557](evidence/issue-557) |
 | #562 Hub played counter counts cup and UEFA fixtures | ready for review (merged #594) | [evidence/issue-562](evidence/issue-562) |
 | #556 Android: encyclopedia competition strip shrinks to one letter | in progress (PR #601) | [evidence/issue-556](evidence/issue-556) |
 | #544 CI tier 2: gate failed on main | ready for review (merged #554) | [evidence/issue-544](evidence/issue-544) |
