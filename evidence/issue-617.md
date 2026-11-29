@@ -31,10 +31,10 @@ one `war_blocked` and one `forced` row.
 
 ### One headline, and war rows are doors
 
-- `test_a_resolved_war_writes_one_headline_not_a_deal_line` — the winning deal
-  writes **zero** `market_news` rows of its own, the war writes exactly one
-  `war_resolved` row, and replaying `MarketNews.on_state(deal, SIGNED)` on the
-  winner adds nothing.
+- `test_a_war_winner_keeps_one_headline` (landed with #640, extended here) — the
+  winning deal writes **zero** `signed`/`forced` rows of its own, the war writes
+  exactly one `war_resolved` row, and replaying `MarketNews.on_state(deal,
+  SIGNED)` on the winner adds nothing.
 - `test_every_war_feed_row_opens_the_war_sheet` — every feed row drawn by
   `LeagueNewsSheet` is either `war:<war_id>` (war rows) or `deal:<deal_id>`
   (plain deal rows), with at least one war row present.
@@ -51,12 +51,12 @@ The digest never exceeds `MarketNews.DIGEST_ROWS`.
 
 ```
 $ gd-tools test tests/test_market_wars.gd
-18 passed
+20 passed
   every war step writes one feed item
-  a resolved war writes one headline, not a deal line
+  a war winner keeps one headline (the #640 test, extended with the on_state replay)
   every war feed row opens the war sheet
   the Continue digest lists live and newly resolved wars
-  (plus the 14 lifecycle, records and settle tests)
+  (plus the 16 lifecycle, records and settle tests)
 
 $ gd-tools test tests/test_market_news.gd tests/test_market_ui.gd
 25 passed
