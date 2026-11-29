@@ -1,7 +1,7 @@
 # Evidence — issue #588
 
 - Issue: https://github.com/waigore/footballsim/issues/588
-- PRs: #621, #623 (merged)
+- PRs: #621, #623, #624 (merged)
 - Platform(s) exercised: Linux headless (Godot 4.7.2)
 
 ## Expected
@@ -70,5 +70,5 @@ conversion and the commit's single first slice.
 
 ## Status
 
-Merged in #621 (core) and #623 (`ledger --amort` spelling) on 2026-11-29. Tier-1 checks green:
+Merged in #621 (core), #623 (`ledger --amort` spelling) and #624 (count/sum pin) on 2026-11-29. Tier-1 checks green:
 `market-constraints-lint`, `tests` (31 suites, 4m10s), `e2e-smoke`, and every lint.
