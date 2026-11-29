@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261129-11](dr-20261129-11) | The prize predicates are checked at Tier A, B and C | accepted | transfer-market |
 | [DR-20261129-10](dr-20261129-10) | A cup night keeps the same book as a league night | accepted | rules-fidelity |
 | [DR-20261129-09](dr-20261129-09) | Cup-tied: two clubs in domestic cups, one club across UEFA | accepted | transfer-market |
 | [DR-20261129-08](dr-20261129-08) | Every crown pays one named prize line | accepted | transfer-market |
