@@ -27,6 +27,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #597 Club money: prize by competition | merged #639 | [evidence/issue-597](evidence/issue-597) |
 | #599 Club money: IN ARREARS when cash is below zero | merged #634 | [evidence/issue-599](evidence/issue-599) |
 | #598 Club money: wage-budget hard gate | merged #628 | [evidence/issue-598](evidence/issue-598) |
+| #574 Club money (container: prize, wage budget, arrears) | merged #628/#634/#639; proof #651/#657/#661/#662 | [evidence/issue-574](evidence/issue-574) |
 | #613 Transfer bidding wars (container) | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #615 Bidding wars L1: war/bid schema and lifecycle | ready for review (merged #626, #635) | [issue-615](issue-615) |
 | #616 Bidding wars L2: AI join, raise, withdraw, eve resolve | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
