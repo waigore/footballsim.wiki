@@ -1,7 +1,7 @@
 # Evidence — issue #592
 
 - Issue: https://github.com/waigore/footballsim/issues/592
-- PRs: pending
+- PRs: https://github.com/waigore/footballsim/pull/647
 - Platform(s) exercised: macOS arm64, OpenJDK 21, Alloy 6.2.0
 
 ## Expected
