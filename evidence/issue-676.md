@@ -1,7 +1,7 @@
 # Evidence — issue #676
 
 - Issue: https://github.com/waigore/footballsim/issues/676
-- PR: https://github.com/waigore/footballsim/pull/696
+- PR: https://github.com/waigore/footballsim/pull/696 (merged)
 - Platform(s) exercised: checker on macOS arm64; CI tier 1 (ubuntu).
 
 ## Expected

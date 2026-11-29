@@ -20,10 +20,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #586 Market constraints: checkable ledger and deal invariants (container) | ready for review (L0–L8 merged) | [evidence/issue-586](evidence/issue-586) |
-| #676 Constraint domains: one owner per shared fact | in progress (PR #696) | [evidence/issue-676](evidence/issue-676) |
-| #675 Constraints domain: fixtures | in progress (PR #696) | [evidence/issue-675](evidence/issue-675) |
-| #674 Constraints domain: substitutions | in progress (PR #696) | [evidence/issue-674](evidence/issue-674) |
-| #673 Constraints domain: rollover | in progress (PR #696) | [evidence/issue-673](evidence/issue-673) |
+| #676 Constraint domains: one owner per shared fact | ready for review (merged #696) | [evidence/issue-676](evidence/issue-676) |
+| #675 Constraints domain: fixtures | ready for review (merged #696) | [evidence/issue-675](evidence/issue-675) |
+| #674 Constraints domain: substitutions | ready for review (merged #696) | [evidence/issue-674](evidence/issue-674) |
+| #673 Constraints domain: rollover | ready for review (merged #696) | [evidence/issue-673](evidence/issue-673) |
 | #672 Season-geometry constraint domain: membership, access, cup pools | ready for review (merged #695) | [evidence/issue-672](evidence/issue-672) |
 | #680 RESULTS roundup: compact Home–score–Away grid | in progress | [evidence/issue-680](evidence/issue-680) |
 | #671 Lineup constraint domain: the XI never fields an ineligible player | ready for review (merged #685, #688, #699) | [evidence/issue-671](evidence/issue-671) |

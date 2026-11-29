@@ -1,7 +1,7 @@
 # Evidence — issue #673
 
 - Issue: https://github.com/waigore/footballsim/issues/673
-- PR: https://github.com/waigore/footballsim/pull/696
+- PR: https://github.com/waigore/footballsim/pull/696 (merged)
 - Platform(s) exercised: sim-side only (no new chrome); checker + GDScript suite on macOS arm64, CI tier 1 (ubuntu), tier 2 Alloy (ubuntu).
 
 ## Expected
