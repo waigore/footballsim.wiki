@@ -1,7 +1,8 @@
 # Evidence — issue #649
 
 - Issue: https://github.com/waigore/footballsim/issues/649
-- PR: https://github.com/waigore/footballsim/pull/665
+- PRs: https://github.com/waigore/footballsim/pull/665 (merged),
+  https://github.com/waigore/footballsim/pull/679 (merged, review revision)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2 CLI and gd-tools
   suite. No gameplay path is touched; the corpus is tooling and test data.
 
@@ -61,6 +62,43 @@ PASS tv_twin expected=C-PRIZE-02 ids=['C-PRIZE-02']
 30 plants, 30 caught, misses=[]
 ```
 
+### Review revision (PR #679): control plant, dirty save, oracle path
+
+The owner's review asked for a must-miss control, a `dirty_save` failure, and
+the `--oracle` path fixed. On merged main the corpus now holds 31 plants: the
+30 above plus `control_noop`, flagged `miss: true`, whose SQL writes only
+`deal.war_id` — a column no family reads — so it must never report its id.
+
+```text
+$ tools/market_sim.sh constraints --plant control_noop --json
+{"ok": true, "control": true, "caught": false, "expected": "C-MONEY-02", ...}
+```
+
+A plant applied to a save that already breaches fails instead of counting a
+catch:
+
+```text
+$ (drive club_finance cash = -1, then) constraints _planted boot boot_red_cash
+PROOF dirty reason=dirty_save ok=false
+```
+
+The checker makes the corpus fail without a control and fails closed on a
+missing oracle file or `DEFERRED` table, gains `--plants`, and the docs point
+`--oracle` at the real oracle:
+
+```text
+$ python tools/check_market_constraints.py --self-test
+self-test: the bad registry, plant, oracle and consumer shapes were caught
+$ python tools/check_market_constraints.py --check --plants --print-summary
+39 predicates, 39 with tiers, 0 deferred, 31 plants, 1 controls, 6 alloy maps
+$ python tools/check_market_constraints.py --oracle scripts/sim/market/market_constraints.gd
+exit 0
+```
+
+`ci.yml` runs `--plants` and `--oracle` beside `--check` in
+`market-constraints-lint`. The two new suite tests passed (`33/33` in
+`test_market_constraints.gd`; fuzz and sandbox suites `26/26`).
+
 An unknown name fails closed:
 
 ```text
@@ -75,7 +113,7 @@ exit 1
 $ python tools/check_market_constraints.py --self-test
 self-test: the bad registry, plant, oracle and consumer shapes were caught
 $ python tools/check_market_constraints.py --check --alloy tools/formal/market/model.als --print-summary
-39 predicates, 39 with tiers, 0 deferred, 30 plants, 6 alloy maps
+39 predicates, 39 with tiers, 0 deferred, 31 plants, 6 alloy maps
 $ python tools/select_impacted_tests.py --check-complete
 impact map complete (482 paths)
 $ python tools/lint_docs_words.py
@@ -119,9 +157,9 @@ gd-tools test tests/test_market_sandbox.gd
 fixture checks failed while other agent suites ran in parallel on this host
 ```
 
-`test_market_constraints.gd` carries the migrated probes plus two new tests:
-the corpus must match the registry (ids, scopes, no deferred id) and an unknown
-plant must fail closed in both verbs.
+`test_market_constraints.gd` carries the migrated probes plus the corpus↔registry
+test, an unknown plant failing closed in both verbs, a control-plant test, and a
+dirty-save test that calls `_planted` on an already-breaching save.
 
 ## Notes
 

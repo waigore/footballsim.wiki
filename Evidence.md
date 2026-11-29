@@ -36,7 +36,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #619 Bidding wars L5: market_sim war verb and tests | ready for review (PR #626) | [evidence/issue-613](evidence/issue-613) |
 | #593 Market constraints L6: C-WAGE predicates | ready for review (merged #651, #657) | [evidence/issue-593](evidence/issue-593) |
 | #596 Market constraints L8: C-ARREARS predicates | ready for review (merged #651, #657) | [evidence/issue-596](evidence/issue-596) |
-| #649 Market constraints: shared plant specs (known-defect corpus) | ready for review (PR #665) | [evidence/issue-649](evidence/issue-649) |
+| #649 Market constraints: shared plant specs (known-defect corpus) | ready for review (PR #665, #679) | [evidence/issue-649](evidence/issue-649) |
 | #595 Market constraints L7: C-PRIZE predicates | ready for review | [evidence/issue-595](evidence/issue-595) |
 | #589 Market constraints L3: commit atomicity | ready for review (merged #627) | [evidence-issue-589](evidence-issue-589) |
 | #614 Bidding wars L0: wiki domains and Design Record | ready for review | [evidence/issue-614](evidence/issue-614) |
