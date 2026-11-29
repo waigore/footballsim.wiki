@@ -1,7 +1,7 @@
 # Evidence — issue #660
 
 - Issue: https://github.com/waigore/footballsim/issues/660
-- PRs: https://github.com/waigore/footballsim/pull/704 (linked, auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/704 (merged, squash commit 7719c69)
 - Platform(s) exercised: sim-side only; desktop and mobile run the same code
 
 ## Expected
