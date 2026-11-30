@@ -20,6 +20,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #744 CI tier 2: gate failed on main (alloy + coverage merge) | ready for review (merged #746; alloy via #743) | [evidence/issue-744](evidence/issue-744) |
 | #660 House yellow-ban table for every domestic league | ready for review (merged #704) | [evidence/issue-660](evidence/issue-660) |
 | #586 Market constraints: checkable ledger and deal invariants (container) | ready for review (L0–L8 merged) | [evidence/issue-586](evidence/issue-586) |
 | #669 Constraint domains beyond market (container) | ready for review (merged #743; six domains #670–#675, seam #676) | [evidence/issue-669](evidence/issue-669) |
