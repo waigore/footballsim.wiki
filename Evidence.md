@@ -279,5 +279,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #718 One league round has one name on the hub, briefing and HUD | ready for review (merged #734) | [evidence/issue-718](evidence/issue-718) |
 | #717 Fixture picker: a Shift+digit key for every league chip | ready for review (merged #741) | [evidence/issue-717](evidence/issue-717) |
 | #694 Play-off and relegation ties get a full AUTO match report | ready for review | [evidence/issue-694](evidence/issue-694) |
+| #781 Goal-clip codec and replay store and apply the referee | in progress (fix PR open) | [evidence/issue-781](evidence/issue-781) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
