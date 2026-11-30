@@ -439,6 +439,12 @@ Every draw is seeded per fixture, so replaying a save reproduces the same
 report — penalties included. The tag is saved with the event, so a reopened
 report still marks its spot kicks ([DR-20261125-16](dr-20261125-16)).
 
+The goal rows always number the stored score. A side the score asks for a goal
+draws it at a minute when a player from that selection was still on the pitch;
+if no player was available the saved score is trimmed to the goals the report
+can attribute, so the scoreline and the event list never disagree. The rule is
+proved by `C-MATCH-14` on [Match report constraints](Match-report-constraints).
+
 ## Goal clips
 
 Every goal on a report carries a short commentary line and a pitch clip, on both

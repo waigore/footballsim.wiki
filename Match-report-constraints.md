@@ -36,6 +36,7 @@ Tiers name the proof that owns the predicate:
 | C-MATCH-08 | No goal, assist or booking names a player at or after their exit minute. | A, B |
 | C-MATCH-09 | A second yellow in one match is a red send-off: no second-yellow red lacks an earlier booking, and a flagged second-yellow red removes the player at its own minute. | A, B, C |
 | C-MATCH-10 | A report carries at most one yellow per player; a second booking is folded into the red. | A, B, C |
+| C-MATCH-14 | A played fixture's goal-event count equals its saved score on each side. | A, B |
 | C-MATCH-11 | A played fixture carries one goal clip per goal event on its report. | A, B |
 | C-MATCH-12 | A played fixture's clip count equals its saved score, home goals plus away goals. | A, B |
 | C-MATCH-13 | The clips list in minute order and the running score on the last clip is the saved score. | A, B |
@@ -57,6 +58,12 @@ Tiers name the proof that owns the predicate:
   booking per player and turns the next into a red marked `second_yellow`, at a
   later minute, and removes the player for the rest of the report. The flag is
   stored in `match_event.second_yellow` so the oracle can check it.
+- **A score the report cannot attribute.** A goal was dropped when the picker
+  found nobody left on the pitch, so the saved score could hold a goal the
+  report never named. `MatchEvents.side` now draws the goal at a minute when a
+  chosen player was still on, and `LeagueSeasonSim` reduces the saved score to
+  the goal events it wrote. The oracle checks every played fixture's goal-event
+  count against its saved score.
 - **Goal clips short of the scoreline.** `LeagueHighlights.store_auto` walked the
   goal events and incremented a running score from those rows alone. When the
   event list fell short of the saved score, the clips were short too, and nothing
