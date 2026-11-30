@@ -470,38 +470,41 @@ proved by `C-MATCH-14` on [Match report constraints](Match-report-constraints).
 ## Goal clips
 
 Every goal on a report carries a short commentary line and a pitch clip, on both
-paths. The clip is a playback-only pack: ball and body positions, the clock, the
-score and whether the goal has landed, ten seconds of match time at twelve poses
-a second. It is not an engine snapshot — see [DR-20261125-15](dr-20261125-15).
+paths. The clip is a pack cut from engine ticks: ball and body positions, the
+clock, the score, the official and whether the goal has landed, ten seconds of
+match time at twelve poses a second. See [DR-20261130-10](dr-20261130-10).
 
 | Path | How the clip is made |
 |------|----------------------|
-| Auto | Simulated: a ten-second physics vignette of the chance — dribble, pass, strike, dive — constrained to finish with the report's scorer, assist and minute |
+| Auto | Directed: a short MatchEngine chance, run on first open, that must finish as the report goal |
 | Watch | Cut from the live picture: the viewer's snapshot ring around the goal that was actually scored |
 
-- A tagged penalty's auto clip is a spot kick: the taker over the ball at the
-  spot, the keeper on his line, everyone else outside the area, one strike
-  instead of a pass. It still reads the report's scorer, minute and score
-  ([DR-20261125-16](dr-20261125-16)).
-
-- A simulated clip is not posed. Bodies steer with acceleration and a pace cap;
-  the ball carries gravity, drag, swerve and bounce; the keeper dives on a seeded
-  reaction delay. Only the run, the pass, the aim, the corner and the delay come
-  from the seed, so no two goals share a shape.
-- The finish is guaranteed: the strike is aimed inside the goal and solved
-  against the flight it is then flown through, a converted chance is never
-  intercepted before the line, and a deadline forces the shot.
-- Scorer, assist, minute and scoreline on a clip always match the report rows,
-  and the clip's clock reads the report's minute at the crossing.
+- An auto clip is a real engine run, not a posed sketch. The engine fields the
+  report's XI, so attributes and formation ride along; steering, ball physics
+  and the referee move by the same code as a live match. The director suspends
+  the clock end, substitutions and the AI's own ball decisions, then forces the
+  pass and the finish so the run ends where the report says it did.
+- A tagged penalty's auto clip is a penalty restart inside that run, taken by the
+  report's scorer and forced to convert. It still reads the report's minute and
+  score ([DR-20261125-16](dr-20261125-16)).
+- The finish is guaranteed: the forced strike sets a planned goal, which the
+  engine never saves, never turns onto the woodwork and never intercepts before
+  the line. Scorer, assist, minute and scoreline on the clip always match the
+  report rows.
+- The background is still not the match that happened. The scoreline and the
+  minute are imposed on the chance, and fatigue, tactics, substitution windows
+  and table state are not simulated.
 - An auto clip's seed is the save seed, the fixture id and the goal's ordinal in
-  that fixture, so replaying a save reproduces the same clip and the same line.
+  that fixture, so the same seed, XI and report row rebuild the same clip.
 - Packs live in the save's `goal_highlight` table, one row per goal, gzipped.
-  Opening a save written before this feature creates the table on the spot.
-- Every frame of a pack carries the official's pitch position, and playback
-  places him from that frame rather than guessing an offset from the ball. A
-  watched clip shows the engine's own official; an auto-drawn clip shows the
-  official the draw placed. A pack written before this field existed is redrawn
-  on open instead of replayed on a guessed position.
+  Opening a save written before this feature creates the table on the spot. The
+  picture is drawn lazily on a report's first ▶: a cached row plays at once, and
+  the first open shows a loading wait while the short sim finishes.
+- Every frame of a pack carries the official's pitch position and facing, and
+  playback places him from that frame. A watched clip shows the engine's own
+  official; a directed clip shows the official the run produced. A pack written
+  before this field existed keeps the old ball-relative offset and is not
+  redrawn.
 - ▶ on the report plays the clip through the normal broadcast viewer, with the
   same pause, speed and skip controls.
 

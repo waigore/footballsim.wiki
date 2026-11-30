@@ -36,10 +36,29 @@ Tiers name the proof that owns the predicate:
 | C-MATCH-08 | No goal, assist or booking names a player at or after their exit minute. | A, B |
 | C-MATCH-09 | A second yellow in one match is a red send-off: no second-yellow red lacks an earlier booking, and a flagged second-yellow red removes the player at its own minute. | A, B, C |
 | C-MATCH-10 | A report carries at most one yellow per player; a second booking is folded into the red. | A, B, C |
-| C-MATCH-14 | A played fixture's goal-event count equals its saved score on each side. | A, B |
 | C-MATCH-11 | A played fixture carries one goal clip per goal event on its report. | A, B |
 | C-MATCH-12 | A played fixture's clip count equals its saved score, home goals plus away goals. | A, B |
 | C-MATCH-13 | The clips list in minute order and the running score on the last clip is the saved score. | A, B |
+| C-MATCH-14 | A played fixture's goal-event count equals its saved score on each side. | A, B |
+| C-MATCH-15 | Every played play-off, play-out or relegation tie leg writes match-event rows, player lines and absences, like any other AUTO fixture. | A, B |
+| C-MATCH-16 | The tie winner still matches the score, extra time and penalties rule; the report never changes it. | A, B |
+| C-MATCH-17 | A pack's goal frame credits the report's scorer: the frame the engine block names shows the goal (g = 1) and the block's scorer key equals the report scorer. | A, B |
+| C-MATCH-18 | A pack's engine block equals the report row: same scorer, same assist when tagged, no assist on a penalty row, the assist is never the scorer, and the block's minute equals the row's. | A, B |
+| C-MATCH-19 | A pack's last frame carries score_after, and every frame before the goal frame carries the score before it. | A, B |
+| C-MATCH-20 | Every version 2 frame carries the referee's position and facing. On-pitch means 3 <= x <= L-3 and 3 <= y <= W-3, the bounds the engine clamps to. A version 1 frame carries no referee field. | A, B |
+| C-MATCH-21 | The goal frame's clock reads the report's minute: ceil(clock / 60) equals the report minute. | A, B |
+| C-MATCH-22 | The same seed, XI and report row rebuild a byte-identical pack after GoalHighlight.pack; a changed seed changes it. | B |
+| C-MATCH-23 | The auto draw path builds packs through the director, and no goal_vignette module exists in the tree. | A |
+| C-MATCH-24 | A pack's frame times start at 0, increase, sample at 12 fps, and keep at least one frame after the goal frame. | A, B |
+
+### Goal-clip terms
+
+- **on-pitch**: `3 <= x <= L-3` and `3 <= y <= W-3`, the same bounds
+  `_update_referee` clamps to.
+- **reads the minute**: `ceil(clock / 60) == report minute`.
+- **same pack**: byte equality after `GoalHighlight.pack`, not frame equality.
+  The invariant is over `(seed, XI, report row)`, because the XI depends on
+  availability, ineligibility and lineup state at draw time.
 
 ## The defects this domain fixes
 
