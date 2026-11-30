@@ -265,6 +265,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | resolved (merged #507) | [evidence/issue-499](issue-499) |
 | #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
 | #590 Market constraints L2: Tier A runtime oracle | resolved (merged #641, #644) | [evidence/issue-590](issue-590) |
-| #718 One league round has one name on the hub, briefing and HUD | in progress | [evidence/issue-718](evidence/issue-718) |
+| #718 One league round has one name on the hub, briefing and HUD | ready for review (merged #734) | [evidence/issue-718](evidence/issue-718) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
