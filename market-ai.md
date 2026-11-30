@@ -88,6 +88,12 @@ bilateral seal is unchanged — that is the volume the market keeps.
   the loan's agreed end date, or the season-end backstop, and a loaned player is
   never sold through his parent while the loan is live
   ([Transfers](transfers), [DR-20261130-06](dr-20261130-06)).
+- **But the AI may buy an option by need.** On a market day, an **option** loan
+  is exercised when the loanee club has a positive need severity for the man's
+  position group — the same read the permanent-bid flow uses — and can meet the
+  buy fee under normal cash and FFP. An option never auto-fires from a trigger,
+  pays the ordinary gates (no obligation skip), and is left alone on flat need or
+  an unaffordable fee ([Transfers](transfers), [DR-20261130-08](dr-20261130-08)).
 - **The derby term is English-only:** `PreMatchCopy.DERBIES` lists seven pairs, so
   outside England the term is zero rather than implied.
 - **Resolve is one tick**, inside the same Continue budget, and the winner commits

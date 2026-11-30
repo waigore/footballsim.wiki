@@ -21,6 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #730 Clear loan end day, god recall, and buy-out before return | ready for review (merged #785) | [evidence/issue-730](evidence/issue-730) |
+| #755 Define loan buy triggers and let market AI exercise options by need | in progress (PR #789) | [evidence/issue-755](evidence/issue-755) |
 | #721 Re-scope or lapse stranded bans after transfer, loan, or relegation | ready for review (merged #777) | [evidence/issue-721](evidence/issue-721) |
 | #769 CI tier 2: gate failed on main (interest Alloy model, save open) | ready for review (merged #773, #774) | [evidence/issue-769](evidence/issue-769) |
 | #677 Over-quota squad lists: a full list blocks registration, not signings, and every club repairs itself | resolved (merged #770) | [evidence/issue-677](evidence/issue-677) |

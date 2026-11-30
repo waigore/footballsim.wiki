@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261130-08](dr-20261130-08) | Loan buy triggers are spelled out, and an option is a real choice | accepted | transfer-market |
 | [DR-20261130-07](dr-20261130-07) | A UEFA List A reopens after the league phase, three names deep | accepted | transfer-market |
 | [DR-20261130-06](dr-20261130-06) | A loan ends on its end day, buy-outs before returns, and god may recall | accepted | transfer-market |
 | [DR-20261130-05](dr-20261130-05) | A stranded ban re-scopes once or lapses | accepted | rules-fidelity |

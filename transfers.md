@@ -222,29 +222,54 @@ loanee holds `player.club_id`, and the return restores both.
 | Dates | start and end, inside a window |
 | Wage split | the two ledger shares sum exactly to the weekly wage; the parent pays the remainder |
 | Fee | optional |
-| Buy terms | optional-to-buy or obligation-to-buy at a pre-agreed fee |
+| Buy term | **obligation**, **option** or **none**, each at a pre-agreed buy fee |
 | Caps | 6 in, 6 out, 2 from any one club per season (tunable) |
-| Obligation triggers | `appearances_n`, `club_promoted`, `league_position`, `season_end`; god may trigger by hand |
+| Obligation triggers | `appearances_n`, `club_promoted`, `league_position`, `season_end` |
 
-- A triggered obligation converts through the permanent path. It commits even if
-  the loanee's cash goes negative; the FFP and embargo consequence follows.
+**Three buy terms** ([DR-20261130-08](dr-20261130-08)):
+
+- **obligation** — when its trigger fires, conversion is automatic through the
+  permanent path. It commits even if the loanee's cash goes negative; the FFP and
+  embargo consequence follows.
+- **option** — never auto-fires from a trigger alone. It converts only when god
+  exercises it by hand, or the market AI elects to buy on a market day while the
+  loan is active. The AI buys when the loanee club has a positive need for the
+  man's position group (the same severity read used for permanent bids) **and**
+  can meet the fee under normal cash and FFP rules — an option gets **no**
+  obligation cash or FFP skip. Flat need or an unaffordable fee leaves the option
+  alone ([Market AI](market-ai)).
+- **none** — no buy path.
+
+**What each obligation trigger measures** (obligations only; ignored on an
+option):
+
+| Trigger | Fires when |
+|---------|-----------|
+| `appearances_n` | the man's current-season `apps` for the **loanee club only**, summed across every competition that club plays, reach `n` (minimum 1). A pitch entry is a start or a used substitute; unused bench and friendlies never count. |
+| `league_position` | the loanee's **domestic league has no unplayed fixtures left** and his final table place is `≤ n`. A mid-season climb never converts. |
+| `club_promoted` | the season settle records that club **promoted** into a higher tier (after its play-off or play-out). A live table place alone never fires it. |
+| `season_end` | the loanee's **domestic league has no unplayed fixtures left**. It does not wait for every other competition in the save. |
+
 - The same window, registration and clearance gates apply as for a permanent
-  move.
+  move; an obligation skips window, cash and FFP, an option pays both.
 - A loan ends on its **agreed end date**, or at the **season end** when that is
   earlier. A loanee whose club has no games left stays until his date, as in
   real football; the old "no fixtures left" clock is gone
   ([DR-20261130-06](dr-20261130-06)).
 - Each market day a live buy-out is settled **before** the return: if the
   obligation signs, the loan converts and does not return; a buy-out that fails
-  (list or arrears) does not block the return that day.
+  (list or arrears) does not block the return that day. An option the AI buys
+  converts the same way.
 - **God can recall** an active loan on any date, with no window. Recall runs the
   ordinary return path — the loanee registration closes, the parent and the
   player's club are restored, history is written, the wage split stops that day —
   and stamps a god reason on the loan, so the recalled man can play for his
   parent straight away. A recall is **refused while a compulsory buy is live**
-  (god uses the hand trigger when a buy-out is the intent); an optional buy does
-  not fire on a recall. The door is on [UX — Transfer hub](transfer-hub).
-- **No AI recall:** a parent club run by the computer waits for the natural end.
+  (god uses the hand trigger or the EXERCISE door when a buy-out is the intent);
+  an optional buy does not fire on a recall. The door is on
+  [UX — Transfer hub](transfer-hub).
+- **No AI recall:** a parent club run by the computer waits for the natural end
+  (but it may exercise an option by need, above).
 - **No sale through the parent while the loan is live:** a deal naming the
   parent as seller is refused `not_at_club`. This is a simplification — real
   clubs can sell a loaned player; recall, or wait, then sell.

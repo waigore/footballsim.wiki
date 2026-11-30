@@ -22,7 +22,7 @@ top-left. The bands follow, in this order, top to bottom:
 | Band | Rows | A row is |
 |------|------|----------|
 | `WINDOWS` | one per active association, in calendar order | a plate: the association's window name, and `OPEN · CLOSES <date>` in gold or `CLOSED · OPENS <date>` in dim |
-| `ON LOAN` | up to **12** active loans | `player → loanee` with `ENDS <date>`; a `RECALL` button on god's loans, absent on a compulsory buy |
+| `ON LOAN` | up to **12** active loans | `player → loanee` with `ENDS <date>`; a `RECALL` button on god's loans, an `EXERCISE` button on an option, absent on a compulsory buy |
 | `NEWS` | up to **8** headlines, newest first | a headline plate; it opens that deal's inspector |
 | `FREE AGENTS` | up to **8**, best rated first | `name` plus `POS · OVR · last club`, a reading only |
 | `TOP MOVERS` | up to **6** signed deals this season, biggest fee first | `FROM → TO` with `player · fee` on the right; it opens that deal's inspector |
@@ -41,6 +41,12 @@ top-left. The bands follow, in this order, top to bottom:
   for his parent at once. A loan carrying a compulsory buy shows no `RECALL`
   button — god uses the deal's hand trigger instead. A returned loan reopens that
   club's cap slots ([Transfers](transfers), [DR-20261130-06](dr-20261130-06)).
+- The same band is god's **option door**: an **option** loan shows `EXERCISE`,
+  which buys the man at the pre-agreed fee through the ordinary permanent path
+  (normal cash and FFP, no obligation skip) and opens the conversion's deal
+  inspector. Once the option has converted, its row opens that deal instead.
+  A compulsory buy has no `EXERCISE` — it fires on its own
+  ([Transfers](transfers), [DR-20261130-08](dr-20261130-08)).
 
 ### The deal inspector
 
