@@ -183,6 +183,13 @@ A European tie is **not** written to the domestic calendar. It is drawn from the
 save's seed with the season's own Poisson model, so a save settles its brackets
 the same way every time it is reopened.
 
+A watched European tie follows the same law as a watched cup tie
+([DR-20261130-02](dr-20261130-02)): the round's own rule decides extra time then
+kicks, a first leg plays neither, a straight-to-kicks round takes kicks at 90,
+and the engine owns the recorded score, extra-time goals, shootout score and
+winner. The auto path still settles from the seed, and both paths share one
+shootout law.
+
 ## Draws
 
 Every draw is **deterministic from the save's season seed**: the same save at the

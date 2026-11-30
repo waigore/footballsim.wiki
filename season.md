@@ -419,6 +419,13 @@ and proved in [Lineup constraints](lineup-constraints).
 | Auto | [Dixon–Coles Poisson model](poisson-model), seeded from the save seed and the fixture id |
 | Watch | The full [match engine](match), started from the same save |
 
+For a knockout tie — a cup or continental leg that cannot end level — the
+round's own rule decides the decider on the pitch, and the engine owns a watched
+leg's result: the recorded score, extra-time goals, shootout score and winner are
+the ones the player watched, and the season draws no decider again for that leg.
+A first leg never plays extra time or kicks, and a straight-to-kicks round takes
+kicks at 90. Both paths share one shootout law ([DR-20261130-02](dr-20261130-02)).
+
 Both write the same ledger rows, so either way a fixture becomes a historical
 report. Watched matches keep the engine's own goals, assists, cards and player
 lines, written as they happen: a goal or booking stays on the report when the man

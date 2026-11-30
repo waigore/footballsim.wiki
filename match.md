@@ -65,7 +65,17 @@ Settled by [DR-20261126-12](dr-20261126-12) — stated here so Simulation rules 
 - Best of five, then sudden death; kicks alternate.
 - **Best takers first** (outfielders sorted by shooting and overall).
 - **Outfield players only** until none remain; the **keeper is a last resort**.
+- Each taker on a side takes once before anyone takes twice. A side short of
+  eligible takers takes no extra kick: both sides take the same number of kicks,
+  and the round-by-round comparison starts from the shorter list.
 - A kick that finds the net is **not a goal** in player or team stats. `score` stays the 120-minute score; `shootout_score` / `shootout` / `winner` carry the pens.
+- The engine and the season's auto resolver share this one law (`ShootoutLaw`), so an auto tie and a watched tie between the same clubs settle the same way ([DR-20261130-02](dr-20261130-02)).
+
+A round's own rule decides when the shootout happens: a round that goes straight
+to penalties takes them at full time with no extra period, a round that allows
+extra time plays it first, and a first leg of a two-legged tie plays neither. A
+watched leg takes its decider on the pitch and the engine owns that result; the
+Season draws no decider again for a leg the player played.
 
 ## Home advantage
 

@@ -143,9 +143,14 @@ August, the Supercopa and Supercoppa in January.
 124-club round cannot freeze the screen. A cup tie is auto-simmed by default: it
 settles on its date with the season's Poisson model, and its report opens from the
 hub and the bracket. A cup fixture marked **Watch** holds the clock exactly as a
-league fixture does; the engine's score is added to the tie, extra time and the
-shootout are decided in the second leg, and the next round draws as it would after
-an auto tie ([DR-20261128-22](dr-20261128-22)).
+league fixture does. The round's own rule decides the decider on the pitch: a
+watched deciding leg plays extra time only when that round allows it for that
+leg, then takes kicks if still level, while a round that goes straight to
+penalties takes them at full time with no extra period; a first leg never plays
+either. The engine owns the result — the recorded score, extra-time goals,
+shootout score and winner are the ones the player watched, and the season draws
+no decider again for that leg. The next round draws as it would after an auto tie
+([DR-20261128-22](dr-20261128-22), [DR-20261130-02](dr-20261130-02)).
 
 Interest is one shortlist for every competition: a followed club's cup tie is
 forced to **Watch** exactly as its league game is, and when a new round draws the
