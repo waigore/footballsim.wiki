@@ -59,6 +59,8 @@ footer's `← →` already use.
 
 ![SERIE A selected with Shift+1 on the 2560x1440 sheet](images/issue-717-picker-serie-a-2560.png)
 
+![the league hub at 1600x900, unchanged by this fix](images/issue-717-hub-1600.png)
+
 ## Notes
 
 - `LeagueChrome.picker_league_specs` is the one list of keyed chips; the footer
