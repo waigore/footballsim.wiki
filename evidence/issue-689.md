@@ -1,7 +1,7 @@
 # Evidence — issue #689
 
 - Issue: https://github.com/waigore/footballsim/issues/689
-- PRs: (pending)
+- PRs: https://github.com/waigore/footballsim/pull/737 (merged)
 - Platform(s) exercised: headless Linux (Godot 4.7, gd-tools). Shared sim; desktop
   and mobile build the same code.
 
@@ -45,7 +45,7 @@ events on each side must number the saved score (`C-MATCH-14`, tiers A and B).
 tests/test_match_report_constraints.gd   25 tests pass (goal-count oracle, plants)
 tests/test_match_report_fuzz.gd          9 tests pass (Tier B short/empty sides)
 tests/test_league_rules.gd               24 tests pass (short side, lone scorer)
-impacted tier-1 set                      209 tests pass (333 s)
+impacted tier-1 set                      222 tests pass (373 s)
 ```
 
 ### Formal verification (issue requires it)
