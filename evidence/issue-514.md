@@ -128,6 +128,11 @@ Canvas points **191 total (outside the HUD/pitch allowlist 21 → 20)**.
 |--------|--------|-------|
 | Teams of Interest (1600x900) | ![](images/ui514-interest-before-1600.png) | ![](images/ui514-interest-desk-1600.png) |
 
+The hub the gate grades carries CONTINUE, and the followed club's name is gold
+with its fixture marked FOLLOWED — the shortlist and the plan agree:
+
+![league hub with the followed club](images/ui514-interest-hub-1600.png)
+
 The same sheet with the search holding focus, so the caret shows:
 
 ![Teams of Interest, search focused](images/ui514-interest-desk-focus-1600.png)
