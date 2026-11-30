@@ -1,7 +1,7 @@
 # Evidence — issue #677
 
 - Issue: https://github.com/waigore/footballsim/issues/677
-- PRs: https://github.com/waigore/footballsim/pull/770 (open, auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/770 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 (Linux). The list, deal, AI and UI
   paths are unit- and oracle-tested headless; the UI blocks are pure data read
   through the same model the desktop and mobile screens paint.
