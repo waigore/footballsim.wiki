@@ -54,6 +54,11 @@ files** — this slice moves pixels onto Controls, not points.
 
 ### Screenshots
 
+The hub the stat screen opens from (its CONTINUE door is the screen's primary
+action, as the UX rubric asks):
+
+![the league hub the stats screen opens from, 1600x900](images/issue-514-stats-hub-desktop.png)
+
 ![the stats screen on Controls at 1600x900](images/issue-514-stats-desktop.png)
 
 ![the same screen at a 913x411 phone window, 2x](images/issue-514-stats-phone.png)
@@ -65,6 +70,7 @@ MODE stats
 DOORS statsleague:, statsleague:PL, statsmonth:-1, statsmonth:1, statsstat:goals,
 statsstat:assists, statsteam, stats:reports, statsday:2026-08-15, ..., statsday:2026-09-19, back
 STRIP nodes=25
+SHOT issue514_stats_hub_desktop (1600, 900)
 SHOT issue514_stats_desktop (1600, 900)
 SHOT issue514_stats_phone (1826, 822)
 EXIT ok
