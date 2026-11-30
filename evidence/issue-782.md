@@ -4,8 +4,8 @@
 - Parent: [#779](https://github.com/waigore/footballsim/issues/779)
 - PRs: https://github.com/waigore/footballsim/pull/794 (merged),
   https://github.com/waigore/footballsim/pull/807 (merged)
-- Platform(s): Linux desktop (headless + Xvfb). **Android device not available
-  in this environment — see the open item.**
+- Platform(s): Linux desktop (headless + Xvfb). The Android device capture is
+  split out to [#818](https://github.com/waigore/footballsim/issues/818).
 
 ## Expected
 
@@ -43,12 +43,13 @@ SUMMARY mean_ms=265.96 worst_ms=293.50 n=8   (600 ticks → 121 frames)
 Split 60 ticks per painted frame, the loading indicator keeps painting while
 the sim finishes.
 
-## Open item — Android device measurement
+## Android device measurement — moved to #818
 
-#782's acceptance includes "measured and recorded on desktop and one Android
-device". This environment has no `adb`, emulator image or attached device, so
-the Android half could not be captured. The desktop figure is above; the Android
-capture remains.
+#782 now records the desktop figure only. The "one Android device" half is
+[#818](https://github.com/waigore/footballsim/issues/818), because the
+environment used to close this workstream has no `adb`, emulator image or
+attached device. If that capture exceeds ~120 ms, #818 says to tighten
+`LeagueWatch._step_build`'s 60-tick chunk and re-measure.
 
 ## Suites
 

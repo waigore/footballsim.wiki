@@ -70,10 +70,11 @@ The run is 600 ticks sampled to 121 frames. On the report path this work is
 split 60 ticks per painted frame (ten slices), so the loading indicator keeps
 painting while the sim finishes.
 
-**Open item — Android device measurement.** No `adb` binary, emulator image or
+**Android device measurement — #818.** No `adb` binary, emulator image or
 attached device exists in this environment, so the "one Android device" half of
-#782's acceptance could not be run here. The desktop figure above is recorded;
-the Android figure still needs a device capture. See the #782 evidence page.
+#782's cost acceptance was split out to
+[#818](https://github.com/waigore/footballsim/issues/818). The desktop figure
+above is recorded; #818 carries the mobile capture and any chunk tightening.
 
 ## Screenshots
 
