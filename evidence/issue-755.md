@@ -1,7 +1,7 @@
 # Evidence — issue #755
 
 - Issue: https://github.com/waigore/footballsim/issues/755
-- PRs: https://github.com/waigore/footballsim/pull/789 (open)
+- PRs: https://github.com/waigore/footballsim/pull/789 (merged)
 - Platform(s) exercised: macOS arm64 — headless Godot 4.7 sim (`fire`/`exercise_option`
   transcripts) and the real game scene for the transfer-hub layout at desktop
   (1600×900) and a touch handset (913×411 at 2×). The `EXERCISE` door uses the
