@@ -37,6 +37,20 @@ deferred table may only name them.
 | C-DEAL-02 | `signed`, money, contract, registration and the `signed` deal event commit in one transaction; news is a projection written after commit. | A, C |
 | C-DEAL-03 | At most one live deal per player. | A |
 | C-ELIG-01 | Selectable implies a registration row that is not `ineligible`, `pending` or `unlisted`. | A |
+| C-ELIG-02 | League fixtures never cup-tie; one domestic cup never bars another; single-match supercups never cup-tie. | A, C |
+| C-ELIG-03 | Cup-tied appearance iff pitch entry (starter or used substitute); unused bench and friendlies do not count; AUTO and WATCH agree. | A, B |
+| C-ELIG-04 | FA Cup and other non-EFL domestic cups: at most two clubs per season and at most one club per round. | A, B, C |
+| C-ELIG-05 | EFL Cup: the two-club season cap and no two different clubs in the semi-final stage; the final stays open inside the cap. | A, B, C |
+| C-ELIG-06 | UEFA UCL/UEL/UECL are one pool: one fielded club unless qualifying-only or the post-league-phase List A exception applies. | A, B, C |
+| C-ELIG-07 | Selectable for competition c iff registered, not ineligible/unlisted, and not cup-tied for c (extends C-ELIG-01). | A |
+| C-ELIG-08 | Force never clears cup-tied; the XI still skips him and a deal may seal with the informational reason cup_tied. | A, C |
+| C-ELIG-09 | A new season clears cup-ties; they do not carry the way bans can. | A, C |
+| C-ELIG-10 | After any submission a list is at or under its ceiling, or `provisional` with a named blocking quota; it never reads `registered` while over the ceiling. | A, B |
+| C-ELIG-11 | Leaving a player off a list never breaks a quota the club met before it and never leaves fewer than two listed keepers unless it already had fewer. | A, B |
+| C-ELIG-12 | An unlisted player whose list has room and whose floors still hold is listed again at the next submission; no player stays unlisted for two submissions while his list has room. | A, B |
+| C-ELIG-13 | No club stays provisional for two submissions when a legal shed exists. | A, B |
+| C-ELIG-14 | No transfer or loan-in is refused for list occupancy or a homegrown, association-trained or club-trained shortfall; those codes appear only as registration outcomes. | A, B |
+| C-ELIG-15 | A release charges the payoff to the club, leaves it at or above a playable squad and the keeper floor, and leaves the player a free agent who can be signed outside the window. | A, B |
 | C-REG-01 | For every `signed` deal: active contract club = `to_club_id` = `player.club_id`, and a registration row exists in the buyer's domestic competition. | A |
 | C-FORCE-01 | Force does not skip the window. | A, C |
 | C-FORCE-02 | The force matrix holds row for row, including the arrears row: normal refuse, obligation refuse, force skip plus an `arrears_override` stamp. | A, B, C |
@@ -104,6 +118,12 @@ market_sim constraints --plant silent_red_cash                # C-ARREARS-01
 market_sim constraints --plant permit_voided                  # C-PERMIT-04
 market_sim constraints --plant permit_seed_blank              # C-PERMIT-02
 market_sim constraints --plant permit_slot_shed               # C-PERMIT-03
+market_sim constraints --plant listing_over_reads_registered  # C-ELIG-10
+market_sim constraints --plant listing_keep_only_one_keeper    # C-ELIG-11
+market_sim constraints --plant listing_unlisted_with_room     # C-ELIG-12
+market_sim constraints --plant listing_stale_provisional      # C-ELIG-13
+market_sim constraints --plant listing_signed_reason          # C-ELIG-14
+market_sim constraints --plant listing_release_too_deep       # C-ELIG-15
 market_sim constraints --plant control_noop                   # held, not caught
 market_sim constraints --plant ghost_plant                    # unknown_plant, exit 1
 ```

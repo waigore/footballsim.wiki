@@ -26,12 +26,12 @@ At each rollover, every club generates 2–8 youth, weighted by reputation:
   any other player: he can be picked, valued, loaned and sold.
 - About **860 new players per season** across the shipped world.
 - **Intake never drops a boy.** A club at or past its ceiling still signs every
-  boy it generates. The list reads `provisional` rather than illegal, new
-  signings are refused with `list_full` until it is repaired, and selection and
-  play carry on. From season four the exemptions lapse in bulk, so a club opens
-  some seasons `provisional`; it repairs by leaving a player off its list, who
-  then reads `unlisted` ([Registration and associations](registration) §Squad
-  lists, [DR-20261129-02](dr-20261129-02)).
+  boy it generates. The list reads `provisional` rather than illegal, and
+  selection and play carry on. At the next submission the club repairs itself:
+  it leaves players off the list (they read `unlisted` and return when there is
+  room), sells the shed-eligible ones, or releases as a last resort
+  ([Registration and associations](registration) §Squad lists,
+  [DR-20261130-04](dr-20261130-04), [DR-20261129-02](dr-20261129-02)).
 
 ## Retirement
 

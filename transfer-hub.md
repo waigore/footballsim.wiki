@@ -52,7 +52,10 @@ The eight validation rows are the pipeline of
 `wage_budget`, `ffp`, `list`. A free agent's `window` row reads `OK` with the
 note `free agent` because the exception satisfies it. A club in arrears fails
 its `list` step with `arrears`, the gate refusing the registration ahead of the
-FFP check, and its FINANCES block reads **IN ARREARS** with the shortfall.
+FFP check, and its FINANCES block reads **IN ARREARS** with the shortfall. A full
+list is not a refusal: the `list` step passes and the club block warns
+`SIGNS UNREGISTERED · LIST_FULL`, so the signing is named as unregistered before
+the deal ([DR-20261130-04](dr-20261130-04)).
 Clearance is not a row: it is a state on the deal, and a pending clearance reads
 in the state line and the timeline. A move that will fail the labour permit
 carries one warning row, `PERMIT` right-aligned `SIGNS UNREGISTERED · PERMIT 68 /

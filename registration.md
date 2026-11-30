@@ -85,21 +85,39 @@ the three UEFA competitions now, and each cup when its tie state exists.
   he takes a slot. Re-counting on a birthday would strip a free slot mid-season,
   which is why the count is frozen instead
   ([DR-20261129-02](dr-20261129-02)).
-- **`provisional` is the over-quota list state.** A list is `provisional` when
-  its frozen slot count is over the ceiling — the season-one auto-registration,
-  intake past the ceiling, or exemptions that lapsed together. It blocks new
-  registrations with `list_full` only: existing registrations, selection and play
-  keep working, and it lasts across seasons until a legal submission.
-- **Repair is leaving a player off the list.** At a window a club may leave a
-  registered player off its list. He becomes `unlisted`: still employed, still
-  under contract, still in the squad, but unselectable through the same filter as
-  `ineligible`. That frees a slot and can bring the list back under the ceiling.
-  Releasing him at season end remains the other repair. No contract, money or
-  consent changes.
+- **The ceiling limits registration, not signings.** A full list never refuses
+  a transfer or a loan-in. A club may hold more contracted seniors than its
+  ceiling; the new man is written unregistered with the blocking reason until a
+  slot frees, and only the real acquisition rules — the non-EU cap and arrears —
+  still refuse a deal ([DR-20261130-04](dr-20261130-04)).
+- **`provisional` is the over-quota list state, and it has one meaning.** A list
+  is `provisional` when its frozen slot count is over the ceiling. A list inside
+  the ceiling that breaks a floor reads `SHORT` with the quota named — the real
+  game's shorter list. Neither blocks play; both block a new registration with the
+  blocking code.
+- **Every club repairs itself at each submission, with three tools.** In order of
+  preference: leave the player off the list (free and reversible), sell him (a
+  shed-eligible player is marked available and any acceptable bid is taken), or
+  release him (last resort — the club pays off the rest of his contract, he
+  becomes a free agent, and the wage and slot go at once). Release needs the
+  payoff to fit the club's cash and headroom, keeps a playable squad and the
+  keeper floor, and its wage saving must beat the payoff.
+- **The shed order never makes a list worse.** Lowest overall first, then oldest,
+  then highest wage, among players whose removal does not break a quota the club
+  meets and never below two listed keepers. A club that cannot shed legally stays
+  `provisional`, names the blocking quota on its page, and still plays.
+- **`unlisted` lasts one submission, not a career.** At each submission a player
+  left off is listed again when the list has room and the floors still hold,
+  highest overall first. He stays employed, under contract and in the squad, is
+  unselectable for that competition alone, and still plays any other he is
+  registered for.
+- **The player's door follows the same rules.** `UNLIST` and `RELEASE` sit on
+  every provisional or short list block — the domestic one and each UEFA one —
+  and act on that list only; an illegal unlist is refused and names a safe
+  alternative.
 - **Season one is provisional.** Every contracted player is auto-registered, and
-  a club whose squad breaks a quota is marked `provisional`. `provisional` does
-  not block play — the alternative was a save where most clubs were illegal on
-  day one.
+  a club whose squad breaches a quota reads `SHORT`. Neither state blocks play —
+  the alternative was a save where most clubs were illegal on day one.
 - **Lists freeze at window close.** A registration outside a window is refused.
 - **A UEFA list is this list.** The Champions League, Europa League and
   Conference League carry the same 25 slots under their own `competition_id`,
@@ -115,7 +133,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Layer | What it checks | On failure |
 |-------|----------------|------------|
 | Labour (permit) | a non-EU player's overall rating against his association's floor | the player signs and reads `PERMIT · 68 / 72`; the deal is not voided |
-| List (slot) | slots, homegrown, association-trained, non-EU cap | the registration is refused with `list_full`, `homegrown_min` and its siblings |
+| List (slot) | slots, homegrown, association-trained, non-EU cap, keeper floor | the signing stands; the player is written unregistered with `list_full`, `homegrown_min` or its siblings, until a slot frees |
 
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 — and an

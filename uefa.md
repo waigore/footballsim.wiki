@@ -277,7 +277,10 @@ mark an interest-held tie `FOLLOWED` as the league hub does
   player's association matches the club's, read from the one nationality table
   ([Registration and associations](registration)): a home-nation player counts as
   association-trained at a club in the English association. A stub entrant has no
-  squad to register, so its playable eleven is registered automatically.
+  squad to register, so its playable eleven is registered automatically. A UEFA
+  list over its ceiling has its own `UNLIST`/`RELEASE` door on the club and player
+  pages, acts on that list alone, and sheds and relists at each submission exactly
+  as the domestic list does ([DR-20261130-04](dr-20261130-04)).
 - **No dropped club returning to its domestic league mid-season.** A European
   fixture is separate from the domestic one; a club plays both.
 - **No Super Cup.** The two winners are named on their own podiums and no fixture

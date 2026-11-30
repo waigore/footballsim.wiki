@@ -39,6 +39,13 @@ and position:
   down to the wage step; when the cap would fall below the player's current
   wage or the wage floor, the AI walks away instead of proposing a deal the
   ceiling would refuse ([DR-20261129-06](dr-20261129-06)).
+- **The AI may buy past its ceiling.** A full list never blocks a bid. The club
+  prefers to shed before bidding when it wants the new man to play at once, and
+  at each submission it sheds back to the ceiling; when no legal shed exists it
+  still buys for depth and the deal records that the man is not registered this
+  window. A shed-eligible player is marked available and any acceptable bid is
+  taken, and a club that has just paid off a release counts that cost against the
+  budget it bids from ([DR-20261130-04](dr-20261130-04)).
 - The **seller** accepts on fee, its own group depth and the player's OVR rank.
   The **player** consents on wage and the buying club's reputation.
 

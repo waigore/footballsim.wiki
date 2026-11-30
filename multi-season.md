@@ -45,7 +45,10 @@ season and rebuild the competitions (season_bump, cup_pools_reset,
 europe_entries, cup_pools, fixtures); apply sanctions, lists and the XI
 (ffp_sanctions, lists, standings, xi, finance_roll); then start the clock and the
 new season's competition state (clock, cup_state, uefa_state, interest,
-market_scan).
+market_scan). The **lists** step re-freezes the exemption and makes every club
+repair itself — shedding back to its ceiling, selling a shed-eligible player
+where it can, releasing as a last resort, and listing a previously unlisted
+player again when there is room ([DR-20261130-04](dr-20261130-04)).
 
 ## Ageing, retirement and no development
 

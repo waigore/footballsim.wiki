@@ -92,7 +92,7 @@ written after commit. ([DR-20261129-04](dr-20261129-04).)
 5. the buying club has the cash;
 6. the projected annual wage fits the club's `wage_budget`;
 7. the buying club passes its FFP check;
-8. the squad list and homegrown checks;
+8. the acquisition rules the list layer still owns — arrears and the registration gate — never list occupancy or a floor shortfall ([DR-20261130-04](dr-20261130-04));
 9. international clearance, where it applies.
 
 The `wage_budget` step is accepted design that lands with
@@ -104,11 +104,12 @@ order from [DR-20261129-04](dr-20261129-04), which names the steps at their
 position so the pipeline never reshuffles when they land.
 
 Money moves **only** on `signed`. A failed clearance leaves every balance
-unchanged. A refused registration still signs the deal and moves the fee, but
-the player reads `ineligible` and the XI never picks him. The labour permit is
-**not** a validator: it is a registration verdict applied at the commit, so no
-deal is ever refused for `permit` ([Registration and associations](registration),
-[DR-20261130-03](dr-20261130-03)).
+unchanged. A signing that cannot be registered — no slot, a floor shortfall, a
+failed permit — still signs the deal and moves the fee, but the player is
+written unregistered with the blocking reason and the XI never picks him. The
+list ceiling is **not** a validator: a full list never refuses a transfer or a
+loan-in ([Registration and associations](registration),
+[DR-20261130-04](dr-20261130-04), [DR-20261130-03](dr-20261130-03)).
 
 `signing` is not `playing`: a signed player may still be `pending`,
 `ineligible` or `unlisted` on a competition list, and the XI never picks him
