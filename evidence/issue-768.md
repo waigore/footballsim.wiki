@@ -44,7 +44,7 @@
     `CLEARANCE · CLEARS <day>`.
   - `test_the_clearance_verb_pends_clears_and_fails` — the sim verb proves all
     three outcomes.
-- `tests/test_market_constraints.gd` — registry 55 → 59 with the four
+- `tests/test_market_constraints.gd` — registry 55 → 62 with the four
   `C-CLEAR-*` predicates and their plants.
 - Formal: `python tools/check_market_constraints.py --self-test/--check
   --plants/--alloy`, `tools/check_constraints_all.py --check`, and
