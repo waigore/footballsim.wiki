@@ -283,7 +283,10 @@ mark an interest-held tie `FOLLOWED` as the league hub does
   squad to register, so its playable eleven is registered automatically. A UEFA
   list over its ceiling has its own `UNLIST`/`RELEASE` door on the club and player
   pages, acts on that list alone, and sheds and relists at each submission exactly
-  as the domestic list does ([DR-20261130-04](dr-20261130-04)).
+  as the domestic list does ([DR-20261130-04](dr-20261130-04)). After a club's
+  last league-phase fixture the same list reopens for a subsequent registration
+  until 4 February, taking up to three new names and still at the 25 ceiling
+  ([DR-20261130-07](dr-20261130-07)).
 - **No dropped club returning to its domestic league mid-season.** A European
   fixture is separate from the domestic one; a club plays both.
 - **No Super Cup.** The two winners are named on their own podiums and no fixture

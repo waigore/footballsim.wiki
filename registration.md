@@ -128,6 +128,21 @@ the three UEFA competitions now, and each cup when its tie state exists.
   eleven is registered automatically, and **force never skips a list or a
   permit** ([UEFA club competitions](uefa)).
 
+- **A UEFA List A reopens after the league phase.** Once a club's last
+  league-phase fixture in that competition has settled, its List A takes a
+  **subsequent** registration until 23:59 on **4 February** of the season year
+  (4 February 2027 in season one; the same calendar day in each generated
+  season). It admits up to **three new names per competition**, still at the 25
+  ceiling, still with the four association-trained places; adding past 25 needs
+  the ordinary unlist repair. The door is a **list act, not a transfer window**
+  — a fee move still needs an open buying-association window, but once the man is
+  signed the subsequent door can put him on List A even after that window has
+  shut. **Force never skips** the three-name cap or the 25 ceiling: an over-cap
+  or over-ceiling signing still signs and reads `ineligible`. A club page shows
+  `SUBSEQUENT · OPENS 4/FEB · 0 / 3 USED` while the door is open and
+  `LIST FROZEN · CLOSED 4/FEB/2027` after it shuts
+  ([DR-20261130-07](dr-20261130-07)).
+
 ## Two layers: the list and the permit
 
 | Layer | What it checks | On failure |
@@ -175,8 +190,10 @@ engine skip a barred player the way they skip `ineligible` and `unlisted`.
 - **UEFA.** Champions League, Europa League and Conference League share **one**
   pool. A player fielded for one club is barred from another in that pool, unless
   he was fielded only in qualifying or play-offs — then he is free from the
-  league phase — or he was added on a post-league-phase List A. An unused UEFA
-  substitute does not count.
+  league phase — or he is on that competition's List A after a **subsequent**
+  registration; a mere signing after the league phase is not enough. He stays
+  barred from any remaining league-phase fixture. An unused UEFA substitute does
+  not count.
 - **Loans.** Appearances follow the club he played for. A loan that uses his first
   domestic-cup club leaves one domestic-cup club free; the UEFA pool rules apply
   on loan and on return.

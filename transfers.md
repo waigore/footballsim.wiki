@@ -334,6 +334,11 @@ While a war is open, god holds two:
   skip a barred player. The deal inspector names `cup_tied` as information, never
   a refusal; force never clears it. The rules are on
   [Registration and associations](registration) §Cup-tied.
+- A UEFA List A reopens after the league phase for a subsequent registration
+  until 4 February, taking up to three new names; the cup-tied exception needs
+  the player actually on that list after the subsequent submission, not merely
+  signed after the phase ([Registration and associations](registration)
+  §Squad lists, [DR-20261130-07](dr-20261130-07)).
 - Squad-list parameters, homegrown, association-trained, the nationality table
   and permits are on
   [Registration and associations](registration).
