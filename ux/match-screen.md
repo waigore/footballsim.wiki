@@ -19,6 +19,12 @@ and, if still level, a shootout, and `SKIP` fast-forwards the same engine. Every
 competition fixture leaves the choice at allow-draw. Then `KICK OFF`, `RANDOM`,
 `◈ LEAGUE` and `‹ BACK` ([DR-20261126-16](dr-20261126-16)).
 
+Every chip on the row has a key. Digits `1`–`9` take the first nine chips and
+`Shift+1`–`Shift+9` take chips ten to eighteen; the footer names exactly those
+keys, printing the modified one as `⇧1  SERIE A` with the ordinal dropped from
+overflow entries. A row that ever grows past eighteen chips keeps the rest
+click-only and unnamed, so the footer never advertises a key the sheet refuses.
+
 ## Regions
 
 | Region | Contents |
