@@ -244,6 +244,17 @@ player out of every competition, and a ban still unserved when the tournament
 ends for the club carries into next season ([Suspensions](suspensions),
 [Injuries](injuries), [DR-20261128-34](dr-20261128-34)).
 
+## Interest and Watch
+
+Interest is one shortlist for every competition, so a followed club's UEFA night
+is forced to **Watch** exactly as its league game is. Every UEFA install — a
+play-off or knockout draw, or the league phase's own fixture write — re-syncs
+interest in that same step, so a followed club's new tie lands on Watch before
+Continue can auto-sim it. The Europe hub, the qualifying columns and the bracket
+mark an interest-held tie `FOLLOWED` as the league hub does
+([Season §Teams of Interest](season), [Interest constraints](interest-constraints),
+[DR-20261130-01](dr-20261130-01)).
+
 ## What Europe does not do
 
 - **No coefficient roll.** The access list is frozen at 2026/27, so a later

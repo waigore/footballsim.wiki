@@ -83,15 +83,17 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
 ## Teams of Interest
 
 A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
-ids; a save written before the feature opens with an empty one). Interest spans
-every active league — one list, one set of rules:
+ids; a save written before the feature opens with an empty one). Interest is one
+list for the whole save: it spans every active league, every domestic cup and
+supercup, and every UEFA club competition, with one set of rules:
 
 | Case | Behaviour |
 |------|-----------|
-| Mark a club | Every unplayed fixture involving it is forced to **Watch** |
+| Mark a club | Every unplayed fixture involving it is forced to **Watch** — league, cup, supercup or UEFA |
 | Unmark a club | Its unplayed fixtures go back to **Auto**, unless the other side is still followed |
 | Either side followed | The fixture stays on Watch until neither side is |
-| Any sync (mark, unmark, load) | A followed club's unplayed fixture is put back on Watch — interest always wins |
+| Any sync (mark, unmark, load, new season) | A followed club's unplayed fixture is put back on Watch — interest always wins |
+| A new cup or UEFA draw | The round's ties install and interest re-syncs in that same step, so a followed club's new tie lands on Watch before Continue can auto-sim it |
 | Played fixture | Untouched: a result in the ledger is never re-flagged |
 
 - Interest never changes the outcome model, the RNG or the match engine; it only
@@ -101,6 +103,8 @@ every active league — one list, one set of rules:
   shortlist, not the chip, owns that flag.
 - The followed club's name is **gold** where the season lists clubs — the hub's
   fixture rows and both table readings, whichever league they belong to.
+- The cup hubs, the cup bracket, the Europe hub, the Europe bracket and Today's
+  Fixtures mark an interest-held tie `FOLLOWED` exactly as the league hub does.
 - A club is marked on its team page — the header carries `FOLLOW` while a season
   is open, `FOLLOWING` once the club is on the shortlist — or from any club name
   the season prints: holding the name raises the same door
@@ -110,7 +114,8 @@ every active league — one list, one set of rules:
   fixtures goes back to `Auto` with the rest. Mark the fixture again once the
   club is off the shortlist.
 
-See [DR-20261125-09](dr-20261125-09).
+See [DR-20261125-09](dr-20261125-09) and
+[DR-20261130-01](dr-20261130-01).
 
 ## Fixtures
 
@@ -522,5 +527,6 @@ What stays out is any coefficient roll into a second season.
 
 Season membership and access are proved by
 [Season geometry constraints](season-geometry-constraints); the boundary order
-is proved by [Rollover constraints](rollover-constraints), and schedule
-integrity by [Fixtures constraints](fixtures-constraints).
+is proved by [Rollover constraints](rollover-constraints), schedule integrity by
+[Fixtures constraints](fixtures-constraints) and the follow promise by
+[Interest constraints](interest-constraints).

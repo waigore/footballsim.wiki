@@ -147,6 +147,13 @@ league fixture does; the engine's score is added to the tie, extra time and the
 shootout are decided in the second leg, and the next round draws as it would after
 an auto tie ([DR-20261128-22](dr-20261128-22)).
 
+Interest is one shortlist for every competition: a followed club's cup tie is
+forced to **Watch** exactly as its league game is, and when a new round draws the
+ties install and interest re-syncs in that same step, so the new cup night lands
+on Watch before Continue can auto-sim it. The cup hub, the bracket and Today's
+Fixtures mark an interest-held tie `FOLLOWED` as the league hub does
+([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)).
+
 Cup fixtures never enter a league table. A cup competition has no table: its
 standing is its bracket.
 

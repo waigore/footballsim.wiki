@@ -43,7 +43,7 @@ never leaks into the domestic pages' history.
 |---------|------------------|
 | Today's Fixtures | UEFA fixtures appear under their own competition heading beside the domestic leagues, on the day they are due |
 | Calendar | A European day carries a `UEFA NIGHT` caption, its fixtures in the day's list, and the `ALL` / `UCL` / `UEL` / `UECL` filter beside the existing competition chips |
-| Teams of interest | A stub club can be followed, watched and removed like any other; every one of its UEFA fixtures keeps the same `WATCH` grammar |
+| Teams of interest | A stub club can be followed, watched and removed like any other; every one of its UEFA fixtures keeps the same `WATCH` grammar, and the Europe hub, the qualifying columns and the bracket mark an interest-held tie `FOLLOWED` exactly as the league hub does ([DR-20261130-01](dr-20261130-01)) |
 | Results roundup | A UEFA night's results group under their competition heading and appear in the roundup with the same score line, scorers and report door |
 | Stats | `GOALS` and `ASSISTS` read each competition's own ledger; nothing sums across competitions |
 | Encyclopedia | A hub per competition — league-phase table, results, scorer chart, fixtures ahead — beside the domestic hubs |

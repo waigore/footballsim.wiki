@@ -48,7 +48,7 @@ and never leaks into the league pages' history.
 |---------|-------------|
 | Today's Fixtures | Cup fixtures appear under their own competition heading beside the leagues, on the day they are due |
 | Calendar | A cup day carries the cup's caption, its fixtures in the day's list, and the cup chip beside the existing competition chips |
-| Teams of interest | A stub club can be followed and removed like any other; its cup fixtures appear on Today's Fixtures with the cup's own caption |
+| Teams of interest | A stub club can be followed and removed like any other; its cup fixtures appear on Today's Fixtures with the cup's own caption, and the cups hub, the cup page and the bracket mark an interest-held tie `FOLLOWED` exactly as the league hub does ([DR-20261130-01](dr-20261130-01)) |
 | Results roundup | A cup night's results group under their competition heading and appear in the roundup with the same score line, scorers and report door |
 | Stats | `GOALS` and `ASSISTS` read each competition's own ledger; nothing sums across leagues and cups |
 | Encyclopedia | A hub per cup — results, scorer chart, fixtures ahead — beside the domestic hubs. A cup hub has no table; it has a bracket |
