@@ -1,7 +1,7 @@
 # Evidence — issue #702
 
 - Issue: https://github.com/waigore/footballsim/issues/702
-- PRs: https://github.com/waigore/footballsim/pull/762 (merged), https://github.com/waigore/footballsim/pull/765 (merged; Alloy scopes)
+- PRs: https://github.com/waigore/footballsim/pull/762 (merged), https://github.com/waigore/footballsim/pull/765 (merged; Alloy scopes), https://github.com/waigore/footballsim/pull/766 (merged; deferred doc)
 - Platform(s) exercised: desktop (Godot 4.7.2, xvfb, 1600×900 window)
 
 ## Expected
@@ -50,6 +50,9 @@ python tools/check_alloy.py --jar alloy.jar --model tools/formal/knockout/model.
     --broken-from data/knockout_plants.json
   alloy: model.als clean and satisfiable; 2 broken variant(s) caught
 ```
+
+Tier 2 on `main` after the merges (run 46394720672): `knockout-fuzz` and
+`alloy (knockout)` both green.
 
 ## Notes
 
