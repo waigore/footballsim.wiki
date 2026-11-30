@@ -1,7 +1,7 @@
 # Evidence — issue #702
 
 - Issue: https://github.com/waigore/footballsim/issues/702
-- PRs: https://github.com/waigore/footballsim/pull/762 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/762 (merged), https://github.com/waigore/footballsim/pull/765 (merged; Alloy scopes)
 - Platform(s) exercised: desktop (Godot 4.7.2, xvfb, 1600×900 window)
 
 ## Expected
@@ -46,6 +46,9 @@ python tools/check_knockout_constraints.py --plants --print-summary
   0 predicates, 0 with tiers, 0 deferred, 4 plants, 1 controls, 2 alloy maps
 python tools/check_constraints_all.py --check
   10 registries, 87 facts, 0 pending
+python tools/check_alloy.py --jar alloy.jar --model tools/formal/knockout/model.als \
+    --broken-from data/knockout_plants.json
+  alloy: model.als clean and satisfiable; 2 broken variant(s) caught
 ```
 
 ## Notes

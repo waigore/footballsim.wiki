@@ -61,7 +61,7 @@ produce a counterexample on CI tier 2.
 - The watched record path: `LeagueSeasonWatch.record_engine`.
 - The shared shootout law: `scripts/sim/shared/shootout_law.gd`.
 - The auto and watched tie settler: `LeagueCupTie.record_auto` and
-  `LeagueCupTie.record_engine` (the UEFA state delegates to both).
+  `LeagueCupTie.record_watched` (the UEFA state delegates to both).
 
 ## For agents
 
