@@ -84,6 +84,10 @@ bilateral seal is unchanged — that is the volume the market keeps.
 
 - **Wage is not a seller term.** It is the player's consent gate, and a loan bid
   weighs its obligation and its wage split rather than a fee.
+- **The AI never recalls a loan.** A parent club run by the computer waits for
+  the loan's agreed end date, or the season-end backstop, and a loaned player is
+  never sold through his parent while the loan is live
+  ([Transfers](transfers), [DR-20261130-06](dr-20261130-06)).
 - **The derby term is English-only:** `PreMatchCopy.DERBIES` lists seven pairs, so
   outside England the term is zero rather than implied.
 - **Resolve is one tick**, inside the same Continue budget, and the winner commits

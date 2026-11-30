@@ -17,11 +17,12 @@ moves on its own and god intervenes. Code: `scripts/ui/league_transfer_sheet.gd`
 ## Regions
 
 The hub header reads `TRANSFERS` with the market day top-right, and `BACK`
-top-left. Four bands follow, in this order, top to bottom:
+top-left. The bands follow, in this order, top to bottom:
 
 | Band | Rows | A row is |
 |------|------|----------|
 | `WINDOWS` | one per active association, in calendar order | a plate: the association's window name, and `OPEN · CLOSES <date>` in gold or `CLOSED · OPENS <date>` in dim |
+| `ON LOAN` | up to **12** active loans | `player → loanee` with `ENDS <date>`; a `RECALL` button on god's loans, absent on a compulsory buy |
 | `NEWS` | up to **8** headlines, newest first | a headline plate; it opens that deal's inspector |
 | `FREE AGENTS` | up to **8**, best rated first | `name` plus `POS · OVR · last club`, a reading only |
 | `TOP MOVERS` | up to **6** signed deals this season, biggest fee first | `FROM → TO` with `player · fee` on the right; it opens that deal's inspector |
@@ -35,6 +36,11 @@ top-left. Four bands follow, in this order, top to bottom:
 - A closed window does not hide the bands: news, free agents and movers still
   read, because the market keeps moving outside a window only through the
   free-agent exception ([Transfers](transfers)).
+- The `ON LOAN` band is god's **recall door**: `RECALL` brings a loaned man home
+  on any date with no window, through the ordinary return path, so he can play
+  for his parent at once. A loan carrying a compulsory buy shows no `RECALL`
+  button — god uses the deal's hand trigger instead. A returned loan reopens that
+  club's cap slots ([Transfers](transfers), [DR-20261130-06](dr-20261130-06)).
 
 ### The deal inspector
 

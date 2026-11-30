@@ -230,8 +230,27 @@ loanee holds `player.club_id`, and the return restores both.
   the loanee's cash goes negative; the FFP and embargo consequence follows.
 - The same window, registration and clearance gates apply as for a permanent
   move.
-- A loan ends on its end date or after the loanee's last fixture. The return
-  writes history and news and re-homes absence.
+- A loan ends on its **agreed end date**, or at the **season end** when that is
+  earlier. A loanee whose club has no games left stays until his date, as in
+  real football; the old "no fixtures left" clock is gone
+  ([DR-20261130-06](dr-20261130-06)).
+- Each market day a live buy-out is settled **before** the return: if the
+  obligation signs, the loan converts and does not return; a buy-out that fails
+  (list or arrears) does not block the return that day.
+- **God can recall** an active loan on any date, with no window. Recall runs the
+  ordinary return path — the loanee registration closes, the parent and the
+  player's club are restored, history is written, the wage split stops that day —
+  and stamps a god reason on the loan, so the recalled man can play for his
+  parent straight away. A recall is **refused while a compulsory buy is live**
+  (god uses the hand trigger when a buy-out is the intent); an optional buy does
+  not fire on a recall. The door is on [UX — Transfer hub](transfer-hub).
+- **No AI recall:** a parent club run by the computer waits for the natural end.
+- **No sale through the parent while the loan is live:** a deal naming the
+  parent as seller is refused `not_at_club`. This is a simplification — real
+  clubs can sell a loaned player; recall, or wait, then sell.
+- A returned loan reopens that club's **in, out and pair slots** for the rest of
+  the season, matching FIFA's "at any given time" cap. The cap numbers do not
+  change here.
 
 ## Clauses, sell-ons, agents and solidarity
 
@@ -352,6 +371,9 @@ While a war is open, god holds two:
 - Shipped in L6 (#445): the `player_loan` row, the wage split, the 6/6/2 caps,
   the four obligation triggers through the permanent path, the return with its
   history and re-home, and `market_sim loan`.
+- Shipped with #730: the end date plus season-end backstop, buy-out before
+  return, the god recall with its obligation refusal and god reason, the refused
+  parent sale, and caps reopening on return ([DR-20261130-06](dr-20261130-06)).
 - Shipped in L7 (#446): release-clause consent, sell-on, agent and bonus costs,
   solidarity over youth spells, training compensation on a first move,
   `homegrown_club_id` as the seed club and `market_sim clauses`.
