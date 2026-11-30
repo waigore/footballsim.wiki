@@ -296,10 +296,25 @@ invented to make the arithmetic look older.
 
 - Clearance applies **only** to a move between associations (England, Spain,
   Germany, Italy). A domestic move never enters it.
-- After the clubs agree, the deal pends for **1–5 days**, keyed by the deal; the
-  registration row reads `pending` and becomes `registered` on clearance.
-- If the buying association's window closes during clearance, the deal fails and
-  no money moves.
+- Agree is allowed only while the buying association's window is open. After the
+  clubs agree, the deal pends for a **deterministic 1–5 days**, keyed by the
+  deal; the registration row reads `pending`. Cash, the contract and `signed`
+  stay frozen until a later seal commits.
+- **The window is checked when clearance starts, not when it finishes.** On the
+  clear day the deal resolves once, and the buying window is **not** re-checked:
+  a deal agreed on the last window day may still clear and seal after the window
+  has shut. A successful clear seals through the ordinary commit that same day.
+- One deterministic refuse, at the published fail share, fails the deal with
+  `NO CLEARANCE`, closes the pending row and moves nothing.
+- God may **block** the pending deal (the usual veto, nothing moves) or
+  **force** it: force ends the wait the same day, skips the random refuse and
+  seals through the force matrix, and never re-imposes a closed window on a deal
+  that entered in-window. A failing list still lands `signed` and `ineligible`.
+  **Rewrite** re-runs the pipeline as today.
+- The deal inspector and the player's transfer block read
+  `CLEARANCE · CLEARS <day>` while pending. A refuse reads `NO CLEARANCE` on the
+  deal and the timeline. Agree attempted with a shut window still reads
+  `WINDOW CLOSED` — that is an enter failure, not a late-clear failure.
 - There is no FIFA TMS screen: clearance is a state on the deal and one line on
   the inspector. Dates and failure rates are data-driven.
 
@@ -307,7 +322,7 @@ invented to make the arithmetic look older.
 
 | Check | Normal | Obligation | Force |
 |-------|--------|------------|-------|
-| window | refuse | skip | **refuse** |
+| window | refuse | skip | **refuse** (skip when the deal already cleared in-window) |
 | club | refuse | player must be at the loanee | refuse |
 | terms | refuse | refuse | refuse |
 | consent | refuse | skip | skip |
@@ -316,6 +331,7 @@ invented to make the arithmetic look older.
 | ffp | refuse | skip | skip + stamp |
 | list | refuse | refuse | signed + `ineligible` |
 | arrears | refuse | refuse | skip + stamp |
+| clearance wait | resolve on `clears_on` | skip | **end now, skip the refuse** |
 
 The `wage_budget` row ([DR-20261129-06](dr-20261129-06)) and the `arrears` row
 ([DR-20261129-07](dr-20261129-07)) are live; every other row is live today. The predicates behind them are tracked on

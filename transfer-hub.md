@@ -69,7 +69,10 @@ list is not a refusal: the `list` step passes and the club block warns
 `SIGNS UNREGISTERED · LIST_FULL`, so the signing is named as unregistered before
 the deal ([DR-20261130-04](dr-20261130-04)).
 Clearance is not a row: it is a state on the deal, and a pending clearance reads
-in the state line and the timeline. A move that will fail the labour permit
+`CLEARANCE · CLEARS <day>` in the state line and the timeline; a clear that
+resolves after the buying window has shut still seals, and a refused clearance
+reads `NO CLEARANCE` on the deal and the timeline
+([Transfers](transfers), [DR-20261130-09](dr-20261130-09)). A move that will fail the labour permit
 carries one warning row, `PERMIT` right-aligned `SIGNS UNREGISTERED · PERMIT 68 /
 72` (gold, not red), so the cost is named before the deal; it never refuses the
 deal ([Registration and associations](registration), [DR-20261130-03](dr-20261130-03)).
@@ -78,7 +81,7 @@ deal ([Registration and associations](registration), [DR-20261130-03](dr-2026113
 
 | Door | Pressing it | Disabled when |
 |------|-------------|---------------|
-| `FORCE` (primary) | signs the deal past consent, cash, wage budget, FFP and arrears, logging the matching override (`ffp_override`, `wage_budget_override`, `arrears_override`) | the deal is already `signed`, or the window is shut for a fee-paying move |
+| `FORCE` (primary) | signs the deal past consent, cash, wage budget, FFP and arrears, logging the matching override (`ffp_override`, `wage_budget_override`, `arrears_override`); on a deal queued for clearance it ends the wait the same day, skipping the random refuse and any closed window | the deal is already `signed`, or the window is shut for a fee-paying move |
 | `BLOCK` | kills the instance and records a veto for this player and buyer this window | the same |
 | `REWRITE` | re-runs the whole pipeline on the deal's own terms | the same |
 
