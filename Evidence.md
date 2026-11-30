@@ -22,6 +22,12 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #779 Engine-driven report goal clips; deprecate vignette (container; covers #780–#784) | ready for review (merged #791, #794, #807) | [evidence/issue-779](evidence/issue-779) |
+| #780 Match-engine goal-clip director (guaranteed report goal) | ready for review (merged #794, #807) | [evidence/issue-780](evidence/issue-780) |
+| #781 Goal-clip codec and replay store and apply the referee | ready for review (merged #791, revised #794) | [evidence/issue-781](evidence/issue-781) |
+| #782 Wire LeagueClips to the engine director; remove vignette | in progress — desktop measured, Android device capture outstanding | [evidence/issue-782](evidence/issue-782) |
+| #783 Wiki: engine-directed goal clips supersede the vignette DR | ready for review (wiki with #794) | [evidence/issue-783](evidence/issue-783) |
+| #784 Formal verification for engine goal-clip data invariants | ready for review (merged #794) | [evidence/issue-784](evidence/issue-784) |
 | #730 Clear loan end day, god recall, and buy-out before return | ready for review (merged #785) | [evidence/issue-730](evidence/issue-730) |
 | #755 Define loan buy triggers and let market AI exercise options by need | ready for review (merged #789) | [evidence/issue-755](evidence/issue-755) |
 | #721 Re-scope or lapse stranded bans after transfer, loan, or relegation | ready for review (merged #777) | [evidence/issue-721](evidence/issue-721) |
