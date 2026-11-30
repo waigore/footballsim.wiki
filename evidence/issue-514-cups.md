@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/514
 - Parent: #512 (UI architecture: Controls, reactive bus, Theme, CI)
-- Status: seventh league-sheet slice; the domestic cups list on Controls
+- Status: league-sheet slice; the domestic cups list on Controls (merged #750)
 - PRs: https://github.com/waigore/footballsim/pull/750 (merged)
 - Platform(s) exercised: 1600x900 window and a 913x411 phone window
 
@@ -30,13 +30,14 @@ shows the no-cups note when the list is empty.
 
 ### Wiring
 
-`LeagueBody` already carried a scrolled content layer for the hub. `LeagueScreenPages`
-now settles any sheet that exposes a `strip` Control with `settle(items)` into
-that layer, and leaves the painter empty when a sheet has no body paint left. The
-cups sheet keeps `cups_layout`, `caption`, `card_lines` and its header chrome;
+`LeagueBody` already carried a scrolled content layer for the hub and the podium
+(#748). `LeagueScreenPages` settles the cups list into it the same way it settles
+`PlanRowStrip`, and leaves the painter empty when a sheet has no body paint left.
+The cups sheet keeps `cups_layout`, `caption`, `card_lines` and its header chrome;
 `draw_cups_body` and `_paint_card` are gone.
 
-Canvas points: **212 → 211** (outside the HUD/pitch allowlist: **41 → 40**).
+Canvas points: the cups sheet goes **1 → 0**. With the podium slice (#748) already
+on `main`, the branch head reads **207 total, 36 outside the allowlist in 17 files**.
 
 ### Before / after (1600x900)
 
@@ -67,6 +68,6 @@ ui-lint OK (RUB-P3-06: canvas, palette, fonts, hit-rects, reactive views).
   input path.
 - The wipe between the two "before" and "after" frames is a 1:1 comparison at
   the same viewport: text, stripes, pills and chips sit on the same pixels.
-- The league-sheet family still paints in 18 files (40 points): marks, blocks,
+- The league-sheet family still paints in 17 files (36 points): marks, blocks,
   chrome, body, the table/calendar/report/podium screens, Europe, cups rounds,
   bracket, transfers, deal, war and news.
