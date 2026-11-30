@@ -27,13 +27,13 @@
 ## Clean passes worth recording
 
 - **League loop end to end.** Arm a fixture row
-  ([`WATCH` chip](images/ux-20261201-hub_watched_row-16.png)), open it, briefing,
+  ([`WATCH` chip](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-hub_watched_row-16.png)), open it, briefing,
   kick off, `4` for 8x, `SKIP` held to the whistle, full-time card, `SPACE`
   returns to the hub with `AVL 2-0 FUL`-style sparkline — here `0-1` with the
   scorer listed under the winning side — and the header counter moves
   `0 OF 423 PLAYED` upward; the goal banner at
-  [90:00 `+02:53`](images/ux-20261201-match_goal-16.png) and the
-  [full-time card](images/ux-20261201-match_full_time-16.png) both read off the
+  [90:00 `+02:53`](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-match_goal-16.png) and the
+  [full-time card](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-match_full_time-16.png) both read off the
   same score the hub then stores. Nothing dead-ended.
 - **Progress survives leaving the season.** Advanced a day (12 of 458 played),
   `SYSTEM` → `MAIN MENU`, then `LOAD LEAGUE` → the same save reopened at
@@ -112,9 +112,9 @@ than duplicating.
   `GENERATED` setting. Confirmed: `calendar_mode` read `generated` before the
   click and the season existed immediately afterwards.
 - Screenshots (1600x900 and 3024x1964):
-  ![wizard at 1600x900](images/ux-20261201-wizard-16.png)
-  ![wizard at 3024x1964](images/ux-20261201-wizard-30.png)
-  ![after clicking where REAL FIXTURES is drawn: a season exists](images/ux-20261201-f1-click_real_fixtures_created_season-16.png)
+  ![wizard at 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-wizard-16.png)
+  ![wizard at 3024x1964](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-wizard-30.png)
+  ![after clicking where REAL FIXTURES is drawn: a season exists](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f1-click_real_fixtures_created_season-16.png)
 
 ### F2 — `SYSTEM → MAIN MENU` with a live season offers no way back to it; the menu has no `RESUME` door for a season
 
@@ -134,10 +134,10 @@ than duplicating.
   where they were — and `NEW LEAGUE` over the live season silently starts a
   second season while the first stays in memory.
 - Screenshots:
-  ![the fresh hub before leaving](images/ux-20261201-f2-a_fresh_hub-16.png)
-  ![the season System sheet](images/ux-20261201-system-16.png)
-  ![the menu afterwards: no RESUME door](images/ux-20261201-f2-surf-menu_no_return-16.png)
-  ![reopened the only way available: LOAD LEAGUE](images/ux-20261201-f2-d_reopened_via_load-16.png)
+  ![the fresh hub before leaving](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f2-a_fresh_hub-16.png)
+  ![the season System sheet](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-system-16.png)
+  ![the menu afterwards: no RESUME door](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f2-surf-menu_no_return-16.png)
+  ![reopened the only way available: LOAD LEAGUE](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f2-d_reopened_via_load-16.png)
 
 ### F3 — Not filed: `BACK` at the hub root is inert
 
@@ -147,7 +147,7 @@ exactly ("`BACK` is the season's own page history … stop at its root"), so it
 is the specified behaviour, not a defect. Recorded here because a playtest that
 does not read the record would file it.
 
-![BACK disabled on the hub root](images/ux-20261201-f3-hub_back_inert-16.png)
+![BACK disabled on the hub root](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f3-hub_back_inert-16.png)
 
 ### F4 — Duplicate of open #803: the same contracts live on desktop
 
@@ -165,8 +165,8 @@ does not read the record would file it.
 - Not re-filed, and the match HUD's own sizing is out of scope per
   [DR-20261124-03](dr-20261124-03) clause 3.
 - Screenshots (the same caption at both sizes):
-  ![wizard type at 1600x900](images/ux-20261201-f4-wizard_type-16.png)
-  ![wizard type at 3024x1964](images/ux-20261201-f4-wizard_type-30.png)
+  ![wizard type at 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f4-wizard_type-16.png)
+  ![wizard type at 3024x1964](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f4-wizard_type-30.png)
 
 ## Filed issues
 
@@ -181,21 +181,21 @@ does not read the record would file it.
 
 | Surface | 1600x900 | 3024x1964 |
 |---------|----------|-----------|
-| Main menu | [16](images/ux-20261201-surf-menu-16.png) | [30](images/ux-20261201-surf-menu-30.png) |
-| Settings | [16](images/ux-20261201-settings-16.png) | [30](images/ux-20261201-settings-30.png) |
-| Quit confirm | [16](images/ux-20261201-quit_confirm-16.png) | [30](images/ux-20261201-quit_confirm-30.png) |
-| Fixture picker | [16](images/ux-20261201-picker-16.png) | [30](images/ux-20261201-picker-30.png) |
-| New League wizard | [16](images/ux-20261201-wizard-16.png) | [30](images/ux-20261201-wizard-30.png) |
-| League hub | [16](images/ux-20261201-surf-hub-16.png) | [30](images/ux-20261201-surf-hub-30.png) |
-| Left drawer | [16](images/ux-20261201-drawer-16.png) | — |
-| League table | [16](images/ux-20261201-surf-table-16.png) | [30](images/ux-20261201-surf-table-30.png) |
-| Calendar | [16](images/ux-20261201-surf-calendar-16.png) | [30](images/ux-20261201-surf-calendar-30.png) |
-| Stats | [16](images/ux-20261201-surf-stats-16.png) | [30](images/ux-20261201-surf-stats-30.png) |
-| Teams of interest | [16](images/ux-20261201-surf-interest-16.png) | [30](images/ux-20261201-surf-interest-30.png) |
-| Transfers | [16](images/ux-20261201-surf-transfers-16.png) | [30](images/ux-20261201-surf-transfers-30.png) |
-| Encyclopedia | [16](images/ux-20261201-surf-encyclopedia-16.png) | [30](images/ux-20261201-surf-encyclopedia-30.png) |
-| Pre-match briefing | [16](images/ux-20261201-prematch-16.png) | [30](images/ux-20261201-prematch-30.png) |
-| Match kick-off | [16](images/ux-20261201-match_kickoff-16.png) | [30](images/ux-20261201-match_kickoff-30.png) |
-| Half time card | [16](images/ux-20261201-match_half_time-16.png) | — |
-| Full time card | [16](images/ux-20261201-match_full_time-16.png) | [30](images/ux-20261201-match_full_time-30.png) |
-| Hub after the whistle | [16](images/ux-20261201-hub_result_recorded-16.png) | — |
+| Main menu | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-menu-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-menu-30.png) |
+| Settings | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-settings-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-settings-30.png) |
+| Quit confirm | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-quit_confirm-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-quit_confirm-30.png) |
+| Fixture picker | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-picker-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-picker-30.png) |
+| New League wizard | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-wizard-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-wizard-30.png) |
+| League hub | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-hub-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-hub-30.png) |
+| Left drawer | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-drawer-16.png) | — |
+| League table | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-table-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-table-30.png) |
+| Calendar | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-calendar-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-calendar-30.png) |
+| Stats | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-stats-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-stats-30.png) |
+| Teams of interest | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-interest-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-interest-30.png) |
+| Transfers | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-transfers-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-transfers-30.png) |
+| Encyclopedia | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-encyclopedia-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-surf-encyclopedia-30.png) |
+| Pre-match briefing | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-prematch-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-prematch-30.png) |
+| Match kick-off | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-match_kickoff-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-match_kickoff-30.png) |
+| Half time card | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-match_half_time-16.png) | — |
+| Full time card | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-match_full_time-16.png) | [30](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-match_full_time-30.png) |
+| Hub after the whistle | [16](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-hub_result_recorded-16.png) | — |
