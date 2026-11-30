@@ -25,6 +25,10 @@
 
 ## Proof
 
+### Screenshots
+![Player page in clearance: the TRANSFER block reads CLEARANCE · CLEARS 2026-08-22](images/issue-768-clearance-1600.png)
+![Player page with agent and bonus terms](images/issue-768-terms-1600.png)
+
 - `tests/test_market_clearance.gd`
   - `test_a_cross_association_move_pends_for_clearance` — pend, `clears_on`, the
     `pending` registration and no move.
