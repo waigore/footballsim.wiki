@@ -110,7 +110,7 @@ alloy (match_report)   success
 
 Local runs of the same commands (pinned Alloy 6.2.0 jar, SHA-256 verified):
 market 6 broken variants caught, lineup 3, season geometry 5, availability 5,
-rollover 4, substitutions 4, fixtures 2, match report 5 — every model clean and
+rollover 4, substitutions 4, fixtures 2, match report 2 — every model clean and
 satisfiable, every plant producing a counterexample.
 
 ## Notes
