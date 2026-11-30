@@ -22,7 +22,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 ## Issue pages
 | #660 House yellow-ban table for every domestic league | ready for review (merged #704) | [evidence/issue-660](evidence/issue-660) |
 | #586 Market constraints: checkable ledger and deal invariants (container) | ready for review (L0–L8 merged) | [evidence/issue-586](evidence/issue-586) |
-| #676 Constraint domains: one owner per shared fact | ready for review (merged #696) | [evidence/issue-676](evidence/issue-676) |
+| #676 Constraint domains: one owner per shared fact | revision in review | [evidence/issue-676](evidence/issue-676) |
 | #675 Constraints domain: fixtures | ready for review (merged #696) | [evidence/issue-675](evidence/issue-675) |
 | #674 Constraints domain: substitutions | ready for review (merged #696) | [evidence/issue-674](evidence/issue-674) |
 | #673 Constraints domain: rollover | ready for review (merged #696) | [evidence/issue-673](evidence/issue-673) |

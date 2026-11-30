@@ -22,7 +22,7 @@ Both feed the same path: tired legs late in the match are the likeliest to break
 An injured player **never continues**:
 
 1. He is marked `injured`, counted in `stats[team][\"injuries\"]`, and an `injury` event names him.
-2. If the side has a change left **and** the bench has cover for his role, a substitute comes straight on into his slot (same role, formation slot and position). This consumes one of the five changes and does **not** wait for the substitution window.
+2. If the side has a change left **and** a window is available **and** the bench has cover for his role, a substitute comes straight on into his slot (same role, formation slot and position). This spends one of the five changes and one window, exactly as any other change ([C-SUB-04](substitutions-constraints)).
 3. Otherwise he leaves and the side plays a man short for the rest of the match.
 
 The substitute is a fresh body at full stamina; the injured player cannot return.

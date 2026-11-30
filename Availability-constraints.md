@@ -72,9 +72,10 @@ rows (with their `matches_left`) and removes injury rows and every
 `settle`, `boundary` and `yellow`. It is check only: it writes no absence row. With
 `audit_enabled` it runs from `after_settle` and `after_boundary`; the suite and
 the plant probes turn it off so a planted breach is reported, not fatal. A
-breach is recorded once per `(predicate, detail)` in
-`save_meta['availability_constraint_breaches']`, capped at 64, and a release
-build never aborts a match. The AUTO/WATCH parity is proved by the Tier A suite:
+breach is recorded once per `<domain>:<C-ID>` under
+`save_meta['constraint_breaches']` (domain `availability`), capped at 64 per
+domain, and a release build never aborts a match. The AUTO/WATCH parity is
+proved by the Tier A suite:
 the same events are settled against two restored saves and the committed rows
 must be identical.
 

@@ -32,23 +32,20 @@ Both clock paths route through `LeagueClock.move(season, from, to)`, which calls
 `SeasonAvailability.month_tick()` and `MarketTick.advance()`. A fixture jump can
 therefore never skip a window ([Registration and associations](registration)).
 
-**Rollover order**, once per new season:
-
-1. settle the finished season;
-2. archive its tables and player lines, and book next season's `season_penalty`;
-3. age every player from `date_of_birth`, then retire;
-4. expire contracts, open free agency, run AI renewals;
-5. youth intake and the AI squad top-up ([Youth intake](youth-intake));
-6. rebuild fixtures for the new season, with membership from the applied pyramid;
-7. refill the domestic cup pools from the finished season's tables and cup finals
-   ([Domestic cups](domestic-cups) §Season two and later) and regenerate the UEFA
-   entry pools from the frozen access list (its pot bands stay put);
-8. submit every club list, freezing the under-21 slot count for the new season;
-   a club whose exemptions have lapsed reads `provisional`
-   ([Registration and associations](registration) §Squad lists);
-9. write the windows, prize money and opening balances;
-10. bump `season_label` and `season_index`, set the clock to the first fixture,
-    and set status `in_progress`.
+**Rollover order** lives in exactly one place: the `steps` array of
+`data/rollover_constraints.json` (mirrored on [Rollover constraints](rollover-constraints)).
+`SeasonRollover.apply` runs those steps in that order and appends **one row per
+step** to `save_meta['rollover_trace']`; `RolloverConstraints` compares the trace
+to the registry, so this page must not restate a second list
+([C-ROLL-02](rollover-constraints)). In outline the declared steps, in order:
+close the finished season (settle, archive, amortise); move the calendar and age
+the squads (calendar, age, dispose, loans, contracts, youth); write the season's
+money and clear live state (finance_tick, clear_live, reset_wars); bump the
+season and rebuild the competitions (season_bump, cup_pools_reset,
+europe_entries, cup_pools, fixtures); apply sanctions, lists and the XI
+(ffp_sanctions, lists, standings, xi, finance_roll); then start the clock and the
+new season's competition state (clock, cup_state, uefa_state, interest,
+market_scan).
 
 ## Ageing, retirement and no development
 
