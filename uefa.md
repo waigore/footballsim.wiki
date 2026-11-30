@@ -273,8 +273,11 @@ mark an interest-held tie `FOLLOWED` as the league hub does
   [Registration and associations](registration): the Champions League, Europa
   League and Conference League each carry a 25-slot list with four
   association-trained places and no non-EU cap, frozen at window close, and the
-  god **force** cannot skip a list or a permit. A stub entrant has no squad to
-  register, so its playable eleven is registered automatically.
+  god **force** cannot skip a list or a permit. Association-trained means the
+  player's association matches the club's, read from the one nationality table
+  ([Registration and associations](registration)): a home-nation player counts as
+  association-trained at a club in the English association. A stub entrant has no
+  squad to register, so its playable eleven is registered automatically.
 - **No dropped club returning to its domestic league mid-season.** A European
   fixture is separate from the domestic one; a club plays both.
 - **No Super Cup.** The two winners are named on their own podiums and no fixture

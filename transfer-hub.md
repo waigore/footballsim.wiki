@@ -44,7 +44,7 @@ top-left. Four bands follow, in this order, top to bottom:
 |-------|----------|
 | **Title + state line** | the player's name; then `state · reason · date`, where a deal with no refusal reads `NO REFUSAL` |
 | `TERMS` | `PLAYER`, `FROM`, `TO`, `FEE`, `WAGE`, `YEARS`, `AGENT`, `BONUS`, `SELL-ON` — each a label with its value right-aligned |
-| `VALIDATION` | the eight validators in engine order, each `OK` in gold or its reason code in red |
+| `VALIDATION` | the eight validators in engine order, each `OK` in gold or its reason code in red; a permit warning row reads its bar |
 | `TIMELINE` | one line per event: `date  state`, with the reason in dim on the right |
 
 The eight validation rows are the pipeline of
@@ -54,7 +54,10 @@ note `free agent` because the exception satisfies it. A club in arrears fails
 its `list` step with `arrears`, the gate refusing the registration ahead of the
 FFP check, and its FINANCES block reads **IN ARREARS** with the shortfall.
 Clearance is not a row: it is a state on the deal, and a pending clearance reads
-in the state line and the timeline.
+in the state line and the timeline. A move that will fail the labour permit
+carries one warning row, `PERMIT` right-aligned `SIGNS UNREGISTERED · PERMIT 68 /
+72` (gold, not red), so the cost is named before the deal; it never refuses the
+deal ([Registration and associations](registration), [DR-20261130-03](dr-20261130-03)).
 
 ### God's three verbs
 

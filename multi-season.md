@@ -78,6 +78,12 @@ save written before the theme refuses to open, with a clear message and a
 new-save prompt; nothing is backfilled or migrated
 ([DR-20261128-30](dr-20261128-30)).
 
+- **Season one grandfathers the permit.** The season-one auto-registration signs
+  every contracted player without running the labour permit; the permit is applied
+  to signings the deal engine writes, so a seeded squad never opens with a wave of
+  `PERMIT · 68 / 72` rows. A later signing is judged normally
+  ([Registration and associations](registration), [DR-20261130-03](dr-20261130-03)).
+
 ## What multi-season does not do
 
 - No training, no development, no player decline.

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261130-03](dr-20261130-03) | The labour permit is one table, one floor and a named bar | accepted | transfer-market |
 | [DR-20261130-02](dr-20261130-02) | A watched knockout tie is the game the player watched | accepted | rules-fidelity |
 | [DR-20261130-01](dr-20261130-01) | Interest covers cup and UEFA nights | accepted | player-agency |
 | [DR-20261129-12](dr-20261129-12) | One house yellow table, cut to each league's own length | accepted | rules-fidelity |

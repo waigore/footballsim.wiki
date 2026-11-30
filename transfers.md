@@ -92,7 +92,7 @@ written after commit. ([DR-20261129-04](dr-20261129-04).)
 5. the buying club has the cash;
 6. the projected annual wage fits the club's `wage_budget`;
 7. the buying club passes its FFP check;
-8. the squad list, homegrown and permit checks;
+8. the squad list and homegrown checks;
 9. international clearance, where it applies.
 
 The `wage_budget` step is accepted design that lands with
@@ -105,7 +105,10 @@ position so the pipeline never reshuffles when they land.
 
 Money moves **only** on `signed`. A failed clearance leaves every balance
 unchanged. A refused registration still signs the deal and moves the fee, but
-the player reads `ineligible` and the XI never picks him.
+the player reads `ineligible` and the XI never picks him. The labour permit is
+**not** a validator: it is a registration verdict applied at the commit, so no
+deal is ever refused for `permit` ([Registration and associations](registration),
+[DR-20261130-03](dr-20261130-03)).
 
 `signing` is not `playing`: a signed player may still be `pending`,
 `ineligible` or `unlisted` on a competition list, and the XI never picks him
@@ -285,7 +288,7 @@ While a war is open, god holds two:
 
 | Verb | Effect | Still refused |
 |------|--------|---------------|
-| **force winner** | picks a bidder and materialises his bid as the deal; the commit runs the normal pipeline | the window, and the list or permit checks — a forced signing may still land `ineligible` |
+| **force winner** | picks a bidder and materialises his bid as the deal; the commit runs the normal pipeline | the window, and the list checks — a forced signing may still land `ineligible`; force never clears a permit |
 | **block window** | kills the war and records a **player-level veto for that window for every buyer**, not just the bidders | nothing is signed under it, and a clause sale cannot slip through the next day |
 
 - **The force floor is intact.** Force never skips the window and never picks the
@@ -306,7 +309,8 @@ While a war is open, god holds two:
   skip a barred player. The deal inspector names `cup_tied` as information, never
   a refusal; force never clears it. The rules are on
   [Registration and associations](registration) §Cup-tied.
-- Squad-list parameters, homegrown, association-trained and permits are on
+- Squad-list parameters, homegrown, association-trained, the nationality table
+  and permits are on
   [Registration and associations](registration).
 
 ## What the market does not do
@@ -330,8 +334,11 @@ While a war is open, god holds two:
 - Each refusal is a **reason code** the inspector and the player page print:
   `window_closed`, `not_at_club`, `live_deal`, `live_war`, `terms_incomplete`,
   `refused_consent`, `no_cash`, `wage_budget`, `arrears`, `ffp`, `list_refused`,
-  `no_clearance`, `god_blocked`. A code is stable; the sentence around it is
-  copy.
+  `list_full`, `homegrown_min`, `association_trained_min`, `italy_club_min`,
+  `italy_association_min`, `non_eu_cap`, `no_non_eu_place`, `no_clearance`,
+  `god_blocked`. A code is stable; the sentence around it is copy. `permit` is
+  **not** a refusal code: it is the registration verdict and never stops a deal
+  ([DR-20261130-03](dr-20261130-03)).
 - Shipped in L5 (#444): the `deal` and `player_registration` rows, the state
   machine, the validator pipeline, the one-transaction commit, the clearance
   wait, god's three verbs through the same engine, the player page's TRANSFER

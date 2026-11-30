@@ -20,6 +20,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #713 Labour permit: who counts as foreign, what the bar tests, and what a refused signing costs | in review (PR #761) | [evidence/issue-713](evidence/issue-713) |
 | #744 CI tier 2: gate failed on main (alloy + coverage merge) | ready for review (merged #746; alloy via #743) | [evidence/issue-744](evidence/issue-744) |
 | #638 Teams of Interest covers cup and UEFA nights | ready for review (merged #753) | [evidence/issue-638](evidence/issue-638) |
 | #660 House yellow-ban table for every domestic league | ready for review (merged #704) | [evidence/issue-660](evidence/issue-660) |

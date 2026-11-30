@@ -12,6 +12,23 @@ layer that can leave a signed player ineligible. The screens live in
 
 Four associations ship: England (FA), Spain (RFEF), Germany (DFB) and Italy
 (FIGC). An association owns its windows, its non-EU cap and its list parameters.
+Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
+counties play in the English pyramid and belong to the **English** association.
+
+## Nationality
+
+One published table (`data/nationalities.json`) holds every nationality the seed
+uses: its full name and its three-letter code are the same fact (`Netherlands`
+and `NED` resolve alike), with the association it belongs to and whether it is
+EU/EEA. A blank nationality is cleaned to **Stateless** at data generation, never
+guessed at runtime. The permit and the association-trained count both read this
+one table.
+
+- **Who is non-EU.** A player is non-EU for a club when his nationality is not
+  EU/EEA and its association is not the club's. A home-nation player (England,
+  Wales, Scotland, Northern Ireland) is **never** non-EU at a club in the English
+  association and counts as association-trained there; at a club outside it he is
+  non-EU, because the United Kingdom is not in the EU.
 
 ## Windows
 
@@ -56,7 +73,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0, England a GBE-style points check |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0, England none (a permit runs instead) |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
 - **Homegrown:** a seeded player counts as club-trained at his seed club; no
@@ -97,11 +114,24 @@ the three UEFA competitions now, and each cup when its tie state exists.
 
 | Layer | What it checks | On failure |
 |-------|----------------|------------|
-| Labour (permit) | a non-EU player's right to work in the association | the player signs and reads `ineligible`; the deal is not voided |
+| Labour (permit) | a non-EU player's overall rating against his association's floor | the player signs and reads `PERMIT · 68 / 72`; the deal is not voided |
 | List (slot) | slots, homegrown, association-trained, non-EU cap | the registration is refused with `list_full`, `homegrown_min` and its siblings |
 
+- **The permit is the association's floor.** The permit is the association's
+  published overall-rating floor from the same table — England 72 — and an
+  association with no floor (Spain, Germany, Italy) runs no permit test. The bar
+  is an **overall rating**, not a points check: a non-EU player at England whose
+  rating is under 72 signs `ineligible`, one at or over it is registered. A
+  matching association never fails.
 - A **permit failure never voids a deal.** It signs the player and leaves him
   unselectable, which is the honest reading: he is employed and cannot play.
+- **An ineligible signing keeps its place.** An `ineligible` registration keeps
+  its row, its wage and one of the 25 places, and still counts toward homegrown,
+  association-trained and non-EU tallies. The slot is not freed until season-end
+  release.
+- **A zero cap is a named bar.** A German club with no non-EU place refuses with
+  `NO NON-EU PLACE` rather than the generic list refusal, and the page states in
+  words what a cap of zero means.
 - Selection filters on registration state. The strongest XI and the match engine
   ignore `pending`, `ineligible` and `unlisted` players.
 - Registration rows are written by the deal engine with `kind` (permanent or
@@ -145,12 +175,16 @@ engine skip a barred player the way they skip `ineligible` and `unlisted`.
 
 A club's **SQUAD LIST** block shows the list state (`REGISTERED` or
 `PROVISIONAL`), slots used out of 25, the homegrown count, each player's
-registration state, and any permit flag. When the next submission would take the
-list over the ceiling it adds a projection line, for example
+registration state, and any permit flag. A player who signed under the bar reads
+`PERMIT · 68 / 72` on that block and on his own page, never a bare `INELIGIBLE`.
+The deal inspector warns **before** the deal with `SIGNS UNREGISTERED · PERMIT 68
+/ 72`, so the cost of a bad signing is named up front. When the next submission
+would take the list over the ceiling the block adds a projection line, for example
 `NEXT LIST 1/9/2026 · 26 / 25 · 2 EXEMPT TURN 21`. A player left off the list
 reads `UNLISTED` on that block and on his own page. A player on a provisional
 club's page offers the `UNLIST` repair door. The deal inspector's validation
-checklist names the list or permit reason a move was refused.
+checklist names the list reason a move was refused; a permit is never a refusal.
+A German club's registration block prints `NO NON-EU PLACE · A CAP OF ZERO`.
 
 A club that is in Europe also shows a **UEFA list** block under its squad: one
 section per competition it entered, headed with the slots used out of 25
@@ -204,5 +238,14 @@ about the same signing.
   `WikiRegistration`/`WikiTeam`. Isolated run:
   `godot --headless --path . --script res://tools/market_sim.gd -- register --competition PL --inject homegrown_min`
   ([DR-20261128-42](dr-20261128-42)).
+- The labour permit (#713): `MarketNationalities` (`scripts/data/market_nationalities.gd`)
+  reads `data/nationalities.json` (the one table, name and code to one row, the
+  `permit_min_ovr` floor, the Stateless row); `MarketEligibility.is_non_eu` and
+  `is_association_trained` read it; `MarketRegistrationGate.permit` carries the
+  bar (`ovr`, `floor`); `MarketDealCopy.permit`/`permit_preview` print it. Data
+  generation cleans blanks via `python tools/pl_snapshot.py clean` then `build`;
+  `verify` fails on a blank or unmapped nationality. Predicates `C-PERMIT-01`…`04`
+  and the `permit` oracle scope ([Market constraints](Market-constraints),
+  [DR-20261130-03](dr-20261130-03)).
 - Rules landed by #439; code by #443 (L4), #447 (L8), #448 (L9), #454 (L17) and
   #539 (quotas).

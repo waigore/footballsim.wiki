@@ -36,7 +36,7 @@ deferred table may only name them.
 | C-DEAL-01 | Validator order: window, club, terms, consent, cash, `wage_budget`, ffp, list, and the same order runs at propose, agree and seal. | A |
 | C-DEAL-02 | `signed`, money, contract, registration and the `signed` deal event commit in one transaction; news is a projection written after commit. | A, C |
 | C-DEAL-03 | At most one live deal per player. | A |
-| C-ELIG-01 | Selectable implies registration not ineligible and list/permit ok. | A |
+| C-ELIG-01 | Selectable implies a registration row that is not `ineligible`, `pending` or `unlisted`. | A |
 | C-REG-01 | For every `signed` deal: active contract club = `to_club_id` = `player.club_id`, and a registration row exists in the buyer's domestic competition. | A |
 | C-FORCE-01 | Force does not skip the window. | A, C |
 | C-FORCE-02 | The force matrix holds row for row, including the arrears row: normal refuse, obligation refuse, force skip plus an `arrears_override` stamp. | A, B, C |
@@ -53,6 +53,10 @@ deferred table may only name them.
 | C-PRIZE-02 | Each payment is exactly one `kind=prize` line naming competition and place/round, and no other kind posts for the same competition event. | A, B, C |
 | C-ARREARS-01 | After a month tick, the persisted `in_arrears` flag equals cash < 0 for every club with a `club_finance` row; a later tick that restores cash >= 0 clears it. | A, B, C |
 | C-ARREARS-02 | While in arrears, `MarketRegistrationGate.admit` refuses an incoming registration with code `arrears`, except on the completeness top-up path or under a force stamp (reason `arrears_override`). | A, B, C |
+| C-PERMIT-01 | A registration reads `ineligible` for `permit` exactly when the player's nationality is non-EU for the club's association and his overall rating is under that association's published floor; a matching association never fails. | A, B, C |
+| C-PERMIT-02 | Every nationality string in the seed resolves in the published table (including Stateless), a nationality's full name and its code give the same answer, and the seed contains no blank nationality. | A |
+| C-PERMIT-03 | An `ineligible` registration still takes a squad slot and still counts toward homegrown, association-trained and non-EU places on every list. | A |
+| C-PERMIT-04 | No deal is refused for `permit`; the inspector's preview equals the commit's verdict. | A |
 
 ## Tier A: the runtime oracle
 
@@ -68,6 +72,7 @@ never inside it, so it can never change an outcome.
 | `month` | a month tick | the posted `wage` line and the budget anchor (C-WAGE-03), the persisted arrears flag and the gate's answer (C-ARREARS-01/02) |
 | `rollback` | a rolled back commit | total cash and the ledger's high-water mark, armed before `BEGIN` |
 | `boot` | a save's bootstrap | C-BOOT-01 over the fresh finance rows |
+| `permit` | the seed audit and the permit plants | every registration's permit verdict, the whole seed's nationality table (C-PERMIT-02), and the ineligible signings' slots (C-PERMIT-03) |
 
 The oracle's `DEFERRED` table must equal the registry's deferred set:
 `python tools/check_market_constraints.py --check --oracle
@@ -82,7 +87,7 @@ sandbox and the suite turn off so a planted breach is reported, not fatal.
 **Proving it is not vacuous.** `tests/test_market_constraints.gd` plants a
 breach for every tiered ID and asserts the ID is reported; without the plant
 the same scan is clean. Every plant lives once in `data/market_plants.json`
-(31 plants) and is loaded by `MarketPlants`, so the sandbox, the fuzz verb, the
+(34 plants) and is loaded by `MarketPlants`, so the sandbox, the fuzz verb, the
 suite and the Alloy gate share one name per defect. One plant, `control_noop`,
 is flagged `miss`: its SQL touches only `deal.war_id`, a column no family
 reads, so it must never report its id — the must-miss control that proves the
@@ -96,6 +101,9 @@ market_sim constraints --plant one_shot_amort                 # C-AMORT-01
 market_sim constraints --plant missing_prize                  # C-PRIZE-01
 market_sim constraints --plant tv_twin                        # C-PRIZE-02
 market_sim constraints --plant silent_red_cash                # C-ARREARS-01
+market_sim constraints --plant permit_voided                  # C-PERMIT-04
+market_sim constraints --plant permit_seed_blank              # C-PERMIT-02
+market_sim constraints --plant permit_slot_shed               # C-PERMIT-03
 market_sim constraints --plant control_noop                   # held, not caught
 market_sim constraints --plant ghost_plant                    # unknown_plant, exit 1
 ```
@@ -158,9 +166,10 @@ oracle edits; the fuzz never enters the merge gate.
 `tools/formal/market/model.als` declares every tier-C ID and checks it at a
 finite scope: `4 Deal, 3 Club, 3 Player, 4 Season, 6 Row, 8 Slice, 4 Event,
 3 Registration, 2 Rollback, 3 ForceStamp, 8 Int`. Each file under `broken/`
-removes one fact and must produce a counterexample; the six variants are named
+removes one fact and must produce a counterexample; the seven variants are named
 by the plant corpus maps (`signed_after_commit`, `one_shot_amort`,
-`bonus_uncounted`, `wage_skipped`, `arrears_ignored`, `tv_twin`). The model must
+`bonus_uncounted`, `wage_skipped`, `arrears_ignored`, `tv_twin`, `permit_voided`).
+The model must
 also be satisfiable, so a `sanity` run must find an instance.
 
 `tools/check_alloy.py` runs the proof against a pinned Alloy 6.2.0 jar whose
