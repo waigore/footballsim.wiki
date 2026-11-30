@@ -1,7 +1,7 @@
 # Evidence — issue #721
 
 - Issue: https://github.com/waigore/footballsim/issues/721
-- PRs: pending (branch `fix/issue-721-ban-rescope`); wiki DR-20261130-05
+- PRs: https://github.com/waigore/footballsim/pull/777 (merged); wiki DR-20261130-05
 - Platform(s) exercised: headless Godot 4.7.2 suites + Python constraint checkers (desktop and mobile share the same sim modules)
 
 ## Expected
