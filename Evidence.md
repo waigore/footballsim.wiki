@@ -20,7 +20,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #730 Clear loan end day, god recall, and buy-out before return | in review (branch fix/issue-730-loan-end) | [evidence/issue-730](evidence/issue-730) |
+| #730 Clear loan end day, god recall, and buy-out before return | ready for review (merged #785) | [evidence/issue-730](evidence/issue-730) |
 | #721 Re-scope or lapse stranded bans after transfer, loan, or relegation | in review (branch fix/issue-721-ban-rescope) | [evidence/issue-721](evidence/issue-721) |
 | #769 CI tier 2: gate failed on main (interest Alloy model, save open) | ready for review (merged #773, #774) | [evidence/issue-769](evidence/issue-769) |
 | #677 Over-quota squad lists: a full list blocks registration, not signings, and every club repairs itself | resolved (merged #770) | [evidence/issue-677](evidence/issue-677) |

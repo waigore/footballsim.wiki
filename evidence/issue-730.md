@@ -1,7 +1,7 @@
 # Evidence — issue #730
 
 - Issue: https://github.com/waigore/footballsim/issues/730
-- PRs: (linked when the fix PR opens)
+- PRs: https://github.com/waigore/footballsim/pull/785 (merged)
 - Platform(s) exercised: macOS arm64 (headless Godot 4.7 sim and UI sheet layout);
   the recall door uses the shared touch tap height, so it is finger-sized on
   phone as every other transfer door.
