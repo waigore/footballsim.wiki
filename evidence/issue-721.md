@@ -13,6 +13,18 @@ does not enforce.
 
 ## Proof
 
+### Screenshots
+
+Desktop 1600x900, generated season (seed 721). A two-match Premier League red ban is booked on a Leeds United starter; both surfaces name the serving competition.
+
+**Encyclopedia — club squad STATUS column:** `BAN · PREMIER LEAGUE · BACK 29/AUG/2026`
+
+![club squad STATUS](images/issue721-encyclopedia-status.png)
+
+**Pre-match OUT:** `BAN  L. PERRI` → `PREMIER LEAGUE · 2 MATCHES`
+
+![pre-match OUT](images/issue721-prematch-out.png)
+
 ### Suites
 
 ```text
