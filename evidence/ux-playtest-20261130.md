@@ -1,4 +1,12 @@
-# UX playtest — 2026-11-30 (macOS arm64, 1600x900 + 2560x1440)
+# UX playtest — 2026-11-30
+
+Two runs landed on this date: a **macOS arm64 desktop** pass (first, below) and
+an **Android** pass (second). Both are on this page because a calendar day maps
+to one run page.
+
+---
+
+## Run A — macOS arm64, 1600x900 + 2560x1440
 
 - Platform: macOS 27.2 arm64, Godot 4.7.2, desktop build from `250c714`
   (`test(speed): pay once for market seasons and keep cup_settle thin (#707)`)
@@ -75,7 +83,7 @@ not in scope and was not judged.
 ![Pre-match briefing](images/ux-20261130-f2-briefing-2560.png)
 ![Settings](images/ux-20261130-settings-2560.png)
 
-## Findings
+## Findings (run A)
 
 ### F1 — The fixture picker advertises league keys 10, 11 and 12, and no key press can ever reach them
 
@@ -152,3 +160,128 @@ not in scope and was not judged.
   intentionally inert (#169); recorded again, unchanged.
 - `CLICK A GAME TO SWITCH AUTO / WATCH` correctly becomes `CONTINUE OPENS THE
   NEXT WATCH` the moment a row is armed — the two hints do not compete.
+
+---
+
+## Run B — Android, 1080x2400 (411 dp), 1600x720, 2560x1440
+
+- Platform: Android 16 emulator (`Medium_Phone_API_36.1`), landscape,
+  1080x2400 at 420 dpi (**411 dp tall**); window also probed at 1600x720 and
+  2560x1440 by resizing the display.
+- Build: debug APK exported from `main` @ `c6c544f` and signed with
+  `export/android/debug.keystore`, installed with
+  `adb install -r --no-incremental`.
+- Method: the live app driven with `adb shell input tap/swipe` and read back with
+  `adb exec-out screencap`. Every judgement is from the captured frame.
+- Session: main menu → settings → quit confirm → New League (scroll to the end,
+  `CREATE SEASON`) → league hub `Today's Fixtures` → `CONTINUE` → results →
+  NAV drawer → Tables / Calendar / Stats / Europe / Teams of Interest / System →
+  league table (open, drag-scroll, tap a row) → club page (scroll) → fixture
+  picker → pre-match briefing → **one match to full time**
+  (`MUN 0-1 MCI`, J. Doku 16') → full-time card → NAV drawer again.
+
+### Findings (run B)
+
+#### F3 — Scrolled league tables draw stale rows, so a tap opens the wrong club
+
+- Issue: https://github.com/waigore/footballsim/issues/800
+- Kind: bug · Severity: major (the table shows clubs that are not there, and
+  pressing a row opens a club other than the one under the finger)
+- Surface: `LEAGUE TABLE`, Premier League tab, **on the phone only**, after a
+  drag-scroll.
+- Evidence: `and-f1-a` fresh open (ranks 1–6 clean), `and-f1-b` after one drag
+  (rank+club **5, 6, 6, 6** — Brentford painted three times, ranks 3–4 gone),
+  `and-f1-c` after tapping the third Brentford row → **Leeds United** opens.
+
+The paint and the hit test fail together: the strip repaints with duplicated
+rows while the touch map still answers in the pre-scroll row order. Reproduced in
+three consecutive captures four seconds apart, and again after a forced full
+redraw (`wm size` round-trip), so it is a real paint defect and not a screencap
+artifact. It does **not** reproduce on desktop (`tools/league_shots.gd`,
+1600x900: all twenty ranks unique), so it is specific to the phone table path.
+
+![fresh open](images/ux-20261130-and-f1-a.png)
+![after one drag](images/ux-20261130-and-f1-b.png)
+![wrong club opened](images/ux-20261130-and-f1-c.png)
+
+#### F4 — The club page's snapshot grid duplicates labels and loses its chart
+
+- Issue: https://github.com/waigore/footballsim/issues/801
+- Kind: bug · Severity: major (the season snapshot becomes unreadable)
+- Surface: club page, `SEASON · 2026-27 SNAPSHOT` and
+  `POSITION · 35 FIXTURE DAYS`.
+- Evidence: `and-f2-a` Manchester United after an idle scroll, `and-f2-b` the
+  same page scrolled down, `and-f2-c` Manchester City.
+
+Once the page has been scrolled, the two-column grid loses its key labels and
+repeats whichever value survived: MUN paints **CAPACITY 74,197** five times down
+the left column and **FORMATION 4-2-3-1** five times down the right, with
+**R. AMORIM** twice above the section. The same repaint leaves the
+`POSITION · 35 FIXTURE DAYS` plot blank between `BEST 10th` / `WORST 19th`,
+while the same page scrolled down draws a correct red sparkline ending at `19th`.
+Both the grid and the chart are right when painted fresh and wrong after the
+incremental repaint, which points at the same stale-row repaint as F3.
+
+![duplicated grid, blank chart](images/ux-20261130-and-f2-a.png)
+![same page scrolled: chart drawn](images/ux-20261130-and-f2-b.png)
+![Manchester City, same symptom](images/ux-20261130-and-f2-c.png)
+
+#### F5 — Pitch player markers bleed through the match control bar
+
+- Issue: https://github.com/waigore/footballsim/issues/802
+- Kind: bug · Severity: minor
+- Surface: match HUD bottom control bar.
+- Evidence: `and-f3-a` full time, `and-f3-b` live.
+
+Player markers are painted through the control bar's dark fill. At full time the
+`SKIP` door reads **"5 SKIP / STONES"** — Man City number 5's shirt number and
+surname drawn inside the button in a different grey from the button's own label.
+Live frames show the same bleed as `27 NUNES` over `LEAGUE` and `16 AMAD` in the
+gap between doors. The doors stay legible and tappable, so this is a visual
+defect, but "STONES" reads as part of the button's label.
+
+![full time](images/ux-20261130-and-f3-a.png)
+![live](images/ux-20261130-and-f3-b.png)
+
+#### F6 — Non-match type is fixed, so it does not grow with the window and is a hairline on the phone
+
+- Issue: https://github.com/waigore/footballsim/issues/803
+- Kind: bug (RUB-P1-07; DR-20261124-03 principles 1 and 2) · Severity: minor
+- Surface: league table and its footers (worst case); the same fixed sizing
+  applies to the hub, calendar, club page and settings.
+- Sizes: 1080x2400 (411 dp phone, 420 dpi), 1600x720, 2560x1440.
+
+Measured glyph cap heights, same build, same screens:
+
+| Size | club row text | footer hint | header rule |
+|------|---------------|-------------|-------------|
+| 1080x2400 (411 dp) | 20 px | 19 px | 1 px |
+| 1600x720 | 20 px | 15 px | 1 px |
+| 2560x1440 | 20 px | 19 px | 1 px |
+
+Row text is pixel-identical at all three sizes and the footer hint is *smaller*
+at 1600x720 than on the phone, so a bigger window only adds empty space rather
+than enlarging the type (DR principle 2). On the 420 dpi phone the 19 px footer
+hint is ~7 density points tall — under the 10-unit reading base `ChromeDensity`
+sets for itself (`MIN_READ`, `BASE := 1.25`), i.e. a hairline at normal holding
+distance (DR principle 1). Menu, settings, drawer and quit confirm read
+comfortably; this is a sizing defect on the table and its footers rather than a
+global one. The match overlay is out of scope per the DR and is not filed.
+
+![1080x2400](images/ux-20261130-and-f4-a.png)
+![2560x1440](images/ux-20261130-and-f4-b.png)
+![footer hint at 2x](images/ux-20261130-and-f4-c.png)
+
+### Clean passes (run B)
+
+- Main menu, settings, quit confirm, NAV drawer, Teams of Interest, Europe hub
+  and the System sheet: no clipping, comfortable tap targets, plain copy. The
+  drawer's two columns and its `LONG-PRESS A TEAM NAME TO MARK IT` hint are
+  fully readable.
+- Fixture picker: club-count caption and twelve league chips all legible; the
+  `KICK OFF` / `RANDOM` / `ALLOW DRAW` controls are comfortable.
+- One match watched to full time: scoreboard, stats, commentary, full-time card
+  and `PLAY AGAIN` all correct and readable.
+- Desktop league table (20 clubs, 1600x900 via `tools/league_shots.gd`) draws
+  every row exactly once — the F3 defect is phone-only.
+
