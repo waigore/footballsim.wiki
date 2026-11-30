@@ -20,6 +20,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #677 Over-quota squad lists: a full list blocks registration, not signings, and every club repairs itself | in review (PR #770) | [evidence/issue-677](evidence/issue-677) |
 | #702 Watched knockout ties use the round's own decider | ready for review (merged #762) | [evidence/issue-702](evidence/issue-702) |
 | #713 Labour permit: who counts as foreign, what the bar tests, and what a refused signing costs | in review (PR #761) | [evidence/issue-713](evidence/issue-713) |
 | #744 CI tier 2: gate failed on main (alloy + coverage merge) | ready for review (merged #746; alloy via #743) | [evidence/issue-744](evidence/issue-744) |
