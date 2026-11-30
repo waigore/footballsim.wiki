@@ -69,6 +69,10 @@ Error: Godot engine errors were reported
 
 ### Logs — post-merge tier-2 run on `main`
 
+Whole gate, run `46420559775` @ `3c7d6e1`: **success** — all four
+`tests-full` shards, `coverage-gate`, the census shards, `ux-vlm-catalogue`, the
+five Tier B fuzz jobs and all ten Tier C Alloy jobs green.
+
 Alloy, run `46412371560` @ `a98212b`:
 
 ```text
