@@ -13,7 +13,7 @@ Established by [DR-20261125-14](dr-20261125-13).
 
 | Region | Contents |
 |--------|----------|
-| Header | Product wordmark, `PRE-MATCH`, and the match's own competition · round · `D/MMM/YYYY · HH:MM` (`PREMIER LEAGUE · MATCHDAY 5`, or `FRIENDLY`); `BACK` top-left and the gold `CONTINUE` / `KICK OFF` door top-right, with the caption stopping short of it |
+| Header | Product wordmark, `PRE-MATCH`, and the match's own competition · round · `D/MMM/YYYY · HH:MM` (`PREMIER LEAGUE · GW 5`, the same round word the hub and the match HUD use, or `FRIENDLY`); `BACK` top-left and the gold `CONTINUE` / `KICK OFF` door top-right, with the caption stopping short of it |
 | Club strip (per side) | Club colour bar, abbreviation, full name, and the shape on the pitch with the table place and the last five results (`4-2-3-1 · 7TH · W D L W W`, oldest first). A place is a real ordinal in caps ([DR-20261126-06](dr-20261126-06)) |
 | Pitch (per side) | The expected XI in the club's own shape and kit, facing the other side; shirt number in each disc, the armband ringed in gold, surnames under the discs when the pitch is wide enough (numbers only on a narrow window) |
 | `OUT` (per side) | One line per absentee, `INJ`, `BAN` or `CUP` with the player's name and a public return: injuries in weeks or months, bans in matches, and a cup-tie reading `CUP-TIED · <competition>` or `CUP-TIED · UEFA`. No absence reads `NO ABSENCES`; a long list shows four (three on a phone) and counts the rest `+n MORE` |
@@ -40,7 +40,7 @@ Established by [DR-20261125-14](dr-20261125-13).
 
 | State | Reads |
 |-------|-------|
-| League watch | `PREMIER LEAGUE · MATCHDAY n`, `CONTINUE`, absences and form from the save |
+| League watch | `PREMIER LEAGUE · GW n`, `CONTINUE`, absences and form from the save |
 | Single match | `FRIENDLY · SINGLE MATCH`, `KICK OFF`, no date, no matchday, no season absences |
 | Competition | The caption, the desk blurb, the broadcast's fixture panel and the opening team sheet print the same competition for the same match ([DR-20261126-06](dr-20261126-06)) |
 | Nobody out | `OUT · 0` and `NO ABSENCES` on each side |
