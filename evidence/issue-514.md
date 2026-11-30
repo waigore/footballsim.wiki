@@ -96,3 +96,81 @@ All 416 in-scope .gd files are comment-free.
   `screen.delete.rect_for("yes"|"no")`.
 - `tests/test_ui_confirm_sheet.gd` is the new widget suite (11 → 13 checks:
   hit-testing, tap floor, containment, overlap, scaling, hover, signals, roles).
+
+## Teams of Interest sheet (Control tree)
+
+The drawer's shortlist was the last list still painted on the league canvas: the
+search field, its caret, the result rows and the marked-club rows all came from
+`LeagueInterestSheet.draw_body` and a canvas `draw_rect` caret. Every other list
+on the season surface already reads as a pooled Control tree, so it spelled its
+rows twice.
+
+`scripts/ui/interest_board.gd` pools one Control per item kind, behind the
+unchanged layout items:
+
+| kind | Control |
+|------|---------|
+| field | gold-edged `Panel` + `Label` (typed query or `SEARCH CLUBS`) + caret |
+| caption | `Label`, the YOUR CLUBS heading |
+| note | `Label`, the empty-shortlist line |
+| result | `Panel` with the club swatch, its name and the `ADD  +` door |
+| club | `Panel` with the club stripe, gold name and abbreviation |
+| remove | `Panel` door reading `REMOVE`, inside its club row |
+
+Unused rows are hidden, so an empty search or an unmarked shortlist leaves no
+stale Control, and the board reuses its pools across layouts. The pose mounts
+the board as its content layer the way the table and Europe hub already do, and
+`draw_body` is gone; the caret moved out of `LeagueFieldFocus` into the board.
+
+Canvas points **191 total (outside the HUD/pitch allowlist 21 → 20)**.
+
+| screen | before | after |
+|--------|--------|-------|
+| Teams of Interest (1600x900) | ![](images/ui514-interest-before-1600.png) | ![](images/ui514-interest-desk-1600.png) |
+
+The same sheet with the search holding focus, so the caret shows:
+
+![Teams of Interest, search focused](images/ui514-interest-desk-focus-1600.png)
+
+### Phone pose (design space 731x411)
+
+![Teams of Interest, phone](images/ui514-interest-phone-913.png)
+
+### Frame diff
+
+The before and after frames render on the same pixels: comparing the two PNGs,
+871 of 1,440,000 pixels differ, and every one of them sits inside the club name
+and the `ADD +`/`REMOVE` glyphs (columns 45–72 and 1486–1522). That is
+rasterisation of the same label, not a layout move.
+
+### Logs
+
+```text
+$ gd-tools test tests/test_ui_interest_board.gd
+8 passed
+
+$ gd-tools test --coverage $(python3 tools/select_impacted_tests.py --base origin/main)
+334 passed   (patched set: 22 suites)
+
+$ gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
+TOTAL 146/146 (100%) — Patch coverage gate: PASS
+
+$ python tools/lint_ui.py
+canvas points: 191 (outside allowlist: 20; fixed ceiling 180)
+ui-lint OK
+
+$ python tools/lint_arch.py        → arch-lint OK
+$ python tools/lint_no_comments.py → All 582 in-scope .gd files are comment-free.
+$ python tools/lint_docs_words.py  → All 24 docs ≤ 500 words.
+$ python tools/test_catalogue.py   → test_catalogue: OK
+
+$ godot --headless --path . --script res://tools/e2e_smoke.gd
+SMOKE OK ENG-MUN1 3-3 ENG-MCI1 seed=1000 wall=28.5s
+```
+
+### Budget
+
+`scripts/ui/league_interest_sheet.gd` used to fall through to the 42-suite
+`league` domain. It now maps to its own `interest_ui` domain (nine suites: the
+board suite plus the suites that mount, type into or click through the sheet),
+so a shortlist edit stays inside the tier-1 five-minute budget.
