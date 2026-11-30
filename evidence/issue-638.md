@@ -1,7 +1,7 @@
 # Evidence — issue #638
 
 - Issue: https://github.com/waigore/footballsim/issues/638
-- PRs: filled in when the PR opens
+- PRs: https://github.com/waigore/footballsim/pull/753 (merged 2026-11-30, squash `2191d3b`)
 - Platform(s) exercised: headless Godot 4.7.2 (Linux); desktop + mobile share the
   code paths, the surface flags are covered by the UI suites.
 
