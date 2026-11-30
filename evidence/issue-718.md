@@ -1,7 +1,7 @@
 # Evidence — issue #718
 
 - Issue: https://github.com/waigore/footballsim/issues/718
-- PRs: (pending)
+- PRs: https://github.com/waigore/footballsim/pull/734
 - Platform(s) exercised: Linux desktop, Godot 4.7.2, real `scenes/main.tscn` rendered at
   1600×900 through `xvfb-run`; headless suite for the test proof. The phone pose is
   unaffected — the change is text inside chrome that both poses already draw.
