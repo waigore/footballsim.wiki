@@ -17,10 +17,10 @@ Tiers name the proof that owns the predicate:
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
-| C-KO-01 | A watched deciding leg's recorded score, extra-time goals, shootout score and winner equal the engine's, and no decider is drawn again for that leg. | A, B |
-| C-KO-02 | A watched leg plays extra time only when its round's rule allows it for that leg, never in a first leg, and a straight-to-kicks round takes kicks at 90. | A, B |
-| C-KO-03 | Every reading of a decided tie names the same 120-minute score, the same shootout score and the same winner. | A, B |
-| C-KO-04 | The shootout's takers are the players on the pitch at the final whistle, each takes once before any repeat, the keeper takes only when no outfielder is left, and a short side takes no extra kick. | A, B, C |
+| C-KO-01 | A decided tie's aggregate is the sum of its played leg scores: the engine's watched result is the only one recorded, and no decider goal is drawn a second time. | A, B, C |
+| C-KO-02 | A watched deciding leg plays extra time only when its round's rule allows it, takes kicks at ninety only in a round without extra time, never does either in a first leg, and only when the aggregate before it is level. | A, B |
+| C-KO-03 | A deciding leg's fixture row and its tie row name the same 120-minute score, extra-time flag, shootout score and winner. | A |
+| C-KO-04 | Shootout takers are the players on the pitch at the final whistle, best first with the keeper last, each takes once before any repeat, a short side takes no extra kick, and the auto path names takers from the club's own XI with the same per-taker chance. | B, C |
 
 ## The defects this domain fixes
 
@@ -49,18 +49,19 @@ Tiers name the proof that owns the predicate:
 `expected` `C-*` ids, `scope` and `sql`. A plant flagged `miss` is the must-miss
 control: its SQL touches no checked row, so it must never report its id.
 
-The runtime oracle exposes `KnockoutConstraints.scan(scope)` and an inert
-`after_tie(fixture_id)` gated by `audit_enabled`. The seeded fuzz lives in
-`tests/test_knockout_fuzz.gd`. The tier-C Alloy model at
-`tools/formal/knockout/` proves the shootout law; its broken variants produce a
-counterexample on CI tier 2.
+The runtime oracle exposes `KnockoutConstraints.scan(scope)` and is dispatched
+on the rollover commit through `ConstraintOracles.after("rollover", …)`. The
+seeded fuzz lives in `tests/test_knockout_fuzz.gd`. The tier-C Alloy model at
+`tools/formal/knockout/` proves the tie and taker law; its broken variants
+produce a counterexample on CI tier 2.
 
 ## Where the rules live
 
 - The engine decider: `scripts/sim/match_engine/match_engine_decider.gd`.
 - The watched record path: `LeagueSeasonWatch.record_engine`.
 - The shared shootout law: `scripts/sim/shared/shootout_law.gd`.
-- The auto and watched tie settler: `LeagueTieDecider` / `LeagueCupTie`.
+- The auto and watched tie settler: `LeagueCupTie.record_auto` and
+  `LeagueCupTie.record_engine` (the UEFA state delegates to both).
 
 ## For agents
 
