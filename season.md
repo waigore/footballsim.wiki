@@ -129,7 +129,9 @@ European places, its direct drop and the places that meet in a
 plays the 2. Bundesliga's 3rd over two legs, the first at the top-flight club's
 ground, **no away goals**, and a level aggregate is settled on penalties from
 the season's seed. Both legs come from the same Poisson model and seed as an
-auto-simmed fixture, so the same save settles the same tie.
+auto-simmed fixture, so the same save settles the same tie. Like a play-off, a
+Relegation leg writes a full synthetic match report once the tie is settled —
+not a score only.
 
 Once both German calendars finish, the save applies the movers once — 17th and
 18th down, 1st and 2nd up, plus whoever wins the tie — by rewriting the clubs'
@@ -275,8 +277,11 @@ automatic promotion places:
   bracket never takes penalties: a level tie goes to extra time, and then the
   higher regular-season place wins.
 - Every leg is drawn from the save's seed with the season's own Poisson model,
-  so a save settles its brackets the same way every time. A play-off is not a
-  league fixture: none is written to the calendar.
+  so a save settles its brackets the same way every time. A play-off leg is not
+  a league fixture and never joins a league table; once the tie is settled it
+  does however write a full synthetic match report, the same kind a league or
+  cup fixture gets — goals, assists, cards, injuries, player lines and absences,
+  with extra-time goals stamped after 90. See Synthetic reports below.
 - A bracket is settled only when its tier and the tier above it are both
   playing; a play-off with nowhere to promote is not played.
 
