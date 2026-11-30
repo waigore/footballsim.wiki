@@ -45,6 +45,11 @@ Captured with a throwaway `tools/` script that builds a generated season, plays 
 rounds, shows the hub, watches the next fixture's briefing and kicks it off. The script
 was deleted before the PR, as `tools-hygiene` requires.
 
+The season calendar draws its league heading through the same helper, so it keeps
+reading `GW 9` — one league on the day carries no heading in this pose:
+
+![Season calendar](images/issue-718-calendar-1600.png)
+
 ### Logs
 
 ```text
