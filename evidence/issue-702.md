@@ -1,7 +1,7 @@
 # Evidence — issue #702
 
 - Issue: https://github.com/waigore/footballsim/issues/702
-- PRs: https://github.com/waigore/footballsim/pull/762 (merged), https://github.com/waigore/footballsim/pull/765 (merged; Alloy scopes), https://github.com/waigore/footballsim/pull/766 (merged; deferred doc)
+- PRs: https://github.com/waigore/footballsim/pull/762 (merged), https://github.com/waigore/footballsim/pull/765 (merged; Alloy scopes), https://github.com/waigore/footballsim/pull/766 (merged; deferred doc), https://github.com/waigore/footballsim/pull/767 (merged; impact-map pin)
 - Platform(s) exercised: desktop (Godot 4.7.2, xvfb, 1600×900 window)
 
 ## Expected
