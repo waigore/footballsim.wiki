@@ -110,7 +110,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #445 Transfer market L6: loans with options and obligations | resolved (merged #540) | [evidence/issue-445](evidence/issue-445) |
 | #446 Transfer market L7: clauses, sell-ons, agents and solidarity | resolved (merged #540, #551) | [evidence/issue-446](evidence/issue-446) |
 | #447 Transfer market L8: international clearance | resolved (merged #540, #551) | [evidence/issue-447](evidence/issue-447) |
-| #768 International clearance: wait, fail reasons, and force | in progress | [evidence/issue-768](evidence/issue-768) |
+| #768 International clearance: wait, fail reasons, and force | ready for review (merged #790) | [evidence/issue-768](evidence/issue-768) |
 | #448 Transfer market L9: registration, homegrown and permits | resolved (merged #543, #563) | [evidence/issue-448](evidence/issue-448) |
 | #449 Transfer market L10: abstract FFP | resolved (merged #563) | [evidence/issue-449](evidence/issue-449) |
 | #450 Transfer market L11–L12: market AI and valuation | resolved (merged #547) | [evidence/issue-450](evidence/issue-450) |

@@ -1,7 +1,7 @@
 # Evidence — issue #768
 
 - Issue: https://github.com/waigore/footballsim/issues/768
-- PR: <fill after opening>
+- PR: https://github.com/waigore/footballsim/pull/790 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 on macOS. Clearance is pure sim
   data read through the deal engine the desktop and mobile screens paint, so the
   same assertions stand for both.
