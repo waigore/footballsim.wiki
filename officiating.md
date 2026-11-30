@@ -20,6 +20,9 @@ The referee runs the diagonal of a real assistant's route:
 - Jog cap **7.6 m/s**, sprint cap **8.8 m/s** when more than 20 m away; acceleration **11 m/s²**.
 - When play stops he closes on the spot for **1.8 s**, then returns to the diagonal.
 - He is confined **3 m inside** the touchlines and goal lines.
+- Goal-clip packs store his position every frame, and playback places him from
+  the pack, so a report clip shows the same official the match did instead of a
+  viewer-side guess. See [Season · Goal clips](season).
 
 ## Whistle cues
 

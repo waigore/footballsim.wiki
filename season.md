@@ -497,6 +497,11 @@ a second. It is not an engine snapshot — see [DR-20261125-15](dr-20261125-15).
   that fixture, so replaying a save reproduces the same clip and the same line.
 - Packs live in the save's `goal_highlight` table, one row per goal, gzipped.
   Opening a save written before this feature creates the table on the spot.
+- Every frame of a pack carries the official's pitch position, and playback
+  places him from that frame rather than guessing an offset from the ball. A
+  watched clip shows the engine's own official; an auto-drawn clip shows the
+  official the draw placed. A pack written before this field existed is redrawn
+  on open instead of replayed on a guessed position.
 - ▶ on the report plays the clip through the normal broadcast viewer, with the
   same pause, speed and skip controls.
 
