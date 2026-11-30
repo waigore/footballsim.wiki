@@ -46,7 +46,12 @@ records, and only the deal is an event ([DR-20261128-23](dr-20261128-23)):
   wage and owns his registration. During a loan the two differ: the parent keeps
   the contract, the loanee holds the registration.
 - Injuries and suspensions (`league_absence`, `league_discipline`) re-home on
-  every move, so a mover's absence follows him to his new club.
+  every move, so a mover's absence follows him to his new club. A ban also
+  re-scopes when the move leaves its competition: a league ban moves to the new
+  club's league, a cup ban to that country's cups, a UEFA ban to any UEFA
+  competition; a red or second-yellow ban crosses associations, but a
+  yellow-accumulation ban voids on a cross-association move ([Suspensions](suspensions),
+  [DR-20261130-05](dr-20261130-05)).
 - A move keeps the per-club stat key, so a mid-season mover holds a line for
   each club ([DR-20261128-23](dr-20261128-23)).
 

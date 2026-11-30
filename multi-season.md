@@ -61,7 +61,10 @@ player again when there is room ([DR-20261130-04](dr-20261130-04)).
 - **The treatment room opens fit; the book does not fully close:** a rolled-over
   season clears every injury and resets every yellow tally, but an **unserved
   ban carries** into that competition's next fixture, including next season
-  ([DR-20261129-12](dr-20261129-12)).
+  ([DR-20261129-12](dr-20261129-12)). At the boundary a ban the club can no
+  longer serve is **re-scoped** once to the same kind of football at the club's
+  new level, or **lapses** if there is nowhere to serve it ([Suspensions](suspensions),
+  [DR-20261130-05](dr-20261130-05)).
 - **The contract review:** an expiring player stays if he is one of his club's
   eleven highest rated or above his competition's median rating — an option year
   is exercised first (+10% wage) — and the rest become free agents

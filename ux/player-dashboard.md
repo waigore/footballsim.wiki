@@ -12,7 +12,7 @@
 | Region | Contents |
 |--------|----------|
 | Header | Club abbreviation, player name, `CLUB · POSITION · #NUMBER · AGE · NATIONALITY` |
-| Summary | Overall, position, role, height, starting XI or bench; while the season has him out, one more cell reads `STATUS` — `INJ`, `BAN` or `CUP` (a `CUP-TIED · <competition>` reading), then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)) or `BACK AFTER SEASON` |
+| Summary | Overall, position, role, height, starting XI or bench; while the season has him out, one more cell reads `STATUS` — `INJ`, `BAN` (naming the competition that serves it, e.g. `BAN · CHAMPIONSHIP`) or `CUP` (a `CUP-TIED · <competition>` reading), then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)), `BACK AFTER SEASON` when a later season serves it, or `LAPSES AT SEASON END` |
 | Attributes | One shared `SIMPLIFIED` / `FULL` preference ([DR-20261128-20](dr-20261128-20)). **Simplified** (the default): six bars (Pace…Physical) or five keeper bars (Diving…Speed). **Full**: the whole sub-stat sheet as a compact multi-column grid — `ATTACKING`, `SKILL`, `MOVEMENT`, `POWER`, `MENTALITY`, `DEFENDING` (three columns on a desktop body, two on a phone), then a `CARD` block naming the source (`SOFIFA` or `SYNTHESIZED`) with potential, weak foot, skill moves and international reputation. The `SIMPLIFIED` / `FULL` door sits under the section head |
 | Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
@@ -39,7 +39,7 @@
 | No career totals | “No career totals in the snapshot” |
 | No sim matches | “No matches recorded yet — play a match to start this ledger” |
 | No season line | In a season, a player who has not played reads “No season line yet — he has not played in this save” |
-| Out of the squad | The summary carries a `STATUS` cell with the kind and his return day. A fit player shows no status at all, and a page opened outside a season never shows one |
+| Out of the squad | The summary carries a `STATUS` cell with the kind, the serving competition for a ban, and his return day (or `LAPSES AT SEASON END`). A fit player shows no status at all, and a page opened outside a season never shows one |
 | Nothing in the log yet | The block says `NO GOALS OR CARDS YET  ·  HE HAS NOT SCORED, ASSISTED OR BEEN BOOKED IN THIS SAVE` |
 | More than ten logged matches | The block lists the ten most recent and adds `EARLIER MATCHES NOT LISTED  ·  ONLY THE MOST RECENT ARE SHOWN` |
 | No league season open | The match-by-match block is not drawn at all: a snapshot page keeps its own sections |

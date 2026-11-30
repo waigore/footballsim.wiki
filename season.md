@@ -376,6 +376,10 @@ Every club carries its absentees through the season, on both outcome paths
   every competition until his return date. **Bans are not**: cups and Europe book
   a straight red or second yellow for one match of their own, and a ban still
   unserved when the competition runs out of fixtures carries into next season.
+  When the competition leaves the player — relegation, promotion, a sale or a
+  loan — the ban re-scopes once to the same kind of football at his current club,
+  keeping its count, or lapses at the season boundary if there is nowhere to
+  serve it ([Suspensions](suspensions)).
 - Both paths settle a finished fixture the same way (`LeagueSettle`), so an
   auto-simmed match and a watched one leave identical availability — including a
   watched cup tie and the UEFA league phase, which settle their own tournament's
@@ -391,8 +395,9 @@ Every club carries its absentees through the season, on both outcome paths
   The encyclopedia reads the same rows: a club page marks the squad row and a
   player page adds a `STATUS` cell, both carrying the kind
   (`INJ` / `BAN`) and the day he is back in the league's date form — `BACK
-  5/SEP/2026` — with a ban's day projected from that competition's next fixture
-  (`BACK AFTER SEASON` when none does). The saved day count is never printed on
+  5/SEP/2026` — with a ban naming the competition that serves it and the day
+  projected from that competition's next fixture (`BACK AFTER SEASON` when a
+  later season serves it, `LAPSES AT SEASON END` when it has nowhere to go). The saved day count is never printed on
   either surface ([UX — Team dashboard](team-dashboard),
   [UX — Player dashboard](player-dashboard)).
 

@@ -249,7 +249,10 @@ European yellows are recorded per competition without a threshold, so the
 league's 5 / 10 / 15 table never sees them. An injury is body-wide, keeps the
 player out of every competition, and a ban still unserved when the tournament
 ends for the club carries into next season ([Suspensions](suspensions),
-[Injuries](injuries), [DR-20261128-34](dr-20261128-34)).
+[Injuries](injuries), [DR-20261128-34](dr-20261128-34)). The Champions, Europa
+and Conference Leagues are one pool for a carried ban: if the club drops from one
+to another, the ban follows; if it fails to qualify at all, the ban lapses at the
+boundary ([DR-20261130-05](dr-20261130-05)).
 
 ## Interest and Watch
 

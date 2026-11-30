@@ -226,7 +226,10 @@ are recorded per competition for the encyclopedia and never count towards the
 league's 5 / 10 / 15 table. An injury is body-wide and keeps the player out of
 every competition, and a ban still unserved when the cup runs out of fixtures
 carries into next season ([Suspensions](suspensions), [Injuries](injuries),
-[DR-20261128-34](dr-20261128-34)). Each side's eleven is recorded in
+[DR-20261128-34](dr-20261128-34)). When the club leaves the cup — relegated out
+of its entry pool, or the player sold to a club in another association — a cup
+ban re-scopes to that country's domestic cups, or lapses at the boundary if the
+club plays none ([DR-20261130-05](dr-20261130-05)). Each side's eleven is recorded in
 `league_player_stat` under the cup's own id, so a cup appearance and a cup goal
 read on the player's season line and the club's scorer list, while the league's
 leaders stay the league's own.

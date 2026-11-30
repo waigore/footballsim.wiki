@@ -66,6 +66,34 @@ that competition ([DR-20261128-34](dr-20261128-34)).
 - The scoping, OUT-list and boundary predicates are [Availability
   constraints](availability-constraints).
 
+## When the competition leaves the player
+
+A ban follows the man, not the fixture list. When his club no longer plays the
+competition that booked it — relegation or promotion at the season boundary, a
+sale or loan to a club outside it — the remaining matches **re-scope once** to
+the same kind of football at his current club, keeping their count:
+
+| Booked as | Re-scopes to |
+|-----------|--------------|
+| League ban | his club's domestic league, whatever tier (a Premier League ban on a relegated player is served in the Championship) |
+| Domestic-cup ban | his club's next tie in its own country's domestic cups |
+| UEFA ban | his club's next UEFA fixture — the Champions, Europa and Conference Leagues are one pool, as for cup-tied |
+
+- **Two bans travel differently.** A yellow-accumulation ban is a tally of one
+  league's cards, so it re-scopes only inside its own country and a move to
+  another association **voids** it. A red-card or second-yellow ban is a match
+  ban for misconduct and re-scopes into any association.
+- **A ban with nowhere to go lapses** at the season boundary: a Carabao Cup ban
+  on a club relegated to the National League, or a UEFA ban on a club that did
+  not qualify, ends with the season it was booked in instead of waiting forever.
+- **The screens never print a ban the pitch does not enforce.** OUT, the club
+  STATUS and the player STATUS name the competition that will serve the ban and
+  project the date from that competition's fixtures; a ban due to lapse says
+  `LAPSES AT SEASON END`, and the line is gone once it has lapsed.
+- **Yellow tallies are not bans.** The `league_discipline` tally keeps its own
+  competition and follows the player to a new club inside it; it is never
+  rewritten to another competition.
+
 ## When a ban applies
 
 - After **every** finished fixture, on both outcome paths, for both clubs
