@@ -1,7 +1,7 @@
 # Evidence — issue #781
 
 - Issue: https://github.com/waigore/footballsim/issues/781
-- PRs: pending (fix PR opened from `feat/issue-781-referee-in-clip-pack`)
+- PRs: https://github.com/waigore/footballsim/pull/791 (merged 2026-11-30)
 - Platform(s) exercised: Linux desktop under Xvfb (Godot 4.7, GLES3), plus headless suites
 
 ## Expected
