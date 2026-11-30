@@ -89,3 +89,11 @@ The squad block and the player page read `PERMIT · 68 / 72`; the deal inspector
 warns `SIGNS UNREGISTERED · PERMIT 68 / 72` before the deal. An ineligible
 signing keeps its row, wage and slot. A German club's registration block prints
 `NO NON-EU PLACE · A CAP OF ZERO`.
+
+## Screenshots
+
+- The player page reads `REGISTRATION: INELIGIBLE · NO PERMIT` and `PERMIT: 50 / 72`
+  after an English club signs a Brazilian under the bar:
+  `evidence/images/issue-713-permit-reading.png`.
+- The encyclopedia screen used by the UX VLM gate:
+  `evidence/images/issue-713-encyclopedia.png`.
