@@ -1,7 +1,7 @@
 # Evidence — issue #745
 
 - Issue: https://github.com/waigore/footballsim/issues/745
-- PR: https://github.com/waigore/footballsim/pull/786 (open)
+- PR: https://github.com/waigore/footballsim/pull/786 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 on macOS. The club page, deal
   commit and cup-tied filter are pure data read through the model the desktop and
   mobile screens paint, so the same assertions stand for both.
