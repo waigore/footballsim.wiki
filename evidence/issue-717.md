@@ -1,7 +1,7 @@
 # Evidence — issue #717
 
 - Issue: https://github.com/waigore/footballsim/issues/717
-- PR: #741 (fixture picker shift keys)
+- Merged PR: #741 (fixture picker shift keys; squash 395e367)
 - Platform(s) exercised: Linux desktop, real windowed runs on a display
   (xvfb) at **2560×1440**, **1600×900** and **1280×720**, driving real
   `InputEventKey` objects through `main._input`. Phone metrics unchanged: the
