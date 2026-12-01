@@ -23,6 +23,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #851 Tier A oracle checks for cup-tied C-ELIG-08 and C-ELIG-09 | ready for review (merged #857) | [evidence/issue-851](evidence/issue-851) |
+| #843 Domestic cup hosting: draw home + real neutrals (container; covers #844, #845) | ready for review (merged #850, #855, #860) | [evidence/issue-843](evidence/issue-843) |
+| #845 Neutral cup venues, Poisson and UI for all host:neutral rounds | ready for review (merged #855, #860) | [evidence/issue-845](evidence/issue-845) |
 | #844 FA Cup first-drawn home for rounds 1–5 | ready for review (merged #850) | [evidence/issue-844](evidence/issue-844) |
 | #848 Tier A oracle check for the knockout takers law C-KO-04 | ready for review (merged #854) | [evidence/issue-848](evidence/issue-848) |
 | #805 Main menu RESUME SEASON door, keying, and NEW LEAGUE confirm | ready for review (merged #833) | [evidence/issue-805](evidence/issue-805) |
