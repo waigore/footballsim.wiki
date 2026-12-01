@@ -318,5 +318,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #775 FFP sanctions: six points, settle booking, UI and god clear | ready for review (merged #841) | [evidence/issue-775](evidence/issue-775) |
 
 | #803 Non-match chrome type never grows with the window, and its footer hints are hairlines on a 411 dp phone | ready for review (merged #842) | [evidence/issue-803](evidence/issue-803) |
+| #865 Last-man foul rarely red; keeper skipped; no in-box DOGSO card | ready for review (merged PR) | [evidence/issue-865](evidence/issue-865) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
