@@ -29,6 +29,12 @@ frame. The whole cast moves; the shape converges on the goal.
 The renderer used (`evidence/images/issue-885-render.py`) reads the frame JSON
 the harness dumped (`frames`, `goal`, `intent`); it is reproducible.
 
+The league hub is the surface where the report's ▶ opens the AUTO clip. Shot at
+1600x900 desktop with `tools/ux_desktop_shots.gd`; the change here is the
+clip the ▶ plays (engine-driven frames), not this chrome.
+
+![league hub 1600x900](images/issue-885-league-hub.png)
+
 ### Oracle result (`MatchReportClips.pack_checks`)
 
 ```text
