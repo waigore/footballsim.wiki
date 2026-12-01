@@ -42,6 +42,8 @@ reach before the league season ends.
 - A **box handball** yellow counts exactly like a foul yellow: it rides the same
   card path into the report and the season book, and a second handball booking is
   a send-off and a one-match ban ([Handball](handball)).
+- A **last-man (DOGSO) red** is a straight red like any other: one match, no
+  separate length ([Open play](open-play)).
 - The sims do not separate types of red card, so every straight red is the same
   one-match ban.
 

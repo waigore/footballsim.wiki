@@ -35,14 +35,20 @@ Tackle chance ≈ `clamp(0.10 + def*0.50 - dri*0.30 + …, 0.04, 0.60)` with hom
 
 On miss, small foul probability (lower in the box). Foul in defending box → penalty; else free kick.
 
-| Card | Rule |
-|------|------|
-| Yellow | ~11% of fouls (roll) |
-| Second yellow → red | Two yellows |
-| Straight red | DOGSO-like (attacker advanced, ≤1 defender goal-side, not in box) with p≈0.10 |
-| Handball in the box | Yellow, or a second-yellow send-off when already booked ([Handball](handball)) |
+**A last-man (DOGSO) foul is one geometry.** It needs the victim in the
+opponents' half, attacking progress past the shipped `0.62 × length` band, and
+at most one opponent between him and the goal line — **the keeper included**. One
+outfielder plus the keeper is two, so it is not DOGSO. Where it lands decides the
+card ([DR-20261201-12](dr-20261201-12)):
 
-Sent-off players are removed from play. No separate referee agent — outcomes are probabilistic on the challenge. A handball outside the box is a restart only and never books.
+| Offence | Restart | Card |
+|---------|---------|------|
+| Last-man foul **outside** the defender's own box | Free kick | **Straight red, always** (no roll) |
+| Last-man foul **inside** that box | Penalty | **Yellow**, or a second-yellow **red** when already booked |
+| Any other foul | Free kick or penalty | ~11% yellow (roll); a second yellow becomes a red |
+| Handball in the box | Penalty | Yellow, or a second-yellow send-off when already booked ([Handball](handball)) |
+
+Sent-off players are removed from play. No separate referee agent — outcomes are probabilistic on the challenge. An ordinary foul never takes the straight-red path. A handball outside the box is a restart only and never books. AUTO keeps its own synthetic card priors and invents no last-man test from a scoreline.
 
 A removal that leaves a side with fewer than seven players on the pitch ends the
 match at once as an abandon: no further play, no extra time and no shootout, and

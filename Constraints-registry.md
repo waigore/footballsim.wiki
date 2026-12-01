@@ -42,6 +42,7 @@ Domains: [Availability constraints](availability-constraints),
 [Interest constraints](interest-constraints),
 [Match phase constraints](match-phase-constraints),
 [Handball constraints](handball-constraints),
+[Foul constraints](foul-constraints),
 [Added time constraints](added-time-constraints),
 [Match clock constraints](match-clock-constraints), and
 [Knockout constraints](knockout-constraints).
