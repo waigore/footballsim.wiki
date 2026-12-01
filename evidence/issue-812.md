@@ -1,7 +1,7 @@
 # Evidence — issue #812
 
 - Issue: https://github.com/waigore/footballsim/issues/812
-- PRs: https://github.com/waigore/footballsim/pull/883
+- PRs: https://github.com/waigore/footballsim/pull/883 (merged)
 - Platform(s) exercised: headless (tier A/B/C), desktop and mobile playable via
   the shared engine
 
