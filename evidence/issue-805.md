@@ -71,6 +71,15 @@ MENU match and season, phone vp=(730.7, 411) primary=resume
 
 ![The same seven doors on a 411-unit-high handset pose](images/issue805_menu_match_and_season_phone.jpg)
 
+### Settings and the quit confirm
+
+Both sheets are unchanged by this work and read as before at 1600x900; they are
+here because the menu host and the shell's confirm dispatch moved.
+
+![Settings at 1600x900](images/issue805_settings.jpg)
+
+![QUIT FOOTBALL SIM? with QUIT and CANCEL](images/issue805_quit_confirm.jpg)
+
 ## Tests
 
 `tests/test_menu_season.gd` (new, mapped to the `shell` domain) covers the cold
