@@ -65,6 +65,16 @@ press away in the left panel.
   that opened it. At the root the door is dimmed and does nothing — it never
   opens the main menu. Only `SYSTEM` → `MAIN MENU` (or the podium's own doors)
   leaves the season ([DR-20261125-18](dr-20261125-18)).
+- `CREATE SEASON` and `CONTINUE` show a busy door and hold the whole screen until
+  they finish ([issue #874](https://github.com/waigore/footballsim/issues/874)).
+  The pressed door's label flips to `◌ CREATING` / `◌ CONTINUING` in the dimmed
+  style a clip's `◌ LOADING` uses, and every other door, key, scroll and the
+  phone's drawer go quiet until the action ends; the label and input always come
+  back — on success, on failure, and on an early return. The flip paints on the
+  frame the door is pressed and the work runs on the next one, so the label is
+  visible before a long create or day advance starts. `BACK` takes the same lock
+  (a second press during a navigation does nothing) but navigates in the frame it
+  is pressed, so it never flashes a waiting label of its own.
 - The hub's fixtures and table now run to the window's bottom edge, because no
   bar is reserved for doors. The table sheet keeps its own bottom bar with only
   its three reading doors (`COMPACT`, `FULL`, `FORM`); `BACK` is in the header like every
@@ -350,6 +360,7 @@ See [DR-20261126-18](dr-20261126-18).
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the hint line under the title reads `CONTINUE OPENS THE NEXT WATCH` |
 | Watched match at full time | The broadcast keeps its `FULL TIME` card, its line reading `PRESS SPACE` / `TAP TO RETURN TO THE SEASON`; no match control acts on the ended game |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
+| Busy door | `CREATE SEASON` / `CONTINUE` flips to `◌ CREATING` / `◌ CONTINUING`, dimmed, and the screen takes no other door, key or scroll until the work lands; the label and input come back on every exit, error included |
 | Day played | Every row reads `FT` with its score, and each side's goals, cards and injuries sit in a column under its name; no `AUTO`/`WATCH` chip is left to press; CONTINUE moves the clock on |
 | Season root | The hub of an open season (or a reopened podium) is the first page: BACK is dimmed and takes no press, and the keys do nothing |
 | Broken save | The load screen reports that the save could not be opened |
