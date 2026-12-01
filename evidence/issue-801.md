@@ -1,7 +1,7 @@
 # Evidence — issue #801
 
 - Issue: https://github.com/waigore/footballsim/issues/801
-- PRs: https://github.com/waigore/footballsim/pull/824 (club-page guard test)
+- PRs: https://github.com/waigore/footballsim/pull/824 (guard test, merged `8e0e90e`)
 - Fix: #821 (merged `073b88f`) — pooled-row identity in `WikiBody._place`
 - Platform(s) exercised: desktop 1600x900 capture; headless phone-viewport suite
 

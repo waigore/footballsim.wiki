@@ -22,7 +22,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #801 Android: a scrolled club page repeats one stat and drops the position chart | in progress (fix merged #821; guard PR #824) | [evidence/issue-801](evidence/issue-801) |
+| #801 Android: a scrolled club page repeats one stat and drops the position chart | ready for review (fix merged #821; guard merged #824) | [evidence/issue-801](evidence/issue-801) |
 | #800 Android: a scrolled league table paints stale rows and a tap opens the wrong club | ready for review (merged #821) | [evidence/issue-800](evidence/issue-800) |
 | #802 Android: pitch player markers show through the match control bar | ready for review (merged #820) | [evidence/issue-802](evidence/issue-802) |
 | #779 Engine-driven report goal clips; deprecate vignette (container; covers #780–#784) | ready for review (merged #791, #794, #807) | [evidence/issue-779](evidence/issue-779) |
