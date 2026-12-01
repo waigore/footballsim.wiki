@@ -1,7 +1,7 @@
 # Evidence — issue #874
 
 - Issue: https://github.com/waigore/footballsim/issues/874
-- PRs: <fix PR>
+- PRs: https://github.com/waigore/footballsim/pull/889
 - Platform(s) exercised: Linux desktop (1600x900, Godot 4.7.2 under xvfb) for
   the chrome shots; headless Godot 4.7.2 (`gd-tools`) for the door, key and
   release checks
