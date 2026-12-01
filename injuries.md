@@ -82,4 +82,7 @@ his return date, while a ban belongs to the competition that booked it
 - A side without a keeper is repaired first: a bench keeper comes on (one change, no window), or, with no bench keeper or change left, the highest-`def` remaining on-field outfielder takes the gloves at the next dead ball for no cost. The goal is never left open ([DR-20261201-06](dr-20261201-06)).
 - Replay snapshots store the `injured` flag and the injury timer, so a rewind resumes the same injury state.
 - A club with fewer than eleven fit bodies fields who it has: the remaining
-  slots take the best ruled-out players, so a side always kicks off with eleven.
+  slots take the best ruled-out players, so a side kicks off with anywhere from
+  seven to eleven. A side with fewer than seven able bodies never kicks off: it
+  forfeits 0–3, or two short sides is a 0–0 void with no points, and a side
+  knocked below seven mid-match abandons it at once ([DR-20261201-11](dr-20261201-11)).

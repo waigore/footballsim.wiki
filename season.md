@@ -415,7 +415,9 @@ best remaining player (a keeper only keeps). A player **ineligible** for the
 competition — unregistered, unlisted or cup-tied — is never fielded, with no
 exception. A player the season has ruled out (injured or suspended) is skipped
 unless fewer than eleven eligible players are fit; then the remaining slots take
-the best ruled-out bodies so the side still kicks off, possibly short. The
+the best ruled-out bodies so the side still kicks off, possibly short. A side
+fielding fewer than seven able bodies never kicks off: it forfeits 0–3, and two
+sides short is a 0–0 void with no points ([DR-20261201-11](dr-20261201-11)). The
 chosen eleven is written into the save's own player rows, so the Poisson path
 and the match engine field the same side all season. The XI also names its
 keeper: the best eligible, available keeper when one is fit; otherwise the

@@ -44,7 +44,7 @@ The live-tactics board's three-change cap is unchanged: extra time grants bench 
 
 ## Injury changes
 
-An [injured](injuries) player leaves at once. The manager's replacement uses a normal change and a normal window (half-time free). With no change or no window left, the player goes off and the side plays short — the referee does not add a special injury window. Either way he takes no further part: the match report never lists a card, goal or assist for him after the minute he went off.
+An [injured](injuries) player leaves at once. The manager's replacement uses a normal change and a normal window (half-time free). With no change or no window left, the player goes off and the side plays short — the referee does not add a special injury window. Either way he takes no further part: the match report never lists a card, goal or assist for him after the minute he went off. A red card or an injury that takes a side below seven on the pitch ends the match at once as an abandon ([Match](match), [DR-20261201-11](dr-20261201-11)); the side off the pitch never keeps a lead.
 
 ## Timing
 

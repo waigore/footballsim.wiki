@@ -44,6 +44,12 @@ On miss, small foul probability (lower in the box). Foul in defending box → pe
 
 Sent-off players are removed from play. No separate referee agent — outcomes are probabilistic on the challenge. A handball outside the box is a restart only and never books.
 
+A removal that leaves a side with fewer than seven players on the pitch ends the
+match at once as an abandon: no further play, no extra time and no shootout, and
+the result is 3–0 to the side still at seven unless its live lead was already
+above 3–0, which stands. The side reduced never keeps a lead ([Match](match),
+[DR-20261201-11](dr-20261201-11)).
+
 ## Rebound after a saved penalty
 
 A penalty saved in open play keeps live play: the ball stays in play and any

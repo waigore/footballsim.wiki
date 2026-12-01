@@ -68,6 +68,8 @@ auto resolver carries no stream of play, so it holds no offside detail.
 
 `begin_second_half()` swaps ends (`dir *= -1`), tops stamina (+0.06), other team kicks off. Extra time swaps ends at each period and tops stamina a little (+0.03).
 
+**Floor of seven:** a side needs at least seven players able to take the field, the keeper slot counted, both at kick-off and after every removal. A side with 7–10 bodies kicks off short; below seven it forfeits 0–3, or two short sides is a 0–0 void with no points. If a side falls below seven mid-match the referee ends it at once, awards 3–0 to the side still at seven (or keeps a live lead already above 3–0), and plays no extra time or shootout ([DR-20261201-11](dr-20261201-11)).
+
 **Extra time:** a level tie that must be won plays two 15-minute periods. When it begins the engine grants the competition's own extra change and/or stoppage ([Substitutions](substitutions)); unused changes and stoppages carry in. A goal in extra time settles it; level after 120 goes to penalties.
 
 ## Kicks from the penalty mark

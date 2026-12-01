@@ -282,6 +282,11 @@ league season sheets use the same contract. Evaluation bar:
 ## Regions
 ## Actions (incl. god-actions)
 ## States (default / empty / busy / error)
+
+- **Pre-match, a short side.** When a side cannot field seven, the briefing carries the floor notice in its news line (`<CLUB> cannot field seven — the fixture is a forfeit.`, or `BOTH SIDES SHORT — this fixture will be void, no points.`) and its gold door reads `FORFEIT` in place of `KICK OFF`. Confirming it opens the report instead of a match ([DR-20261201-11](dr-20261201-11)).
+- **Match screen, an abandon.** A side knocked below seven ends the match at once: the break card and the top band read `ABANDONED`, the score is the awarded 3–0 (or the live lead kept above 3–0), and no extra time or shootout follows ([Match](match), [DR-20261201-11](dr-20261201-11)).
+- **A report, a forfeit or void.** The report header and the result card read `FORFEIT · TOO FEW PLAYERS` or `VOID · BOTH SIDES SHORT` in place of the day label, and the card's kick label reads `FORFEIT` ([DR-20261201-11](dr-20261201-11)).
+
 ## Platform notes
 ```
 

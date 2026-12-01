@@ -35,9 +35,10 @@ Tiers name the proof that owns the predicate:
 | ID | Meaning | Tiers |
 |----|---------|-------|
 | C-LINEUP-01 | The XI never holds a player ineligible for that competition (registration, list or cup-tied), with no exception. | A, B, C |
-| C-LINEUP-02 | The XI holds no unavailable player unless fewer than eleven eligible players are fit; then it fills from injured and suspended only and may kick off short. | A, B, C |
+| C-LINEUP-02 | The XI holds no unavailable player unless fewer than eleven eligible players are fit; then it fills from injured and suspended only and may kick off short, but never with fewer than seven. | A, B, C |
 | C-LINEUP-03 | Exactly one keeper when a keeper is eligible and available; with none, the keeper slot holds the highest-`def` fit outfielder in the named XI (ties `phy`, `overall`, shirt number) and the saved XI names him. | A, B, C |
 | C-LINEUP-04 | The XI saved against the competition is the XI both outcome paths field, keeper slot included; the stand-in saved is the body the watched engine puts in goal. | A, B, C |
+| C-LINEUP-05 | A side never kicks off with between one and six able bodies; below seven it forfeits 0–3, and both sides short is a 0–0 void with no points. | A, B, C |
 
 ## The defect this domain fixes
 
@@ -114,7 +115,7 @@ runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during gameplay.
 - Checker: `python tools/check_lineup_constraints.py --check --print-summary`,
   `--plants`, `--alloy tools/formal/lineup/model.als`, `--oracle
   scripts/sim/league/lineup_constraints.gd`.
-- Domain id `lineup`; family token `LINEUP`. Owns the four `C-LINEUP-*`; cites
+- Domain id `lineup`; family token `LINEUP`. Owns the five `C-LINEUP-*`; cites
   `C-ELIG-*` and `C-AVAIL-*`. Citations resolve against
   `data/constraint_ownership.json` ([Constraint ownership](constraints-registry)).
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is

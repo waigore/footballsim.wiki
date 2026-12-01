@@ -1,3 +1,8 @@
+## DR-20261201-11 — Seven-player floor: short kick-off, abandon, and forfeit score
+- **Change:** the Laws' seven-player minimum is enforced on every path — a side with 7–10 bodies kicks off short, below seven never plays (forfeit 0–3, or a 0–0 void when both are short), and a mid-match drop below seven abandons the match at once and awards 3–0, or keeps a live lead already above 3–0; no extra time or shootout after an abandon; the watched and auto paths write the same ledger row.
+- **Impact:** Wiki: Match, Season, Injuries, Lineup constraints, Substitutions, Open play, UX — Match screen, Design Records, Design Changelog; code: `match_floor.gd` (new), `league_floor.gd` (new), the match engine, the season sim/watch paths, the report writer and schema, the lineup and match-phase registries, plants and Alloy models, the form/position filters, the report and briefing surfaces; issue #856.
+- **Record:** [DR-20261201-11](dr-20261201-11)
+
 ## DR-20261201-10 — AUTO goal clips are a re-enactment played by the AI
 - **Change:** the auto clip director is deleted; the live AI plays the passage under a goal intent with only the report's assister→striker pass and the striker's strike locked, and commits the goal through the engine's own planned-goal path, so the whole cast moves and the clip still lands on the report's scorer, assist, minute and penalty.
 - **Impact:** Wiki: Season, Match report constraints, Design Records, Design Changelog, Evidence; code: `goal_clip_build.gd` (new), `goal_intent.gd` (new), delete `goal_clip_{director,drive,cast}.gd`, `goal_highlight.gd`, `match_ai_choices.gd`, `match_engine_{core,clock,play}.gd`, `league_clips.gd`, `league_watch.gd`, match-report clip registry and oracle, `tests/test_goal_highlights.gd`; issue #885.

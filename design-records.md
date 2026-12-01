@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261201-11](dr-20261201-11) | Seven-player floor: short kick-off, abandon, and forfeit score | accepted | rules-fidelity |
 | [DR-20261201-10](dr-20261201-10) | AUTO goal clips are a re-enactment played by the AI | accepted | god-mode-season |
 | [DR-20261201-09](dr-20261201-09) | Injuries heal by calendar day and carry across the season boundary | accepted | rules-fidelity |
 | [DR-20261201-08](dr-20261201-08) | A pending penalty extends its period, then ends it on the Law 14 rule | accepted | rules-fidelity |

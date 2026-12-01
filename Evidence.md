@@ -25,6 +25,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #885 Full MatchAI motion in AUTO match-report goal highlights | ready for review (PR pending) | [evidence/issue-885](evidence/issue-885) |
+| #856 Seven-player floor: short kick-off, abandon, and forfeit score | in progress | [evidence/issue-856](evidence/issue-856) |
 | #812 Pending penalty vanishes when the period ends | ready for review (merged #883) | [evidence/issue-812](evidence/issue-812) |
 | #837 Post-2022 added-time stoppage catalog | ready for review (merged #882) | [evidence/issue-837](evidence/issue-837) |
 | #825 Book box handball and take every penalty from the mark | ready for review (merged #877) | [evidence/issue-825](evidence/issue-825) |
