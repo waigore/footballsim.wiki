@@ -1,7 +1,7 @@
 # Evidence — issue #792
 
 - Issue: https://github.com/waigore/footballsim/issues/792
-- PRs: https://github.com/waigore/footballsim/pull/876
+- PRs: https://github.com/waigore/footballsim/pull/876 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2 test harness
   (the runner does not paint, so the proof is engine and oracle output rather
   than screenshots)
