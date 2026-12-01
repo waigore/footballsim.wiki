@@ -14,8 +14,16 @@ Pitch player markers — the circular number badge and the surname — must not 
 
 From [ux-playtest-20261130](ux-playtest-20261130), finding F5: the Man City #5 marker sat under the bar and bled through the dead button's translucent fill, so `STONES` read as the door's own caption.
 
-### After — clip maths
-World labels are now clipped per glyph against the visible control bar band. A marker is drawn only where its number badge and surname clear the bar; the block follows the HUD slide and clears when the chrome is hidden. The bar's size, the HUD overlay type size, and `RUB-P1-07` / DR-20261124-03 are unchanged.
+### After
+Full time, desktop 1600x900. Casemiro (#18) is parked squarely on the `SKIP` door; the door now reads just `SKIP` with no number badge or surname bleeding through its fill.
+
+![Full-time SKIP door with the marker clipped](images/issue-802-match-hud.png)
+
+HUD hidden, same match. The block clears with the chrome, so the marker draws on the pitch again.
+
+![HUD hidden, marker draws on the pitch](images/issue-802-match-hud-hidden.png)
+
+World labels are clipped per glyph against the visible control bar band. A marker is drawn only where its number badge and surname clear the bar; the block follows the HUD slide and clears when the chrome is hidden. The bar's size, the HUD overlay type size, and `RUB-P1-07` / DR-20261124-03 are unchanged.
 
 ```text
 gd-tools test tests/test_hud_chrome.gd tests/test_hud_layout.gd tests/test_hud_toggle.gd
