@@ -362,9 +362,10 @@ Every club carries its absentees through the season, on both outcome paths
 ([DR-20261125-14](dr-20261125-13)).
 
 - **Injuries** are graded when they land (knock → muscle → ligament → severe),
-  carry a hidden day count and heal on a **month tick** of the season clock. The
-  player reads weeks or months; the days stay in the save. Full table:
-  [Injuries](injuries).
+  carry a hidden day count and heal on **every calendar advance** of the season
+  clock by the elapsed days × the injury's rate. The player reads weeks or
+  months; the days stay in the save, and the return day always matches them.
+  Full table: [Injuries](injuries).
 - **Suspensions** follow one house table for every domestic league — five
   yellows by gameweek 19, ten by 32, fifteen by the league's own last matchday
   (19 and 32 clamp down for a shorter league), plus straight and second yellows —
@@ -373,7 +374,9 @@ Every club carries its absentees through the season, on both outcome paths
   XI, and a cup or European red does not touch the league XI
   ([DR-20261128-34](dr-20261128-34)). Full table: [Suspensions](suspensions).
 - **Injuries are body-wide**: a knock in any fixture keeps the player out of
-  every competition until his return date. **Bans are not**: cups and Europe book
+  every competition until his return date, and an open injury is never cleared
+  at the season boundary — it carries into the new season and keeps healing by
+  calendar days. **Bans are not**: cups and Europe book
   a straight red or second yellow for one match of their own, and a ban still
   unserved when the competition runs out of fixtures carries into next season.
   When the competition leaves the player — relegation, promotion, a sale or a

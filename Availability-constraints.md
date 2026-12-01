@@ -21,7 +21,11 @@ table adds two more: only a domestic league thresholds on yellows
 re-scoped once rather than stranded (`C-AVAIL-08`), it keeps its booked count
 (`C-AVAIL-09`), the printed BAN line always names a competition the pitch
 enforces (`C-AVAIL-10`), and an accumulation ban stays in its association while
-a red or second-yellow ban may cross one (`C-AVAIL-11`).
+a red or second-yellow ban may cross one (`C-AVAIL-11`). Every calendar advance
+heals each open injury by the elapsed days times its recovery rate, including a
+tick that crosses the season boundary (`C-AVAIL-12`), and its return date always
+follows the live days left, with the player available again once that date is
+reached (`C-AVAIL-13`).
 
 ## The predicates
 
@@ -39,13 +43,15 @@ Tiers name the proof that owns the predicate:
 | C-AVAIL-02 | An injury is body-wide: an injured player is unavailable in every competition. | A, B, C |
 | C-AVAIL-03 | The OUT list equals the rows that apply: every applicable injury or competition ban appears once, and nothing else is listed. | A, B |
 | C-AVAIL-04 | AUTO and WATCH settle the same event set through one settle function, so the same well-formed absence rows result. | A |
-| C-AVAIL-05 | After a season boundary, suspension rows survive with their matches left, injury rows are gone, and league_discipline is empty. | A, C |
+| C-AVAIL-05 | After a season boundary, suspension rows survive with their matches left, injury rows survive with their remaining days, and league_discipline is empty. | A, B, C |
 | C-AVAIL-06 | Only a domestic league applies the yellow accumulation table: a yellow-total ban is booked in a domestic league, never in a domestic cup, supercup or UEFA competition. | A, B, C |
 | C-AVAIL-07 | Every domestic league reads the house yellow cut-offs against its own length: the fifteen-card cut-off is that league's last scheduled matchday, and no earlier cut-off passes it. | A, B, C |
 | C-AVAIL-08 | No stranded ban: every pending suspension row names a competition the player's club plays, or is due to lapse at the next boundary; no row survives a boundary that no fixture can serve. | A, B, C |
 | C-AVAIL-09 | A ban is served exactly as booked: each booked match decrements once, and a re-scope neither duplicates the row nor resets the count. | A, B, C |
 | C-AVAIL-10 | Print matches the pitch: a BAN line names a competition the player is unavailable for, and no fixture fields a player that his BAN line names for that fixture. | A, B, C |
 | C-AVAIL-11 | An accumulation ban stays in its association; a red or second-yellow ban may cross one. | A, B, C |
+| C-AVAIL-12 | Every calendar advance heals each open injury by the elapsed days times its recovery rate, including a tick whose span crosses a season boundary, and deletes a row whose remaining days reach zero in that same tick. | A, B, C |
+| C-AVAIL-13 | An injury's live return date is the save date plus its remaining days, and the player is available again once a heal tick reaches that return date. | A, B, C |
 
 ## The house yellow table
 
@@ -72,15 +78,17 @@ after `SeasonArchive.clear_live`.
 Two named exceptions are not breaches. A suspension names exactly one
 competition, so it never empties another competition's XI. An injury has no
 competition of its own, so it empties every XI. The boundary keeps suspension
-rows (with their `matches_left`) and removes injury rows and every
+rows (with their `matches_left`) and open injury rows (with their `days_left`)
+and removes every
 `league_discipline` row.
 
 ## Tier A: the runtime oracle
 
 `scripts/sim/league/availability_constraints.gd` scopes: `ban`, `injury`, `out`,
-`settle`, `boundary`, `yellow` and `rehome`. It is check only: it writes no absence row. With
-`audit_enabled` it runs from `after_settle` and `after_boundary`; the suite and
-the plant probes turn it off so a planted breach is reported, not fatal. A
+`settle`, `boundary`, `heal`, `yellow` and `rehome`. It is check only: it writes
+no absence row. With `audit_enabled` it runs from `after_settle`,
+`after_boundary` and `after_move`; the suite and the plant probes turn it off so
+a planted breach is reported, not fatal. A
 breach is recorded once per `<domain>:<C-ID>` under
 `save_meta['constraint_breaches']` (domain `availability`), capped at 64 per
 domain, and a release build never aborts a match. The AUTO/WATCH parity is
@@ -103,15 +111,16 @@ no control.
 
 `tools/formal/availability/model.als` declares every tier-C ID and checks it at a
 finite scope: an `Absence` with its kind, competition and pending bit, a
-`Briefing` with the rows it lists, a `Settle` with its auto and watch sets, and a
-`Boundary` with the rows before and after it, and a `League` carrying its last
+`Briefing` with the rows it lists, a `Settle` with its auto and watch sets, a
+`Boundary` with the rows before and after it, a `Heal` with the rows before and
+after a tick and the stale and due-reached sets, and a `League` carrying its last
 matchday and clamped cut-offs, and a `Club` with its association and the kinds of
 football it plays plus a `Ban` with its class, printed class, association, count
 and accumulation bit, so the re-scope facts can be checked. Each file under
 `broken/` removes one fact (`ban_leaks`, `injury_scoped`,
-`boundary_injury_survives`, `yellow_outside_league`, `fifteen_hardcoded`,
-`ban_stranded`, `accumulation_crosses_association`) and must produce a
-counterexample; the model must also be satisfiable. It runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during
+`yellow_outside_league`, `fifteen_hardcoded`, `ban_stranded`,
+`accumulation_crosses_association`, `heal_skips_same_month`, `due_date_skewed`)
+and must produce a counterexample; the model must also be satisfiable. It runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during
 gameplay.
 
 ## Where the rules live
@@ -127,7 +136,7 @@ gameplay.
 - Checker: `python tools/check_availability_constraints.py --check
   --print-summary`, `--plants`, `--alloy tools/formal/availability/model.als`,
   `--oracle scripts/sim/league/availability_constraints.gd`.
-- Domain id `availability`; family token `AVAIL`. Owns the eleven `C-AVAIL-*`;
+- Domain id `availability`; family token `AVAIL`. Owns the thirteen `C-AVAIL-*`;
   cites `C-ROLL-02` for the boundary order. The settle and rollover dispatch
   hook lands with the shared hook in #676.
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is

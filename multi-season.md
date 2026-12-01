@@ -58,9 +58,11 @@ player again when there is room ([DR-20261130-04](dr-20261130-04)).
 - **No development:** OVR is static across seasons. A 24-year-old and a
   34-year-old with the same card play the same. Training and player growth stay
   out of scope ([DR-20261128-25](dr-20261128-25)).
-- **The treatment room opens fit; the book does not fully close:** a rolled-over
-  season clears every injury and resets every yellow tally, but an **unserved
-  ban carries** into that competition's next fixture, including next season
+- **The treatment room carries; the book does not fully close:** a rolled-over
+  season resets every yellow tally, but an **open injury carries** into the new
+  season with its remaining days and keeps healing by calendar days, and an
+  **unserved ban carries** into that competition's next fixture, including next
+  season
   ([DR-20261129-12](dr-20261129-12)). At the boundary a ban the club can no
   longer serve is **re-scoped** once to the same kind of football at the club's
   new level, or **lapses** if there is nowhere to serve it ([Suspensions](suspensions),

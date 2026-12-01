@@ -59,11 +59,15 @@ his return date, while a ban belongs to the competition that booked it
   count and its expected date stay in the save
   (`league_absence.days_left`, `due_on`).
 - Each injury carries its own **recovery rate** (0.8–1.2), drawn when it lands.
-  When the season clock crosses a **calendar month** boundary, every body heals
-  by the days that passed × its rate: fast healers come back early, slow ones
-  late, and no injury ever jumps.
-- A knock can therefore last until the next month boundary — recovery is
-  settled monthly, not daily.
+  Every calendar advance — every Continue that moves the date — heals each open
+  injury by the days that passed × its rate: fast healers come back early, slow
+  ones late, and no injury ever jumps.
+- The return date always follows the live days left. When a tick brings a body
+  to its return day, the row is deleted that step and the player is eligible
+  again, subject to any ban or registration rule.
+- Open injuries are **not cleared at the season boundary**. A body still owing
+  days when the season ends stays out into the new season, and the same
+  day-based tick keeps running across the boundary until the days reach zero.
 - The auto path (Poisson) synthesises injuries at the engine's own rate
   (**22 %** a side per fixture) so an auto-simmed season loses players the way a
   watched one does; the event is graded by the same table.
