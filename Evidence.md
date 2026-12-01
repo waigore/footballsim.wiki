@@ -301,4 +301,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #830 Constraints domain: match-phase seeded fuzz | ready for review (merged #832, #838) | [evidence/issue-830](evidence/issue-830) |
 | #775 FFP sanctions: six points, settle booking, UI and god clear | in progress (open #841) | [evidence/issue-775](evidence/issue-775) |
 
+| #803 Non-match chrome type never grows with the window, and its footer hints are hairlines on a 411 dp phone | in progress (PR open) | [evidence/issue-803](evidence/issue-803) |
+
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
