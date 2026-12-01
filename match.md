@@ -38,9 +38,9 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | Shootout | clock frozen at 7200; one kick every 3 s until decided |
 | Display | `45:00 +mm:ss` / `90:00 +mm:ss` once into added time; `91:00–105:00` and `106:00–120:00` in extra time; `PENALTIES` during a shootout |
 
-**Stoppage (current):** every period earns its own added time. The bands and the tally resets live on [Added time](added-time) ([DR-20261129-03](dr-20261129-03)); Match only cites them. The ninety's stoppage tally does not carry into extra time.
+**Stoppage:** every period earns its own added time, and the post-2022 stoppage catalog and tally resets live on [Added time](added-time) ([DR-20261201-07](dr-20261201-07)); Match only cites them. The ninety's stoppage tally does not carry into extra time.
 
-`stoppage_events` increments on goals, cards, and several restart kinds (throw-in, corner, free kick, penalty).
+`stoppage_events` counts only the catalog credits — goals, injuries, cards and substitutions — and routine restarts never move it. The catalog and one-credit rule are on [Added time](added-time).
 
 Offside is refereed only in `play`, and its whistle is an **indirect** free kick
 to the defence ([Open play](open-play), [DR-20261201-03](dr-20261201-03)). The

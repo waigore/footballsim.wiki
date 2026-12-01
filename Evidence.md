@@ -23,6 +23,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #837 Post-2022 added-time stoppage catalog | in progress | [evidence/issue-837](evidence/issue-837) |
 | #825 Book box handball and take every penalty from the mark | ready for review (merged #877) | [evidence/issue-825](evidence/issue-825) |
 | #851 Tier A oracle checks for cup-tied C-ELIG-08 and C-ELIG-09 | ready for review (merged #857) | [evidence/issue-851](evidence/issue-851) |
 | #847 Tier A/B proofs for the offside match-phase predicates C-PHASE-07..11 | ready for review (merged #862) | [evidence/issue-847](evidence/issue-847) |

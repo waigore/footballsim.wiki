@@ -5,22 +5,44 @@ In-match law. Parent: [Match](match).
 | Field | Value |
 |-------|-------|
 | **Domain** | match clock |
-| **Status** | live |
+| **Status** | live ([DR-20261201-07](dr-20261201-07)) |
 | **Code** | `scripts/sim/match_engine/match_engine_clock.gd`, `match_engine_decider.gd` |
+
+## Stoppage catalog (post-2022)
+
+A referee credits the delays the Laws now measure, once per interruption. The
+board then reflects a real half: long when there are goals, knocks, bookings and
+subs, short when play rolls through ordinary restarts.
+
+Each of these earns **exactly one** credit when it happens in that half:
+
+| Credit | Rule |
+|--------|------|
+| Goal celebration | The goal credits; the kick-off that follows never does. |
+| Injury | When a player is assessed and leaves or is replaced, the injury credits once — including through its replacement. |
+| Card | Yellow, second yellow or red credits when the card is the head of the interruption; the free kick or penalty that follows adds nothing. |
+| Substitution | A change that delays the restart credits once. A change that is the injury replacement is the same interruption as the injury, so it does not credit again. |
+| Significant restart delay | A delay not already covered (for example a long ceremonial set piece or a penalty award that holds play). |
+
+**Never credited:** open play, goal kicks, kick-offs, and routine throw-ins,
+corners and free kicks with no significant delay. A single interruption that
+awards a card and a free kick or penalty earns **one** credit, not two.
 
 ## First half
 
 The half plays to **45:00** and then its added time. The moment the clock reaches 45:00 the board goes up:
 
-`added[0] = 20s + rand(0…50s) + min(100s, stoppages × 4s)`
+`added[0] = 20s + rand(0…50s) + min(100s, credits × 4s)`
 
-`stoppages` counts dead-ball interruptions earned in that half — fouls, cards, corners, throw-ins, free kicks, penalties. First-half added time therefore lands in the **0:20–2:50** range and grows with how scrappy the half was.
+`credits` counts the catalog interruptions earned in that half. First-half added time therefore lands in the **0:20–2:50** range and grows with how much the half was actually held up.
 
 ## Second half
 
-`added[1] = 90s + rand(0…90s) + min(120s, stoppages × 8s)`
+`added[1] = 90s + rand(0…90s) + min(120s, credits × 8s)`
 
-The stoppage tally is **reset at half time**: each half earns only its own added time. Second-half added time lands in **1:30–5:00**.
+The tally is **reset at half time**, and the second-half board is announced when
+the clock reaches **90:00**, so only the second half's own credits count.
+Second-half added time lands in **1:30–5:00**.
 
 ## Extra time
 
@@ -39,5 +61,7 @@ The stoppage tally **resets when extra time begins** and again when the second e
 
 ## Constraints
 
-The extra-time bench grant is [Substitutions constraints](substitutions-constraints)
+The catalog and the board formulas are
+[Added time constraints](added-time-constraints) (`C-ADDED-01..06`). The
+extra-time bench grant is [Substitutions constraints](substitutions-constraints)
 (`C-SUB-05`).

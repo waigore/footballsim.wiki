@@ -27,6 +27,8 @@ An injured player **never continues**:
 
 The substitute is a fresh body at full stamina; the injured player cannot return.
 
+The injury and its replacement are **one** interruption, so the added-time board credits it once ([Added time](added-time), [DR-20261201-07](dr-20261201-07)).
+
 The **report** obeys the same rule, on both paths. A watched match writes only
 what the engine did with the bodies still on the pitch, and an auto-simmed one
 draws its exits first: no synthetic row — card, goal or assist — names a player
