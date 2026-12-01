@@ -218,7 +218,7 @@ These layout bugs are separate from the type-size clamp already filed as #803.
 
 ### L1 — New League piles three captions on one spot
 
-- Issue: pending
+- Issue: [#898](https://github.com/waigore/footballsim/issues/898)
 - Kind: bug
 - Where: New League wizard, 1600x900 and 2560x1440.
 - What happens: above Premier League, the words LEAGUES, ENGLAND, and SAVE NAME occupy the same spot. The name field itself ("My League Sim") is fine. The tiny "GOD-MODE SEASON SETUP" line in the top right is small but still readable, so it is not its own bug.
@@ -228,7 +228,7 @@ These layout bugs are separate from the type-size clamp already filed as #803.
 
 ### L2 — The pinned fixture bar covers the league list, and scrolling draws it twice
 
-- Issue: pending
+- Issue: [#899](https://github.com/waigore/footballsim/issues/899)
 - Kind: bug
 - Where: New League wizard, both window sizes, and again after scrolling at 1600x900.
 - What happens: Real fixtures, Generated, Fixture days, Every day, and Create season are pinned over Serie A and Serie B, so those two leagues cannot be clicked. After a scroll, that same bar is drawn a second time over the next row. The row underneath is clipped: the visible fragment reads like "PETITIONS (2026/27)" where the UEFA competitions heading should be. "MORE BELOW" is a small gold hint and does not reveal a clean list.
@@ -237,7 +237,7 @@ These layout bugs are separate from the type-size clamp already filed as #803.
 
 ### L3 — Full league table runs off the right edge
 
-- Issue: pending
+- Issue: [#900](https://github.com/waigore/footballsim/issues/900)
 - Kind: bug
 - Where: League table, Full, at 1600x900 and 2560x1440.
 - What happens: Full repeats the column set three times (played, won, drawn, lost, goals for, goals against, goal difference, points). The third set is cut off at the right edge at both sizes; it stops mid goals-for / goals-against. The group titles Overall, Home, and Away are not readable — only the column letters show. Compact fits one column set and the club names, and is fine.
@@ -247,7 +247,7 @@ These layout bugs are separate from the type-size clamp already filed as #803.
 
 ### L4 — Calendar draws the month grid on top of the fixture list
 
-- Issue: pending
+- Issue: [#901](https://github.com/waigore/footballsim/issues/901)
 - Kind: bug
 - Where: Calendar, July 2026, at 1600x900 and 2560x1440.
 - What happens: an empty grid of day boxes sits at the top, with weekday letters only over the right-hand columns (T W T F S). Below that, the day's fixture list is painted on the same lines as the day numbers and the small counts (for example 13 and 14 sit on a Champions League row, and "CUP 2" / "0/2" sit on another). July 2026 starts on a Wednesday, so the letters and the numbers are not in the day cells.
@@ -257,7 +257,7 @@ These layout bugs are separate from the type-size clamp already filed as #803.
 
 ### L5 — A match report is drawn twice and the copy runs off the window
 
-- Issue: pending
+- Issue: [#902](https://github.com/waigore/footballsim/issues/902)
 - Kind: bug
 - Where: match report for Universitatea Cluj 3–0 Ferencváros, 9 July 2026, at 1600x900.
 - What happens: the score and the goal lines are painted twice, side by side. The right-hand copy is cut off at the window edge (the score reads "3 -" and then stops). The left copy has the Play chips. The same goal commentary is repeated down the page.
@@ -266,7 +266,7 @@ These layout bugs are separate from the type-size clamp already filed as #803.
 
 ### L6 — The results list clips the away club on the right
 
-- Issue: pending
+- Issue: [#903](https://github.com/waigore/footballsim/issues/903)
 - Kind: bug
 - Where: the day's results list, 14 July 2026, at 1600x900.
 - What happens: the right-hand column of the two-column results grid runs off the window. Sabah's 0–4 win shows the opponent as "Kí" with the rest of the name past the edge. The left column's names, including Žalgiris on the row above, fit.
