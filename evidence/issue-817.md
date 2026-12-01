@@ -57,24 +57,52 @@ Canvas points outside the HUD/pitch allowlist fall **7 → 4**:
 | `league_body.gd` | 4 | the body paint hook + `button_rects` registry (next slice) |
 
 The scrim (`league_screen_pages.gd`), the `_draw` pass (`league_screen.gd`) and
-the header hairline (`league_extra.gd`) are gone. The one outstanding file,
-`league_body.gd`, is the body paint hook and the manual hit-rect registry — the
-next slice.
+the header hairline (`league_extra.gd`) are gone.
+
+## Body slice (PR pending)
+
+The shared scroll body no longer paints, and its manual hit-rect registry is
+gone. `league_body.gd` now keeps one invisible Control per layout item inside a
+scrolling door layer: the body answers a press from that node geometry, and the
+dev probes read the same tree the player sees.
+
+The five market sheets that rode the paint hook are Control trees too:
+
+| Screen | Board | Replaces |
+|--------|-------|----------|
+| Transfers | `MarketBoard` | `LeagueTransferSheet.draw_body` |
+| Deal | `MarketBoard` | `LeagueDealSheet.draw_body` |
+| War | `MarketBoard` | `LeagueWarSheet.draw_body` |
+| Market news | `MarketBoard` | `LeagueNewsSheet.draw_body` |
+| Cup draw | `CupDrawBoard` | `LeagueCupDrawSheet.draw_body` |
+
+A new `SheetRow` widget (two leaves on a panel) backs every row kind, and the
+hub's hint, empty-day note and SUGGEST WATCHES chip moved into `PlanRowStrip`,
+so no league sheet paints a body.
+
+Canvas points outside the HUD/pitch allowlist fall **4 → 0**. `ui-lint` reports
+171 points in total against the fixed 180 ceiling with nothing outside the
+allowlist — the state #516's ceiling flip waits for.
 
 ## Screenshots
 
 | Screen | Image |
 |--------|-------|
+| League hub (doors from node geometry) | ![league hub](images/issue-817-hub-controls.png) |
+| Transfers (MarketBoard) | ![transfers](images/issue-817-transfers-controls.png) |
+| Deal (MarketBoard) | ![deal](images/issue-817-deal-controls.png) |
+| Market news (MarketBoard) | ![market news](images/issue-817-news-controls.png) |
 | League hub | ![league hub](images/issue-817-league-hub.png) |
 | League hub, drawer out | ![hub drawer](images/issue-817-hub-drawer.png) |
 | Encyclopedia league page | ![encyclopedia](images/issue-817-encyclopedia.png) |
 
-Captured with `godot --path . --resolution 1600x900 --script res://tools/ux_desktop_shots.gd`
-under Xvfb.
+The hub frame is `tools/ux_desktop_shots.gd`; the market frames are the same
+scene walked through the transfer hub. Both under Xvfb at 1600x900.
 
 ## Checks
 
-- `python tools/lint_ui.py` — canvas 175 (outside 4); palette, fonts, hit-rects clean.
+- `python tools/lint_ui.py` — canvas 171 (outside **0**); palette, fonts,
+  hit-rects clean.
 - `python tools/lint_arch.py` — OK.
 - `python tools/lint_no_comments.py`, `lint_docs_words.py`, `lint_tools_hygiene.py` — OK.
 - `gd-tools test` — league core (132), market/cup/europe/interest (139), chrome
@@ -82,3 +110,6 @@ under Xvfb.
   covers the sink. `test_menu_nav` reports a pre-existing `save_meta` SQL error
   on clean `main` too (unrelated).
 - `python tools/select_impacted_tests.py --check-complete` — impact map complete.
+- Body slice: `gd-tools test` over the 28 impacted suites — 480 passed, 4m22s.
+  `test_ui_body_board` (new) pins the market bodies, the hub hint/empty state,
+  the row widget and that doors answer along the scroll.
