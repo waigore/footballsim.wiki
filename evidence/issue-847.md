@@ -1,7 +1,7 @@
 # Evidence — issue #847
 
 - Issue: https://github.com/waigore/footballsim/issues/847
-- PRs: https://github.com/waigore/footballsim/pull/862
+- PRs: https://github.com/waigore/footballsim/pull/862 (merged)
 - Platform(s) exercised: headless sim (desktop and mobile share one engine), plus the
   tier-1 constraint lints. No player-visible change, so there is nothing to screenshot.
 
