@@ -169,20 +169,56 @@ A domestic rolling **three-year** test. A club's measure is
   ([Market constraints](Market-constraints): `C-FFP-02`, `C-FFP-03`.)
 - **Domestic only.** UEFA entrants are not assessed against a UEFA rule set
   ([DR-20261128-29](dr-20261128-29)).
-- **Two sanctions:** an embargo that refuses incoming registrations while the
-  club is non-compliant, and a points deduction booked in `season_penalty` and
-  applied once at the next table start.
+- **Two sanctions:** an embargo that refuses incoming registrations (`ffp`)
+  while the club is non-compliant, and a **six-point** deduction booked in
+  `season_penalty` and applied once at the next table start. The six is the
+  published `deduction_points` knob, not a literal.
+- **When the points book.** A breach is judged **once at the season settle /
+  FFP sanctions step**, after the settle has paid the final prize and TV money
+  and moved promotion and relegation, and before the season index moves. That
+  step reads the season that just ended and books one row for the **next**
+  season. A club that recovers before settle books nothing, and any unapplied
+  row a month tick left behind is voided; a mid-season dip that heals leaves no
+  phantom −6, and a club whose prize money clears the line is not punished. The
+  month tick keeps the embargo live but never books.
+- **One row per breach season.** A second consecutive breach books another six
+  for the season after; rows never stack inside one target season. The book step
+  is idempotent — a breach gets one refreshed row, a compliant club has its
+  next-season row voided — so a pending row exists exactly when the club was in
+  breach at the last settle.
+- **Which table.** Points land on the club's **domestic league** for that save;
+  cups and UEFA never take the hit. The row follows the club: it is booked
+  against the league it is in once the settle has moved it, and at the target
+  season's table start it is applied to the club's current domestic league
+  (re-pointing the row if two disagree), so a promoted or relegated club starts
+  the league it plays on −6. A deduction never lands in a table the club is not
+  in; a club with no active domestic league keeps the row unapplied.
+- **Apply once.** At that next season's table start the pending row applies once
+  and survives every recompute.
+- **God can clear a pending row.** The FINANCES block offers a confirm-once
+  **CLEAR PENDING** that voids one unapplied row **in place** (`voided`,
+  `voided_on`, `god`), so a reload cannot resurrect it and the same breach season
+  cannot re-book. Clearing never lifts a live embargo — repairing headroom is
+  still how registrations reopen — and a club still in breach at the next settle
+  books the season after.
 - **Season one is monitored only**: no club is sanctioned in its first season,
   even one above a threshold.
-- Checks run at deal commit, at each window open and at each month tick. A
-  blocked deal names FFP and its reason code; the finance sheet shows the same
-  headroom the commit check uses.
+- Checks run at deal commit, at each window open, at each month tick, at the
+  settle book step and once after the rollover. A blocked deal names FFP and its
+  reason code; the finance sheet shows the same headroom the commit check uses.
+  MARKET NEWS writes one club-only line per FFP state change — embargo start,
+  embargo lift, the settle book, and god's clear — each opening the club page.
+  The last state is remembered in `club_finance.ffp_state` (`<season>:<state>`);
+  the team page never reads it and always derives the live state.
 
 ## What the player reads
 
 The club's **FINANCES** block shows cash, wage bill, FFP headroom, reputation and
 the ledger tail, with a GBP / EUR / USD switch beneath it, plus **IN ARREARS**
-and the shortfall while the flag is set; the deal inspector
+and the shortfall while the flag is set. While a club is over the line it adds
+**EMBARGO · HEADROOM <amount>**; after a book and before apply it adds
+**PENDING −<points> · NEXT SEASON** and a **CLEAR PENDING** door (both rows
+appear when both are true, embargo first). The deal inspector
 itemises the fee, agent fee, signing bonus, sell-on and solidarity shares; the
 league podium names the prize each crown actually paid — the league champion's
 place money beside its points, a cup's champion share on its honours line, a

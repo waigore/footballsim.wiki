@@ -432,3 +432,12 @@ While a war is open, god holds two:
   list step, the completeness exemption, the durable `arrears_override` stamp on
   a forced signing, the club page's IN ARREARS line and
   `market_sim ledger --arrears` ([DR-20261129-07](dr-20261129-07)).
+- Shipped with #775: FFP sanctions are spelled end to end — six points from the
+  `deduction_points` knob, judged once at the season settle (after prize/TV and
+  the division moves, before the season index moves), one row per breach season,
+  booked into the domestic league the club now plays and applied there once at
+  the next table start; a recovery before settle voids the row; god's confirm-once
+  **CLEAR PENDING** voids an unapplied row in place (`voided`, `voided_on`, `god`)
+  without lifting a live embargo; and MARKET NEWS writes one club-only line per
+  state change (`ffp_embargo`, `ffp_lift`, `ffp_book`, `ffp_clear`) opening the
+  club page ([Finances](finances), [DR-20261201-02](dr-20261201-02)).

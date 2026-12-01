@@ -140,8 +140,14 @@ by fee — and every row opens the **war sheet**. Wars that closed inside the la
 7 days sit under the open ones as `war_closed` rows reading their outcome.
 
 The **NEWS** band is the same feed as the market-news sheet: each row is one
-event, a war row opens its war sheet (`war:<id>`) and a plain deal row opens the
-inspector (`deal:<id>`), so no headline is a dead end. The same war rows appear
+event, a war row opens its war sheet (`war:<id>`), a plain deal row opens the
+inspector (`deal:<id>`), and an FFP sanction row opens the club page
+(`club:<id>`), so no headline is a dead end. The FFP rows are club-only and
+state a change: `<CLUB> UNDER FFP EMBARGO`, `<CLUB> CLEARS FFP EMBARGO`,
+`<CLUB> BOOKED −<points> FOR NEXT SEASON`, and `GOD CLEARS <CLUB>'S −<points>`.
+Each is written once per change (dedupe `ffp|<club>|<season>|<kind>`), so a club
+that sits in breach is announced once and a club that oscillates is announced
+each time it really changes. The same war rows appear
 on the Continue roundup digest, where a still-open war reads `STILL IN DEMAND`
 so interest opened days earlier stays visible.
 
