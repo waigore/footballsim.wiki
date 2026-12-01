@@ -1,7 +1,8 @@
 # Evidence — issue #803
 
 - Issue: https://github.com/waigore/footballsim/issues/803
-- PRs: open — this page is updated with the merge once the fix lands
+- PRs: #842 (merged)
+- Merged commit: `7366d29` on `main`
 - Platform(s) exercised: Linux (Xvfb + Godot 4.7.2, GL compatibility). The phone
   and retina panels are simulated poses (window size, content scale and density
   passed to `ChromeDensity.sync`), not physical devices.
