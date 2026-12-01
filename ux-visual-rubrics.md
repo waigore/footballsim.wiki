@@ -6,9 +6,10 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 
 ## Scope
 
-- **Desktop** screenshots only (wiki Evidence raw image URLs).
+- **Desktop** screenshots only (wiki Evidence raw image URLs + live CI captures).
 - **No screen excludes** — every catalogue screen is graded.
-- PR gate: affected screens when UI paths change (max 10). Tier-2: full catalogue.
+- **Completeness:** every `scripts/ui/**/*.gd` maps to a screen or `support_paths` (tier 1 + 2 fail closed).
+- PR gate: live capture of affected screens; Evidence URL SHA-256 must match the capture; VLM grades the live PNG. Tier-2: full live catalogue.
 
 ## Criteria
 
@@ -27,51 +28,56 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 
 | Screen | Kind | Required visible CTA |
 |--------|------|----------------------|
-| `league-hub` | flow | **CONTINUE**, right-hand side |
-| `pre-match` | flow | **KICK OFF** or **CONTINUE** |
-| `fixture-picker` | flow | **KICK OFF** |
 | `main-menu` | flow | **START SIM** |
-| `quit-confirm` | flow | its live confirm door (**QUIT**) |
-| `match-hud` | overlay | none — other rubrics only |
-| `match-hud-hidden` | overlay | none — other rubrics only; chrome gone, pitch action present ([DR-20261127-04](dr-20261127-04)) |
-| `settings`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
+| `fixture-picker` | flow | **KICK OFF** |
+| `pre-match` | flow | **KICK OFF** or **CONTINUE** |
+| `league-hub` | flow | **CONTINUE**, right-hand side |
+| `new-league` | flow | **CREATE SEASON** |
+| `league-podium` | flow | **NEW SEASON** |
+| `quit-confirm` | flow | **QUIT** / **YES** |
+| `match-hud` | overlay | none |
+| `match-hud-hidden` | overlay | none; chrome gone, pitch action present ([DR-20261127-04](dr-20261127-04)) |
+| `settings`, `load-league`, `match-report`, `league-table`, `league-calendar`, `league-system`, `league-stats`, `league-interest`, `league-europe`, `league-cups`, `league-transfers`, `league-news`, `encyclopedia` | browse | **BACK** acceptable |
 
-`tools/ux_vlm/screens.yaml` carries the same map as `kind` + `primary_cta` and
-is validated on load, so a flow screen cannot ship without a CTA. The grader
-prompt names that screen's label(s) and side, and the checker fails the `cta`
-rubric when the label it reports reading does not match. Visual only — no
-press/behaviour test.
+## Screens
 
-## Screens (v1 catalogue)
+| Screen id | Title |
+|-----------|-------|
+| `main-menu` | Main menu |
+| `settings` | Settings |
+| `fixture-picker` | Fixture picker |
+| `pre-match` | Pre-match briefing |
+| `match-hud` | Match HUD |
+| `match-hud-hidden` | Match HUD hidden |
+| `league-hub` | League hub |
+| `new-league` | New League wizard |
+| `load-league` | Load League |
+| `match-report` | Match report |
+| `league-podium` | Season podium |
+| `league-system` | System sheet |
+| `league-stats` | Stats sheet |
+| `league-interest` | Teams of interest |
+| `league-europe` | Europe |
+| `league-cups` | Domestic cups |
+| `league-transfers` | Transfers |
+| `league-news` | News |
+| `league-table` | League table |
+| `league-calendar` | League calendar |
+| `encyclopedia` | Encyclopedia |
+| `quit-confirm` | Quit confirm |
 
-| Screen id | Title | Typical scripts |
-|-----------|-------|-----------------|
-| `main-menu` | Main menu | `menu_screen.gd`, `menu_host.gd` |
-| `settings` | Settings | `settings_screen.gd` |
-| `fixture-picker` | Fixture picker | `team_select.gd` |
-| `pre-match` | Pre-match briefing | `pre_match*.gd` |
-| `match-hud` | Match HUD | `hud*.gd` |
-| `match-hud-hidden` | Match HUD hidden | `hud*.gd` |
-| `league-hub` | League hub | `league_screen.gd`, `league_host.gd`, `league_sheet.gd`, `league_start_sheet.gd`, `league_extra.gd`, … |
-| `league-table` | League table | `league_table_*.gd`, … |
-| `league-calendar` | League calendar | `league_calendar.gd`, … |
-| `encyclopedia` | Encyclopedia | `wiki_*.gd`, … |
-| `quit-confirm` | Quit confirm | `confirm_prompt.gd` |
-
-Baselines live as wiki Evidence images (`baseline_url` in YAML). Refresh a baseline when that screen’s look changes on purpose.
+Baselines (`baseline_url`) are reference only — CI grades **live** captures. Never paste a baseline as PR Evidence.
 
 ## PR contract
-
-When a PR touches `scenes/`, `ui/`, `scripts/ui/`, `assets/ui/`, or `fonts/`, the body must include:
 
 ```markdown
 ## UX screenshots
 | screen | url |
 |--------|-----|
-| main-menu | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/….jpg |
+| new-league | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-prN-new-league.png |
 ```
 
-One row per affected screen id. Missing rows or a rubric fail fails the `ux-vlm` check.
+One row per affected id. Filename must contain the id. URL SHA-256 must equal this job’s `shots/ux_vlm/<id>.png` (upload the `ux-vlm-shots` artifact). Missing rows, hash mismatch, or rubric fail → `ux-vlm` red.
 
 ## Related
 
