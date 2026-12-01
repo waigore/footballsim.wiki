@@ -13,6 +13,10 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 | Free kick | 2.8s (foul path may use 2.6) | yes | Shoot / cross / short; wall distance |
 | Penalty | 3.6s | yes | Best SHO/OVR outfield taker; no shape wait |
 
+An offside free kick is **indirect**: the taker never shoots from it, only
+passes or crosses ([DR-20261201-03](dr-20261201-03), [Open play](open-play)). A
+direct goal kick, throw-in or corner that a teammate receives cannot be offside.
+
 ## Judgement (hold until set)
 
 After the base delay, the taker may **hold** in 0.3s steps until his side looks set or patience runs out.

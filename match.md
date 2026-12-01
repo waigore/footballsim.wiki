@@ -42,6 +42,10 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 
 `stoppage_events` increments on goals, cards, and several restart kinds (throw-in, corner, free kick, penalty).
 
+Offside is refereed only in `play`, and its whistle is an **indirect** free kick
+to the defence ([Open play](open-play), [DR-20261201-03](dr-20261201-03)). The
+auto resolver carries no stream of play, so it holds no offside detail.
+
 ## Phases
 
 | Phase | Behavior |

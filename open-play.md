@@ -50,7 +50,33 @@ constraints](match-report-constraints)).
 
 ## Offside
 
-Flagged at the **pass** (attacking x past ball + second-last defender + halfway). AI skips many offside targets; better PAS skips more often. Flagged receiver → free kick to defence.
+The watched engine referees the offside law ([DR-20261201-03](dr-20261201-03)).
+
+**Position** is judged at the instant a teammate plays or touches the ball. A
+player is in an offside position only if he is in the opponents' half and a
+playable part of his head, body or feet is nearer the opponents' goal line than
+both the ball and the second-last opponent. Every opponent counts, the keeper
+included. Being in that position is not an offence on its own.
+
+**Involvement** draws the whistle: the flagged player touches or plays the ball,
+challenges an opponent for it, obstructs an opponent's line of vision or
+movement, or gains an advantage from a rebound, deflection or save. A mere run
+toward the ball is not enough.
+
+**Resets.** A defender's deliberate play resets the phase for the attackers; a
+deflection or a deliberate save does not. The offside player cannot reset his
+own status by touching the ball.
+
+**Restarts.** A player who receives the ball directly from a goal kick, throw-in
+or corner cannot be offside. Other teammate kicks, including free kicks and
+kick-offs, use the normal test.
+
+The event and commentary name the offside player; the defending side gets an
+indirect free kick at the offence spot; the player and team are each counted
+once. The engine reads ground position for head, body and feet, so arms cannot be
+excluded, and the `0.35 m` past the ball and `0.45 m` past the second-last
+opponent are clear-daylight margins, not Law geometry. The auto resolver is a
+scoreline model with no phases, so it carries no offside detail.
 
 ## The frame
 
