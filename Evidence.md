@@ -23,6 +23,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #844 FA Cup first-drawn home for rounds 1–5 | ready for review (merged #850) | [evidence/issue-844](evidence/issue-844) |
+| #848 Tier A oracle check for the knockout takers law C-KO-04 | ready for review (merged #854) | [evidence/issue-848](evidence/issue-848) |
 | #805 Main menu RESUME SEASON door, keying, and NEW LEAGUE confirm | ready for review (merged #833) | [evidence/issue-805](evidence/issue-805) |
 | #804 The New League wizard's CREATE SEASON door covers the FIXTURES and ADVANCE rows | ready for review (merged #831) | [evidence/issue-804](evidence/issue-804) |
 | #801 Android: a scrolled club page repeats one stat and drops the position chart | ready for review (fix merged #821; guard merged #824) | [evidence/issue-801](evidence/issue-801) |
