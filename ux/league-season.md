@@ -4,7 +4,7 @@
 |-------|-------|
 | **Purpose** | Run a god-mode season of one or more top flights (Premier League, La Liga, Bundesliga, 2. Bundesliga, Serie A, Serie B): set it up, plan each matchday, watch what you choose, browse each league, finish on the podium |
 | **Entry** | Main menu → **NEW LEAGUE** or **LOAD LEAGUE** |
-| **Exits** | Left panel → `SYSTEM` → `MAIN MENU` (or `QUIT`). `BACK` / `Esc` / `Backspace` walk the season's own page history and stop at its root, where `BACK` is disabled ([DR-20261125-18](dr-20261125-18)) |
+| **Exits** | Left panel → `SYSTEM` → `MAIN MENU` (hides the hub, keeps the season loaded so the menu offers `RESUME SEASON`; [DR-20261201-01](dr-20261201-01)) or `QUIT`. `BACK` / `Esc` / `Backspace` walk the season's own page history and stop at its root, where `BACK` is disabled ([DR-20261125-18](dr-20261125-18)) |
 | **Rules** | [Season](season) · [UEFA club competitions](uefa) for the continental tournaments |
 
 ## Screens
@@ -21,7 +21,7 @@
 | Roundup | Every result from the matchday just played as a compact grid of scorelines: one row per fixture holding the home club's full name, the score and the away club's full name, and nothing else — no goals, cards or injuries on the list ([Results grid](#results-grid)). A mixed day carries a league heading before each league's block and starts that block's own grid; a mixed day also carries sticky competition chips (`ALL` + one per competition with results) and a `FOLLOWED` filter over them ([Results filters](#results-filters)); tapping a row opens that fixture's report, which keeps its two event columns, its assist brackets, its `(OG)` marks and its goal clips; `BACK` top-left and `CONTINUE` top-right, which leaves the roundup for Today's Fixtures (or Stats, when that opened it) and settles nothing ([issue #326](https://github.com/waigore/footballsim/issues/326)) |
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)); the caption and desk copy name the fixture's own competition, and a mixed friendly names both sides' leagues |
 | Report | Big score line, then one column per club — its goals, cards and injuries in minute order, each with an icon; an assist rides its goal line in brackets and an own goal is marked `(OG)` under the side that gained it. A goal carries its commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. A report with no events prints the score line and nothing under it; `BACK` top-left |
-| System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `ADVANCE MODE` (switches `FIXTURE DAYS` / `EVERY DAY` mid-season and persists it), `LOAD` (opens another save, unloading this one first), `MAIN MENU`, `QUIT` (the shell's quit confirm); `BACK` top-left |
+| System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `ADVANCE MODE` (switches `FIXTURE DAYS` / `EVERY DAY` mid-season and persists it), `LOAD` (opens another save, unloading this one first), `MAIN MENU` (hides the hub and keeps the season waiting on the menu; [DR-20261201-01](dr-20261201-01)), `QUIT` (the shell's quit confirm); `BACK` top-left |
 | Podium | One section per active league — champion, runner-up, European places (or, for a promoting tier, its promotion block with the playoff third marked), relegated clubs, top scorer — then one `RELEGATION` line for the two-leg tie when the save runs both German tiers, a settled play-off bracket reads as one `PLAY-OFFS` line inside its own league's block naming the final's winner, and `BACK` top-left, `TABLE`, `MAIN MENU` |
 
 ## League chrome
@@ -297,11 +297,14 @@ See [DR-20261126-18](dr-20261126-18).
    returns to the table, calendar or Stats that opened it, and the trail stops at
    the hub ([DR-20261125-18](dr-20261125-18)).
 7. **Leave the season** with `SYSTEM` (left panel) → `MAIN MENU`; `BACK` never
-   does it. The dialog's other actions: `QUICK SAVE` stamps the save in place,
+   does it. The season stays loaded: the menu leads with `RESUME SEASON`, which
+   reopens Today's Fixtures (the podium once the season is complete), and
+   `NEW LEAGUE` asks `START A NEW SEASON?` first because the old save stays on
+   disk ([DR-20261201-01](dr-20261201-01)). The dialog's other actions: `QUICK SAVE` stamps the save in place,
    `SAVE AS` writes a named copy and leaves the season on its own file, `LOAD`
    swaps saves (the old one unloads first), `QUIT` opens the shell's quit confirm.
 8. **Finish**: the last result's card is dismissed, the next Continue opens the
-   podium. `MAIN MENU` ends the session;
+   podium. `MAIN MENU` leaves it waiting and `RESUME SEASON` reopens the podium;
    **Load league** reopens the save.
 
 ## Actions
@@ -313,7 +316,7 @@ See [DR-20261126-18](dr-20261126-18).
 | Type a Save As name or a club search | Keyboard while the field is open | Tap `SAVE AS` (the keyboard opens at once) or `SEARCH CLUBS` |
 | Put the on-screen keyboard away | n/a | Tap anywhere else, press BACK, or leave the sheet; tap the field again to bring it back |
 | Back / previous page | `Esc`, `Backspace`, or the BACK door → one page back inside the season; at its root the door is dimmed and the keys do nothing | Tap BACK |
-| Leave the season | `SYSTEM` in the left panel → `MAIN MENU` | Tap the panel tab, `SYSTEM`, `MAIN MENU` |
+| Leave the season | `SYSTEM` in the left panel → `MAIN MENU` (the season waits; `RESUME SEASON` or `Enter` reopens the hub) | Tap the panel tab, `SYSTEM`, `MAIN MENU`, then `RESUME SEASON` |
 | Continue on the hub | `Enter` | Tap CONTINUE |
 | Leave a roundup | Click `CONTINUE` → Today's Fixtures for the next day, or the `STATS` list that opened it; nothing is settled | Tap CONTINUE |
 | Dismiss a full-time card | `Space`, `Enter`, `Esc` or a click → the hub, on that day | Tap anywhere |

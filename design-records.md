@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261201-01](dr-20261201-01) | A loaded season leads the menu with Resume Season | accepted | presentation |
 | [DR-20261130-10](dr-20261130-10) | Auto report clips are a directed engine run | accepted (supersedes DR-20261125-15; partly DR-20261125-16) | god-mode-season |
 | [DR-20261130-09](dr-20261130-09) | International clearance is a FIFA-shaped wait, and god can end it | accepted | transfer-market |
 | [DR-20261130-08](dr-20261130-08) | Loan buy triggers are spelled out, and an option is a real choice | accepted | transfer-market |
