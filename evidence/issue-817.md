@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/817
 - Parent: [#512](https://github.com/waigore/footballsim/issues/512); predecessor [#514](https://github.com/waigore/footballsim/issues/514)
 - PRs: https://github.com/waigore/footballsim/pull/823 (merged);
-  https://github.com/waigore/footballsim/pull/835 (open — chrome slice)
+  https://github.com/waigore/footballsim/pull/835 (merged — chrome slice)
 - Platform(s): desktop (Linux, 1600x900); phone pose in the board suites (913x411).
 
 ## Expected
@@ -41,7 +41,7 @@ scrim and the header hairline; a follow-up slice converts those, then the
 market sheets (transfers/deal/war/news/cup-draw) that still ride the paint
 hook.
 
-## Chrome slice (PR #835)
+## Chrome slice (PR #835, merged)
 
 The league header, the hairline under it and the full-sheet scrim are a Control
 tree now. A new `LeagueChromeView` pools `ColorRect`/`Panel`/`Label` children;
