@@ -39,6 +39,9 @@ reach before the league season ends.
   towards the accumulation table. Both
   outcome paths count it the same way, so a watched send-off and a background one
   ban alike ([Match report constraints](match-report-constraints)).
+- A **box handball** yellow counts exactly like a foul yellow: it rides the same
+  card path into the report and the season book, and a second handball booking is
+  a send-off and a one-match ban ([Handball](handball)).
 - The sims do not separate types of red card, so every straight red is the same
   one-match ban.
 

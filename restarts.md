@@ -11,7 +11,12 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 | Goal kick | 2.4s | no | GK takes; short if style possession > 0.58 else long |
 | Corner | 3.2s | yes | Lofted cross; opponents held 9.15m |
 | Free kick | 2.8s (foul path may use 2.6) | yes | Shoot / cross / short; wall distance |
-| Penalty | 3.6s | yes | Best SHO/OVR outfield taker; no shape wait |
+| Penalty | 3.6s | yes | Best SHO/OVR outfield taker; no shape wait; always taken from the penalty mark |
+
+Every penalty — a foul or a handball in the box — is placed on the penalty mark
+(`PEN_D` at the defending goal's end, halfway across), never at the point of
+contact ([Handball](handball), [DR-20261201-05](dr-20261201-05)). The referee
+closes on the mark for the whistle.
 
 An offside free kick is **indirect**: the taker never shoots from it, only
 passes or crosses ([DR-20261201-03](dr-20261201-03), [Open play](open-play)). A

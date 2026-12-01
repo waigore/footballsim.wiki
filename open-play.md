@@ -40,8 +40,9 @@ On miss, small foul probability (lower in the box). Foul in defending box → pe
 | Yellow | ~11% of fouls (roll) |
 | Second yellow → red | Two yellows |
 | Straight red | DOGSO-like (attacker advanced, ≤1 defender goal-side, not in box) with p≈0.10 |
+| Handball in the box | Yellow, or a second-yellow send-off when already booked ([Handball](handball)) |
 
-Sent-off players are removed from play. No separate referee agent — outcomes are probabilistic on the challenge.
+Sent-off players are removed from play. No separate referee agent — outcomes are probabilistic on the challenge. A handball outside the box is a restart only and never books.
 
 The background path (AUTO fixtures) follows the same laws. A second booking is a
 red, the player is removed for the rest of the match, and the report never lists

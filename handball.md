@@ -5,8 +5,8 @@ In-match law. Parent: [Match](match).
 | Field | Value |
 |-------|-------|
 | **Domain** | fouls / restarts |
-| **Status** | live |
-| **Code** | `scripts/sim/match_engine_play.gd` (`_award_handball`) |
+| **Status** | live ([DR-20261122-03](dr-20261122-03), booking and mark by [DR-20261201-05](dr-20261201-05)) |
+| **Code** | `scripts/sim/match_engine/match_engine_duels.gd` (`_award_handball`) |
 
 ## Trigger
 
@@ -16,15 +16,25 @@ Each such block is a handball with probability **5.5 %** (`HANDBALL_P`). Around 
 
 ## Decision
 
-| Field position | Restart |
-|----------------|---------|
-| Inside the defender's own penalty area | **Penalty** to the attacking side |
-| Anywhere else | **Free kick** to the attacking side at the point of contact |
+| Field position | Restart | Card |
+|----------------|---------|------|
+| Inside the defender's own penalty area | **Penalty** to the attacking side, taken from the **penalty mark** | **Yellow**; a second yellow when already booked |
+| Anywhere else | **Free kick** to the attacking side at the point of contact | None |
 
 The attacking side is `1 - defender.team`; possession flips to it immediately, and the ball's shot state is cleared so a later touch cannot credit the same shot.
+
+The kick is always placed on the penalty mark (`PEN_D` at the defending goal's end, halfway across), never at the contact point — contact only decides the offence. The booking rides the same foul card path, so an already-booked offender is sent off and faces the penalty with his side a man short.
+
+## House rule
+
+This softens the Laws' red for denying a goal. The trigger is a chance block, not a deliberate punch, so outside the box a handball stays a restart only and never books.
 
 ## Bookkeeping
 
 - `stats[defender.team]["handballs"]` and `defender.stats["handballs"]` increment.
 - Event type `handball` with a commentary line naming the defender; the referee whistles and moves to the spot.
-- Goalkeepers are exempt — handling in their own area is legal, and the block loop never considers them.
+- A box handball writes a `card` event into the engine log, the report and the season book like a foul booking ([Suspensions](suspensions)).
+- Goalkeepers are exempt — handling in their own area is legal, and is never a handball or a card.
+- The auto path (Poisson and the synthetic report) stays scoreline-only and never invents a handball.
+
+The restart, mark, card and keeper exemption are [Handball constraints](handball-constraints) (`C-HANDBALL-01..03`).
