@@ -94,7 +94,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 
 | Cup | Draw rules |
 |-----|-----------|
-| FA Cup | Open draw, no seeding; the lower-division club hosts |
+| FA Cup | Open draw, no seeding; the club drawn first hosts rounds 1–5 and the quarter-final (semi-finals and final are neutral) |
 | Carabao Cup | Rounds 1–2 split into north and south sections; the lower-division club hosts |
 | Copa del Rey | Early rounds pair the lowest tier with La Liga clubs by region; the lower-division club hosts; Supercopa clubs are a separate pot in the round of 32 and round of 16 |
 | DFB-Pokal | Open draw; an amateur club hosts a professional one where the draw can pair them |
@@ -107,6 +107,14 @@ The approximation is named on the draw reading rather than hidden.
 Two-leg ties put the first leg at the club drawn first (Carabao semi-finals) or
 at the lower-ranked club (Copa semi-finals). The final is neutral: Wembley,
 La Cartuja, the Olympiastadion, or the Supercup's host venue.
+
+A tie's host is the round's own rule, not the clubs' tiers: the FA Cup keeps
+the first club drawn at home from round 1 to the quarter-final, so a
+giant-killing lower-tier side still travels to the higher-tier club when the
+ball sends it there. Only a round marked `lower` hands the tie to the
+lower-division club, and the Carabao, Copa, DFB-Pokal and Coppa rounds keep
+that law. The rule is `C-GEOM-06` in
+[Season geometry constraints](season-geometry-constraints).
 
 ## Settling a tie
 
