@@ -1,7 +1,7 @@
 # Evidence — issue #874
 
 - Issue: https://github.com/waigore/footballsim/issues/874
-- PRs: https://github.com/waigore/footballsim/pull/889
+- PRs: https://github.com/waigore/footballsim/pull/889 (merged, `8d1b460`)
 - Platform(s) exercised: Linux desktop (1600x900, Godot 4.7.2 under xvfb) for
   the chrome shots; headless Godot 4.7.2 (`gd-tools`) for the door, key and
   release checks
@@ -63,12 +63,13 @@ repaint keeps the flip; a busy screen takes no door, key, text key or scroll and
 its doors are not hit-hot; a work that returns early still releases the gate; and
 `BACK` locks during the navigation and leaves the screen unlocked afterwards.
 
-The impacted tier-1 set (56 suites, `python tools/select_impacted_tests.py
---base origin/main`) passes, including the door suites that drive create,
-continue and back through the real shell
-(`test_league_doors`, `test_league_ui`, `test_league_system`,
-`test_league_panel_ui`, `test_league_cup_ui`, `test_league_europe_ui`,
-`test_league_nav_stack`, `test_multi_league`, `test_market_ui`).
+The required `tests` job passes: the gate has its own narrow impact domain, so
+the PR's tier-1 set is 27 suites (`python tools/select_impacted_tests.py --base
+origin/main`) and the set includes the door suites that drive create, continue
+and back through the real shell (`test_league_busy`, `test_league_doors`,
+`test_league_ui`, `test_league_system`, `test_league_panel_ui`,
+`test_league_cup_ui`, `test_league_europe_ui`, `test_league_nav_stack`,
+`test_multi_league`).
 
 ## Notes
 
@@ -81,5 +82,10 @@ continue and back through the real shell
   flash on an instant page change is flicker, not feedback.
 - The long wait itself is #875's job (defer or chunk create and continue); this
   page covers the chrome, the lock and the guaranteed restore.
+- `tests/impact_map.toml` gives the gate a narrow domain (`league_busy`): the
+  gate module, `league_doors.gd` and `league_screen_input.gd` ride the four
+  suites that press those doors, and `test_impact_map` pins it. Without it the
+  new module matched the wide league group and the five-minute tier-1 job was
+  cancelled mid-run.
 - Wiki: [UX — League season](../ux/league-season) carries the busy door in its
   chrome list and its States table.
