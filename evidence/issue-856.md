@@ -31,10 +31,10 @@ break card read `ABANDONED`, and the score is the awarded `3 – 0`.
 
 ![Match screen, an abandon](images/issue856-abandon.png)
 
-The same abandon with the HUD hidden: the scoreboard keeps the awarded score and
-reads `ABANDONED`.
+The same abandon with the HUD hidden, in the follow camera: the scoreboard keeps
+the awarded score and reads `ABANDONED`.
 
-![Match HUD hidden, an abandon](images/issue856-abandon-hidden.png)
+![Match HUD hidden, an abandon](images/issue856-hud-follow-abandon.png)
 
 ### Logs
 
