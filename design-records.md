@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261201-06](dr-20261201-06) | Always one body in the keeper slot, named by a published order | accepted | rules-fidelity |
 | [DR-20261201-05](dr-20261201-05) | Book box handball and take every penalty from the mark | accepted | rules-fidelity |
 | [DR-20261201-04](dr-20261201-04) | Domestic cup hosting: draw home and real neutral venues | accepted | rules-fidelity |
 | [DR-20261201-03](dr-20261201-03) | The offside law: position, involvement, resets and restart exemptions | accepted | rules-fidelity |

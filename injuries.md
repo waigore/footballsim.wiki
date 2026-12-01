@@ -73,7 +73,7 @@ his return date, while a ban belongs to the competition that booked it
 ## Interactions
 
 - Injuries never carry a card: `red` stays false, so no card marker is drawn.
-- A side without a keeper is repaired first, as for a sent-off keeper.
+- A side without a keeper is repaired first: a bench keeper comes on (one change, no window), or, with no bench keeper or change left, the highest-`def` remaining on-field outfielder takes the gloves at the next dead ball for no cost. The goal is never left open ([DR-20261201-06](dr-20261201-06)).
 - Replay snapshots store the `injured` flag and the injury timer, so a rewind resumes the same injury state.
 - A club with fewer than eleven fit bodies fields who it has: the remaining
   slots take the best ruled-out players, so a side always kicks off with eleven.

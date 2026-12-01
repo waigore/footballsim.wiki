@@ -414,8 +414,13 @@ exception. A player the season has ruled out (injured or suspended) is skipped
 unless fewer than eleven eligible players are fit; then the remaining slots take
 the best ruled-out bodies so the side still kicks off, possibly short. The
 chosen eleven is written into the save's own player rows, so the Poisson path
-and the match engine field the same side all season. The four facts are named
-and proved in [Lineup constraints](lineup-constraints).
+and the match engine field the same side all season. The XI also names its
+keeper: the best eligible, available keeper when one is fit; otherwise the
+highest-`def` fit outfielder chosen into that XI, then higher `phy`, then higher
+`overall`, then lower shirt number. That body wears the gloves in the watched
+match, and the same order refills an emptied keeper slot mid-match
+([DR-20261201-06](dr-20261201-06)). The four facts are named and proved in
+[Lineup constraints](lineup-constraints).
 
 ## Outcomes
 

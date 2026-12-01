@@ -16,6 +16,9 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 | Who off | The manager's pick — usually the most tired run-out outfielder; defenders are likelier when chasing; booked players carry a small nudge. Never a player already brought on |
 | Who on | Bench entry matching the role family when possible; otherwise the best available outfield body |
 | Emergency keeper | If no on-field keeper remains and a bench keeper exists, he comes on. This change is exempt from the **window** count (it still spends one of the five), so a side is never left without a keeper |
+| Stand-in keeper | With no bench keeper or no change left, the keeper slot is refilled at the next dead ball by the highest-`def` remaining on-field outfielder (ties `phy`, `overall`, shirt number). The promotion spends neither a change nor a window, and the side plays on with ten |
+
+The keeper slot is never empty. The XI names its keeper before kick-off (see [Season — Lineups](season)) and the engine reads the gloves from that slot, not from the card's position, so a stand-in keeper keeps every keeper behaviour: he stands in goal, takes goal kicks and the punt, may handle in his own area, is never a challenge target, is skipped by the fatigue-injury roll, is last in the shootout order and is credited with his saves. His saves use his own card's glove bars. Whenever the slot empties, the bench keeper or the stand-in above fills it ([DR-20261201-06](dr-20261201-06)).
 
 A substitute inherits the replaced player's role, formation slot and position; stamina resets to 1.0. The engine emits a `substitution` event with the manager's name and the window number. At a break the card also names the break (`at the interval`, `at the extra-time break`), as a normal interval change does.
 

@@ -32,7 +32,9 @@ Weights are integer percentages, summed then rounded half-up.
 
 Keeper: `DIV HAN KIC POS` are the glove sub-stats, `REF` is reflexes, and keeper
 `SPD` is the pace formula above. Every outfield bar also appears on a keeper's
-card — a keeper can still be quick or strong.
+card — a keeper can still be quick or strong — and every card carries its glove
+bars, so a stand-in keeper's saves are priced from his own card
+([DR-20261201-06](dr-20261201-06)).
 
 ## Overall
 

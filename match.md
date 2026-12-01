@@ -52,6 +52,7 @@ auto resolver carries no stream of play, so it holds no offside detail.
 |-------|----------|
 | `restart` | Dead ball; AI shapes; restart wait/execute → `play` |
 | `play` | Manager poll → AI → move → ball physics → interactions → rules → possession → trails → emergency keeper |
+| dead ball | At `restart`, `goal`, a break or a shootout the engine fills an empty keeper slot: a bench keeper (one change, no window) or a stand-in by the published order (free) |
 | `goal` | Celebrate ~3.4s, then kick-off for conceding side |
 | `half_time` | `tick()` returns until `begin_second_half()` |
 | `et_break` | After 90 or after the first extra-time period; `tick()` returns until `resume_after_break()`. Both breaks are free dugout moments: the manager may change without spending a stoppage |

@@ -36,8 +36,8 @@ Tiers name the proof that owns the predicate:
 |----|---------|-------|
 | C-LINEUP-01 | The XI never holds a player ineligible for that competition (registration, list or cup-tied), with no exception. | A, B, C |
 | C-LINEUP-02 | The XI holds no unavailable player unless fewer than eleven eligible players are fit; then it fills from injured and suspended only and may kick off short. | A, B, C |
-| C-LINEUP-03 | Exactly one keeper when a keeper is eligible and available; with none, an outfield player takes the slot. | A, B, C |
-| C-LINEUP-04 | The XI saved against the competition is the XI both outcome paths field. | A, B |
+| C-LINEUP-03 | Exactly one keeper when a keeper is eligible and available; with none, the keeper slot holds the highest-`def` fit outfielder in the named XI (ties `phy`, `overall`, shirt number) and the saved XI names him. | A, B, C |
+| C-LINEUP-04 | The XI saved against the competition is the XI both outcome paths field, keeper slot included; the stand-in saved is the body the watched engine puts in goal. | A, B, C |
 
 ## The defect this domain fixes
 
@@ -63,10 +63,11 @@ capped at 64, and a release build never aborts a match.
 ## Tier B: the seeded corpus
 
 `tests/test_lineup_fuzz.gd` draws eligibility and availability masks from a
-fixed seed. It proves the pick never fields an ineligible or unavailable player,
-holds exactly one keeper when one is fit, and — for `C-LINEUP-04` — applies the
-XI and compares the saved rows with the XI `StrongestXI.pick` returns and the XI
-the pre-match briefing shows. A drift control benches a saved starter and
+fixed seed, including masks that rule out every keeper. It proves the pick never
+fields an ineligible or unavailable player, holds exactly one keeper when one is
+fit, names the highest-`def` fit outfielder in the keeper slot when none is, and
+— for `C-LINEUP-04` — applies the XI and compares the saved rows with the XI
+`StrongestXI.pick` returns and the XI the pre-match briefing shows. A drift control benches a saved starter and
 requires the parity check to fail, so the comparison cannot pass by accident.
 
 ## Review revision (2026-11-29)
@@ -92,10 +93,12 @@ control.
 ## Tier C: the Alloy model
 
 `tools/formal/lineup/model.als` declares every tier-C ID and checks it at a
-finite scope: a `Player` with eligibility, availability and keeper bits, and a
-`Lineup` with its saved and fielded sets. Each file under `broken/` removes one
-fact and must produce a counterexample (`ineligible_fielded`,
-`unavailable_fielded`, `two_keepers`); the model must also be satisfiable. It
+finite scope: a `Player` with eligibility, availability and keeper bits plus the
+`def`, `phy`, `ovr` and `number` the nomination order reads, and a `Lineup` with
+its saved and fielded sets and its `glove` slot. Each file under `broken/`
+removes one fact and must produce a counterexample (`ineligible_fielded`,
+`unavailable_fielded`, `two_keepers`, `keeperless`); the model must also be
+satisfiable. It
 runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during gameplay.
 
 ## Where the rules live
