@@ -37,7 +37,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #780 Match-engine goal-clip director (guaranteed report goal) | ready for review (merged #794, #807) | [evidence/issue-780](evidence/issue-780) |
 | #781 Goal-clip codec and replay store and apply the referee | ready for review (merged #791, revised #794) | [evidence/issue-781](evidence/issue-781) |
 | #782 Wire LeagueClips to the engine director; remove vignette | ready for review (merged #794, #807; Android cost measurement split to #818) | [evidence/issue-782](evidence/issue-782) |
-| #818 Measure first-open goal-clip cost on one Android device | todo (follow-up to #782) | [evidence/issue-782](evidence/issue-782) |
+| #818 Measure first-open goal-clip cost on one Android device | in progress (current-main APK published; device timing pending) | [evidence/issue-818](evidence/issue-818) |
 | #783 Wiki: engine-directed goal clips supersede the vignette DR | ready for review (wiki with #794) | [evidence/issue-783](evidence/issue-783) |
 | #784 Formal verification for engine goal-clip data invariants | ready for review (merged #794) | [evidence/issue-784](evidence/issue-784) |
 | #817 UI architecture: finish Controls migration for remaining league chrome | ready for review | [evidence/issue-817](evidence/issue-817) |

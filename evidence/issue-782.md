@@ -51,6 +51,12 @@ environment used to close this workstream has no `adb`, emulator image or
 attached device. If that capture exceeds ~120 ms, #818 says to tighten
 `LeagueWatch._step_build`'s 60-tick chunk and re-measure.
 
+A debug APK built from current `main` (directed clip path, no vignette scripts)
+is published and ready for that capture — tag
+`android-debug/2026-12-01/874285da3014`, asset
+`footballsim-874285da3014-debug.apk`. The steps and the APK check are on
+[evidence/issue-818](issue-818). No number has been recorded yet.
+
 ## Suites
 
 ```text
