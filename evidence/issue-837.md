@@ -1,7 +1,7 @@
 # Evidence — issue #837
 
 - Issue: https://github.com/waigore/footballsim/issues/837
-- PRs: https://github.com/waigore/footballsim/pull/882 (open)
+- PRs: https://github.com/waigore/footballsim/pull/882 (merged)
 - Platform(s) exercised: shared sim engine (headless); desktop and mobile run the same core, so the rule is platform-neutral.
 
 ## Expected
