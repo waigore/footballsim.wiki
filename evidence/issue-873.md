@@ -1,12 +1,17 @@
 # Evidence — issue #873
 
 - Issue: https://github.com/waigore/footballsim/issues/873
-- Sub-issues: [#874](https://github.com/waigore/footballsim/issues/874) (busy button flip and input lock), [#875](https://github.com/waigore/footballsim/issues/875) (defer or chunk create and continue)
-- PRs: pending this run
+- Sub-issues: [#874](https://github.com/waigore/footballsim/issues/874) (busy
+  button flip and input lock — landed in
+  [#889](https://github.com/waigore/footballsim/pull/889)),
+  [#875](https://github.com/waigore/footballsim/issues/875) (defer or chunk create
+  and continue — this PR)
+- PRs: [#889](https://github.com/waigore/footballsim/pull/889) (merged; the busy
+  gate) and the chunking PR (pending this run)
 - Platform(s) exercised: macOS arm64 desktop (1600x900) for the metered
-  screenshots; headless (tier 1) for the parity, resume and lifecycle suites.
-  The scheduler is engine-side (a `Control._process` pump), so it is the same
-  code path on Android and iOS; touch input is gated by the same busy lock.
+  screenshots; headless (tier 1) for the parity, resume and lifecycle suites. The
+  scheduler is engine-side (a `Control._process` pump), so it is the same code
+  path on Android and iOS; touch input is gated by the same busy lock.
 
 ## Expected
 
@@ -16,9 +21,20 @@ when it ends (including errors); the heavy create/Continue work is deferred or
 chunked so the busy feedback stays live on a long wait (all leagues enabled).
 
 The measured cost on this checkout (11 competitions, seed 1200): create 9.6 s,
-Continue a 108-fixture day 17.3 s. A loading label alone does nothing if the
-main thread blocks for nine seconds, so the work is time-sliced, not a blocking
-call.
+Continue a 108-fixture day 17.3 s. A loading label alone does nothing if the main
+thread blocks for nine seconds, so the work is time-sliced, not a blocking call.
+
+## Split of work
+
+#874 landed first as #889: one `LeagueBusy` gate, the door-label flip
+(`◌ CREATING` / `◌ CONTINUING`), the input lock and the frame-deferred paint. That
+PR still ran the whole create or day in one `_process` frame, so the label was
+painted but the window still froze for the full 9.6 s / 17.3 s.
+
+#875 (this PR) makes that frame yield: `LeagueBusyJob` slices the work on a 12 ms
+budget and `LeagueBusy.tick` pumps one step per frame, so the flip stays live
+with a growing count and the window keeps drawing. The gate itself is unchanged;
+only the callables the doors hand it now return a job.
 
 ## Proof
 
@@ -39,20 +55,23 @@ The idle hub right before the press, for contrast — `CONTINUE` reads normally:
 ### Logs
 
 Stepped-vs-synchronous parity, resume and save hygiene
-(`tests/test_league_chunked_work.gd`):
+(`tests/test_league_chunked_work.gd`): a stepped create and a stepped advance
+match their synchronous twins fixture-for-fixture, an interrupted Continue
+reopens and finishes the same day, and a `building` save is neither listed nor
+offered.
 
 ```text
 $ gd-tools test tests/test_league_chunked_work.gd
 [OK] All 5 test(s) passed.
 ```
 
-Busy lifecycle on the screen (`tests/test_league_doors.gd`): the pressed door
-flips, a second press and another door do nothing, the label and input come back
-on success and on failure, `BACK` is swallowed while busy:
+The gate driving a chunked day (`tests/test_league_busy.gd`): the first tick
+still leaves it busy, the count grows, the roundup opens, and the failure path
+restores the doors:
 
 ```text
-$ gd-tools test tests/test_league_doors.gd
-[OK] All 25 test(s) passed.
+$ gd-tools test tests/test_league_busy.gd
+[OK] All 8 test(s) passed.
 ```
 
 Both e2e smoke legs still pass, and the all-league Continue wall stays far inside
@@ -65,11 +84,11 @@ $ godot --headless --path . --script res://tools/smoke/all_leagues.gd
 SMOKE2 OK leagues=11 start=2026-08-08 end=2026-09-01 days=24 steps=4 played=361 wall=6.7s
 ```
 
-Patch coverage over the 62 impacted suites:
+Patch coverage over the impacted suites:
 
 ```text
 $ gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
-Patch coverage gate: PASS (83% vs 80% required)
+Patch coverage gate: PASS (84% vs 80% required)
 ```
 
 ## Notes
@@ -81,13 +100,13 @@ Patch coverage gate: PASS (83% vs 80% required)
 - `LeagueSeasonBoot.begin_create` and `LeagueSeason.begin_advance` return a job;
   `LeagueSeason.create` and `advance()` run the same job to the end, so the 129
   test and `tools/*` call sites keep working untouched. Only the two UI doors and
-  the screen change.
+  the gate change.
 - Create writes the save meta status as `building`; the load list skips and
   removes any `building` save it finds, so a failed or interrupted create never
   offers a half-built season. Each fixture still commits in its own transaction,
   so an interrupted Continue reopens and finishes the same day.
-- `LeagueWork` pumps one step per frame at a 12 ms budget from the screen's
-  `_process`, repainting at most every 250 ms and only when the count changes.
-- The wiki follow-up from both sub-issues is in
-  [UX — League season](ux/league-season): the busy doors, the chunked work and
-  the restore guarantee.
+- `LeagueBusy.tick` pumps one step per frame at a 12 ms budget, repainting at
+  most every 250 ms and only when the count changes. `LeagueBusy.run_to_end` lets
+  a suite finish the work in one call instead of waiting for frames.
+- The wiki follow-up from #875 is in [UX — League season](ux/league-season): the
+  chunked work and the restore guarantee.

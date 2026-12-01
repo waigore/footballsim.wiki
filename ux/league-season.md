@@ -96,18 +96,15 @@ press away in the left panel.
   phone's drawer door in between, and a title or caption that would reach the
   right-hand door is shortened with an ellipsis instead of being painted under
   it ([issue #180](https://github.com/waigore/footballsim/issues/180)).
-- `CREATE SEASON`, `CONTINUE` and a `BACK` press are the season's only busy
-  doors. The pressed door flips to `◌ LOADING n` with a live step count (competitions
-  while a season is built, fixtures while a day is played) and every other door,
-  column and key is ignored until it finishes; the label and input always come
-  back, whether the work succeeded or failed
-  ([#873](https://github.com/waigore/footballsim/issues/873)). The work itself is
-  time-sliced, not a blocking call: create and a day's Continue step across
-  frames on a 12 ms budget (`LeagueBusyJob`, `LeagueWork`), so the window keeps
-  drawing while all eleven competitions are built or a 108-fixture day is played.
-  A save whose create was interrupted stays `building` and is dropped from the
-  load list, and a Continue interrupted mid-day reopens and finishes the same
-  day, because each fixture commits in its own transaction.
+- `CREATE SEASON` and a day's `CONTINUE` are also time-sliced, not blocking
+  calls: the work steps across frames on a 12 ms budget (`LeagueBusyJob`, pumped
+  by `LeagueBusy`), so the window keeps drawing and the door's count keeps
+  moving while all eleven competitions are built or a 108-fixture day is played
+  ([issue #875](https://github.com/waigore/footballsim/issues/875)). A save whose
+  create was interrupted stays `building` and is dropped from the load list, and
+  a Continue interrupted mid-day reopens and finishes the same day, because each
+  fixture commits in its own transaction. `BACK` does no heavy work: it takes the
+  same lock but navigates in the frame it is pressed, so it never shows a count.
 
 ### The hub's own line
 
