@@ -41,7 +41,9 @@ Domains: [Availability constraints](availability-constraints),
 [Match report constraints](match-report-constraints),
 [Interest constraints](interest-constraints),
 [Match phase constraints](match-phase-constraints),
-[Handball constraints](handball-constraints), and
+[Handball constraints](handball-constraints),
+[Added time constraints](added-time-constraints),
+[Match clock constraints](match-clock-constraints), and
 [Knockout constraints](knockout-constraints).
 
 The match-report domain joined the map after the six season domains. It owns the

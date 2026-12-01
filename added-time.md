@@ -56,6 +56,7 @@ The stoppage tally **resets when extra time begins** and again when the second e
 ## Interactions
 
 - A restart taker never holds play up past the half's limit (`_restart_patience` clamps to `2700 + added[0]` / `5400 + added[1]`).
+- A penalty awarded in a period is taken before the whistle: the limit is a floor, not a wall. The clock may read past it and the posted board is unchanged by the wait ([Restarts](restarts), [Match clock constraints](match-clock-constraints), [DR-20261201-08](dr-20261201-08)).
 - The broadcast clock reads `45:00 +mm:ss` and `90:00 +mm:ss` once the limit is passed; the half only ends when added time is played out. Extra time reads `91:00–105:00` and `106:00–120:00` the same way.
 - The scoreboard label switches to **HALF TIME** / **FULL TIME** in the same tick the half ends.
 
@@ -64,4 +65,5 @@ The stoppage tally **resets when extra time begins** and again when the second e
 The catalog and the board formulas are
 [Added time constraints](added-time-constraints) (`C-ADDED-01..06`). The
 extra-time bench grant is [Substitutions constraints](substitutions-constraints)
-(`C-SUB-05`).
+(`C-SUB-05`). The period extension for a pending penalty is
+[Match clock constraints](match-clock-constraints) (`C-CLOCK-01..04`).

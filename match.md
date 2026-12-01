@@ -38,6 +38,13 @@ Caller advances with `tick()` every step. On `half_time`, caller must invoke `be
 | Shootout | clock frozen at 7200; one kick every 3 s until decided |
 | Display | `45:00 +mm:ss` / `90:00 +mm:ss` once into added time; `91:00–105:00` and `106:00–120:00` in extra time; `PENALTIES` during a shootout |
 
+**The limit is a floor, not a wall.** A period cannot end while a penalty awarded
+in it is pending or live. The whistle waits for the kick, the clock may read past
+the limit, and the posted added-time board is unchanged by the wait. After the
+kick the period ends on the strict end-of-period completion rule ([Restarts](restarts),
+[DR-20261201-08](dr-20261201-08)); only penalties extend a period. Proved by
+[Match clock constraints](match-clock-constraints) (`C-CLOCK-01..04`).
+
 **Stoppage:** every period earns its own added time, and the post-2022 stoppage catalog and tally resets live on [Added time](added-time) ([DR-20261201-07](dr-20261201-07)); Match only cites them. The ninety's stoppage tally does not carry into extra time.
 
 `stoppage_events` counts only the catalog credits — goals, injuries, cards and substitutions — and routine restarts never move it. The catalog and one-credit rule are on [Added time](added-time).

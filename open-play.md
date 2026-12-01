@@ -44,6 +44,15 @@ On miss, small foul probability (lower in the box). Foul in defending box → pe
 
 Sent-off players are removed from play. No separate referee agent — outcomes are probabilistic on the challenge. A handball outside the box is a restart only and never books.
 
+## Rebound after a saved penalty
+
+A penalty saved in open play keeps live play: the ball stays in play and any
+player may follow up. A penalty taken at the end of a period does **not** — the
+kick is complete at the first of the ball stopping, the ball going out, or any
+player other than the defending goalkeeper touching it, with no rebound goal
+([Restarts](restarts), [Match clock constraints](match-clock-constraints),
+[DR-20261201-08](dr-20261201-08)).
+
 The background path (AUTO fixtures) follows the same laws. A second booking is a
 red, the player is removed for the rest of the match, and the report never lists
 one player booked twice without that send-off ([Match report

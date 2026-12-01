@@ -18,6 +18,35 @@ Every penalty — a foul or a handball in the box — is placed on the penalty m
 contact ([Handball](handball), [DR-20261201-05](dr-20261201-05)). The referee
 closes on the mark for the whistle.
 
+**Taker.** The outfield player with the highest `SHO × 1.4 + OVR` — the same
+score the shootout's first taker uses (`MatchEngine.penalty_taker_score`). The
+tactics board does not choose a penalty taker; the unused penalty routine key is
+retired.
+
+## A penalty at the end of a period
+
+The period limit is a floor, not a wall ([Match](match),
+[DR-20261201-08](dr-20261201-08)). A penalty awarded in a period is taken before
+the whistle, even if its 3.6 s set-up runs past the limit; the clock reads
+`45:00 +…` / `90:00 +…` and the added-time board is unchanged. At the end of the
+second extra period the kick is taken before kicks from the mark.
+
+**End-of-period completion.** After the kick is taken it is complete at the
+first of: the ball stops moving, the ball goes out of play, or any player other
+than the defending goalkeeper plays it (the taker included). There is **no
+rebound follow-up** — a parry an attacker then touches ends the period with no
+goal from that touch. A goal scored directly from the kick (via post, bar or
+keeper included) counts, then the whistle, with **no kick-off**. Mid-game
+penalties keep their live rebound play ([Open play](open-play)).
+
+**Double touch.** The taker may not play the ball twice before another player
+has touched it; the touch is an indirect free kick to the defence and no goal
+comes from it. At the end of a period this also ends the kick.
+
+**No retakes.** Encroachment and keeper-movement retakes are not modelled — an
+explicit simplification. Only penalties extend a period; every other pending
+restart still ends it. Proved by [Match clock constraints](match-clock-constraints).
+
 An offside free kick is **indirect**: the taker never shoots from it, only
 passes or crosses ([DR-20261201-03](dr-20261201-03), [Open play](open-play)). A
 direct goal kick, throw-in or corner that a teammate receives cannot be offside.

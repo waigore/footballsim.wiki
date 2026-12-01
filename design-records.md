@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261201-08](dr-20261201-08) | A pending penalty extends its period, then ends it on the Law 14 rule | accepted | rules-fidelity |
 | [DR-20261201-07](dr-20261201-07) | Post-2022 added-time stoppage catalog | accepted | rules-fidelity |
 | [DR-20261201-06](dr-20261201-06) | Always one body in the keeper slot, named by a published order | accepted | rules-fidelity |
 | [DR-20261201-05](dr-20261201-05) | Book box handball and take every penalty from the mark | accepted | rules-fidelity |
