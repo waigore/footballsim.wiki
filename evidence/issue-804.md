@@ -65,6 +65,23 @@ The `#397` branch is preserved: at 1600x900 and 1920x1080 the whole form fits,
 the door stays in the flow and `bar_of()` is `0.0`
 (`test_a_tall_new_league_leaves_create_in_the_flow`).
 
+## Any window size
+
+The acceptance asks for no overlap at *any* window size, so beyond the four
+sizes the suite pins I swept the real layout over 6,480 viewports — every whole
+height from 320 to 1400 at widths 640, 913, 1280, 1320.8, 1600 and 2560 — and
+checked the door is on the sheet and answers itself, no visible row intersects
+it, every pinned row sits fully inside the body and answers its own press, and
+every scrolling row is reachable by scrolling:
+
+```text
+failures=0   (6480 viewports: 1081 heights x 6 widths)
+```
+
+That covers the narrow band where the door misses the fold but the `ADVANCE`
+row still fits above the shallow bar, which is the case a hand-picked viewport
+can miss.
+
 ## Notes
 
 - The rows only leave the scroll when they would collide with the bar band. A

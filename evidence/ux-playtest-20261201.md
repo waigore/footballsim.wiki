@@ -115,6 +115,10 @@ than duplicating.
   ![wizard at 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-wizard-16.png)
   ![wizard at 3024x1964](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-wizard-30.png)
   ![after clicking where REAL FIXTURES is drawn: a season exists](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261201-f1-click_real_fixtures_created_season-16.png)
+- Fixed in [#831](https://github.com/waigore/footballsim/pull/831): the bar
+  holds the `FIXTURES` and `ADVANCE` rows with the door, so the door sits below
+  the chips and every control answers its own press. Proof on
+  [evidence/issue-804](issue-804).
 
 ### F2 — `SYSTEM → MAIN MENU` with a live season offers no way back to it; the menu has no `RESUME` door for a season
 
@@ -172,7 +176,7 @@ does not read the record would file it.
 
 | Finding | Issue | Labels |
 |---------|-------|--------|
-| F1 | [#804](https://github.com/waigore/footballsim/issues/804) | `todo` `bug` |
+| F1 | [#804](https://github.com/waigore/footballsim/issues/804) | `resolved` (fixed in #831) |
 | F2 | [#805](https://github.com/waigore/footballsim/issues/805) | `todo` `enhancement` |
 | F3 | not filed (by design, DR-20261125-18) | — |
 | F4 | commented on [#803](https://github.com/waigore/footballsim/issues/803) | — |

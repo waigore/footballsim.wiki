@@ -243,12 +243,17 @@ calendar and the clock choices.
 - A phone scrolls the sheet: the country groups and every toggle stay reachable,
   and the buttons keep their sized targets.
 - A sheet too short to show the whole form **pins `CREATE SEASON` in a bar at
-  its foot** and scrolls the leagues, fixtures and advance rows between the
-  header and that bar, so the door that finishes the form is on screen from the
-  first frame. While rows remain below the fold the list paints a `MORE BELOW`
-  fade and rule; it goes once the last row is reached. A sheet that shows the
-  whole form keeps the door in the flow and draws no bar — a desktop window is
-  unchanged ([DR-20261128-08](dr-20261128-08)).
+  its foot** and scrolls the country groups between the header and that bar, so
+  the door that finishes the form is on screen from the first frame. The
+  `FIXTURES` and `ADVANCE` rows travel with the door: when the bar would reach
+  them it holds them too, and the door sits below the chips, so `REAL FIXTURES`,
+  `GENERATED`, `FIXTURE DAYS` and `EVERY DAY` are always clickable and never
+  answer the door instead. A phone whose tail is far below the fold keeps the
+  shallow bar and scrolls to those rows. While rows remain below the fold the
+  list paints a `MORE BELOW` fade and rule; it goes once the last row is
+  reached. A sheet that shows the whole form keeps the door in the flow and
+  draws no bar — a desktop window is unchanged
+  ([DR-20261128-08](dr-20261128-08), [#804](https://github.com/waigore/footballsim/issues/804)).
 
 See [DR-20261126-18](dr-20261126-18).
 
