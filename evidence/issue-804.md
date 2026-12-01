@@ -1,7 +1,7 @@
 # Evidence — issue #804
 
 - Issue: https://github.com/waigore/footballsim/issues/804
-- PRs: https://github.com/waigore/footballsim/pull/831
+- PRs: https://github.com/waigore/footballsim/pull/831 (merged)
 - Platform(s) exercised: desktop (Linux, 1600x900 real scene under Xvfb; design
   viewport 1280x720), plus the phone poses 913x411 and 640x360 in the layout suite
 
