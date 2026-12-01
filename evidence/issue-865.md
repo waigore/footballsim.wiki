@@ -1,7 +1,7 @@
 # Evidence — issue #865
 
 - Issue: https://github.com/waigore/footballsim/issues/865
-- PRs: <merged PR URL>
+- PRs: https://github.com/waigore/footballsim/pull/894 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 test harness (desktop and mobile
   share this sim code; the change is match-engine and season-book only, with no
   UI path).
