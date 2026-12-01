@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261201-04](dr-20261201-04) | Domestic cup hosting: draw home and real neutral venues | accepted | rules-fidelity |
 | [DR-20261201-03](dr-20261201-03) | The offside law: position, involvement, resets and restart exemptions | accepted | rules-fidelity |
 | [DR-20261201-02](dr-20261201-02) | FFP sanctions: six points, settle booking, and god's clear | accepted | transfer-market |
 | [DR-20261201-01](dr-20261201-01) | A loaded season leads the menu with Resume Season | accepted | presentation |
