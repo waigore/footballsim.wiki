@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/817
 - Parent: [#512](https://github.com/waigore/footballsim/issues/512); predecessor [#514](https://github.com/waigore/footballsim/issues/514)
-- PRs: https://github.com/waigore/footballsim/pull/823 (open)
+- PRs: https://github.com/waigore/footballsim/pull/823 (merged)
 - Platform(s): desktop (Linux, 1600x900); phone pose in the board suites (913x411).
 
 ## Expected

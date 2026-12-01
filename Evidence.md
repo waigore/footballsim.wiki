@@ -32,7 +32,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #818 Measure first-open goal-clip cost on one Android device | todo (follow-up to #782) | [evidence/issue-782](evidence/issue-782) |
 | #783 Wiki: engine-directed goal clips supersede the vignette DR | ready for review (wiki with #794) | [evidence/issue-783](evidence/issue-783) |
 | #784 Formal verification for engine goal-clip data invariants | ready for review (merged #794) | [evidence/issue-784](evidence/issue-784) |
-| #817 UI architecture: finish Controls migration for remaining league chrome | in progress (PR #823; slice landed, shared body + header remain) | [evidence/issue-817](evidence/issue-817) |
+| #817 UI architecture: finish Controls migration for remaining league chrome | in progress (merged #823; shared scroll body + header chrome remain) | [evidence/issue-817](evidence/issue-817) |
 | #730 Clear loan end day, god recall, and buy-out before return | ready for review (merged #785) | [evidence/issue-730](evidence/issue-730) |
 | #755 Define loan buy triggers and let market AI exercise options by need | ready for review (merged #789) | [evidence/issue-755](evidence/issue-755) |
 | #721 Re-scope or lapse stranded bans after transfer, loan, or relegation | ready for review (merged #777) | [evidence/issue-721](evidence/issue-721) |
