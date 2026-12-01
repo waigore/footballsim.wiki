@@ -1,3 +1,8 @@
+## DR-20261201-10 — AUTO goal clips are a re-enactment played by the AI
+- **Change:** the auto clip director is deleted; the live AI plays the passage under a goal intent with only the report's assister→striker pass and the striker's strike locked, and commits the goal through the engine's own planned-goal path, so the whole cast moves and the clip still lands on the report's scorer, assist, minute and penalty.
+- **Impact:** Wiki: Season, Match report constraints, Design Records, Design Changelog, Evidence; code: `goal_clip_build.gd` (new), `goal_intent.gd` (new), delete `goal_clip_{director,drive,cast}.gd`, `goal_highlight.gd`, `match_ai_choices.gd`, `match_engine_{core,clock,play}.gd`, `league_clips.gd`, `league_watch.gd`, match-report clip registry and oracle, `tests/test_goal_highlights.gd`; issue #885.
+- **Record:** [DR-20261201-10](dr-20261201-10)
+
 ## DR-20261201-09 — Injuries heal by calendar day and carry across the season boundary
 - **Change:** every calendar advance heals each open injury by elapsed days × its recovery rate and deletes the row at zero on that step; the return date always follows the live days left, and open injuries carry across the season boundary and keep healing there instead of being wiped.
 - **Impact:** Wiki: Injuries, Season, Multi-season, Availability constraints, Design Records, Design Changelog; code: `season_availability.gd`, `league_clock.gd`, `season_archive.gd`, `season_rollover.gd`, `availability_constraints.gd`, `availability_constraint_scopes.gd`, availability registry, plants and Alloy model, availability tests; issue #878.

@@ -480,25 +480,30 @@ proved by `C-MATCH-14` on [Match report constraints](Match-report-constraints).
 Every goal on a report carries a short commentary line and a pitch clip, on both
 paths. The clip is a pack cut from engine ticks: ball and body positions, the
 clock, the score, the official and whether the goal has landed, ten seconds of
-match time at twelve poses a second. See [DR-20261130-10](dr-20261130-10).
+match time at twelve poses a second. See [DR-20261201-10](dr-20261201-10).
 
 | Path | How the clip is made |
 |------|----------------------|
-| Auto | Directed: a short MatchEngine chance, run on first open, that must finish as the report goal |
+| Auto | Re-enacted: the live AI plays the passage with a goal intent, run on first open, and the goal is committed at the strike |
 | Watch | Cut from the live picture: the viewer's snapshot ring around the goal that was actually scored |
 
-- An auto clip is a real engine run, not a posed sketch. The engine fields the
-  report's XI, so attributes and formation ride along; steering, ball physics
-  and the referee move by the same code as a live match. The director suspends
-  the clock end, substitutions and the AI's own ball decisions, then forces the
-  pass and the finish so the run ends where the report says it did.
-- A tagged penalty's auto clip is a penalty restart inside that run, taken by the
-  report's scorer and forced to convert. It still reads the report's minute and
-  score ([DR-20261125-16](dr-20261125-16)).
-- The finish is guaranteed: the forced strike sets a planned goal, which the
+- An auto clip is the AI playing the passage, not a posed sketch — the same shape,
+  press and decisions a goals-only fast-forward shows, so the whole cast moves.
+  The clip director is gone ([DR-20261201-10](dr-20261201-10)); the engine fields
+  the report's XI and only `MatchAI.update` runs (the clock end, substitutions
+  and injuries stay suspended).
+- Two facts the report owns are locked: only the tagged assister may pass to the
+  tagged striker, and only the tagged striker may strike. Everything else is the
+  AI's. The committed strike is a `planned_goal`, which the engine never saves,
+  never turns onto the woodwork and never intercepts before the line, so scorer,
+  assist, minute and scoreline always match the report rows.
+- A tagged penalty's auto clip is a forced conversion taken by the report's
+  scorer. It still reads the report's minute and score
+  ([DR-20261125-16](dr-20261125-16)).
+- The finish is guaranteed: the committed strike sets a planned goal, which the
   engine never saves, never turns onto the woodwork and never intercepts before
   the line. Scorer, assist, minute and scoreline on the clip always match the
-  report rows.
+  report rows (proved by the clip predicates C-MATCH-25 and C-MATCH-26).
 - The background is still not the match that happened. The scoreline and the
   minute are imposed on the chance, and fatigue, tactics, substitution windows
   and table state are not simulated.
@@ -510,9 +515,8 @@ match time at twelve poses a second. See [DR-20261130-10](dr-20261130-10).
   the first open shows a loading wait while the short sim finishes.
 - Every frame of a pack carries the official's pitch position and facing, and
   playback places him from that frame. A watched clip shows the engine's own
-  official; a directed clip shows the official the run produced. A pack written
-  before this field existed keeps the old ball-relative offset and is not
-  redrawn.
+  official; a re-enactment shows the official the run produced. A watched pack
+  keeps its stored version and is never redrawn as an auto clip.
 - ▶ on the report plays the clip through the normal broadcast viewer, with the
   same pause, speed and skip controls.
 

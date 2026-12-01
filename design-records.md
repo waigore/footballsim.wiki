@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261201-10](dr-20261201-10) | AUTO goal clips are a re-enactment played by the AI | accepted | god-mode-season |
 | [DR-20261201-09](dr-20261201-09) | Injuries heal by calendar day and carry across the season boundary | accepted | rules-fidelity |
 | [DR-20261201-08](dr-20261201-08) | A pending penalty extends its period, then ends it on the Law 14 rule | accepted | rules-fidelity |
 | [DR-20261201-07](dr-20261201-07) | Post-2022 added-time stoppage catalog | accepted | rules-fidelity |
@@ -13,7 +14,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 | [DR-20261201-03](dr-20261201-03) | The offside law: position, involvement, resets and restart exemptions | accepted | rules-fidelity |
 | [DR-20261201-02](dr-20261201-02) | FFP sanctions: six points, settle booking, and god's clear | accepted | transfer-market |
 | [DR-20261201-01](dr-20261201-01) | A loaded season leads the menu with Resume Season | accepted | presentation |
-| [DR-20261130-10](dr-20261130-10) | Auto report clips are a directed engine run | accepted (supersedes DR-20261125-15; partly DR-20261125-16) | god-mode-season |
+| [DR-20261130-10](dr-20261130-10) | Auto report clips are a directed engine run | superseded by DR-20261201-10 | god-mode-season |
 | [DR-20261130-09](dr-20261130-09) | International clearance is a FIFA-shaped wait, and god can end it | accepted | transfer-market |
 | [DR-20261130-08](dr-20261130-08) | Loan buy triggers are spelled out, and an option is a real choice | accepted | transfer-market |
 | [DR-20261130-07](dr-20261130-07) | A UEFA List A reopens after the league phase, three names deep | accepted | transfer-market |

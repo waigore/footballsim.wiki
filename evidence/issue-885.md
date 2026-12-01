@@ -1,0 +1,64 @@
+# Evidence — issue #885
+
+- Issue: https://github.com/waigore/footballsim/issues/885
+- PRs: pending (auto-merge armed)
+- Platform(s) exercised: headless native (macOS arm64) suite + smoke; desktop and mobile share the same code path
+
+## Expected
+
+Playing an AUTO goal clip shows the full cast moving under the AI, not only the
+scorer (open play and penalty), every drawn pack reaches its goal with the
+report's scorer, assist, minute, score after and penalty flag, the same seed
+redraws the same clip, no `GoalClipDirector` / `GoalClipDrive` / `PASS_AT` /
+`STRIKE_AT` remains, live play and WATCH capture are unchanged, the codec is
+`VERSION 3` / `MIN_VERSION 2`, `LeagueClips.cached()` decodes the row it
+reports, and the build cost stays inside #818's mobile budget.
+
+## Proof
+
+### Screenshots
+
+Both diagrams are built from the same pack the viewer plays: every body's trail
+from the kick to the goal frame, both teams, and the ball (yellow) at the goal
+frame. The whole cast moves; the shape converges on the goal.
+
+![seed 1](images/issue-885-seed1.png)
+
+![seed 2](images/issue-885-seed2.png)
+
+The renderer used (`evidence/images/issue-885-render.py`) reads the frame JSON
+the harness dumped (`frames`, `goal`, `intent`); it is reproducible.
+
+### Oracle result (`MatchReportClips.pack_checks`)
+
+```text
+seed=1  intent states=["build","advance","deliver","finish"]  breaches=[]
+seed=2  intent states=["advance","deliver","finish"]            breaches=[]
+seed=3  intent states=["advance","deliver","finish"]            breaches=[]
+```
+
+A 30-seed sweep (open play, away goals, penalties) returned `BAD=0 / 30` — every
+drawn pack reached its goal on the report's actors (`C-MATCH-26`) with the whole
+cast moving (`C-MATCH-25`).
+
+### Suites
+
+```text
+tests/test_goal_highlights.gd            All 46 tests passed
+tests/test_match_report_constraints.gd   All 40 tests passed
+tests/test_constraint_registry.gd        All 10 tests passed
+tests/test_match_ai_choices.gd           All 11 tests passed
+engine/laws/finishing/kicking/offside/shapes   All 110 tests passed
+impacted sweep (parallel 4)              665 passed (test_match_mode skip)
+tools/e2e_smoke.gd                       SMOKE OK seed=1000 (watched fixture byte-identical)
+python3 tools/check_constraints_all.py --check --strict   14 registries, 164 facts, 0 pending
+```
+
+## Notes
+
+- `C-MATCH-25` (motion) and `C-MATCH-26` (inevitability) are proven at tier A in
+  `tests/test_goal_highlights.gd`, including negative cases (a frozen cast and a
+  pack without its goal both trip the oracle).
+- The one pre-existing failure `test_match_mode.test_skip_runs_the_match_on_to_the_next_whistle`
+  reproduces on a clean `main` checkout and is unrelated to this change.
+- Wiki SoT: [Season](season) goal-clips section and [DR-20261201-10](dr-20261201-10).

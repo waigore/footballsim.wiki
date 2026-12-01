@@ -24,6 +24,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #885 Full MatchAI motion in AUTO match-report goal highlights | ready for review (PR pending) | [evidence/issue-885](evidence/issue-885) |
 | #812 Pending penalty vanishes when the period ends | ready for review (merged #883) | [evidence/issue-812](evidence/issue-812) |
 | #837 Post-2022 added-time stoppage catalog | ready for review (merged #882) | [evidence/issue-837](evidence/issue-837) |
 | #825 Book box handball and take every penalty from the mark | ready for review (merged #877) | [evidence/issue-825](evidence/issue-825) |
