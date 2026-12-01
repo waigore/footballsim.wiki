@@ -299,5 +299,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #829 Constraints domain: match-phase runtime oracle | ready for review (merged #832) | [evidence/issue-829](evidence/issue-829) |
 | #828 Constraints domain: match-phase Alloy model | ready for review (merged #832) | [evidence/issue-828](evidence/issue-828) |
 | #830 Constraints domain: match-phase seeded fuzz | ready for review (merged #832, #838) | [evidence/issue-830](evidence/issue-830) |
+| #775 FFP sanctions: six points, settle booking, UI and god clear | in progress (open #841) | [evidence/issue-775](evidence/issue-775) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
