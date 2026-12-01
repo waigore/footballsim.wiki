@@ -125,7 +125,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #878 Injury recovery only heals on month ticks and is wiped at season end | in progress | [evidence/issue-878](evidence/issue-878) |
+| #878 Injury recovery only heals on month ticks and is wiped at season end | ready for review (merged #886) | [evidence/issue-878](evidence/issue-878) |
 | #438 FM-style transfer and loan market (container) | ready for review (all 17 sub-issues closed) | [evidence/issue-438](evidence/issue-438) |
 | #439 Transfer market L0: scope lift, wiki domains and Design Records | resolved (merged #479) | [evidence/issue-439](evidence/issue-439) |
 | #440 Transfer market L1: multi-season continuity and rollover | resolved (merged #491, #531) | [evidence/issue-440](evidence/issue-440) |

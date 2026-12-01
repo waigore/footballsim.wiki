@@ -1,7 +1,7 @@
 # Evidence — issue #878
 
 - Issue: https://github.com/waigore/footballsim/issues/878
-- PRs: https://github.com/waigore/footballsim/pull/886
+- PRs: merged https://github.com/waigore/footballsim/pull/886
 - Platform(s) exercised: headless Linux test runtime (desktop/mobile share the same sim path)
 
 ## Expected
