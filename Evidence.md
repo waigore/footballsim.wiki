@@ -297,5 +297,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #781 Goal-clip codec and replay store and apply the referee | ready for review (merged #791) | [evidence/issue-781](evidence/issue-781) |
 | #827 Constraints domain: match-phase registry and checker | ready for review (merged #832) | [evidence/issue-827](evidence/issue-827) |
 | #829 Constraints domain: match-phase runtime oracle | ready for review (merged #832) | [evidence/issue-829](evidence/issue-829) |
+| #828 Constraints domain: match-phase Alloy model | ready for review (merged #832) | [evidence/issue-828](evidence/issue-828) |
+| #830 Constraints domain: match-phase seeded fuzz | ready for review (merged #832, #838) | [evidence/issue-830](evidence/issue-830) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
