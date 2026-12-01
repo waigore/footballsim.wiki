@@ -19,22 +19,22 @@ write the same row.
 Pre-match briefing: the short club's briefing carries the floor notice and its
 gold door reads `FORFEIT` instead of `KICK OFF`.
 
-![Briefing, a forfeit](images/issue856_prematch_forfeit.png)
+![Briefing, a forfeit](images/issue856-prematch-floor.png)
 
 Match report: the header names the result `FORFEIT · TOO FEW PLAYERS` and the
 report reads the awarded `Fulham 3 – 0 Brentford`.
 
-![Report, a forfeit](images/issue856_report_forfeit.png)
+![Report, a forfeit](images/issue856-hub-short.png)
 
 Match screen: a side reduced below seven is ended at once — the top band and the
 break card read `ABANDONED`, and the score is the awarded `3 – 0`.
 
-![Match screen, an abandon](images/issue856_match_abandon.png)
+![Match screen, an abandon](images/issue856-abandon.png)
 
 The same abandon with the HUD hidden: the scoreboard keeps the awarded score and
 reads `ABANDONED`.
 
-![Match HUD hidden, an abandon](images/issue856_hud_hidden_abandon.png)
+![Match HUD hidden, an abandon](images/issue856-abandon-hidden.png)
 
 ### Logs
 
