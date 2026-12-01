@@ -296,5 +296,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #694 Play-off and relegation ties get a full AUTO match report | ready for review | [evidence/issue-694](evidence/issue-694) |
 | #781 Goal-clip codec and replay store and apply the referee | ready for review (merged #791) | [evidence/issue-781](evidence/issue-781) |
 | #827 Constraints domain: match-phase registry and checker | ready for review (merged #832) | [evidence/issue-827](evidence/issue-827) |
+| #829 Constraints domain: match-phase runtime oracle | ready for review (merged #832) | [evidence/issue-829](evidence/issue-829) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
