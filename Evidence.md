@@ -22,6 +22,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #802 Android: pitch player markers show through the match control bar | in progress (PR #820) | [evidence/issue-802](evidence/issue-802) |
 | #779 Engine-driven report goal clips; deprecate vignette (container; covers #780–#784) | ready for review (merged #791, #794, #807) | [evidence/issue-779](evidence/issue-779) |
 | #780 Match-engine goal-clip director (guaranteed report goal) | ready for review (merged #794, #807) | [evidence/issue-780](evidence/issue-780) |
 | #781 Goal-clip codec and replay store and apply the referee | ready for review (merged #791, revised #794) | [evidence/issue-781](evidence/issue-781) |
