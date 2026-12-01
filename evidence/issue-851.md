@@ -1,7 +1,7 @@
 # Evidence — issue #851
 
 - Issue: https://github.com/waigore/footballsim/issues/851
-- PRs: https://github.com/waigore/footballsim/pull/857 (open)
+- PRs: https://github.com/waigore/footballsim/pull/857 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 (Linux), sim only
 
 ## Expected
