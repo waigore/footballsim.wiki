@@ -105,16 +105,28 @@ approximated by that band, not by geography: the game does not store coordinates
 The approximation is named on the draw reading rather than hidden.
 
 Two-leg ties put the first leg at the club drawn first (Carabao semi-finals) or
-at the lower-ranked club (Copa semi-finals). The final is neutral: Wembley,
-La Cartuja, the Olympiastadion, or the Supercup's host venue.
+at the lower-ranked club (Copa semi-finals).
 
-A tie's host is the round's own rule, not the clubs' tiers: the FA Cup keeps
-the first club drawn at home from round 1 to the quarter-final, so a
-giant-killing lower-tier side still travels to the higher-tier club when the
-ball sends it there. Only a round marked `lower` hands the tie to the
-lower-division club, and the Carabao, Copa, DFB-Pokal and Coppa rounds keep
-that law. The rule is `C-GEOM-06` in
+A tie's host is the round's own rule, not the clubs' tiers: a round marked
+`draw` gives the first club drawn the home end, and a round marked `lower`
+hands the tie to the lower-division club. The FA Cup runs `draw` from round 1
+to the quarter-final, so a giant-killing lower-tier side still travels to the
+higher-tier club when the ball sends it there; the Carabao, Copa, DFB-Pokal and
+Coppa rounds that are `lower` keep that law. The rule is `C-GEOM-06` in
 [Season geometry constraints](season-geometry-constraints).
+
+A round marked `neutral` is played at a **named venue** with **no home
+advantage**: the FA Cup semi-finals and final and the Carabao final at Wembley
+Stadium; the Community Shield at Wembley Stadium; the Copa del Rey final at the
+Estadio de La Cartuja; the Supercopa de España at the King Abdullah Sports City;
+the DFB-Pokal final at the Olympiastadion Berlin; the DFL-Supercup at the Signal
+Iduna Park; the Coppa Italia final at the Stadio Olimpico; the Supercoppa
+Italiana at the Stadio Diego Armando Maradona. A neutral tie's venue is stored on
+the tie and its fixtures, the Poisson draw and the watched engine both drop the
+home edge (`C-KO-07`), and the pre-match, bracket and match chrome show both
+clubs as neutral sides at that ground rather than the home club's stadium. The
+venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
+[Knockout constraints](knockout-constraints).
 
 ## Settling a tie
 
