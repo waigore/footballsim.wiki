@@ -296,6 +296,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #717 Fixture picker: a Shift+digit key for every league chip | ready for review (merged #741) | [evidence/issue-717](evidence/issue-717) |
 | #694 Play-off and relegation ties get a full AUTO match report | ready for review | [evidence/issue-694](evidence/issue-694) |
 | #781 Goal-clip codec and replay store and apply the referee | ready for review (merged #791) | [evidence/issue-781](evidence/issue-781) |
+| #826 Constraint domain: match-phase (container) | ready for review (merged #832, #838, #853; offside tiers via #846) | [evidence/issue-826](evidence/issue-826) |
 | #827 Constraints domain: match-phase registry and checker | ready for review (merged #832) | [evidence/issue-827](evidence/issue-827) |
 | #829 Constraints domain: match-phase runtime oracle | ready for review (merged #832) | [evidence/issue-829](evidence/issue-829) |
 | #806 Offside law: position, involvement, resets and restart exemptions | ready for review (merged #846) | [evidence/issue-806](evidence/issue-806) |
