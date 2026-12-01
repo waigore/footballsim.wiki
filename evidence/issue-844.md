@@ -1,7 +1,7 @@
 # Evidence — issue #844
 
 - Issue: https://github.com/waigore/footballsim/issues/844
-- PRs: https://github.com/waigore/footballsim/pull/850
+- PRs: https://github.com/waigore/footballsim/pull/850 (merged)
 - Platform(s) exercised: desktop render at 1600x900 (xvfb, shipped seed db_version 22) and headless sim on Linux. Android was not exercised: this environment has no `adb`, emulator or attached device (#818 records the same gap), and the change is seed data plus one shared draw-note string in the same Control tree every platform renders.
 
 ## Expected
