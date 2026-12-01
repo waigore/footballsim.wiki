@@ -22,7 +22,7 @@ path still prices him as the outfielder he is.
 Pre-match briefing, Brentford with both keepers out — `IN GOAL · E. PINNOCK ·
 STAND-IN` under the pitch:
 
-![pre-match stand-in](images/issue-792-prematch.png)
+![pre-match stand-in](images/issue-792-prematch-cta.png)
 
 Club page — the squad row reads `GK` with `STAND-IN`:
 
