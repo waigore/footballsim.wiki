@@ -52,6 +52,12 @@ The idle hub right before the press, for contrast — `CONTINUE` reads normally:
 
 ![Idle hub](images/ux-20261202-l-hub-idle-1600.png)
 
+Busy `BACK` on the New League wizard. The `BACK` door flips to `◌ WAITING` in the
+dimmed style a clip's `◌ LOADING` uses, the rest of the wizard takes nothing, and
+the page walks off on the next frame once the navigation runs:
+
+![Busy BACK on the New League wizard](images/issue-873-back-waiting-1600.png)
+
 ### Logs
 
 Stepped-vs-synchronous parity, resume and save hygiene
@@ -108,5 +114,11 @@ Patch coverage gate: PASS (84% vs 80% required)
 - `LeagueBusy.tick` pumps one step per frame at a 12 ms budget, repainting at
   most every 250 ms and only when the count changes. `LeagueBusy.run_to_end` lets
   a suite finish the work in one call instead of waiting for frames.
+- `BACK` takes the same gate instead of running synchronously:
+  `LeagueDoors.go_back` claims it, `LeagueBusy.mark` flips the `BACK` door to
+  `◌ WAITING`, and `back()` runs on the next `_process` tick so the waiting label
+  is painted before the page changes. Every branch (wizard, load list, panel page,
+  cup draw) restores the door and input when it lands, and a second press or any
+  other door does nothing while it is busy.
 - The wiki follow-up from #875 is in [UX — League season](ux/league-season): the
   chunked work and the restore guarantee.

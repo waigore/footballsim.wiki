@@ -72,9 +72,10 @@ press away in the left panel.
   phone's drawer go quiet until the action ends; the label and input always come
   back — on success, on failure, and on an early return. The flip paints on the
   frame the door is pressed and the work runs on the next one, so the label is
-  visible before a long create or day advance starts. `BACK` takes the same lock
-  (a second press during a navigation does nothing) but navigates in the frame it
-  is pressed, so it never flashes a waiting label of its own.
+  visible before a long create or day advance starts. `BACK` takes the same lock:
+  its label flips to `◌ WAITING`, every other door, key and scroll goes quiet, and
+  it walks the page off on the next frame so the waiting label is painted before
+  the sheet changes.
 - The hub's fixtures and table now run to the window's bottom edge, because no
   bar is reserved for doors. The table sheet keeps its own bottom bar with only
   its three reading doors (`COMPACT`, `FULL`, `FORM`); `BACK` is in the header like every
@@ -104,7 +105,8 @@ press away in the left panel.
   create was interrupted stays `building` and is dropped from the load list, and
   a Continue interrupted mid-day reopens and finishes the same day, because each
   fixture commits in its own transaction. `BACK` does no heavy work: it takes the
-  same lock but navigates in the frame it is pressed, so it never shows a count.
+  same lock and flips to `◌ WAITING`, but navigates on the next frame, so it never
+  shows a count.
 
 ### The hub's own line
 

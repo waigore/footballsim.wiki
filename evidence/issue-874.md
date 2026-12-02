@@ -54,14 +54,15 @@ EXIT season=busy-evidence
 ```text
 Test Results
 Total  Passed  Failed  Skipped  Duration
-    6       6       0        0   18.2s
+    8       8       0        0   20.4s
 ```
 
 Covers: create flips `◌ CREATING` and blocks `BACK` until it lands on the hub;
 continue flips `◌ CONTINUING`, swallows a second press and holds the clock; a
 repaint keeps the flip; a busy screen takes no door, key, text key or scroll and
 its doors are not hit-hot; a work that returns early still releases the gate; and
-`BACK` locks during the navigation and leaves the screen unlocked afterwards.
+`BACK` flips to `◌ WAITING`, holds off a second press, and only then walks the
+page off, leaving the screen unlocked afterwards.
 
 The required `tests` job passes: the gate has its own narrow impact domain, so
 the PR's tier-1 set is 27 suites (`python tools/select_impacted_tests.py --base
@@ -77,9 +78,10 @@ and back through the real shell (`test_league_busy`, `test_league_doors`,
   which door is waiting, flips that door in `LeagueScreenPages.refresh()`, and
   releases on every exit path.
 - Create and Continue paint the flip on the pressed frame and run their work on
-  the next `_process` tick. `BACK` is a navigation, not a wait: it takes the same
-  lock and runs inside it, so it never flashes a waiting label — a one-frame
-  flash on an instant page change is flicker, not feedback.
+  the next `_process` tick. `BACK` takes the same gate: its door flips to
+  `◌ WAITING` on the pressed frame, a second press or another door does nothing,
+  and the page changes on the next `_process` tick so the waiting label is painted
+  before the sheet moves. Every branch restores the door and input when it lands.
 - The long wait itself is #875's job (defer or chunk create and continue); this
   page covers the chrome, the lock and the guaranteed restore.
 - `tests/impact_map.toml` gives the gate a narrow domain (`league_busy`): the
