@@ -8,8 +8,9 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 
 - **Desktop** screenshots only (wiki Evidence raw image URLs + live CI captures).
 - **No screen excludes** — every catalogue screen is graded.
-- **Completeness:** every `scripts/ui/**/*.gd` maps to a screen or `support_paths` (tier 1 + 2 fail closed).
-- PR gate: live capture of affected screens; Evidence URL SHA-256 must match the capture; VLM grades the live PNG. Tier-2: full live catalogue.
+- **Fail-closed:** every `scripts/ui/**/*.gd` maps to a screen’s `scripts:` list or `support_paths` (shrink-only helpers). Incomplete maps fail tier-1 `ux-vlm` and tier-2 `ux-vlm-catalogue`.
+- **Live capture:** CI grades Godot/xvfb PNGs (`shots/ux_vlm/<id>.png`), not frozen baselines. Baselines are reference only.
+- PR gate: live capture of affected screens (cap = catalogue size, ≤24); Evidence URL SHA-256 must match the capture; VLM grades the live PNG. Tier-2: full live catalogue.
 
 ## Criteria
 
@@ -34,41 +35,49 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | `league-hub` | flow | **CONTINUE**, right-hand side |
 | `new-league` | flow | **CREATE SEASON** |
 | `league-podium` | flow | **NEW SEASON** |
-| `quit-confirm` | flow | **QUIT** / **YES** |
-| `match-hud` | overlay | none |
-| `match-hud-hidden` | overlay | none; chrome gone, pitch action present ([DR-20261127-04](dr-20261127-04)) |
-| `settings`, `load-league`, `match-report`, `league-table`, `league-calendar`, `league-system`, `league-stats`, `league-interest`, `league-europe`, `league-cups`, `league-transfers`, `league-news`, `encyclopedia` | browse | **BACK** acceptable |
+| `quit-confirm` | flow | **QUIT** or **YES** |
+| `match-hud` | overlay | none — other rubrics only |
+| `match-hud-hidden` | overlay | none — other rubrics only; chrome gone, pitch action present ([DR-20261127-04](dr-20261127-04)) |
+| `settings`, `load-league`, `match-report`, `league-system`, `league-stats`, `league-interest`, `league-europe`, `league-cups`, `league-transfers`, `league-news`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
 
-## Screens
+`tools/ux_vlm/screens.yaml` carries the same map as `kind` + `primary_cta` and
+is validated on load, so a flow screen cannot ship without a CTA. The grader
+prompt names that screen's label(s) and side, and the checker fails the `cta`
+rubric when the label it reports reading does not match. Visual only — no
+press/behaviour test.
 
-| Screen id | Title |
-|-----------|-------|
-| `main-menu` | Main menu |
-| `settings` | Settings |
-| `fixture-picker` | Fixture picker |
-| `pre-match` | Pre-match briefing |
-| `match-hud` | Match HUD |
-| `match-hud-hidden` | Match HUD hidden |
-| `league-hub` | League hub |
-| `new-league` | New League wizard |
-| `load-league` | Load League |
-| `match-report` | Match report |
-| `league-podium` | Season podium |
-| `league-system` | System sheet |
-| `league-stats` | Stats sheet |
-| `league-interest` | Teams of interest |
-| `league-europe` | Europe |
-| `league-cups` | Domestic cups |
-| `league-transfers` | Transfers |
-| `league-news` | News |
-| `league-table` | League table |
-| `league-calendar` | League calendar |
-| `encyclopedia` | Encyclopedia |
-| `quit-confirm` | Quit confirm |
+## Screens (full catalogue)
 
-Baselines (`baseline_url`) are reference only — CI grades **live** captures. Never paste a baseline as PR Evidence.
+| Screen id | Title | Typical scripts |
+|-----------|-------|-----------------|
+| `main-menu` | Main menu | `menu_screen.gd`, `menu_host.gd`, … |
+| `settings` | Settings | `settings_screen.gd` |
+| `fixture-picker` | Fixture picker | `team_select.gd`, `fixture_sheet.gd`, … |
+| `pre-match` | Pre-match briefing | `pre_match*.gd` |
+| `match-hud` | Match HUD | `hud*.gd` |
+| `match-hud-hidden` | Match HUD hidden | `hud*.gd` |
+| `league-hub` | League hub | `league_screen.gd`, `league_sheet.gd`, … |
+| `new-league` | New League wizard | `league_start_sheet.gd`, `start_board.gd`, `league_wizard_actions.gd`, … |
+| `load-league` | Load League | `league_start_sheet.gd`, `start_board.gd`, `league_save_doors.gd`, … |
+| `match-report` | Match / day report | `league_report_sheet.gd`, `report_board.gd`, … |
+| `league-podium` | Season podium | `league_podium_*.gd` |
+| `league-system` | System sheet | `league_system.gd`, `system_board.gd`, … |
+| `league-stats` | Stats sheet | `league_stats_sheet.gd`, `stats_board.gd`, … |
+| `league-interest` | Teams of interest | `league_interest_sheet.gd`, `interest_board.gd`, … |
+| `league-europe` | Europe | `league_europe_*.gd`, `europe_*_board.gd`, … |
+| `league-cups` | Domestic cups | `league_cup*.gd`, `cup_draw_board.gd`, … |
+| `league-transfers` | Transfers / deal / war | `league_transfer_sheet.gd`, `market_board.gd`, `league_deal_sheet.gd`, `league_war_sheet.gd`, … |
+| `league-news` | News | `league_news_sheet.gd` |
+| `league-table` | League table | `league_table_*.gd`, `table_board.gd`, … |
+| `league-calendar` | League calendar | `league_calendar*.gd`, … |
+| `encyclopedia` | Encyclopedia | `wiki_*.gd`, … |
+| `quit-confirm` | Quit confirm | `confirm_prompt.gd` via app shell |
+
+Baselines (`baseline_url` in YAML) are reference only — CI grades **live** captures. Never paste a baseline as PR Evidence. Refresh a baseline when that screen’s look changes on purpose.
 
 ## PR contract
+
+When a PR touches `scenes/`, `ui/`, `scripts/ui/`, `assets/ui/`, or `fonts/`, the body must include one Evidence row per affected screen:
 
 ```markdown
 ## UX screenshots
@@ -77,7 +86,13 @@ Baselines (`baseline_url`) are reference only — CI grades **live** captures. N
 | new-league | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-prN-new-league.png |
 ```
 
-One row per affected id. Filename must contain the id. URL SHA-256 must equal this job’s `shots/ux_vlm/<id>.png` (upload the `ux-vlm-shots` artifact). Missing rows, hash mismatch, or rubric fail → `ux-vlm` red.
+Rules (enforced by `pr_gate`):
+
+1. Wiki raw URL under `evidence/images/`; path/filename must contain the `screen_id`.
+2. Must **not** equal any catalogue `baseline_url`.
+3. **SHA-256** of the URL body must match this job’s `shots/ux_vlm/<screen_id>.png` (upload the CI `ux-vlm-shots` artifact).
+
+Missing row, hash mismatch, or rubric fail → `ux-vlm` red.
 
 ## Related
 
