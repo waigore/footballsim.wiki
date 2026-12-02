@@ -91,16 +91,16 @@ fixture. 11 competitions, seed 1200, 108-fixture day:
 
 ```text
 $ godot --headless --path . --script res://tools/league_busy_time.gd
-BUSY_TIME create competitions=11 fixtures=4802 wall=8.47s
+BUSY_TIME create competitions=11 fixtures=4802 wall=8.60s
 BUSY_TIME day date=2026-08-22 due=108
-BUSY_TIME sync wall=12.73s played=108 steps=1
-BUSY_TIME stepped wall=14.23s played=108 steps=111 budget=12000
+BUSY_TIME sync wall=13.39s played=108 steps=1
+BUSY_TIME stepped wall=15.25s played=108 steps=111 budget=12000
 BUSY_TIME parity day=true next=true count=true rows=true
-BUSY_TIME ratio stepped/sync=1.117 base17.3=0.822 limit=1.10
+BUSY_TIME ratio stepped/sync=1.139 base17.3=0.882 limit=1.10
 BUSY_TIME OK
 ```
 
-The stepped path lands 18% inside the 17.3 s day quoted on #875; it costs 12%
+The stepped path lands 12% inside the 17.3 s day quoted on #875; it costs 14%
 more than a same-state synchronous run because each fixture commits on its own.
 
 Both e2e smoke legs still pass, and the all-league Continue wall stays far inside
