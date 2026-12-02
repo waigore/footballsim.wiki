@@ -5,7 +5,7 @@
   follow-up to [#782](https://github.com/waigore/footballsim/issues/782)
 - PRs: https://github.com/waigore/footballsim/pull/870 (merged — syncs
   `android-debug` to `main`),
-  https://github.com/waigore/footballsim/pull/961 (the budget fix)
+  https://github.com/waigore/footballsim/pull/961 (merged — the budget fix)
 - Platform(s) exercised: macOS arm64 desktop; Android emulator
   `Medium_Phone_API_36.1` (arm64-v8a, 4 cores, 2400x1080 @ 420 dpi, host GPU)
 
