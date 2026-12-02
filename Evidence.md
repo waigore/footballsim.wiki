@@ -27,7 +27,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 ## Issue pages
 | #898 New League stacks the league heading on the save-name caption | resolved (merged #916) | [evidence/issue-898](evidence/issue-898) |
 | #900 Full league table group captions and column fit | ready for review (merged #915) | [evidence/issue-900](evidence/issue-900) |
-| #885 Full MatchAI motion in AUTO match-report goal highlights | ready for review (PR pending) | [evidence/issue-885](evidence/issue-885) |
+| #885 Full MatchAI motion in AUTO match-report goal highlights | ready for review (merged #892, #912, #920) | [evidence/issue-885](evidence/issue-885) |
 | #856 Seven-player floor: short kick-off, abandon, and forfeit score | in progress | [evidence/issue-856](evidence/issue-856) |
 | #873 Busy loading for create season, continue, and back (container; covers #874, #875) | ready for review (merged #889, #896) | [evidence/issue-873](evidence/issue-873) |
 | #875 Defer or chunk create season and continue so busy feedback stays live | ready for review (merged #896) | [evidence/issue-875](evidence/issue-875) |

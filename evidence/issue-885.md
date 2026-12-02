@@ -1,7 +1,7 @@
 # Evidence — issue #885
 
 - Issue: https://github.com/waigore/footballsim/issues/885
-- PRs: #892 (re-enactment, merged), #912 (review revision, merged)
+- PRs: #892 (re-enactment, merged), #912 (review revision, merged), #920 (coverage-header list, merged)
 - Platform(s) exercised: headless native (macOS arm64) suite + smoke; desktop and mobile share the same code path
 
 ## Expected
@@ -78,6 +78,21 @@ Two defects raised after #892 are fixed and covered:
 
 Impacted tier-1 suites after the revision: 183 passed, 0 failed. Patch coverage
 14/16 changed points (88%), gate held at 80%.
+
+## Coverage-header revision (#920)
+
+The #892 deletion left `tests/test_coverage_branch_headers.gd` opening the three
+removed scripts (`goal_clip_director`, `goal_clip_cast`, `goal_clip_drive`) and
+asserting they load, so a full run failed. The list now names the scripts that
+replaced them — `goal_clip_build.gd`, `goal_highlight.gd`, `goal_intent.gd` — and
+the blank-line check under a branch header is unchanged.
+
+```text
+tests/test_coverage_branch_headers.gd      1 passed (was 1 failing)
+tests/test_goal_highlights.gd             47 passed
+tests/test_match_report_constraints.gd + tests/test_impact_map.gd   53 passed
+e2e-smoke                                 pass (watched fixture byte-identical)
+```
 
 ## Notes
 
