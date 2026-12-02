@@ -7,11 +7,13 @@
   [#875](https://github.com/waigore/footballsim/issues/875) (defer or chunk create
   and continue — this PR)
 - PRs: [#889](https://github.com/waigore/footballsim/pull/889) (merged; the busy
-  gate) and the chunking PR (pending this run)
-- Platform(s) exercised: macOS arm64 desktop (1600x900) for the metered
-  screenshots; headless (tier 1) for the parity, resume and lifecycle suites. The
-  scheduler is engine-side (a `Control._process` pump), so it is the same code
-  path on Android and iOS; touch input is gated by the same busy lock.
+  gate), the chunking PR, and [#921](https://github.com/waigore/footballsim/pull/921)
+  (this PR: `BACK` flips to `◌ WAITING` before it navigates, closing the #874 gap)
+- Platform(s) exercised: Linux desktop (1600x900, Godot 4.7.2 under xvfb) for the
+  chrome shots and the busy `BACK` frame; headless (tier 1) for the parity,
+  resume and lifecycle suites. The scheduler is engine-side (a `Control._process`
+  pump), so it is the same code path on Android and iOS; touch input is gated by
+  the same busy lock.
 
 ## Expected
 
