@@ -20,9 +20,9 @@
   the hub into this state; a reload clears the caption but the fixture is still pending, so the next
   `CONTINUE` re-enters it.
 - Screenshots:
-  ![Hub wedged on FINISHING THE WATCHED MATCH at 1600x900](images/ux-20261202-f1-a-wedged-1600.png)
-  ![The frozen fixture list under the wedged caption](images/ux-20261202-f1-b-wedged-rows.png)
-  ![The same caption at 2540x1420](images/ux-20261202-f1-c-wedged-2540.png)
+  ![Hub wedged on FINISHING THE WATCHED MATCH at 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261202-f1-a-wedged-1600.png)
+  ![The frozen fixture list under the wedged caption](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261202-f1-b-wedged-rows.png)
+  ![The same caption at 2540x1420](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261202-f1-c-wedged-2540.png)
 
 ### F2 — Fixture rows reserve a kick-off gutter but never print the time, and played rows never print `FT`
 
@@ -37,8 +37,8 @@
   time: `ResultCard.show_fixture` / `show_result` place the kick label with a zero width, so it clips to
   nothing while the row still indents past it.
 - Screenshots:
-  ![Blank kick-off gutter on pending and played rows at 1600x900](images/ux-20261202-f2-a-gutter-1600.png)
-  ![Same gutter at 2540x1420](images/ux-20261202-f2-b-gutter-2540.png)
+  ![Blank kick-off gutter on pending and played rows at 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261202-f2-a-gutter-1600.png)
+  ![Same gutter at 2540x1420](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261202-f2-b-gutter-2540.png)
 
 ### F3 — Today's Fixtures splits one competition into several blocks with the same heading
 
@@ -51,8 +51,8 @@
   one block. Headings measured at y = 124, 346 and 724 at 1600x900; the repeat is the same shape at
   2540x1420.
 - Screenshots:
-  ![Champions League heading appears twice with Conference League between](images/ux-20261202-f3-a-headings-1600.png)
-  ![Same three blocks at 2540x1420](images/ux-20261202-f3-b-headings-2540.png)
+  ![Champions League heading appears twice with Conference League between](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261202-f3-a-headings-1600.png)
+  ![Same three blocks at 2540x1420](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-20261202-f3-b-headings-2540.png)
 
 ## Clean passes worth recording
 
