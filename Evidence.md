@@ -25,6 +25,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #942 New League uses more chip columns when wide and clears caption overlaps | in progress | [evidence/issue-942](evidence/issue-942) |
 | #930 Manager preferred formations and matchday shape choice (container; covers #931, #932, #933, #934) | in progress | [evidence/issue-930](evidence/issue-930) |
 | #944 Non-match chrome vertical rhythm & text fit (container) | in progress (#945 layout, #946 VLM gate) | [evidence/issue-945](evidence/issue-945) |
 | #945 Apply shared vertical rhythm & text fit across non-match pages | in progress | [evidence/issue-945](evidence/issue-945) |
