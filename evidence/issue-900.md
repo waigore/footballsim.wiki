@@ -17,7 +17,7 @@ on screen.
 Full reading at 1600x900 after the fix. OVERALL, HOME and AWAY now sit above
 their own columns, and the last away column is inside the sheet:
 
-![league table full 1600x900](images/ux-issue900-league-table.png)
+![league table full 1600x900](images/ux-issue900-league-table-frozen.png)
 
 Before the fix the same pose had no readable group titles: the caption labels
 were placed at the board's top-left corner instead of over their columns.
