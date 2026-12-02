@@ -50,8 +50,12 @@ a glyph the chrome font does not carry.
 
 ## Screens
 
-Live catalogue captures (`shots/ux_vlm/<id>.png` at 1600×900) of every affected
-screen, used as this PR's `## UX screenshots` Evidence:
+The PNGs below are the **CI `ux-vlm-shots` artifact** for PR #960 (the capture
+the gate itself hashes), not a local re-shoot: CI's own software renderer produces
+different bytes from a local one, so re-uploading a local capture would fail the
+Evidence SHA-256 check even where the pose is identical. Downloaded with
+`gh run download <run> -n ux-vlm-shots` and re-verified byte-for-byte against
+`shots/ux_vlm/<id>.png` from that job:
 
 | Screen | Capture |
 |--------|---------|
