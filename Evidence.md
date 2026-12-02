@@ -17,7 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-26 (Android 16, 411x914 dp + 360x640 dp) | Main menu, fixture picker, league table, club page, one match to full time, settings, quit confirm, New League wizard, hub / drawer / calendar / results | #199, #200, #201, #202, #203, #204 | [evidence/ux-playtest-20261126](evidence/ux-playtest-20261126) |
 | 2026-11-26 (Android 16, 411x914 dp + 360x640 dp, second pass at `6e3555d`) | Main menu, fixture picker, New League wizard, encyclopedia league table, club pages, pre-match briefing, one single match to full time | #265, #266, #273, #274, #276 | [evidence/ux-playtest-20261126](evidence/ux-playtest-20261126) |
 | 2026-11-26 (macOS arm64, 1600x900 + 2560x1440) | Main menu, settings, quit confirm, New League wizard, league hub / drawer / table / calendar / stats / system / teams of interest, club + player pages, competition hub, pre-match briefing, fixture picker, one league fixture watched to full time, one single match | #206, #207, #208, #209 | [evidence/ux-playtest-20261126](evidence/ux-playtest-20261126) |
-| #874 Busy button flip and input lock for create, continue and back | ready for review (merged #889) | [evidence/issue-874](evidence/issue-874) |
+| #874 Busy button flip and input lock for create, continue and back | ready for review (merged #889; #937 open) | [evidence/issue-874](evidence/issue-874) |
 | #792 Always one body in the keeper slot, named by a published order | ready for review (merged #876) | [evidence/issue-792](evidence/issue-792) |
 | #167 Fixture names, under-team events, league BACK stack (container; covers #168, #169) | ready for review (merged #179) | [evidence/issue-167](evidence/issue-167) |
 | #168 Full club names and under-team match events with icons | ready for review (merged #179) | [evidence/issue-168](evidence/issue-168) |
@@ -32,8 +32,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #900 Full league table group captions and column fit | ready for review (merged #915) | [evidence/issue-900](evidence/issue-900) |
 | #885 Full MatchAI motion in AUTO match-report goal highlights | ready for review (merged #892, #912, #920) | [evidence/issue-885](evidence/issue-885) |
 | #856 Seven-player floor: short kick-off, abandon, and forfeit score | in progress | [evidence/issue-856](evidence/issue-856) |
-| #873 Busy loading for create season, continue, and back (container; covers #874, #875) | ready for review (merged #889, #896) | [evidence/issue-873](evidence/issue-873) |
-| #875 Defer or chunk create season and continue so busy feedback stays live | ready for review (merged #896) | [evidence/issue-875](evidence/issue-875) |
+| #873 Busy loading for create season, continue, and back (container; covers #874, #875) | ready for review (merged #889, #896; #937 open) | [evidence/issue-873](evidence/issue-873) |
+| #875 Defer or chunk create season and continue so busy feedback stays live | ready for review (merged #896; #937 open) | [evidence/issue-875](evidence/issue-875) |
 | #812 Pending penalty vanishes when the period ends | ready for review (merged #883) | [evidence/issue-812](evidence/issue-812) |
 | #837 Post-2022 added-time stoppage catalog | ready for review (merged #882) | [evidence/issue-837](evidence/issue-837) |
 | #825 Book box handball and take every penalty from the mark | ready for review (merged #877) | [evidence/issue-825](evidence/issue-825) |

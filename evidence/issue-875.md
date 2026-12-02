@@ -3,7 +3,9 @@
 - Issue: https://github.com/waigore/footballsim/issues/875
 - Parent: [#873](https://github.com/waigore/footballsim/issues/873) (busy loading
   for create season, continue, and back)
-- PRs: [#896](https://github.com/waigore/footballsim/pull/896) (merged)
+- PRs: [#896](https://github.com/waigore/footballsim/pull/896) (merged) and
+  [#937](https://github.com/waigore/footballsim/pull/937) (the stepped-path timing
+  and the resume league-mean fix)
 - Platform(s) exercised: macOS arm64 desktop (1600x900) for the screenshots;
   headless (tier 1) for parity, resume and lifecycle. The scheduler is
   engine-side, so it is one code path on desktop and mobile.
@@ -60,8 +62,27 @@ $ gd-tools test tests/test_league_busy.gd
 [OK] All 8 test(s) passed.
 ```
 
-All-league Continue wall (4 Continues over a 24-day window, all 361 due fixtures
-played) — well inside the 10 % allowance on the measured 17.3 s day:
+The player runs the stepped path, not `season.advance()`, so the wall is
+measured there: `tools/league_busy_time.gd` restores the same pre-day save twice
+and runs one copy synchronously and one through `LeagueSeasonAdvance.begin` on
+the 12 ms slices. 11 competitions, seed 1200, 108-fixture day on 2026-08-22:
+
+```text
+BUSY_TIME sync wall=13.58s played=108 steps=1
+BUSY_TIME stepped wall=15.21s played=108 steps=111 budget=12000
+BUSY_TIME parity day=true next=true count=true rows=true
+BUSY_TIME ratio stepped/sync=1.121 base17.3=0.879 limit=1.10
+BUSY_TIME OK
+```
+
+15.21 s is 12 % inside the 17.3 s day this issue measured; the per-fixture
+commits cost 12 % over a same-state synchronous day. The same probe found and
+pins the resume drift: `PoissonModel` cached a competition's mean strength for
+the whole process, so a day resumed after a market move used a stale mean. The
+mean is now rebuilt from the save's squads at each Continue, and every fixture
+of the stepped and synchronous copies matches.
+
+The 4-Continue window still settles every due fixture:
 
 ```text
 $ godot --headless --path . --script res://tools/smoke/all_leagues.gd

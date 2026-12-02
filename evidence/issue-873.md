@@ -7,8 +7,11 @@
   [#875](https://github.com/waigore/footballsim/issues/875) (defer or chunk create
   and continue — this PR)
 - PRs: [#889](https://github.com/waigore/footballsim/pull/889) (merged; the busy
-  gate), the chunking PR, and [#921](https://github.com/waigore/footballsim/pull/921)
-  (this PR: `BACK` flips to `◌ WAITING` before it navigates, closing the #874 gap)
+  gate), [#896](https://github.com/waigore/footballsim/pull/896) (merged; the
+  time-sliced create/Continue), [#921](https://github.com/waigore/footballsim/pull/921)
+  (merged; the first `BACK` flip) and
+  [#937](https://github.com/waigore/footballsim/pull/937) (the painted busy frame,
+  the resume-mean fix and the stepped-path timing).
 - Platform(s) exercised: Linux desktop (1600x900, Godot 4.7.2 under xvfb) for the
   chrome shots and the busy `BACK` frame; headless (tier 1) for the parity,
   resume and lifecycle suites. The scheduler is engine-side (a `Control._process`
@@ -56,31 +59,49 @@ The idle hub right before the press, for contrast — `CONTINUE` reads normally:
 
 Busy `BACK` on the New League wizard. The `BACK` door flips to `◌ WAITING` in the
 dimmed style a clip's `◌ LOADING` uses, the rest of the wizard takes nothing, and
-the page walks off on the next frame once the navigation runs:
+the page changes only on the frame after this one. The frame was saved at
+`RenderingServer.frame_post_draw` with the screen processing normally — no
+`set_process(false)` — so it is the picture a player sees:
 
 ![Busy BACK on the New League wizard](images/issue-873-back-waiting-1600.png)
 
 ### Logs
 
-Stepped-vs-synchronous parity, resume and save hygiene
-(`tests/test_league_chunked_work.gd`): a stepped create and a stepped advance
-match their synchronous twins fixture-for-fixture, an interrupted Continue
-reopens and finishes the same day, and a `building` save is neither listed nor
-offered.
+Stepped-vs-synchronous parity, resume and save hygiene, the painted busy frame,
+and the league-mean refresh (`tests/test_league_busy.gd`,
+`test_league_chunked_work.gd`, `test_league_doors.gd`, `test_multi_league.gd`,
+`test_league_season.gd`, `test_poisson_model.gd`, `test_season_availability.gd`):
+a stepped create and a stepped advance match their synchronous twins
+fixture-for-fixture, an interrupted Continue reopens and finishes the same day, a
+`building` save is neither listed nor offered, and a squad change between two
+Continues is picked up by the next day's league mean.
 
 ```text
-$ gd-tools test tests/test_league_chunked_work.gd
-[OK] All 5 test(s) passed.
+$ gd-tools test tests/test_league_busy.gd tests/test_league_chunked_work.gd \
+    tests/test_league_doors.gd tests/test_multi_league.gd \
+    tests/test_league_season.gd tests/test_poisson_model.gd \
+    tests/test_season_availability.gd
+[OK] All 111 test(s) passed.
 ```
 
-The gate driving a chunked day (`tests/test_league_busy.gd`): the first tick
-still leaves it busy, the count grows, the roundup opens, and the failure path
-restores the doors:
+The player's Continue path, not `season.advance()`: `tools/league_busy_time.gd`
+restores the same pre-day save twice, runs one copy synchronously and one
+through `LeagueSeasonAdvance.begin` on the 12 ms slices, and compares every
+fixture. 11 competitions, seed 1200, 108-fixture day:
 
 ```text
-$ gd-tools test tests/test_league_busy.gd
-[OK] All 8 test(s) passed.
+$ godot --headless --path . --script res://tools/league_busy_time.gd
+BUSY_TIME create competitions=11 fixtures=4802 wall=9.39s
+BUSY_TIME day date=2026-08-22 due=108
+BUSY_TIME sync wall=13.58s played=108 steps=1
+BUSY_TIME stepped wall=15.21s played=108 steps=111 budget=12000
+BUSY_TIME parity day=true next=true count=true rows=true
+BUSY_TIME ratio stepped/sync=1.121 base17.3=0.879 limit=1.10
+BUSY_TIME OK
 ```
+
+The stepped path lands 12% inside the 17.3 s day quoted on #875; it costs 12%
+more than a same-state synchronous run because each fixture commits on its own.
 
 Both e2e smoke legs still pass, and the all-league Continue wall stays far inside
 its budget (4 Continues over a 24-day window, all 361 due fixtures played):

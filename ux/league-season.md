@@ -74,8 +74,7 @@ press away in the left panel.
   frame the door is pressed and the work runs on the next one, so the label is
   visible before a long create or day advance starts. `BACK` takes the same lock:
   its label flips to `◌ WAITING`, every other door, key and scroll goes quiet, and
-  it walks the page off on the next frame so the waiting label is painted before
-  the sheet changes.
+  the page changes on the frame after that label is painted.
 - The hub's fixtures and table now run to the window's bottom edge, because no
   bar is reserved for doors. The table sheet keeps its own bottom bar with only
   its three reading doors (`COMPACT`, `FULL`, `FORM`); `BACK` is in the header like every
@@ -104,9 +103,11 @@ press away in the left panel.
   ([issue #875](https://github.com/waigore/footballsim/issues/875)). A save whose
   create was interrupted stays `building` and is dropped from the load list, and
   a Continue interrupted mid-day reopens and finishes the same day, because each
-  fixture commits in its own transaction. `BACK` does no heavy work: it takes the
-  same lock and flips to `◌ WAITING`, but navigates on the next frame, so it never
-  shows a count.
+  fixture commits in its own transaction. A Continue that is resumed after the
+  save was closed finishes the same day on the same table, because the league
+  mean is rebuilt from the save's squads when the day starts. `BACK` does no
+  heavy work: it takes the same lock and flips to `◌ WAITING`, but the page
+  changes on the frame after its label is painted, so it never shows a count.
 
 ### The hub's own line
 

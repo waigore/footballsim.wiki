@@ -1,9 +1,10 @@
 # Evidence — issue #874
 
 - Issue: https://github.com/waigore/footballsim/issues/874
-- PRs: https://github.com/waigore/footballsim/pull/889 (merged, `8d1b460`) and
-  https://github.com/waigore/footballsim/pull/921 (`BACK` flips to `◌ WAITING`
-  before it navigates)
+- PRs: https://github.com/waigore/footballsim/pull/889 (merged, `8d1b460`),
+  https://github.com/waigore/footballsim/pull/921 (merged; `BACK` flips to
+  `◌ WAITING`) and https://github.com/waigore/footballsim/pull/937 (the frame the
+  label is drawn on is now the frame before navigation)
 - Platform(s) exercised: Linux desktop (1600x900, Godot 4.7.2 under xvfb) for
   the chrome shots; headless Godot 4.7.2 (`gd-tools`) for the door, key and
   release checks
@@ -32,6 +33,12 @@ screen takes nothing:
 The wizard's `CREATE SEASON` while the season is being built:
 
 ![wizard busy create](images/issue-874-league-wizard-busy-create.png)
+
+A `BACK` that is walking the wizard off. The door reads `◌ WAITING`, the wizard
+still takes nothing, and the page changes only on the frame after this one —
+captured with the screen processing normally:
+
+![wizard busy back](images/issue-873-back-waiting-1600.png)
 
 ### Logs
 
