@@ -68,14 +68,14 @@ and runs one copy synchronously and one through `LeagueSeasonAdvance.begin` on
 the 12 ms slices. 11 competitions, seed 1200, 108-fixture day on 2026-08-22:
 
 ```text
-BUSY_TIME sync wall=13.58s played=108 steps=1
-BUSY_TIME stepped wall=15.21s played=108 steps=111 budget=12000
+BUSY_TIME sync wall=12.73s played=108 steps=1
+BUSY_TIME stepped wall=14.23s played=108 steps=111 budget=12000
 BUSY_TIME parity day=true next=true count=true rows=true
-BUSY_TIME ratio stepped/sync=1.121 base17.3=0.879 limit=1.10
+BUSY_TIME ratio stepped/sync=1.117 base17.3=0.822 limit=1.10
 BUSY_TIME OK
 ```
 
-15.21 s is 12 % inside the 17.3 s day this issue measured; the per-fixture
+14.23 s is 18 % inside the 17.3 s day this issue measured; the per-fixture
 commits cost 12 % over a same-state synchronous day. The same probe found and
 pins the resume drift: `PoissonModel` cached a competition's mean strength for
 the whole process, so a day resumed after a market move used a stale mean. The
