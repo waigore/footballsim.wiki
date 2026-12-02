@@ -1,7 +1,7 @@
 # Evidence — issue #942
 
 - Issue: https://github.com/waigore/footballsim/issues/942
-- PRs: (this run's fix PR)
+- PRs: https://github.com/waigore/footballsim/pull/962 (merged, `9e81dca`)
 - Platform(s) exercised: desktop macOS arm64 / Godot 4.7.2 live capture at
   1600×900; phone canvas 913×411 in the suite
 
@@ -56,7 +56,8 @@ test_the_load_list_widens_on_a_wide_viewport             ok
 ```
 
 Patch coverage on the three touched UI files: 59/59 lines (100% vs 80%
-required). Impacted selection: 345 tests green.
+required). Impacted selection: 345 tests green locally; CI `tests` 2m49s green,
+`ux-vlm` green on the live Linux capture.
 
 ## Notes
 
