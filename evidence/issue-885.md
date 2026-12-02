@@ -1,7 +1,7 @@
 # Evidence — issue #885
 
 - Issue: https://github.com/waigore/footballsim/issues/885
-- PRs: pending (auto-merge armed)
+- PRs: #892 (re-enactment, merged), #912 (review revision, merged)
 - Platform(s) exercised: headless native (macOS arm64) suite + smoke; desktop and mobile share the same code path
 
 ## Expected
@@ -59,6 +59,25 @@ impacted sweep (parallel 4)              665 passed (test_match_mode skip)
 tools/e2e_smoke.gd                       SMOKE OK seed=1000 (watched fixture byte-identical)
 python3 tools/check_constraints_all.py --check --strict   14 registries, 164 facts, 0 pending
 ```
+
+## Review revision (#912)
+
+Two defects raised after #892 are fixed and covered:
+
+- **Watched clips stay undrawn.** The play path used `begin_build` for any row
+  `cached()` could not decode, so a watched goal whose stored clip no longer
+  decoded was rebuilt as an AUTO re-enactment. `begin_build` and `finish_build`
+  now refuse rows whose `source` is not `auto`, matching `pack()`.
+  `tests/test_goal_highlights.gd` asserts a retired watch row starts and
+  finishes no build, and that a stale auto row still rebuilds.
+- **Last-second motion is proved at 0.08 m.** `C-MATCH-25` requires
+  `ceil(0.36n)` bodies to step 0.08 m in the last second. The oracle counted a
+  single 0.02 m frame drift; it now takes the widest step across the final
+  second (12 frames at 12 fps) and requires 0.08 m. A pack drifting under 8 cm
+  trips the oracle in `tests/test_goal_highlights.gd`.
+
+Impacted tier-1 suites after the revision: 183 passed, 0 failed. Patch coverage
+14/16 changed points (88%), gate held at 80%.
 
 ## Notes
 
