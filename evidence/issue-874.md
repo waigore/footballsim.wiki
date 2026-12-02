@@ -42,21 +42,18 @@ captured with the screen processing normally:
 
 ### Logs
 
-`tools/league_busy_shots.gd` holds the busy window open and presses other doors
-inside it:
+`tools/league_busy_work_shots.gd` presses each door and reads the gate while
+the work is in flight, with the screen processing normally:
 
 ```text
-SHOT league_hub_ready
-BUSY busy=true door=continue held_mode=true held_date=true
-SHOT league_hub_busy_continue
-BUSY released=true
-SHOT league_hub_after_continue
-SHOT league_wizard_busy_create
-EXIT season=busy-evidence
+BUSY continue busy=true door=continue done=3/23
+BUSY create busy=true door=create done=1/3
+BUSY back busy=true door=back mode=wizard
+BUSY back landed mode=hub busy=false
 ```
 
-`held_mode` is the table door that did nothing; `held_date` is the second
-`CONTINUE` that did not move the clock.
+The last two lines are the painted `BACK` frame and the page it lands on once
+the held frame is over.
 
 `tests/test_league_busy.gd`:
 
