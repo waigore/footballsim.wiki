@@ -25,7 +25,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #903 A results row fits the away club at the size it paints | ready for review | [evidence/issue-903](evidence/issue-903) |
+| #903 A results row fits the away club at the size it paints | resolved (merged #927) | [evidence/issue-903](evidence/issue-903) |
 | #902 A match report draws the score and goals twice, the second copy off the window | resolved (merged #923) | [evidence/issue-902](evidence/issue-902) |
 | #898 New League stacks the league heading on the save-name caption | resolved (merged #916) | [evidence/issue-898](evidence/issue-898) |
 | #900 Full league table group captions and column fit | ready for review (merged #915) | [evidence/issue-900](evidence/issue-900) |

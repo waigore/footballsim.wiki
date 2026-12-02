@@ -1,7 +1,7 @@
 # Evidence — issue #903
 
 - Issue: https://github.com/waigore/footballsim/issues/903
-- PRs: pending
+- PRs: https://github.com/waigore/footballsim/pull/927 (merged)
 - Platform(s) exercised: desktop Linux (xvfb live capture, 1600x900 window on the
   1280x720 desktop canvas), plus the live catalogue pose for the league table
 
@@ -70,6 +70,10 @@ so no name that fit before is shortened now.
 `test_a_dense_window_shortens_by_the_size_it_paints_not_the_design_size`, which
 fails on the old code and passes on the fix. Patch coverage on
 `scripts/ui/league_columns.gd` is 4/4 (100%).
+
+`tests/impact_map.toml` moves a `league_columns.gd` edit off the 42-suite league
+catch-all onto a `column_fit` domain of eleven consumer suites, so tier 1 stays
+inside its five-minute budget; `tests/test_impact_map.gd` pins it.
 
 ## Notes
 
