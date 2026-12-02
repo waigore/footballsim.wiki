@@ -25,6 +25,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #930 Manager preferred formations and matchday shape choice (container; covers #931, #932, #933, #934) | in progress | [evidence/issue-930](evidence/issue-930) |
 | #940 CI tier 2: alloy (availability) model never parsed (temporal keyword fields) | ready for review (merged #943) | [evidence/issue-940](evidence/issue-940) |
 | #901 The calendar paints the month on top of the fixture list | ready for review (merged #929) | [evidence/issue-901](evidence/issue-901) |
 | #903 A results row fits the away club at the size it paints | resolved (merged #927) | [evidence/issue-903](evidence/issue-903) |

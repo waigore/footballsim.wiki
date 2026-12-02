@@ -7,7 +7,7 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Group | Field | Values | Pitch effect |
 |-------|-------|--------|--------------|
 | Mentality | `mentality` | `very_defensive` … `very_attacking` | shifts line, press, tempo, directness, width, possession |
-| Shape | `formation` | `4-2-3-1`, `4-4-2`, `4-3-3`, `3-5-2`, `5-3-2`, `4-1-4-1` | base slots for the same XI |
+| Shape | `formation` | one of the closed catalogue | base shirt slots for the same eleven |
 | Shape | `width` | 0–1 | lateral stretch in possession |
 | Shape | `line` | 0–1 | defensive line height |
 | Shape | `press` | 0–1 | pressing height and distance |
@@ -37,6 +37,19 @@ the same challenge — the tackle chance leans toward the more aggressive side a
 the foul risk of a lost challenge leans with it — and the league's mean
 (`0.535`) is the neutral point, so the shipped sides play on aggregate the
 football they always played ([DR-20261126-24](dr-20261126-24)).
+
+## Shape catalogue
+
+The closed v1 list, each an ordered set of eleven shirts:
+
+| Line | Shapes |
+|------|--------|
+| Four at the back | `4-2-3-1`, `4-3-3`, `4-4-2`, `4-1-4-1`, `4-2-2-2`, `4-3-2-1`, `4-3-1-2` |
+| Three at the back | `3-5-2`, `3-4-2-1`, `3-4-3`, `3-4-1-2`, `5-3-2` |
+
+Shirt identity is the index, not the job: `4-4-2` fields two strikers and
+`5-3-2` three centre-backs. A shape the side fields is always one of these ids;
+an external label maps to the nearest by line counts ([DR-20261202-01](dr-20261202-01)).
 
 ## Defaults
 

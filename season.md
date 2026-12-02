@@ -409,9 +409,20 @@ constraints](availability-constraints).
 
 ## Lineups
 
-Every club fields the strongest eligible player in each slot of its preferred
-formation: the exact role first, then another role on the same line, then the
-best remaining player (a keeper only keeps). A player **ineligible** for the
+Each manager carries a **preferred shape** and an optional second, drawn from the
+shape his side actually started in — the mode of its completed matches, cited
+overrides aside; lower leagues take a stable shape from the club id. Before each
+fixture the side scores its preferred and second shapes against today's eligible
+and available pool and keeps the preferred unless the second's shirt score beats
+it by more than the manager's stubbornness bar (`clamp(4 + 16·stubborn −
+4·reactive − 2·risk, 0, 24)`); equality keeps the preferred, and no second means
+no switch. The chosen shape is written on the club row with the eleven, so the
+briefing, the HUD and the engine field one value ([DR-20261202-01](dr-20261202-01)).
+
+Every club fills the strongest eligible player into each shirt of that shape: the
+exact role first, then another role on the same line, then the best remaining
+player (a keeper only keeps). A shirt is scored overall plus twelve for an exact
+job and five for a same-family job, and two shirts may share a job. A player **ineligible** for the
 competition — unregistered, unlisted or cup-tied — is never fielded, with no
 exception. A player the season has ruled out (injured or suspended) is skipped
 unless fewer than eleven eligible players are fit; then the remaining slots take
@@ -424,7 +435,8 @@ keeper: the best eligible, available keeper when one is fit; otherwise the
 highest-`def` fit outfielder chosen into that XI, then higher `phy`, then higher
 `overall`, then lower shirt number. That body wears the gloves in the watched
 match, and the same order refills an emptied keeper slot mid-match
-([DR-20261201-06](dr-20261201-06)). The four facts are named and proved in
+([DR-20261201-06](dr-20261201-06)). The lineup facts, including the catalogue,
+shirt and preferred-bar invariants, are named and proved in
 [Lineup constraints](lineup-constraints).
 
 ## Outcomes
