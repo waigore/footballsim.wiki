@@ -25,7 +25,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #900 Full league table group captions and column fit | in progress | [evidence/issue-900](evidence/issue-900) |
+| #900 Full league table group captions and column fit | ready for review (merged #915) | [evidence/issue-900](evidence/issue-900) |
 | #885 Full MatchAI motion in AUTO match-report goal highlights | ready for review (PR pending) | [evidence/issue-885](evidence/issue-885) |
 | #856 Seven-player floor: short kick-off, abandon, and forfeit score | in progress | [evidence/issue-856](evidence/issue-856) |
 | #873 Busy loading for create season, continue, and back (container; covers #874, #875) | ready for review (merged #889, #896) | [evidence/issue-873](evidence/issue-873) |

@@ -1,7 +1,7 @@
 # Evidence — issue #900
 
 - Issue: https://github.com/waigore/footballsim/issues/900
-- PRs: https://github.com/waigore/footballsim/pull/915
+- PRs: merged https://github.com/waigore/footballsim/pull/915
 - Platform(s) exercised: desktop Linux (xvfb), 1600x900 live capture; layout asserted at 1600x900, 913x411 and 2560x1440
 
 ## Expected
