@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/930
 - Sub-issues: #931 catalogue, #932 systems seed, #933 matchday pick, #934 UX
-- PRs: (this theme's stacked branches)
+- PRs: https://github.com/waigore/footballsim/pull/958 (merged as `e777080`), skills step https://github.com/waigore/footballsim/pull/956
 - Platform(s) exercised: macOS arm64; Godot 4.7.2; pinned Alloy 6.2.0 on OpenJDK 21; ESPN authoring feed
 
 ## Expected
