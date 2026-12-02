@@ -1,7 +1,7 @@
 # Evidence — issue #899
 
 - Issue: https://github.com/waigore/footballsim/issues/899
-- PRs: https://github.com/waigore/footballsim/pull/917
+- PRs: merged https://github.com/waigore/footballsim/pull/917 (main `e5ee5de`)
 - Platform(s) exercised: desktop Linux (Godot 4.7.2 under xvfb), 1600x900 and
   2560x1440 windows; handset design space 913x411
 

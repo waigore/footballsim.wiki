@@ -324,6 +324,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | #803 Non-match chrome type never grows with the window, and its footer hints are hairlines on a 411 dp phone | ready for review (merged #842) | [evidence/issue-803](evidence/issue-803) |
 | #865 Last-man foul rarely red; keeper skipped; no in-box DOGSO card | ready for review (merged #894) | [evidence/issue-865](evidence/issue-865) |
-| #899 New League's pinned fixture bar covers the leagues and draws twice when you scroll | ready for review (PR #917) | [evidence/issue-899](evidence/issue-899) |
+| #899 New League's pinned fixture bar covers the leagues and draws twice when you scroll | ready for review (merged #917) | [evidence/issue-899](evidence/issue-899) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
