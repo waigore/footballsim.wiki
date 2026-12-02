@@ -10,8 +10,8 @@
   gate), [#896](https://github.com/waigore/footballsim/pull/896) (merged; the
   time-sliced create/Continue), [#921](https://github.com/waigore/footballsim/pull/921)
   (merged; the first `BACK` flip) and
-  [#937](https://github.com/waigore/footballsim/pull/937) (the painted busy frame,
-  the resume-mean fix and the stepped-path timing).
+  [#937](https://github.com/waigore/footballsim/pull/937) (merged; the painted busy
+  frame, the resume-mean fix and the stepped-path timing).
 - Platform(s) exercised: Linux desktop (1600x900, Godot 4.7.2 under xvfb) for the
   chrome shots and the busy `BACK` frame; headless (tier 1) for the parity,
   resume and lifecycle suites. The scheduler is engine-side (a `Control._process`

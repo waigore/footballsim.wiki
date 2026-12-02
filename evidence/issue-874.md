@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/874
 - PRs: https://github.com/waigore/footballsim/pull/889 (merged, `8d1b460`),
   https://github.com/waigore/footballsim/pull/921 (merged; `BACK` flips to
-  `◌ WAITING`) and https://github.com/waigore/footballsim/pull/937 (the frame the
+  `◌ WAITING`) and https://github.com/waigore/footballsim/pull/937 (merged; the frame the
   label is drawn on is now the frame before navigation)
 - Platform(s) exercised: Linux desktop (1600x900, Godot 4.7.2 under xvfb) for
   the chrome shots; headless Godot 4.7.2 (`gd-tools`) for the door, key and

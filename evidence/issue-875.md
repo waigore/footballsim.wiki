@@ -4,8 +4,8 @@
 - Parent: [#873](https://github.com/waigore/footballsim/issues/873) (busy loading
   for create season, continue, and back)
 - PRs: [#896](https://github.com/waigore/footballsim/pull/896) (merged) and
-  [#937](https://github.com/waigore/footballsim/pull/937) (the stepped-path timing
-  and the resume league-mean fix)
+  [#937](https://github.com/waigore/footballsim/pull/937) (merged; the stepped-path
+  timing and the resume league-mean fix)
 - Platform(s) exercised: macOS arm64 desktop (1600x900) for the screenshots;
   headless (tier 1) for parity, resume and lifecycle. The scheduler is
   engine-side, so it is one code path on desktop and mobile.
