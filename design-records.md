@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261202-02](dr-20261202-02) | Non-match chrome has one vertical rhythm and one text-in-bounds rule | accepted | presentation |
 | [DR-20261202-01](dr-20261202-01) | Managers carry a real preferred shape and the dugout may switch it | accepted | rules-fidelity |
 | [DR-20261201-12](dr-20261201-12) | A last-man foul is one geometry, red outside the box and yellow-and-penalty inside | accepted | rules-fidelity |
 | [DR-20261201-11](dr-20261201-11) | Seven-player floor: short kick-off, abandon, and forfeit score | accepted | rules-fidelity |

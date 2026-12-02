@@ -26,6 +26,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #930 Manager preferred formations and matchday shape choice (container; covers #931, #932, #933, #934) | in progress | [evidence/issue-930](evidence/issue-930) |
+| #944 Non-match chrome vertical rhythm & text fit (container) | in progress (#945 layout, #946 VLM gate) | [evidence/issue-945](evidence/issue-945) |
+| #945 Apply shared vertical rhythm & text fit across non-match pages | in progress | [evidence/issue-945](evidence/issue-945) |
+| #946 Tighten UX VLM spacing & density rubrics | in progress | [evidence/issue-946](evidence/issue-946) |
 | #940 CI tier 2: alloy (availability) model never parsed (temporal keyword fields) | ready for review (merged #943) | [evidence/issue-940](evidence/issue-940) |
 | #901 The calendar paints the month on top of the fixture list | ready for review (merged #929) | [evidence/issue-901](evidence/issue-901) |
 | #903 A results row fits the away club at the size it paints | resolved (merged #927) | [evidence/issue-903](evidence/issue-903) |
