@@ -1,7 +1,7 @@
 # Evidence — issue #901
 
 - Issue: https://github.com/waigore/footballsim/issues/901
-- PRs: https://github.com/waigore/footballsim/pull/929
+- PRs: https://github.com/waigore/footballsim/pull/929 (merged)
 - Platform(s) exercised: desktop Linux (xvfb live capture, 1600x900 window on the
   1280x720 desktop canvas), plus the live catalogue pose for the league calendar
 
