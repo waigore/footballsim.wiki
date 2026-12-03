@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/978
 - Sub-issues: https://github.com/waigore/footballsim/issues/979, https://github.com/waigore/footballsim/issues/980
-- PRs: pending
+- PRs: https://github.com/waigore/footballsim/pull/984
 - Platform(s) exercised: Linux desktop 1600 × 900 capture (Godot 4 `opengl3`), plus headless layout suites at 1600 × 900, 913 × 411 and 730 × 411.
 
 ## Expected
@@ -32,7 +32,8 @@ restarts the grid.
 ![Calendar day list on the same two-column grid](images/issue-978-calendar-played.png)
 
 The CI `ux-vlm-shots` landing poses for `league-hub` and `league-calendar` are
-stored beside these images when the fix PR's first run publishes its artifact.
+`issue-978-league-hub-ci.png` and `issue-978-league-calendar-ci.png` beside
+these images.
 
 ### Logs
 
