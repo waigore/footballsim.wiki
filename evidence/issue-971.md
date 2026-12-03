@@ -1,7 +1,7 @@
 # Evidence — issue #971
 
 - Issue: https://github.com/waigore/footballsim/issues/971
-- PRs: https://github.com/waigore/footballsim/pull/995
+- PRs: https://github.com/waigore/footballsim/pull/995 (merged)
 - Platform(s) exercised: Linux headless (Godot 4.7.2); shared sim/data layer plus
   the hub's own `LeaguePlanSheet.layout`, no OS-specific path.
 

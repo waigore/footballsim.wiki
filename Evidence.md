@@ -343,5 +343,5 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #865 Last-man foul rarely red; keeper skipped; no in-box DOGSO card | ready for review (merged #894) | [evidence/issue-865](evidence/issue-865) |
 | #899 New League's pinned fixture bar covers the leagues and draws twice when you scroll | ready for review (merged #917) | [evidence/issue-899](evidence/issue-899) |
 
-| #971 Today's Fixtures repeats a competition heading and splits one league into blocks | in progress (PR #995) | [evidence/issue-971](issue-971) |
+| #971 Today's Fixtures repeats a competition heading and splits one league into blocks | ready for review (merged #995) | [evidence/issue-971](issue-971) |
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
