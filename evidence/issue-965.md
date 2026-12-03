@@ -1,7 +1,7 @@
 # Evidence — issue #965
 
 - Issue: https://github.com/waigore/footballsim/issues/965
-- PRs: (filled with the merged PR link)
+- PRs: https://github.com/waigore/footballsim/pull/1002
 - Platform(s) exercised: desktop (headless simulation) and the save schema
 
 ## Expected
