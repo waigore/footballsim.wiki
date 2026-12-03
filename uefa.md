@@ -32,18 +32,30 @@ was created with, exactly as `league_rules` works for the domestic leagues.
 
 ## Entrants
 
-Only the four shipped associations enter real clubs: England, Spain, Germany and
-Italy. Every other association that appears in the 2026/27 list enters a **stub**
-— a club record with a name, an association, colours and a playable rating band,
-and nothing else. A stub is first class everywhere a player meets it: it draws,
-it plays, it can be followed and watched, and it can win a competition. It is not
-licensed data, and no page claims otherwise.
+Only the five shipped associations enter real clubs: England, Spain, Germany,
+Italy and the Netherlands. Every other association that appears in the 2026/27
+list enters a **stub** — a club record with a name, an association, colours and a
+playable rating band, and nothing else. A stub is first class everywhere a player
+meets it: it draws, it plays, it can be followed and watched, and it can win a
+competition. It is not licensed data, and no page claims otherwise.
 
 The seed fills **237 places**: 81 in the Champions League, 45 in the Europa League
-and 111 in the Conference League. Thirty-one are real clubs — nine English, eight
-Spanish, seven German, seven Italian — and the other 206 are stubs drawn from 50
-associations. Every entrant is a club the encyclopedia can open: a foreign club
-the shipped countries never play still has a name, a country and eleven starters.
+and 111 in the Conference League. Thirty-seven are real clubs — nine English,
+eight Spanish, seven German, seven Italian and six Dutch — and the other 200 are
+stubs drawn from 50 associations. Every entrant is a club the encyclopedia can
+open: a foreign club the shipped countries never play still has a name, a country
+and eleven starters.
+
+**The Netherlands (frozen rank 6)** carries its own six places, and one of them is
+a new slot kind. The Eredivisie fills 1–2 into the Champions League league phase,
+3rd into UCL third qualifying round, the KNVB Beker winner into the Europa League
+league phase, 4th into UEL second qualifying round, and the **European play-off
+winner** into the Conference League second qualifying round. No league place
+fills that last slot, so the access row names a `playoff` entry. Its cup fallback
+is also Dutch, not the generic cursor: a KNVB winner already in the UCL places
+hands the UEL place to the **5th**, who leaves the play-off, so the field reads
+6–9. The `playoff` slot and that fallback are `C-GEOM-08` in
+[Season geometry constraints](season-geometry-constraints).
 
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
@@ -56,10 +68,10 @@ rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands | That season's final league places and its cup winners, in the published cascade |
 | Every other association | The same stub club ids in the same slots, season after season |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
-| A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named |
+| A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |
 
 - League places are spent in order across the three competitions: England's five
   Champions League places are its top five, its Europa League cup slot is the FA

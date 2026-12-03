@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — eleven leagues (234 clubs and their squads), their nine cups and supercups with 146 cup-pool stubs, and the 2026-27 snapshot calendars |
+| Shipped game | `data/pl_seed.sqlite` — thirteen leagues (272 clubs and their squads), their eleven cups and supercups with 172 cup-pool stubs, and the 2026-27 snapshot calendars |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -214,6 +214,7 @@ next to another.
 | Germany | Bundesliga · 2. Bundesliga (18 each) |
 | Italy | Serie A · Serie B (20 each) |
 | Spain | La Liga · La Liga 2 (20 · 22) |
+| Netherlands | Eredivisie (18) · Eerste Divisie (20) |
 
 A save never starts a lower tier without the tiers above it: the New League
 wizard cascades the choice ([UX — League season](ux/league-season)), and naming
@@ -273,6 +274,58 @@ always holds four eligible clubs, seeded in that same eligible order. A club is
 eligible unless its seed row carries `club.reserve_of`, the senior club's id. A
 filial keeps its table place and its standings row, and it relegates like any
 other club.
+
+### Dutch place bands (2026/27)
+
+| Competition | Automatic up | Play-offs | Automatic down |
+|-------------|-------------:|-----------|----------------|
+| Eredivisie | — | — | 17–18 → Eerste Divisie, and 16th into the nacompetitie |
+| Eerste Divisie | 1–2 | six entrants (own seven-club nacompetitie, one place) | none: the bottom reads `RELEGATED` only |
+
+The Eredivisie ships 3 / 1 / 0 Europe plus a four-club **European play-off** band
+(5th–8th), and its 16th plays the nacompetitie against six Eerste Divisie clubs.
+The Eerste Divisie promotes two automatically and sends four period winners plus
+the two highest-placed eligibles — six entrants, seeded by final league place —
+into the same seven-club bracket. Its floor reads `RELEGATED` with nowhere to go:
+the real Drop is a gated series against the amateur Tweede Divisie, which is
+deferred, so `relegation_places` is 0 and no Jong side can hold a promotion place
+(`club.reserve_of`). The pair, its bands and its whole end of season are
+[DR-20261203-06](dr-20261203-06).
+
+**The nacompetitie (standing seven-club shape).** Round 1 is three ties
+(#3 v #8, #4 v #7, #5 v #6 of the six entrants), round 2 is winner A v winner B
+and the Eredivisie 16th v winner C, then the final. Every tie is two legs, **no
+away goals**, and a level aggregate goes to extra time then penalties. In the two
+cross-tier ties the **Eredivisie club hosts the second leg** whatever its place —
+tier decides the venue, not position. Every leg is a settle-time synthetic tie
+from the season seed, exactly as the German Relegation is: no calendar rows. The
+2025/26 one-off shape (six Eerste Divisie clubs, the 16th entering only the
+final) was a World Cup-calendar grant; the game plays the standing law from
+season one.
+
+**The period titles, as data.** The Eerste Divisie's four periods are the
+`period_rounds` field on its `league_rules` row (`1-9,10-19,20-28,29-38`), read
+from the archived fixtures at settle. Each period crowns one winner, one place
+each; plus the two highest-placed eligible clubs without a place make six. A
+place is **substituted inside its own period** — a winner already up or already
+holding a place (a double period winner consumes one and passes the other) hands
+it to the next eligible club in that same period; a Jong side cannot hold a place
+and passes it down. Periods decide **entry**, the final table decides
+**seeding**. No period state is persisted: each period table is recomputed from
+the archive, so the in-season table is free and a refresh cannot break it.
+
+**The European play-off.** One leg per round at the higher-placed club: 5 v 8 and
+6 v 7, then a one-leg final at the higher place, extra time then penalties. The
+field reads the cup, because the winner enters UECL Q2:
+
+| KNVB winner finished | The cup's UEL LP slot | Play-off field |
+|----------------------|-----------------------|----------------|
+| 1–4 | the **5th** takes it and leaves the play-off | **6, 7, 8, 9** |
+| 5–8 | the **winner** takes it and leaves the play-off | the remaining three of 5–8, plus **9th** |
+
+With `uefa` off there is no place, so the ties are **not played** and the band
+still paints, with a named reason (the Serie B `_skipped` pattern). No silent
+outcome. The playoff is drawn at settle, after the KNVB final.
 
 ### The play-offs
 

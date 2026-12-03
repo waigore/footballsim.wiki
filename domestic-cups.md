@@ -25,12 +25,16 @@ league play-offs already use — extra time and penalties, no away goals.
 | Germany | DFL-Supercup (`DFLS`) | 2 | one match | no place |
 | Italy | Coppa Italia (`CI`) | 44 | 7 rounds, two-leg semi-finals | UEL league phase |
 | Italy | Supercoppa Italiana (`SCI`) | 2 | one match | no place |
+| Netherlands | KNVB Beker (`KNVB`) | 64 | 6 single-leg rounds | UEL league phase |
+| Netherlands | Johan Cruijff Schaal (`JCS`) | 2 | one match | no place |
 
 A country's cups are active when its **Domestic cups** toggle is on in New
-League (`DOMESTIC CUPS — ENGLAND`, `— SPAIN`, `— GERMANY`), default on whenever a
-competition of that country is active. The Italian pair needs the Italian
-pyramid ([#420](https://github.com/waigore/footballsim/issues/420)) and a
-country's own active league; a save without `SA` cannot run them.
+League (`DOMESTIC CUPS — ENGLAND`, `— SPAIN`, `— GERMANY`, `— NETHERLANDS`),
+default on whenever a competition of that country is active. A cup needs its
+country's own active league, so a save without `SA` cannot run the Coppa Italia
+and a save without `ER` cannot run the KNVB Beker. The Italian pair needs the
+Italian pyramid ([#420](https://github.com/waigore/footballsim/issues/420)) and
+the Dutch pair the Dutch pyramid ([#1010](https://github.com/waigore/footballsim/issues/1010)).
 
 Cups are **not** in the league cascade. A player may run the Premier League with
 or without the FA Cup, and turning a cup off never changes which leagues are
@@ -49,6 +53,7 @@ them (§Season two and later).
 | Copa del Rey | Preliminary: 20 fifth-tier stubs; round 1: 16 La Liga clubs (all except the Supercopa four) + 86 lower-tier stubs; round 32: the four Supercopa clubs |
 | DFB-Pokal | Round 1: 18 Bundesliga + 18 2. Bundesliga + 4 3. Liga stubs + 24 regional stubs |
 | Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs |
+| KNVB Beker | Round 1: 18 Eredivisie + 20 Eerste Divisie + 26 amateur stubs (the real 64-club field, cut to the seed) |
 
 A **stub** is a club record with a name, an association, colours and a playable
 rating band, and no licensed squad: the engine synthesises its eleven from that
@@ -72,7 +77,8 @@ seed, not a roll-forward:
 | DFL-Supercup | Bundesliga champion **Bayern Munich** v the runners-up **Borussia Dortmund** (Bayern won the double) |
 | Supercopa de España | La Liga champion **Barcelona**, runners-up **Real Madrid**, Copa del Rey winner **Real Sociedad**, runners-up **Atlético Madrid** |
 | Supercoppa Italiana | Serie A champion **Internazionale** v the runners-up **Napoli** (Inter won the double) |
-| UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter** |
+| Johan Cruijff Schaal | Eredivisie champion **PSV Eindhoven** v KNVB Beker winner **Go Ahead Eagles**, at the champion's ground |
+| UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter**, KNVB Beker winner **Go Ahead Eagles** |
 
 A cup winner already qualified for a higher European competition passes its
 place down the league table — the same cascade the published 2026/27 access list
@@ -99,6 +105,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Copa del Rey | Early rounds pair the lowest tier with La Liga clubs by region; the lower-division club hosts; Supercopa clubs are a separate pot in the round of 32 and round of 16 |
 | DFB-Pokal | Open draw; an amateur club hosts a professional one where the draw can pair them |
 | Coppa Italia | Seeded Serie A clubs enter the round of 16; the lower-division club hosts |
+| KNVB Beker | Open single-leg knockout; the lower-division club hosts every round; the final is neutral |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -121,7 +128,10 @@ Stadium; the Community Shield at Wembley Stadium; the Copa del Rey final at the
 Estadio de La Cartuja; the Supercopa de España at the King Abdullah Sports City;
 the DFB-Pokal final at the Olympiastadion Berlin; the DFL-Supercup at the Signal
 Iduna Park; the Coppa Italia final at the Stadio Olimpico; the Supercoppa
-Italiana at the Stadio Diego Armando Maradona. A neutral tie's venue is stored on
+Italiana at the Stadio Diego Armando Maradona; the KNVB Beker final at De Kuip.
+The Johan Cruijff Schaal is **not** neutral: it is played at the champion's
+ground, so the rollover writes the venue from the host club rather than freezing
+one. A neutral tie's venue is stored on
 the tie and its fixtures, the Poisson draw and the watched engine both drop the
 home edge (`C-KO-07`), and the pre-match, bracket and match chrome show both
 clubs as neutral sides at that ground rather than the home club's stadium. The
@@ -147,6 +157,8 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | DFL-Supercup | penalties, no extra time | — |
 | Supercopa de España | extra time, then penalties | — |
 | Supercoppa Italiana | extra time, then penalties | — |
+| KNVB Beker every round | extra time, then penalties | — |
+| Johan Cruijff Schaal | penalties, no extra time | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout
@@ -159,7 +171,8 @@ Each round's rule date is canonical: a tie is dated on its round's own date, not
 on a weekday rule. The shipped dates fall on cup nights — Tuesday and Wednesday,
 with the final in its own weekend slot — but the date, not the weekday, is what
 the save uses. The supercups open their season — the Community Shield and
-DFL-Supercup in August, the Supercopa and Supercoppa in January.
+DFL-Supercup in August, the Supercopa and Supercoppa in January, the Johan
+Cruijff Schaal in early August at the champion's ground.
 
 A cup date is fixed. When a cup tie shares a date with a league fixture, the
 **league** fixture yields: it is postponed to the next free midweek in its
@@ -202,12 +215,20 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - Copa del Rey winner → Europa League league phase
 - DFB-Pokal winner → Europa League league phase
 - Coppa Italia winner → Europa League league phase
+- KNVB Beker winner → Europa League league phase
 
 A winner already placed in the Champions League or Europa League through its
 league passes the place down that league's table, exactly as the access list's
 own notes do. The cascade is shown on the entrants reading, naming the club that
-took the place and why. When the UEFA feature is off, the cup winner is still
-crowned and still appears on the podium; it simply earns nothing continental.
+took the place and why. **The Netherlands is the one named exception** to the
+generic cursor: when the KNVB winner is already in the UCL places (1–4), the
+Europa League league-phase slot goes to the **5th**, who leaves the European
+play-off, and the field becomes 6–9 rather than 6–8 plus a ninth. The slot and
+that fallback are `C-GEOM-08` in
+[Season geometry constraints](season-geometry-constraints). When the UEFA feature
+is off, the cup winner is still crowned and still appears on the podium; it
+simply earns nothing continental, and the European play-off band still paints
+with a named reason.
 
 ## Save, load and the second season
 
