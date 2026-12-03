@@ -6,8 +6,10 @@ Parent: [#1016](https://github.com/waigore/footballsim/issues/1016). Sub-issues:
 [#1020](https://github.com/waigore/footballsim/issues/1020) UX,
 [#1022](https://github.com/waigore/footballsim/issues/1022) data.
 
-Merged: [#1040](https://github.com/waigore/footballsim/pull/1040) (squash
-`50659af`). Rules: [DR-20261203-09](dr-20261203-09).
+Merged: [#1040](https://github.com/waigore/footballsim/pull/1040) (core engine,
+squash `50659af`) and [#1051](https://github.com/waigore/footballsim/pull/1051)
+(seeded qualifying draws, live pots, club-coefficient readings; squash
+`6c7c18c`). Rules: [DR-20261203-09](dr-20261203-09).
 
 ## Expected outcome
 
@@ -44,6 +46,17 @@ seeded priors reproduce the shipped shape; the `uefa-access` domain proves it.
 The Europe hub at the shipped seed; the RANKINGS tab beside the competitions
 reads the live five-season order, the single-season EPS race and both the
 active (N+1) and provisional (N+2) place counts.
+
+
+## Follow-up (#1051)
+
+| Check | Result |
+|-------|--------|
+| Seeded qualifying draws | 14 UCL Q1 ties: 0 same-association, 14 with the higher-coefficient club on the second leg |
+| Live pots | pot ceremony and draw read `max(club five-year, 0.20 × association)`; `LeagueUefaBands` retired |
+| Club coefficient reading | a continental club's page carries `UEFA COEFFICIENT` — five-season, seeding value, association total, and the floor when it lifts the club |
+| Tiebreak caption | the league-phase table caption names PTS · GD · GF · AWAY GF · WINS · AWAY WINS · OPPONENTS · DISCIPLINE · COEFFICIENT |
+| Patch coverage / impacted suites | 92% patch coverage; impacted selection 137 tests green |
 
 ## Notes
 
