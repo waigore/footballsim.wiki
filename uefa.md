@@ -249,6 +249,7 @@ a competition.
 
 | Draw | Constraint |
 |------|-----------|
+| Qualifying and play-off rounds | Seeded against unseeded, split by live club coefficient; the higher-coefficient club hosts the second leg; no same-association pairing |
 | League phase | Pots honoured, two opponents per pot, one home and one away, no same-association pairing |
 | Knockout play-off | 9th–16th seeded against 17th–24th, no same-association pairing |
 | Round of 16 onward | Seeded bracket — the higher seed hosts the second leg, no same-association pairing before the quarter-final |
