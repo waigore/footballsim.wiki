@@ -36,6 +36,8 @@ press away in the left panel.
 | `TABLES` | The table sheet |
 | `CALENDAR` | The fixture calendar |
 | `TEAMS OF INTEREST` | The shortlist and its search |
+| `TRANSFERS` | The player market hub ([UX — Transfer hub](transfer-hub)) |
+| `JOBS` | The managerial job market ([UX — Jobs hub](jobs-hub)) |
 | `STATS` | Matchday reports and the podium |
 | `SYSTEM` | Quick Save, Save As, Load, Main Menu, Quit |
 

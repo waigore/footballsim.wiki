@@ -4,6 +4,8 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261203-07](dr-20261203-07) | Board patience is a board attribute, not the manager's in-match patience | accepted | god-mode-season |
+| [DR-20261203-06](dr-20261203-06) | Managers are first-class and the persona travels with the person | accepted | god-mode-season |
 | [DR-20261203-05](dr-20261203-05) | Stamina is one carried condition the body spends and earns back | accepted | rules-fidelity |
 | [DR-20261203-04](dr-20261203-04) | An auto fixture can mark an own goal at the watched rate | accepted | rules-fidelity |
 | [DR-20261203-03](dr-20261203-03) | The league fixture yields to a fixed cup, UEFA or one-off date | accepted | rules-fidelity |

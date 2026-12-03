@@ -22,6 +22,7 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | UEFA club competitions | [UEFA club competitions](uefa) | playable — UCL, UEL, UECL ([DR-20261128-15](dr-20261128-15)) |
 | Domestic cups and supercups | [Domestic cups and supercups](domestic-cups) | playable — FA Cup, Carabao Cup, Community Shield, Copa del Rey, Supercopa, DFB-Pokal, DFL-Supercup ([DR-20261128-17](dr-20261128-17)) |
 | Transfers | [Transfers](transfers) | specified — three records with the war and bid span, the deal lifecycle and bidding wars, loans, clauses, clearance and the god verbs ([DR-20261128-23](dr-20261128-23), [DR-20261128-27](dr-20261128-27), [DR-20261128-28](dr-20261128-28), [DR-20261129-05](dr-20261129-05)) |
+| Managerial jobs | [Managerial jobs](manager-jobs) | playable — first-class managers, exits, vacancy and caretaker, search, retirement, the career ledger and the god verbs ([DR-20261203-06](dr-20261203-06), [DR-20261203-07](dr-20261203-07)) |
 | Finances | [Finances](finances) | specified — one pound unit and three displays, the ledger, domestic FFP ([DR-20261128-24](dr-20261128-24), [DR-20261128-29](dr-20261128-29)) |
 | Multi-season | [Multi-season](multi-season) | specified — season-scoped schema and one ordered rollover ([DR-20261128-30](dr-20261128-30)) |
 | Registration and associations | [Registration and associations](registration) | specified — windows, per-competition lists, homegrown, permits ([DR-20261128-23](dr-20261128-23)) |

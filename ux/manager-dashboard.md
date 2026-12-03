@@ -2,37 +2,45 @@
 
 | Field | Value |
 |-------|-------|
-| **Purpose** | One manager: his club, the board his side carries into kick-off, and the temperament that runs the dugout |
-| **Entry** | The manager chip under a club page's header; crumb trail back to the club |
-| **Exits** | `‹ BACK`/`Esc` → club page; club chip → club page; `✕` |
-| **Rules** | [Match AI](match-ai) — the profile's temperament, levers and shape. This page only reads them ([DR-20261127-09](dr-20261127-09)) |
+| **Purpose** | One manager, followed by the person: his current club or none, the board his side carries, the temperament that runs the dugout, and his career and spells |
+| **Entry** | The manager chip under a club page's header; a Jobs hub row that names a manager; crumb trail back to the club |
+| **Exits** | `‹ BACK`/`Esc` → the previous page; a club chip → that club page; `✕` |
+| **Rules** | [Managerial jobs](manager-jobs), [Match AI](match-ai), [DR-20261203-06](dr-20261203-06), [DR-20261203-07](dr-20261203-07) |
 
 ## Regions
 
 | Region | Contents |
 |--------|----------|
-| Header | Club abbreviation, the manager's name, `CLUB · STADIUM · CITY` |
-| Competition chip | The competition his club plays in; tap to walk to that hub ([DR-20261126-01](dr-20261126-01)) |
-| Board | `FORMATION` and `MENTALITY` — the two figures `Tactics.from_team` hands the match, so the page cannot disagree with kick-off |
+| Header | The manager's name; eyebrow reads `CLUB · DIVISION` while seated, `UNEMPLOYED` or `RETIRED` otherwise; subtitle `ASSOCIATION · AGE <n>` |
+| Seat chip | The club he is seated at, or the status word alone for a free or retired man |
+| Identity | `STATUS`, `ASSOCIATION`, `CLUB`, `DIVISION`, `BOARD` (the seat's patience as a percentage, [DR-20261203-07](dr-20261203-07)), `PREFERRED` and `TODAY` while seated, `MENTALITY` |
 | Temperament | Five bars, `REACTIVE`, `STUBBORN`, `RISK`, `PATIENCE`, `SUB STYLE`, on the same 0–100 scale the player page uses, then his one-line trait in the note under them |
-| Preferred levers | The levers his profile lists, in caps and dot-separated — what he reaches for when he changes the game |
-| Club chip | Tap to walk back to the club page |
+| Preferred levers | The levers his own profile lists, in caps and dot-separated — what he reaches for when he changes the game |
+| Career | `SEASONS`, `GAMES`, `WON`, `DRAWN`, `LOST`, goals for and against, `POINTS`, `PPG`, league-season `PACE`, `TROPHIES` |
+| Spells | One row per club spell: club, dates, role (`PERMANENT` / `CARETAKER`), games, W/D/L, points, trophies; newest first |
+| Honours | One note naming each competition and the count, when he has won any |
 
 ## Actions
 
-- The club chip and the competition chip are the links out of the page besides back.
+- The club chip walks to the club page; the competition chip walks to its hub.
+- The page follows the person: after a move it still opens for that manager with
+  his new club.
 - Scroll: wheel, trackpad pan, drag, `W`/`S`, arrows, `PgUp`/`PgDn`, `Home`/`End`.
 
 ## States
 
 | State | Feedback |
 |-------|----------|
-| No authored temperament | The page keeps the name, club and board, and says `NO TEMPERAMENT RECORDED · THIS CLUB PLAYS THE LEAGUE'S DEFAULT` — it never draws a made-up bar |
-| Snapshot club | The five leagues outside the Premier League ship a real manager name and no temperament; the page reads the name and the note, nothing else |
+| Seated | Eyebrow `CLUB · DIVISION`; `PREFERRED` and `TODAY` both present; `BOARD <n>%` |
+| Unemployed | Eyebrow `UNEMPLOYED`; the persona's own `PREFERRED` and no `TODAY` |
+| Retired | Eyebrow `RETIRED`; career and spells stay read-only |
+| No career yet | The career block reads zero games rather than inventing a record |
+| Snapshot club (no save) | The page falls back to the club's seeded profile: identity, persona and board, with career and spell blocks absent rather than zero |
 
 ## Platform notes
 
-- The bars are the page's own reading, not the club's tactical profile: they come
-  from the manager's profile, so a phone and a desktop draw the same five.
-- The levers line is one note, never a wrapping paragraph, so the block below it
-  keeps its place on the touch pitch.
+- The bars come from the manager's own row, so a phone and a desktop draw the
+  same five.
+- The spell table scrolls horizontally when narrow rather than dropping columns.
+- A `BOARD` percentage and a `PATIENCE` bar are two separate readings on purpose
+  — one is the club's tolerance, one is the coach's temperament.

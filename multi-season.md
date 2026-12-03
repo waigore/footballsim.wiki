@@ -39,8 +39,8 @@ step** to `save_meta['rollover_trace']`; `RolloverConstraints` compares the trac
 to the registry, so this page must not restate a second list
 ([C-ROLL-02](rollover-constraints)). In outline the declared steps, in order:
 close the finished season (settle, archive, amortise); move the calendar and age
-the squads (calendar, age, dispose, loans, contracts, youth); write the season's
-money and clear live state (finance_tick, clear_live, reset_wars); bump the
+the squads (calendar, age, dispose, loans, contracts, jobs_review, youth); write
+the season's money and clear live state (finance_tick, clear_live, reset_wars); bump the
 season and rebuild the competitions (season_bump, cup_pools_reset,
 europe_entries, cup_pools, fixtures); apply sanctions, lists and the XI
 (ffp_sanctions, lists, standings, xi, finance_roll); then start the clock and the
@@ -71,6 +71,11 @@ player again when there is room ([DR-20261130-04](dr-20261130-04)).
   eleven highest rated or above his competition's median rating — an option year
   is exercised first (+10% wage) — and the rest become free agents
   ([DR-20261128-32](dr-20261128-32)).
+- **The dugout review:** the same rollover runs `jobs_review` after `contracts`:
+  the end-of-season review, manager contract expiry, age-based retirement,
+  close-season appointments and the unemployed-pool top-up, then new trophies are
+  credited to the men seated on the day ([Managerial jobs](manager-jobs),
+  [DR-20261203-06](dr-20261203-06)).
 
 ## New season on the podium
 
