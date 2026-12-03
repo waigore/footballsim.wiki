@@ -2,8 +2,9 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1034
 - Design: [DR-20261203-11](dr-20261203-11) (clarified on #1036)
-- PRs: pending
-- Platform(s) exercised: macOS desktop 1600 × 900 capture (Godot 4.7.2 `opengl3`), plus headless layout suites at 1600 × 900, 913 × 411 and 730 × 411.
+- PRs: https://github.com/waigore/footballsim/pull/1043
+- Platform(s) exercised: Linux capture from the `ux-vlm` CI job (Godot 4.7.2 `opengl3`,
+  1600 × 900), plus headless layout suites at 1600 × 900, 913 × 411 and 730 × 411.
 
 ## Expected
 
@@ -20,29 +21,26 @@
 
 ### Screenshots
 
-Today's Fixtures, 1600 × 900. The pending rows read on fixed bands: the kick-off time occupies one
+Today's Fixtures, 1600 × 900. Pending rows read on fixed bands: the kick-off time occupies one
 gutter set by the widest time in the list, home names down one edge, `v` on each row's midline, away
 names right-aligned to the far band clear of the `AUTO` chip lane. Two equal columns, and the
-Confererence League head spans the sheet and restarts the grid.
+conference-league head spans the grid and restarts it.
 
-![Today's Fixtures pending rows on the shared bands](images/issue-1034-league-hub-1600.png)
+![Today's Fixtures pending rows on the shared bands](images/issue-1034-league-hub.png)
 
-Europe Tonight, 1600 × 900. The `TONIGHT` list now fills the same two equal columns left to right
+Europe Tonight, 1600 × 900 — the `TONIGHT` list now fills the same two equal columns left to right
 instead of one full-width column.
 
-![Europe Tonight on the Results grid](images/issue-1034-league-europe-1600.png)
+![Europe Tonight on the Results grid](images/issue-1034-league-europe.png)
 
 The Calendar day list, 1600 × 900: the pending cards under the month grid keep the same two name
 edges.
 
-![Calendar day list on the shared bands](images/issue-1034-league-calendar-1600.png)
+![Calendar day list on the shared bands](images/issue-1034-league-calendar.png)
 
-The cup draw body (this catalogue season runs no domestic cup, so the empty state is what the
-landing pose shows) and the match report, which keeps its two event columns on the same bands.
+The match report keeps its two event columns on the same bands.
 
-![Cup draw landing pose](images/issue-1034-league-cups-1600.png)
-
-![Match report on the shared bands](images/issue-1034-match-report-1600.png)
+![Match report on the shared bands](images/issue-1034-match-report.png)
 
 ### Logs
 
@@ -58,6 +56,9 @@ arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08)
 
 python tools/select_impacted_tests.py --base origin/main --check-complete
 impact map complete (694 paths)
+
+CI on PR #1043: tests (4m02), e2e-smoke, arch-lint, no-comments-lint, tools-hygiene,
+docs-lint and every constraints lint — all pass.
 ```
 
 The suites pin:
@@ -80,7 +81,10 @@ The suites pin:
 | Calendar day list (pending) | fixed bands on `ResultCard` |
 | Cup draw pairs | one pot column from the widest label, fixed home/away bands |
 | Results roundup | unchanged — it is the pattern |
-| Europe draw rows | unchanged (`_row_at` already used fixed inset / mid / 0.52) |
+| Europe draw rows | unchanged (`_row_at` already used a fixed inset / mid / 0.52) |
+
+The cup draw body has no live pose in this catalogue season (the seed runs no domestic cup), so its
+columns are pinned by `test_the_cup_draw_pair_columns_ignore_the_pot_label` rather than a screenshot.
 
 ## Notes
 
