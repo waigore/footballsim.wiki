@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/978
 - Sub-issues: https://github.com/waigore/footballsim/issues/979, https://github.com/waigore/footballsim/issues/980
-- PRs: https://github.com/waigore/footballsim/pull/984
+- PRs: https://github.com/waigore/footballsim/pull/984 (merged)
 - Platform(s) exercised: Linux desktop 1600 × 900 capture (Godot 4 `opengl3`), plus headless layout suites at 1600 × 900, 913 × 411 and 730 × 411.
 
 ## Expected

@@ -144,7 +144,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #978 Fixture lists: Results-style 2-column grid (container #979, #980) | in progress | [evidence/issue-978](evidence/issue-978) |
+| #978 Fixture lists: Results-style 2-column grid (container #979, #980) | ready for review (merged #984) | [evidence/issue-978](evidence/issue-978) |
 | #878 Injury recovery only heals on month ticks and is wiped at season end | ready for review (merged #886) | [evidence/issue-878](evidence/issue-878) |
 | #438 FM-style transfer and loan market (container) | ready for review (all 17 sub-issues closed) | [evidence/issue-438](evidence/issue-438) |
 | #439 Transfer market L0: scope lift, wiki domains and Design Records | resolved (merged #479) | [evidence/issue-439](evidence/issue-439) |
