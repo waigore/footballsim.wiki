@@ -25,17 +25,24 @@ gutter set by the widest time in the list, home names down one edge, `v` on each
 names right-aligned to the far band clear of the `AUTO` chip lane. Two equal columns, and the
 Confererence League head spans the sheet and restarts the grid.
 
-![Today's Fixtures pending rows on the shared bands](images/issue-1034-hub-1600.png)
+![Today's Fixtures pending rows on the shared bands](images/issue-1034-league-hub-1600.png)
 
 Europe Tonight, 1600 × 900. The `TONIGHT` list now fills the same two equal columns left to right
 instead of one full-width column.
 
-![Europe Tonight on the Results grid](images/issue-1034-europe-1600.png)
+![Europe Tonight on the Results grid](images/issue-1034-league-europe-1600.png)
 
 The Calendar day list, 1600 × 900: the pending cards under the month grid keep the same two name
 edges.
 
-![Calendar day list on the shared bands](images/issue-1034-calendar-1600.png)
+![Calendar day list on the shared bands](images/issue-1034-league-calendar-1600.png)
+
+The cup draw body (this catalogue season runs no domestic cup, so the empty state is what the
+landing pose shows) and the match report, which keeps its two event columns on the same bands.
+
+![Cup draw landing pose](images/issue-1034-league-cups-1600.png)
+
+![Match report on the shared bands](images/issue-1034-match-report-1600.png)
 
 ### Logs
 
