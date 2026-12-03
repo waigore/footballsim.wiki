@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261203-09](dr-20261203-09) | Europe rebuilds its access list from live coefficients | accepted | rules-fidelity |
 | [DR-20261203-08](dr-20261203-08) | The Netherlands plays the standing KNVB law: period titles, a seven-club nacompetitie and a cup-dependent European play-off | accepted | rules-fidelity |
 | [DR-20261203-07](dr-20261203-07) | Board patience is a board attribute, not the manager's in-match patience | accepted | god-mode-season |
 | [DR-20261203-06](dr-20261203-06) | Managers are first-class and the persona travels with the person | accepted | god-mode-season |

@@ -80,6 +80,16 @@ memberships, and a `Link` with its promotes and relegates sets. Each file under
 be satisfiable. It runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never
 during gameplay.
 
+## The UEFA access domain (cited, not extended)
+
+Live European places, pots and the league-phase closure are proved in their own
+domain, `uefa-access` (`C-UEFA-01`…`C-UEFA-09`), at
+[UEFA access constraints](uefa-access-constraints). This page keeps the club,
+league and cup membership and cites it: a club still holds one live European
+entry (`C-GEOM-02`) whatever the access rebuild writes, and the access domain
+cites that fact rather than restating it. The two move together — see
+[DR-20261203-09](dr-20261203-09).
+
 ## Where the rules live
 
 - The pyramid swap and the tie: [Season](season) and

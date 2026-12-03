@@ -11,24 +11,66 @@ each keeps its own table, fixtures and ledger. The screens live in
 The domestic pages stay the mechanics source of truth for their own leagues. This
 page covers only what is continental.
 
-## The frozen access list
+## The live access list
 
-The entry **shape** is **frozen at 2026/27**: which association gets how many
-places, in which round, and which domestic source fills each place. It is not
-recomputed from live coefficients, it does not roll on with results, and a save
-never recalculates it. A coefficient table is a multi-season object, and the game
-ships none — so the bands are minted once and stored, and only the membership
-changes from season to season.
+The entry **shape is rebuilt from live coefficients**, not frozen: how many
+places an association gets, in which round, follows its rank in the five-season
+association ranking, and an association that climbs inherits the bundle of the
+rank it reaches. The game ships **five prior seasons** of association and club
+coefficients for every association, so the ranking is legal from season one and
+the seeded prior order reproduces the shipped 2026/27 shape exactly.
 
-| What is frozen | Where it comes from |
-|----------------|---------------------|
-| Which association gets how many places, in which round | The published 2026/27 access list, per competition's `access` and `shape` |
-| Which pot a league-phase club sits in | A frozen coefficient band per entrant, in the competition's `pot_bands` |
-| Which clubs fill the shipped countries' places, season one | Real 2025/26 league finishes and cup winners |
-| Which clubs fill every other association's places | Stub clubs, one per entrant, the same ids every season |
+| What moves | From |
+|------------|------|
+| Which association gets how many places, in which round | The access-by-rank table, picked by the live ranking |
+| Which pot a league-phase club sits in | `max(club five-season total, 0.20 × association five-season total)` |
+| Which clubs fill the shipped countries' places | That season's league finishes and cup winners, in the cascade |
+| Which clubs fill every other association's places | Authored stub clubs; a gained place pulls the next reserve stub, a lost place releases the lowest-coefficient entrant |
 
-A later seed refresh replaces the list wholesale; an open save keeps the copy it
-was created with, exactly as `league_rules` works for the domestic leagues.
+An open save keeps the ledger and binding it was created with, exactly as
+`league_rules` works for the domestic leagues.
+
+## Coefficients, lags and honours
+
+The sim implements the exact Annex D formulas; the seed's table is the machine copy.
+
+- **Points.** Qualifying and play-off results earn the **association** 1 win /
+  0.5 draw; a shootout counts as a draw. League-phase and knockout results earn
+  the club and the association 2 win / 1 draw.
+- **Bonuses.** A league-phase finishing bonus per place above 24th (UCL 6.0 base
+  to 12.0 for 1st, UEL to 6.0, UECL to 4.0) and knockout progression from the
+  round of 16 (+1.5 UCL, +1.0 UEL, +0.5 UECL). The knockout play-off pays match
+  points only.
+- **Minima.** Reaching the UEL league phase guarantees 3.0 and the UECL league
+  phase 2.5 for the club coefficient; a qualifying exit takes a fixed round
+  floor. Minima never raise an association's coefficient.
+- **Association season coefficient.** The association's club points divided by
+  the distinct clubs it entered, truncated to three decimals.
+- **Lags.** Season N's results settle at the rollover. They award the EPS and
+  title holders for season N+1, and the ranking at the end of N binds the base
+  access list for season N+2. Seasons one and two share the shipped 2026/27
+  shape; season three is the first moved by results.
+- **EPS.** Exactly two places each season, to the two associations with the best
+  single-season coefficient of the previous season, each entering its best club
+  not already in the league phase. Stub associations are eligible.
+- **Title holders.** The UCL and UEL winners enter the UCL league phase. When a
+  winner already qualified through its league, its slot is not passed down: the
+  access list's vacancy variant rebuilds the champions path so the league phase
+  still holds exactly 36. When a winner finished outside its association's
+  domestic European places, the association gains an extra place.
+
+## League-phase composition
+
+Each competition's league phase holds exactly 36 clubs, composed as
+`1 UCL TH + 1 UEL TH + 2 EPS + rank places + qualifying winners = 36`, and every
+qualifying round's field is even so its ties pair cleanly. A short or long field
+is a reported defect, never something a slice absorbs.
+
+## Special associations
+
+Liechtenstein enters one club in the UECL second qualifying round main path at
+every rank and never takes a league place. Russia has no entrant and no rank
+allocation.
 
 ## Entrants
 
@@ -63,26 +105,32 @@ place down its league table, and the cascade is named on the entrants reading
 rather than hidden. The cups themselves are
 [Domestic cups and supercups](domestic-cups).
 
-**Season two and later** keeps the shape and replaces the membership at the
-rollover ([Multi-season](multi-season)):
+**Season two and later** rebuilds the shape from the ranking and replaces the
+membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
 | England, Spain, Germany, Italy, the Netherlands | That season's final league places and its cup winners, in the published cascade |
-| Every other association | The same stub club ids in the same slots, season after season |
+| Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |
+| An association granted an EPS | Its best club not already in the league phase, labelled **EPS** |
+| A title holder | A UCL league-phase place, labelled **UCL / UEL TITLE HOLDER** |
 
 - League places are spent in order across the three competitions: England's five
   Champions League places are its top five, its Europa League cup slot is the FA
   Cup winner, and its Conference League slot is the League Cup winner.
 - **A club is entered once.** The place it takes is consumed, so a cup winner who
   finished in a higher competition's places passes the cup place down.
-- **No title-holder slot.** The previous Champions League and Europa League
-  winners enter through their association's places like any other club; the seed
-  has no separate space for them.
-- The entrants reading names every club with its place: `PL 3RD`,
-  `FA CUP WINNER`, `CARRIED OVER`, `STUB SLOT`, newest round first.
+- **Title holders enter the league phase.** The previous Champions League and
+  Europa League winners take a UCL league-phase place; a winner already in its
+  league's places rebuilds the champions path rather than passing a place down,
+  and one outside domestic Europe adds an association place.
+- The entrants reading names every club with its place: `EPS`,
+  `UCL TITLE HOLDER`, `UEL TITLE HOLDER`, `LEAGUE PLACE`, `CUP WINNER`,
+  `CASCADE FALLBACK`, `CARRIED OVER`, `STUB SLOT`, newest round first. A
+  title-holder vacancy that rebuilds the champions path is captioned once at the
+  top of the list.
 
 ## The path
 
@@ -141,26 +189,17 @@ competition, and a club that loses there is out of Europe.
 | Europa League | 36 | 8 | 4 | 4 |
 | Conference League | 36 | 6 | 3 | 3 |
 
-Each club is seeded into one of four **pots** of nine by its frozen coefficient
-band. A club plays two opponents from each pot — one at home, one away — and
-never meets a club from its own association. The Conference League plays three
-pots' worth of pairs and leaves one pot unpaired, so its six games are spread
-across the same four bands as evenly as six allows.
+Each club is seeded into one of four **pots** of nine by its live seeding value,
+`max(club five-season total, 0.20 × association five-season total)`. A club plays
+two opponents from each pot — one at home, one away — and never meets a club from
+its own association. The Conference League plays three pots' worth of pairs and
+leaves one pot unpaired, so its six games are spread across the same four pots as
+evenly as six allows.
 
-The band is **stored, not measured**: the seed mints each entrant's band once —
-the top nine entrants of a competition are band 1, the next nine band 2, the next
-nine band 3, and the rest band 4 — and the draw ranks the field by that band,
-never by squad strength, filling pots of nine from the ranked field. The rules
-are:
-
-| Case | Band |
-|------|------|
-| The club already carries one | It keeps it, across every season |
-| The club enters without one | The **median** band of its association's other entrants in that competition |
-| Its association has no other entrant | Pot three of four |
-
-A band inherited this way is written into the save, so the club carries it from
-then on.
+The value is **measured, not stored**: the draw ranks the field by the seeding
+value, tie-break latest season then prior season then club name, and the UCL
+title holder is pot-one seed one. A club whose own total is lifted by the
+association floor reads both numbers on its page rather than a blended figure.
 
 | Place after the league phase | What happens |
 |------------------------------|--------------|
@@ -169,11 +208,11 @@ then on.
 | 17th–24th | Knockout play-off, unseeded |
 | 25th–36th | Out of the competition |
 
-The table ranks by points, then goal difference, then goals for, then club name —
-the same order the domestic tables use, so one table order serves the whole game.
-UEFA's own longer list (away goals, wins, away wins, disciplinary points, club
-coefficient) is **not** modelled, and the table page says so rather than
-pretending to a fuller sort.
+The table ranks by the full Article 18 chain: points, goal difference, goals for,
+away goals for, wins, away wins, opponents' points, opponents' goal difference,
+opponents' goals for, disciplinary points, club coefficient, then club name. The
+table caption names the chain, and an expanded row shows the club coefficient
+when the sort reaches it.
 
 ## Knockouts
 
@@ -291,10 +330,8 @@ mark an interest-held tie `FOLLOWED` as the league hub does
 
 ## What Europe does not do
 
-- **No coefficient roll.** The access list is frozen at 2026/27, so a later
-  season's entrants come from the rollover's regenerated entry pools, not from a
-  coefficient table, and the bands themselves never move
-  ([Multi-season](multi-season)).
+- **No Super Cup, no mid-season shape rewrite, no live UEFA.com feed.** The
+  access list rolls only at the rollover ([Multi-season](multi-season)).
 - **No separate UEFA financial rule set, no home-grown chores and no career
   inbox.** Squad registration itself is real and lives in
   [Registration and associations](registration): the Champions League, Europa

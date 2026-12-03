@@ -38,9 +38,10 @@ therefore never skip a window ([Registration and associations](registration)).
 step** to `save_meta['rollover_trace']`; `RolloverConstraints` compares the trace
 to the registry, so this page must not restate a second list
 ([C-ROLL-02](rollover-constraints)). In outline the declared steps, in order:
-close the finished season (settle, archive, amortise); move the calendar and age
-the squads (calendar, age, dispose, loans, contracts, jobs_review, youth); write
-the season's money and clear live state (finance_tick, clear_live, reset_wars); bump the
+close the finished season (settle, archive, uefa_coefficients, amortise); move the
+calendar and age the squads (calendar, age, dispose, loans, contracts,
+jobs_review, youth); write the season's money and clear live state (finance_tick,
+clear_live, reset_wars); bump the
 season and rebuild the competitions (season_bump, cup_pools_reset,
 europe_entries, cup_pools, fixtures); apply sanctions, lists and the XI
 (ffp_sanctions, lists, standings, xi, finance_roll); then start the clock and the
@@ -101,8 +102,8 @@ new-save prompt; nothing is backfilled or migrated
 
 - No training, no development, no player decline.
 - No mid-season seed refresh of a live save.
-- No live coefficients: the UEFA access list is frozen at 2026/27 and entry
-  pools are regenerated from the season's own league places and cup winners.
+- No mid-season shape rewrite: the UEFA access list rolls only at the rollover,
+  under the two-season base lag and the one-season EPS/title-holder lag.
 
 ## For agents
 
