@@ -23,7 +23,7 @@ Today's Fixtures hub, live capture at 1600x900 (clean calendar, no conflict chip
 
 ![league hub](images/issue-985-league-hub.png)
 
-`sha256 aeff88d789f184572e6fd7025cb219d45b4ad383ad5fdceaac87ad27a4709780`
+`sha256 697de4c9f466b984c1d4dec65b28ab59e641d9c59364ad1eb5c957ec511d9bda`
 
 
 ### Seeded regression
