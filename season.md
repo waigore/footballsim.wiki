@@ -65,6 +65,11 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
 - A Continue plays the fixtures due on the current date in **every active
   competition**. If that date still holds a **Watch**, Continue then hands the
   viewer the next one; once no watch is left the clock moves on.
+- No club plays two fixtures on one date. A cup, UEFA or one-off fixture keeps
+  its fixed date; a league fixture on that date is **postponed** to the first
+  free midweek in its own league's window, then to any free date. It moves
+  forward only, never past the league's final matchday, and keeps its matchday
+  label ([DR-20261203-03](dr-20261203-03)).
 - **Fixture days** (default): the clock jumps to the next date that has pending
   fixtures in any active league. **Every day**: it walks one calendar day at a
   time, and matches are played as their date arrives.
@@ -125,6 +130,16 @@ See [DR-20261125-09](dr-20261125-09) and
 | Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
+They are presentation only: a kick-off time never decides a collision, and a
+real import may leave one blank.
+
+A collision is decided by date alone, and the league game is the one that
+gives way. Real mode still imports the snapshot dates as its starting calendar,
+but a league fixture may be postponed during the season exactly as it is in the
+real season. An existing save repairs any unplayed collision when it loads;
+played results are left alone. A fixed-vs-fixed collision is a calendar
+authoring error — the save surfaces it and never moves a fixed tie
+([Fixtures constraints](Fixtures-constraints)).
 
 ## Promotion and the Relegation
 

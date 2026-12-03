@@ -211,14 +211,26 @@ skipped ceremony still leaves the same competition.
 
 UEFA nights sit on the shared clock beside the domestic leagues.
 
-| Window | Nights |
-|--------|--------|
-| Qualifying | July–August, Tuesday and Wednesday |
-| League phase | September–January, Wednesday for the UCL, Thursday for the UEL and UECL |
-| Knockout play-off | February, Tuesday and Wednesday |
-| Round of 16 | March, Tuesday and Wednesday |
-| Quarter-final, semi-final | April, Tuesday and Wednesday |
-| Final | Late May / early June, one Wednesday |
+| Window | Date |
+|--------|------|
+| Qualifying | July–August |
+| League phase | September–January, one matchday grid from the league-phase anchor |
+| Knockout play-off | February |
+| Round of 16 | March |
+| Quarter-final, semi-final | April |
+| Final | Late May / early June |
+
+Each round's rule date is canonical: a tie is dated on its round's own date. The
+round dates fall on the traditional UEFA nights, but the date, not a weekday
+rule, is what the save uses. The league phase places each of its matchdays on
+one date from the anchor rather than spreading a matchday across Tuesday,
+Wednesday and Thursday.
+
+A UEFA date is fixed. When a tie shares a date with a league fixture, the
+**league** fixture yields and is postponed to the next free midweek in its own
+league's window; the UEFA tie stays on its round date, so the bracket and
+draw keep reading that date. See [DR-20261203-03](dr-20261203-03) and
+[Fixtures constraints](Fixtures-constraints).
 
 `Continue` settles every UEFA fixture due on the day being advanced, in
 competition order, in chunks — a midweek round is settled the same way a domestic

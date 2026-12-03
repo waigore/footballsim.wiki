@@ -155,9 +155,19 @@ and reuse `LeagueShootout`.
 
 ## The calendar
 
-Cup nights are midweek: Tuesday and Wednesday, with the final in its own weekend
-slot. The supercups open their season — the Community Shield and DFL-Supercup in
-August, the Supercopa and Supercoppa in January.
+Each round's rule date is canonical: a tie is dated on its round's own date, not
+on a weekday rule. The shipped dates fall on cup nights — Tuesday and Wednesday,
+with the final in its own weekend slot — but the date, not the weekday, is what
+the save uses. The supercups open their season — the Community Shield and
+DFL-Supercup in August, the Supercopa and Supercoppa in January.
+
+A cup date is fixed. When a cup tie shares a date with a league fixture, the
+**league** fixture yields: it is postponed to the next free midweek in its
+league's window, and the cup tie stays on its round date. The bracket and draw
+read the round date, so they stay correct without a per-tie rewrite. A one-off
+date such as a supercup is reserved from the season start, and the
+participants' league games on it yield. See [DR-20261203-03](dr-20261203-03) and
+[Fixtures constraints](Fixtures-constraints).
 
 `Continue` settles a cup night in the same chunk a league matchday uses, so a
 124-club round cannot freeze the screen. A cup tie is auto-simmed by default: it
