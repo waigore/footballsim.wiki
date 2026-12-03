@@ -31,7 +31,7 @@ suites `test_clip_wait`, `test_goal_highlights`, `test_match_phase_constraints`,
 
 ### Screenshot
 
-![Today's Fixtures hub after the fix](images/ux-pr969-league-hub.png)
+![Today's Fixtures hub after the fix](images/ux-pr969b-league-hub.png)
 
 ## Notes
 
