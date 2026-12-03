@@ -48,20 +48,29 @@ Tiers name the proof that owns the predicate:
 | C-MATCH-20 | Every version 2 frame carries the referee's position and facing. On-pitch means 3 <= x <= L-3 and 3 <= y <= W-3, the bounds the engine clamps to. A version 1 frame carries no referee field. | A, B |
 | C-MATCH-21 | The goal frame's clock reads the report's minute: ceil(clock / 60) equals the report minute. | A, B |
 | C-MATCH-22 | The same seed, XI and report row rebuild a byte-identical pack after GoalHighlight.pack; a changed seed changes it. | B |
-| C-MATCH-23 | The auto draw path builds packs through the director, and no goal_vignette module exists in the tree. | A |
+| C-MATCH-23 | The auto draw path builds packs through `GoalClipBuild`, and no goal_vignette module exists in the tree. | A |
 | C-MATCH-24 | A pack's frame times start at 0, increase, sample at 12 fps, and keep at least one frame after the goal frame. | A, B |
+| C-MATCH-25 | Over the pre-goal frames of a drawn pack, at least ceil(0.68n) bodies travel two metres, at least ceil(0.55n) show a step of 0.08 metres, and at least ceil(0.36n) still step in the last second, where n is the body count. | A, B |
+| C-MATCH-26 | Every drawn pack reaches its goal before the pack ends, with the goal frame crediting the report's scorer and the assist the request carries. | A, B |
+| C-MATCH-27 | An own-goal tag rides a goal row credited to the side that gained it, names a defender on the conceding side, is never also a penalty, any assist on it belongs to the benefiting side, and the same seed rebuilds the same tag. | A, B, C |
 
 ### Goal-clip terms
 
 - **on-pitch**: `3 <= x <= L-3` and `3 <= y <= W-3`, the same bounds
   `_update_referee` clamps to.
 - **reads the minute**: `ceil(clock / 60) == report minute`.
-- **same pack**: byte equality after `GoalHighlight.pack`, not frame equality.
-  The invariant is over `(seed, XI, report row)`, because the XI depends on
-  availability, ineligibility and lineup state at draw time.
+- **same pack**: byte equality after `GoalHighlight.pack`, not frame equality;
+  compression is deterministic in Godot, so the byte compare is the stricter
+  claim. The invariant is over `(seed, XI, report row)`, because the XI depends
+  on availability, ineligibility and lineup state at draw time.
 
 ## The defects this domain fixes
 
+- **Score-only ties.** Play-off and relegation ties used to sample a score and
+  write nothing else. They now write a full AUTO report through `TieReports`,
+  so those legs carry goals, assists, cards, injuries, player lines and
+  absences like a league or cup fixture. Extra-time goals land after 90 and the
+  tie's winner is still the sampled one.
 - **Extra time in AUTO legs.** A cup or continental knockout leg that went past
   90 used to stamp every event inside regulation. `LeagueCupTie.simulate` now
   returns the extra-time goals per side, and `MatchEvents.side` draws those
@@ -77,18 +86,27 @@ Tiers name the proof that owns the predicate:
   booking per player and turns the next into a red marked `second_yellow`, at a
   later minute, and removes the player for the rest of the report. The flag is
   stored in `match_event.second_yellow` so the oracle can check it.
-- **A score the report cannot attribute.** A goal was dropped when the picker
-  found nobody left on the pitch, so the saved score could hold a goal the
-  report never named. `MatchEvents.side` now draws the goal at a minute when a
-  chosen player was still on, and `LeagueSeasonSim` reduces the saved score to
-  the goal events it wrote. The oracle checks every played fixture's goal-event
-  count against its saved score.
 - **Goal clips short of the scoreline.** `LeagueHighlights.store_auto` walked the
   goal events and incremented a running score from those rows alone. When the
   event list fell short of the saved score, the clips were short too, and nothing
   caught it. The clips now share the report's domain: each played fixture gets
   one clip per goal event, the clip count matches the saved score, the clips list
   in minute order and the running score on the last clip is the saved score.
+- **A score the report cannot attribute.** A goal was dropped when the picker
+  found nobody left on the pitch, so the saved score could hold a goal the
+  report never named. `MatchEvents.side` now draws the goal at a minute when a
+  chosen player was still on, and `LeagueSeasonSim` reduces the saved score to
+  the goal events it wrote. The oracle checks every played fixture's goal-event
+  count against its saved score.
+- **An own goal nobody watched.** A synthetic report could draw goals and
+  penalties only, so an auto fixture could never mark an own goal the way a
+  watched night can. `MatchEvents.promote_own_goals` now tags a share of the
+  drawn goals at the watched engine's own rate: the row is a goal for the side
+  that gained it, the tagged man is a defender on the conceding side (keeper
+  included), the tag never rides a penalty, and any assist is an attacker on
+  the benefiting side. The tag is seeded per fixture, so the same seed rebuilds
+  the same mark, and it never moves the scoreline. The flag is stored in
+  `match_event.own_goal` and `goal_highlight.own_goal`.
 
 ## Plants and dispatch
 
@@ -96,14 +114,13 @@ Tiers name the proof that owns the predicate:
 `expected` `C-*` ids, `scope` and `sql`. A plant flagged `miss` is the must-miss
 control: its SQL touches no checked row, so it must never report its id.
 
-The runtime oracle exposes `MatchReportConstraints.scan("report")` and
-`scan("clips")` and an inert `after_report()` gated by `audit_enabled`. The clips
-scope reads `league_fixture` and `goal_highlight` for played fixtures, so clips
-are checked against the saved score rather than the event list alone. The seeded fuzz lives in
-`tests/test_match_report_fuzz.gd`; the tier-1 `match-report-constraints-lint` job
-runs the registry, plant and oracle checks. The tier-C Alloy model at
-`tools/formal/match_report/` proves the send-off predicates; its broken variants
-produce a counterexample on CI tier 2.
+The runtime oracle exposes `MatchReportConstraints.scan("report")` and an inert
+`after_report()` gated by `audit_enabled`, plus `scan("clips")` and an inert
+`after_clips(fixture_id)`. `MatchReportClips` holds the clip checks. The seeded
+fuzz lives in `tests/test_match_report_fuzz.gd`; the tier-1
+`match-report-constraints-lint` job runs the registry, plant and oracle checks.
+The tier-C Alloy model at `tools/formal/match_report/` proves the send-off
+predicates; its broken variants produce a counterexample on CI tier 2.
 
 ## Where the rules live
 

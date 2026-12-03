@@ -493,10 +493,19 @@ shape is:
   the scorer `(PEN)`, the shape the HUD gives an own goal, and the auto clip is
   a spot kick. The tag never moves the scoreline: it is one of the Poisson
   sample's own goals, never an extra one.
+- own goals: about one goal in thirty is an own goal — the share the physics
+  engine's own matches produce (a fixed sample of 48 whole watched matches: 143
+  goals, 5 own goals). The man named is a defender on the side that conceded,
+  the keeper included; the goal is credited to the side that gained it; any
+  assist belongs to that side; and a penalty is never also an own goal. The
+  report and the roundup mark the man `(OG)`, and the player's match-by-match
+  row reads `1 OWN GOAL`. The tag never moves the scoreline, so a watched night
+  and an auto night show the same kinds of line ([DR-20261203-04](dr-20261203-04)).
 
 Every draw is seeded per fixture, so replaying a save reproduces the same
-report — penalties included. The tag is saved with the event, so a reopened
-report still marks its spot kicks ([DR-20261125-16](dr-20261125-16)).
+report — penalties and own goals included. The tag is saved with the event, so a reopened
+report still marks its spot kicks ([DR-20261125-16](dr-20261125-16)) and its own goals
+([DR-20261203-04](dr-20261203-04)).
 
 The goal rows always number the stored score. A side the score asks for a goal
 draws it at a minute when a player from that selection was still on the pitch;
