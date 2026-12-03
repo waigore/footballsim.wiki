@@ -31,6 +31,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #969 Leaving a watched match mid-play wedges the season on FINISHING THE WATCHED MATCH | resolved (merged #986) | [evidence/issue-969](evidence/issue-969) |
 | #942 New League uses more chip columns when wide and clears caption overlaps | resolved (merged #962) | [evidence/issue-942](evidence/issue-942) |
 | #930 Manager preferred formations and matchday shape choice (container; covers #931, #932, #933, #934) | ready for review (merged #958) | [evidence/issue-930](evidence/issue-930) |
+| #933 Matchday formation pick and XI shirt rules (calibration census) | ready for review (#990) | [evidence/issue-933](evidence/issue-933) |
 | #934 Preferred versus chosen formation on pre-match and club surfaces | ready for review (#987) | [evidence/issue-934](evidence/issue-934) |
 | #944 Non-match chrome vertical rhythm & text fit (container) | in progress (#945 layout, #946 VLM gate) | [evidence/issue-944](evidence/issue-944) |
 | #945 Apply shared vertical rhythm & text fit across non-match pages | in progress | [evidence/issue-945](evidence/issue-945) |

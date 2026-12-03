@@ -77,6 +77,15 @@ fit, names the highest-`def` fit outfielder in the keeper slot when none is, and
 `StrongestXI.pick` returns and the XI the pre-match briefing shows. A drift control benches a saved starter and
 requires the parity check to fail, so the comparison cannot pass by accident.
 
+`tests/test_lineup_calibration.gd` measures `C-LINEUP-09` on the shipped seed. For
+each club with a distinct catalogue second shape it removes every preferred-XI
+starter in turn and records whether the pick leaves the preferred shape, bucketed
+at the shipped stubbornness boundaries (bottom `<= 0.35`, top `>= 0.55`). The
+flexible quartile switches more than the middle band and the middle more than the
+stubborn one, the top quartile stays within 10% of sampled fixtures, and the
+bottom leads the top by at least 10 points. The absolute 50%/10% target and the
+whole-family-out case are deferred to a follow-up calibration issue.
+
 ## Review revision (2026-11-29)
 
 The review found the registry said "eligible keeper" while the picker, the
