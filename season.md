@@ -451,7 +451,7 @@ round's own rule decides the decider on the pitch, and the engine owns a watched
 leg's result: the recorded score, extra-time goals, shootout score and winner are
 the ones the player watched, and the season draws no decider again for that leg.
 A first leg never plays extra time or kicks, and a straight-to-kicks round takes
-kicks at 90. Both paths share one shootout law ([DR-20261130-02](dr-20261130-02)).
+kicks at 90. Both paths share one shootout law ([DR-20261130-02](dr-20261130-02)), and both price one conditions value per fixture — the same weather and the same neutral flatten — so a watched result and its auto replay read the same game ([Poisson outcome model](poisson-model), [DR-20261203-02](dr-20261203-02)).
 
 Both write the same ledger rows, so either way a fixture becomes a historical
 report. Watched matches keep the engine's own goals, assists, cards and player

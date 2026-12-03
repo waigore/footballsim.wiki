@@ -20,8 +20,8 @@ Established by [DR-20261122-04](dr-20261122-04); refitted to the PL envelope by
 | Attack / midfield / defence | 11 starters' EA FC attributes, role-weighted (`poisson_model.gd`) |
 | League averages | mean of all 20 clubs' derived attack and defence |
 | Home advantage | built into the league baselines (`HOME_XG`, `AWAY_XG`) |
-| Weather | `clear` 1.0 · `cloudy` 0.99 · `rain` 0.94 · `wind` 0.91 · `snow` 0.84 |
-| Modifiers | `home`, `away`, `total` multipliers (fatigue, missing players, cup tie) |
+| Conditions | one per fixture from `FixtureConditions.of(save seed, fixture id, kickoff)`: `clear` 1.0 · `cloudy` 0.99 · `rain` 0.94 · `wind` 0.91 · `snow` 0.84; climate clear 60 · cloudy 24 · rain 11 · wind 4 · snow 1, snow only December–February |
+| Modifiers | `home`, `away`, `total` on that same value; the neutral flatten merges in and a season sets `total` to 1.0 (tool/test only) |
 
 Strength reading: attack = `0.60·SHO + 0.30·DRI + 0.10·PAS` weighted by role push;
 midfield = `0.45·PAS + 0.30·DRI + 0.25·DEF`; defence = `0.70·DEF + 0.20·PHY + 0.10·OVR`
@@ -114,6 +114,29 @@ way: it trims the two low-scoring draws and lifts 1-0 / 0-1, which holds the sam
 home / draw / away mix within 2 points of the pre-tune shape. The cost is explicit —
 1-1 is slightly rarer than a plain Dixon-Coles fit at this λ — and it is the price of
 "dampen the scores, keep the result mix" ([DR-20261125-19](dr-20261125-19)).
+
+## Agreement with the watched match
+
+The weather and modifier value is not a model-only knob. `FixtureConditions.of`
+resolves it once per fixture from the save seed, the fixture id and the kickoff
+date, so an auto replay and its watched match price the same game
+([DR-20261203-02](dr-20261203-02)). A neutral round merges `LeagueCupTie.neutral_modifiers`
+into the same value, so the flatten is one arithmetic on both paths. The engine's
+`_calibrate_finishing` multiplies each side's `xg_form` by the weather, side and
+total factor, and displayed xG carries the same factor as λ. One physical carrier
+per rung keeps the live goal rate on the multiplier:
+
+| Condition | λ | Live carrier |
+|-----------|---|--------------|
+| clear | 1.00 | none |
+| cloudy | 0.99 | the multiplier only |
+| rain | 0.94 | pass σ ×1.06; keeper parry chance up |
+| wind | 0.91 | pass and shot σ ×1.10; lofted pass scatter up |
+| snow | 0.84 | pass σ ×1.10; player speed ×0.96 |
+
+`data/conditions_constraints.json` holds the ladder, the climate mix and the
+physical terms beside the C-COND predicates; the clear-weather λ audit stays the
+documented-constants check, and the envelope and census also run weather-weighted.
 
 ## Outputs
 

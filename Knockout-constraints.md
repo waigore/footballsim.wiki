@@ -74,7 +74,8 @@ produce a counterexample on CI tier 2.
 - Hosting: `LeagueCup.host_order` pairs the clubs and names the host end;
   `LeagueCupTie.install_round` stamps the round's venue on the tie and its
   fixtures; `LeagueCupTie.neutral_modifiers` flattens the Poisson home edge for a
-  neutral round; `TestPlants` drives the hosting plants off the fresh
+  neutral round and is merged into the one conditions value both scoreline paths
+  read; `TestPlants` drives the hosting plants off the fresh
   `competition.rules` row.
 
 ## For agents

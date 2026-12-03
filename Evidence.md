@@ -26,6 +26,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #963 Weather and modifiers on both scoreline paths | in progress | [evidence/issue-963](evidence/issue-963) |
 | #976 New League league chips sit on the row baseline and the cups stripe clears the plate corners | resolved (merged #977) | [evidence/issue-976](evidence/issue-976) |
 | #969 Leaving a watched match mid-play wedges the season on FINISHING THE WATCHED MATCH | resolved (merged #986) | [evidence/issue-969](evidence/issue-969) |
 | #942 New League uses more chip columns when wide and clears caption overlaps | resolved (merged #962) | [evidence/issue-942](evidence/issue-942) |

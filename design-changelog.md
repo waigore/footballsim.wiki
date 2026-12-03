@@ -1,3 +1,8 @@
+## DR-20261203-02 — Weather and modifiers are one fixture value on both scoreline paths
+- **Change:** one pure resolver sets a fixture's weather and home/away/total modifiers from the save seed, fixture id and kickoff; the auto scoreline and the watched engine both price that value (with one physical carrier per rung), and a neutral final is flattened the same on both paths; the envelope and census run weather-weighted.
+- **Impact:** Wiki: Poisson outcome model, Match, Season, Knockout constraints, Design Records, Design Changelog, Evidence; code: `fixture_conditions.gd` (new), `conditions_constraints.gd` (new), `poisson_model.gd`, the league/cup/play-off resolvers, `league_season_watch.gd`, `match_bench_rules.gd`, the match engine, `census_lib.gd`, `poisson_calibration.gd`, `data/conditions_constraints.{json,md}`, `data/constraint_ownership.json`, `tools/check_conditions_constraints.py` (new), `tests/test_conditions_constraints.gd` (new); issue #963.
+- **Record:** [DR-20261203-02](dr-20261203-02)
+
 ## DR-20261203-01 — VLM fails off-center plate labels and corner stripe wedges
 - **Change:** the UX VLM `spacing` rubric now fails a chip, switch, or door label that sits clearly high or low in its plate, and `clipping` fails a decorative stripe that breaks a rounded corner as a wedge or sliver; the New League wizard centers choice labels on `ChromeRhythm.row_baseline` and pads the Domestic Cups stripe clear of the corner radius.
 - **Impact:** Wiki: UX — Visual rubrics, Design Records, Design Changelog; code: `tools/ux_vlm/rubrics.yaml`, `tools/ux_vlm/test_catalogue.py`, `scripts/ui/start_board.gd`, `tests/test_ui_start_board.gd`; issue #976.

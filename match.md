@@ -10,7 +10,7 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 |----|-----|
 | 90' + stoppage in **both** halves; HT/FT; extra time and shootouts when a winner is required ([DR-20261126-12](dr-20261126-12)) | VAR |
 | 22 agents + benches; Laws-style restarts | Player-controlled players; user tactics/XI |
-| [Injuries](injuries), [handball](handball), [added time](added-time) | Weather |
+| [Injuries](injuries), [handball](handball), [added time](added-time), [weather](poisson-model) | Player-controlled players |
 | Seeded RNG; FC26 attrs; live [tactics](tactics) board | Multi-fixture calendar |
 | Real managers making in-match tactics/sub decisions | Player-controlled tactics/XI |
 | Six formation shapes; home advantage; kit clash | |
@@ -52,6 +52,25 @@ kick the period ends on the strict end-of-period completion rule ([Restarts](res
 Offside is refereed only in `play`, and its whistle is an **indirect** free kick
 to the defence ([Open play](open-play), [DR-20261201-03](dr-20261201-03)). The
 auto resolver carries no stream of play, so it holds no offside detail.
+
+## Weather and conditions
+
+`MatchBenchRules.for_fixture` carries one `conditions` value on the bundle,
+derived by `FixtureConditions.of(save seed, fixture id, kickoff)` and merged with
+the neutral flatten, so the watched engine prices the same weather and side
+multipliers as the [Poisson model](poisson-model) ([DR-20261203-02](dr-20261203-02)).
+`_calibrate_finishing` applies the weather, side and total factor to each side's
+`xg_form`; one physical carrier per rung rides alongside it:
+
+| Condition | λ | Live carrier |
+|-----------|---|--------------|
+| clear | 1.00 | none |
+| cloudy | 0.99 | the multiplier only |
+| rain | 0.94 | pass σ ×1.06; keeper parry chance up |
+| wind | 0.91 | pass and shot σ ×1.10; lofted pass scatter up |
+| snow | 0.84 | pass σ ×1.10; player speed ×0.96 |
+
+An empty bundle is a sandbox match at clear 1.0.
 
 ## Phases
 
