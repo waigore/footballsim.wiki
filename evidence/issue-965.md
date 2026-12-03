@@ -31,6 +31,15 @@ or not the fixture is watched (`test_the_auto_path_drains_with_the_same_law`).
 
 ## Proof
 
+### Screenshots
+
+The pre-match briefing reads `TIRED · 4` for the depleted starters, and the club
+squad table carries a `CONDITION` column banded FRESH / TIRED / SHOT:
+
+![Pre-match briefing with a TIRED chip](images/issue-965-pre-match.png)
+
+![Club squad table with a CONDITION column](images/issue-965-encyclopedia.png)
+
 ### Tests
 
 ```text
