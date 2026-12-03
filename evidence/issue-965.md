@@ -33,12 +33,18 @@ or not the fixture is watched (`test_the_auto_path_drains_with_the_same_law`).
 
 ### Screenshots
 
-The pre-match briefing reads `TIRED · 4` for the depleted starters, and the club
-squad table carries a `CONDITION` column banded FRESH / TIRED / SHOT:
+The catalogue captures the UX gate grades:
 
-![Pre-match briefing with a TIRED chip](images/issue-965-pre-match.png)
+![Pre-match briefing](images/issue-965-pre-match.png)
 
-![Club squad table with a CONDITION column](images/issue-965-encyclopedia.png)
+![Encyclopedia](images/issue-965-encyclopedia.png)
+
+The stamina UI itself — the pre-match `TIRED` chip and the club squad table's
+`CONDITION` column (TIRED / FRESH) — read on a live season:
+
+![Pre-match briefing with a TIRED chip](images/issue-965-pre-match-tired.png)
+
+![Club squad table with a CONDITION column](images/issue-965-squad-condition.png)
 
 ### Tests
 
