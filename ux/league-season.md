@@ -11,7 +11,7 @@
 
 | Screen | Contents |
 |--------|----------|
-| New league | Save name, opening blank with `My League Sim` painted in the box as a hint (typed on the keyboard; an untouched form saves as `My League Sim`, a save already called `League 1` keeps its name) ([DR-20261128-11](dr-20261128-11)), then one country heading per country — England, Spain, Germany — with a toggle per league under it (`PREMIER LEAGUE`, `CHAMPIONSHIP`, `LEAGUE ONE`, `LEAGUE TWO`, `NATIONAL LEAGUE`, `LA LIGA`, `BUNDESLIGA`, `2. BUNDESLIGA`), the cascade below ([DR-20261126-18](dr-20261126-18)), an `EUROPE` heading carrying the `UEFA CLUB COMPETITIONS (2026/27)` toggle — default on, outside the country cascade, adding `UCL`, `UEL` and `UECL` ([UX — Europe](europe)) — shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
+| New league | Save name, opening blank with `My League Sim` painted in the box as a hint ([DR-20261128-11](dr-20261128-11)), then `COMPETITIONS` and one block per region — Europe first — with every nation in authored order on one row: its name, a **floor** select (`PREMIER LEAGUE · 1 LEAGUE`, `CHAMPIONSHIP · 2 LEAGUES`, … `NOT IN THIS SAVE`) and a `CUPS` tick ([DR-20261203-10](dr-20261203-10)); Europe ends with the full-width `UEFA CLUB COMPETITIONS (2026/27)` control and its `ADDS UCL · UEL · UECL` line, live only while a European nation is on ([UX — Europe](europe)); shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date, status and an active-league badge (`PL`, `LL`, `BL`, `BL2`, `PL+LL`), and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
 | Hub | Title `Today's Fixtures` (the pose, never the save's name — title case, unlike every other sheet's caps kicker); caption `date · n OF m PLAYED` with `FINISHING THE WATCHED MATCH` while a left-behind watch settles and no per-league gameweek text; every league group under its own full-width heading naming the competition and its gameweek (`PREMIER LEAGUE · GW 7`), a single-league day included, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and a played one as one compact `home score away` scorecard — no goals, cards or injuries on the hub — with the fixtures placed on the [Results grid](#results-grid) (two columns when the sheet is wide enough, one when it is not) ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
 | Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` / `FORM` reading and sort state. **Compact** is `#`, the club's full name and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits; **Form** is `#`, club, the club's last five results as `W` / `D` / `L` pips, and `PTS` ([DR-20261128-12](dr-20261128-12)). Every table that labels a club names it in full — the table, the hub's side table, the Stats leaders and the encyclopedia's league, results, scorer and log tables alike — shortening a name wider than its column with an ellipsis ([DR-20261128-13](dr-20261128-13)). Every number column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier, plus `PLY` for a play-out place; every club row opens that club's team page; `BACK` top-left and the three reading doors alone in the bottom bar |
@@ -247,8 +247,8 @@ See [UX date display](ux).
 
 ## New league
 
-The wizard is one scrolling sheet: the save name, then the leagues, then the
-calendar and the clock choices.
+The wizard is one scrolling sheet: the save name, then `COMPETITIONS` and the
+regions, then the calendar and the clock choices.
 
 - The name field **opens blank**: the box paints `My League Sim` in dim type as
   a hint, and the first letter a player types is capitalised because the field
@@ -257,27 +257,50 @@ calendar and the clock choices.
   `League 1`, because that reads as the English third tier the same sheet
   offers. A save already named `League 1` keeps that name: nothing renames a
   save on disk.
-- The leagues are grouped under **country headings** — England, Spain, Germany,
-  in that order — and every league has its own toggle. A country the graph does
-  not know would still list its leagues under the seed's own country name.
-- The choice **cascades along the linked tiers** ([Season](season)):
+- Nations are grouped under **region headings** — Europe first — and every
+  nation is one row: its name in caps, a **floor** select and a `CUPS` tick.
+  Region order and the order of countries inside a region are authored, not
+  alphabetical ([DR-20261203-10](dr-20261203-10)). A region with no seeded
+  nation is not drawn.
+- The **floor** is the lowest league simulated, and choosing it includes every
+  league above it. Options read top-down and name what they buy, and the closed
+  control prints the same string, so the cascade is legible without opening the
+  list:
 
-| Press | Result |
-|-------|--------|
-| A lower tier on (`LEAGUE TWO`, `NATIONAL LEAGUE`, `2. BUNDESLIGA`) | Every tier above it in that country turns on with it |
-| A higher tier off (`CHAMPIONSHIP`) | That tier and every tier below it turn off; the Premier League can stay on alone |
-| The top flight off (`PREMIER LEAGUE`) | The whole English pyramid turns off |
-| The last selected league off | Refused: at least one competition always stays selected |
+| Floor printed | The save runs |
+|---------------|---------------|
+| `PREMIER LEAGUE · 1 LEAGUE` | the Premier League |
+| `CHAMPIONSHIP · 2 LEAGUES` | the Championship and the Premier League |
+| `NATIONAL LEAGUE · 5 LEAGUES` | the whole English pyramid |
+| `NOT IN THIS SAVE` | nothing from that nation |
 
-- The two calendar doors and the two advance doors are the save's own, shared by
-  whichever leagues are picked; `CREATE SEASON` starts it.
-- A phone scrolls the sheet: the country groups and every toggle stay reachable,
-  and the buttons keep their sized targets.
+- An open list is an **overlay**: no row on the sheet moves, the list is capped
+  at about five options and scrolls, it flips up when there is no room below,
+  the body does not scroll while it is open, and it never paints under the
+  pinned door bar. A press outside closes it. `Esc` and `BACK` close the list
+  before they leave the page.
+- The `CUPS` tick is disabled in place, with `CUPS NEED A LEAGUE`, while its
+  nation is off. The choice is remembered: turning a nation off and back on
+  never silently switches its cups on
+  ([Domestic cups and supercups](domestic-cups)).
+- **Every nation off** dims `CREATE SEASON` and shows
+  `Pick at least one nation to include.` The wizard never substitutes a league
+  of its own, so a season is never created behind the player's back. This
+  replaces the old "the last selected league off is refused" rule.
+- `UEFA CLUB COMPETITIONS (2026/27)` sits at the foot of the Europe block as
+  that region's continental control, with `ADDS UCL · UEL · UECL` beneath. It is
+  live only while at least one European nation has a floor; otherwise it is
+  disabled with `NEEDS A EUROPEAN NATION` and adds nothing
+  ([UX — Europe](europe)).
+- **Wide windows place up to three nation rows side by side**; a narrow window
+  stays one column. Row height follows the touch target, so a phone gets
+  finger-sized rows and a desktop a denser one. Every control answers exactly
+  the rect it paints.
 - A sheet too short to show the whole form **pins `CREATE SEASON` in a bar at
-  its foot** and scrolls the country groups between the header and that bar, so
-  the door that finishes the form is on screen from the first frame. The
-  `FIXTURES` and `ADVANCE` rows travel with the door: when the bar would reach
-  them it holds them too, and the door sits below the chips, so `REAL FIXTURES`,
+  its foot** and scrolls the regions between the header and that bar, so the
+  door that finishes the form is on screen from the first frame. The `FIXTURES`
+  and `ADVANCE` rows travel with the door: when the bar would reach them it
+  holds them too, and the door sits below the chips, so `REAL FIXTURES`,
   `GENERATED`, `FIXTURE DAYS` and `EVERY DAY` are always clickable and never
   answer the door instead. A phone whose tail is far below the fold keeps the
   shallow bar and scrolls to those rows. While rows remain below the fold the
@@ -286,13 +309,13 @@ calendar and the clock choices.
   draws no bar — a desktop window is unchanged
   ([DR-20261128-08](dr-20261128-08), [#804](https://github.com/waigore/footballsim/issues/804)).
 
-See [DR-20261126-18](dr-20261126-18).
+See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 
 ## Flow
 
-1. **New league** → name it, pick the countries and leagues (the cascade keeps
-   each chain whole), pick the calendar and the advance policy → the hub opens on
-   gameweek one.
+1. **New league** → name it, set a floor per nation under Europe and tick the
+   cups you want (the floor keeps each chain whole), pick the calendar and the
+   advance policy → the hub opens on gameweek one.
 2. **Plan** the matchday: tap a fixture's chip to switch `AUTO`↔`WATCH`; tap a
    watched fixture to open the match viewer. `SUGGEST WATCHES` flags the games
    between clubs in the current top six. A club on the **Teams of Interest**

@@ -26,6 +26,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #1027 Compact New League wizard by region (container; covers #1028, #1029, #1030, #1031) | ready for review | [evidence/issue-1027](evidence/issue-1027) |
 | #1015 Managerial job market (container; covers #1019, #1021, #1023, #1024, #1025, #1026) | ready for review | [evidence/issue-1015](evidence/issue-1015) |
 | #965 Stamina law: exertion-driven drain, carry-over between fixtures, and a visible condition | ready for review (merged #1002) | [evidence/issue-965](evidence/issue-965) |
 | #985 Cup or UEFA draw double-books a club against a league fixture | ready for review (merged #994) | [evidence/issue-985](evidence/issue-985) |

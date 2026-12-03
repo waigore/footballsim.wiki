@@ -28,13 +28,16 @@ league play-offs already use — extra time and penalties, no away goals.
 | Netherlands | KNVB Beker (`KNVB`) | 64 | 6 single-leg rounds | UEL league phase |
 | Netherlands | Johan Cruijff Schaal (`JCS`) | 2 | one match | no place |
 
-A country's cups are active when its **Domestic cups** toggle is on in New
-League (`DOMESTIC CUPS — ENGLAND`, `— SPAIN`, `— GERMANY`, `— NETHERLANDS`),
-default on whenever a competition of that country is active. A cup needs its
-country's own active league, so a save without `SA` cannot run the Coppa Italia
-and a save without `ER` cannot run the KNVB Beker. The Italian pair needs the
-Italian pyramid ([#420](https://github.com/waigore/footballsim/issues/420)) and
-the Dutch pair the Dutch pyramid ([#1010](https://github.com/waigore/footballsim/issues/1010)).
+A country's cups are active when its **cups tick** is on in New League — the
+`CUPS` box beside that nation's floor select, default on — and its nation's
+floor is not `NOT IN THIS SAVE`. A nation that is off keeps its cups row in
+place, disabled with `CUPS NEED A LEAGUE`, and remembers the choice, so
+re-picking a floor does not silently turn cups back on
+([DR-20261203-10](dr-20261203-10)). A cup needs its country's own active league,
+so a save without `SA` cannot run the Coppa Italia and a save without `ER`
+cannot run the KNVB Beker. The Italian pair needs the Italian pyramid
+([#420](https://github.com/waigore/footballsim/issues/420)) and the Dutch pair
+the Dutch pyramid ([#1010](https://github.com/waigore/footballsim/issues/1010)).
 
 Cups are **not** in the league cascade. A player may run the Premier League with
 or without the FA Cup, and turning a cup off never changes which leagues are

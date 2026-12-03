@@ -29,13 +29,16 @@ a season in progress. Single-match mode keeps using the cached seed.
 
 ## Competitions
 
-A save runs **one or more active competitions**, chosen at New League from the
-shipped set (Premier League, La Liga, La Liga 2, Bundesliga, 2. Bundesliga,
-Serie A, Serie B). At least one is
-always active; the choice is stored in `save_competition`, and every season
-table carries `competition_id`. A save may also run its countries' domestic cups
-and supercups: they share the clock, the fixture table and the ledger, and keep
-their own round and tie state ([Domestic cups and supercups](domestic-cups)).
+A save runs **one or more active competitions**. New League picks them per nation
+by its **floor**: the lowest league simulated, which includes every league above
+it. Picking `CHAMPIONSHIP · 2 LEAGUES` for England runs the Championship and the
+Premier League; `NOT IN THIS SAVE` leaves the nation out. A player names no
+competition directly — the floor's close-up is the set
+([DR-20261203-10](dr-20261203-10)). The choice is stored in `save_competition`,
+and every season table carries `competition_id`. A save may also run its
+countries' domestic cups and supercups: they share the clock, the fixture table
+and the ledger, and keep their own round and tie state
+([Domestic cups and supercups](domestic-cups)).
 
 | Rule | Behaviour |
 |------|-----------|
@@ -44,6 +47,7 @@ their own round and tie state ([Domestic cups and supercups](domestic-cups)).
 | Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands. The Italian pair plays 38 matchdays over 20 clubs: Serie A ships 4 / 1 / 1 with three direct relegation places, Serie B ships no European bands, three direct drops and a 16th–17th play-out. The Spanish pair plays 38 and 42 matchdays over 20 and 22 clubs: La Liga ships 4 / 1 / 1 and three direct drops, La Liga 2 ships no European bands, two automatic promotions, a four-club bracket and four direct drops |
 | Own table and ledger | Standings, results, scorers and player lines are read per competition; nothing sums across leagues |
 | Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
+| No silent default | A form with every nation off dims `CREATE SEASON` and says `Pick at least one nation to include.`; no save is created with a league the player did not choose |
 | Second season | A save rolls on: the podium's **NEW SEASON** runs one ordered rollover ([Multi-season](multi-season)) |
 
 Club ids are country-stable (`ENG-MUN1`, `WAL-CAR1`, `ITA-INT1`) and player ids are

@@ -45,8 +45,13 @@ Domains: [Availability constraints](availability-constraints),
 [Foul constraints](foul-constraints),
 [Added time constraints](added-time-constraints),
 [Match clock constraints](match-clock-constraints),
-[Knockout constraints](knockout-constraints), and
-[Stamina constraints](stamina-constraints).
+[Knockout constraints](knockout-constraints),
+[Stamina constraints](stamina-constraints), and
+[League setup constraints](league-setup-constraints).
+
+The league-setup domain is settle-free: setup has no commit to dispatch from, so
+its predicates are proved by the registry lint (`--check`, `--plants`, `--prove`)
+and the wizard suites instead of an oracle hook.
 
 The match-report domain joined the map after the six season domains. It owns the
 AUTO report's own invariants and cites none of the season facts, so it keeps a
