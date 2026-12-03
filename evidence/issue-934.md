@@ -24,6 +24,10 @@ PREFERRED 4-1-4-1 · TODAY 4-4-2 · 20TH · L
 
 ![Wide briefing strip](images/issue-934-strip-wide.png)
 
+Live catalogue capture of the briefing (`shots/ux_vlm/pre-match.png`):
+
+![Pre-match catalogue capture](images/issue-934-ux-pre-match.png)
+
 ### Narrow briefing — the word drops, both shapes stay
 
 At 390x780 the strip cannot hold the whole line, so it drops only the word
@@ -53,6 +57,10 @@ TODAY      4-4-2
 The club page row is `PREFERRED 4-1-4-1`, never the chosen shape:
 
 ![Club page preferred row](images/issue-934-club-page.png)
+
+Live catalogue capture of the encyclopedia (`shots/ux_vlm/encyclopedia.png`):
+
+![Encyclopedia catalogue capture](images/issue-934-ux-encyclopedia.png)
 
 ### Tests
 
