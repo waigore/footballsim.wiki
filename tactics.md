@@ -9,14 +9,14 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Mentality | `mentality` | `very_defensive` … `very_attacking` | shifts line, press, tempo, directness, width, possession |
 | Shape | `formation` | one of the closed catalogue | base shirt slots for the same eleven |
 | Shape | `width` | 0–1 | lateral stretch in possession |
-| Shape | `line` | 0–1 | defensive line height |
-| Shape | `press` | 0–1 | pressing height and distance |
+| Shape | `line` | 0–1 | defensive line height: `8 + 34 × line` m |
+| Shape | `press` | 0–1 | how far the press travels: `5 + 13 × press` m |
 | Possession | `tempo` | 0–1 | ball circulation speed (pass pace) |
 | Possession | `directness` | 0–1 | forward-pass bias vs retention |
 | Possession | `crossing` | 0–1 | cross preference and cross accuracy |
 | Game management | `time_wasting` | 0–1 | how long a leading side holds dead balls |
 | Roles | `roles` | role → `defend` / `support` / `attack` | push offset for that role |
-| Opposition | `opposition.press` | `standard` / `high` / `trigger` | pressing distance (`high` pushes further) |
+| Opposition | `opposition.press` | `standard` / `high` / `trigger` | adds 4 m to the press travel on `high` |
 | Opposition | `opposition.marking` | `zonal` / `man` | man-marking radius (30 m vs 26 m) |
 | Set pieces | `set_pieces.corner` | `near_post` / `far_post` / `short` | corner aim, or a short restart |
 | Set pieces | `set_pieces.free_kick` | `direct` / `worked` | shoot vs work the free kick |
@@ -24,7 +24,10 @@ The Football Manager–style board a side carries into a match, and the levers i
 `marking` is the defending side's own instruction: it sizes the radius that
 *that* side's defenders reach out to pick a man up, and a defender handed a mark
 covers that man, still goal-side of the ball and inside the block's defensive
-line ([DR-20261127-01](dr-20261127-01)).
+line ([DR-20261127-01](dr-20261127-01)). Outside the defending penalty area a
+marked back is clamped to `held ± 3` m; when his man leaves that band the mark
+passes to the nearest holder or midfielder and the back holds the line
+([DR-20261203-12](dr-20261203-12)).
 
 `crossing` is read twice: the carrier's choice of a cross at all
 (`MatchAIPlanning.cross_pull`: `0.5` is the league default and reproduces the old

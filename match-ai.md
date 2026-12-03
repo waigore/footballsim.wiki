@@ -60,6 +60,52 @@ exactly.
 - Substitutions are a separate budget ([Substitutions](substitutions)); they never count against the tactics cap. The manager reads the match's own named bench, changes and stoppages, including whatever extra time grants.
 - The manager's choice is always applied to the live board; MatchAI picks it up on its next shape or on-ball read.
 
+## Defending shape
+
+The block holds a flat line; one man presses; one screens goal-side; the box is
+the only place it collapses ([DR-20261203-12](dr-20261203-12)). Depths are
+metres from the side's own goal line.
+
+**Line depth.** The back four holds `8 + 34 × line` metres, clamped to 2–45 m:
+
+| `line` | 0 | 0.25 | 0.5 | 0.75 | 1 |
+|--------|---|------|-----|------|---|
+| held depth | 8 m | 16.5 m | 25 m | 33.5 m | 42 m |
+
+**Mild ball follow, never ahead of the ball.** Add
+`clamp(0.15 × (ball depth − 52.5), −6, +6)` m, then `held = min(held,
+ball depth − 4)` and clamp to 2–45. Outside that goal-side floor the ball moves
+the line at most 6 m; once the ball is within 4 m of the line the block steps
+back as a unit to stay 4 m goal-side.
+
+**One line, not a wedge.** Each back holds `held + clamp(0.30 × (his base x −
+the line's mean base x) × 105, −2.4, +2.4)` m, so full-backs sit about 2.7 m
+higher than centre-backs and the whole line stays inside a 6 m depth band.
+Lateral shape is the current 0.78 × base width with a 0.10 ball shift. `roles`
+is not read on the back line.
+
+**Press is one number: travel.** `travel = 5 + 13 × press` m (5–18 m), +4 m
+when `press_trigger` is `high`. A body may press only when the ball is within
+`travel + 2` m of where he stands and he can reach it inside 9 s.
+
+**Press budget.** Outside the defending penalty area one outfield body presses
+an owned carrier. A centre-back may press only when the ball is in the
+defensive third (35 m); a full-back, wing-back, midfielder or forward presses
+otherwise. If nobody is eligible the block waits. A loose ball may draw two.
+Inside the box the block collapses; outside it never does.
+
+**Cover.** The second body is the nearest eligible non-centre-back other than
+the presser. He stands on the ball-to-own-goal line 8 m goal-side of the ball
+(2–12 m band), never at the carrier's feet, and never more than 2 m behind the
+held line.
+
+**Marking inside the line.** Outside the box a marked back is clamped to
+`held ± 3` m; if his man leaves that band the mark passes to the nearest holder
+or midfielder and the back holds. Inside the box he marks goal-side without the
+clamp. The 26/30 m band is unchanged ([DR-20261127-01](dr-20261127-01)).
+
+The shape facts are `C-SHAPE-01..05` ([Match shape constraints](match-shape-constraints)).
+
 ## Style knobs (live tactics)
 
 The old baked `style` block is the **kickoff default**; the live board is the source of truth during play. See [Live tactics](tactics) for the full field list.

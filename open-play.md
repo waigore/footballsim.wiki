@@ -75,6 +75,9 @@ constraints](match-report-constraints)).
 ## Offside
 
 The watched engine referees the offside law ([DR-20261201-03](dr-20261201-03)).
+The held defensive line is the offside reference the law already uses: the
+second-last opponent is the line the block keeps
+([DR-20261203-12](dr-20261203-12)).
 
 **Position** is judged at the instant a teammate plays or touches the ball. A
 player is in an offside position only if he is in the opponents' half and a

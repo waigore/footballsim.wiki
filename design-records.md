@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261203-12](dr-20261203-12) | The block holds a line, one man presses, one covers | accepted | rules-fidelity |
 | [DR-20261203-11](dr-20261203-11) | Every side-by-side fixture list reads the Results name bands | accepted | presentation |
 | [DR-20261203-10](dr-20261203-10) | A nation's floor is one dropdown, and leagues group by region | accepted | god-mode-season |
 | [DR-20261203-09](dr-20261203-09) | Europe rebuilds its access list from live coefficients | accepted | rules-fidelity |
