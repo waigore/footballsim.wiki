@@ -20,7 +20,7 @@
   tell the competitions apart: both start with `C`. The month's only legend explains the
   counter pair (`FIXTURES PLAYED / TOTAL`), not the letters.
 - Why it matters: the wiki's calendar spec asks for "a league mark when more than one is
-  active" ([UX — League season](../ux/league-season)); on a mixed UEFA day the mark is
+  active" ([UX — League season](ux/league-season)); on a mixed UEFA day the mark is
   unreadable, and 7 July is the first screen a new god-mode season shows.
 - Screenshots:
   ![July 2026 calendar at 1600x900, day 7 reads C14C26](images/ux-20261203-calendar-1600.png)
@@ -30,7 +30,7 @@
 ### F2 — Today's Fixtures paints no AUTO / WATCH instruction line until suggestions unlock
 
 - Issue: https://github.com/waigore/footballsim/issues/1050
-- Kind: bug, minor (deviation from [DR-20261127-03](../dr-20261127-03))
+- Kind: bug, minor (deviation from [DR-20261127-03](dr-20261127-03))
 - Surface: TODAY'S FIXTURES hub, 1600x900 and 2560x1440.
 - What happens: the hub draws no line under the header on a fresh season. The design record
   says "the line under the header is the hint alone: `CLICK A GAME TO SWITCH AUTO / WATCH`
