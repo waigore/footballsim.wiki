@@ -27,6 +27,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Issue pages
 | #976 New League league chips sit on the row baseline and the cups stripe clears the plate corners | resolved (merged #977) | [evidence/issue-976](evidence/issue-976) |
+| #969 Leaving a watched match mid-play wedges the season on FINISHING THE WATCHED MATCH | in progress | [evidence/issue-969](evidence/issue-969) |
 | #942 New League uses more chip columns when wide and clears caption overlaps | resolved (merged #962) | [evidence/issue-942](evidence/issue-942) |
 | #930 Manager preferred formations and matchday shape choice (container; covers #931, #932, #933, #934) | ready for review (merged #958) | [evidence/issue-930](evidence/issue-930) |
 | #944 Non-match chrome vertical rhythm & text fit (container) | in progress (#945 layout, #946 VLM gate) | [evidence/issue-944](evidence/issue-944) |
