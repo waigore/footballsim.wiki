@@ -26,6 +26,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
+| #965 Stamina law: exertion-driven drain, carry-over between fixtures, and a visible condition | in progress (#965 fix) | [evidence/issue-965](evidence/issue-965) |
 | #985 Cup or UEFA draw double-books a club against a league fixture | ready for review (merged #994) | [evidence/issue-985](evidence/issue-985) |
 | #963 Weather and modifiers on both scoreline paths | resolved (merged #988) | [evidence/issue-963](evidence/issue-963) |
 | #976 New League league chips sit on the row baseline and the cups stripe clears the plate corners | resolved (merged #977) | [evidence/issue-976](evidence/issue-976) |

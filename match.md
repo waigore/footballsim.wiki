@@ -85,7 +85,19 @@ An empty bundle is a sandbox match at clear 1.0.
 | `shootout` | Clock frozen; a kick every 3 s, best of five then sudden death, until one side cannot be caught |
 | `full_time` | `finished = true`; no further ticks |
 
-`begin_second_half()` swaps ends (`dir *= -1`), tops stamina (+0.06), other team kicks off. Extra time swaps ends at each period and tops stamina a little (+0.03).
+`begin_second_half()` swaps ends (`dir *= -1`), other team kicks off. Extra time swaps ends at each period. Stamina is topped up at the breaks — see [Stamina](#stamina).
+
+## Stamina
+
+One condition number per player, spent by what the body does, carried between fixtures, and readable on screen ([DR-20261203-05](dr-20261203-05)); the named invariants are on [Stamina constraints](stamina-constraints) (`C-STAM-01..08`).
+
+- **Fitness rating.** Condition is read from a player's own `STA` sub-stat, scaled `STA/100` into `[0, 1]`; `PHY/100` is the fallback when `STA` is absent.
+- **Start.** Every player — XI and bench — begins each fixture at his own carried condition clamped to `[0.25, 1.0]`. A substitute enters at his own carried condition, not 1.0; a player with no saved row starts at 1.0.
+- **Drain.** Each tick drains `0.00001 + intensity² × 0.00033` per second, where intensity is actual speed over the body's own top speed, times the body's fitness factor `1.30 − STA/100 × 0.50`, times the venue factor 0.96 home / 1.02 away / 1.00 neutral. Stamina never falls below 0.25 inside a match.
+- **Recovery.** Only three refills: the half-time break tops every body +0.06 (capped at 1.0), each extra-time break +0.03, and a substitute enters at his own carried condition.
+- **What reads it — exactly three things.** Movement speed cap and acceleration scale by `0.70 + 0.30 × stamina`; the fatigue-injury roll ([Injuries](injuries)) picks the most fatigued outfield player, distance-to-slot a tie-break only, and reads `0.25 + 0.55 × (1 − stamina)`; the dugout ([Match AI](match-ai)) reads the side's average stamina, scores a body taken off by `1 − stamina`, and a bench candidate by `stamina × 100 − 0.05 × distance`.
+- **Carry-over.** A `player_condition(player_id, condition, updated_on)` row holds condition between matches; an absent row reads 1.0. The watch path writes each player's final stamina; the auto path uses the same law at one assumed exertion; a calendar day recovers +0.10 (capped at 1.0); the season boundary resets to 1.0 ([Season](season)).
+- **Selection.** `StrongestXI` scores `ovr − (1 − condition) × 30`, and a body below 0.40 only starts when the side cannot field eleven.
 
 **Floor of seven:** a side needs at least seven players able to take the field, the keeper slot counted, both at kick-off and after every removal. A side with 7–10 bodies kicks off short; below seven it forfeits 0–3, or two short sides is a 0–0 void with no points. If a side falls below seven mid-match the referee ends it at once, awards 3–0 to the side still at seven (or keeps a live lead already above 3–0), and plays no extra time or shootout ([DR-20261201-11](dr-20261201-11)).
 

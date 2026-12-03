@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261203-05](dr-20261203-05) | Stamina is one carried condition the body spends and earns back | accepted | rules-fidelity |
 | [DR-20261203-04](dr-20261203-04) | An auto fixture can mark an own goal at the watched rate | accepted | rules-fidelity |
 | [DR-20261203-03](dr-20261203-03) | The league fixture yields to a fixed cup, UEFA or one-off date | accepted | rules-fidelity |
 | [DR-20261203-02](dr-20261203-02) | Weather and modifiers are one fixture value on both scoreline paths | accepted | rules-fidelity |

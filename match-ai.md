@@ -1,5 +1,7 @@
 # Match AI
 
+The fatigue the dugout reads is one carried condition; its law and drain are on [Match](match#stamina) ([Stamina constraints](stamina-constraints)). The slow fatigue poll reads the side's average stamina, scores a body taken off by `1 − stamina` and a bench candidate by `stamina × 100 − 0.05 × distance`, so a fresher body is preferred.
+
 Non-player systems on the pitch and in the dugout: the team brain (`MatchAI`) and the club manager (`MatchManager`). Outcomes and Laws remain in [Simulation rules](simulation-rules) — especially [Open play](open-play), [Restarts](restarts) and [Live tactics](tactics).
 
 ## Design intent

@@ -1,5 +1,7 @@
 # Open play
 
+The stamina a body spends as it moves, and the speed cap that falls with it, is stated once on [Match](match#stamina) ([Stamina constraints](stamina-constraints)).
+
 Continuous possession, actions, and Laws checks while `phase == play`. Parent: [Match](match). AI decisions: [Match AI](match-ai).
 
 ## Possession

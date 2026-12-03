@@ -44,8 +44,9 @@ Domains: [Availability constraints](availability-constraints),
 [Handball constraints](handball-constraints),
 [Foul constraints](foul-constraints),
 [Added time constraints](added-time-constraints),
-[Match clock constraints](match-clock-constraints), and
-[Knockout constraints](knockout-constraints).
+[Match clock constraints](match-clock-constraints),
+[Knockout constraints](knockout-constraints), and
+[Stamina constraints](stamina-constraints).
 
 The match-report domain joined the map after the six season domains. It owns the
 AUTO report's own invariants and cites none of the season facts, so it keeps a

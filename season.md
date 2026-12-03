@@ -402,8 +402,13 @@ Every club carries its absentees through the season, on both outcome paths
   auto-simmed match and a watched one leave identical availability — including a
   watched cup tie and the UEFA league phase, which settle their own tournament's
   cards.
-- The auto path has no fatigue model, so it synthesises injuries at the engine's
-  own rate rather than risk-free seasons.
+- Condition is a season quantity: a `player_condition` row carries each player's
+  stamina between fixtures, `+0.10` per calendar day (capped at 1.0) and reset to
+  1.0 at the season boundary. The watch path writes each player's final stamina;
+  the auto path uses the same drain law at one assumed exertion, so the auto path
+  is no longer fatigue-free ([Match](match#stamina),
+  [Stamina constraints](stamina-constraints),
+  [DR-20261203-05](dr-20261203-05)).
 - Rows live in `league_absence`, one per absent player **per competition**; the
   league's yellow counts and thresholds live in `league_discipline`, per player
   and competition. A save written before competitions were recorded gets both

@@ -1,5 +1,7 @@
 # Injuries
 
+The stamina a body carries into a fixture, and how it drains, is stated once on [Match](match#stamina) ([Stamina constraints](stamina-constraints)); the fatigue-injury roll picks the side's most fatigued outfield player and reads `0.25 + 0.55 × (1 − stamina)`.
+
 In-match law, and the season that carries it. Parent: [Match](match).
 
 | Field | Value |

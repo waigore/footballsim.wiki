@@ -1,5 +1,7 @@
 # Substitutions
 
+A substitute enters at his own carried condition, not fresh, so a tired bench body is not a reset ([Match](match#stamina), [Stamina constraints](stamina-constraints)).
+
 In-match replacements chosen by each club's AI manager under IFAB limits. Parent: [Match](match). Managers are described in [AI](ai); their tactics board is [Live tactics](tactics).
 
 ## Rules (current)

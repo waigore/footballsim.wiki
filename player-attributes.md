@@ -1,5 +1,7 @@
 # Player attributes
 
+Fitness is the player's own `STA` (stamina) sub-stat: the condition law scales it `STA/100` into `[0, 1]` and `PHY` is the fallback when `STA` is absent ([Match](match#stamina), [Stamina constraints](stamina-constraints)). The player page shows a `CONDITION` row beside PHY.
+
 What a player is made of, and how the game's six face bars and its overall are
 read off that. Source of truth for ratings (P2). Established by
 [DR-20261128-20](dr-20261128-20). Parent: [Simulation rules](simulation-rules).
