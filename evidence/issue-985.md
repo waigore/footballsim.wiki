@@ -17,6 +17,15 @@ played results alone. `C-FIX-02` covers scheduled fixtures only.
 
 ## Proof
 
+### Screenshots
+
+Today's Fixtures hub, live capture at 1600x900 (clean calendar, no conflict chip):
+
+![league hub](images/issue-985-league-hub.png)
+
+`sha256 aeff88d789f184572e6fd7025cb219d45b4ad383ad5fdceaac87ad27a4709780`
+
+
 ### Seeded regression
 
 `tests/test_fixture_scheduler.gd`, real and generated saves from the shipped
