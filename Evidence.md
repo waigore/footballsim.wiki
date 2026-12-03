@@ -27,7 +27,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #1033 Defending collapses onto the ball instead of holding a line | in progress (PR open) | [evidence/issue-1033](evidence/issue-1033) |
+| #1033 Defending collapses onto the ball instead of holding a line | ready for review (merged #1053) | [evidence/issue-1033](evidence/issue-1033) |
 | #1034 Results-style home/away name columns on every fixture list | in progress (PR open) | [evidence/issue-1034](evidence/issue-1034) |
 | #1027 Compact New League wizard by region (container; covers #1028, #1029, #1030, #1031) | ready for review | [evidence/issue-1027](evidence/issue-1027) |
 | #1016 Live UEFA coefficients and access-list roll (container; covers #1017, #1018, #1020, #1022) | resolved (merged #1040) | [evidence/issue-1016](evidence/issue-1016) |
