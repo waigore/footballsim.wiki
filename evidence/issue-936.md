@@ -1,7 +1,9 @@
 # Evidence — issue #936
 
 - Issue: https://github.com/waigore/footballsim/issues/936
-- PRs: https://github.com/waigore/footballsim/pull/1000
+- PRs: https://github.com/waigore/footballsim/pull/1000 (merged). The tier-1
+  suite narrowing that kept its `tests` job inside five minutes is
+  https://github.com/waigore/footballsim/pull/1001 (merged).
 - Platform(s) exercised: desktop (headless simulation) and the save schema
 
 ## Expected
@@ -35,15 +37,8 @@ move the constant with it.
 match-report oracle over the saved events:
 
 ```text
-EVIDENCE goals=192 own=6
-LINE 51' M. Cho
-LINE 70' S. Ajayi
-LINE 76' T. Iroegbunam
+EVIDENCE goals=188 own=6
 LINE 7' J. Egan (OG)
-LINE 8' R. Gravenberch
-LINE 46' A. Isak (F. Wirtz)
-LINE 47' A. Isak (C. Gakpo)
-PLAYER J. Egan
 PART 1 OWN GOAL
 ORACLE report_ok=true clips_ok=true
 ```
