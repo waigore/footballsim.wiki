@@ -16,7 +16,7 @@ who dropped — and no domestic surface answers that.
 
 | Screen | Contents |
 |--------|----------|
-| Europe hub | The save's continental state at a glance: one card per competition with its stage (`QUALIFYING Q2`, `LEAGUE PHASE MD 5`, `KNOCKOUT PLAY-OFF`, `FINAL`), its next UEFA night and the count of clubs still in it; `TONIGHT` listing the day's UEFA fixtures with their result, or `OPEN` before kick-off; the pending-draw door when a draw has been settled but not yet shown; `BACK` top-left, `CONTINUE` top-right |
+| Europe hub | The save's continental state at a glance: one card per competition with its stage (`QUALIFYING Q2`, `LEAGUE PHASE MD 5`, `KNOCKOUT PLAY-OFF`, `FINAL`), its next UEFA night and the count of clubs still in it; `TONIGHT` listing the day's UEFA fixtures with their result, or `OPEN` before kick-off, laid out on the league hub's [Results grid](ux/league-season#results-grid) — two equal columns when the window fits them, one when it does not, rows filling left to right under the `TONIGHT` caption; the pending-draw door when a draw has been settled but not yet shown; `BACK` top-left, `CONTINUE` top-right |
 | League phase | One tab per competition. `#`, club, `P`, `W`, `D`, `L`, `GF`, `GA`, `GD`, `PTS`, with the top-eight band, the knockout play-off band (9th–16th seeded, 17th–24th unseeded) and the eliminated band (25th–36th) painted per place, and a legend reading that competition's own cut. Every table names its clubs in full ([DR-20261128-13](dr-20261128-13)). A club's fixtures ahead show under the row on tap; every row opens the club's team page |
 | Qualifying | The competition's path as columns of ties, round by round, both clubs by full name and the aggregate. A loser carries a **drop badge** naming where it went — `↓ UEL Q3`, `↓ UECL PLAY-OFF` — and a club that dropped into this competition carries `← UCL Q3`. Played ties show both legs and any extra time or shootout; unplayed ones show the draw |
 | Bracket | The knockout rounds as a bracket, play-off round at the edge through to the final. Each tie carries both legs with their scores, the aggregate, and any extra time or shootout; a `WATCH` chip sits on an unplayed tie and a `▶` on a played one, opening the report exactly as a domestic tie does; `BACK` top-left. The tie, its report and the podium print the same 120-minute score, `PENS a–b` and winner, because the engine owns the kicked decider the player watched ([DR-20261130-02](dr-20261130-02)) |
@@ -69,6 +69,11 @@ domestic leagues (`PL+UCL`, `SA+SB+UCL+UEL+UECL`).
 | Reveal | One club at a time: its pot, its name, then its opponent beside it, the pair added to the fixture list on the right |
 | Settle | `SKIP` at any point finishes the draw immediately; the ceremony's result is the draw's result, so skipping never changes the competition |
 | Done | The settled list, with the competition's first UEFA night dated below it and a door into the stage |
+
+The reveal list reads the same name bands as every other fixture list: a draw row
+places its pot, then the home name, then the `v` on the row's midline, then the
+away name right-aligned to the row's far inset
+([Results grid](ux/league-season#results-grid), [DR-20261203-11](dr-20261203-11)).
 
 The ceremony is **non-blocking by construction**: the draw is settled before the
 ceremony opens, and the ceremony reads it. A player who reloads a save mid-season

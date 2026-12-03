@@ -132,10 +132,13 @@ The hub names its page, not the save ([DR-20261127-03](dr-20261127-03)).
   lists it.
 - A pending row starts its clubs at the row's own inset when the season has no
   kick-off time to print (a real-fixture save stores none), and after the time
-  itself when it has one — never a fixed empty slot. The result block that
-  replaces the row at full time puts its names on that same column, so the day
-  does not jump sideways at the whistle ([issue
-  #309](https://github.com/waigore/footballsim/issues/309)).
+  itself when it has one — never a fixed empty slot, and set once for the whole
+  list so one long time never indents a single row. The away name takes the
+  scorecard's away band and the `v` sits on the row's midline; the result block
+  that replaces the row at full time keeps both bands, so the day does not jump
+  sideways at the whistle for either name ([issue
+  #309](https://github.com/waigore/footballsim/issues/309),
+  [DR-20261203-11](dr-20261203-11)).
 
 ## Table readings
 
@@ -202,17 +205,36 @@ or tap ([issue #680](https://github.com/waigore/footballsim/issues/680)).
   the same inset on the far side. Names line up down the grid, and a name too
   wide for its band is shortened with an ellipsis rather than pushing the score
   off the midline.
+- **Every list that puts both clubs on one line reads these bands**, not only
+  the settled roundup: Today's Fixtures, Europe Tonight and a Calendar day place
+  a pending row's home name at the row's inset, its `v` on the row's midline
+  where the score sits on a played row, and its away name right-aligned to the
+  same far inset. The left band reserves the list's kick-off gutter — set once by
+  the widest kick-off time in that list — and the right band reserves the
+  AUTO / WATCH chip lane, which is also why a pending row never paints under its
+  chip. A cup draw works the same way with one extra column: the pot label takes
+  a single column sized by the widest pot in that list, and every pair's home
+  and away names sit on the bands regardless of the label. A name too wide for
+  its band is trimmed with an ellipsis in every case; no name is allowed to move
+  the midline or the opposite edge.
+- **The whistle never moves a name.** A pending row that settles keeps both
+  name bands when it becomes the played scorecard, on the hub and on a Calendar
+  day alike, so the day does not jump sideways at full time — now for both names,
+  not only the home one ([DR-20261203-11](dr-20261203-11)).
 - On a touch build the row is a thumb's height; a desktop row is one line of
   type.
 - A new competition heading starts a fresh grid, so every fixture stays under
   its own league's block.
 
-Today's Fixtures and a Calendar day's fixture list read the same column rule:
-the same two columns on a wide sheet, one on a narrow one, the same left-to-
-right fill and the same full-width league heads that restart the grid. The hub
-draws its unplayed games as the planner row with the `AUTO`/`WATCH` door and a
+Today's Fixtures, a Calendar day's fixture list and Europe Tonight read the same
+column rule: the same two columns on a wide sheet, one on a narrow one, the same
+left-to-right fill and the same full-width league heads that restart the grid. The
+hub draws its unplayed games as the planner row with the `AUTO`/`WATCH` door and a
 played game as the same compact scoreline; the Calendar keeps its result cards
-with their event columns and only shares the placement.
+with their event columns and only shares the placement. Every one of them places
+both names on the shared bands, so the kick-off time and the toggle chip each
+reserve their lane once for the whole list
+([DR-20261203-11](dr-20261203-11)).
 
 ## Results filters
 
