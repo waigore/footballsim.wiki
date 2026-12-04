@@ -36,7 +36,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1010 Dutch Eredivisie + Eerste Divisie pyramid, cups and UEFA (container; covers #1011–#1014) | resolved (merged #1065, UX #1062) | [evidence/issue-1010](evidence/issue-1010) |
 | #1050 Today's Fixtures paints no AUTO / WATCH hint line on the opening matchdays | ready for review (merged #1057) | [evidence/issue-1050](evidence/issue-1050) |
 | #1033 Defending collapses onto the ball instead of holding a line | ready for review (merged #1053) | [evidence/issue-1033](evidence/issue-1033) |
-| #1034 Results-style home/away name columns on every fixture list | ready for review (merged PR #1043) | [evidence/issue-1034](evidence/issue-1034) |
+| #1034 Results-style home/away name columns on every fixture list | ready for review (merged PR #1043) | [issue-1034](issue-1034) |
 | #1027 Compact New League wizard by region (container; covers #1028, #1029, #1030, #1031) | ready for review | [evidence/issue-1027](evidence/issue-1027) |
 | #1016 Live UEFA coefficients and access-list roll (container; covers #1017, #1018, #1020, #1022) | resolved (merged #1040) | [evidence/issue-1016](evidence/issue-1016) |
 | #1020 Europe ranking, coefficient readings, entrant sources | ready for review (merged #1090) | [evidence/issue-1020](issue-1020) |
