@@ -191,4 +191,24 @@ Penalty conversion bias ≈ `0.76 + sho*0.0018`.
 
 ## Assists / own goals
 
-Assist window ~16s on the prior kick. Own goals counted when the ball is put in by the defending side under the goal rules path.
+The last touch decides. A ball that has crossed the line between the posts and
+under the bar is one goal for the side attacking that goal, whoever touched it
+last — the defending keeper included. It is never a corner and never returned to
+play; the next phase is the conceding side's kick-off. When the last touch is a
+defending player the goal is an own goal: the benefiting side's score rises, the
+defender is named, his own-goals tally rises, and his goals tally does not.
+Kick-off still goes to the side that conceded.
+
+The ordinary assist window is about sixteen seconds on the prior kick. An own
+goal's helper is the benefiting side's last touch inside that same window, never
+the defender; with no qualifying touch there is no helper. A deflected shot
+names the shooter, which is wider than the Laws' assist rule but keeps the
+watched path, the auto path and the player line on one rule.
+
+A penalty that goes in from the taker's kick is the taker's goal, marked
+`(PEN)`, never an own goal. A touch by any other player clears the penalty mark,
+so a held, cleared or rebounded penalty is an ordinary goal or an own goal. A
+keeper who holds a penalty and carries it over his own line scores an own goal
+with no penalty mark. The scorer is written once, as the plain name, and
+everywhere the flag is held — goal sheet, stored row, clip, HUD and roundup —
+` (OG)` is appended by whoever shows it ([DR-20261203-13](dr-20261203-13)).

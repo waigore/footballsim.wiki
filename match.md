@@ -142,7 +142,7 @@ Each side is managed by its real named manager ([AI](ai), [Match AI](match-ai)) 
 | Events | Typed log + `event_fired` (goal, shot, save, block, **woodwork**, foul, card, restarts, `tactics`, `substitution`, …); a foul card follows the [Open play](open-play) last-man geometry — a straight red outside the box, a yellow or second-yellow red and a penalty inside it |
 | Team stats | Possession time, shots, OT, goals, xG, passes, tackles, **interceptions**, fouls, corners, offsides, saves, cards, big chances, **woodwork**, … |
 | Player stats | Passes/shots/goals/assists/tackles/**interceptions**/fouls/saves/touches/distance/involvements, **rating** |
-| Goal sheet | `goal_sheet`: every goal in order — side, minute, scorer, own goal — written where the goal is scored, so a summary never reads it back from the (lossy) event log ([DR-20261125-04](dr-20261125-04)) |
+| Goal sheet | `goal_sheet`: every goal in order — side, minute, scorer, own goal — written where the goal is scored, so a summary never reads it back from the (lossy) event log ([DR-20261125-04](dr-20261125-04)). The scorer is the plain name; the sheet carries the own-goal and penalty flags, and ` (OG)` / `(PEN)` are appended only where the flag is shown ([DR-20261203-13](dr-20261203-13)) |
 | Summary / snapshots | `summary()` (score, half, clock, possession, stats, **momentum**), `to_dict`/`from_dict` |
 
 Every reading above is written by the engine; `xt_gain` is withdrawn because no

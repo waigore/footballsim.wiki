@@ -537,7 +537,14 @@ who made it is later replaced or sent off, and the live commentary's own trimmin
 can never take a row with it, so the goal rows always total the stored score
 ([DR-20261128-04](dr-20261128-04)). The helper the engine validates on a goal is
 written with it, so a watched fixture records an `assist` row exactly as an auto
-one does ([DR-20261128-19](dr-20261128-19)).
+one does ([DR-20261128-19](dr-20261128-19)). A watched own goal is stored as a
+`kind = 'goal'` row with `own_goal = 1`, never a separate kind, so its goal row
+still counts in the score and its clip count: the row sits under the benefiting
+club and names the defender on the conceding side, his `league_player_stat.goals`
+does not rise, and the benefiting side's last touch inside the sixteen-second
+window is written beside it as the assist. A watched penalty goal carries
+`penalty = 1`; an own goal never does. The flag and the helper survive a save and
+a reopen ([DR-20261203-13](dr-20261203-13)).
 
 ## Synthetic reports (auto path)
 

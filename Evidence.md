@@ -2,6 +2,12 @@
 
 Proof of issue resolution (screenshots, logs). Each issue has a child page under `evidence/`.
 
+## Bug resolutions
+
+| Issue | Status | Page |
+|-------|--------|------|
+| #935 | ready for review | [evidence/issue-935](evidence/issue-935) |
+
 ## UX playtest runs
 
 | Run | Scope | Issues | Page |

@@ -1,0 +1,97 @@
+# Match phase constraints
+
+The match phase machine's named invariants: which phases follow which, how a
+goal returns to a kickoff, how restarts, the clock gates and the shootout move
+the match, and the offside sub-state. This page is the prose view; the machine
+view is `data/match_phase_constraints.json`, and this file mirrors the wiki
+page of the same name, so both move in the same change. The checker
+`python tools/check_match_phase_constraints.py --check --print-summary` fails
+when an ID is on one side and not the other, when an ID repeats, when an entry
+has neither tiers nor a deferral, or when a tier is not A, B or C.
+
+The phase machine is spread across the clock, the decider, the restarts, the
+rules and the shootout; the base clock stubs extra time and the shootout and the
+leaf scripts override them. This domain proves the leaf behaviour. It does not
+own the send-off log (`C-MATCH-*`) or the substitution windows (`C-SUB-*`); it
+cites them.
+
+| ID | Meaning | Tiers |
+|----|---------|-------|
+| C-PHASE-01 | Every phase transition is legal and only the listed transitions exist. | A, B, C |
+| C-PHASE-02 | A goal scores once and returns to a kickoff for the conceding side. | A, B, C |
+| C-PHASE-03 | Half-time, full-time, extra time and shootout gates follow the clock and the tie state. | A, B, C |
+| C-PHASE-04 | Each restart has the correct kind and team for the event that caused it. | A, B, C |
+| C-PHASE-05 | The score equals the goal events; shootout kicks never change the score. | A, B, C |
+| C-PHASE-06 | A sent-off player never returns. | A, B, C |
+| C-PHASE-07 | Offside position at a teammate's kick: in the opponents' half and nearer the goal line than the ball and the second-last opponent. | A, B, C |
+| C-PHASE-08 | Offside position alone is not an offence: only defined involvement is. | A, B, C |
+| C-PHASE-09 | Deliberate play resets the offside phase; a deflection or a save does not. | A, B, C |
+| C-PHASE-10 | A direct goal kick, throw-in or corner does not create an offside offence. | A, B, C |
+| C-PHASE-11 | One whistle per phase: one player count, one team count, one restart, flags cleared. | A, B, C |
+| C-PHASE-12 | When either side's on-pitch count drops below seven the match ends abandoned on that tick; no further play, extra time or shootout. | A, B, C |
+| C-PHASE-13 | An abandoned result is 3-0 to the side still at or above seven, or the live score when its lead over the side at fault is already above 3-0; the short side never keeps a lead. | A, B, C |
+| C-PHASE-14 | A ball between the posts and under the bar is exactly one goal; it is an own goal exactly when the last touch is a defending player, keeper included; the scoring side is the side attacking that goal; it is never a corner and never returned to play; the phase after the goal leads to a kick-off for the conceding side. | A, B, C |
+| C-PHASE-15 | A goal marked penalty is the taker's, never an own goal, and only the scoring side's score rises; a penalty the keeper holds and carries into his own net is an own goal with no penalty mark; the helper, when present, is a different player on the scoring side inside the 16-second window. | A, B, C |
+
+Tiers name the proof that owns the predicate:
+
+| Tier | Proof | Runs |
+|------|-------|------|
+| A | Runtime oracle, check only | sandbox and tests now; debug builds assert |
+| B | Seeded property fuzz | CI tier 2, never the merge gate |
+| C | Alloy model at `tools/formal/match_phase/` | CI tier 2, never the merge gate |
+
+The model carries the whole machine, not just the predicates: a `Half` row
+(regulation's first and second, then extra time's first and second) that every
+gate names, a `Possession` row whose owner follows the event that won or lost
+the ball, and one ordered event chain over goals, restarts, shootout kicks and
+sending-offs so "the event after a goal" has exactly one answer. A goal's next
+event is its conceding side's kickoff; a restart's possession goes to the side
+the restart is for; a shootout kick lands in the second half or the second
+period of extra time.
+
+## The goal credit
+
+`C-PHASE-14` says the last touch decides: a ball between the posts and under the
+bar is exactly one goal for the side attacking that goal, and an own goal
+exactly when the last touch is a defending player, the keeper included. There is
+no third outcome — never a corner, never returned to play — and the phase after
+a goal is the conceding side's kick-off. The goal audit snapshot carries the
+last-touch team, the keeper flag, the own-goal flag, the scorer's team, the
+helper's team and time.
+
+`C-PHASE-15` makes a penalty goal the taker's, never an own goal, with no
+helper. A penalty a keeper holds and carries over his own line is an own goal
+with no penalty mark, and any helper is a different player on the scoring side
+inside the sixteen-second window ([DR-20261203-13](https://github.com/waigore/footballsim/wiki/dr-20261203-13)).
+
+## The silent drift this domain fixes
+
+A restart for the wrong team, a goal without its kickoff, or a shootout that
+moves the match score reads as a normal result. The same kickoff is reached from
+a goal, half-time and the extra-time break, so an example test samples only a
+few orders. The oracle checks the engine at each natural commit; the fuzz samples
+sequences; the model proves the design over every event order.
+
+Offside is enforced by the watched engine: `_mark_offside_at_kick` records the
+phase team and flags the teammates who are in an offside position at a
+teammate's kick, the per-tick involvement checks whistle only for a challenge,
+an obstructed sight line or a blocked run, a defender's claim resets the phase
+while a block, parry or woodwork keeps it, and a direct goal kick, throw-in or
+corner is exempt. The referee names the player, counts the player and team once
+and awards an indirect free kick. The auto path is a scoreline model with no
+phases, so it carries no offside call.
+
+## Where the rules live
+
+- The laws: the wiki Simulation rules.
+- The send-off log: `match-report`.
+- The substitution windows: `substitutions`.
+
+## For agents
+
+- Registry: `data/match_phase_constraints.json`; mirror: this page.
+- Checker: `python tools/check_match_phase_constraints.py --check`,
+  `--plants`, `--alloy tools/formal/match_phase/model.als`, `--oracle
+  scripts/sim/match_engine/match_phase_constraints.gd`.
+- Do not carry IDs in `.gd` comments; the registry is the machine view.
