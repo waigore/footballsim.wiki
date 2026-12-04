@@ -97,6 +97,10 @@ full-time summary, encyclopedia and fixture picker.
   than magnified from a smaller one. Sharpness is a raster rule: it never moves a
   glyph, so no caption re-flows ([DR-20261127-05](dr-20261127-05)).
 - The broadcast HUD keeps its own sizing and is **not** part of this principle.
+  Match-overlay type never takes the floor above: the live match's bands paint
+  through `HudPaint` / `HudChrome`, which draw at the size they are handed, so
+  every row of a panel reads at its design size
+  ([DR-20261125-05](dr-20261125-05)).
 
 Evaluation bar: `RUB-P1-07` in the repository rubric. Established by
 [DR-20261124-03](dr-20261124-03).

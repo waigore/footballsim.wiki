@@ -146,7 +146,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 | [DR-20261125-08](dr-20261125-08) | The encyclopedia reads the season you are in | accepted | god-mode-season |
 | [DR-20261125-07](dr-20261125-07) | The roundup names the club on every scorer | accepted | presentation |
 | [DR-20261125-06](dr-20261125-06) | A confirmation draws over the sheet that raised it | accepted | presentation |
-| [DR-20261125-05](dr-20261125-05) | The non-match caption floor is ten design units | accepted | presentation |
+| [DR-20261125-05](dr-20261125-05) | The non-match caption floor is ten design units (amended #1112: match-overlay type never takes it) | accepted | presentation |
 | [DR-20261125-04](dr-20261125-04) | The whistle card is a summary, not just a score | accepted | presentation |
 | [DR-20261125-03](dr-20261125-03) | The whistle keeps its card and the hub keeps the day | accepted | god-mode-season |
 | [DR-20261125-02](dr-20261125-02) | The broadcast momentum meter | accepted | presentation |
