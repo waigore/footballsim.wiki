@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1093 | in progress | [evidence/issue-1093](evidence/issue-1093) |
 | #935 | ready for review | [evidence/issue-935](evidence/issue-935) |
 
 ## UX playtest runs
