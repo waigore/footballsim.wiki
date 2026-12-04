@@ -8,7 +8,7 @@ and [#1051](https://github.com/waigore/footballsim/pull/1051). This pass finishe
 the two gaps a review left open: the vacancy-rebuilt champions path was
 uncaptioned, and the UX follow-up page was unwritten.
 
-- Code: [#1090](https://github.com/waigore/footballsim/pull/1090) (open)
+- Code: [#1090](https://github.com/waigore/footballsim/pull/1090) (merged, squash `1058f539`)
 - Wiki: `ux/europe.md` — rankings, coefficient readings, entrant sources,
   tiebreak caption
 
@@ -35,7 +35,7 @@ tiebreak is captioned.
 | Check | Result |
 |-------|--------|
 | `test_league_europe_ui.gd` | passed — the caption renders once, above the first round group, at 1600x900 and 913x411, and the UEL list never borrows it |
-| `test_season_rollover.gd` — rebuilt-path caption | 1 passed — a holder with a place source captions the path; a holder that took its own slot does not |
+| `test_league_europe_ui.gd` — the vacancy guard | a holder with a place source captions the path; a holder that took its own slot does not |
 | `ux-vlm` | `league-europe` captured from CI at PR #1090 |
 
 ## Screenshots
