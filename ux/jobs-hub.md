@@ -22,6 +22,7 @@ world without a club being selected first.
 |--------|----------|
 | Jobs hub | Seven bands in order: `VACANCIES` (8, each `club · VACANT <days>` with the caretaker's name), `SHORTLISTS` (5 per seat over 8 seats, club and top candidate with fit), `RUMOURS` (8, club → manager with state), `MOVES` (12, club ← manager with role and date), `CONTRACTS` (8, seated manager + `EXPIRES <date>`), `UNEMPLOYED` (8, manager + last club and record), `OPEN FEED` (100, the full `job_news` log newest first). An empty band names its state (`NO VACANCIES · EVERY SEAT IS FILLED`) rather than drawing an empty table |
 | Job inspector | One episode: a title and `state · reason · date` line, the `TERMS` (club, manager, role, wage, years, compensation or severance), the `SHORTLIST` when a seat is searching (each candidate with `APPOINT` and `BLOCK` / `UNBLOCK`), and a `TIMELINE` of one line per event. A seated club shows `SACK`; a searching club shows `PROMOTE CARETAKER` |
+| Appoint picker | The `APPOINT…` sheet from a vacancy: `SHORTLIST` (top candidates with fit), `UNEMPLOYED` (the pool with reputation lines) and `EMPLOYED` (seated managers, each with his club), a filter field that narrows the employed set by name or club, and `APPOINT` on every row. `BACK` returns to the hub with the club and filter restored |
 | Manager dashboard | Follows the person by `manager_id`: current club or `UNEMPLOYED` / `RETIRED`, board and preferred shape, temperament, career totals (seasons, games, W/D/L, points, PPG, league pace, trophies) and a spell table, newest first |
 | Club page seat | The seated man's chip, or `VACANT · CARETAKER <name>` with a link into the hub |
 
@@ -30,7 +31,7 @@ world without a club being selected first.
 | Action | Where | Effect |
 |--------|-------|--------|
 | `SACK` | Job inspector (seated) | Empties the seat to a caretaker and opens a search; pays severance through the one cash writer |
-| `APPOINT` | Shortlist or rumour row | One-tap doors the candidate in; poaching an employed manager flips his old club to `vacant` + caretaker and pays compensation |
+| `APPOINT` | Shortlist, rumour or picker row | One-tap doors the candidate in; poaching an employed manager flips his old club to `vacant` + caretaker and pays compensation. A rumour row only offers it while that club is still vacant |
 | `APPOINT…` | A vacancy | The picker lists unemployed, shortlist and a filterable employed set; god's appoint bypasses the cash and consent gates |
 | `BLOCK` / `UNBLOCK` | A candidate row | Stops that club appointing that manager, or clears the stop; logged in the episode timeline |
 | Follow a manager | Any manager name | Long-press the Teams of Interest card, unchanged |
