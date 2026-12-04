@@ -5,6 +5,7 @@
 | **Purpose** | One player: rating shape, real-world season, career, what he has done in Footballsim |
 | **Entry** | Squad row on a club page; **PROFILE ›** on the in-match player card |
 | **Exits** | `‹ BACK`/`Esc` → club page (or match); club chip → club page; `✕` |
+| **Top bar** | `‹ BACK`, `✕` and the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)) |
 | **Rules** | None — presentation only. Data: [DR-20261123-01](dr-20261123-01) |
 
 ## Regions

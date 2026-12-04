@@ -34,7 +34,7 @@ world without a club being selected first.
 | `APPOINT` | Shortlist, rumour or picker row | One-tap doors the candidate in; poaching an employed manager flips his old club to `vacant` + caretaker and pays compensation. A rumour row only offers it while that club is still vacant |
 | `APPOINT…` | A vacancy | The picker lists unemployed, shortlist and a filterable employed set; god's appoint bypasses the cash and consent gates |
 | `BLOCK` / `UNBLOCK` | A candidate row | Stops that club appointing that manager, or clears the stop; logged in the episode timeline |
-| Follow a manager | Any manager name | Long-press the Teams of Interest card, unchanged |
+| Follow a club | A **club** name only | Long-press raises the Teams of Interest card, unchanged. A manager name does not raise it — the shortlist follows clubs, not people ([UX §Holding a club name](ux#holding-a-club-name)) |
 
 - Every row that names a manager deep-links to the encyclopedia manager page;
   every row that names a club deep-links to the club page.

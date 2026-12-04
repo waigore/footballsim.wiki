@@ -57,7 +57,7 @@ press/behaviour test.
 | `pre-match` | Pre-match briefing | `pre_match*.gd` |
 | `match-hud` | Match HUD | `hud*.gd` |
 | `match-hud-hidden` | Match HUD hidden | `hud*.gd` |
-| `league-hub` | League hub | `league_screen.gd`, `league_sheet.gd`, … |
+| `league-hub` | League hub (with the header search field) | `league_screen.gd`, `league_sheet.gd`, `search_*.gd`, `ui/components/search_overlay.gd`, … |
 | `new-league` | New League wizard | `league_start_sheet.gd`, `start_board.gd`, `league_wizard_actions.gd`, … |
 | `load-league` | Load League | `league_start_sheet.gd`, `start_board.gd`, `league_save_doors.gd`, … |
 | `match-report` | Match / day report | `league_report_sheet.gd`, `report_board.gd`, … |
@@ -71,7 +71,7 @@ press/behaviour test.
 | `league-news` | News | `league_news_sheet.gd` |
 | `league-table` | League table | `league_table_*.gd`, `table_board.gd`, … |
 | `league-calendar` | League calendar | `league_calendar*.gd`, … |
-| `encyclopedia` | Encyclopedia | `wiki_*.gd`, … |
+| `encyclopedia` | Encyclopedia (with its own search field) | `wiki_*.gd`, `search_*.gd`, `ui/components/search_overlay.gd`, … |
 | `quit-confirm` | Quit confirm | `confirm_prompt.gd` via app shell |
 
 Baselines (`baseline_url` in YAML) are reference only — CI grades **live** captures. Never paste a baseline as PR Evidence. Refresh a baseline when that screen’s look changes on purpose.

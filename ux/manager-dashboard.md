@@ -5,6 +5,7 @@
 | **Purpose** | One manager, followed by the person: his current club or none, the board his side carries, the temperament that runs the dugout, and his career and spells |
 | **Entry** | The manager chip under a club page's header; a Jobs hub row that names a manager; crumb trail back to the club |
 | **Exits** | `‹ BACK`/`Esc` → the previous page; a club chip → that club page; `✕` |
+| **Top bar** | `‹ BACK`, `✕` and the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)) |
 | **Rules** | [Managerial jobs](manager-jobs), [Match AI](match-ai), [DR-20261203-06](dr-20261203-06), [DR-20261203-07](dr-20261203-07) |
 
 ## Regions

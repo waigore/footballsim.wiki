@@ -252,6 +252,76 @@ to dismiss.
 Rule from [issue #107](https://github.com/waigore/footballsim/issues/107)
 ([DR-20261125-12](dr-20261125-12)).
 
+## Global search
+
+One search box finds every entity the encyclopedia can open, on the season's own
+sheets and in the encyclopedia itself.
+
+| Question | Answer |
+|----------|--------|
+| What is searched | The seed with no save open, the live save while a season is open. Five types: **Club** (`club:` / `team:`), **Player**, **Manager**, **League**, **Cup** |
+| What is not | Fixtures, matches, other saves, search history. A row exists only when that entity's page can be built, so a choice always lands |
+| Query | Ends trimmed, space runs collapsed. One optional prefix (`club:`, `team:`, `player:`, `manager:`, `league:`, `cup:`, case-insensitive, one space after the colon allowed) picks the type and is stripped. A bare prefix lists that type; an unknown prefix is plain text |
+| Matching | Case- **and accent**-insensitive substring (`osnabruck` finds `VfL Osnabrück`) on: club full name, short name, abbreviation and nickname; a player's or manager's one stored name; a league's or cup's full and short name. No fuzzy or typo matching |
+| Order | Whole query equals a name, then a name starts with it, then a short name or abbreviation starts with it, then anywhere. Inside a band: name A–Z (accent-folded), then Club, Player, Manager, League, Cup, then id. At most **8** rows and no "show more" |
+| Row | A type tag, the display name, and one caption that tells two rows apart: a player's club and position or `FREE AGENT`, a manager's club or `UNEMPLOYED` / `RETIRED`, a club's competition, a league's or cup's country. A followed club's name is gold |
+| List | Type chips (`ALL` plus the five types) above the rows, so a phone filters without typing. Scrolls inside itself, never paints under a pinned door bar, and closes on a press outside |
+| Freshness | The list follows the world: a transfer, release, appointment, sacking, retirement, youth intake, rollover, promotion, relegation or save load rebuilds it. A query never writes |
+
+**Where it sits.** Desktop: the field is centred in the header band, and the page
+name shortens with an ellipsis before the field shrinks (its caption drops before
+the name does). Phone and touch: a 44-unit magnifier door sits in the header
+cluster beside `BACK`, and the field opens in its own band under the header only
+while it is in use; a window too narrow for the cluster keeps the door only. On
+every other surface — main menu, settings, the fixture picker, New League, Load
+League, the pre-match briefing, the match broadcast and every dialog, follow card
+or open list — there is no search.
+
+**The keys the field owns.** `/` and `Ctrl`/`Cmd`+`K` focus it when no other text
+field has focus and nothing else owns input; inside another field `/` types a
+slash and `Ctrl`/`Cmd`+`K` does nothing. While it has focus: typing edits; `↑`/`↓`
+move the highlight (the first row from none, wrapping) and never scroll the body;
+`Enter` opens the highlighted row, or the first row when none is highlighted, and
+with no rows or an empty query does nothing; `Backspace`, `←`, `→`, `Home` and
+`End` edit and never walk back or scroll; digits and `W`/`S` type. Changing the
+query clears the highlight, so `Enter` always means the first row unless the player
+moved.
+
+**The Esc and Back ladder.** One press is one step, top to bottom:
+
+1. Close the list — the query is kept.
+2. Blur the field — the query is cleared.
+3. The sheet's own step back.
+
+The phone's Back key is the same `Esc` step and the 300 ms double-press guard is
+unchanged.
+
+**Which page a row opens.** That entity's encyclopedia page, never a season sheet.
+From a season sheet the encyclopedia opens over the season with the chosen page as
+its first page, so `‹ BACK` returns to that sheet with its scroll, filters and day
+untouched. From inside the encyclopedia the page is pushed on the encyclopedia's
+own stack, so the crumb trail grows and `‹ BACK` returns to the page being read;
+`✕` still closes the encyclopedia to its caller. Search never touches the season's
+history or another hub's. Exactly one push per choice; choosing the page already on
+top closes the list and stays put.
+
+**Hold.** A held **club** row raises the Teams of Interest card on the same 0.45 s
+clock ([Holding a club name](#holding-a-club-name)) and the list closes when the
+card opens. A player or manager row does nothing on hold.
+
+**Collapse preference.** One boolean in `user://prefs.cfg` under the UI section:
+expanded on desktop and collapsed on touch by default, overridden only once the
+player sets it, and never per save.
+
+Rule from [issue #1097](https://github.com/waigore/footballsim/issues/1097)
+([DR-20261204-02](dr-20261204-02)). Named checks proved in `test_entity_search.gd`
+and `test_league_search.gd`: every row opens a page; nothing with a page is
+unfindable; the list is fresh after a transfer, an appointment, a youth intake and
+a rollover; a query leaves the world byte-identical; at most 8 rows; a typed query
+returns one type; the prefix is stripped; an empty query returns nothing; the same
+world and query return identical rows in identical order; an accent-folded query
+finds an accented name.
+
 ## Scroll contract
 
 A screen whose laid-out content is taller than the viewport **must** scroll. The

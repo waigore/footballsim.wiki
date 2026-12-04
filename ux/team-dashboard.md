@@ -5,6 +5,7 @@
 | **Purpose** | Everything about one club: identity, season, tactics, squad, results, sim record |
 | **Entry** | Fixture picker club card (**VIEW CLUB ›**); in-match scoreboard club name; league table row / club chip; a player page's club chip |
 | **Exits** | `‹ BACK`/`Esc` → previous page, then out to the picker or match; `✕` |
+| **Top bar** | `‹ BACK`, `✕` and the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)) |
 | **Rules** | None — presentation only. Data: [DR-20261123-01](dr-20261123-01) |
 
 ## Regions

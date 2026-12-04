@@ -30,6 +30,14 @@ The hub is a full-height sheet with two doors in its header — `BACK` top-left,
 `CONTINUE` top-right — and no bottom door bar. Every other destination is one
 press away in the left panel.
 
+The header band also carries the **global search**: on desktop a field centred
+between the left cluster and `CONTINUE`, on touch a 44-unit magnifier beside the
+drawer door that opens the field in its own band under the header. The page name
+shortens with an ellipsis before the field shrinks and its caption drops before the
+name does. The field is on every season sheet except New League and Load League; see
+[UX §Global search](ux#global-search) for what it finds, the keys it owns and the
+`Esc` ladder.
+
 | Panel row | Opens |
 |-----------|-------|
 | `TODAY'S FIXTURES` | The hub's planner |

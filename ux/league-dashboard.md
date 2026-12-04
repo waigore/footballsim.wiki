@@ -11,7 +11,7 @@
 
 | Region | Contents |
 |--------|----------|
-| Top bar | `‹ BACK`, `✕`, snapshot label |
+| Top bar | `‹ BACK`, `✕`, snapshot label | The top bar also carries the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)).
 | Header | `PREMIER LEAGUE · 2026-27`, club count and snapshot date. On a phone the title shares the door row and the competition index becomes the header's own strip, so the body keeps the table ([DR-20261128-06](dr-20261128-06)) |
 | Crumb trail | Earlier pages; each crumb is a tap target, and a league crumb names its competition |
 | Competition index | A chip per competition the database carries: the league being read is the gold badge (no press), every other one opens its own hub ([DR-20261126-01](dr-20261126-01)). On desktop it is the first block of the body |

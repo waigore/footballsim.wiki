@@ -38,7 +38,7 @@ a club being selected first ([DR-20261128-28](dr-20261128-28)).
 | `BLOCK` | Deal inspector | Kills the deal and vetoes that player to that buyer for the rest of the window |
 | `REWRITE` | Deal inspector | Re-runs the whole validator pipeline; it can fail |
 | Currency | Settings | Switches the display between GBP, EUR and USD; no stored amount moves |
-| Follow a club or player | Any name | The long-press Teams of Interest card, unchanged |
+| Follow a club | A club name | The long-press Teams of Interest card, unchanged. A **player** name does not raise it — the shortlist follows clubs only ([UX §Holding a club name](ux#holding-a-club-name)) |
 
 - God enters fees, wages and clauses **in the selected currency**; the value
   converts once to pounds.
