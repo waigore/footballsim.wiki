@@ -133,7 +133,10 @@ The hub names its page, not the save ([DR-20261127-03](dr-20261127-03)).
 - A pending row starts its clubs at the row's own inset when the season has no
   kick-off time to print (a real-fixture save stores none), and after the time
   itself when it has one — never a fixed empty slot, and set once for the whole
-  list so one long time never indents a single row. The away name takes the
+  list so one long time never indents a single row. The gutter is always painted:
+  a settled row prints `FT` there (or `FORFEIT` / `VOID`), never the time it was
+  due to start, so no row leaves a blank slot ([issue
+  #970](https://github.com/waigore/footballsim/issues/970)). The away name takes the
   scorecard's away band and the `v` sits on the row's midline; the result block
   that replaces the row at full time keeps both bands, so the day does not jump
   sideways at the whistle for either name ([issue
@@ -210,7 +213,7 @@ or tap ([issue #680](https://github.com/waigore/footballsim/issues/680)).
   a pending row's home name at the row's inset, its `v` on the row's midline
   where the score sits on a played row, and its away name right-aligned to the
   same far inset. The left band reserves the list's kick-off gutter — set once by
-  the widest kick-off time in that list — and the right band reserves the
+  the widest token the list prints, a kick-off time or a settled row's `FT` — and the right band reserves the
   AUTO / WATCH chip lane, which is also why a pending row never paints under its
   chip. A cup draw works the same way with one extra column: the pot label takes
   a single column sized by the widest pot in that list, and every pair's home

@@ -6,7 +6,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 |----|-------|--------|-------|
 | [DR-20261203-13](dr-20261203-13) | The last touch decides, keeper included, and an own goal keeps its helper | accepted | rules-fidelity |
 | [DR-20261203-12](dr-20261203-12) | The block holds a line, one man presses, one covers | accepted | rules-fidelity |
-| [DR-20261203-11](dr-20261203-11) | Every side-by-side fixture list reads the Results name bands | accepted | presentation |
+| [DR-20261203-11](dr-20261203-11) | Every side-by-side fixture list reads the Results name bands (amended #970: the reserved gutter is painted) | accepted | presentation |
 | [DR-20261203-10](dr-20261203-10) | A nation's floor is one dropdown, and leagues group by region | accepted | god-mode-season |
 | [DR-20261203-09](dr-20261203-09) | Europe rebuilds its access list from live coefficients | accepted | rules-fidelity |
 | [DR-20261203-08](dr-20261203-08) | The Netherlands plays the standing KNVB law: period titles, a seven-club nacompetitie and a cup-dependent European play-off | accepted | rules-fidelity |
