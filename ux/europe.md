@@ -17,11 +17,24 @@ who dropped — and no domestic surface answers that.
 | Screen | Contents |
 |--------|----------|
 | Europe hub | The save's continental state at a glance: one card per competition with its stage (`QUALIFYING Q2`, `LEAGUE PHASE MD 5`, `KNOCKOUT PLAY-OFF`, `FINAL`), its next UEFA night and the count of clubs still in it; `TONIGHT` listing the day's UEFA fixtures with their result, or `OPEN` before kick-off, laid out on the league hub's [Results grid](ux/league-season#results-grid) — two equal columns when the window fits them, one when it does not, rows filling left to right under the `TONIGHT` caption; the pending-draw door when a draw has been settled but not yet shown; `BACK` top-left, `CONTINUE` top-right |
-| League phase | One tab per competition. `#`, club, `P`, `W`, `D`, `L`, `GF`, `GA`, `GD`, `PTS`, with the top-eight band, the knockout play-off band (9th–16th seeded, 17th–24th unseeded) and the eliminated band (25th–36th) painted per place, and a legend reading that competition's own cut. Every table names its clubs in full ([DR-20261128-13](dr-20261128-13)). A club's fixtures ahead show under the row on tap; every row opens the club's team page |
+| League phase | One tab per competition. `#`, club, `P`, `W`, `D`, `L`, `GF`, `GA`, `GD`, `PTS`, with the top-eight band, the knockout play-off band (9th–16th seeded, 17th–24th unseeded) and the eliminated band (25th–36th) painted per place, and a legend reading that competition's own cut; the caption above the table names the whole Article 18 tiebreak — `PTS · GD · GF · AWAY GF · WINS · AWAY WINS · OPPONENTS · DISCIPLINE · COEFFICIENT` — and an expanded row shows the club coefficient that broke the tie when the chain reaches it. Every table names its clubs in full ([DR-20261128-13](dr-20261128-13)). A club's fixtures ahead show under the row on tap; every row opens the club's team page |
 | Qualifying | The competition's path as columns of ties, round by round, both clubs by full name and the aggregate. A loser carries a **drop badge** naming where it went — `↓ UEL Q3`, `↓ UECL PLAY-OFF` — and a club that dropped into this competition carries `← UCL Q3`. Played ties show both legs and any extra time or shootout; unplayed ones show the draw |
 | Bracket | The knockout rounds as a bracket, play-off round at the edge through to the final. Each tie carries both legs with their scores, the aggregate, and any extra time or shootout; a `WATCH` chip sits on an unplayed tie and a `▶` on a played one, opening the report exactly as a domestic tie does; `BACK` top-left. The tie, its report and the podium print the same 120-minute score, `PENS a–b` and winner, because the engine owns the kicked decider the player watched ([DR-20261130-02](dr-20261130-02)) |
 | Draw | The ceremony: pots on their own rail, one club revealed at a time with its pot and its new opponent, the fixture list filling in beside it. `SKIP` settles the whole draw at once and lands on the same competition. A draw already shown reads as a settled list with `RUN AGAIN` absent — a settled draw is not redrawn ([UEFA club competitions](uefa) draws) |
+| Entrants | The competition's field as a list of rounds, newest first, each club named with its association, its pot band and the place that earned it: `EPS`, `UCL TITLE HOLDER`, `UEL TITLE HOLDER`, `LEAGUE PLACE`, `CUP WINNER`, `CASCADE FALLBACK`, `CARRIED OVER`, `STUB SLOT`. A title holder that already qualified through its league vacates its slot instead of passing it down, so the champions path is rebuilt; the list says so once at its head — `TITLE HOLDER ALREADY QUALIFIED · PATH REBUILT` — and the changed rounds are then read, not inferred |
+| Rankings | The live five-season association order beside the competitions: `RANK`, `ASSOCIATION`, `FIVE-SEASON`, `THIS SEASON`, `PLACES N+1`, `PLACES N+2`. Both horizons are the point — `N+1` is the shape in force for the incoming season, `N+2` the shape the current results are building and still provisional — so a place moves in view before it moves in the draw. The top two single-season associations carry `EPS`; Liechtenstein reads `CUP ONLY`; Russia reads `NO ENTRY` and sorts last without a rank |
 | Podium | `CONTINENTAL HONOURS` as its own block, separate from the domestic `EUROPEAN PLACES`: one line per European competition naming its winner and runner-up, the final's score and any shootout. Absent from a save that does not run Europe |
+
+## Coefficient readings
+
+The rankings sheet, the club page and the pots all read one ledger, so the
+figures explain each other rather than each surface inventing its own number.
+
+| Surface | Reading |
+|---------|---------|
+| Club page | `UEFA COEFFICIENT`: the club's five-season total, its seeding value `max(club, 0.20 × association)` and the association total it borrows from, the two figures side by side rather than blended. A club lifted by the floor says so — `LIFTED BY · ASSOCIATION FLOOR · 0.20 × …` |
+| Pot ceremony and pots sheet | Clubs in seeding-value order, each with its association, no pot reading a stored band; the Champions League title holder is seeded into pot one |
+| Rankings sheet | The same five-season and single-season coefficients that set the base access list and the EPS race, so a place count can be explained from the numbers beside it |
 
 ## Navigation
 
@@ -65,7 +78,7 @@ domestic leagues (`PL+UCL`, `SA+SB+UCL+UEL+UECL`).
 
 | Step | What the player sees and can do |
 |------|-------------------------------|
-| Pots | One rail per pot, clubs in coefficient order, each with its association |
+| Pots | One rail per pot, clubs in seeding-value order, each with its association; the Champions League title holder is seeded into pot one |
 | Reveal | One club at a time: its pot, its name, then its opponent beside it, the pair added to the fixture list on the right |
 | Settle | `SKIP` at any point finishes the draw immediately; the ceremony's result is the draw's result, so skipping never changes the competition |
 | Done | The settled list, with the competition's first UEFA night dated below it and a door into the stage |
@@ -83,6 +96,8 @@ sees the settled draw, never a half-run ceremony.
 
 Every control takes the same 44-unit tap target the rest of the season does on a
 touch pose ([DR-20261128-02](dr-20261128-02)), and no European action is
-hover-only. The league-phase table lists its columns the same way the domestic
-table does, scrolls sideways rather than truncating a club name, and the bracket
-folds to one round per screen on a phone with the same `BACK` history.
+hover-only. Every coefficient figure — on the rankings sheet, the club page and
+the entrants list — is reachable by tap and by keyboard. The league-phase table
+lists its columns the same way the domestic table does, scrolls sideways rather
+than truncating a club name, and the bracket folds to one round per screen on a
+phone with the same `BACK` history.
