@@ -1,7 +1,7 @@
 # Evidence — issue #935
 
 - Issue: https://github.com/waigore/footballsim/issues/935
-- PRs: https://github.com/waigore/footballsim/pull/1080
+- PRs: https://github.com/waigore/footballsim/pull/1084 (merged), https://github.com/waigore/footballsim/pull/1087 (merged into the same lane)
 - Platform(s) exercised: desktop headless Godot 4.7.2 (the watched engine, its
   report oracle and the UX captures)
 
