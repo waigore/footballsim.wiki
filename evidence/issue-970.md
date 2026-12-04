@@ -1,6 +1,7 @@
 # Evidence — issue #970
 
 - Issue: https://github.com/waigore/footballsim/issues/970
+- PRs: https://github.com/waigore/footballsim/pull/1103
 - Platform(s) exercised: macOS arm64, Godot 4.7.2, the real `scenes/main.tscn` at
   1600x900 and 2540x1420; headless suite (`test_ui_plan_rows.gd`)
 - Design record: [DR-20261203-11](dr-20261203-11) (Reservations clause amended)
