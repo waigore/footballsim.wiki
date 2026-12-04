@@ -1,7 +1,7 @@
 # Evidence — issue #935
 
 - Issue: https://github.com/waigore/footballsim/issues/935
-- PRs: <merged PR URL>
+- PRs: https://github.com/waigore/footballsim/pull/1080
 - Platform(s) exercised: desktop headless Godot 4.7.2 (the watched engine, its
   report oracle and the UX captures)
 
@@ -47,6 +47,7 @@ persisted row passes `C-MATCH-28`; and the clip block compares the own-goal flag
 ```text
 test_match_report_constraints: 45 passed
 test_goal_highlights: 55 passed
+test_league_sheets: 93 passed
 ```
 
 ### Alloy and plants
@@ -55,7 +56,7 @@ test_goal_highlights: 55 passed
 check_match_phase_constraints --check: 15 predicates, 15 with tiers
 check_match_report_constraints --check: 28 predicates, 28 with tiers
 check_match_report_constraints --plants: every named plant caught
-check_constraints_all --check: 221 facts, 0 pending
+check_constraints_all --check: 223 facts, 0 pending
 lint_arch OK; lint_docs_words all docs within the limit
 ```
 
