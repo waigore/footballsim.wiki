@@ -1,7 +1,7 @@
 # Evidence — issue #1024
 
 - Issue: https://github.com/waigore/footballsim/issues/1024
-- PRs: https://github.com/waigore/footballsim/pull/1092 (two missing god doors)
+- PRs: https://github.com/waigore/footballsim/pull/1092 (merged `fe071e6`; two missing god doors)
 - Earlier: https://github.com/waigore/footballsim/pull/1039 (hub, inspector, rail)
 - Platform(s) exercised: desktop 1600×900 and phone 913×411
 
