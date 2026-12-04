@@ -1,7 +1,7 @@
 # Evidence — issue #1112
 
 - Issue: https://github.com/waigore/footballsim/issues/1112
-- PRs: https://github.com/waigore/footballsim/pull/1115
+- PRs: https://github.com/waigore/footballsim/pull/1119 (merged as ad3d888d)
 - Platform(s) exercised: macOS arm64 desktop at 1600×900, driven at screen
   densities 1.0, 2.0 and 2.625 (the issue's reproducing densities), plus the
   `ux-vlm` job's Linux 1600×900 capture.
