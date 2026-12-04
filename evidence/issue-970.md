@@ -32,39 +32,39 @@ separate faults:
 
 A generated season's opening day holds `12:30` / `15:00` / `17:30`:
 
-![pending, 1600x900](images/issue-970-hub-pending-1600.png)
+![pending, 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-hub-pending-1600.png)
 
 The same list at 2540x1420:
 
-![pending, 2540x1420](images/issue-970-hub-pending-2540.png)
+![pending, 2540x1420](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-hub-pending-2540.png)
 
 ### Played rows — `FT` in the same gutter
 
 The same list after the day settles. Every row now reads `FT` in gold at the
 gutter inset, on one column, with the club names on one left edge:
 
-![played, 1600x900](images/issue-970-hub-played-1600.png)
+![played, 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-hub-played-1600.png)
 
 At 2540x1420:
 
-![played, 2540x1420](images/issue-970-hub-played-2540.png)
+![played, 2540x1420](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-hub-played-2540.png)
 
 ### The calendar day list reads the same token
 
 A played day's cards under the month grid, `FT` before each home name:
 
-![calendar day, 1600x900](images/issue-970-calendar-played-1600.png)
+![calendar day, 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-calendar-played-1600.png)
 
-![calendar day, 2540x1420](images/issue-970-calendar-played-2540.png)
+![calendar day, 2540x1420](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-calendar-played-2540.png)
 
 ### Europe Tonight shares the gutter
 
 The Europe sheet's plan list is the same `PlanRowStrip`, so it settles the same
 way:
 
-![Europe tonight, 1600x900](images/issue-970-europe-1600.png)
+![Europe tonight, 1600x900](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-europe-1600.png)
 
-![Europe tonight, 2540x1420](images/issue-970-europe-2540.png)
+![Europe tonight, 2540x1420](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-970-europe-2540.png)
 
 ### Read back from the live game
 
