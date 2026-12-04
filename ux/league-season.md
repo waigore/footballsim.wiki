@@ -11,10 +11,10 @@
 
 | Screen | Contents |
 |--------|----------|
-| New league | Save name, opening blank with `My League Sim` painted in the box as a hint ([DR-20261128-11](dr-20261128-11)), then `COMPETITIONS` and one block per region — Europe first — with every nation in authored order on one row: its name, a **floor** select (`PREMIER LEAGUE · 1 LEAGUE`, `CHAMPIONSHIP · 2 LEAGUES`, … `NOT IN THIS SAVE`) and a `CUPS` tick ([DR-20261203-10](dr-20261203-10)); Europe ends with the full-width `UEFA CLUB COMPETITIONS (2026/27)` control and its `ADDS UCL · UEL · UECL` line, live only while a European nation is on ([UX — Europe](europe)); shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
+| New league | Save name, opening blank with `My League Sim` painted in the box as a hint ([DR-20261128-11](dr-20261128-11)), then `COMPETITIONS` and one block per region — Europe first — with every nation in authored order on one row: its name, a **floor** select (`PREMIER LEAGUE · 1 LEAGUE`, `CHAMPIONSHIP · 2 LEAGUES`, … `NOT IN THIS SAVE`) and a `CUPS` tick ([DR-20261203-10](dr-20261203-10)); Europe ends with the full-width `UEFA CLUB COMPETITIONS (2026/27)` control and its `ADDS UCL · UEL · UECL` line, live only while a European nation is on ([UX — Europe](europe)); then the `SOUTH AMERICA` group with Brazil and Argentina and its `CONMEBOL CLUB COMPETITIONS (2026)` control ([UX — CONMEBOL](ux/conmebol)); the `SEASON START` picker (`EUROPE · JUL 2026` / `SOUTH AMERICA · JAN 2026`) with its `DEFAULT: …` / `CUSTOM OVERRIDE` caption ([Season](season) §Season Start); shared `REAL FIXTURES` / `GENERATED` and `FIXTURE DAYS` / `EVERY DAY`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date, status and an active-league badge (`PL`, `LL`, `BL`, `BL2`, `PL+LL`), and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
 | Hub | Title `Today's Fixtures` (the pose, never the save's name — title case, unlike every other sheet's caps kicker); caption `date · n OF m PLAYED` with `FINISHING THE WATCHED MATCH` while a left-behind watch settles and no per-league gameweek text; every league group under its own full-width heading naming the competition and its gameweek (`PREMIER LEAGUE · GW 7`), a single-league day included, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and a played one as one compact `home score away` scorecard — no goals, cards or injuries on the hub — with the fixtures placed on the [Results grid](#results-grid) (two columns when the sheet is wide enough, one when it is not) ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
-| Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` / `FORM` reading and sort state. **Compact** is `#`, the club's full name and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits; **Form** is `#`, club, the club's last five results as `W` / `D` / `L` pips, and `PTS` ([DR-20261128-12](dr-20261128-12)). Every table that labels a club names it in full — the table, the hub's side table, the Stats leaders and the encyclopedia's league, results, scorer and log tables alike — shortening a name wider than its column with an ellipsis ([DR-20261128-13](dr-20261128-13)). Every number column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier, plus `PLY` for a play-out place; every club row opens that club's team page; `BACK` top-left and the three reading doors alone in the bottom bar |
+| Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` / `FORM` reading and sort state. **Compact** is `#`, the club's full name and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits; **Form** is `#`, club, the club's last five results as `W` / `D` / `L` pips, and `PTS` ([DR-20261128-12](dr-20261128-12)). Every table that labels a club names it in full — the table, the hub's side table, the Stats leaders and the encyclopedia's league, results, scorer and log tables alike — shortening a name wider than its column with an ellipsis ([DR-20261128-13](dr-20261128-13)). Every number column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier, plus `PLY` for a play-out place; every club row opens that club's team page; `BACK` top-left and the three reading doors alone in the bottom bar. **Brazil** paints LIB GS (1–4), LIB Q2 (5–6), SUD GS (7–12) and relegation (17–20), and its caption names the CBF order `PTS · WINS · GD · GF`. **Argentina** carries a table switcher: `APD` reads `APERTURA`, `CLAUSURA` (each with its zone tabs and knockout bracket), `ANNUAL` and `PROMEDIO`; `APN` reads `ZONE A`, `ZONE B`, the Final and the Reducido. The switcher stays readable on a phone as a scrolling tab line ([Season](season) §Brazilian / Argentine place bands) |
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league and placed on the same [Results grid](#results-grid) (two columns when wide, one when narrow, full-width heads restarting it); `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games are all forced to `WATCH`, and a new draw's ties land on Watch the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
@@ -34,12 +34,19 @@ press away in the left panel.
 |-----------|-------|
 | `TODAY'S FIXTURES` | The hub's planner |
 | `TABLES` | The table sheet |
+| `EUROPE` | The UEFA hub, shown only while the save runs the UEFA club competitions ([UX — Europe](europe)) |
+| `CONMEBOL` | The CONMEBOL hub, shown only while the save runs the CONMEBOL competitions ([UX — CONMEBOL](ux/conmebol)) |
 | `CALENDAR` | The fixture calendar |
 | `TEAMS OF INTEREST` | The shortlist and its search |
 | `TRANSFERS` | The player market hub ([UX — Transfer hub](transfer-hub)) |
 | `JOBS` | The managerial job market ([UX — Jobs hub](jobs-hub)) |
 | `STATS` | Matchday reports and the podium |
 | `SYSTEM` | Quick Save, Save As, Load, Main Menu, Quit |
+
+`EUROPE` and `CONMEBOL` are **two separate rows**, each with its own icon and its
+own page history, never one combined `CONTINENTAL` row. A save running only
+Europe shows `EUROPE`; a save running only South America shows `CONMEBOL`; a mixed
+save shows both, one tap apart ([DR-20261204-01](dr-20261204-01)).
 
 - A door opens the panel. On a phone it is a labelled `NAV` square — three gold
   rules with the word under them — hung in the header band beside `BACK`, 44
@@ -317,6 +324,22 @@ regions, then the calendar and the clock choices.
   live only while at least one European nation has a floor; otherwise it is
   disabled with `NEEDS A EUROPEAN NATION` and adds nothing
   ([UX — Europe](europe)).
+- `SOUTH AMERICA` is a second region group beneath `EUROPE`, with Brazil and
+  Argentina as nation rows (floor select and `CUPS` tick) and its own continental
+  control at the foot of the block: `CONMEBOL CLUB COMPETITIONS (2026)`, sub-label
+  `ADDS LIBERTADORES · SUDAMERICANA · RECOPA`. It is live only while Brazil or
+  Argentina has a floor; otherwise it is disabled with
+  `NEEDS A SOUTH AMERICAN NATION` and adds nothing
+  ([UX — CONMEBOL](ux/conmebol), [CONMEBOL club competitions](conmebol)).
+- **`SEASON START`** is a wizard control in the footer, above `CREATE SEASON`: two
+  choices, `EUROPE · JUL 2026` and `SOUTH AMERICA · JAN 2026`
+  ([Season](season) §Season Start). It **auto-tracks** the continent with strictly
+  more active domestic leagues (Europe on a tie) until the player picks one, then
+  locks that choice and reads a short caption — `DEFAULT: EUROPE`,
+  `DEFAULT: SOUTH AMERICA`, or `CUSTOM OVERRIDE`. It is **always enabled**,
+  including in a single-continent save; overriding a single-continent save to the
+  other hemisphere's start prints a one-line kickoff note naming the season that
+  continent will open (`SOUTH AMERICA KICKS OFF JAN 2027`).
 - **Wide windows place up to three nation rows side by side**; a narrow window
   stays one column. Row height follows the touch target, so a phone gets
   finger-sized rows and a desktop a denser one. Every control answers exactly
@@ -429,7 +452,7 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the hint line under the title reads `CONTINUE OPENS THE NEXT WATCH` |
 | Watched match at full time | The broadcast keeps its `FULL TIME` card, its line reading `PRESS SPACE` / `TAP TO RETURN TO THE SEASON`; no match control acts on the ended game |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
-| Busy door | `CREATE SEASON` / `CONTINUE` flips to `◌ CREATING` / `◌ CONTINUING`, dimmed, and the screen takes no other door, key or scroll until the work lands; the label and input come back on every exit, error included |
+| Busy door | `CREATE SEASON` / `CONTINUE` flips to `◌ CREATING` / `◌ CONTINUING` with live **phase and progress** — `◌ MATCHES 18 / 64`, `◌ DRAWS 3 / 8`, `◌ ROLLING OVER 12 / 30` — dimmed, and the screen takes no other door, key or scroll until the work lands; the counter updates as the work steps, at most every 250 ms, so a heavy Europe + South America day never looks frozen; the label and input come back on every exit, error included |
 | Day played | Every row reads `FT` with its score, and each side's goals, cards and injuries sit in a column under its name; no `AUTO`/`WATCH` chip is left to press; CONTINUE moves the clock on |
 | Season root | The hub of an open season (or a reopened podium) is the first page: BACK is dimmed and takes no press, and the keys do nothing |
 | Broken save | The load screen reports that the save could not be opened |

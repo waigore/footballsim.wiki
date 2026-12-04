@@ -104,6 +104,12 @@ payment ([DR-20261129-08](dr-20261129-08); predicates `C-PRIZE-01` and
 | Domestic league | place curve `pool × (0.5 + 0.5 × (clubs − place + 1) / clubs)` | season end, at the rollover |
 | Domestic cup and supercup | a round pot split between the clubs that played the round, plus the champion share | the day the round settles |
 | UEFA | league-phase place curve, a per-win bonus after each league-phase win, a pot per knockout round | phase end, per result, and each round's settle |
+| CONMEBOL | a group-win bonus in the Libertadores and Sudamericana, a pot per knockout round, and the Recopa winner and runner-up share | per group result, each round's settle, and the Recopa final |
+
+Brazil's and Argentina's league place curves and their cups' round pots live in
+`data/market_rules.json` beside the European ones, in **pounds** like every other
+amount ([CONMEBOL club competitions](conmebol),
+[DR-20261204-01](dr-20261204-01)).
 
 Pools, the cup round weight and the UEFA place pool, win bonus and knockout pots
 all live in `data/market_rules.json` §`prize` as balance knobs. `LL2` has its own

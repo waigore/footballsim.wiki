@@ -10,10 +10,12 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Four associations ship: England (FA), Spain (RFEF), Germany (DFB) and Italy
-(FIGC). An association owns its windows, its non-EU cap and its list parameters.
+Seven associations ship with a playable league: England (FA), Spain (RFEF),
+Germany (DFB), Italy (FIGC), the Netherlands (KNVB), Brazil (CBF) and Argentina
+(AFA). An association owns its windows, its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
-counties play in the English pyramid and belong to the **English** association.
+counties play in the English pyramid and belong to the **English** association
+([DR-20261204-01](dr-20261204-01)).
 
 ## Nationality
 
@@ -28,7 +30,10 @@ one table.
   EU/EEA and its association is not the club's. A home-nation player (England,
   Wales, Scotland, Northern Ireland) is **never** non-EU at a club in the English
   association and counts as association-trained there; at a club outside it he is
-  non-EU, because the United Kingdom is not in the EU.
+  non-EU, because the United Kingdom is not in the EU. Non-EU classification is an
+  **EU-association** rule: a Brazilian or Argentine club runs no non-EU cap and no
+  labour permit, so a Brazilian at a Brazilian club is never counted against a cap
+  that does not exist there.
 
 ## Windows
 
@@ -41,7 +46,16 @@ generated from the defaults and labelled `generated`.
 | Spain (RFEF) | 1 July – 1 September 2026 | 2 January – 2 February 2027 |
 | Germany (DFB) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Italy (FIGC) | 1 July – 1 September 2026 | 2 January – 2 February 2027 |
+| Netherlands (KNVB) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
+| Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
+| Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
+
+Brazil's and Argentina's windows are **calendar-year aware**: their leagues run
+January/February–December, so a calendar-year window may open and close inside one
+year rather than straddling the June boundary the split-year associations use. The
+window engine reads the association's rule (`BRA`, `ARG`) rather than assuming
+July–May ([DR-20261204-01](dr-20261204-01)).
 
 - Window state is **derived from the date and the rules**. There is no window
   state table; each deal stores the `window_id` it was signed in — the season and
@@ -143,6 +157,14 @@ the three UEFA competitions now, and each cup when its tie state exists.
   `LIST FROZEN · CLOSED 4/FEB/2027` after it shuts
   ([DR-20261130-07](dr-20261130-07)).
 
+- **A CONMEBOL list is the same list, in its own pool.** The Copa Libertadores and
+  Copa Sudamericana carry the same **25 slots** under their own `competition_id`,
+  with **no association-trained floor and no non-EU cap**, and a **subsequent
+  registration of up to three names before the Round of 16** — the Libertadores
+  List A rule, mirroring UEFA ([CONMEBOL club competitions](conmebol)). A stub
+  entrant's playable eleven is registered automatically, and force never skips a
+  list.
+
 ## Two layers: the list and the permit
 
 | Layer | What it checks | On failure |
@@ -194,11 +216,19 @@ engine skip a barred player the way they skip `ineligible` and `unlisted`.
   registration; a mere signing after the league phase is not enough. He stays
   barred from any remaining league-phase fixture. An unused UEFA substitute does
   not count.
+- **CONMEBOL.** The Copa Libertadores and Copa Sudamericana share **one** pool,
+  separate from the UEFA pool: a player fielded for one club is barred from
+  another in that pool for the season, unless he was fielded only in the
+  Libertadores qualifying rounds — then he is free from the group stage — or he is
+  on that competition's list after a subsequent registration. A player fielded in
+  a CONMEBOL fixture is not barred from a UEFA one, and the reverse. A
+  Libertadores-to-Sudamericana drop does not clear the tie, because the two sit in
+  the same pool ([CONMEBOL club competitions](conmebol)).
 - **Loans.** Appearances follow the club he played for. A loan that uses his first
   domestic-cup club leaves one domestic-cup club free; the UEFA pool rules apply
   on loan and on return.
-- **Season.** The current season of that competition (or the UEFA pool) only. A
-  new season clears the tie; it does not carry like a ban.
+- **Season.** The current season of that competition (or the UEFA or CONMEBOL
+  pool) only. A new season clears the tie; it does not carry like a ban.
 - **Where the player reads it.** Pre-match `OUT` names him
   `CUP-TIED · <competition>` (or `CUP-TIED · UEFA`); the deal inspector carries
   the informational reason `cup_tied` when a move would leave him unselectable

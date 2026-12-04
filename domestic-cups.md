@@ -3,10 +3,12 @@
 The domestic cups run **beside the leagues on the same season clock**: England's
 FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
 Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
-Italiana. Each is a competition in the save, with its own entrants, rounds,
-draws, fixtures and winner. The screens live in
-[UX — Cups](ux/cups) and the data model in
-[DR-20261128-17](dr-20261128-17).
+Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; Brazil's Copa do
+Brasil and Supercopa Rei; and Argentina's Copa Argentina and Supercopa Argentina.
+Each is a competition in the save, with its own entrants, rounds, draws, fixtures
+and winner. The screens live in [UX — Cups](ux/cups) and the data model in
+[DR-20261128-17](dr-20261128-17); the South American pair add
+[DR-20261204-01](dr-20261204-01).
 
 The domestic league pages stay the mechanics source of truth for their own
 leagues. This page covers only the cups, and its tie rules are the ones the
@@ -27,6 +29,10 @@ league play-offs already use — extra time and penalties, no away goals.
 | Italy | Supercoppa Italiana (`SCI`) | 2 | one match | no place |
 | Netherlands | KNVB Beker (`KNVB`) | 64 | 6 single-leg rounds | UEL league phase |
 | Netherlands | Johan Cruijff Schaal (`JCS`) | 2 | one match | no place |
+| Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
+| Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
+| Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
+| Argentina | Supercopa Argentina (`SCA`) | 2 | one match, neutral venue | no place |
 
 A country's cups are active when its **cups tick** is on in New League — the
 `CUPS` box beside that nation's floor select, default on — and its nation's
@@ -57,6 +63,8 @@ them (§Season two and later).
 | DFB-Pokal | Round 1: 18 Bundesliga + 18 2. Bundesliga + 4 3. Liga stubs + 24 regional stubs |
 | Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs |
 | KNVB Beker | Round 1: 18 Eredivisie + 20 Eerste Divisie + 26 amateur stubs (the real 64-club field, cut to the seed) |
+| Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
+| Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
 A **stub** is a club record with a name, an association, colours and a playable
 rating band, and no licensed squad: the engine synthesises its eleven from that
@@ -109,6 +117,8 @@ half-run draw, and `SKIP` cannot change the outcome.
 | DFB-Pokal | Open draw; an amateur club hosts a professional one where the draw can pair them |
 | Coppa Italia | Seeded Serie A clubs enter the round of 16; the lower-division club hosts |
 | KNVB Beker | Open single-leg knockout; the lower-division club hosts every round; the final is neutral |
+| Copa do Brasil | Open draw; the higher-division club hosts R1–R2 (single leg), two legs from R3; the final is neutral |
+| Copa Argentina | Six single-leg rounds, every round at a **neutral venue**; open draw |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -131,7 +141,10 @@ Stadium; the Community Shield at Wembley Stadium; the Copa del Rey final at the
 Estadio de La Cartuja; the Supercopa de España at the King Abdullah Sports City;
 the DFB-Pokal final at the Olympiastadion Berlin; the DFL-Supercup at the Signal
 Iduna Park; the Coppa Italia final at the Stadio Olimpico; the Supercoppa
-Italiana at the Stadio Diego Armando Maradona; the KNVB Beker final at De Kuip.
+Italiana at the Stadio Diego Armando Maradona; the KNVB Beker final at De Kuip;
+the Copa do Brasil final at the Maracanã; the Copa Argentina rounds at the
+matches' named neutral grounds; the Supercopa Rei at the Estádio Nacional de
+Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas.
 The Johan Cruijff Schaal is **not** neutral: it is played at the champion's
 ground, so the rollover writes the venue from the host club rather than freezing
 one. A neutral tie's venue is stored on
@@ -162,6 +175,11 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Supercoppa Italiana | extra time, then penalties | — |
 | KNVB Beker every round | extra time, then penalties | — |
 | Johan Cruijff Schaal | penalties, no extra time | — |
+| Copa do Brasil R1–R2 | penalties, no extra time | — |
+| Copa do Brasil R3–final | — | penalties, no extra time |
+| Supercopa Rei | penalties, no extra time | — |
+| Copa Argentina every round | penalties, no extra time | — |
+| Supercopa Argentina | penalties, no extra time | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout
@@ -219,6 +237,13 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - DFB-Pokal winner → Europa League league phase
 - Coppa Italia winner → Europa League league phase
 - KNVB Beker winner → Europa League league phase
+- Copa do Brasil winner → Libertadores group stage
+- Copa Argentina winner → Libertadores group stage
+
+The South American cups fill CONMEBOL's group-stage slots the same way
+([CONMEBOL club competitions](conmebol)); a Copa do Brasil or Copa Argentina
+winner already placed in the Libertadores passes the place down its domestic
+table.
 
 A winner already placed in the Champions League or Europa League through its
 league passes the place down that league's table, exactly as the access list's
@@ -250,6 +275,8 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | Copa del Rey | Round 1: La Liga minus the Supercopa four, beside the 86 stubs; round 32: that season's Supercopa four |
 | DFB-Pokal | Round 1: both Bundesligas beside the 28 stubs |
 | Coppa Italia | Preliminary: the four lowest Serie B clubs beside the four Serie C stubs; round 1: the other twelve Serie A and sixteen Serie B clubs; round 16: the eight highest-placed Serie A clubs |
+| Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |
+| Copa Argentina | Round 1: both Argentine leagues beside the 19 lower-tier stubs, cut from the finished table order |
 
 Every stub keeps its cup and its slot, so a followed underdog is the same club
 in every season. Within a tier the finished table decides the order; a country
@@ -263,6 +290,8 @@ The supercups open with last season's results:
 | DFL-Supercup | previous Bundesliga champion v previous DFB-Pokal winner |
 | Supercoppa Italiana | previous Serie A champion v previous Coppa Italia winner |
 | Supercopa de España | previous La Liga 1st and 2nd, previous Copa winner and runner-up; an overlap is filled by the next La Liga place |
+| Supercopa Rei | previous Série A champion v previous Copa do Brasil winner |
+| Supercopa Argentina | previous Primera División champion v previous Copa Argentina winner |
 
 A club that won both its league and its cup sends the league runner-up, and a
 cup that did not run or left no winner sends the next league place. The supercup

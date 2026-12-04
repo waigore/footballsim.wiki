@@ -1,0 +1,58 @@
+# CONMEBOL access constraints
+
+South America's continental field invariants: who enters the Copa Libertadores
+and Copa Sudamericana, in what numbers, from which round, and how the group draw
+is built. This page is the prose source of truth; the machine view is
+`data/conmebol_access_constraints.json`, and the repo mirrors this page at
+`data/conmebol_access_constraints.md`, so both move in the same change. The
+checker `python tools/check_conmebol_access_constraints.py --check
+--print-summary` fails when an ID is on one side and not the other, when an ID
+repeats, when an entry has neither tiers nor a deferral, or when a tier is not
+A, B or C.
+
+This domain reads the field and proves it; it does not own the writers — the
+entry regeneration ([CONMEBOL club competitions](conmebol)) and the cup pools
+([Domestic cups and supercups](domestic-cups)) write the members, and this domain
+proves their result.
+
+## The predicates
+
+Tiers name the proof that owns the predicate:
+
+| Tier | Proof | Runs |
+|------|-------|------|
+| A | Runtime oracle, check only | sandbox and tests now; debug builds assert |
+| B | Seeded property fuzz | CI tier 2, never the merge gate |
+| C | Alloy model at `tools/formal/conmebol_access/` | CI tier 2, never the merge gate |
+
+| ID | Meaning | Tiers |
+|----|---------|-------|
+| C-CONM-01 | Each association's base places equal the frozen 2026 statute (BRA 7 LIB + 6 SUD, ARG 6 LIB + 6 SUD, the other eight 4 LIB + 4 SUD each), and a title holder from an association grants an extra Libertadores berth without taking a domestic league place. | A, B, C |
+| C-CONM-02 | Libertadores composes to exact stage fields: F1 = 6, F2 = 16, F3 = 8, Group Stage = 32 (28 direct + 4 F3 winners in 8 groups of 4), R16 = 16, and every qualifying and knockout round is even. | A, B, C |
+| C-CONM-03 | Sudamericana composes to exact stage fields: F1 = 32 (4 per non-BRA/ARG nation, intra-country pairs), Group Stage = 32 (16 F1 winners + 6 BRA + 6 ARG + 4 LIB F3 losers in 8 groups of 4), KOPO = 16, R16 = 16. | A, B, C |
+| C-CONM-04 | The group draw honours pot seeding (Libertadores title holder is Pot 1, Seed 1) and same-association group protection — no two clubs of one association in a group, except a Libertadores Stage 3 qualifier in Pot 4. | A, B |
+| C-CONM-05 | Recopa Sudamericana pairs exactly the previous Libertadores champion against the previous Sudamericana champion — two distinct clubs, the Libertadores champion hosting leg 2. | A, C |
+| C-CONM-06 | No active CONMEBOL association exceeds its seeded stub reserve, and no club is minted at runtime. | A, C |
+| C-CONM-07 | Determinism: the same save seed and season index reproduce identical draws, groups and knockout brackets on reload. | A, B |
+
+## Checker
+
+```bash
+python tools/check_conmebol_access_constraints.py --check --print-summary
+python tools/check_conmebol_access_constraints.py --plants --print-summary
+python tools/check_conmebol_access_constraints.py --alloy tools/formal/conmebol_access/model.als
+python tools/check_conmebol_access_constraints.py --oracle scripts/sim/league/conmebol_access_constraints.gd
+```
+
+Each plant in `data/conmebol_access_plants.json` injects a violation and names the
+ID it must trip, plus one clean control that must stay green.
+
+Decision: [DR-20261204-01](dr-20261204-01).
+
+## For agents
+
+- Registry: `data/conmebol_access_constraints.json`; mirror: this page.
+- Domain id `conmebol-access`; family token `CONM`; owns `C-CONM-01..07`.
+- One live entry per club per confederation is `C-GEOM-02` (owner
+  `season-geometry`), cited here with the `drop:` exception.
+- Do not carry IDs in `.gd` comments; the registry is the machine view.

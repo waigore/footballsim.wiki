@@ -47,8 +47,10 @@ Domains: [Availability constraints](availability-constraints),
 [Added time constraints](added-time-constraints),
 [Match clock constraints](match-clock-constraints),
 [Knockout constraints](knockout-constraints),
-[Stamina constraints](stamina-constraints), and
-[League setup constraints](league-setup-constraints).
+[Stamina constraints](stamina-constraints),
+[League setup constraints](league-setup-constraints),
+[UEFA access constraints](uefa-access-constraints), and
+[CONMEBOL access constraints](conmebol-access-constraints).
 
 The league-setup domain is settle-free: setup has no commit to dispatch from, so
 its predicates are proved by the registry lint (`--check`, `--plants`, `--prove`)

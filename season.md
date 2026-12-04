@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — thirteen leagues (272 clubs and their squads), their eleven cups and supercups with 172 cup-pool stubs, and the 2026-27 snapshot calendars |
+| Shipped game | `data/pl_seed.sqlite` — fifteen leagues across six nations (272 European clubs and their squads, plus the Brazilian and Argentine pairs), their fifteen cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -88,6 +88,34 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
   reached. Until it lands, the hub says it is finishing the match.
 - The season ends when no active competition has a fixture pending: the clock
   stops on the podium, which reads one section per league.
+
+### Season Start and the shared clock
+
+Europe and South America begin in different months — Europe in July/August,
+South America in January — so a save chooses where its clock **starts**. This is
+one setting, `season_start_epoch` on the save, with two values:
+
+| Start | First season opens |
+|-------|--------------------|
+| `EUROPE · JUL 2026` | each European league's first full season in July/August 2026 |
+| `SOUTH AMERICA · JAN 2026` | the South American leagues' 2026 season in January 2026 |
+
+- **The clock only moves forward.** Whatever the start, no competition is ever
+  rewound to a date behind the chosen epoch. A South American league under a
+  European start simply opens its next full season at or after July 2026 — its
+  2027 season, if its 2026 season would have begun before the epoch.
+- **The default is the continent with more leagues.** Count the active **domestic
+  league tiers** per continent. Strictly more South American tiers → the South
+  American start; strictly more European tiers, **or a tie** → the European start.
+  A single-continent save therefore defaults to its own continent.
+- **The player may always override.** The Season Start is a wizard control, live
+  even in a single-continent save; choosing the other continent's start shows a
+  one-line kickoff note naming the season that continent will actually open
+  (`SOUTH AMERICA KICKS OFF JAN 2027`). The choice is persisted with the save.
+- **The default is proved.** `C-SETUP-04` in
+  [League setup constraints](League-setup-constraints): the default equals
+  `south_america` **iff** active South American tiers strictly outnumber active
+  European tiers, and an explicit override is always honoured.
 
 ## Teams of Interest
 
@@ -181,6 +209,11 @@ and any shootout.
 | Europe | UCL places 1–4, UEL 5th, UECL 6th |
 | Relegation | 18th–20th |
 
+**Brazil is the named exception.** The Brasileirão sorts by **points, then wins,
+then goal difference, then goals for, then club name** — a real CBF law that puts
+wins above goal difference, carried on the competition's rules row as
+`wins_before_gd`. Every other league keeps the European chain above.
+
 This row is the top-flight template: the Premier League and La Liga ship these
 integers (Spain's own band counts match England's in this window), while each
 second tier carries its own row — no European places, and its own promotion,
@@ -219,6 +252,8 @@ next to another.
 | Italy | Serie A · Serie B (20 each) |
 | Spain | La Liga · La Liga 2 (20 · 22) |
 | Netherlands | Eredivisie (18) · Eerste Divisie (20) |
+| Brazil | Brasileirão Série A · Série B (20 each) |
+| Argentina | Primera División (30) · Primera Nacional (36) |
 
 A save never starts a lower tier without the tiers above it: the New League
 wizard cascades the choice ([UX — League season](ux/league-season)), and naming
@@ -330,6 +365,60 @@ field reads the cup, because the winner enters UECL Q2:
 With `uefa` off there is no place, so the ties are **not played** and the band
 still paints, with a named reason (the Serie B `_skipped` pattern). No silent
 outcome. The playoff is drawn at settle, after the KNVB final.
+
+### Brazilian place bands (2026)
+
+| Competition | Automatic up | Automatic down |
+|-------------|-------------:|----------------|
+| Brasileirão Série A | — | 17–20 → Série B |
+| Brasileirão Série B | 1–4 | 17–20: `RELEGATED` only |
+
+Série A sorts by points → wins → goal difference → goals for → name (the CBF
+law). Four up, four down, a balance of four. Série B's bottom four read
+`RELEGATED` with nowhere to go (Série C is out of scope)
+([DR-20261204-01](dr-20261204-01)).
+
+### Argentine place bands (2026)
+
+| Competition | Automatic up | Automatic down |
+|-------------|-------------:|----------------|
+| Primera División (`APD`) | — | 2 → Primera Nacional |
+| Primera Nacional (`APN`) | 2 | 4: `RELEGATED` only (bottom 2 per zone) |
+
+The full 2026 AFA law, with the multi-table detail below.
+
+**Primera División — two zones, two tournaments, three tables.** Thirty clubs sit
+in **Zone A** and **Zone B** of fifteen. Each zone plays **Apertura** (first half)
+and **Clausura** (second half): sixteen regular-season rounds each (fourteen
+intra-zone, one interzonal derby, one other interzonal), then a **16-club
+single-leg knockout** (top eight per zone: R16 → QF → SF → F, higher seed hosts
+through the semi-final, neutral final) crowning two tournament champions. No
+final between the Apertura and Clausura champions; the two are separate titles.
+
+| Table | Matches | Decides |
+|-------|--------:|---------|
+| Apertura / Clausura | 16 + knockout | the two tournament champions |
+| Annual Table | 32 combined regular-season | continental qualification and **1 direct relegation** (its bottom club) |
+| Promedio (3-year) | season + 2 prior | the **2nd direct relegation** (its bottom club) |
+
+- Exactly **two** clubs relegate every season. If the same club is bottom of both
+  the Annual Table and the Promedio, the **next-lowest Annual Table** club
+  relegates, so the count is still two.
+- The Promedio divides points by matches played across the current season plus the
+  two before it. Season one seeds the **2024 and 2025 points and matches played**
+  per club as frozen priors; later seasons read the archived totals.
+
+**Primera Nacional — two zones, a Final and a Reducido.** Thirty-six clubs in two
+eighteen-club zones, 34 matchdays each. The two **zone winners** meet in a
+one-match **neutral Final** for **Promotion #1**. The Final loser plus places
+2nd–8th from each zone (**15 clubs**) play the **Reducido** knockout bracket for
+**Promotion #2**. The bottom two per zone (four total) read `RELEGATED` only.
+Membership sends exactly **two up** (`APN`) and **two down** (`APD`).
+
+A save running both Argentine tiers swaps 2 up / 2 down. A save running only one
+marks the deepest tier's bottom `RELEGATED`, exactly as the National League and
+La Liga 2 do.
+
 
 ### The play-offs
 
@@ -646,11 +735,17 @@ existing save, and any domestic competition beyond the shipped chains. Serie C
 below Italy's pair, the Primera Federación below Spain's pair, and a German-style
 cross-tier Relegation for Italy stay out of scope: Italy's end of season is the
 bracket, the 14-point skip and the 16th–17th play-out, and Spain's is the
-bracket and the floor.
+bracket and the floor. Below Brazil and Argentina, Brazil's state championships,
+the Copa do Nordeste and Copa Verde, Série C and D, and Argentina's provincial
+cups, Primera B and Federal A stay out of scope
+([DR-20261204-01](dr-20261204-01)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the
 same clock ([UEFA club competitions](uefa), [DR-20261128-15](dr-20261128-15)).
+Nor are CONMEBOL's: a save may run the Copa Libertadores, Copa Sudamericana and
+Recopa Sudamericana beside its leagues and beside UEFA
+([CONMEBOL club competitions](conmebol)).
 The domestic cups are **not** in this list either: each shipped country's cups and
 supercups run beside its leagues, and the Italian pair ships with the Italian
 pyramid ([Domestic cups and supercups](domestic-cups),

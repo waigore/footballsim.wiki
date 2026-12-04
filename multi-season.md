@@ -19,7 +19,7 @@ an archive row set:
 | Archive | `season_archive` (final table per competition) and `player_season_archive` (per-player season line) |
 | History | `player_history` — spells across clubs and seasons, and a retired player's exit |
 | Rules | `competition.season_label` and each `league_rules` row rewritten per season |
-| Clock | `save_meta.season_index` and `season_label` bump **together** |
+| Clock | `save_meta.season_index` and `season_label` bump **together**; a two-continent save keeps one pair **per hemisphere** |
 
 ## Settle, then roll over
 
@@ -27,6 +27,34 @@ an archive row set:
 **idempotent**: running it twice leaves a byte-identical save, and it is keyed
 through `linked_end`. It owns the play-offs, the pyramid swap and relegation.
 Building the summary is a **pure read** — it mutates no row.
+
+## One continent or two
+
+The rollover takes one of two paths, and which one is decided by the save, never
+by a setting a player toggles mid-season:
+
+| Save | Rollover |
+|------|----------|
+| **Single-continent** (Europe only, or South America only) | The existing single-save path, unchanged. When no active competition has a fixture pending, the season settles and rolls over once. |
+| **Two-continent** (Europe **and** South America both active) | **Per-hemisphere rollover.** The two hemispheres keep their own `season_index` and `season_label` on one monotonic `current_date`; each settles and rolls over when *its own* competitions finish, while the other hemisphere keeps playing. |
+
+The distinction is deliberate. Europe runs July/August–May and South America
+January/February–November/December, so a single clock cannot wait for the later
+hemisphere before rolling the earlier one without either stopping the game for
+months or moving the clock backward. Per-hemisphere rollover is therefore
+**scoped strictly to two-continent saves**; a single-continent save takes exactly
+the path it took before South America existed, so no existing save changes
+behaviour and no existing proof is disturbed.
+
+**Per-hemisphere rollover, in detail.** When every active competition of one
+hemisphere finishes, that hemisphere settles, presents its Cycle Podium, and on
+rollover runs all the steps below **scoped strictly to its own competitions and
+clubs** — archive, promotion/relegation, ageing, condition reset, contracts,
+loans, jobs review, youth intake, FFP settle and apply, continental entries, cup
+pools, and next season's fixtures. The other hemisphere's live fixtures,
+standings and clubs are untouched, and `current_date` never moves backward. A
+club is never aged twice for one season, and a competition is never rolled while
+it still has a fixture pending.
 
 Both clock paths route through `LeagueClock.move(season, from, to)`, which calls
 `SeasonAvailability.month_tick()` and `MarketTick.advance()`. A fixture jump can
@@ -37,7 +65,10 @@ therefore never skip a window ([Registration and associations](registration)).
 `SeasonRollover.apply` runs those steps in that order and appends **one row per
 step** to `save_meta['rollover_trace']`; `RolloverConstraints` compares the trace
 to the registry, so this page must not restate a second list
-([C-ROLL-02](rollover-constraints)). In outline the declared steps, in order:
+([C-ROLL-02](rollover-constraints)). In a **two-continent** save the same steps
+run per hemisphere, scoped to the finishing hemisphere's competitions and clubs
+(`C-ROLL-01`, `C-ROLL-02`); a **single-continent** save runs them once for the
+whole save, exactly as before. In outline the declared steps, in order:
 close the finished season (settle, archive, uefa_coefficients, amortise); move the
 calendar and age the squads (calendar, age, dispose, loans, contracts,
 jobs_review, youth); write the season's money and clear live state (finance_tick,
@@ -84,6 +115,12 @@ The podium gains **NEW SEASON** beside `TABLE` and `MAIN MENU`. Pressing it runs
 the rollover and sets the clock to the first fixture of season 2. Season 1's
 table, results and player lines stay readable, because they belong to the season
 that played them.
+
+In a **two-continent** save the podium is a **Cycle Podium** per hemisphere: it
+titles the finishing hemisphere (`EUROPE SEASON COMPLETE` / `SOUTH AMERICA SEASON
+COMPLETE`) and its continue/rollover door rolls **only that hemisphere** over,
+leaving the other hemisphere's season live and its clock forward
+([UX — League season](ux/league-season)).
 
 ## New saves only
 

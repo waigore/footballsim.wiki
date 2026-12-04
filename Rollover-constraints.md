@@ -25,8 +25,8 @@ domain owns and must not restate them:
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
-| C-ROLL-01 | `season_index` and `season_label` move together by exactly one. | A, C |
-| C-ROLL-02 | Every declared step runs exactly once, in the declared order, and the trace holds one row per step. | A, C |
+| C-ROLL-01 | On a single-continent save, `season_index` and `season_label` move together by exactly one. On a two-continent save, the finishing hemisphere's `season_index` and `season_label` move together by exactly one while the other hemisphere's pair is unchanged, and `current_date` is strictly monotonic (never moves backward). | A, C |
+| C-ROLL-02 | Every declared step runs exactly once, in the declared order, and the trace holds one row per step. On a two-continent save each step runs scoped to the finishing hemisphere's competitions and clubs, and mutates nothing in the other hemisphere. | A, C |
 
 ## Where the rules live
 
