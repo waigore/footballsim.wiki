@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1097 | implemented (PRs pending) | [issue-1097](issue-1097) |
 | #1112 | ready for review (merged #1119) | [issue-1112](issue-1112) |
 | #970 | ready for review (merged #1103) | [issue-970](issue-970) |
 | #1096 | ready for review (merged #1111) | [evidence/issue-1096](evidence/issue-1096) |
