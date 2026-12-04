@@ -1,7 +1,7 @@
 # Evidence — issue #1093
 
 - Issue: https://github.com/waigore/footballsim/issues/1093
-- PRs: https://github.com/waigore/footballsim/pull/1095
+- PRs: https://github.com/waigore/footballsim/pull/1095 (merged)
 - Platform(s) exercised: macOS arm64 desktop at 1600×900 with screen scale 2.0
   (the reproducing pose), plus the `ux-vlm` job's Linux 1600×900 capture.
 
