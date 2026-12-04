@@ -45,20 +45,17 @@ The match report keeps its two event columns on the same bands.
 ### Logs
 
 ```text
-gd-tools test --parallel 4 (impacted selection for this diff)
-605 passed, 0 failed
-
-gd-tools test tests/test_ui_plan_rows.gd
-32 passed, 0 failed
+gd-tools test --coverage --parallel 4 (impacted selection for this diff)
+456 passed, 0 failed · patch coverage 92% (80% required) · 3m08s
 
 python tools/lint_arch.py
 arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08)
 
 python tools/select_impacted_tests.py --base origin/main --check-complete
-impact map complete (694 paths)
+impact map complete (749 paths)
 
-CI on PR #1043: tests (4m02), e2e-smoke, arch-lint, no-comments-lint, tools-hygiene,
-docs-lint and every constraints lint — all pass.
+CI on PR #1043 (8009140): tests, e2e-smoke, build, static-lints, constraints-lint,
+ai-bench-report and ux-vlm — all pass.
 ```
 
 The suites pin:
@@ -93,3 +90,9 @@ The bands live in one helper (`LeagueReportCompact.bands(rect, lead, trail)`), w
 drift apart again. The per-list reservations are `LeaguePlanRows.gutter` (kick-off gutter from the
 widest token) and `LeaguePlanRows.chip_trail` (the chip lane). A played row keeps both reservations,
 which is what stops either name moving at the whistle.
+
+The tier-1 suite set is 23 suites: the new `fixture_bands` impact-map domain names the surfaces
+that draw both names on one line, so a row-geometry edit no longer pulls the whole league and
+market group into the five-minute job; tier 2 still runs the full tree. The ux-vlm gate grades the
+whole catalogue for a shared `ui/**` edit; its spacing rubric now skips decorative edge handles
+(the drawer tab's hamburger and a scrollbar thumb) so a flush handle is not read as a clipped door.
