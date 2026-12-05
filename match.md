@@ -49,6 +49,8 @@ kick the period ends on the strict end-of-period completion rule ([Restarts](res
 
 `stoppage_events` counts only the catalog credits — goals, injuries, cards and substitutions — and routine restarts never move it. The catalog and one-credit rule are on [Added time](added-time).
 
+An out ball keeps its velocity for up to 3.0 m past the crossed line (or until it nearly stops) before the restart is set; the clock runs through the coast and the set-up, and changing ends moves corners and goal kicks with the defending end ([Restarts](restarts), [DR-20261205-02](dr-20261205-02)).
+
 Offside is refereed only in `play`, and its whistle is an **indirect** free kick
 to the defence ([Open play](open-play), [DR-20261201-03](dr-20261201-03)). The
 auto resolver carries no stream of play, so it holds no offside detail.

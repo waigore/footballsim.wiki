@@ -1,3 +1,8 @@
+## DR-20261205-02 — The ball goes out at the line, coasts 3 m, then restarts
+- **Change:** the ball is out the instant its point crosses a touchline or goal line, with no further touch or claim; it keeps its velocity up to 3.0 m into the run-off (or until it nearly stops), then the throw-in, corner or goal kick is set at the spot locked by the crossed line and the last touch, including after ends change; carriers may cross the line, players may step into the run-off and return, and the clock runs through the coast.
+- **Impact:** Wiki: Open play, Restarts, Match, Match phase constraints, Design Records, Design Changelog; code: the out module, ball/rules/restarts/clock/snapshot, `MatchPhaseOutConstraints`, the match-phase registry, plants and Alloy model, the dev out demo, engine/phase/law suites; issue #914.
+- **Record:** [DR-20261205-02](dr-20261205-02)
+
 ## DR-20261205-01 amendment — the band-pass hills evaluator lands (#1149)
 - **Change:** the in-repo `match_movement` hills evaluator runs a fixed seed bank of eight live open-play windows through headless Godot, scoring the OOP and IP target bands from `data/match_movement_bands.json` with hard gates and a 0–1 closeness score; `pass` is true only when every hard gate and every band is green, the bands are frozen to a hill commit, and the same gate runs as `ai-bench-report` on movement PRs and as the tier-2 `movement-final` job.
 - **Impact:** Wiki: Match movement constraints, Poisson outcome model, DR-20261205-01, Design Changelog, Evidence #1149; code: `tools/movement_window.gd`, `tools/match_movement_eval.py`, `tools/check_ai_bench_report.py`, `scripts/sim/match/match_movement_metrics.gd`, `.autolab/hills/match_movement/`, `data/match_movement_bands.json`, CI workflows.

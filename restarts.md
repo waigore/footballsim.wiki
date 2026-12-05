@@ -7,16 +7,37 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 | Kind | Base delay | Stoppage event? | Notes |
 |------|------------|-----------------|-------|
 | Kick-off | 1.6s | no | No shape wait; short pass forward; opponents outside centre circle |
-| Throw-in | 1.5s | yes | Nearest eligible taker; opponents held 2m |
+| Throw-in | 1.5s | no (routine) | Nearest eligible taker; opponents held 2m |
 | Goal kick | 2.4s | no | GK takes; short if style possession > 0.58 else long |
-| Corner | 3.2s | yes | Lofted cross; opponents held 9.15m |
-| Free kick | 2.8s (foul path may use 2.6) | yes | Shoot / cross / short; wall distance |
-| Penalty | 3.6s | yes | Best SHO/OVR outfield taker; no shape wait; always taken from the penalty mark |
+| Corner | 3.2s | no (routine) | Lofted cross; opponents held 9.15m |
+| Free kick | 2.8s (foul path may use 2.6) | no (routine; a booked foul credits) | Shoot / cross / short; wall distance |
+| Penalty | 3.6s | no | Best SHO/OVR outfield taker; no shape wait; always taken from the penalty mark |
 
 Every penalty — a foul or a handball in the box — is placed on the penalty mark
 (`PEN_D` at the defending goal's end, halfway across), never at the point of
 contact ([Handball](handball), [DR-20261201-05](dr-20261201-05)). The referee
 closes on the mark for the whistle.
+
+## The ball out of play
+
+The restart is locked the moment the ball's point crosses a line, from that line
+and the last touch, then the ball coasts up to 3.0 m into the run-off (or stops)
+before the spot is taken ([Open play](open-play), [Match phase
+constraints](match-phase-constraints), [DR-20261205-02](dr-20261205-02)).
+
+| Exit | Restart | Side | Where it is put down |
+|------|---------|------|----------------------|
+| Goal line, last touch by the side defending that goal | Corner | The other side | That goal line, at the flag on the half of the width the ball left |
+| Goal line, any other last touch, or no touch | Goal kick | The side defending that goal | Middle of that end's six-yard line, 5.5 m out |
+| Touchline | Throw-in | The side that did not touch it last | That touchline, at the crossing length, kept between 0.5 m and 104.5 m off the flag |
+| Touchline, no touch and one side has the ball | Throw-in | The side without the ball | As above |
+| Touchline, no touch and no possession | Throw-in | The away side | As above |
+
+A point past a goal line is a goal-line exit even at a corner flag. Changing
+ends moves the corner and goal-kick ends with the sides, while a throw-in stays
+on the touchline it crossed. The match clock runs through the coast and the
+restart preparation; routine outs do not credit the added-time board
+([Added time](added-time)).
 
 **Throw-in stand-off.** An opponent is never allowed inside 2 m of the throw-in
 spot: the award pushes anyone inside out to 2.35 m and the restart tick holds the

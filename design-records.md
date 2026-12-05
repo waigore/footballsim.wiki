@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261205-02](dr-20261205-02) | The ball goes out at the line, coasts 3 m, then restarts | accepted | rules-fidelity |
 | [DR-20261205-01](dr-20261205-01) | Movement is one model for both sides of the ball | accepted | rules-fidelity |
 | [DR-20261204-02](dr-20261204-02) | Global search finds exactly what the encyclopedia can open | accepted | god-mode-season |
 | [DR-20261204-01](dr-20261204-01) | South America joins on the same clock: Brazil, Argentina and CONMEBOL | accepted | rules-fidelity |

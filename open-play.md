@@ -14,6 +14,12 @@ Continuous possession, actions, and Laws checks while `phase == play`. Parent: [
 
 3D state: `pos` (x,y), `z`, `vel`, `vz`, `spin`. Owned ball sticks to feet; loose ball uses gravity, drag, bounce, Magnus. Attribute mappings: `scripts/sim/attributes.gd`.
 
+## Out of play
+
+The match ball is a point. The instant that point crosses a touchline or goal line the ball is out: no further touch or claim is allowed, and height does not keep it in. If the point has gone past a goal line, that line wins even at a corner flag. A goal-line crossing inside the posts and under the bar is resolved first as a goal, a line save or woodwork.
+
+After it is out the ball keeps its velocity into the run-off. The coast ends at **3.0 m** past the crossed line, or earlier when the horizontal speed falls to **0.05 m/s**; then the ball is placed on the restart spot and the restart phase begins. A carrier may take the ball over the line, and players may step slightly into the run-off before returning to the pitch. The match clock runs through the coast and the restart set-up, and routine outs do not credit added time ([Restarts](restarts), [Match phase constraints](match-phase-constraints), [DR-20261205-02](dr-20261205-02)).
+
 ## Carrier actions
 
 Engine APIs used by AI: `pass_ball`, `shoot_ball`, `clear_ball`, headers via aerial contest.
