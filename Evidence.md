@@ -371,4 +371,5 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #971 Today's Fixtures repeats a competition heading and splits one league into blocks | ready for review (merged #995) | [evidence/issue-971](issue-971) |
 | #1049 Calendar day marks collapse every UEFA competition to C and run together | resolved (merged #1063) | [evidence/issue-1049](issue-1049) |
 | #1104 South America + CONMEBOL (container) | resolved (merged #1118, #1121, #1122, #1128, #1129, #1133) | [evidence/issue-1104](issue-1104) |
+| #1154 Opponents crowd the thrower on throw-ins | in progress | [evidence/issue-1154](evidence/issue-1154) |
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.

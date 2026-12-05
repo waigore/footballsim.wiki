@@ -7,7 +7,7 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 | Kind | Base delay | Stoppage event? | Notes |
 |------|------------|-----------------|-------|
 | Kick-off | 1.6s | no | No shape wait; short pass forward; opponents outside centre circle |
-| Throw-in | 1.5s | yes | Nearest eligible taker |
+| Throw-in | 1.5s | yes | Nearest eligible taker; opponents held 2m |
 | Goal kick | 2.4s | no | GK takes; short if style possession > 0.58 else long |
 | Corner | 3.2s | yes | Lofted cross; opponents held 9.15m |
 | Free kick | 2.8s (foul path may use 2.6) | yes | Shoot / cross / short; wall distance |
@@ -17,6 +17,12 @@ Every penalty — a foul or a handball in the box — is placed on the penalty m
 (`PEN_D` at the defending goal's end, halfway across), never at the point of
 contact ([Handball](handball), [DR-20261201-05](dr-20261201-05)). The referee
 closes on the mark for the whistle.
+
+**Throw-in stand-off.** An opponent is never allowed inside 2 m of the throw-in
+spot: the award pushes anyone inside out to 2.35 m and the restart tick holds the
+ring, so pressing shape cannot drag a defender onto the taker. Opponents already
+outside the ring are never pulled in. Proved by `C-PHASE-16` in
+[Match phase constraints](match-phase-constraints).
 
 **Taker.** The outfield player with the highest `SHO × 1.4 + OVR` — the same
 score the shootout's first taker uses (`MatchEngine.penalty_taker_score`). The

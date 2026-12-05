@@ -32,6 +32,7 @@ cites them.
 | C-PHASE-13 | An abandoned result is 3-0 to the side still at or above seven, or the live score when its lead over the side at fault is already above 3-0; the short side never keeps a lead. | A, B, C |
 | C-PHASE-14 | A ball between the posts and under the bar is exactly one goal; it is an own goal exactly when the last touch is a defending player, keeper included; the scoring side is the side attacking that goal; it is never a corner and never returned to play; the phase after the goal leads to a kick-off for the conceding side. | A, B, C |
 | C-PHASE-15 | A goal marked penalty is the taker's, never an own goal, and only the scoring side's score rises; a penalty the keeper holds and carries into his own net is an own goal with no penalty mark; the helper, when present, is a different player on the scoring side inside the 16-second window. | A, B, C |
+| C-PHASE-16 | After a throw-in is awarded, every opponent stands at least 2 m from the spot; the stand-off only moves opponents out, never in. | A, B, C |
 
 Tiers name the proof that owns the predicate:
 
@@ -64,6 +65,15 @@ helper's team and time.
 helper. A penalty a keeper holds and carries over his own line is an own goal
 with no penalty mark, and any helper is a different player on the scoring side
 inside the sixteen-second window ([DR-20261203-13](https://github.com/waigore/footballsim/wiki/dr-20261203-13)).
+
+## The throw-in stand-off
+
+`C-PHASE-16` keeps Law 15's breathing room. When a throw-in is awarded the
+engine pushes any opponent inside a 2 m ring out to 2.35 m, then holds that ring
+on every restart tick: a defender already outside it is never pulled in, and an
+opponent whose pressing target would take him inside is aimed at his current
+radius instead. The ring is a floor, not a target — opponents further out keep
+their ground until the throw is taken.
 
 ## The silent drift this domain fixes
 
