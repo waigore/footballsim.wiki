@@ -54,6 +54,8 @@
 - **LEAGUE TABLE after one matchday.** Arsenal 1st on +5, Tottenham 20th on -5, zone bands 1-4 UCL, 5 UEL, 6 UECL, 18-20 relegation, `COMPACT · FULL · FORM`, `CLICK A COLUMN TO SORT · COLOURED BAND = PLACE`; all twenty rows fit at both sizes with no horizontal pan.
 - **Drawer.** `HOLD A TEAM NAME TO MARK IT` (the #1126 fix holds), eleven items at both sizes.
 - **The match.** Pre-match briefing (lineups, `OUT · 0`, both manager quotes, `CONTINUE IN 4s - SKIP HOLDS THE BRIEFING`, `SKIP`), then FULL MATCH at `8x` to the whistle. Full-time card: `FULL TIME · 2 - 1 · LIV - MUN · 35' F. WIRTZ · 60' A. ISAK · 77' B. FERNANDES · PRESS SPACE TO RETURN TO THE SEASON`; the bottom-right status correctly reads `FULL TIME - MATCH OVER` (no stale `SKIPPING` line, #1125 stays fixed).
+
+  ![Full time, Liverpool 2-1 Manchester United at 1600x900](images/ux-20261205-ft-1600.png)
 - **Type grows with the window.** `TODAY'S FIXTURES` title ink measured 15 px at 1600x900 and 23 px at 2560x1440 (1.53x), and captions/hints grow with it; nothing spilled out of its panel at either size. No `RUB-P1-07` failure on the non-match chrome.
 
 ## Method notes
