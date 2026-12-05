@@ -8,7 +8,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #1150 Match movement epic (OOP + IP + band-pass gate) | ready for review (merged #1167, #1169, #1172, #1174) | [evidence/issue-1146](issue-1146) · [1147](issue-1147) · [1148](issue-1148) · [1149](issue-1149) · [1152](issue-1152) |
 | #1100 Advance calendar time to a date (day-by-day clock) | implemented (PRs pending) | [evidence/issue-1100](issue-1100) |
-| #1101 Retire fixture_days — always day-by-day advance (tool surface) | in progress (PR pending) | [evidence/issue-1101](issue-1101) |
+| #1101 Retire fixture_days — always day-by-day advance (tool surface) | ready for review (merged #1177, #1178) | [evidence/issue-1101](issue-1101) |
 | #1124 Leaving a watched match with MENU strands the hub on FINISHING THE WATCHED MATCH | ready for review (merged #1163) | [issue-1124](issue-1124) |
 | #1156 | ready for review (merged #1165) | [evidence/issue-1156](issue-1156) |
 | #1158 | ready for review (merged #1165) | [evidence/issue-1158](issue-1158) |

@@ -4,7 +4,8 @@
 - Parent: #1100 (day-by-day clock)
 - PRs: https://github.com/waigore/footballsim/pull/1168 (merged as a770bd1f) — core clock, save
   refusal, wizard, System and rules; https://github.com/waigore/footballsim/pull/1177 — this run
-  closes the retired tool surface #1168 left behind.
+  closes the retired tool surface #1168 left behind; https://github.com/waigore/footballsim/pull/1178
+  drops the dead `adv:` wizard prefix the retirement left in a test and a tool.
 - Platform(s) exercised: Linux desktop headless test harness. The retired mode lives only in
   developer tools and headless suites, so no windowed pass is required for this slice.
 
