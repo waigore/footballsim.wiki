@@ -1,7 +1,7 @@
 # Evidence — issue #1126
 
 - Issue: https://github.com/waigore/footballsim/issues/1126
-- PRs: [#1204](https://github.com/waigore/footballsim/pull/1204)
+- PRs: [#1204](https://github.com/waigore/footballsim/pull/1204) (merged)
 - Platform(s) exercised: desktop 1600x900 (CI live capture, Linux/X11), phone copy pinned by unit test
 
 ## Expected
