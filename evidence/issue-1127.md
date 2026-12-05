@@ -1,14 +1,26 @@
 # Evidence — issue #1127
 
 - Issue: https://github.com/waigore/footballsim/issues/1127
-- PRs: <fix PR URL>
-- Platform(s) exercised: Linux desktop headless test harness (the filter lives in laid-out geometry and state, so the suites below prove it without a windowed pass).
+- PRs: https://github.com/waigore/footballsim/pull/1189 (merged as e03efc3c)
+- Platform(s) exercised: Linux desktop (1600x900 live capture through the UX VLM catalogue) plus the headless test harness.
 
 ## Expected
 
 A multi-competition day's Today's Fixtures shows a pinned filter strip beneath the header (`ALL` + today's competitions + `FOLLOWED` when applicable) that filters the grouped list in place, keeps per-competition headers, scrolls horizontally without squashing chips on narrow/busy days, remembers the filter across same-day navigation, resets to `ALL` on a day advance, and leaves single-competition days unchanged. Filtering never changes what `CONTINUE` or `SUGGEST WATCHES` settle.
 
 ## Proof
+
+### Screenshots
+
+The live catalogue capture of Today's Fixtures on a two-competition UEFA day, with the
+counted strip (ALL (40), CHAMPIONS LEAGUE (14), CONFERENCE LEAGUE (26)) pinned under the
+header:
+
+![league hub with the pinned competition strip](images/ux-20261205-issue-1127-league-hub.png)
+
+A single-competition New League day, where the strip is correctly absent:
+
+![new league wizard](images/ux-20261205-issue-1127-new-league.png)
 
 ### Suites
 
