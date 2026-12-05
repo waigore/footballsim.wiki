@@ -10,8 +10,8 @@ read off that. Source of truth for ratings (P2). Established by
 
 | Layer | Holds | Who reads it |
 |-------|-------|--------------|
-| **Sub-stats** (34) | The full EA FC ability sheet: attacking, skill, movement, power, mentality, defending, goalkeeping | Nobody at match time; the data truth |
-| **Face bars** (6) | `PAC SHO PAS DRI DEF PHY`, plus the keeper's `DIV HAN KIC REF SPD` | The match engine and the Poisson model |
+| **Sub-stats** (34) | The full EA FC ability sheet: attacking, skill, movement, power, mentality, defending, goalkeeping | The watched match, through locked blends |
+| **Face bars** (6) | `PAC SHO PAS DRI DEF PHY`, plus the keeper's `DIV HAN KIC REF SPD` | The Poisson model and the Simplified cards |
 | **Overall** | One number for the player's own position | Cards, tables, the outcome model |
 | **Card extras** | Potential, weak foot, skill moves, work rates, play styles, traits, international reputation | The encyclopedia only |
 
@@ -74,8 +74,8 @@ sheet genuinely trails a season's new faces.
 
 One shared preference, defaulting to **Simplified**:
 
-- **Simplified** — the six face bars (or the glove set). This is what the sim
-  sees.
+- **Simplified** — the six face bars (or the glove set). The Poisson model and
+  the Simplified cards read these.
 - **Full** — the whole sub-stat sheet in a compact multi-column layout, plus the
   card extras.
 
@@ -85,6 +85,10 @@ sheet. The preference persists across screens in `prefs.cfg`.
 
 ## What the sim sees
 
-The match engine and the Poisson model read **face bars and overall only** — no
-per-tick sub-stat wiring, no added tick cost. Sub-stats exist to make those six
-bars honest and to give a player something to read.
+The watched match reads the full 34-sub-stat sheet through **locked blends** —
+the pinned weights in `scripts/sim/attrs/live_attrs.gd`. A live face bar is that
+blend of the sheet; a shot's close and long quality follow the finishing and
+long-shot sub-stats, and a miss sprays by the shooting blend. The **Poisson**
+model and the **Simplified** cards keep the derived face bars, so the two paths
+diverge exactly where the sheet is finer than the six bars. The `live-attrs`
+domain (C-ATTR-01..04) proves the wiring ([DR-20261205-04](dr-20261205-04)).

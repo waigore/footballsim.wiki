@@ -1,3 +1,8 @@
+## DR-20261205-04 — The watched match reads the sub-stat sheet; Poisson keeps the faces
+- **Change:** the watched match reads the full 34-sub-stat sheet through locked blends (live face bars, close vs long shot quality, miss spray, and a team-centred specialist multiplier inside expected_goals), while the Poisson model and the Simplified cards keep the derived face bars; the `live-attrs` domain proves the wiring.
+- **Impact:** Wiki: player attributes, Design Records, Design Changelog; code: `LiveAttrs`, `AttrLiveConstraints`, `Attrs`, match engine squad/kicks, `YouthIntake`, `PLRepository.team()`, the live-attrs registry/plants/tests; issue #1191 (container #1190).
+- **Record:** [DR-20261205-04](dr-20261205-04)
+
 ## DR-20261205-03 — Today's Fixtures filters in place by competition and FOLLOWED
 - **Change:** Today's Fixtures gains a pinned, horizontally scrolling strip of competition chips (counted, `ALL` plus one per competition with fixtures, shown only when two or more competitions play today) and a `FOLLOWED` chip; it filters the grouped list in place, keeps per-competition headers, survives same-day navigation, resets on a date change, and never changes what `CONTINUE` or `SUGGEST WATCHES` settle.
 - **Impact:** Wiki: UX — League season, Design Records, Design Changelog, Evidence #1127; code: `LeagueHubFilters`, `LeagueSheet`, `LeagueUiState`, `LeagueNavStack`, `LeagueView`, `LeagueSeasonDoors`, `LeagueScreenInput`, `PinnedStrip`, `LeagueBody`, `LeagueChromePicker`, `tests/test_hub_filter.gd`, `tests/impact_map.toml`.
