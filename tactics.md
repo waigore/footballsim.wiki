@@ -10,7 +10,7 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Shape | `formation` | one of the closed catalogue | base shirt slots for the same eleven |
 | Shape | `width` | 0–1 | lateral stretch in possession |
 | Shape | `line` | 0–1 | defensive line height: `8 + 34 × line` m |
-| Shape | `press` | 0–1 | how far the press travels: `5 + 13 × press` m |
+| Shape | `press` | 0–1 | how far the press travels (`5 + 13 × press` m) and the press budget (one below 0.35, two above 0.65 away from the own third) |
 | Possession | `tempo` | 0–1 | ball circulation speed (pass pace) |
 | Possession | `directness` | 0–1 | forward-pass bias vs retention |
 | Possession | `crossing` | 0–1 | cross preference and cross accuracy |

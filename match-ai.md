@@ -102,22 +102,41 @@ higher than centre-backs and the whole line stays inside a 6 m depth band.
 
 **Presser stickiness.** The committed presser keeps the job for at least a
 short hold and gives it up only when another body can clearly reach the ball
-sooner, so the press no longer flickers between two men tick to tick.
+sooner, so the press no longer flickers between two men tick to tick. When the
+ball changes carrier (a completed pass), the hold is waived and pressure
+transfers to the nearest defender on the new owner within a beat, so an A↔B
+recycle cannot wait out a trailing presser.
 
 **Press is one number: travel.** `travel = 5 + 13 × press` m (5–18 m), +4 m
 when `press_trigger` is `high`. A body may press only when the ball is within
-`travel + 2` m of where he stands and he can reach it inside 9 s.
+`travel + 2` m of where he stands and he can reach it inside 9 s. A fatigued
+body (`stamina < 0.45`) loses press priority so fresher legs lead.
 
-**Press budget.** Outside the defending penalty area one outfield body presses
-an owned carrier. A centre-back may press only when the ball is in the
-defensive third (35 m); a full-back, wing-back, midfielder or forward presses
-otherwise. If nobody is eligible the block waits. A loose ball may draw two.
-Inside the box the block collapses; outside it never does.
+**Dynamic press budget.** Outside the defending penalty area the number of
+bodies sent to press tracks the live `press` style, the `press_trigger` and the
+zone ([DR-20261205-05](dr-20261205-05)):
 
-**Cover.** The second body is the nearest eligible non-centre-back other than
-the presser. He stands on the ball-to-own-goal line 8 m goal-side of the ball
+- Low press (`press < 0.35`, non-high trigger): **one** presser.
+- Medium press (`0.35–0.65`) presses one normally, rising to **two** on a press
+  trigger (wide ball, or a side already chaining passes).
+- High press (`press > 0.65` or `high` trigger): **two** pressers away from the
+  own third, back to one inside it to protect the back line.
+
+A hard anti-swarm cap holds at **two** outside the box; a third never joins. A
+centre-back may press only when the ball is in the defensive third (35 m). If
+nobody is eligible the block waits. Inside the box the block collapses; outside
+it never does.
+
+**Outlet-cutting.** When the budget is two, the second presser cuts the primary
+short outlet — he stands 2–5 m between carrier and the nearest teammate, ready
+to become the first presser the instant the pass is forced.
+
+**Cover.** The cover is the nearest eligible non-centre-back other than the
+pressers. He stands on the ball-to-own-goal line 8 m goal-side of the ball
 (2–12 m band), never at the carrier's feet, and never more than 2 m behind the
-held line.
+held line. In a high press or the opponent's build-up third he may instead
+shade the nearest open lateral outlet, still at least 2 m off the carrier
+(`C-SHAPE-03`).
 
 **Marking inside the line.** Outside the box a marked back is clamped to
 `held ± 3` m; if his man leaves that band the mark passes to the nearest holder
@@ -157,6 +176,13 @@ typed off-ball runs that a pass then picks out
   into his path, onside, so overlapping full-backs and surging midfielders
   actually get fed rather than running decoratively. Pass reception is its own
   `receive` run and is never counted as a proactive run.
+- **Support pockets.** A nearby carrier's teammate (10–16 m) moves into an open
+  pocket square or slightly behind him, offset away from the nearest defender's
+  shadow, so build-up has a triangle rather than a static line.
+- **Pressure recycle break.** After two passes under real pressure
+  (`pressure ≥ 1.0`), the carrier looks for the most open teammate and breaks
+  the sterile recycle instead of bouncing the ball back, weighted by escape
+  skill ([DR-20261205-05](dr-20261205-05)).
 - **Lever coupling.** `directness` gates the `behind` run; `roles` and the
   rest-defence floor gate eligibility; `width` still sets the attacking span.
 
@@ -187,7 +213,8 @@ keeper ([DR-20261126-25](dr-20261126-25)).
 
 1. Consider shoot (angle, distance, block, SHO, pressure); clear chances and high shoot scores fire.
 2. Rare long shots from space (high SHO).
-3. Rank pass options (lane risk, openness, progression, directness); through balls and crosses when geometry fits; skip many offside receivers.
-4. Else dribble / clear when deep or under pressure.
+3. Under pressure after a short chain, break the recycle to the most open teammate.
+4. Rank pass options (lane risk, openness, progression, directness); through balls and crosses when geometry fits; skip many offside receivers.
+5. Else dribble / clear when deep or under pressure; decision cadence shortens as pressure rises.
 
 After kick-off, `kickoff_lock = 1.2` suppresses normal decisions briefly.

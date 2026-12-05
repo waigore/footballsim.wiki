@@ -1,22 +1,24 @@
 # Match shape constraints
 
 The out-of-possession block's named invariants: how `line` and `press` read into
-a held defensive line, one presser and one cover. The machine view is
+a held defensive line, a dynamic press budget with one cover. The machine view is
 `data/match_shape_constraints.json`; the prose mirror is
 `data/match_shape_constraints.md`, so both move in the same change. The checker
 `python tools/check_match_shape_constraints.py --check --print-summary` fails
 when an ID is on one side and not the other.
 
 Depths are metres from the side's own goal line, 0 at that goal and 105 at the
-opponent's. The block holds a line; one man presses; one covers; the box is the
-only place it collapses ([DR-20261203-12](dr-20261203-12)).
+opponent's. The block holds a line; a dynamic budget of one or two presses; one
+covers; the box is the only place it collapses
+([DR-20261205-05](dr-20261205-05), superseding the hard ≤1 in
+[DR-20261203-12](dr-20261203-12)).
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
 | C-SHAPE-01 | The back line holds 8 + 34 × line metres (clamped 2–45), moves 7–10 m per 0.25 step of `line`, and a higher line never holds lower. | A, B |
-| C-SHAPE-02 | Against an owned ball outside the box, at most one defending body presses within 2 m of the carrier. | A, B |
-| C-SHAPE-03 | A body other than the presser sent goal-side of the ball targets the ball-to-goal line, 2–12 m goal-side and 2 m off the carrier. | A, B |
-| C-SHAPE-04 | Every back who is not the presser or the cover holds within 3 m of the held line, marking included. | A, B |
+| C-SHAPE-02 | Against an owned ball outside the box, the pressers stay within the live press budget (one low, two on a trigger or high press away from the own third) and never exceed two. | A, B |
+| C-SHAPE-03 | A body other than a presser sent goal-side of the ball targets the ball-to-goal line, 2–12 m goal-side and 2 m off the carrier; a high press or opponent build-up may shade a lateral outlet instead, still 2 m clear. | A, B |
+| C-SHAPE-04 | Every back who is not a presser or the cover holds within 3 m of the held line, marking included. | A, B |
 | C-SHAPE-05 | With the ball in the defensive third the held line stays at least 3 m goal-side of the ball. | A, B |
 
 Tiers name the proof that owns the predicate:
