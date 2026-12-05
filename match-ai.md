@@ -118,11 +118,9 @@ zone ([DR-20261205-05](dr-20261205-05)):
 
 - Low press (`press < 0.35`, non-high trigger): **one** presser.
 - Medium press (`0.35–0.65`) presses one normally, rising to **two** on a press
-  trigger (a very wide ball, or a side already chaining passes) once the ball
-  is past halfway.
-- High press (`press > 0.65` or `high` trigger): **two** pressers in the final
-  third (a `high` trigger starts them at halfway), back to one deeper to protect
-  the back line.
+  trigger (wide ball, or a side already chaining passes).
+- High press (`press > 0.65` or `high` trigger): **two** pressers away from the
+  own third, back to one inside it to protect the back line.
 
 A hard anti-swarm cap holds at **two** outside the box; a third never joins. A
 centre-back may press only when the ball is in the defensive third (35 m). If
