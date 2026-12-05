@@ -1,3 +1,8 @@
+## DR-20261205-01 amendment — out-of-possession block lands (#1147)
+- **Change:** the defending block now anchors off `held` as one unit — formation lines cluster by base-x gaps, the unit shifts toward the ball (0.42 coupling) and compresses to about 0.70 of base width with a 0.12 weak-side tuck, the ball-side flank steps 1.5 m higher and the weak side drops 2 m for a natural curve, 3-back wing-backs join midfield outside the defensive third, and the presser sticks through a hysteresis window.
+- **Impact:** Wiki: Match AI, Match movement constraints, DR-20261205-01, Design Changelog, Evidence #1147; code: `match_ai_defence.gd`, `match_ai_pressing.gd`, `MatchMovementParams`, `match_engine_core.gd` (`Player.run_kind`, `pressing` state), `tests/test_match_oop_block.gd`.
+- **Record:** [DR-20261205-01](dr-20261205-01)
+
 ## DR-20261205-01 — Movement is one model for both sides of the ball
 - **Change:** one `match_movement` domain covers both phases; four hard structural facts (formation line clustering, a three-runner budget, a two-body rest-defence floor, onside run commits) ride the runtime oracle, while six windowed band facts wait on the frozen in-repo hills evaluator; the editable movement constants move into one `MatchMovementParams` table.
 - **Impact:** Wiki: Match AI, Live tactics, Match movement constraints (new), Match shape constraints, Constraints registry, Poisson outcome model, Design Records, Design Changelog; code: `MatchMovementParams`, `MatchMovementConstraints`, `data/match_movement_*`, `tools/check_match_movement_constraints.py`, the movement suites, and the shape/attack/defence modules.

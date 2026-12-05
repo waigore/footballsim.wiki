@@ -81,8 +81,28 @@ back as a unit to stay 4 m goal-side.
 **One line, not a wedge.** Each back holds `held + clamp(0.30 × (his base x −
 the line's mean base x) × 105, −2.4, +2.4)` m, so full-backs sit about 2.7 m
 higher than centre-backs and the whole line stays inside a 6 m depth band.
-Lateral shape is the current 0.78 × base width with a 0.10 ball shift. `roles`
-is not read on the back line.
+
+**A block, not a parade.** Out of possession the whole unit anchors off `held`
+([DR-20261205-01](dr-20261205-01)):
+
+- **Formation lines.** The outfield splits into back, midfield and front lines
+  by the gaps in kickoff base x, so all twelve catalogue formations anchor the
+  same way. The back line holds `held`; midfield sits `held + 8–12.5 m` and the
+  front line a further `9–13 m`, scaled by how deep the ball is, keeping the
+  block length compact.
+- **Lateral pendulum.** The block centroid shifts toward the ball's side
+  (`0.42` coupling) and its width compresses to about `0.70` of the base span,
+  so the ball-side flank seals while the weak side tucks in (`0.12` narrower).
+- **Natural curve.** The ball-side flank steps about `1.5 m` higher and the weak
+  side drops `2 m`, giving the line a small banana rather than a ruler. `roles`
+  is still not read on the back line.
+- **3-back wing-backs** (`3-5-2`, `3-4-3`, `3-4-2-1`, `3-4-1-2`) join the
+  midfield line outside the defensive third and drop into a five in the low
+  block (`C-SHAPE-04` stays at ±3 m for a four).
+
+**Presser stickiness.** The committed presser keeps the job for at least a
+short hold and gives it up only when another body can clearly reach the ball
+sooner, so the press no longer flickers between two men tick to tick.
 
 **Press is one number: travel.** `travel = 5 + 13 × press` m (5–18 m), +4 m
 when `press_trigger` is `high`. A body may press only when the ball is within
