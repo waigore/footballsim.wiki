@@ -1,7 +1,7 @@
 # Evidence — issue #1154
 
 - Issue: https://github.com/waigore/footballsim/issues/1154
-- PRs: https://github.com/waigore/footballsim/pull/1164
+- PRs: merged https://github.com/waigore/footballsim/pull/1164
 - Platform(s) exercised: headless sim (desktop and mobile share this core); registry, runtime oracle, seeded fuzz and Alloy harness.
 
 ## Expected
