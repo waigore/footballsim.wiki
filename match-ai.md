@@ -131,6 +131,35 @@ windowed width, stagger and run-economy bands proved by the frozen hills
 evaluator ([Match movement constraints](match-movement-constraints),
 [DR-20261205-01](dr-20261205-01)).
 
+## Attacking movement
+
+In possession the rest shape stretches with `width` and the carrier commits
+typed off-ball runs that a pass then picks out
+([DR-20261205-01](dr-20261205-01)).
+
+- **Rest-defence shelf.** Backs and holding midfielders stay `10–18 m` behind an
+  attacking-third ball, so at least the floor of bodies sits behind play and the
+  team can survive a turnover.
+- **Typed runs.** Non-rest-defence attackers commit one of four kinds:
+  - `behind` — a forward attacks space in behind the opponent line, aiming just
+    onside of it;
+  - `check` — a `CAM`/`CM` drops `5–8 m` into the pocket between the opponent
+    defence and midfield;
+  - `overlap` — a wide back surges past a wide carrier;
+  - `box_crash` — up to a forward or `CAM` attacks the box when the ball is wide
+    in the final third.
+- **Lifecycle.** A run lasts `1.8–3.2 s`, cancels the moment the ball changes
+  hands, the runner arrives, or the line drops past his target, and then rests
+  on a `~3.5 s` cooldown so a body does not sprint non-stop. At most **three**
+  proactive runners are live at once, one of each kind, and every commit is
+  onside (`C-MOVE-02`, `C-MOVE-04`).
+- **On-ball link.** `_best_pass` rewards an active runner and aims a lead pass
+  into his path, onside, so overlapping full-backs and surging midfielders
+  actually get fed rather than running decoratively. Pass reception is its own
+  `receive` run and is never counted as a proactive run.
+- **Lever coupling.** `directness` gates the `behind` run; `roles` and the
+  rest-defence floor gate eligibility; `width` still sets the attacking span.
+
 ## Style knobs (live tactics)
 
 The old baked `style` block is the **kickoff default**; the live board is the source of truth during play. See [Live tactics](tactics) for the full field list.

@@ -1,3 +1,8 @@
+## DR-20261205-01 amendment — in-possession runs land (#1152)
+- **Change:** in-possession attackers commit typed off-ball runs (`behind`, `check`, `overlap`, `box_crash`) on a 1.8–3.2 s commit with turnover cancel, a cooldown, a three-runner budget, one run of each kind and an onside-clamped target; backs and holders anchor a 10–18 m rest-defence shelf; `_best_pass` rewards an active runner and aims a lead pass into his path, and pass reception stays a distinct `receive` run.
+- **Impact:** Wiki: Match AI, Live tactics, Match movement constraints, DR-20261205-01, Design Changelog, Evidence #1152; code: `match_ai_runs.gd` (new), `match_ai_attack.gd`, `match_ai_choices.gd`, `match_ai.gd`, `match_engine_core.gd` (`run_kind`, `run_cooldown`), `match_engine_kicks.gd`, `tests/test_match_ai_runs.gd`.
+- **Record:** [DR-20261205-01](dr-20261205-01)
+
 ## DR-20261205-01 amendment — out-of-possession block lands (#1147)
 - **Change:** the defending block now anchors off `held` as one unit — formation lines cluster by base-x gaps, the unit shifts toward the ball (0.42 coupling) and compresses to about 0.70 of base width with a 0.12 weak-side tuck, the ball-side flank steps 1.5 m higher and the weak side drops 2 m for a natural curve, 3-back wing-backs join midfield outside the defensive third, and the presser sticks through a hysteresis window.
 - **Impact:** Wiki: Match AI, Match movement constraints, DR-20261205-01, Design Changelog, Evidence #1147; code: `match_ai_defence.gd`, `match_ai_pressing.gd`, `MatchMovementParams`, `match_engine_core.gd` (`Player.run_kind`, `pressing` state), `tests/test_match_oop_block.gd`.

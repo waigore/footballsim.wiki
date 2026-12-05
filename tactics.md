@@ -72,7 +72,13 @@ an external label maps to the nearest by line counts ([DR-20261202-01](dr-202612
 |------|-------------|
 | `MatchAI` shape / press / marks | `width`, `line`, `press`, `press_trigger`, `marking`, `roles` |
 | `MatchAI` on-ball decisions | `possession`, `directness`, `roles`, `crossing` (how much the cross is wanted) |
+| `MatchAIRuns` typed runs | `directness` (gates `behind`), `roles` (eligibility vs the rest-defence floor), `width` (attacking span) |
 | Passing (`pass_ball`) | `tempo` (pace), `crossing` (cross error) |
 | Goal kicks, corners, free kicks | `possession`, `set_pieces.corner`, `set_pieces.free_kick` |
 | Challenge (`_attempt_tackle`) | `aggression` (tackle chance and foul risk) |
 | Dead-ball patience | `time_wasting` |
+
+`MatchAIRuns` commits typed off-ball runs (`behind`, `check`, `overlap`,
+`box_crash`) that the carrier's pass rewards, so a higher `directness` leans the
+movement toward runs in behind while `roles` and the rest-defence floor keep the
+shape safe ([Match AI](match-ai), [DR-20261205-01](dr-20261205-01)).
