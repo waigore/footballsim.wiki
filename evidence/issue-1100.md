@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1100
 - Sub-issues: #1101 (retire fixture_days), #1102 (calendar Advance to date)
-- PRs: pending
+- PRs: https://github.com/waigore/footballsim/pull/1168 (merged as a770bd1f)
 - Platform(s) exercised: Linux desktop (headless test harness); the shared UI
   layout is exercised at 1600×900 and 913×411 design units, so the same control
   covers mouse and touch. No rendered screenshot is attached: this run was
@@ -65,7 +65,15 @@ switch needed only the seed/clock assumptions in those suites updated.
   variants; the plant corpus maps each to its predicate and keeps one must-miss
   control.
 
-### Manual checks still owed
+### Live captures
+
+- [calendar](https://github.com/waigore/footballsim/wiki/evidence/images/ux-pr1168-f0e7c868-league-calendar.png)
+- [hub](https://github.com/waigore/footballsim/wiki/evidence/images/ux-pr1168-f0e7c868-league-hub.png)
+- [new league](https://github.com/waigore/footballsim/wiki/evidence/images/ux-pr1168-f0e7c868-new-league.png)
+- [load league](https://github.com/waigore/footballsim/wiki/evidence/images/ux-pr1168-f0e7c868-load-league.png)
+- [system](https://github.com/waigore/footballsim/wiki/evidence/images/ux-pr1168-f0e7c868-league-system.png)
+
+## Manual checks still owed
 
 - A windowed desktop and Android pass of the calendar door, the `◌ ADVANCING`
   busy line and the podium landing should be attached once a playtest host is
