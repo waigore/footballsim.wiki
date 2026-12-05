@@ -44,6 +44,9 @@ is `tests/test_match_shape_fuzz.gd` over random `line`, `press`, `press_trigger`
 marking, formation and box state.
 
 The domain cites `C-MARK-01` for the 26/30 m marking band; it never restates it.
+The broader movement domain ([Match movement constraints](match-movement-constraints))
+cites `C-SHAPE-04` for the flat back-line band and owns the shared attacking and
+defending movement facts.
 
 ## For agents
 

@@ -157,6 +157,11 @@ The agreement is **CI-enforced**: a tier-2 census ([DR-20261123-02](dr-20261123-
 and hard-gates goal dispersion and per-match wall clock. Poisson stays the source of truth;
 retuning the engine toward it is expected work, never the reverse.
 
+The same census is the landing gate for a movement change: the frozen in-repo
+hills evaluator runs it as its `--final` tier, so movement that stays inside its
+frozen bands still has to pass the Poisson agreement before it lands
+([Match movement constraints](match-movement-constraints), [DR-20261205-01](dr-20261205-01)).
+
 **The gate** (`.github/workflows/census.yml`, tier 2 only; also dispatchable with a bigger `n`):
 
 - Anchors: MCI v IPS (rating gap) and MCI v MCI (even strength); grid n = 32, seeds 7000 + 13·i,

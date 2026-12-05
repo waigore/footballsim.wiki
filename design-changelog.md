@@ -1,3 +1,8 @@
+## DR-20261205-01 — Movement is one model for both sides of the ball
+- **Change:** one `match_movement` domain covers both phases; four hard structural facts (formation line clustering, a three-runner budget, a two-body rest-defence floor, onside run commits) ride the runtime oracle, while six windowed band facts wait on the frozen in-repo hills evaluator; the editable movement constants move into one `MatchMovementParams` table.
+- **Impact:** Wiki: Match AI, Live tactics, Match movement constraints (new), Match shape constraints, Constraints registry, Poisson outcome model, Design Records, Design Changelog; code: `MatchMovementParams`, `MatchMovementConstraints`, `data/match_movement_*`, `tools/check_match_movement_constraints.py`, the movement suites, and the shape/attack/defence modules.
+- **Record:** [DR-20261205-01](dr-20261205-01)
+
 ## DR-20261125-05 amendment — match-overlay type never takes the non-match floor (#1112)
 - **Change:** amends DR-20261125-05's For-agents clause, which said the match overlay keeps `HudChrome` sizing but left one string lifting through the non-match primitives. The fixture card's brand line now paints through `HudPaint.wordmark` -> the overlay's own `HudChrome.wordmark`, which measures with `HudPrimitives.span_at` at the size it is handed, so the brand line keeps its 13 design units and its ink stays inside `HudTopBand.meta_rect()` at every reachable density. Every row of the card shares one painter and one size again.
 - **Impact:** Wiki: UX — Reading size, DR-20261125-05, Design Records, Design Changelog, Evidence #1112; code: `scripts/ui/hud_primitives.gd`, `scripts/ui/hud_chrome.gd`, `scripts/ui/hud_paint.gd`, `scripts/ui/hud_top_band.gd`, `tests/test_hud_chrome.gd`; issue #1112.

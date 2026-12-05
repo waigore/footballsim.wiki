@@ -105,6 +105,11 @@ or midfielder and the back holds. Inside the box he marks goal-side without the
 clamp. The 26/30 m band is unchanged ([DR-20261127-01](dr-20261127-01)).
 
 The shape facts are `C-SHAPE-01..05` ([Match shape constraints](match-shape-constraints)).
+The shared movement facts — formation-line clustering, the run budget, the
+rest-defence floor and onside run commits — are `C-MOVE-01..04`, with the
+windowed width, stagger and run-economy bands proved by the frozen hills
+evaluator ([Match movement constraints](match-movement-constraints),
+[DR-20261205-01](dr-20261205-01)).
 
 ## Style knobs (live tactics)
 
