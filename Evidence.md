@@ -15,7 +15,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1156 | ready for review (merged #1165) | [evidence/issue-1156](issue-1156) |
 | #1158 | ready for review (merged #1165) | [evidence/issue-1158](issue-1158) |
 | #1159 | ready for review (merged #1165) | [evidence/issue-1159](issue-1159) |
-| #1125 | implemented (PR #1162 pending) | [evidence/issue-1125](issue-1125) |
+| #1125 Full time keeps the stale SKIPPING · TO FULL TIME line | ready for review (merged #1162) | [evidence/issue-1125](issue-1125) |
 | #1097 | implemented (PRs pending) | [issue-1097](issue-1097) |
 | #1112 | ready for review (merged #1119) | [issue-1112](issue-1112) |
 | #970 | ready for review (merged #1103) | [issue-970](issue-970) |

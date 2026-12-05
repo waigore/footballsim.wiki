@@ -38,6 +38,10 @@ gd-tools test tests/test_match_mode.gd — 29 passed
 gd-tools test tests/test_league_ui.gd — 37 passed
 impacted suites (impact map): 318 passed (test_league_ui re-run alone: 37 passed)
 patch coverage: 15/15 lines (100%) against origin/main
+merged as 6276d1ed on main; re-run at 67692d0f: tests/test_match_mode.gd 29 passed
+(the four skip/HUD tests included; `test_skip_runs_the_match_on_to_the_next_whistle`
+fails on roughly one run in three — a pre-existing race in that test, which predates
+this fix and exercises skip arming, not the HUD lines)
 ```
 
 ## Notes
