@@ -35,10 +35,20 @@ Tiers name the proof that owns the predicate:
 The four hard facts are single-pass structural checks on the shape and run
 state, so they ride the runtime oracle. The six band facts are windowed
 population metrics: they need a live seed bank over several minutes of play, so
-they are proven by the frozen in-repo hills evaluator and are deferred here
-until it lands. Movement that stays inside every frozen band and passes the hard
-gates is accepted in CI; a climb is only needed when a result falls outside a
-band.
+the frozen in-repo hills evaluator (`.autolab/hills/match_movement/`) scores them
+against `data/match_movement_bands.json`. Movement that stays inside every
+frozen band and passes the hard gates is accepted in CI; a climb is only needed
+when a result falls outside a band.
+
+## Hills gate
+
+`python tools/match_movement_eval.py` runs a fixed seed bank of eight live
+open-play windows through headless Godot and reports the OOP and IP bands plus
+`pass` (hard gates green and every band in range) and a `score` (0–1 closeness to
+the targets). The same gate runs as `ai-bench-report` on movement PRs and as the
+tier-2 `movement-final` job, whose `--final` mode also names the Poisson census
+landing gate. The bands are frozen: only a hill re-commit revises them, never a
+climbing submission.
 
 ## Checker
 

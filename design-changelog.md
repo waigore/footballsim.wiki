@@ -1,3 +1,8 @@
+## DR-20261205-01 amendment — the band-pass hills evaluator lands (#1149)
+- **Change:** the in-repo `match_movement` hills evaluator runs a fixed seed bank of eight live open-play windows through headless Godot, scoring the OOP and IP target bands from `data/match_movement_bands.json` with hard gates and a 0–1 closeness score; `pass` is true only when every hard gate and every band is green, the bands are frozen to a hill commit, and the same gate runs as `ai-bench-report` on movement PRs and as the tier-2 `movement-final` job.
+- **Impact:** Wiki: Match movement constraints, Poisson outcome model, DR-20261205-01, Design Changelog, Evidence #1149; code: `tools/movement_window.gd`, `tools/match_movement_eval.py`, `tools/check_ai_bench_report.py`, `scripts/sim/match/match_movement_metrics.gd`, `.autolab/hills/match_movement/`, `data/match_movement_bands.json`, CI workflows.
+- **Record:** [DR-20261205-01](dr-20261205-01)
+
 ## DR-20261205-01 amendment — in-possession runs land (#1152)
 - **Change:** in-possession attackers commit typed off-ball runs (`behind`, `check`, `overlap`, `box_crash`) on a 1.8–3.2 s commit with turnover cancel, a cooldown, a three-runner budget, one run of each kind and an onside-clamped target; backs and holders anchor a 10–18 m rest-defence shelf; `_best_pass` rewards an active runner and aims a lead pass into his path, and pass reception stays a distinct `receive` run.
 - **Impact:** Wiki: Match AI, Live tactics, Match movement constraints, DR-20261205-01, Design Changelog, Evidence #1152; code: `match_ai_runs.gd` (new), `match_ai_attack.gd`, `match_ai_choices.gd`, `match_ai.gd`, `match_engine_core.gd` (`run_kind`, `run_cooldown`), `match_engine_kicks.gd`, `tests/test_match_ai_runs.gd`.
