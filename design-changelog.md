@@ -1,3 +1,8 @@
+## DR-20261205-03 — Today's Fixtures filters in place by competition and FOLLOWED
+- **Change:** Today's Fixtures gains a pinned, horizontally scrolling strip of competition chips (counted, `ALL` plus one per competition with fixtures, shown only when two or more competitions play today) and a `FOLLOWED` chip; it filters the grouped list in place, keeps per-competition headers, survives same-day navigation, resets on a date change, and never changes what `CONTINUE` or `SUGGEST WATCHES` settle.
+- **Impact:** Wiki: UX — League season, Design Records, Design Changelog, Evidence #1127; code: `LeagueHubFilters`, `LeagueSheet`, `LeagueUiState`, `LeagueNavStack`, `LeagueView`, `LeagueSeasonDoors`, `LeagueScreenInput`, `PinnedStrip`, `LeagueBody`, `LeagueChromePicker`, `tests/test_hub_filter.gd`, `tests/impact_map.toml`.
+- **Record:** [DR-20261205-03](dr-20261205-03)
+
 ## DR-20261205-02 — The ball goes out at the line, coasts 3 m, then restarts
 - **Change:** the ball is out the instant its point crosses a touchline or goal line, with no further touch or claim; it keeps its velocity up to 3.0 m into the run-off (or until it nearly stops), then the throw-in, corner or goal kick is set at the spot locked by the crossed line and the last touch, including after ends change; carriers may cross the line, players may step into the run-off and return, and the clock runs through the coast.
 - **Impact:** Wiki: Open play, Restarts, Match, Match phase constraints, Design Records, Design Changelog; code: the out module, ball/rules/restarts/clock/snapshot, `MatchPhaseOutConstraints`, the match-phase registry, plants and Alloy model, the dev out demo, engine/phase/law suites; issue #914.

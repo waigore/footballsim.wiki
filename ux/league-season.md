@@ -13,7 +13,7 @@
 |--------|----------|
 | New league | Save name, opening blank with `My League Sim` painted in the box as a hint ([DR-20261128-11](dr-20261128-11)), then `COMPETITIONS` and one block per region — Europe first — with every nation in authored order on one row: its name, a **floor** select (`PREMIER LEAGUE · 1 LEAGUE`, `CHAMPIONSHIP · 2 LEAGUES`, … `NOT IN THIS SAVE`) and a `CUPS` tick ([DR-20261203-10](dr-20261203-10)); Europe ends with the full-width `UEFA CLUB COMPETITIONS (2026/27)` control and its `ADDS UCL · UEL · UECL` line, live only while a European nation is on ([UX — Europe](europe)); then the `SOUTH AMERICA` group with Brazil and Argentina and its `CONMEBOL CLUB COMPETITIONS (2026)` control ([UX — CONMEBOL](ux/conmebol)); the `SEASON START` picker (`EUROPE · JUL 2026` / `SOUTH AMERICA · JAN 2026`) with its `DEFAULT: …` / `CUSTOM OVERRIDE` caption ([Season](season) §Season Start); shared `REAL FIXTURES` / `GENERATED`, `CREATE SEASON`, `BACK` |
 | Load league | One row per named save with its date, status and an active-league badge (`PL`, `LL`, `BL`, `BL2`, `PL+LL`), and the list scrolls through **every** save; tap to open, `X` raises `DELETE SAVE?` before the file goes ([DR-20261125-21](dr-20261125-21)); `BACK` |
-| Hub | Title `Today's Fixtures` (the pose, never the save's name — title case, unlike every other sheet's caps kicker); caption `date · n OF m PLAYED` with `FINISHING THE WATCHED MATCH` while a left-behind watch settles and no per-league gameweek text; every league group under its own full-width heading naming the competition and its gameweek (`PREMIER LEAGUE · GW 7`), a single-league day included, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and a played one as one compact `home score away` scorecard — no goals, cards or injuries on the hub — with the fixtures placed on the [Results grid](#results-grid) (two columns when the sheet is wide enough, one when it is not) ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
+| Hub | Title `Today's Fixtures` (the pose, never the save's name — title case, unlike every other sheet's caps kicker); caption `date · n OF m PLAYED` with `FINISHING THE WATCHED MATCH` while a left-behind watch settles and no per-league gameweek text; every league group under its own full-width heading naming the competition and its gameweek (`PREMIER LEAGUE · GW 7`), a single-league day included, both clubs by full name, `AUTO`/`WATCH` chip on each unplayed game, and a played one as one compact `home score away` scorecard — no goals, cards or injuries on the hub — with the fixtures placed on the [Results grid](#results-grid) (two columns when the sheet is wide enough, one when it is not) ([DR-20261125-17](dr-20261125-17)); `SUGGEST WATCHES` once each league has five rounds (its own table 1–6); when the day spans two or more competitions a pinned strip of competition chips (`ALL` + one per competition with fixtures, each with its count) sits under the header and filters the list in place, with a `FOLLOWED` chip over it on any day that has a followed club ([Today's Fixtures filters](#todays-fixtures-filters), [DR-20261205-03](dr-20261205-03)); **no side table** — the standings live on the TABLE sheet; `BACK` top-left and `CONTINUE` top-right, with every other destination in the left panel ([League chrome](#league-chrome)) — the hub keeps no bottom door bar |
 | Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` / `FORM` reading and sort state. **Compact** is `#`, the club's full name and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits; **Form** is `#`, club, the club's last five results as `W` / `D` / `L` pips, and `PTS` ([DR-20261128-12](dr-20261128-12)). Every table that labels a club names it in full — the table, the hub's side table, the Stats leaders and the encyclopedia's league, results, scorer and log tables alike — shortening a name wider than its column with an ellipsis ([DR-20261128-13](dr-20261128-13)). Every number column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier, plus `PLY` for a play-out place; every club row opens that club's team page; `BACK` top-left and the three reading doors alone in the bottom bar. **Brazil** paints LIB GS (1–4), LIB Q2 (5–6), SUD GS (7–12) and relegation (17–20), and its caption names the CBF order `PTS · WINS · GD · GF`. **Argentina** carries a table switcher: `APD` reads `APERTURA`, `CLAUSURA` (each with its zone tabs and knockout bracket), `ANNUAL` and `PROMEDIO`; `APN` reads `ZONE A`, `ZONE B`, the Final and the Reducido. The switcher stays readable on a phone as a scrolling tab line ([Season](season) §Brazilian / Argentine place bands) |
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league and placed on the same [Results grid](#results-grid) (two columns when wide, one when narrow, full-width heads restarting it); a future day puts `ADVANCE TO DATE` in the header, which force-Autos day by day to that date and leaves its fixtures unplayed (busy door `◌ ADVANCING` with a day count, calendar line `ADVANCING TO 12/MAR/2027`, target kept selected); `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games are all forced to `WATCH`, and a new draw's ties land on Watch the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
@@ -270,6 +270,39 @@ competition chips — there is nothing to choose — and offers `FOLLOWED` only 
 it can change the list. The filters belong to the visit, not the save: opening
 another roundup starts on `ALL` with `FOLLOWED` off ([issue
 #406](https://github.com/waigore/footballsim/issues/406)).
+
+## Today's Fixtures filters
+
+A crowded day's `Today's Fixtures` can be narrowed in place
+([DR-20261205-03](dr-20261205-03)). When the day spans two or more
+competitions, a strip of chips sits under the header and stays there while the
+list scrolls: `ALL` plus one chip per competition that plays today, in today's
+plan order, each carrying its fixture count (`ALL (40)`, `UCL (14)`,
+`UECL (26)`). Choosing a chip cuts the list to that competition and keeps its
+own heading (`UEFA NIGHT · CHAMPIONS LEAGUE · Q1`); choosing it again, or
+`ALL`, restores the whole day. A single-competition day shows no competition
+chips — there is nothing to choose.
+
+A `FOLLOWED` chip appears whenever the day has a match with a shortlisted club,
+even on a single-competition day, and keeps only those matches; it combines
+with a competition chip. If a combined filter matches nothing the list says
+`No fixtures match these filters.` and the strip and `CONTINUE` stay live.
+
+The strip scrolls sideways when a busy day outgrows the sheet, so chips keep a
+readable width instead of squashing or stacking into a second pinned row; on a
+phone each chip is a thumb's height. A narrow chip falls back to a short badge
+that stays distinct for every competition; the count drops before the badge
+truncates.
+
+The filter never changes the sim. `CONTINUE` still plays the whole unfiltered
+day, `SUGGEST WATCHES` still reads the whole day, and the hint line still reads
+the whole day (so `CONTINUE OPENS THE NEXT WATCH` shows even when a watched game
+is hidden by the filter). While a filter is on, the list keeps the full-day
+context on a line such as `SHOWING 14 OF 40 TODAY · CONTINUE PLAYS ALL`. The
+filter belongs to the calendar day: it survives returning from a report, the
+Tables, the Calendar, Europe or a briefing, and resets to `ALL` with `FOLLOWED`
+off when the date advances or another save opens; picking a competition with no
+fixtures today also falls back to `ALL`.
 
 ## Dates
 

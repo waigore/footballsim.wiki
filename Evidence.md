@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1127 Filter Today's Fixtures by competition | in progress | [evidence/issue-1127](issue-1127) |
 | #914 Ball out of play: 3 m run-off, then the correct restart | in progress (PR #1187) | [evidence/issue-914](issue-914) |
 | #1150 Match movement epic (OOP + IP + band-pass gate) | ready for review (merged #1167, #1169, #1172, #1174) | [evidence/issue-1146](issue-1146) · [1147](issue-1147) · [1148](issue-1148) · [1149](issue-1149) · [1152](issue-1152) |
 | #1100 Advance calendar time to a date (day-by-day clock) | implemented (PRs pending) | [evidence/issue-1100](issue-1100) |
