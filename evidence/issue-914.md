@@ -35,8 +35,8 @@ A full seed-1000 match run through the real tick loop, watching every out from
 crossing to restart:
 
 ```text
-PROBE seed=1000 ticks=335688 outs=56 breaches=[]
-KINDS {"corner":2,"goal_kick":8,"throw_in":46} BAD 0
+PROBE seed=1000 ticks=334959 outs=89 breaches=[]
+KINDS {"corner":1,"goal_kick":16,"throw_in":72} BAD 0
 ```
 
 `BAD 0` means no out was touched or claimed during the coast, no coast passed
