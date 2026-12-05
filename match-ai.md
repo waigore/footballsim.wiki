@@ -87,12 +87,12 @@ higher than centre-backs and the whole line stays inside a 6 m depth band.
 
 - **Formation lines.** The outfield splits into back, midfield and front lines
   by the gaps in kickoff base x, so all twelve catalogue formations anchor the
-  same way. The back line holds `held`; midfield sits `held + 8–12.5 m` and the
-  front line a further `9–13 m`, scaled by how deep the ball is, keeping the
-  block length compact.
+  same way. The back line holds `held`; midfield sits `held + 13–16.5 m` and the
+  front line a further `14–18 m`, scaled by how deep the ball is (a parked
+  low block stays reachable without packing the shooting corridor shut).
 - **Lateral pendulum.** The block centroid shifts toward the ball's side
-  (`0.42` coupling) and its width compresses to about `0.70` of the base span,
-  so the ball-side flank seals while the weak side tucks in (`0.12` narrower).
+  (`0.50` coupling) and its width compresses to about `0.82` of the base span,
+  so the ball-side flank seals while the weak side tucks in (`0.18` narrower).
 - **Natural curve.** The ball-side flank steps about `1.5 m` higher and the weak
   side drops `2 m`, giving the line a small banana rather than a ruler. `roles`
   is still not read on the back line.
@@ -212,9 +212,16 @@ keeper ([DR-20261126-25](dr-20261126-25)).
 ## On-ball policy (summary)
 
 1. Consider shoot (angle, distance, block, SHO, pressure); clear chances and high shoot scores fire.
+   The chance is priced with the bodies that can actually reach the lane before
+   the ball (`shot_block_share`), so a crowded corridor prices what it
+   realises, and a shot that the split priced a miss can never convert at the
+   goal line — the priced branch is carried on the ball and honoured there.
 2. Rare long shots from space (high SHO).
 3. Under pressure after a short chain, break the recycle to the most open teammate.
 4. Rank pass options (lane risk, openness, progression, directness); through balls and crosses when geometry fits; skip many offside receivers.
 5. Else dribble / clear when deep or under pressure; decision cadence shortens as pressure rises.
+
+In the final third the nearest supports offer at the edge of the box (capped
+by the offside line), so carriers always have a bounce and a cutback target.
 
 After kick-off, `kickoff_lock = 1.2` suppresses normal decisions briefly.
