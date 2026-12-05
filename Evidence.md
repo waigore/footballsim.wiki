@@ -6,6 +6,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1190 Live Match Sub-Stats (container) | ready for review (merged #1200, #1201, #1202) | [evidence/issue-1190](issue-1190) |
+| #1191 Wiki: live match reads sub-stats; Poisson keeps faces | ready for review (merged #1202) | [evidence/issue-1191](issue-1191) |
+| #1192 Engine: live Player carries subs; Attrs use locked blends | ready for review (merged #1200) | [evidence/issue-1192](issue-1192) |
+| #1193 Formal verification: live-attrs domain | ready for review (merged #1201) | [evidence/issue-1193](issue-1193) |
 | #1126 The desktop drawer footer says LONG-PRESS a team name | ready for review (merged #1204) | [evidence/issue-1126](issue-1126) |
 | #1127 Filter Today's Fixtures by competition | ready for review (merged #1189) | [evidence/issue-1127](issue-1127) |
 | #914 Ball out of play: 3 m run-off, then the correct restart | ready for review (merged #1187) | [evidence/issue-914](issue-914) |
