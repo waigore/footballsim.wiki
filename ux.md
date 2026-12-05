@@ -152,7 +152,7 @@ thumb's room.
 | Stats | league chip, `GOALS` / `ASSISTS`, month `<` / `>` | 30, 28 | 44 |
 | Calendar | a day cell (height), `<` / `>` month doors | 30 / 34, 24 | 44, 44 |
 | Teams of Interest | a result or shortlist row, its `REMOVE` | 34, 26 | 48, 44 |
-| New League | a league, fixtures or advance toggle | 40 | 44 |
+| New League | a league or fixtures toggle | 40 | 44 |
 
 - Raising a row **re-centres its ink**; it never grows the type. A caption keeps
   its size and its lane, and the row's own band carries the extra air.

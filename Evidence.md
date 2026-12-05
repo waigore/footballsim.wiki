@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1100 Advance calendar time to a date (day-by-day clock) | implemented (PRs pending) | [evidence/issue-1100](issue-1100) |
 | #1124 Leaving a watched match with MENU strands the hub on FINISHING THE WATCHED MATCH | ready for review (merged #1163) | [issue-1124](issue-1124) |
 | #1156 | ready for review (merged #1165) | [evidence/issue-1156](issue-1156) |
 | #1158 | ready for review (merged #1165) | [evidence/issue-1158](issue-1158) |

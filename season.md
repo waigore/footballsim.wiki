@@ -74,9 +74,18 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
   free midweek in its own league's window, then to any free date. It moves
   forward only, never past the league's final matchday, and keeps its matchday
   label ([DR-20261203-03](dr-20261203-03)).
-- **Fixture days** (default): the clock jumps to the next date that has pending
-  fixtures in any active league. **Every day**: it walks one calendar day at a
-  time, and matches are played as their date arrives.
+- **Day by day, always.** Each Continue moves the clock exactly one calendar
+  day; matches are played as their date arrives, and a day with no fixtures is
+  still a day the player continues past.
+- **Advance to date.** On the calendar, selecting a day strictly after the
+  current one shows `ADVANCE TO DATE` in the header. It settles and ticks every
+  day before that date, lands the clock on it and leaves that day's fixtures
+  unplayed — the target is exclusive. Watched and followed-club games on the way
+  are force-Auto, the run raises no roundup and cannot be cancelled. Its busy
+  door reads `◌ ADVANCING` with a day count and the calendar line names the
+  target (`ADVANCING TO 12/MAR/2027`). It stops on the target, or when the
+  season drains, which opens the podium. The Watch promises below are excepted
+  for this run only.
 - A fixture marked **Watch** holds the clock on its date until the match engine
   returns a result; it cannot be skipped or double-counted.
 - That result lands with the clock still on its own date: the broadcast keeps its

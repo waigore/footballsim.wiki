@@ -6,7 +6,7 @@ the prose mirror is `data/interest_constraints.md`.
 One shortlist covers every competition. A followed club's unplayed league, cup,
 supercup and UEFA fixtures are forced to **Watch**, and every mid-season fixture
 install re-syncs interest in the same step, so a new cup or UEFA night lands on
-Watch before Continue can auto-sim it.
+Watch before Continue can auto-sim it. `ADVANCE TO DATE` is the one exception: it force-Autos every game on the way, held ones included, and keeps each unplayed fixture's Watch flag and the shortlist unchanged.
 
 | ID | Meaning | Tiers |
 |----|---------|-------|

@@ -107,9 +107,10 @@ bilateral seal is unchanged — that is the volume the market keeps.
 
 - RNG is keyed `(save seed, "market", date, key)`. `LeagueSeason.rng` is **never
   consumed**, so a market tick cannot shift a match's outcome.
-- `every_day` and `fixture_days` produce an **identical deal transcript** from
-  the same seed. A window that opens and closes between fixture dates still
-  runs ([Registration and associations](registration)).
+- The clock advances one calendar day at a time, so a window that opens and
+  closes between fixture dates still runs
+  ([Registration and associations](registration)). `ADVANCE TO DATE` steps the
+  same stack day by day with Auto forced.
 
 ## Performance
 

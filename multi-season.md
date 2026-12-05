@@ -56,9 +56,10 @@ standings and clubs are untouched, and `current_date` never moves backward. A
 club is never aged twice for one season, and a competition is never rolled while
 it still has a fixture pending.
 
-Both clock paths route through `LeagueClock.move(season, from, to)`, which calls
-`SeasonAvailability.month_tick()` and `MarketTick.advance()`. A fixture jump can
-therefore never skip a window ([Registration and associations](registration)).
+Every clock move routes through `LeagueClock.move(season, from, to)`, which calls
+`SeasonAvailability.month_tick()` and `MarketTick.advance()`. Those ticks walk
+each skipped day, so no move can skip a window
+([Registration and associations](registration)).
 
 **Rollover order** lives in exactly one place: the `steps` array of
 `data/rollover_constraints.json` (mirrored on [Rollover constraints](rollover-constraints)).
