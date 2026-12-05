@@ -1,7 +1,7 @@
 # Evidence — issue #914
 
 - Issue: https://github.com/waigore/footballsim/issues/914
-- PRs: pending
+- PRs: https://github.com/waigore/footballsim/pull/1187
 - Platform(s) exercised: macOS desktop at 1600x900 for the screenshots; the same sim core is shared with mobile, and no platform branch was added.
 
 ## Expected
