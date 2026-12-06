@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261206-04](dr-20261206-04) | The keeper's hands obey Law 12, and the AI plays the legal option first | accepted | rules-fidelity |
 | [DR-20261206-03](dr-20261206-03) | Spain is a four-tier pyramid through Segunda Federación, under full filial law | accepted | god-mode-season |
 | [DR-20261206-02](dr-20261206-02) | A dead ball names its taker, holds a 9.15 m ring, and waits once per kind | accepted | rules-fidelity |
 | [DR-20261206-01](dr-20261206-01) | Advance to date counts down and stops on a clean day | accepted | presentation |

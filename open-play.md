@@ -173,7 +173,37 @@ itself created and priced.
 
 ## Goalkeeping
 
-Claim / parry / distribute in interactions; dive reaction delayed by GK attrs. Goal-line save chance from reach, handling, ball speed. GK distribution prefers short when style `possession > 0.58`.
+The keeper obeys Law 12's handling rules ([DR-20261206-04](dr-20261206-04)). He
+may use his hands only inside his own penalty area, and only when the last
+deliberate play was **not** a teammate's kick and **not** a teammate's throw-in.
+Headers, a chest or knee from a teammate, an opponent's touch, and a shot or
+cross from the other side may still be caught.
+
+| Offence | Restart | Card |
+|---------|---------|------|
+| Handles outside his own penalty area | Direct free kick at the point of contact | None |
+| Inside his area, handles a ball kicked by a teammate | Indirect free kick at the point of the handle | None |
+| Inside his area, handles a direct throw-in from a teammate | Indirect free kick at the point of the handle | None |
+| Handles again after his own release, before another touch | Indirect free kick at the point of the handle | None |
+| Holds the ball with his hands for more than eight seconds | Corner to the other side, from the flag nearer where he stood | None |
+
+While he is legally holding a catch, no opponent may strip the ball (no tackle
+credit, no strip).
+
+A legal catch rolls a hold chance of `clamp(0.55 + handling × 0.5 − speed × 0.018,
+0.25, 0.98)`; handling is the bar divided by 100 and speed is the ball's speed. A
+held ball is kept for the **0.8 s** short hold. A miss is a parry: the ball
+leaves at once at 6–11 m/s into the field. A hold or a parry on a shot from the
+other side inside four seconds counts as a save.
+
+The keeper AI plays the legal option first: outside his area he uses his feet,
+and on a teammate's kick or throw-in he controls with his feet and kicks on. The
+law table still awards the real restart for any handle that slips through. The
+queue of ordinary play is the AI avoid path, not a whistle.
+
+The kick from his hands is short only when the side's possession is above
+**0.58**, the pressure on him is under **0.9**, a **62-in-100** roll passes and a
+teammate is within **34 m**; otherwise he punts.
 
 A keeper's long ball — the goal kick and the punt from his hands — is struck by
 his own **KICKING** bar: reach and truth, both monotone, neutral at the league
@@ -181,6 +211,12 @@ mean ([DR-20261126-25](dr-20261126-25)). The shipped 49–79 starters' spread is
 worth ~13.5 m of ground across a ~59 m ball, and a boot under the mean also
 sprays it (up to 2.5 m). A boot at or above the mean lands the engine's own
 target exactly, so the league's mean keeper is unchanged.
+
+The goal-line save chance is `0.91 + (reach − distance) × 0.06 + (handling −
+0.8) × 0.25 − speed × 0.003`, clamped to 0.18–0.985, with reach `dive_reach +
+1.05`; a keeper at least that reach plus 3.2 m from the crossing point has no
+chance. The dive starts only after his reaction time `max(0.10, 0.34 − reflex ×
+0.0024)` times a 0.75–1.35 draw.
 
 ## Expected goals
 

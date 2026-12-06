@@ -34,7 +34,11 @@ This softens the Laws' red for denying a goal. The trigger is a chance block, no
 - `stats[defender.team]["handballs"]` and `defender.stats["handballs"]` increment.
 - Event type `handball` with a commentary line naming the defender; the referee whistles and moves to the spot.
 - A box handball writes a `card` event into the engine log, the report and the season book like a foul booking ([Suspensions](suspensions)).
-- Goalkeepers are exempt — handling in their own area is legal, and is never a handball or a card.
+- Goalkeepers are exempt only for a ball they are allowed to catch in their own
+  area — never a teammate's kick or direct throw-in, never a re-handle after
+  their release, and never outside the area ([DR-20261206-04](dr-20261206-04)).
+  A back pass, a teammate's throw-in or a re-handle is an **indirect free kick**
+  to the other side, not this penalty path; an eight-second hold is a corner.
 - The auto path (Poisson and the synthetic report) stays scoreline-only and never invents a handball.
 
-The restart, mark, card and keeper exemption are [Handball constraints](handball-constraints) (`C-HANDBALL-01..03`).
+The restart, mark, card and keeper exemption are [Handball constraints](handball-constraints) (`C-HANDBALL-01..03`); the keeper's own handling set is [Match phase constraints](match-phase-constraints) (`C-PHASE-27..33`).

@@ -209,6 +209,22 @@ read into the goal kick and the punt from his hands ([Open play](open-play)):
 how far the ball carries and how truly it lands, neutral at the league's mean
 keeper ([DR-20261126-25](dr-20261126-25)).
 
+## The keeper's hands
+
+The keeper brain never elects a hand claim the law forbids
+([DR-20261206-04](dr-20261206-04), [Open play](open-play#goalkeeping)). Outside
+his own area he plays the ball with his feet, and on a teammate's deliberate kick
+or a throw-in he controls with his feet and then kicks on; he puts no hand on it.
+After a legal catch he releases at the short hold, well before the eight-second
+limit. The law still awards the real restart for any handle that slips through,
+but the AI path is what the viewer sees in ordinary play.
+
+The kick from his hands is short only when the side's possession is above 0.58,
+the pressure on him is under 0.9, a 62-in-100 roll passes and a teammate is
+within 34 m; otherwise he punts. His dive waits for his reaction time times a
+0.75–1.35 draw before it starts; the goal-line save is separate and is not
+delayed.
+
 ## On-ball policy (summary)
 
 1. Consider shoot (angle, distance, block, SHO, pressure); clear chances and high shoot scores fire.

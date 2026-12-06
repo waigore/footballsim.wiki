@@ -44,6 +44,14 @@ cites them.
 | C-PHASE-24 | An indirect free kick is never a shot by the taker, a near-post corner is aimed toward the flag it was taken from, a far-post corner toward the other flag, and a penalty is taken from the mark. | A, B, C |
 | C-PHASE-25 | Each restart kind has one base wait - kick-off 1.6 s, throw-in 1.5 s, goal kick 2.4 s, corner 3.2 s, free kick 2.8 s, penalty 3.6 s - and no caller or cause shortens it. | A, B, C |
 | C-PHASE-26 | A restart hold is scaled by kind (throw-in 0.35, goal kick 0.7, corner 1.2, free kick 1.0) and, from the 70th minute, a lead lengthens it with time-wasting (1.6 + 0.9 x) while a deficit halves it (0.5); kick-off and penalty never hold, and no hold passes 4.5 s or the time left in the period. | A, B |
+| C-PHASE-27 | A keeper's legal hold or parry is only inside his own penalty area; a keeper handling outside his area is an ordinary handball, a direct free kick at the point of contact and never a save. | A, B, C |
+| C-PHASE-28 | Inside his area a keeper may not handle a ball deliberately kicked by a teammate or received directly from a teammate's throw-in; the offence is an indirect free kick at the point of the handle, never a save. | A, B, C |
+| C-PHASE-29 | After a keeper has released the ball he may not handle it again before another player touches it; the offence is an indirect free kick at the point of the handle, never a save. | A, B, C |
+| C-PHASE-30 | A keeper may not control the ball with his hands for more than eight seconds; past eight seconds the match stops for a corner to the other side from the flag nearer where he stood. | A, B, C |
+| C-PHASE-31 | The keeper's own decision path never elects a hand claim the law forbids in ordinary play: outside his area he plays with his feet, and on a teammate's kick or throw-in he controls with his feet. | A, B |
+| C-PHASE-32 | While a keeper is legally holding the ball no opponent may take it off him; the hold is never stripped and the normal release stays at the short hold. | A, B, C |
+| C-PHASE-33 | A keeper kicks short from his hands only when the side's possession is above 0.58, the pressure on him is under 0.9, a 62-in-100 roll passes and a teammate is within 34 m; otherwise he punts. | A, B |
+
 Tiers name the proof that owns the predicate:
 
 | Tier | Proof | Runs |
@@ -114,6 +122,27 @@ end at mid-width, and the throw-in at the crossing length clamped between 0.5 m
 and 104.5 m. The oracle checks each live coast and each restart commit; the
 seeded fuzz drives coasts and corrupt restarts; the model proves the goal-line
 kind and the crossed-line spot over every exit.
+
+## The keeper's hands
+
+`C-PHASE-27` to `C-PHASE-33` cover Law 12's handling set
+([DR-20261206-04](dr-20261206-04), [Open play](open-play#goalkeeping)). A legal
+hold or parry is only inside the keeper's own penalty area; outside it he is an
+ordinary handball, a direct free kick at the point of contact and never a save
+(`C-PHASE-27`). Inside his area he may not handle a ball deliberately kicked by a
+teammate or a direct throw-in from a teammate (`C-PHASE-28`), and may not handle
+again after his own release before another touch (`C-PHASE-29`); each is an
+indirect free kick at the point of the handle. Past eight seconds in hand control
+the match stops for a corner at the flag nearer where he stood (`C-PHASE-30`).
+
+The keeper's own decision path never elects those claims: outside his area he
+plays with his feet, and on a teammate's kick or throw-in he controls with his
+feet (`C-PHASE-31`). While he legally holds a catch no opponent may strip it, and
+the release stays the 0.8 s short hold (`C-PHASE-32`). The kick from his hands is
+short only behind the possession, pressure, roll and outlet gates
+(`C-PHASE-33`). The engine records the nature of the last deliberate play on the
+ball (a kick, a throw-in, a header or his own parry) so the back-pass, throw-in
+and re-handle bans are testable.
 
 ## The throw-in stand-off
 
