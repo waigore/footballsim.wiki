@@ -59,7 +59,7 @@ them (§Season two and later).
 |-----|------------|
 | FA Cup | Round 1: 24 League One + 24 League Two + 32 non-league qualifiers (the 24 National League clubs, plus 8 tier-6 stubs) |
 | Carabao Cup | Preliminary: the four lowest League Two clubs; round 1: the remaining 88 EFL clubs; round 2: 11 Premier League clubs not in Europe; round 3: 9 Premier League clubs in Europe |
-| Copa del Rey | Preliminary: 20 fifth-tier stubs; round 1: 16 La Liga clubs (all except the Supercopa four) + 86 lower-tier stubs; round 32: the four Supercopa clubs |
+| Copa del Rey | Preliminary: real Segunda Federación and Primera Federación clubs first, then fifth-tier stubs, to 20; round 1: 16 La Liga clubs (all except the Supercopa four) + the real La Liga 2, Primera Federación and Segunda Federación clubs, stubs only for any slot left; round 32: the four Supercopa clubs |
 | DFB-Pokal | Round 1: 18 Bundesliga + 18 2. Bundesliga + 4 3. Liga stubs + 24 regional stubs |
 | Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs |
 | KNVB Beker | Round 1: 18 Eredivisie + 20 Eerste Divisie + 26 amateur stubs (the real 64-club field, cut to the seed) |
@@ -272,7 +272,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 |-----|-----------------------------|
 | FA Cup | Round 3: that season's Premier League and Championship; round 1: League One, League Two, the National League and the eight tier-6 stubs |
 | Carabao Cup | Preliminary: the four lowest League Two clubs of the finished table; round 1: the Championship, League One and the rest of League Two; round 2: the Premier League clubs not in Europe; round 3: the Premier League clubs in that season's UEFA pools, the next league places filling a short list |
-| Copa del Rey | Round 1: La Liga minus the Supercopa four, beside the 86 stubs; round 32: that season's Supercopa four |
+| Copa del Rey | Round 1: La Liga minus the Supercopa four, beside the real La Liga 2, Primera Federación and Segunda Federación clubs and any stubs that fill the rest; round 32: that season's Supercopa four |
 | DFB-Pokal | Round 1: both Bundesligas beside the 28 stubs |
 | Coppa Italia | Preliminary: the four lowest Serie B clubs beside the four Serie C stubs; round 1: the other twelve Serie A and sixteen Serie B clubs; round 16: the eight highest-placed Serie A clubs |
 | Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |

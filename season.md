@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — fifteen leagues across six nations (272 European clubs and their squads, plus the Brazilian and Argentine pairs), their fifteen cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
+| Shipped game | `data/pl_seed.sqlite` — nineteen leagues across seven nations (402 European league clubs and their squads, plus the Brazilian and Argentine pairs), their fifteen cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -44,7 +44,7 @@ and the ledger, and keep their own round and tie state
 |------|-----------|
 | Shared clock | One `current_date` for the whole save; Continue settles every active league's fixtures due on it |
 | Own calendar | Each competition keeps its own matchdays, dates and gameweek number from its own `league_rules` row |
-| Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands. The Italian pair plays 38 matchdays over 20 clubs: Serie A ships 4 / 1 / 1 with three direct relegation places, Serie B ships no European bands, three direct drops and a 16th–17th play-out. The Spanish pair plays 38 and 42 matchdays over 20 and 22 clubs: La Liga ships 4 / 1 / 1 and three direct drops, La Liga 2 ships no European bands, two automatic promotions, a four-club bracket and four direct drops |
+| Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands. The Italian pair plays 38 matchdays over 20 clubs: Serie A ships 4 / 1 / 1 with three direct relegation places, Serie B ships no European bands, three direct drops and a 16th–17th play-out. The Spanish pair plays 38 and 42 matchdays over 20 and 22 clubs: La Liga ships 4 / 1 / 1 and three direct drops, La Liga 2 ships no European bands, two automatic promotions, a four-club bracket and four direct drops. The Spanish pyramid adds Primera Federación (2×20, 38 matchdays) and Segunda Federación (5×18, 34 matchdays): no European bands, group-first standings, a cross-group promotion ladder and the RFEF floor |
 | Own table and ledger | Standings, results, scorers and player lines are read per competition; nothing sums across leagues |
 | Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
 | No silent default | A form with every nation off dims `CREATE SEASON` and says `Pick at least one nation to include.`; no save is created with a league the player did not choose |
@@ -264,8 +264,8 @@ figures; there is no separate home or away points total.
 
 The seed ships four countries as **chains**: England from the Premier League
 down to the National League, the German pair, the Italian pair
-([DR-20261128-18](dr-20261128-18)) and the Spanish pair
-([DR-20261128-33](dr-20261128-33)).
+([DR-20261128-18](dr-20261128-18)) and the Spanish pyramid through Segunda
+Federación ([DR-20261128-33](dr-20261128-33), [DR-20261206-03](dr-20261206-03)).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -275,7 +275,7 @@ next to another.
 | England | Premier League (20) · Championship · League One · League Two · National League (24 each) |
 | Germany | Bundesliga · 2. Bundesliga (18 each) |
 | Italy | Serie A · Serie B (20 each) |
-| Spain | La Liga · La Liga 2 (20 · 22) |
+| Spain | La Liga · La Liga 2 (20 · 22) · Primera Federación (2×20) · Segunda Federación (5×18) |
 | Netherlands | Eredivisie (18) · Eerste Divisie (20) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
@@ -317,11 +317,22 @@ time, no penalties. The pair, its bands and its whole end of season are
 | Competition | Automatic up | Play-offs | Automatic down |
 |-------------|-------------:|-----------|----------------|
 | La Liga | — | — | 18–20 → La Liga 2 |
-| La Liga 2 | 1–2 | 3–6 (own four-team bracket, one place) | 19–22: `RELEGATED` only |
+| La Liga 2 | 1–2 | 3–6 (own four-team bracket, one place) | 19–22 → Primera Federación |
+| Primera Federación | each group's champion (2) | 2nd–5th of each group (8 clubs, two places) | bottom five of each group → Segunda Federación |
+| Segunda Federación | each group's champion (5) | 2nd–5th of each group (20 clubs, five places) | bottom five of each group, plus the permanence play-out → floor |
 
 La Liga keeps the 4 / 1 / 1 cut and the three direct drops its row already
-carried; La Liga 2 has no European places and its own bracket. The pair, its
-bracket and its floor are [DR-20261128-33](dr-20261128-33).
+carried; La Liga 2 has no European places and its own bracket. Primera and
+Segunda Federación ship no European places and read as **groups**, so their
+"automatic up" and "automatic down" are per group and the play-off field is the
+union of every group's 2nd–5th. The four tiers, their ladders and their floor are
+[DR-20261206-03](dr-20261206-03), extending [DR-20261128-33](dr-20261128-33).
+
+**Group tables.** Primera and Segunda Federación are group-first: each group is a
+league of its own for the standings, the table bands and the group table, and
+the tier's promotion picture reads across the groups. A group table paints the
+same promotion, play-off and relegation bands a single-table league does, over
+that group's own places.
 
 **The Segunda bracket.** `segunda_four_two_leg` plays two-leg semi-finals (3rd v
 6th and 4th v 5th of the eligible order, first leg at the lower place) and a
@@ -331,13 +342,32 @@ aggregate level after 90 minutes of the return goes to extra time; still level,
 **the higher regular-season place goes up** — Spain takes no penalties in this
 bracket.
 
-**The filial block.** A reserve side cannot go up. The two automatic places and
-the four bracket places are filled with the highest-placed **eligible** clubs in
-table order, so a filial's place passes to the club below it and the bracket
-always holds four eligible clubs, seeded in that same eligible order. A club is
-eligible unless its seed row carries `club.reserve_of`, the senior club's id. A
-filial keeps its table place and its standings row, and it relegates like any
-other club.
+**The Primera and Segunda Federación play-offs.** Each tier runs its own
+cross-group ladder. `primera_fed_eight` seeds the 2nd–5th of each Primera
+Federación group (8 clubs) for two places; `segunda_fed_twenty` seeds the
+2nd–5th of each Segunda Federación group (20 clubs) for five places. Both fill
+their seeds from the **eligible** order — a filial is skipped and the next
+eligible club takes the slot — and settle every tie on two legs, extra time,
+then the better regular-season place, with no penalties.
+
+**The Segunda Federación permanence play-out.** `segunda_fed_permanence` takes
+the four **worst** 13th-placed clubs across Segunda Federación's five groups
+(the best 13th is safe) and plays them for two more relegations. It is not a
+promotion bracket and awards no place; it settles on two legs, extra time, then
+the better regular-season place, with no penalties.
+
+**The filial block.** A reserve side cannot go up. The automatic places and the
+play-off places of every Spanish tier are filled with the highest-placed
+**eligible** clubs in table order, so a filial's place passes to the club below
+it and the play-off always holds its full field of eligible clubs, seeded in
+that same eligible order. A club is eligible unless its seed row carries
+`club.reserve_of`, the senior club's id.
+
+**Filial cohabitation and auto-drop.** A filial can never share its senior's
+tier and can never enter La Liga. If a filial's senior is relocated into the
+filial's tier by a swap or a rollover, the filial is automatically dropped one
+tier rather than the two sharing a division. A filial keeps its table place and
+its standings row, and it relegates like any other club.
 
 ### Dutch place bands (2026/27)
 
@@ -457,6 +487,9 @@ automatic promotion places:
 | `six_one_leg` (National League) | one-leg eliminators 5v6 and 4v7, one-leg semi-finals, one-off final |
 | `serie_b_six` (Serie B) | one-leg preliminaries 5v8 and 6v7 at the higher place, two-leg semi-finals for 3rd and 4th, two-leg final |
 | `segunda_four_two_leg` (La Liga 2) | two-leg semi-finals 3v6 and 4v5, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
+| `primera_fed_eight` (Primera Federación) | cross-group: the 2nd–5th of each group (8 clubs) into two-leg ties, one from each half of the eligible order, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
+| `segunda_fed_twenty` (Segunda Federación) | cross-group: the 2nd–5th of each group (20 clubs) into two-leg ties, one from each half of the eligible order, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
+| `segunda_fed_permanence` (Segunda Federación) | the four worst 13th-placed clubs into two-leg ties, two-leg final, no penalties: a level tie after extra time goes to the higher regular-season place; two more relegations |
 
 - The better-placed club hosts a one-leg match and the second leg of a tie.
 - A level tie goes to extra time (half an hour at a third of the fixture's own
@@ -487,9 +520,9 @@ The five membership and access facts are named and proved in
 [Season geometry constraints](season-geometry-constraints).
 
 The deepest active tier keeps its drop: with no tier below it there is nowhere
-to go, so the National League's bottom four, and La Liga 2's bottom four when
-Spain runs both tiers, simply read `RELEGATED`. That kept membership is
-`C-GEOM-03`, and the equal-size swap is `C-GEOM-04`, in
+to go, so the National League's bottom four, and Segunda Federación's bottom when
+Spain runs through the fourth tier, simply read `RELEGATED`. That kept membership
+is `C-GEOM-03`, and the equal-size swap is `C-GEOM-04`, in
 [Season geometry constraints](season-geometry-constraints).
 
 The outcome is stamped in the save (`linked_end`), so a reopened season reads the
@@ -757,10 +790,11 @@ fixture ([Multi-season](multi-season)).
 
 Club-manager career, training, live data, mid-season seed refreshes of an
 existing save, and any domestic competition beyond the shipped chains. Serie C
-below Italy's pair, the Primera Federación below Spain's pair, and a German-style
-cross-tier Relegation for Italy stay out of scope: Italy's end of season is the
-bracket, the 14-point skip and the 16th–17th play-out, and Spain's is the
-bracket and the floor. Below Brazil and Argentina, Brazil's state championships,
+below Italy's pair, the Tercera Federación below Spain's Segunda Federación, and
+a German-style cross-tier Relegation for Italy stay out of scope: Italy's end of
+season is the bracket, the 14-point skip and the 16th–17th play-out, and Spain's
+is the four tiers, their ladders, the permanence play-out and the floor. Below
+Brazil and Argentina, Brazil's state championships,
 the Copa do Nordeste and Copa Verde, Série C and D, and Argentina's provincial
 cups, Primera B and Federal A stay out of scope
 ([DR-20261204-01](dr-20261204-01)).

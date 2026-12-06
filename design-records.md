@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261206-03](dr-20261206-03) | Spain is a four-tier pyramid through Segunda Federación, under full filial law | accepted | god-mode-season |
 | [DR-20261206-02](dr-20261206-02) | A dead ball names its taker, holds a 9.15 m ring, and waits once per kind | accepted | rules-fidelity |
 | [DR-20261206-01](dr-20261206-01) | Advance to date counts down and stops on a clean day | accepted | presentation |
 | [DR-20261205-05](dr-20261205-05) | The press spends a budget by style, hands off on a pass, and cuts the outlet | accepted | rules-fidelity |

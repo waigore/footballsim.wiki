@@ -370,6 +370,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #498 Sim: Spain LL2 tiers, Spanish bracket, pyramid swaps, B-team gate | resolved (merged #507) | [evidence/issue-498](issue-498) |
 | #499 UX: Spanish La Liga 2 in New League, table, podium, encyclopedia | resolved (merged #507) | [evidence/issue-499](issue-499) |
 | #500 Data: ESPN seed for La Liga 2 | resolved (merged #507) | [evidence/issue-500](issue-500) |
+| #1227 Spanish pyramid through Segunda Federación (container) | ready for review (sub-issues #1228–#1231) | [evidence/issue-1227](issue-1227) |
 | #590 Market constraints L2: Tier A runtime oracle | resolved (merged #641, #644) | [evidence/issue-590](issue-590) |
 | #718 One league round has one name on the hub, briefing and HUD | ready for review (merged #734) | [evidence/issue-718](evidence/issue-718) |
 | #717 Fixture picker: a Shift+digit key for every league chip | ready for review (merged #741) | [evidence/issue-717](evidence/issue-717) |
