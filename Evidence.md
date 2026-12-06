@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1217 Advance to date shows live progress and can be stopped | in progress (PR #1237) | [evidence/issue-1217](issue-1217) |
 | #1216 The search hint names the key the host can press | ready for review (merged #1224) | [evidence/issue-1216](issue-1216) |
 | #1190 Live Match Sub-Stats (container) | resolved; verified on main (merged #1200, #1201, #1202) | [evidence/issue-1190](issue-1190) |
 | #1191 Wiki: live match reads sub-stats; Poisson keeps faces | ready for review (merged #1202) | [evidence/issue-1191](issue-1191) |

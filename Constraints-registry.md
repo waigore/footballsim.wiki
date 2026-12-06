@@ -50,6 +50,7 @@ Domains: [Availability constraints](availability-constraints),
 [Knockout constraints](knockout-constraints),
 [Stamina constraints](stamina-constraints),
 [League setup constraints](league-setup-constraints),
+[Season advance constraints](season-advance-constraints),
 [UEFA access constraints](uefa-access-constraints), and
 [CONMEBOL access constraints](conmebol-access-constraints).
 

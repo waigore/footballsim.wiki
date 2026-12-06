@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261206-01](dr-20261206-01) | Advance to date counts down and stops on a clean day | accepted | presentation |
 | [DR-20261205-05](dr-20261205-05) | The press spends a budget by style, hands off on a pass, and cuts the outlet | accepted | rules-fidelity |
 | [DR-20261205-04](dr-20261205-04) | The watched match reads the sub-stat sheet; Poisson keeps the faces | accepted | rules-fidelity |
 | [DR-20261205-03](dr-20261205-03) | Today's Fixtures filters in place by competition and FOLLOWED | accepted | presentation |

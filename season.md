@@ -81,11 +81,27 @@ the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
   current one shows `ADVANCE TO DATE` in the header. It settles and ticks every
   day before that date, lands the clock on it and leaves that day's fixtures
   unplayed — the target is exclusive. Watched and followed-club games on the way
-  are force-Auto, the run raises no roundup and cannot be cancelled. Its busy
-  door reads `◌ ADVANCING` with a day count and the calendar line names the
-  target (`ADVANCING TO 12/MAR/2027`). It stops on the target, or when the
-  season drains, which opens the podium. The Watch promises below are excepted
-  for this run only.
+  are force-Auto and the run raises no roundup. The Watch promises below are
+  excepted for this run only.
+- **Live progress.** While the run works the header primary reads `STOP · <N>`,
+  where `<N>` is the days still to the target, and the calendar line reads
+  `<CURRENT_DATE> · <N> LEFT` (for example `12/MAY/2026 · 95 LEFT`). Both count
+  down as the clock moves, refreshing at most every 250 ms. The top-left `BACK`
+  door stays dimmed and locked ([DR-20261206-01](dr-20261206-01)).
+- **Stopping.** Desktop clicks `STOP · <N>` or presses `Esc` (`Backspace` does
+  not stop); touch taps the door, and the phone's Back key/swipe stays quiet, so
+  an accidental swipe cannot abort a long jump. On press the door flips to
+  dimmed `… STOPPING` and the line reads `STOPPING AFTER <CURRENT_DATE>`. Every
+  other door, key and scroll stays locked.
+- **Clean day boundaries.** A stop before a day begins lands on the current clock
+  date with no extra fixture played; a stop while a day's fixtures are settling
+  finishes that day (its fixtures, deferred clashes and clock move) and lands on
+  the next date, leaving that day's fixtures untouched — no day is ever half
+  played. Stopping lands on the Calendar at the settled date with rebuilt grid
+  counts, that day selected and unplayed, and the line `STOPPED AT <date>`. An
+  uncancelled run keeps `ADVANCED TO <target>`, and a day that drains the season
+  still opens the podium. `CREATE SEASON`, `CONTINUE` and `BACK` stay
+  non-cancellable.
 - A fixture marked **Watch** holds the clock on its date until the match engine
   returns a result; it cannot be skipped or double-counted.
 - That result lands with the clock still on its own date: the broadcast keeps its

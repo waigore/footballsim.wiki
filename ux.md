@@ -203,6 +203,10 @@ not ask to leave ([DR-20261128-01](dr-20261128-01)).
   raises; cancelling leaves the menu where it was.
 - **In a goal clip** it skips the clip, exactly as `S` does, and lands back on the
   report or the broadcast the clip started from.
+- **During an Advance to date** it stays quiet: the run is stopped only from the
+  Calendar's own `STOP · <N>` door, so an accidental back swipe cannot abort a long
+  jump ([DR-20261206-01](dr-20261206-01)). On desktop the same advance stops from
+  the door or `Esc`.
 - **One press is one step.** A second delivery inside 300 ms is swallowed, so the
   platform's press-then-swipe can never close a sheet and then quit.
 - The engine's `Quit On Go Back` is off (`application/config/quit_on_go_back`), so
