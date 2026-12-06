@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1232 France: Ligue 1/2, the Coupe de France, the Trophée des Champions and the treaty/permit set | ready for review (merged #1242, #1258, #1261) | [evidence/issue-1232](evidence/issue-1232) |
 | #908 Keeper hands only when the law allows | ready for review (merged #1260) | [evidence/issue-908](evidence/issue-908) |
 | #1252 Live-sim manager card truncates substitution and tactics text | ready for review (merged #1254) | [evidence/issue-1252](issue-1252) |
 | #904 Dead-ball restarts: taker, kick, 9.15 m ring, and waits | ready for review (merged #1245, #1251) | [evidence/issue-904](issue-904) |
