@@ -39,6 +39,11 @@ cites them.
 | C-PHASE-20 | A goal-line exit is a corner exactly when the last touch is the side defending that goal, and a goal kick otherwise (including no touch); a touchline exit is a throw-in to the side that did not touch it last, else to the side without the ball, else the away side; never both and never a home default. | A, B, C |
 | C-PHASE-21 | The restart is put down on the line the ball crossed: a corner on that goal line at the flag on the half of the width the ball left, a goal kick 5.5 m in from that goal line at mid-width, and a throw-in on that touchline at the crossing length kept between 0.5 m and 104.5 m. | A, B, C |
 
+| C-PHASE-22 | A throw-in, corner or free kick is taken by the nearest on-pitch outfield teammate to the spot, the lower shirt number breaking a tie, and never the keeper; a goal kick is taken by the keeper and a penalty by the best outfield penalty taker. | A, B, C |
+| C-PHASE-23 | After a corner or free kick is awarded, and on every restart tick until the kick, every opponent stands at least 9.15 m from the spot; the only nearer place is the free-kick goal line between the posts, and an opponent already outside the ring is never pulled in. | A, B, C |
+| C-PHASE-24 | An indirect free kick is never a shot by the taker, a near-post corner is aimed toward the flag it was taken from, a far-post corner toward the other flag, and a penalty is taken from the mark. | A, B, C |
+| C-PHASE-25 | Each restart kind has one base wait - kick-off 1.6 s, throw-in 1.5 s, goal kick 2.4 s, corner 3.2 s, free kick 2.8 s, penalty 3.6 s - and no caller or cause shortens it. | A, B, C |
+| C-PHASE-26 | A restart hold is scaled by kind (throw-in 0.35, goal kick 0.7, corner 1.2, free kick 1.0) and, from the 70th minute, a lead lengthens it with time-wasting (1.6 + 0.9 x) while a deficit halves it (0.5); kick-off and penalty never hold, and no hold passes 4.5 s or the time left in the period. | A, B |
 Tiers name the proof that owns the predicate:
 
 | Tier | Proof | Runs |
@@ -70,6 +75,25 @@ helper's team and time.
 helper. A penalty a keeper holds and carries over his own line is an own goal
 with no penalty mark, and any helper is a different player on the scoring side
 inside the sixteen-second window ([DR-20261203-13](https://github.com/waigore/footballsim/wiki/dr-20261203-13)).
+
+## The dead-ball restart
+
+`C-PHASE-22` to `C-PHASE-26` cover what the viewer watches at a dead ball. A
+goal kick goes to the keeper and a penalty to the best outfield taker; a
+throw-in, corner or free kick goes to the nearest on-pitch outfielder, the lower
+shirt number breaking a tie and the keeper never taking it. A corner or free
+kick holds every opponent at least 9.15 m from the spot on every restart tick,
+walking one who steps inside back out and clamping a target that aims inside,
+while never pulling an opponent in — the free kick alone allows a defender on
+his own goal line between the posts when the walk-out would take him past it.
+An indirect free kick is never shot by the taker, and a near-post corner aims at
+the flag it was taken from. Each kind keeps one base wait that no caller
+shortens. The hold scales by kind and, from the 70th minute, by the score margin
+and the side's time-wasting, never past 4.5 s or the period. The oracle checks
+the taker, ring and hold at the award and on each restart tick and the kick at
+the strike; the fuzz drives corrupt taker, ring, kick, wait and hold facts; the
+model proves the taker, ring, kick and wait over every restart, with a token for
+the lead / deficit hold.
 
 ## The ball out of play
 

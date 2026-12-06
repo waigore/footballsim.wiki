@@ -14,11 +14,11 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Possession | `tempo` | 0–1 | ball circulation speed (pass pace) |
 | Possession | `directness` | 0–1 | forward-pass bias vs retention |
 | Possession | `crossing` | 0–1 | cross preference and cross accuracy |
-| Game management | `time_wasting` | 0–1 | how long a leading side holds dead balls |
+| Game management | `time_wasting` | 0–1 | how long a leading side holds dead balls from the 70th minute |
 | Roles | `roles` | role → `defend` / `support` / `attack` | push offset for that role |
 | Opposition | `opposition.press` | `standard` / `high` / `trigger` | adds 4 m to the press travel on `high` |
 | Opposition | `opposition.marking` | `zonal` / `man` | man-marking radius (30 m vs 26 m) |
-| Set pieces | `set_pieces.corner` | `near_post` / `far_post` / `short` | corner aim, or a short restart |
+| Set pieces | `set_pieces.corner` | `near_post` / `far_post` / `short` | corner aim toward the flag taken from, or a short restart |
 | Set pieces | `set_pieces.free_kick` | `direct` / `worked` | shoot vs work the free kick |
 
 `marking` is the defending side's own instruction: it sizes the radius that

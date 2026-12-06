@@ -202,7 +202,7 @@ The old baked `style` block is the **kickoff default**; the live board is the so
 | `aggression` | How hard the side goes into a challenge (wins and fouls) |
 | `roles` | Role duty push (attack higher, defend deeper) |
 | `marking` | Man-marking radius (zonal 26m / man 30m), read off the defending side ([DR-20261127-01](dr-20261127-01)) |
-| `time_wasting` | How long a leading side holds dead balls |
+| `time_wasting` | How long a leading side holds dead balls: from the 70th minute a lead multiplies the hold by `1.6 + 0.9 × time_wasting`, a deficit halves it |
 
 The keeper's `KICKING` rating is not a team lever — it is the man's own boot,
 read into the goal kick and the punt from his hands ([Open play](open-play)):

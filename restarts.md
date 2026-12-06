@@ -7,10 +7,10 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 | Kind | Base delay | Stoppage event? | Notes |
 |------|------------|-----------------|-------|
 | Kick-off | 1.6s | no | No shape wait; short pass forward; opponents outside centre circle |
-| Throw-in | 1.5s | no (routine) | Nearest eligible taker; opponents held 2m |
+| Throw-in | 1.5s | no (routine) | Nearest outfield taker; opponents held 2 m every tick |
 | Goal kick | 2.4s | no | GK takes; short if style possession > 0.58 else long |
-| Corner | 3.2s | no (routine) | Lofted cross; opponents held 9.15m |
-| Free kick | 2.8s (foul path may use 2.6) | no (routine; a booked foul credits) | Shoot / cross / short; wall distance |
+| Corner | 3.2s | no (routine) | Routine cross to the near or far post of the flag taken from; opponents held 9.15 m every tick |
+| Free kick | 2.8s | no (routine; a booked foul credits) | Shoot / cross / short; opponents held 9.15 m every tick, goal-line exception |
 | Penalty | 3.6s | no | Best SHO/OVR outfield taker; no shape wait; always taken from the penalty mark |
 
 Every penalty — a foul or a handball in the box — is placed on the penalty mark
@@ -39,16 +39,51 @@ on the touchline it crossed. The match clock runs through the coast and the
 restart preparation; routine outs do not credit the added-time board
 ([Added time](added-time)).
 
+**Taker.** A goal kick is taken by the keeper in the keeper slot. A penalty is
+taken by the outfield player with the highest `SHO × 1.4 + OVR` — the same score
+the shootout's first taker uses (`MatchEngine.penalty_taker_score`). The tactics
+board does not choose a penalty taker; the unused penalty routine key is retired.
+
+A throw-in, a corner and a free kick are taken by the nearest outfield teammate
+to the spot who is still on the pitch. The keeper does not take these. Two
+players the same distance away are split by the lower shirt number. The taker is
+chosen when the restart is given, and the same rule picks again if he has left
+before the kick. The commentary names him.
+
+**The 9.15 m ring.** On a corner or a free kick, until the ball is kicked again,
+every opponent stands at least 9.15 m from the spot — the keeper included. The
+award walks anyone closer straight back to 9.55 m. The restart tick then holds
+the ring: an opponent who would step inside is walked out again, and a target
+that aims inside the ring is clamped to it. An opponent already outside is never
+pulled in, and nobody is pulled in to form a wall. If walking a free-kick
+defender out would put him past his own goal line, he stands on that goal line
+between the posts instead — the only place closer than 9.15 m that is allowed
+(Law 13). Corners have no such exception (Law 17).
+
 **Throw-in stand-off.** An opponent is never allowed inside 2 m of the throw-in
 spot: the award pushes anyone inside out to 2.35 m and the restart tick holds the
 ring, so pressing shape cannot drag a defender onto the taker. Opponents already
 outside the ring are never pulled in. Proved by `C-PHASE-16` in
 [Match phase constraints](match-phase-constraints).
 
-**Taker.** The outfield player with the highest `SHO × 1.4 + OVR` — the same
-score the shootout's first taker uses (`MatchEngine.penalty_taker_score`). The
-tactics board does not choose a penalty taker; the unused penalty routine key is
-retired.
+**The corner.** The side's set-piece routine decides the kick.
+
+- **Short:** a ground pass to the nearest teammate about 6 m infield of the
+  flag. If nobody is there, the far-post cross is played instead.
+- **Near post:** a lofted cross to the post nearer that flag, aimed 5.5 m from
+  the centre of the goal toward the flag with up to 1.5 m of scatter, on the
+  six-yard line.
+- **Far post:** the same cross toward the other flag. Far post is the default.
+
+**The free kick.** An indirect free kick (an offside, or a penalty the taker has
+played twice) is never a shot by the taker: he crosses or plays it short. Any
+other free kick uses the side's routine, and no manager counts as direct. Within
+27 m of goal, with the taker's view of the goal above 0.16, a direct routine
+shoots 45 times in 100 and a worked routine 15 in 100. Otherwise, within 45 m and
+more than 12 m off the centre of the width, it is a lofted cross to a spot 8 m in
+front of goal. Otherwise it is a short pass to the best open teammate within
+34 m, or the taker keeps the ball.\
+The goal kick stays short or long on the possession rule already written.
 
 ## A penalty at the end of a period
 
@@ -84,7 +119,9 @@ After the base delay, the taker may **hold** in 0.3s steps until his side looks 
 
 - **Picture:** among outfield teammates within 42m of the restart, share whose error to target ≤ 8.5m and speed ≤ 3 m/s.
 - **Ready needed:** `0.45 + read*0.35` where `read` mixes PAS/OVR and home factor.
-- **Patience:** up to **4.5s** extra, scaled by restart kind, late-game score margin, and clock remaining. Kick-off and penalty **never** wait.
+- **One wait per kind:** the wait is the kind's own and nothing else shortens it — kick-off 1.6 s, throw-in 1.5 s, goal kick 2.4 s, corner 3.2 s, free kick 2.8 s, penalty 3.6 s. A foul and an offside free kick both wait 2.8 s.
+- **Hold:** after the wait the taker may still hold, up to 4.5 s, in the same 0.3 s steps. Kick-off and penalty never hold. A throw-in keeps 0.35 of that extra hold, a goal kick 0.7, a corner 1.2 and a free kick the full hold. From the 70th minute a leading side multiplies the hold by `1.6 + 0.9 × time-wasting` (none stays 1.6, full time-wasting reaches 2.5), a side behind multiplies by 0.5, and a level score changes nothing. No hold runs past the time left in the period.
 - If the picture stops improving for ≥1.2s, the taker proceeds early.
 
-Proven by `tests/test_restart_judgement.gd`.
+Proven by `tests/test_match_laws.gd` and by `C-PHASE-22`–`C-PHASE-26` in
+[Match phase constraints](match-phase-constraints).

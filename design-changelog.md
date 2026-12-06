@@ -1,3 +1,8 @@
+## DR-20261206-02 — A dead ball names its taker, holds a 9.15 m ring, and waits once per kind
+- **Change:** A throw-in, corner and free kick go to the nearest on-pitch outfielder (lower shirt number breaking a tie, never the keeper), corners and free kicks hold every opponent at least 9.15 m from the spot on every restart tick (free kicks allow the goal line between the posts), an indirect free kick is never shot by the taker, each kind keeps one base wait that no caller shortens, and the late-game hold scales with the lead, a deficit and time-wasting.
+- **Impact:** Wiki: Restarts, Live tactics, Match AI, Match phase constraints; code: `match_engine_restarts.gd`, `match_restarts.gd`, `match_restart_checks.gd`, `match_phase_constraints.gd`, the match-phase registry/plants/model, and the match law suites; issue #904.
+- **Record:** [DR-20261206-02](dr-20261206-02)
+
 ## DR-20261206-01 — Advance to date counts down and stops on a clean day
 - **Change:** Advance to date now shows live `STOP · <N>` and `<CURRENT_DATE> · <N> LEFT` progress and can be stopped from the door (or `Esc` on desktop) at the next clean day boundary, landing `STOPPED AT <date>` with no half-played day; the phone's Back key stays quiet.
 - **Impact:** Wiki: Season, UX — League season, UX, Season advance constraints, Constraints registry, Design Records, Design Changelog; code: the advance job stop flag, `LeagueSeasonAdvance`, `LeagueBusy`, `LeagueScreenInput`, `LeagueCalendarView`, `LeagueSeasonDoors`, `BackPress`, the `season-advance` registry/oracle/model/plants, `tests/test_league_advance_date.gd`; issue #1217.
