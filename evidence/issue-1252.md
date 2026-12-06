@@ -1,7 +1,7 @@
 # Evidence — issue #1252
 
 - Issue: https://github.com/waigore/footballsim/issues/1252
-- PRs: https://github.com/waigore/footballsim/pull/1254
+- PRs: https://github.com/waigore/footballsim/pull/1254 (merged)
 - Platform(s) exercised: macOS desktop at 1600×900 and the compact (phone) HUD
   pose at `ui_scale` 2.2; the ux-vlm frame is the CI live capture of the same
   commit.
