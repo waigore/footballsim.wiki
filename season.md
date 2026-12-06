@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — nineteen leagues across seven nations (402 European league clubs and their squads, plus the Brazilian and Argentine pairs), their fifteen cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
+| Shipped game | `data/pl_seed.sqlite` — nineteen leagues across eight nations (the English, Spanish, German, Italian, Dutch and French pyramids, plus the Brazilian and Argentine pairs), their seventeen cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -262,10 +262,11 @@ figures; there is no separate home or away points total.
 
 ## Linked tiers
 
-The seed ships four countries as **chains**: England from the Premier League
+The seed ships six countries as **chains**: England from the Premier League
 down to the National League, the German pair, the Italian pair
-([DR-20261128-18](dr-20261128-18)) and the Spanish pyramid through Segunda
-Federación ([DR-20261128-33](dr-20261128-33), [DR-20261206-03](dr-20261206-03)).
+([DR-20261128-18](dr-20261128-18)), the Spanish pyramid through Segunda
+Federación ([DR-20261128-33](dr-20261128-33), [DR-20261206-03](dr-20261206-03)),
+the Dutch pair and the French pair (Ligue 1 over Ligue 2).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -277,6 +278,7 @@ next to another.
 | Italy | Serie A · Serie B (20 each) |
 | Spain | La Liga · La Liga 2 (20 · 22) · Primera Federación (2×20) · Segunda Federación (5×18) |
 | Netherlands | Eredivisie (18) · Eerste Divisie (20) |
+| France | Ligue 1 · Ligue 2 (18 each; AS Monaco counts as French) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 
@@ -420,6 +422,40 @@ field reads the cup, because the winner enters UECL Q2:
 With `uefa` off there is no place, so the ties are **not played** and the band
 still paints, with a named reason (the Serie B `_skipped` pattern). No silent
 outcome. The playoff is drawn at settle, after the KNVB final.
+
+### French place bands (2026/27)
+
+| Competition | Automatic up | Play-offs | Automatic down |
+|-------------|-------------:|-----------|----------------|
+| Ligue 1 | — | — | 17–18 → Ligue 2, and 16th into the barrage |
+| Ligue 2 | 1–2 | 3rd–5th (single-leg stepladder, one place) | none: the bottom reads `RELEGATED` only |
+
+Ligue 1 ships 4 / 1 / 1 Europe (1st–3rd to the Champions League league phase,
+4th to its third qualifying round, the cup and 5th to the Europa League league
+phase, 6th to the Conference League) and its 16th plays a two-leg **barrage**
+against the Ligue 2 play-off winner. Ligue 2 promotes two automatically and runs
+a 3rd–5th stepladder for the third place. Its floor reads `RELEGATED` with
+nowhere to go: Ligue 3 (National) is out of scope, so `relegation_places` is 0.
+
+**The Ligue 2 stepladder.** Play-off 1: the 4th **hosts** the 5th, a single leg,
+and a level 90 minutes goes **straight to penalties** (no extra time). Play-off
+2: the 3rd hosts the Play-off 1 winner, a single leg, straight to penalties. The
+winner carries the barrage place.
+
+**The barrage (two legs).** The Ligue 2 play-off winner hosts **leg one** and the
+Ligue 1 16th hosts **leg two** (the opposite of the German Relegation, whose top
+flight hosts the second leg). **No away goals**; a level aggregate after leg two
+goes to 30 minutes of extra time, then penalties. The swap is conditional — two
+up and two down when the Ligue 1 16th survives, three up and three down when the
+Ligue 2 club wins — so both leagues stay at eighteen. Both ties are settle-time
+synthetic ties from the season seed.
+
+**A known simplification.** The game keeps its house European tiebreaker (points,
+then goal difference, then goals for, then name) and per-competition yellow-card
+table (5 / 10 / 15). The real LFP (from 2025/26) uses an 8-step tiebreaker (goal
+difference, head-to-head points, head-to-head goal difference, goals for, wins,
+away wins, discipline, lots) and a pooled five-yellow suspension across Ligue 1,
+Ligue 2, the Coupe de France and the Trophée des Champions.
 
 ### Brazilian place bands (2026)
 

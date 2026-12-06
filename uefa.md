@@ -74,17 +74,17 @@ allocation.
 
 ## Entrants
 
-Only the five shipped associations enter real clubs: England, Spain, Germany,
-Italy and the Netherlands. Every other association that appears in the 2026/27
+Only the six shipped associations enter real clubs: England, Spain, Germany,
+Italy, the Netherlands and France. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
 competition. It is not licensed data, and no page claims otherwise.
 
 The seed fills **237 places**: 81 in the Champions League, 45 in the Europa League
-and 111 in the Conference League. Thirty-seven are real clubs — nine English,
-eight Spanish, seven German, seven Italian and six Dutch — and the other 200 are
-stubs drawn from 50 associations. Every entrant is a club the encyclopedia can
+and 111 in the Conference League. Forty-four are real clubs — nine English,
+eight Spanish, seven German, seven Italian, six Dutch and seven French — and the
+other 193 are stubs from the other associations. Every entrant is a club the encyclopedia can
 open: a foreign club the shipped countries never play still has a name, a country
 and eleven starters.
 
@@ -96,8 +96,21 @@ winner** into the Conference League second qualifying round. No league place
 fills that last slot, so the access row names a `playoff` entry. Its cup fallback
 is also Dutch, not the generic cursor: a KNVB winner already in the UCL places
 hands the UEL place to the **5th**, who leaves the play-off, so the field reads
-6–9. The `playoff` slot and that fallback are `C-GEOM-08` in
+6–9. The `playoff` slot is **scoped to the Netherlands**: if another association
+drops to rank 6 under the live coefficients it fills its Conference League slot
+from its own league table (5th), never from a Dutch play-off winner. The
+`playoff` slot, that fallback and the per-association cup are `C-GEOM-08` in
 [Season geometry constraints](season-geometry-constraints).
+
+**France (frozen rank 5)** fills its own seven places from Ligue 1 and the Coupe
+de France: 1st–3rd into the Champions League league phase, 4th into UCL third
+qualifying round, the Coupe de France winner and 5th into the Europa League
+league phase, and 6th into the Conference League play-off round. Its cup slot is
+resolved per association — `cup_of(iso, competition)` reads the Coupe de France,
+never the FA Cup. Season one replaces the seven historical French UEFA stubs
+(Paris Saint-Germain, Lens, Lille, Lyon, Marseille, Rennes, Monaco) with the real
+Ligue 1 clubs in those same slots; AS Monaco stays French.
+
 
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the

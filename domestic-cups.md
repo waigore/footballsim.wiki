@@ -3,8 +3,9 @@
 The domestic cups run **beside the leagues on the same season clock**: England's
 FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
 Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
-Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; Brazil's Copa do
-Brasil and Supercopa Rei; and Argentina's Copa Argentina and Supercopa Argentina.
+Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; France's Coupe de
+France and Trophée des Champions; Brazil's Copa do Brasil and Supercopa Rei; and
+Argentina's Copa Argentina and Supercopa Argentina.
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
 [DR-20261128-17](dr-20261128-17); the South American pair add
@@ -29,6 +30,8 @@ league play-offs already use — extra time and penalties, no away goals.
 | Italy | Supercoppa Italiana (`SCI`) | 2 | one match | no place |
 | Netherlands | KNVB Beker (`KNVB`) | 64 | 6 single-leg rounds | UEL league phase |
 | Netherlands | Johan Cruijff Schaal (`JCS`) | 2 | one match | no place |
+| France | Coupe de France (`CDF`) | 110 | Round 8 (46 ties) then Round of 64 → final, single-leg | UEL league phase |
+| France | Trophée des Champions (`TDC`) | 2 | one match, neutral venue | no place |
 | Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
@@ -63,6 +66,7 @@ them (§Season two and later).
 | DFB-Pokal | Round 1: 18 Bundesliga + 18 2. Bundesliga + 4 3. Liga stubs + 24 regional stubs |
 | Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs |
 | KNVB Beker | Round 1: 18 Eredivisie + 20 Eerste Divisie + 26 amateur stubs (the real 64-club field, cut to the seed) |
+| Coupe de France | Round 8: 18 Ligue 2 + 74 lower-tier `CDF-*` stubs (the real 92-club field, 46 ties); round of 64: the 18 Ligue 1 clubs join the 46 Round 8 winners |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
@@ -119,6 +123,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | KNVB Beker | Open single-leg knockout; the lower-division club hosts every round; the final is neutral |
 | Copa do Brasil | Open draw; the higher-division club hosts R1–R2 (single leg), two legs from R3; the final is neutral |
 | Copa Argentina | Six single-leg rounds, every round at a **neutral venue**; open draw |
+| Coupe de France | Open draw; the first club drawn hosts unless the second is **two divisions lower** (`lower_two`), then the lower club hosts; the final is neutral |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -132,7 +137,10 @@ A tie's host is the round's own rule, not the clubs' tiers: a round marked
 hands the tie to the lower-division club. The FA Cup runs `draw` from round 1
 to the quarter-final, so a giant-killing lower-tier side still travels to the
 higher-tier club when the ball sends it there; the Carabao, Copa, DFB-Pokal and
-Coppa rounds that are `lower` keep that law. The rule is `C-GEOM-06` in
+Coppa rounds that are `lower` keep that law. A round marked `lower_two` (the Coupe de France) keeps the first club drawn at
+home unless the second club drawn is **at least two divisions lower**, in which
+case the lower club hosts — the giant-killing rule, so a Ligue 2 or lower side
+is not dragged to a Ligue 1 ground. The rule is `C-GEOM-06` in
 [Season geometry constraints](season-geometry-constraints).
 
 A round marked `neutral` is played at a **named venue** with **no home
@@ -144,7 +152,8 @@ Iduna Park; the Coppa Italia final at the Stadio Olimpico; the Supercoppa
 Italiana at the Stadio Diego Armando Maradona; the KNVB Beker final at De Kuip;
 the Copa do Brasil final at the Maracanã; the Copa Argentina rounds at the
 matches' named neutral grounds; the Supercopa Rei at the Estádio Nacional de
-Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas.
+Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas; the Coupe de
+France final and the Trophée des Champions at the Stade de France.
 The Johan Cruijff Schaal is **not** neutral: it is played at the champion's
 ground, so the rollover writes the venue from the host club rather than freezing
 one. A neutral tie's venue is stored on
@@ -180,6 +189,9 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Supercopa Rei | penalties, no extra time | — |
 | Copa Argentina every round | penalties, no extra time | — |
 | Supercopa Argentina | penalties, no extra time | — |
+| Coupe de France R8–SF | penalties, no extra time | — |
+| Coupe de France final | extra time, then penalties | — |
+| Trophée des Champions | penalties, no extra time | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout

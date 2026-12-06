@@ -1,3 +1,8 @@
+## DR-20261206-05 — France is the eighth licensed nation, and nationality is a treaty set
+- **Change:** France ships as Ligue 1/2, the Coupe de France and the Trophée des Champions with the LFP stepladder, two-leg barrage and two-division cup hosting; the seven French UEFA stubs become real clubs at rank 5; and nationality becomes a treaty set (EU/EEA, Swiss, Common Travel Area, Samoa/ACP, EU-Association) with post-Brexit England, a Dutch 68 OVR permit floor and per-competition non-EU caps.
+- **Impact:** Wiki: Season, Domestic cups, UEFA, Registration, Season geometry constraints, Market constraints, Design Records, Design Changelog; code: the French ladder and cup pools, UEFA picks, the nationality/eligibility/permit engine and the seed; issues #1232 (#1233–#1236).
+- **Record:** [DR-20261206-05](dr-20261206-05)
+
 ## DR-20261206-04 — The keeper's hands obey Law 12, and the AI plays the legal option first
 - **Change:** A keeper may use his hands only inside his own area and never on a teammate's kick or direct throw-in, never re-handling after his own release, and not for more than eight seconds; each offence lands as the real restart (direct free kick outside, indirect inside, an eight-second corner at the nearer flag), while the keeper AI plays a back pass and a throw-in with his feet and releases at the short hold.
 - **Impact:** Wiki: Open play, Match AI, Handball, Match phase constraints, Design Records, Design Changelog; code: the match engine's keeper claim and ball interactions, the restarts and the AI keeper distribution, the `C-PHASE-27..33` registry/oracle/plants/model and `tests/test_keeper_hands.gd`; issue #908.

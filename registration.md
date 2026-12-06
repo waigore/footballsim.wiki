@@ -10,9 +10,9 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Seven associations ship with a playable league: England (FA), Spain (RFEF),
-Germany (DFB), Italy (FIGC), the Netherlands (KNVB), Brazil (CBF) and Argentina
-(AFA). An association owns its windows, its non-EU cap and its list parameters.
+Eight associations ship with a playable league: England (FA), Spain (RFEF),
+Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Brazil (CBF)
+and Argentina (AFA). An association owns its windows, its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
 counties play in the English pyramid and belong to the **English** association
 ([DR-20261204-01](dr-20261204-01)).
@@ -26,14 +26,20 @@ EU/EEA. A blank nationality is cleaned to **Stateless** at data generation, neve
 guessed at runtime. The permit and the association-trained count both read this
 one table.
 
-- **Who is non-EU.** A player is non-EU for a club when his nationality is not
-  EU/EEA and its association is not the club's. A home-nation player (England,
-  Wales, Scotland, Northern Ireland) is **never** non-EU at a club in the English
-  association and counts as association-trained there; at a club outside it he is
-  non-EU, because the United Kingdom is not in the EU. Non-EU classification is an
-  **EU-association** rule: a Brazilian or Argentine club runs no non-EU cap and no
-  labour permit, so a Brazilian at a Brazilian club is never counted against a cap
-  that does not exist there.
+- **Who is non-EU.** A player is non-EU for a club when his association is not
+  the club's and he is **not exempt under that association's treaty set**. The
+  table carries five treaty groups — `eu_eea` (the EU plus Norway, Iceland and
+  Liechtenstein), `swiss` (Switzerland), `cta` (the UK and Republic of Ireland,
+  the Common Travel Area), `samoa` (the Samoa / ACP states) and `eu_assoc` (the
+  EU-Association / Malaja states: the Maghreb, Türkiye, Ukraine and the Balkans).
+  Each association declares which groups it exempts: France exempts its own, the
+  EU/EEA, Switzerland, Samoa/ACP and the EU-Association; England is true
+  post-Brexit and exempts only its own and the Common Travel Area, so an EU/EEA
+  player now faces the 72-rating permit; Spain adds Samoa and Switzerland; the
+  Netherlands, Italy and Germany exempt the EU/EEA plus Switzerland.
+- Non-EU classification is a **European-association** rule: a Brazilian or
+  Argentine club runs no non-EU cap and no labour permit, so a Brazilian at a
+  Brazilian club is never counted against a cap that does not exist there.
 
 ## Windows
 
@@ -47,6 +53,7 @@ generated from the defaults and labelled `generated`.
 | Germany (DFB) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Italy (FIGC) | 1 July – 1 September 2026 | 2 January – 2 February 2027 |
 | Netherlands (KNVB) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
+| France (FFF) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
@@ -87,7 +94,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0, England none (a permit runs instead) |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead) |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
 - **Homegrown:** a seeded player counts as club-trained at his seed club; no
@@ -173,11 +180,17 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | List (slot) | slots, homegrown, association-trained, non-EU cap, keeper floor | the signing stands; the player is written unregistered with `list_full`, `homegrown_min` or its siblings, until a slot frees |
 
 - **The permit is the association's floor.** The permit is the association's
-  published overall-rating floor from the same table — England 72 — and an
-  association with no floor (Spain, Germany, Italy) runs no permit test. The bar
+  published overall-rating floor from the same table — England 72 and the
+  Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
+  France) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.
+- **The Dutch floor is a simplification.** The game enforces a **68 overall
+  rating** floor for non-exempt players. The real KNVB uses a **minimum salary
+  floor** (150% of the Eredivisie average wage for players aged 21+, 75% for
+  18–20), not a rating bar; the game reads the rating because the seed carries
+  no salary history.
 - A **permit failure never voids a deal.** It signs the player and leaves him
   unselectable, which is the honest reading: he is employed and cannot play.
 - **An ineligible signing keeps its place.** An `ineligible` registration keeps
