@@ -43,6 +43,11 @@ Tackle chance ≈ `clamp(0.10 + def*0.50 - dri*0.30 + …, 0.04, 0.60)` with hom
 
 On miss, small foul probability (lower in the box). Foul in defending box → penalty; else free kick.
 
+A won tackle that strips the carrier also counts one **dispossession** on that
+carrier. It is the duel's other side: the defender's tackle and the carrier's
+dispossession rise together. A failed tackle, a foul, an intercepted pass or a
+loose miscontrol is not a dispossession ([DR-20261206-06](dr-20261206-06)).
+
 **A last-man (DOGSO) foul is one geometry.** It needs the victim in the
 opponents' half, attacking progress past the shipped `0.62 × length` band, and
 at most one opponent between him and the goal line — **the keeper included**. One
@@ -173,7 +178,7 @@ itself created and priced.
 
 ## Goalkeeping
 
-The keeper obeys Law 12's handling rules ([DR-20261206-04](dr-20261206-04)). He
+The keeper obeys Law 12's handling rules ([DR-20261206-06](dr-20261206-04)). He
 may use his hands only inside his own penalty area, and only when the last
 deliberate play was **not** a teammate's kick and **not** a teammate's throw-in.
 Headers, a chest or knee from a teammate, an opponent's touch, and a shot or

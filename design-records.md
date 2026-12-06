@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261206-06](dr-20261206-06) | The match card folds, steps through every stat, and counts a dispossession | accepted | presentation + rules-fidelity |
 | [DR-20261206-05](dr-20261206-05) | France is the eighth licensed nation, and nationality is a treaty set | accepted | god-mode-season |
 | [DR-20261206-04](dr-20261206-04) | The keeper's hands obey Law 12, and the AI plays the legal option first | accepted | rules-fidelity |
 | [DR-20261206-03](dr-20261206-03) | Spain is a four-tier pyramid through Segunda Federación, under full filial law | accepted | god-mode-season |

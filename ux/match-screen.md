@@ -32,8 +32,8 @@ click-only and unnamed, so the footer never advertises a key the sheet refuses.
 | Top centre | Score, clock (`45:00 +mm:ss` in added time), half, possession bar. The two club names are doors to their pages, and a **held** name raises the Teams of Interest card while a league season is open — a followed club's abbreviation is gold, the same mark the season's lists carry ([DR-20261125-12](dr-20261125-12)) |
 | Top left | `FOOTBALL SIM` wordmark, venue · city, **the match's own competition and its round** (`PREMIER LEAGUE · GW 9` for a league watch, the cup tie's round and leg when it has one, `FRIENDLY` for a single match — all from the same binding the briefing prints — [DR-20261126-06](dr-20261126-06)), attendance, **referee name**, `CHANGE TEAMS` — dimmed and inert on a league watch ([DR-20261128-14](dr-20261128-14)) |
 | Left, under the fixture panel | **Manager card** when a manager changes tactics or makes a change. A keeper promoted mid-match writes one line, `STAND-IN KEEPER · <NAME> ON THE GLOVES`, and the focused card reads his position as `GK` ([DR-20261201-06](dr-20261201-06)) |
-| Top right | Match stats (shots, on target, xG, corners, fouls) with a **momentum footer** |
-| Right, under the stats | The **focused player card** while one is picked: number, name, club · position, overall, the attribute reading and his match line. The attributes follow the shared `SIMPLIFIED` / `FULL` preference — six bars, or the whole sub-stat sheet in a compact four-column grid — flipped in place by a `SIMPLE` / `FULL` pair above `PROFILE ›`; on a phone the card keeps its bars and offers `FULL SHEET ›` beside `PROFILE ›`, which opens his page already in Full ([DR-20261128-20](dr-20261128-20)) |
+| Top right | Match stats (shots, on target, xG, corners, fouls, **passes** as completed/attempts) with a **momentum footer**. Passes is the last, lowest-priority row; a vertical up/down rail on the card's right edge steps a short card through every row ([DR-20261206-06](dr-20261206-06)) |
+| Right, under the stats | The **focused player card** while one is picked: number, name, club · position, overall, the attribute reading and his match line. The attributes follow the shared `SIMPLIFIED` / `FULL` preference — six bars, or the whole sub-stat sheet in a compact four-column grid — flipped in place by a `SIMPLE` / `FULL` pair above `PROFILE ›`; on a phone the card keeps its bars and offers `FULL SHEET ›` beside `PROFILE ›`, which opens his page already in Full ([DR-20261128-20](dr-20261128-20)). The match line lists passes, shots, tackles, interceptions, **dispossessions** and rating; it folds from its `MATCH STATS` header — **desktop starts open, a phone starts folded**, and the choice is remembered in the UI preferences ([DR-20261206-06](dr-20261206-06)) |
 | Pitch | Players with their **kit tokens, shirt numbers and near-ball surnames**, ball and its trail, movement trail for the pinned player, the named official — all of it survives Hide HUD ([DR-20261127-04](dr-20261127-04)) |
 | Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart (**`PLAY AGAIN` at full time**), **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)). At full time `PAUSE`, the speed door and `SKIP` keep their places but dim and stop answering; `PLAY AGAIN` takes the gold ([DR-20261126-20](dr-20261126-20)). On a league watch `RESTART` and (touch/compact) `TEAMS` keep their places and dim, printing no key ([DR-20261128-14](dr-20261128-14)) |
 | Bottom left, above the ticker | The **HUD show/hide pill** — the one door that never hides ([DR-20261125-13](dr-20261125-13)) |
@@ -65,8 +65,9 @@ their geometry; the card grows by the footer.
   end-to-end spell can fill both halves, and a quiet one fills neither.
 - It is paint only — not a door, never over the ticker or the control bar — and
   it changes no decision ([Open play](open-play)).
-- A short phone design space drops stat rows; the footer stays, because a
-  broadcast reads momentum at a glance.
+- A short phone design space keeps a five-row window (three below 400 points tall)
+  and puts a vertical up/down rail on the card's right edge, so every row is one
+  tap away; the footer stays, because a broadcast reads momentum at a glance.
 
 ## Bottom strip rule
 
