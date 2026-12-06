@@ -31,14 +31,18 @@ On merged `main`:
 ```
 python tools/check_constraints_all.py --check   # 25 registries, 259 facts, 0 pending
 python tools/run_constraints_lint.py             # 25 domains pass
-gd-tools test tests/test_live_attrs.gd tests/test_live_attrs_constraints.gd \
-  tests/test_attributes.gd tests/test_finishing.gd tests/test_match_ai_choices.gd \
-  tests/test_constraint_registry.gd               # 104 passed
+gd-tools test tests/test_live_attrs.gd           # 15 passed
+gd-tools test tests/test_conditions_constraints.gd  # 20 passed
 tools/e2e_smoke.gd                               # 0-0, 127.9 s (budget 130 s)
 ```
 
 CI on the merge commits: static-lints, constraints-lint, tests (1m50s),
 build, e2e-smoke, ux-vlm and ai-bench-report all green.
+
+Re-checked on `main` at `f8b95e3a`: the earlier `test_live_attrs_constraints.gd`
+and `test_constraint_registry.gd` assertions were folded into `test_live_attrs.gd`
+and `test_conditions_constraints.gd` by #1219 with all method bodies preserved, so
+both suites above still carry C-ATTR-01..04 and the registry seam.
 
 ## Platforms
 

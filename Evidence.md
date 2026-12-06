@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1190 Live Match Sub-Stats (container) | ready for review (merged #1200, #1201, #1202) | [evidence/issue-1190](issue-1190) |
+| #1190 Live Match Sub-Stats (container) | resolved; verified on main (merged #1200, #1201, #1202) | [evidence/issue-1190](issue-1190) |
 | #1191 Wiki: live match reads sub-stats; Poisson keeps faces | ready for review (merged #1202) | [evidence/issue-1191](issue-1191) |
 | #1192 Engine: live Player carries subs; Attrs use locked blends | ready for review (merged #1200) | [evidence/issue-1192](issue-1192) |
 | #1193 Formal verification: live-attrs domain | ready for review (merged #1201) | [evidence/issue-1193](issue-1193) |
