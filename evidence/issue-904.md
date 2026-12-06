@@ -1,7 +1,8 @@
 # Evidence — issue #904
 
 - Issue: https://github.com/waigore/footballsim/issues/904
-- PRs: https://github.com/waigore/footballsim/pull/1245 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/1245 (merged);
+  https://github.com/waigore/footballsim/pull/1251 (corner-box pin)
 - Platform(s) exercised: macOS desktop and the compact (phone) HUD pose of the
   same shared match engine
 
@@ -36,6 +37,24 @@ Free kick, phone pose:
 
 The bottom-left commentary names the restart in both poses (“20' CORNER —
 Corner kick, MUN”, “20' FREE KICK — Free kick to MUN”).
+
+### The corner box
+
+`_arrange_corner` sends up to four box roles (ST, RCB, LCB, CAM, RW, LW, RDM,
+LDM) to four spots in the six-yard box — 4.2 m and 2.6 m off the goal line,
+5.4 m and 1.7 m off centre — nearest the goal mouth first, as targets (they
+run), with the keeper and the non-box roles left alone and the mirror to the
+other goal. Pinned by
+`test_a_corner_sends_the_four_nearest_box_roles_to_the_six_yard_box` and
+`test_the_corner_box_mirrors_to_the_left_goal` in `tests/test_match_laws.gd`:
+
+```text
+gd-tools test tests/test_match_laws.gd
+77 passed, 0 failed
+```
+
+Mutation check that the pin bites: widening the first spot from 4.2 m to 4.0 m
+gives `2 failed, 75 passed`; reverted.
 
 ### Logs
 

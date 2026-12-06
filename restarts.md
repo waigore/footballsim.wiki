@@ -75,6 +75,13 @@ outside the ring are never pulled in. Proved by `C-PHASE-16` in
   six-yard line.
 - **Far post:** the same cross toward the other flag. Far post is the default.
 
+**The corner box.** While the corner is waited, up to four teammates from the
+box roles — striker, centre-backs, attacking midfielder, wingers and defensive
+midfielders — are sent to four spots in the six-yard box: 4.2 m and 2.6 m off
+the goal line, 5.4 m and 1.7 m off the centre. The four of those roles nearest
+the goal mouth take them, nearest first. They run; they are not placed. Nobody
+else is moved.
+
 **The free kick.** An indirect free kick (an offside, or a penalty the taker has
 played twice) is never a shot by the taker: he crosses or plays it short. Any
 other free kick uses the side's routine, and no manager counts as direct. Within
