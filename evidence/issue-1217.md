@@ -1,7 +1,7 @@
 # Evidence — issue #1217
 
 - Issue: https://github.com/waigore/footballsim/issues/1217
-- PRs: https://github.com/waigore/footballsim/pull/1237
+- PRs: https://github.com/waigore/footballsim/pull/1237 (merged)
 - Platform(s) exercised: desktop (1600x900) and phone layout (913x411 design, 2x), headless capture
 
 ## Expected
