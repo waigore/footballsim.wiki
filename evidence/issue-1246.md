@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1246
 - Sub-issues: [#1247](https://github.com/waigore/footballsim/issues/1247), [#1248](https://github.com/waigore/footballsim/issues/1248), [#1249](https://github.com/waigore/footballsim/issues/1249), [#1250](https://github.com/waigore/footballsim/issues/1250)
-- PRs: https://github.com/waigore/footballsim/pull/1264
+- PRs: https://github.com/waigore/footballsim/pull/1264 (merged)
 - Platform(s) exercised: macOS desktop at 1600×900, and the compact phone pose at `ui_scale` 2.2. The two `match-hud` frames are the CI live capture of the same commit.
 
 ## Expected
