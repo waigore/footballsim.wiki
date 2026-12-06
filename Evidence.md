@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1252 Live-sim manager card truncates substitution and tactics text | ready for review (PR #1254) | [evidence/issue-1252](issue-1252) |
 | #904 Dead-ball restarts: taker, kick, 9.15 m ring, and waits | ready for review (merged #1245, #1251) | [evidence/issue-904](issue-904) |
 | #1217 Advance to date shows live progress and can be stopped | ready for review (merged #1237) | [evidence/issue-1217](issue-1217) |
 | #1216 The search hint names the key the host can press | ready for review (merged #1224) | [evidence/issue-1216](issue-1216) |
