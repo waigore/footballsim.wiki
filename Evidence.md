@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #904 Dead-ball restarts: taker, kick, 9.15 m ring, and waits | ready for review (open PR #1245) | [evidence/issue-904](issue-904) |
+| #904 Dead-ball restarts: taker, kick, 9.15 m ring, and waits | ready for review (merged #1245) | [evidence/issue-904](issue-904) |
 | #1217 Advance to date shows live progress and can be stopped | ready for review (merged #1237) | [evidence/issue-1217](issue-1217) |
 | #1216 The search hint names the key the host can press | ready for review (merged #1224) | [evidence/issue-1216](issue-1216) |
 | #1190 Live Match Sub-Stats (container) | resolved; verified on main (merged #1200, #1201, #1202) | [evidence/issue-1190](issue-1190) |
@@ -191,7 +191,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #904 Dead-ball restarts: taker, kick, 9.15 m ring, and waits | ready for review (open PR #1245) | [evidence/issue-904](issue-904) |
+| #904 Dead-ball restarts: taker, kick, 9.15 m ring, and waits | ready for review (merged #1245) | [evidence/issue-904](issue-904) |
 | #936 An auto fixture can mark an own goal at the watched rate | resolved (merged #1000) | [evidence/issue-936](evidence/issue-936) |
 | #978 Fixture lists: Results-style 2-column grid (container #979, #980) | ready for review (merged #984) | [evidence/issue-978](evidence/issue-978) |
 | #878 Injury recovery only heals on month ticks and is wiped at season end | ready for review (merged #886) | [evidence/issue-878](evidence/issue-878) |

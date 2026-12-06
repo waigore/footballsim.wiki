@@ -1,7 +1,7 @@
 # Evidence — issue #904
 
 - Issue: https://github.com/waigore/footballsim/issues/904
-- PRs: https://github.com/waigore/footballsim/pull/1245
+- PRs: https://github.com/waigore/footballsim/pull/1245 (merged)
 - Platform(s) exercised: macOS desktop and the compact (phone) HUD pose of the
   same shared match engine
 
