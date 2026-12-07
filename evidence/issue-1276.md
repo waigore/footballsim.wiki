@@ -1,7 +1,7 @@
 # Evidence — issue #1276
 
 - Issue: https://github.com/waigore/footballsim/issues/1276
-- PRs: [#1317](https://github.com/waigore/footballsim/pull/1317)
+- PRs: [#1317](https://github.com/waigore/footballsim/pull/1317) — merged `09ad3312`
 - Platform(s) exercised: macOS 27.2.1 (Apple M5), Godot 4.7.2 — the real game scene at 1600×900, New League opened from the main menu.
 - Playtest finding: F3 on [ux-playtest-20261206](ux-playtest-20261206).
 

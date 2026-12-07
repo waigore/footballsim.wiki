@@ -1,7 +1,7 @@
 # Evidence — issue #1275
 
 - Issue: https://github.com/waigore/footballsim/issues/1275
-- PRs: [#1314](https://github.com/waigore/footballsim/pull/1314)
+- PRs: [#1314](https://github.com/waigore/footballsim/pull/1314) — merged `bd688139`
 - Platform(s) exercised: macOS 27.2.1 (Apple M5), Godot 4.7.2 — the real game scene at 1600×900, driven in-engine (a generated season with one matchday played; mouse input through the game's own hit testing).
 - Playtest finding: F2 on [ux-playtest-20261206](ux-playtest-20261206).
 
