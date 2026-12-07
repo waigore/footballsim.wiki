@@ -1,7 +1,7 @@
 # Evidence — issue #1278
 
 - Issue: https://github.com/waigore/footballsim/issues/1278
-- PRs: [#1316](https://github.com/waigore/footballsim/pull/1316)
+- PRs: [#1316](https://github.com/waigore/footballsim/pull/1316) — merged `20f69c03`
 - Platform(s) exercised: macOS 27.2.1 (Apple M5), Godot 4.7.2 — the real game scene at 1600×900, real key events through the game's own input path.
 - Playtest finding: F4 on [ux-playtest-20261206](ux-playtest-20261206).
 
