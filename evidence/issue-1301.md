@@ -1,7 +1,7 @@
 # Evidence — issue #1301
 
 - Issue: https://github.com/waigore/footballsim/issues/1301
-- PRs: https://github.com/waigore/footballsim/pull/1332
+- PRs: https://github.com/waigore/footballsim/pull/1332 (merged as 50fcc7c6)
 - Platform(s) exercised: macOS desktop, stock Godot 4.7.2 (`GODOT_BIN`,
   no custom build) through the tier-0 remote profiler.
 

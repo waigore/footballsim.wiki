@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1301 Hot CPU profiling on desktop and Android (PR 1: tier-0 desktop + aids) | in progress | [evidence/issue-1301](issue-1301) |
+| #1301 Hot CPU profiling on desktop and Android (PR 1: tier-0 desktop + aids) | PR 1 merged; PRs 2–3 pending | [evidence/issue-1301](issue-1301) |
 | #1309 Transfer Negotiations, entity doors and the CI lint | in progress (PR #1330) | [evidence/issue-1309](issue-1309) |
 | #1307 CREATE SEASON sits top right on the New League setup sheet | ready for review (merged #1319) | [evidence/issue-1307](evidence/issue-1307) |
 | #1275 The league drawer marks TABLES and CALENDAR but nothing on Today's Fixtures | ready for review (merged #1314) | [evidence/issue-1275](issue-1275) |
@@ -89,8 +89,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #933 Matchday formation pick and XI shirt rules (calibration census) | ready for review (#990) | [evidence/issue-933](evidence/issue-933) |
 | #934 Preferred versus chosen formation on pre-match and club surfaces | ready for review (#987) | [evidence/issue-934](evidence/issue-934) |
 | #944 Non-match chrome vertical rhythm & text fit (container) | in progress (#945 layout, #946 VLM gate) | [evidence/issue-944](evidence/issue-944) |
-| #945 Apply shared vertical rhythm & text fit across non-match pages | in progress | [evidence/issue-945](evidence/issue-945) |
-| #946 Tighten UX VLM spacing & density rubrics | in progress | [evidence/issue-946](evidence/issue-946) |
+| #945 Apply shared vertical rhythm & text fit across non-match pages | PR 1 merged; PRs 2–3 pending | [evidence/issue-945](evidence/issue-945) |
+| #946 Tighten UX VLM spacing & density rubrics | PR 1 merged; PRs 2–3 pending | [evidence/issue-946](evidence/issue-946) |
 | #940 CI tier 2: alloy (availability) model never parsed (temporal keyword fields) | ready for review (merged #943) | [evidence/issue-940](evidence/issue-940) |
 | #901 The calendar paints the month on top of the fixture list | ready for review (merged #929) | [evidence/issue-901](evidence/issue-901) |
 | #903 A results row fits the away club at the size it paints | resolved (merged #927) | [evidence/issue-903](evidence/issue-903) |
@@ -98,7 +98,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #898 New League stacks the league heading on the save-name caption | resolved (merged #916) | [evidence/issue-898](evidence/issue-898) |
 | #900 Full league table group captions and column fit | ready for review (merged #915) | [evidence/issue-900](evidence/issue-900) |
 | #885 Full MatchAI motion in AUTO match-report goal highlights | ready for review (merged #892, #912, #920) | [evidence/issue-885](evidence/issue-885) |
-| #856 Seven-player floor: short kick-off, abandon, and forfeit score | in progress | [evidence/issue-856](evidence/issue-856) |
+| #856 Seven-player floor: short kick-off, abandon, and forfeit score | PR 1 merged; PRs 2–3 pending | [evidence/issue-856](evidence/issue-856) |
 | #873 Busy loading for create season, continue, and back (container; covers #874, #875) | ready for review (merged #889, #896, #937) | [evidence/issue-873](evidence/issue-873) |
 | #875 Defer or chunk create season and continue so busy feedback stays live | ready for review (merged #896, #937) | [evidence/issue-875](evidence/issue-875) |
 | #812 Pending penalty vanishes when the period ends | ready for review (merged #883) | [evidence/issue-812](evidence/issue-812) |
@@ -146,7 +146,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #681 AUTO match report showed two yellows with no send-off | ready for review (merged #703) | [evidence/issue-681](evidence/issue-681) |
 | #690 Extra-time goals in AUTO reports are stamped inside 90 minutes | ready for review (merged #701) | [evidence/issue-690](evidence/issue-690) |
 | #672 Season-geometry constraint domain: membership, access, cup pools | ready for review (merged #695) | [evidence/issue-672](evidence/issue-672) |
-| #680 RESULTS roundup: compact Home–score–Away grid | in progress | [evidence/issue-680](evidence/issue-680) |
+| #680 RESULTS roundup: compact Home–score–Away grid | PR 1 merged; PRs 2–3 pending | [evidence/issue-680](evidence/issue-680) |
 | #671 Lineup constraint domain: the XI never fields an ineligible player | ready for review (merged #685, #688, #699) | [evidence/issue-671](evidence/issue-671) |
 | #670 Constraints domain: availability | ready for review (merged #700) | [evidence/issue-670](evidence/issue-670) |
 | #622 Cup-tied: two clubs in domestic cups, one club across UEFA | resolved (merged #653, #659) | [evidence/issue-622](evidence/issue-622) |
@@ -176,11 +176,11 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #566 Extra-time bench budget and named bench size by competition | ready for review (merged #611) | [evidence/issue-566](evidence/issue-566) |
 | #604 Extra-time added time bands and stoppage tally | ready for review | [evidence/issue-604](evidence/issue-604) |
 | #605 State the shootout law on a rules page | ready for review | [evidence/issue-605](evidence/issue-605) |
-| #539 Squad list when young players age out of free slots | in progress | [evidence/issue-539](evidence/issue-539) |
-| #561 A UCL Q1 first leg is captioned MATCHDAY 1 | in progress | [evidence/issue-561](evidence/issue-561) |
-| #558 The full-time card hides goals without naming their club | in progress | [evidence/issue-558](evidence/issue-558) |
-| #559 The league table heading scrolls away from its rows | in progress | [evidence/issue-559](evidence/issue-559) |
-| #557 The picker club count is cut mid-word | in progress | [evidence/issue-557](evidence/issue-557) |
+| #539 Squad list when young players age out of free slots | PR 1 merged; PRs 2–3 pending | [evidence/issue-539](evidence/issue-539) |
+| #561 A UCL Q1 first leg is captioned MATCHDAY 1 | PR 1 merged; PRs 2–3 pending | [evidence/issue-561](evidence/issue-561) |
+| #558 The full-time card hides goals without naming their club | PR 1 merged; PRs 2–3 pending | [evidence/issue-558](evidence/issue-558) |
+| #559 The league table heading scrolls away from its rows | PR 1 merged; PRs 2–3 pending | [evidence/issue-559](evidence/issue-559) |
+| #557 The picker club count is cut mid-word | PR 1 merged; PRs 2–3 pending | [evidence/issue-557](evidence/issue-557) |
 | #562 Hub played counter counts cup and UEFA fixtures | ready for review (merged #594) | [evidence/issue-562](evidence/issue-562) |
 | #556 Android: encyclopedia competition strip shrinks to one letter | in progress (PR #601) | [evidence/issue-556](evidence/issue-556) |
 | #544 CI tier 2: gate failed on main | ready for review (merged #554) | [evidence/issue-544](evidence/issue-544) |
@@ -278,7 +278,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #311 A held league full-time card keeps a gold PLAY AGAIN door | ready for review (merged #322) | [evidence/issue-311](evidence/issue-311) |
 | #323 Today's Fixtures hub title, short caption, always league headings, and default save name | ready for review (merged #325) | [evidence/issue-323](evidence/issue-323) |
 | #308 The league table's place number sits on its zone band | ready for review | [evidence/issue-308](evidence/issue-308) |
-| #309 A real-fixture plan row starts its clubs at the row's inset | in progress | [evidence/issue-309](evidence/issue-309) |
+| #309 A real-fixture plan row starts its clubs at the row's inset | PR 1 merged; PRs 2–3 pending | [evidence/issue-309](evidence/issue-309) |
 | #284 Today's Fixtures lost CONTINUE (pinned-door paint under the clip) | ready for review | [evidence/issue-284](evidence/issue-284) |
 | #276 | ready for review (merged #291) | [evidence/issue-276](evidence/issue-276) |
 | #277 | ready for review (merged #285) | [evidence/issue-277](evidence/issue-277) |
