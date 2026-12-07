@@ -6,7 +6,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1246 Live match HUD: team passes, collapsible player stats, dispossessions | ready for review (merged #1264) | [evidence/issue-1246](issue-1246) |
+| #1275 The league drawer marks TABLES and CALENDAR but nothing on Today's Fixtures | ready for review (merged #1314) | [evidence/issue-1275](issue-1275) |
+| #1276 New League's CUPS NEED A LEAGUE caption is unreadable at 1600x900 | PR open (#1317) | [evidence/issue-1276](issue-1276) |
+| #1278 The quit confirmation ignores ENTER and never shows which button is focused | PR open (#1316) | [evidence/issue-1278](issue-1278) |
+| #1279 ADVANCE TO DATE settles matchdays without a results roundup | PR open (#1315) | [evidence/issue-1279](issue-1279) |
 | #1232 France: Ligue 1/2, the Coupe de France, the Trophée des Champions and the treaty/permit set | ready for review (merged #1242, #1258, #1261) | [evidence/issue-1232](evidence/issue-1232) |
 | #908 Keeper hands only when the law allows | ready for review (merged #1260) | [evidence/issue-908](evidence/issue-908) |
 | #1252 Live-sim manager card truncates substitution and tactics text | ready for review (merged #1254) | [evidence/issue-1252](issue-1252) |
