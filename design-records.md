@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261208-01](dr-20261208-01) | A transfer board is a negotiation, and every entity name is a door | accepted | presentation |
 | [DR-20261206-06](dr-20261206-06) | The match card folds, steps through every stat, and counts a dispossession | accepted | presentation + rules-fidelity |
 | [DR-20261206-05](dr-20261206-05) | France is the eighth licensed nation, and nationality is a treaty set | accepted | god-mode-season |
 | [DR-20261206-04](dr-20261206-04) | The keeper's hands obey Law 12, and the AI plays the legal option first | accepted | rules-fidelity |
@@ -61,7 +62,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 | [DR-20261129-08](dr-20261129-08) | Every crown pays one named prize line | accepted | transfer-market |
 | [DR-20261129-07](dr-20261129-07) | A club in the red is in arrears, and registration waits for the black | accepted | transfer-market |
 | [DR-20261129-06](dr-20261129-06) | The printed wage budget is a hard signing ceiling | accepted | transfer-market |
-| [DR-20261129-05](dr-20261129-05) | A war is a span: bids until the window's eve, one seller pick | accepted | transfer-market |
+| [DR-20261129-05](dr-20261129-05) | A war is a span: bids until the window's eve, one seller pick | accepted (sheet amended #1310: [DR-20261208-01](dr-20261208-01)) | transfer-market |
 | [DR-20261129-04](dr-20261129-04) | The market's invariants are one registry, proved at three tiers | accepted | transfer-market |
 | [DR-20261129-03](dr-20261129-03) | Extra-time periods own their own added time | accepted | match-laws |
 | [DR-20261129-02](dr-20261129-02) | The under-21 exemption freezes at each list submission, and an over-quota club sheds to unlisted | accepted | transfer-market |

@@ -77,13 +77,22 @@ carries one warning row, `PERMIT` right-aligned `SIGNS UNREGISTERED · PERMIT 68
 72` (gold, not red), so the cost is named before the deal; it never refuses the
 deal ([Registration and associations](registration), [DR-20261130-03](dr-20261130-03)).
 
-### God's three verbs
+### God's three verbs, behind the header `···`
 
-| Door | Pressing it | Disabled when |
+The inspector paints no god door. Its header carries a `···` control in the
+top-right corner — always visible, never hover-only — and the three verbs drop
+from it as a pinned menu:
+
+| Verb | Pressing it | Disabled when |
 |------|-------------|---------------|
-| `FORCE` (primary) | signs the deal past consent, cash, wage budget, FFP and arrears, logging the matching override (`ffp_override`, `wage_budget_override`, `arrears_override`); on a deal queued for clearance it ends the wait the same day, skipping the random refuse and any closed window | the deal is already `signed`, or the window is shut for a fee-paying move |
-| `BLOCK` | kills the instance and records a veto for this player and buyer this window | the same |
-| `REWRITE` | re-runs the whole pipeline on the deal's own terms | the same |
+| `FORCE THE DEAL` | signs the deal past consent, cash, wage budget, FFP and arrears, logging the matching override (`ffp_override`, `wage_budget_override`, `arrears_override`); on a deal queued for clearance it ends the wait the same day, skipping the random refuse and any closed window | the deal is already `signed`, or the window is shut for a fee-paying move |
+| `BLOCK THE DEAL` | kills the instance and records a veto for this player and buyer this window | the same |
+| `REWRITE TERMS` | re-runs the whole pipeline on the deal's own terms | the same |
+
+Every verb raises a confirm that names what it will do (`FORCE THE DEAL?` /
+`BLOCK THE DEAL?` / `REWRITE THE TERMS?`) before the sim runs; `CANCEL` and
+`Esc` walk away without a write ([DR-20261208-01](dr-20261208-01)). The menu
+closes on an outside press and on `Esc`.
 
 When the doors are disabled the sheet says why in one line:
 `THE WINDOW IS CLOSED · OPENS <date>`, or `A FREE AGENT MAY STILL SIGN` when the
@@ -97,9 +106,11 @@ written into the state line, so the reason is never a silent no-op.
 | `nav:transfers` (left panel) | door | opens the hub |
 | `transfer:news` | door | pushes **MARKET NEWS** |
 | `deal:<deal_id>` | row door | pushes the inspector for that deal |
-| `god:force:<deal_id>` | god door | `MarketDeals.force` |
-| `god:block:<deal_id>` | god door | `MarketDeals.block` |
-| `god:rewrite:<deal_id>` | god door | `MarketDeals.rewrite` on the deal's terms |
+| `market:menu` | header `···` | opens the board's god menu |
+| `market:act:force` | menu row | raises the FORCE confirm → `MarketDeals.force` |
+| `market:act:block` | menu row | raises the BLOCK confirm → `MarketDeals.block` |
+| `market:act:rewrite` | menu row | raises the REWRITE confirm → `MarketDeals.rewrite` on the deal's terms |
+| `player:<player_id>` | row door | opens the player page |
 | `back` | door | one step back in the market's own history |
 
 **The market keeps its own page history.** Hub → feed → inspector → `BACK`
@@ -136,12 +147,13 @@ Bidding wars make the hub's core surface **live interest**: a meaningful bid
 opens a war, rivals join and raise until window eve, and the seller picks. The
 `LIVE INTEREST` band sits between `WINDOWS` and `NEWS`: one row per live war —
 the player, the bidding clubs, the standing high bid and `CLOSES <date>`, sorted
-by fee — and every row opens the **war sheet**. Wars that closed inside the last
-7 days sit under the open ones as `war_closed` rows reading their outcome.
+by fee — and every row opens the **negotiation sheet**. Wars that closed inside
+the last 7 days sit under the open ones as `war_closed` rows reading their
+outcome. A live war row carries the seller's country flag.
 
 The **NEWS** band is the same feed as the market-news sheet: each row is one
-event, a war row opens its war sheet (`war:<id>`), a plain deal row opens the
-inspector (`deal:<id>`), and an FFP sanction row opens the club page
+event, a war row opens its negotiation sheet (`war:<id>`), a plain deal row
+opens the inspector (`deal:<id>`), and an FFP sanction row opens the club page
 (`club:<id>`), so no headline is a dead end. The FFP rows are club-only and
 state a change: `<CLUB> UNDER FFP EMBARGO`, `<CLUB> CLEARS FFP EMBARGO`,
 `<CLUB> BOOKED −<points> FOR NEXT SEASON`, and `GOD CLEARS <CLUB>'S −<points>`.
@@ -151,22 +163,40 @@ each time it really changes. The same war rows appear
 on the Continue roundup digest, where a still-open war reads `STILL IN DEMAND`
 so interest opened days earlier stays visible.
 
-The **war sheet** is the inspector's sibling, with the same skeleton:
+## The negotiation sheet — TRANSFER NEGOTIATIONS
 
-- **title** — the player and `open · closes <date>`, or the outcome
-  (`settled`, `collapsed`, `blocked`, `expired`);
-- **RANKED BIDS** — the seller's ranking with each bidder, fee, kind (`permanent`,
-  `loan`, `free_agent`), clause flag, wage split for a loan, and the bid state;
-- **TIMELINE** — every bid, raise, withdrawal and the resolution, on the day it
-  happened;
-- **doors** — `FORCE WINNER` and `BLOCK WINDOW`; a block kills the war and vetoes
-  that player for **every** buyer that window, and the reason is written on the
-  page like any other god press.
+The chrome title is **TRANSFER NEGOTIATIONS**; the simulator keeps its noun
+(`market_war`, `MarketWars`, the `war:<id>` door). The sheet is one page with
+three bands and a menu:
+
+- **seller card** — the owning club, left and prominent, with its country flag:
+  `SELLING · ASKING PRICE` under the name and the asking fee on the right. The
+  card opens the seller's club page.
+- **bids** — the top three live bids, biggest fee first, as **bubbles** on the right. A bubble's
+  width carries the bid: fee and the seller score, each normalised against this
+  war's own maximum (`0.6 · fee + 0.4 · score`), so the biggest offer reads
+  biggest. The name line carries the bidder's flag; the note line reads
+  `HIGHEST` on the biggest live fee only, `SELECTED` once picked, and the seller's
+  score. A withdrawn or lost bid dims and names its state. Tapping a bubble
+  **selects** the bid (gold ring) — it never signs anything.
+- **more** — `ALL <n> BIDS` expands the remaining bidders to a table of full
+  rows (flag, club, fee, `HIGHEST` on the lead); `TOP 3 ONLY` folds it back.
+- **timeline** — every bid, raise, withdrawal and the resolution, on the day it
+  happened, under the standard scroll contract.
+- **`···` menu** — `FORCE WINNER` (needs a selected bid) and `BLOCK WINDOW`,
+  each behind a confirm that names the bidder, the fee and the player. A block
+  kills the war and vetoes that player for **every** buyer that window.
+
+The player's name in the sheet title opens the player page; every bidder name
+opens that club's page. Wide windows put the seller card in a left column and
+the bids right; phone-width windows stack seller, bids and timeline in one
+column. `TAP A BID TO SELECT · USE ··· TO FORCE OR BLOCK` spells the gesture out
+while the war is open, so the menu is never the only clue.
 
 A full war — the registry allows six bidders at most — is taller than a phone
-screen, so the sheet scrolls inside the standard scroll contract: `RANKED BIDS`,
-`TIMELINE` and both doors keep their full width and tap height at 360 dp, and a
-door scrolled into view stays pressable rather than only drawn.
+screen, so the sheet scrolls inside the standard scroll contract: the bubbles,
+`TIPH`, the timeline and the menu keep their full width and tap height at 360
+dp, and a control scrolled into view stays pressable rather than only drawn.
 
 A resolved war stays readable in the hub for **7 days** after it closes, then
 leaves the band. The lifecycle, both weight matrices and the tunables are pinned

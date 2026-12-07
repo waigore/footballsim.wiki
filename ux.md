@@ -27,7 +27,7 @@ CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics)
 | Europe | [UX — Europe](europe) | The three UEFA club competitions beside the season: hub, league-phase tables, qualifying with drop badges, knockout bracket, skippable draw ceremony, continental podium. Reached from the season's left panel `EUROPE` row; Europe keeps its own page history |
 | CONMEBOL | [UX — CONMEBOL](ux/conmebol) | The three CONMEBOL competitions beside the season: hub, 8-group stage board, qualifying and bracket with drop badges, skippable draw ceremony, `CONMEBOL HONOURS` podium. Reached from the season's left panel `CONMEBOL` row; CONMEBOL keeps its own page history |
 | Cups | [ux/cups](ux/cups) | The domestic cups beside the season: cups hub, cup hub, knockout bracket, skippable draw ceremony, cup nights on the calendar, domestic honours on the podium. Reached from the season's left panel `CUPS`; cups keep their own page history |
-| Transfer market | [UX — Transfer hub](transfer-hub) | The market beside the season: window bands per association, news and rumours, free agents, top movers, the deal inspector with its god doors, club finances and squad, a player's contract and history; plus the war addition's `LIVE INTEREST` band and war sheet. Reached from the season's left panel `TRANSFERS`; the market keeps its own page history |
+| Transfer market | [UX — Transfer hub](transfer-hub) | The market beside the season: window bands per association, news and rumours, free agents, top movers, the deal inspector with its god doors, club finances and squad, a player's contract and history; plus the war addition's `LIVE INTEREST` band and its `TRANSFER NEGOTIATIONS` sheet. Reached from the season's left panel `TRANSFERS`; the market keeps its own page history |
 | Jobs hub | [UX — Jobs hub](ux/jobs-hub) | The managerial market beside the season: vacancies, shortlists, rumours, moves, contracts, unemployed, the episode inspector with `SACK` / `APPOINT` / `BLOCK`. Reached from the season's left panel `JOBS`; the hub keeps its own page history |
 | Pre-match | [Pre-match](Pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
 
@@ -255,6 +255,34 @@ to dismiss.
 
 Rule from [issue #107](https://github.com/waigore/footballsim/issues/107)
 ([DR-20261125-12](dr-20261125-12)).
+
+## A club name carries its flag, and every name is a door
+
+Every listing surface paints a club identity as **country flag + name + a door
+to the club page**, and every player identity as **a door to the player page**.
+The rule is one shared helper (`EntityLabel`) over one shipped icon set
+(`assets/icons/flags`, SVG, never emoji — REQ-P1-08); a surface that paints a
+raw name is a defect, not a style choice.
+
+- **The flag is the country, not the competition.** A Spanish club in a European
+  tie wears `ESP`; a Welsh club in the English pyramid wears `WAL`.
+- **Tapping the name opens the page**, and a sheet's own `BACK` returns where the
+  reader was. Holding the name still raises the Teams of Interest card
+  ([Holding a club name](#holding-a-club-name)); the tap never overrides the hold.
+- **A row that already opens the club's story may stand in for the club door** —
+  a live-interest row opens its negotiation sheet rather than the seller page —
+  but it still carries the flag, and every club named *inside* that sheet is its
+  own door.
+- **Two exceptions, both locked.** Match-HUD abbreviations are shirt tokens, not
+  listings; market-news headlines are prose, not structured fields, so they are
+  never entity-parsed.
+- **CI enforces it.** `tools/lint_entity_doors.py` runs inside `static-lints`
+  and fails a registered surface that paints a name with no door or flag; new
+  surfaces join `data/entity_surfaces.json`, and the exceptions/pending budgets
+  may only shrink ([DR-20261208-01](dr-20261208-01), issues #1312, #1313).
+
+Rule from [issue #1312](https://github.com/waigore/footballsim/issues/1312)
+([DR-20261208-01](dr-20261208-01)).
 
 ## Global search
 
