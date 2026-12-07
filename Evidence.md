@@ -7,7 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #1301 Hot CPU profiling on desktop and Android (PR 1: tier-0 desktop + aids) | PR 1 merged; PRs 2–3 pending | [evidence/issue-1301](issue-1301) |
-| #1309 Transfer Negotiations, entity doors and the CI lint | in progress (PR #1330) | [evidence/issue-1309](issue-1309) |
+| #1309 Transfer Negotiations, entity doors and the CI lint | ready for review (merged #1330) | [evidence/issue-1309](issue-1309) |
 | #1307 CREATE SEASON sits top right on the New League setup sheet | ready for review (merged #1319) | [evidence/issue-1307](evidence/issue-1307) |
 | #1275 The league drawer marks TABLES and CALENDAR but nothing on Today's Fixtures | ready for review (merged #1314) | [evidence/issue-1275](issue-1275) |
 | #1276 New League's CUPS NEED A LEAGUE caption is unreadable at 1600x900 | ready for review (merged #1317) | [evidence/issue-1276](issue-1276) |

@@ -1,7 +1,7 @@
 # Evidence — issue #1309
 
 - Issue: https://github.com/waigore/footballsim/issues/1309
-- PRs: https://github.com/waigore/footballsim/pull/1330
+- PRs: https://github.com/waigore/footballsim/pull/1330 (merged as `aafc8472`)
 - Sub-issues: #1310 (the sheet), #1311 (overflow + confirms), #1312 (flags and
   doors), #1313 (the CI lint)
 - Platform(s) exercised: macOS desktop renderer at 1600×900 (desktop pose and a
