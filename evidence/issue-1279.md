@@ -1,7 +1,7 @@
 # Evidence — issue #1279
 
 - Issue: https://github.com/waigore/footballsim/issues/1279
-- PRs: [#1315](https://github.com/waigore/footballsim/pull/1315)
+- PRs: [#1315](https://github.com/waigore/footballsim/pull/1315) — merged `402b8ccd`
 - Platform(s) exercised: macOS 27.2.1 (Apple M5), Godot 4.7.2 — the real game scene at 1600×900, a generated Premier League season, an 8-day `ADVANCE TO DATE`.
 - Playtest finding: F5 on [ux-playtest-20261206](ux-playtest-20261206).
 
