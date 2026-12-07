@@ -1,7 +1,7 @@
 # Evidence — issue #1307
 
 - Issue: https://github.com/waigore/footballsim/issues/1307
-- PRs: https://github.com/waigore/footballsim/pull/1319
+- PRs: https://github.com/waigore/footballsim/pull/1319 (merged as d0cafd97)
 - Platform(s) exercised: macOS desktop renderer at 1600×900 (desktop pose
   1600×900, phone pose 730×411 at `ui_scale` 2.19, short pose 640×360) against
   `main` and against this branch, plus the CI `ux-vlm` live capture for the same

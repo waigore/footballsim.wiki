@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1307 CREATE SEASON sits top right on the New League setup sheet | in progress (PR #1319) | [evidence/issue-1307](evidence/issue-1307) |
+| #1307 CREATE SEASON sits top right on the New League setup sheet | ready for review (merged #1319) | [evidence/issue-1307](evidence/issue-1307) |
 | #1275 The league drawer marks TABLES and CALENDAR but nothing on Today's Fixtures | ready for review (merged #1314) | [evidence/issue-1275](issue-1275) |
 | #1276 New League's CUPS NEED A LEAGUE caption is unreadable at 1600x900 | ready for review (merged #1317) | [evidence/issue-1276](issue-1276) |
 | #1278 The quit confirmation ignores ENTER and never shows which button is focused | ready for review (merged #1316) | [evidence/issue-1278](issue-1278) |
