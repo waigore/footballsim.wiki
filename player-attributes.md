@@ -19,6 +19,11 @@ Sub-stats are stored; the face bars and the overall are **derived from them
 every time**, never copied from the source sheet. A sheet that prints an
 overall of 88 still has to earn it through these formulas.
 
+Sub-stats **evolve** on a seeded monthly development curve, and the face bars
+and `ovr` re-derive through these formulas after every tick. A player's
+`potential` is now a live sim ceiling, not just an encyclopedia extra
+([Player development](player-development), [DR-20261208-07](dr-20261208-07)).
+
 ## Face bars
 
 Weights are integer percentages, summed then rounded half-up.

@@ -2,61 +2,66 @@
 
 Squads must be replenished and the player pool must have an exit, or a save that
 runs season after season fills with the same faces and the free-agent list grows
-without bound. Each rollover every club generates **2–8 youth players**, and
-ageing **retires** the oldest. The screens live in
-[UX — Transfer hub](transfer-hub); retirement and the no-development rule are
-[DR-20261128-25](dr-20261128-25).
+without bound. Each rollover every club generates **2–8 youth players** into its
+**academy**, and ageing **retires** the oldest. The development curve, the
+separate academy roster and promotion are [Player development](player-development)
+([DR-20261208-07](dr-20261208-07)); retirement is [Multi-season](multi-season).
+The screens live in [UX — Transfer hub](transfer-hub).
 
 ## Intake
 
-At each rollover, every club generates 2–8 youth, weighted by reputation:
+At each rollover, every active non-stub club generates 2–8 youth into its
+academy, weighted by reputation. A **new save** also seeds a Season 0 cohort so
+academies are populated on Day 1.
 
 | Property | Rule |
 |----------|------|
 | Count | 2–8 per club, weighted by `reputation` |
 | Age | 16–18 |
 | Overall | drawn from a tier distribution |
-| Contract | a three-year youth contract |
+| `roster` | `'academy'`, `squad = 'academy'`, no senior shirt number |
+| Contract | **none** — an academy player carries no senior contract |
+| Registration | **none** — no senior 25 slot, U21 list or permit until promotion |
 | `homegrown_club_id` | the generating club |
-| Registration | U21-exempt at signing, so no slot is consumed until the submission after the 21st birthday |
+| Potential | above the starting overall, scaled by club facilities and coaching |
 
 - Names come from `data/youth_names.json` by nationality, picked
   deterministically — a fixed seed produces the same names.
-- A generated player enters the contract, registration and market systems like
-  any other player: he can be picked, valued, loaned and sold.
-- About **860 new players per season** across the shipped world.
-- **Intake never drops a boy.** A club at or past its ceiling still signs every
-  boy it generates. The list reads `provisional` rather than illegal, and
-  selection and play carry on. At the next submission the club repairs itself:
-  it leaves players off the list (they read `unlisted` and return when there is
-  room), sells the shed-eligible ones, or releases as a last resort
-  ([Registration and associations](registration) §Squad lists,
-  [DR-20261130-04](dr-20261130-04), [DR-20261129-02](dr-20261129-02)).
+- **Rollover intake is hemisphere-scoped.** On a two-continent save only clubs in
+  the finishing hemisphere's competitions generate youth, so no club intakes
+  twice for one season.
+- A youth develops on the monthly curve from the day he signs and appears on his
+  club's `ACADEMY` hub, not on the senior `SQUAD`
+  ([Player development](player-development)).
+- **Intake never drops a boy.** Because academy youth claim no senior slot,
+  intake cannot overfill the senior list; a club's academy absorbs the whole
+  class.
 
-## Retirement
+## Promotion
 
-Retirement lives in the rollover ([Multi-season](multi-season)):
+A promoted academy player joins the senior squad with a three-year contract, a
+senior shirt, and a domestic and UEFA registration; a U21-exempt call-up uses 0
+slots ([Player development](player-development) §Promotion and graduation).
 
-- Age 35+: chance `0.4 + 0.15 × (age − 35)`.
-- **Certain at 40.**
-- A retiring player frees his contract and every registration, and leaves the
-  market. He is not recreated as a youth.
+## Graduation and retirement
 
-## No development
-
-A youth's OVR is the OVR he will retire with. Ageing changes his age, his wage
-eligibility and eventually his retirement; it never improves or declines a card.
-Training and player growth stay out of scope ([DR-20261128-25](dr-20261128-25)).
+- **Graduation:** an academy player still unpromoted at **21** gets one AI merit
+  check at rollover, then graduates to **free agency** if not promoted, keeping
+  academies realistically sized.
+- **Retirement:** age 35+ chance `0.4 + 0.15 × (age − 35)`, certain at 40. A
+  retiring player frees his contract and every registration and leaves the
+  market ([Multi-season](multi-season)).
 
 ## What the player reads
 
-A new season's squads show their intake with ages and contracts; a retired
-player is gone from his club and the encyclopedia, and the news feed names the
-retirement.
+A new season's academy shows its intake on the club `ACADEMY` hub with ages,
+overall and potential; a promoted player moves to `SQUAD`; a graduated player
+becomes a free agent; and the news feed names each promotion.
 
 ## For agents
 
-- Code: intake generation and retirement under `scripts/sim/market/`, the name
-  data in `data/youth_names.json`; the `youth` sandbox verb
-  ([DR-20261128-31](dr-20261128-31)).
-- Rules landed by #439; code by #451 (L13).
+- Code: `scripts/sim/market/youth_intake.gd` (Season 0 cohort and scoped
+  rollover), `scripts/sim/market/academy_promotion.gd` (promotion and
+  graduation), `scripts/sim/development/` (the curve and potential), the name
+  data in `data/youth_names.json`.
+- Rules and code by #1358; the theme is #1356.

@@ -98,6 +98,11 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead) |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
+- **Academy players sit outside every list.** A `roster = 'academy'` youth holds
+  no `player_registration` row, so he is never in the 25, the U21 count or a
+  UEFA list until promoted; promotion writes a domestic (and UEFA) registration
+  and registers him as U21-exempt when under 21
+  ([Player development](player-development), [DR-20261208-07](dr-20261208-07)).
 - **Homegrown:** a seeded player counts as club-trained at his seed club; no
   career history is invented to manufacture a quota.
 - **The exemption freezes at submission.** The under-21 slot count is read when

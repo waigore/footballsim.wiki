@@ -4,8 +4,9 @@ A save runs **season after season**, not one podium and stop. Season 2 is the
 same save with season 1 archived; the rollover is one idempotent step on the
 shared clock. The screens live in [UX — Transfer hub](transfer-hub) and
 [UX — League season](ux/league-season); the schema and rollover order are
-[DR-20261128-30](dr-20261128-30), and ageing is
-[DR-20261128-25](dr-20261128-25).
+[DR-20261128-30](dr-20261128-30), ageing is
+[DR-20261128-25](dr-20261128-25) and development is
+[DR-20261208-07](dr-20261208-07).
 
 ## Season-scoped data
 
@@ -83,14 +84,15 @@ repair itself — shedding back to its ceiling, selling a shed-eligible player
 where it can, releasing as a last resort, and listing a previously unlisted
 player again when there is room ([DR-20261130-04](dr-20261130-04)).
 
-## Ageing, retirement and no development
+## Ageing, retirement and development
 
 - Age comes from `date_of_birth` where present, otherwise the stored age + 1.
 - **Retirement:** chance `0.4 + 0.15 × (age − 35)` from 35, and certain at 40. A
   retiring player frees his contract and every registration.
-- **No development:** OVR is static across seasons. A 24-year-old and a
-  34-year-old with the same card play the same. Training and player growth stay
-  out of scope ([DR-20261128-25](dr-20261128-25)).
+- **Development:** every card grows and declines on a seeded monthly curve,
+  shaped by club facilities, coaching and mentoring; youth stage in a separate
+  academy until promoted ([Player development](player-development),
+  [DR-20261208-07](dr-20261208-07)). Training schedules stay out of scope.
 - **The treatment room carries; the book does not fully close:** a rolled-over
   season resets every yellow tally, but an **open injury carries** into the new
   season with its remaining days and keeps healing by calendar days, and an
@@ -138,7 +140,8 @@ new-save prompt; nothing is backfilled or migrated
 
 ## What multi-season does not do
 
-- No training, no development, no player decline.
+- No training schedules. Player growth and decline are live
+  ([Player development](player-development)).
 - No mid-season seed refresh of a live save.
 - No mid-season shape rewrite: the UEFA access list rolls only at the rollover,
   under the two-season base lag and the one-season EPS/title-holder lag.

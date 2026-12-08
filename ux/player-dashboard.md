@@ -15,6 +15,7 @@
 | Header | Club abbreviation, player name, `CLUB · POSITION · #NUMBER · AGE · NATIONALITY` |
 | Summary | Overall, position, role, height, starting XI or bench; while the season has him out, one more cell reads `STATUS` — `INJ`, `BAN` (naming the competition that serves it, e.g. `BAN · CHAMPIONSHIP`) or `CUP` (a `CUP-TIED · <competition>` reading), then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)), `BACK AFTER SEASON` when a later season serves it, or `LAPSES AT SEASON END` |
 | Attributes | One shared `SIMPLIFIED` / `FULL` preference ([DR-20261128-20](dr-20261128-20)). **Simplified** (the default): six bars (Pace…Physical) or five keeper bars (Diving…Speed). **Full**: the whole sub-stat sheet as a compact multi-column grid — `ATTACKING`, `SKILL`, `MOVEMENT`, `POWER`, `MENTALITY`, `DEFENDING` (three columns on a desktop body, two on a phone), then a `CARD` block naming the source (`SOFIFA` or `SYNTHESIZED`) with potential, weak foot, skill moves and international reputation. The `SIMPLIFIED` / `FULL` door sits under the section head |
+| Development | Current and potential overall, phase (`GROWING` / `PEAK` / `DECLINING`), peak age, and a `ROSTER` cell reading `ACADEMY` for a youth. An `OVERVIEW | BY FAMILY` door under the head: **Overview** draws a `curve` of OVR by age — a solid historical line, a gold current marker, a dashed expected projection from `DevelopmentCurve.project`, and a peak tick; **By Family** is a compact table of the four outfield (or five keeper) stat families with average, peak, phase and a trend arrow ([Player development](player-development), [DR-20261208-07](dr-20261208-07)) |
 | Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
 | In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded. While a season is open it is the save's own line — `IN FOOTBALLSIM · SEASON`: apps, goals, assists, cards (the season keeps no per-match shots or rating) |
@@ -23,6 +24,11 @@
 | Competition chip | The competition the player's club plays in, under the club chip; tap to walk to that hub ([DR-20261126-01](dr-20261126-01)) |
 
 ## Actions
+
+- An academy player's **Development** section carries a `PROMOTE` door when
+  `AcademyPromotion.can_promote(id, "god")` allows it, behind the shared
+  `ConfirmSheet`; a blocked promotion reads `TOO YOUNG` / `LIST FULL` / `NO CLUB`
+  instead ([DR-20261208-07](dr-20261208-07)).
 
 - The `SIMPLIFIED` / `FULL` door flips the attribute reading; the choice is one
   preference shared with the squad table and the in-match card

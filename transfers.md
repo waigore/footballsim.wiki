@@ -386,9 +386,10 @@ While a war is open, god holds two:
 
 ## What the market does not do
 
-- **No player development.** An OVR is static across seasons; ageing retires a
-  player and never improves or declines him ([Multi-season](multi-season),
-  [DR-20261128-25](dr-20261128-25)).
+- **Academy players are not for sale.** Youth stage in a separate academy roster
+  with no senior contract, registration or market entry until promoted; a deal or
+  loan targeting an academy player is refused with `academy_player`
+  ([Player development](player-development), [DR-20261208-07](dr-20261208-07)).
 - **No live FX.** One pound base unit; display currency is a setting, not a rate
   movement ([Finances](finances), [DR-20261128-24](dr-20261128-24)).
 - **No UEFA financial rule set.** FFP is domestic only

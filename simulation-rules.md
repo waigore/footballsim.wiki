@@ -28,7 +28,8 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Multi-season | [Multi-season](multi-season) | specified — season-scoped schema and one ordered rollover ([DR-20261128-30](dr-20261128-30)) |
 | Registration and associations | [Registration and associations](registration) | specified — windows, per-competition lists, homegrown, permits ([DR-20261128-23](dr-20261128-23)) |
 | Market AI | [Market AI](market-ai) | specified — valuation, shortlists, activity, determinism ([DR-20261128-31](dr-20261128-31)) |
-| Youth intake | [Youth intake](youth-intake) | specified — intake, retirement, no development ([DR-20261128-25](dr-20261128-25)) |
+| Player development | [Player development](player-development) | playable — monthly per-stat curves, club grades, academy staging, promotion and graduation ([DR-20261208-07](dr-20261208-07)) |
+| Youth intake | [Youth intake](youth-intake) | specified — academy intake, promotion, retirement ([DR-20261208-07](dr-20261208-07)) |
 
 ## Conventions
 
