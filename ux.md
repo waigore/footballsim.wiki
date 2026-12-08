@@ -276,13 +276,16 @@ raw name is a defect, not a style choice.
 - **Two exceptions, both locked.** Match-HUD abbreviations are shirt tokens, not
   listings; market-news headlines are prose, not structured fields, so they are
   never entity-parsed.
-- **CI enforces it.** `tools/lint_entity_doors.py` runs inside `static-lints`
+- **CI enforces it.** `tools/lint/lint_entity_doors.py` runs inside `static-lints`
   and fails a registered surface that paints a name with no door or flag; new
-  surfaces join `data/entity_surfaces.json`, and the exceptions/pending budgets
-  may only shrink ([DR-20261208-01](dr-20261208-01), issues #1312, #1313).
+  surfaces join `data/entity_surfaces.json`, and the exceptions budget and the
+  pending budget may only shrink. The pending list reached zero, so a surface
+  that still paints a bare name fails outright
+  ([DR-20261208-01](dr-20261208-01), [DR-20261208-02](dr-20261208-02),
+  issues #1312, #1313).
 
 Rule from [issue #1312](https://github.com/waigore/footballsim/issues/1312)
-([DR-20261208-01](dr-20261208-01)).
+([DR-20261208-01](dr-20261208-01), [DR-20261208-02](dr-20261208-02)).
 
 ## Global search
 

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261208-02](dr-20261208-02) | The rest of the inventory wears its flag, and the pending budget is zero | accepted | presentation |
 | [DR-20261208-01](dr-20261208-01) | A transfer board is a negotiation, and every entity name is a door | accepted | presentation |
 | [DR-20261206-06](dr-20261206-06) | The match card folds, steps through every stat, and counts a dispossession | accepted | presentation + rules-fidelity |
 | [DR-20261206-05](dr-20261206-05) | France is the eighth licensed nation, and nationality is a treaty set | accepted | god-mode-season |
