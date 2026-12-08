@@ -4,6 +4,9 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261208-05](dr-20261208-05) | A load row names its leagues by id, its last save, and the open season | accepted | presentation |
+| [DR-20261208-04](dr-20261208-04) | A goal's commentary reads the score home first | accepted | rules-fidelity |
+| [DR-20261208-03](dr-20261208-03) | The FULL table's captions and heads are one stack that tracks the reading floor | accepted | presentation |
 | [DR-20261208-02](dr-20261208-02) | The rest of the inventory wears its flag, and the pending budget is zero | accepted | presentation |
 | [DR-20261208-01](dr-20261208-01) | A transfer board is a negotiation, and every entity name is a door | accepted | presentation |
 | [DR-20261206-06](dr-20261206-06) | The match card folds, steps through every stat, and counts a dispossession | accepted | presentation + rules-fidelity |

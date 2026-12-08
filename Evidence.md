@@ -412,4 +412,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1305 tools/ concern-folder reorg + CI scratch redirect | ready for review (merged #1324, #1329, #1350) | [evidence/issue-1305](evidence/issue-1305) |
 | #1306 lint_dupes.py: similarity + structure DRY gate in CI | ready for review (merged #1321) | [evidence/issue-1306](evidence/issue-1306) |
 | #1312 Club country flags and clickable club/player names everywhere | resolved (merged #1355) | [evidence/issue-1312](issue-1312) |
+| #1334 The league table's OVERALL/HOME captions cover the P and W headers on a Retina desktop | ready for review | [evidence/issue-1334](evidence/issue-1334) |
+| #1339 Away goals print the score the other way round in the match report | ready for review | [evidence/issue-1339](evidence/issue-1339) |
+| #1340 Load League rows print every competition name, so identical saves cannot be told apart | ready for review | [evidence/issue-1340](evidence/issue-1340) |
+
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.

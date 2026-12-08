@@ -1,3 +1,18 @@
+## DR-20261208-05 — A load row names its leagues by id, its last save, and the open season
+- **Change:** load rows paint competition ids joined with `+` (UEFA's `UCL`/`UEL`/`UECL` appended when on), print how long ago the save was written from its own stamp, mark the open season's row `CURRENT`, and both `CREATE SEASON` and `SAVE AS` raise `OVERWRITE SAVE?` before a taken display name is reused, removing the old saves only after the new one commits.
+- **Impact:** Wiki: UX — League season, Design Records, Design Changelog, evidence/issue-1340; code: `league_save_catalog.gd`, `league_load_sheet.gd`, `start_save_rows.gd`, the new `league_overwrite.gd` and its screen wiring, `tools/ux_vlm/screens.yaml`, load-sheet / start-board / save / surface suites; issue #1340.
+- **Record:** [DR-20261208-05](dr-20261208-05)
+
+## DR-20261208-04 — A goal's commentary reads the score home first
+- **Change:** a goal's commentary line names the score in fixture order (home short, home goals, away goals, away short) on the live feed, the stored clip and the report alike, while lead words stay scorer-relative; the goal event carries home/away shorts and totals, and goals stored before the change keep their recorded shape.
+- **Impact:** Wiki: UX — League season, Design Records, Design Changelog, evidence/issue-1339; code: `commentary.gd`, `commentary_render.gd`, `goal_highlight.gd`, `match_engine_rules.gd`, commentary and highlight suites; issue #1339.
+- **Record:** [DR-20261208-04](dr-20261208-04)
+
+## DR-20261208-03 — The FULL table's captions and heads are one stack that tracks the reading floor
+- **Change:** the FULL table's group captions and column heads are one two-tier `ChromeRhythm` stack whose bands follow `ChromeDensity.read_size`, holding the 8-unit clear between the caption and head glyph boxes at every density; head labels are anchored at their band's top and the touch pose comes from the layout item, with the dense 12-unit band and 22-unit pitch unchanged.
+- **Impact:** Wiki: UX — League season, Design Records, Design Changelog, evidence/issue-1334; code: `league_table_head.gd`, `table_board.gd`, `league_form_columns.gd`, `league_table_layout.gd`, `league_table_view.gd`, `tests/test_league_table_chrome.gd`; issue #1334.
+- **Record:** [DR-20261208-03](dr-20261208-03)
+
 ## DR-20261208-02 — The rest of the inventory wears its flag, and the pending budget is zero
 - **Change:** every listing surface in the registry now uses `EntityLabel` — the league table and its side rail, the calendar, the roundup and single report (header, captions and event lines), the stats sheet and leaderboard, the jobs hub / job / appoint sheets, the cup hub, rounds, bracket and draw, Europe and CONMEBOL hub cards, stage tables, ties, entrants and rankings, the season podium (champion, runner-up, places, honours), teams of interest, the fixture picker, the pre-match briefing (club heading and each starting player), and the encyclopedia team and player pages — so the `pending` list is empty and its budget is zero.
 - **Impact:** Wiki: UX, Design Records, Design Changelog, evidence/issue-1312; code: `entity_label.gd` (flag slot painter, door builders), the listing sheets and their pooled rows/cards, `league_screen_pages.gd`, `league_body.gd`, `wiki_header.gd`, `wiki_chrome_view.gd`, `plan_row.gd`, `plan_compact_card.gd`, `pre_match*`, `data/entity_surfaces.json`, `tools/lint/lint_entity_doors.py`, `tests/test_entity_doors.gd`; issue #1312.
