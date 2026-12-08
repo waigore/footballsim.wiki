@@ -10,7 +10,7 @@
 
 ## DR-20261208-03 — The FULL table's captions and heads are one stack that tracks the reading floor
 - **Change:** the FULL table's group captions and column heads are one two-tier `ChromeRhythm` stack whose bands follow `ChromeDensity.read_size`, holding the 8-unit clear between the caption and head glyph boxes at every density; head labels are anchored at their band's top and the touch pose comes from the layout item, with the dense 12-unit band and 22-unit pitch unchanged.
-- **Impact:** Wiki: UX — League season, Design Records, Design Changelog, evidence/issue-1334; code: `league_table_head.gd`, `table_board.gd`, `league_form_columns.gd`, `league_table_layout.gd`, `league_table_view.gd`, `tests/test_league_table_chrome.gd`; issue #1334.
+- **Impact:** Wiki: UX — League season, Design Records, Design Changelog, evidence/issue-1334; code: `league_table_head.gd`, `table_board.gd`, `tests/test_league_table_chrome.gd`; issue #1334.
 - **Record:** [DR-20261208-03](dr-20261208-03)
 
 ## DR-20261208-02 — The rest of the inventory wears its flag, and the pending budget is zero
