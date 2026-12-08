@@ -1,7 +1,9 @@
 # Evidence — issue #1340
 
 - Issue: https://github.com/waigore/footballsim/issues/1340
-- PRs: https://github.com/waigore/footballsim/pull/1398
+- PRs: https://github.com/waigore/footballsim/pull/1402 (the load row: id badge,
+  save clock, CURRENT) and https://github.com/waigore/footballsim/pull/1405 (the
+  name question: `find_by_name`, `OVERWRITE SAVE?`)
 - Platform(s) exercised: macOS Retina desktop at 1600×900 through the real
   `main.tscn` scene (in-engine viewport capture, `tools/shots/league_save_shots.gd`),
   the CI `ux-vlm` live capture on Linux, and the load-sheet / start-board /
