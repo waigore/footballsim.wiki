@@ -406,4 +406,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1049 Calendar day marks collapse every UEFA competition to C and run together | resolved (merged #1063) | [evidence/issue-1049](issue-1049) |
 | #1104 South America + CONMEBOL (container) | resolved (merged #1118, #1121, #1122, #1128, #1129, #1133) | [evidence/issue-1104](issue-1104) |
 | #1154 Opponents crowd the thrower on throw-ins | ready for review (merged #1164) | [evidence/issue-1154](evidence/issue-1154) |
+| #1302 Tooling DRY: dedupe tools/ and add a similarity CI gate (container) | ready for review (merged #1318, #1320, #1321, #1324, #1329, #1350) | [evidence/issue-1302](evidence/issue-1302) |
+| #1303 Shared shots harness: slim 81 evidence drivers | ready for review (merged #1320) | [evidence/issue-1303](evidence/issue-1303) |
+| #1304 Generated constraint shims under tools/constraints/ | ready for review (merged #1318) | [evidence/issue-1304](evidence/issue-1304) |
+| #1305 tools/ concern-folder reorg + CI scratch redirect | ready for review (merged #1324, #1329, #1350) | [evidence/issue-1305](evidence/issue-1305) |
+| #1306 lint_dupes.py: similarity + structure DRY gate in CI | ready for review (merged #1321) | [evidence/issue-1306](evidence/issue-1306) |
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
