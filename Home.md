@@ -12,5 +12,6 @@ Sources of truth for product behavior. In-repo `docs/` stay short (pillars, rubr
 | [Sim architecture](dr-20261128-39) | Sim package map, one-way dependency DAG, the season bridge |
 | [Design Changelog](design-changelog) | Newest-first digest of records |
 | [Evidence](Evidence) | Issue proof (screenshots, logs) |
+| [Profiling](profiling) | Hot CPU profiling playbook: scenarios, Perfetto/Tracy recipes, before/after loop |
 
 **Same-change rule:** behavior, rules, or player-facing UX changes update the matching wiki pages with the code.
