@@ -411,5 +411,5 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1304 Generated constraint shims under tools/constraints/ | ready for review (merged #1318) | [evidence/issue-1304](evidence/issue-1304) |
 | #1305 tools/ concern-folder reorg + CI scratch redirect | ready for review (merged #1324, #1329, #1350) | [evidence/issue-1305](evidence/issue-1305) |
 | #1306 lint_dupes.py: similarity + structure DRY gate in CI | ready for review (merged #1321) | [evidence/issue-1306](evidence/issue-1306) |
-| #1312 Club country flags and clickable club/player names everywhere | ready for review (PR #1355) | [evidence/issue-1312](issue-1312) |
+| #1312 Club country flags and clickable club/player names everywhere | resolved (merged #1355) | [evidence/issue-1312](issue-1312) |
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
