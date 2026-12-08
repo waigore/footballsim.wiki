@@ -75,16 +75,16 @@ allocation.
 ## Entrants
 
 Only the six shipped associations enter real clubs: England, Spain, Germany,
-Italy, the Netherlands and France. Every other association that appears in the 2026/27
+Italy, the Netherlands, France and Portugal. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
 competition. It is not licensed data, and no page claims otherwise.
 
 The seed fills **237 places**: 81 in the Champions League, 45 in the Europa League
-and 111 in the Conference League. Forty-four are real clubs — nine English,
-eight Spanish, seven German, seven Italian, six Dutch and seven French — and the
-other 193 are stubs from the other associations. Every entrant is a club the encyclopedia can
+and 111 in the Conference League. Forty-nine are real clubs — nine English,
+eight Spanish, seven German, seven Italian, six Dutch, seven French and five
+Portuguese — and the other 188 are stubs from the other associations. Every entrant is a club the encyclopedia can
 open: a foreign club the shipped countries never play still has a name, a country
 and eleven starters.
 
@@ -110,6 +110,16 @@ resolved per association — `cup_of(iso, competition)` reads the Coupe de Franc
 never the FA Cup. Season one replaces the seven historical French UEFA stubs
 (Paris Saint-Germain, Lens, Lille, Lyon, Marseille, Rennes, Monaco) with the real
 Ligue 1 clubs in those same slots; AS Monaco stays French.
+
+**Portugal (frozen rank 7, #1363)** fills its five places from Liga Portugal 1 and
+the Taça de Portugal at season one: 1st–2nd into the Champions League league
+phase, the Taça de Portugal winner into the Europa League league phase, 3rd into
+UEL second qualifying round and 4th into the Conference League second qualifying
+round. Its cup slot reads the Taça de Portugal per association. Season one
+replaces the five Portuguese UEFA stubs (Porto, Sporting CP, Torreense, Benfica,
+Braga) with the real Liga Portugal 1 clubs. No `playoff` slot: were Portugal to
+move to rank 6 under the live coefficients, 5th would fill its Conference League
+place from the league table, never a Dutch play-off winner.
 
 
 **Season one** fills the shipped associations' places from the 2025/26 outcomes

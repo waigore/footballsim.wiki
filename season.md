@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — nineteen leagues across eight nations (the English, Spanish, German, Italian, Dutch and French pyramids, plus the Brazilian and Argentine pairs), their seventeen cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
+| Shipped game | `data/pl_seed.sqlite` — twenty-three leagues across nine nations (the English, Spanish, German, Italian, Dutch, French and Portuguese pyramids, plus the Brazilian and Argentine pairs), their twenty cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -262,11 +262,12 @@ figures; there is no separate home or away points total.
 
 ## Linked tiers
 
-The seed ships six countries as **chains**: England from the Premier League
-down to the National League, the German pair, the Italian pair
-([DR-20261128-18](dr-20261128-18)), the Spanish pyramid through Segunda
-Federación ([DR-20261128-33](dr-20261128-33), [DR-20261206-03](dr-20261206-03)),
-the Dutch pair and the French pair (Ligue 1 over Ligue 2).
+The seed ships seven European countries (plus the Brazilian and Argentine
+pairs) as **chains**: England from the Premier League down to the National
+League, the German pair, the Italian pair ([DR-20261128-18](dr-20261128-18)), the
+Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
+[DR-20261206-03](dr-20261206-03)), the Dutch pair, the French pair (Ligue 1 over
+Ligue 2) and the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -279,6 +280,7 @@ next to another.
 | Spain | La Liga · La Liga 2 (20 · 22) · Primera Federación (2×20) · Segunda Federación (5×18) |
 | Netherlands | Eredivisie (18) · Eerste Divisie (20) |
 | France | Ligue 1 · Ligue 2 (18 each; AS Monaco counts as French) |
+| Portugal | Liga Portugal 1 · Liga Portugal 2 (18 each; Benfica B and Porto B are reserves) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 
@@ -456,6 +458,43 @@ table (5 / 10 / 15). The real LFP (from 2025/26) uses an 8-step tiebreaker (goal
 difference, head-to-head points, head-to-head goal difference, goals for, wins,
 away wins, discipline, lots) and a pooled five-yellow suspension across Ligue 1,
 Ligue 2, the Coupe de France and the Trophée des Champions.
+
+### Portuguese place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| Liga Portugal 1 (`LP1`) | — | 16th into the play-off | 17–18 → Liga Portugal 2 |
+| Liga Portugal 2 (`LP2`) | 1–2 (next eligible) | next eligible club after the automatic places | none: the bottom two read `RELEGATED` only |
+
+Liga Portugal 1 ships 2 / 1 / 1 Europe (1st–2nd to the Champions League league
+phase, the Taça de Portugal winner to the Europa League league phase, 3rd to UEL
+Q2 and 4th to UECL Q2 at season one's frozen rank 7).
+
+**The two-leg play-off.** Liga Portugal 1's 16th meets the next **eligible** Liga
+Portugal 2 club after the two automatic promotion places (usually 3rd). **Two
+legs**; the leg order is a **50/50 draw from the season seed at settle time**, a
+settle-time synthetic tie with no calendar rows, and the bracket prints the drawn
+order. **No away goals**; a level aggregate after leg two goes to extra time,
+then penalties. The swap is conditional — two up and two down when the Liga
+Portugal 1 club survives, three up and three down when the Liga Portugal 2 club
+wins — so both leagues stay at eighteen.
+
+**Reserve sides.** Benfica B and Porto B play in Liga Portugal 2 with
+`reserve_of` pointing at their seniors. A reserve side can be relegated but
+**never** takes a promotion or play-off place: those pass to the next eligible
+club. Senior and reserve cannot share a professional tier (the Spanish rule); as
+Portugal has no playable tier below Liga Portugal 2, a reserve whose senior
+relegates into its tier leaves the playable pyramid: it reads `RELEGATED` with
+the named reason `SENIOR ENTERED THE TIER`, keeps its identity, and stays
+drawable into the Taça de Portugal as a lower-tier club. Liga Portugal 2 stays at
+eighteen (one in, one out).
+
+**The closed floor.** Liga 3 and the Liga Portugal 2 / Liga 3 play-off are out of
+scope; Liga Portugal 2's 17th and 18th read `RELEGATED` only.
+
+**A known simplification.** The game keeps its house European tiebreaker and
+per-competition yellow-card table; the real Liga Portugal tiebreak differences
+are noted here rather than implemented.
 
 ### Brazilian place bands (2026)
 

@@ -4,7 +4,8 @@ The domestic cups run **beside the leagues on the same season clock**: England's
 FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
 Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
 Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; France's Coupe de
-France and Trophée des Champions; Brazil's Copa do Brasil and Supercopa Rei; and
+France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga and
+Supertaça Cândido de Oliveira; Brazil's Copa do Brasil and Supercopa Rei; and
 Argentina's Copa Argentina and Supercopa Argentina.
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
@@ -32,6 +33,9 @@ league play-offs already use — extra time and penalties, no away goals.
 | Netherlands | Johan Cruijff Schaal (`JCS`) | 2 | one match | no place |
 | France | Coupe de France (`CDF`) | 110 | Round 8 (46 ties) then Round of 64 → final, single-leg | UEL league phase |
 | France | Trophée des Champions (`TDC`) | 2 | one match, neutral venue | no place |
+| Portugal | Taça de Portugal (`TDP`) | 58 | R1–QF single leg, two-leg semis, neutral final | UEL league phase |
+| Portugal | Taça da Liga (`TDL`) | 8 | seeded single-leg QF, Final Four at Braga | no place |
+| Portugal | Supertaça (`SCO`) | 2 | one match, neutral venue | no place |
 | Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
@@ -67,6 +71,8 @@ them (§Season two and later).
 | Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs |
 | KNVB Beker | Round 1: 18 Eredivisie + 20 Eerste Divisie + 26 amateur stubs (the real 64-club field, cut to the seed) |
 | Coupe de France | Round 8: 18 Ligue 2 + 74 lower-tier `CDF-*` stubs (the real 92-club field, 46 ties); round of 64: the 18 Ligue 1 clubs join the 46 Round 8 winners |
+| Taça de Portugal | Round 1: 24 lower-tier `POR-*` stubs (12 ties); round 2: 12 winners + 16 Liga Portugal 2 non-reserve clubs (14 ties); round 3: 14 winners + 18 Liga Portugal 1 clubs (32 clubs, 16 ties) |
+| Taça da Liga | Eight clubs from the prior season: Liga Portugal 1 1st–6th + Liga Portugal 2 1st–2nd (a reserve place passes down the eligible LP2 order; an LP2-off save reads LP1 7th–8th) |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
@@ -124,6 +130,8 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Copa do Brasil | Open draw; the higher-division club hosts R1–R2 (single leg), two legs from R3; the final is neutral |
 | Copa Argentina | Six single-leg rounds, every round at a **neutral venue**; open draw |
 | Coupe de France | Open draw; the first club drawn hosts unless the second is **two divisions lower** (`lower_two`), then the lower club hosts; the final is neutral |
+| Taça de Portugal | `lower` hosting: the lower-division club hosts a single leg (same division → the first club drawn); the semi-final puts leg one at the lower club; the final is neutral at the Estádio Nacional |
+| Taça da Liga | Quarter-finals are single legs seeded by prior-season place (1 v 8, 2 v 7, 3 v 6, 4 v 5), hosted by the higher place; semi-finals and final are at the Estádio Municipal de Braga |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -192,6 +200,10 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Coupe de France R8–SF | penalties, no extra time | — |
 | Coupe de France final | extra time, then penalties | — |
 | Trophée des Champions | penalties, no extra time | — |
+| Taça de Portugal R1–SF | extra time, then penalties | — |
+| Taça de Portugal final | extra time, then penalties | — |
+| Taça da Liga every round | penalties, no extra time | — |
+| Supertaça | penalties, no extra time | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout

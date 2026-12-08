@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261208-06](dr-20261208-06) | Portugal is the ninth licensed nation, with B teams that never promote | accepted | god-mode-season |
 | [DR-20261208-05](dr-20261208-05) | A load row names its leagues by id, its last save, and the open season | accepted | presentation |
 | [DR-20261208-04](dr-20261208-04) | A goal's commentary reads the score home first | accepted | rules-fidelity |
 | [DR-20261208-03](dr-20261208-03) | The FULL table's captions and heads are one stack that tracks the reading floor | accepted | presentation |
