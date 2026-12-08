@@ -4,9 +4,10 @@
 - PRs:
   - https://github.com/waigore/footballsim/pull/1332 (merged as 50fcc7c6) —
     desktop tier-0, capture aids, `docs/profiling.md`
-  - https://github.com/waigore/footballsim/pull/1351 — Android Perfetto, desktop
-    Tracy, wiki `Profiling` page
-  - https://github.com/waigore/footballsim/pull/1352 — `profile-game` skill
+  - https://github.com/waigore/footballsim/pull/1351 (merged as 5f8c4934) —
+    Android Perfetto, desktop Tracy, wiki `Profiling` page
+  - https://github.com/waigore/footballsim/pull/1352 (merged as b5b7fb10) —
+    `profile-game` skill
 - Wiki: [Profiling](profiling) · [docs/profiling.md](https://github.com/waigore/footballsim/blob/main/docs/profiling.md)
 - Platform(s) exercised: macOS desktop (PR 1), Linux desktop (PR 2), both stock
   Godot 4.7.2. Android Perfetto and desktop Tracy verified through their SQL and
