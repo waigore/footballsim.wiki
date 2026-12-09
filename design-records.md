@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261209-02](dr-20261209-02) | The league table's column heads stay pinned while the clubs scroll | accepted | presentation |
 | [DR-20261209-01](dr-20261209-01) | A player shortlist stores form and pins every market band | accepted | player-interest |
 | [DR-20261208-07](dr-20261208-07) | Cards develop monthly, and youth stage in a separate academy | accepted | player-development |
 | [DR-20261208-06](dr-20261208-06) | Portugal is the ninth licensed nation, with B teams that never promote | accepted | god-mode-season |
