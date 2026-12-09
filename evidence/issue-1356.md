@@ -1,7 +1,7 @@
 # Evidence — issue #1356 (player development and academies container)
 
 - Issue: https://github.com/waigore/footballsim/issues/1356
-- PRs: https://github.com/waigore/footballsim/pull/1395, https://github.com/waigore/footballsim/pull/1388, https://github.com/waigore/footballsim/pull/1418, https://github.com/waigore/footballsim/pull/1438, https://github.com/waigore/footballsim/pull/1449
+- PRs: https://github.com/waigore/footballsim/pull/1395, https://github.com/waigore/footballsim/pull/1388, https://github.com/waigore/footballsim/pull/1418, https://github.com/waigore/footballsim/pull/1438, https://github.com/waigore/footballsim/pull/1449, https://github.com/waigore/footballsim/pull/1452
 - Platform(s) exercised: Linux desktop + phone (touch) plus headless suites
 
 ## Expected
@@ -49,3 +49,7 @@ Every acceptance bullet is covered by a sub-issue page. Cards move up then down
 for a fixed seed across multi-season saves (tick + fuzz suites). Academy players
 stay out of senior selectors, 25 slots, wage bills and AI shortlists
 (`C-DEV-05`). `DR-20261128-25` reads `superseded by DR-20261208-07`.
+
+The container's acceptance is met. The only split-out item is the deferred
+Tier C Alloy model (#1451), opened from the #1362 deferral; Tiers A+B already
+pass CI.

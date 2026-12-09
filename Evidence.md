@@ -8,12 +8,12 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #1380 Players of Interest: panel, sheet, star, gold and long-press | ready for review (PR #1450) | [evidence/issue-1380](evidence/issue-1380) |
 | #1378 Players of Interest: wiki and Design Record | ready for review (wiki `ba8e76c`) | [evidence/issue-1378](evidence/issue-1378) |
-| #1356 Player development and academies (container) | ready for review (merged #1388, #1395, #1418, #1438, #1449) | [evidence/issue-1356](evidence/issue-1356) |
+| #1356 Player development and academies (container) | ready for review (merged #1388, #1395, #1418, #1438, #1449, #1452) | [evidence/issue-1356](evidence/issue-1356) |
 | #1357 Development sim curve, monthly tick and schema | ready for review (merged #1388, #1395) | [evidence/issue-1357](evidence/issue-1357) |
 | #1358 Academy roster, intake, promotion and eligibility | ready for review (merged #1418) | [evidence/issue-1358](evidence/issue-1358) |
 | #1359 Player wiki growth curve UI | ready for review (merged #1438) | [evidence/issue-1359](evidence/issue-1359) |
 | #1360 Club Academy and youth intake hub UI | ready for review (merged #1438) | [evidence/issue-1360](evidence/issue-1360) |
-| #1361 Wiki and Design Record supersession | ready for review (wiki `0440f38`, #1423) | [evidence/issue-1361](evidence/issue-1361) |
+| #1361 Wiki and Design Record supersession | ready for review (wiki `0440f38`, #1423, #1452) | [evidence/issue-1361](evidence/issue-1361) |
 | #1362 Formal verification for development | ready for review (merged #1418; domain restore #1449) | [evidence/issue-1362](evidence/issue-1362) |
 | #1439 Tier-2 gate failed on main | ready for review (merged #1447, #1448) | [evidence/issue-1439](evidence/issue-1439) |
 | #1301 Hot CPU profiling on desktop and Android | ready for review (merged #1332, #1351, #1352) | [evidence/issue-1301](issue-1301) |

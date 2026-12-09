@@ -1,7 +1,7 @@
 # Evidence — issue #1361 (wiki and Design Record supersession)
 
 - Issue: https://github.com/waigore/footballsim/issues/1361
-- PRs: wiki commit `0440f38`; https://github.com/waigore/footballsim/pull/1423
+- PRs: wiki commit `0440f38`; https://github.com/waigore/footballsim/pull/1423; https://github.com/waigore/footballsim/pull/1452
 - Platform(s) exercised: wiki + repo docs
 
 ## Expected
@@ -33,9 +33,9 @@ All 36 docs ≤ 500 words.
 ```
 
 Live rule pages (Youth intake, Multi-season, Player attributes, Transfers,
-Registration and associations, Simulation rules) carry no stale claims;
-`docs/deferred.md` keeps only the formal-verification follow-up, which #1449 now
-closes.
+Registration and associations, Simulation rules) carry no stale claims.
+`docs/deferred.md` now records the whole theme as live (PR #1452); the only
+remaining item is the deferred Tier C Alloy model, filed as #1451.
 
 ## Notes
 
