@@ -36,7 +36,7 @@ Runtime asserts:
 
 CI guard: `tools/lint/lint_sticky_heads.py --self-test` and
 `tools/lint/lint_sticky_heads.py`, backed by `data/sticky_heads.json`, run in
-`static-lints`. Local tier-1: 11-suite `sticky_heads` domain, 360 passed,
+`static-lints`. Local tier-1: 9-suite `sticky_heads` domain, 309 passed,
 patch coverage 94%.
 
 Live captures from the PR: [league table](images/ux-pr1469-league-table.png) ·
@@ -46,5 +46,5 @@ Live captures from the PR: [league table](images/ux-pr1469-league-table.png) ·
 
 ## Status
 
-PR open; the page moves to resolved when #1469 merges and the issue's
-`resolved` label is added.
+Merged in #1469. Tier-1 checks on the squash merge: `static-lints`,
+`constraints-lint`, `build`, `tests`, `e2e-smoke` and `ux-vlm` all pass.
