@@ -15,6 +15,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1360 Club Academy and youth intake hub UI | ready for review (merged #1438) | [evidence/issue-1360](evidence/issue-1360) |
 | #1361 Wiki and Design Record supersession | ready for review (wiki `0440f38`, #1423, #1452) | [evidence/issue-1361](evidence/issue-1361) |
 | #1362 Formal verification for development | ready for review (merged #1418; domain restore #1449) | [evidence/issue-1362](evidence/issue-1362) |
+| #1451 Player development: Tier C Alloy model | in progress (PR #1461) | [evidence/issue-1451](evidence/issue-1451) |
 | #1439 Tier-2 gate failed on main | ready for review (merged #1447, #1448) | [evidence/issue-1439](evidence/issue-1439) |
 | #1301 Hot CPU profiling on desktop and Android | ready for review (merged #1332, #1351, #1352) | [evidence/issue-1301](issue-1301) |
 | #1309 Transfer Negotiations, entity doors and the CI lint | ready for review (merged #1330) | [evidence/issue-1309](issue-1309) |
