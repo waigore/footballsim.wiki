@@ -55,6 +55,9 @@ each one to a defect plant, and `control_noop` keeps no `alloy` block.
 ## Notes
 
 - Registry tiers: six IDs move to `A, B, C`; `C-DEV-03` stays `A, B`.
-- Wiki `Development constraints` carries the Tier C dispatch; `docs/deferred.md`
-  no longer lists the gap.
+- Wiki `Development constraints` now lists the six modelled IDs as `A, B, C`,
+  states `C-DEV-03` stays `A, B`, and carries a Tier C dispatch section
+  pointing at `tools/formal/development/model.als` and its broken variants;
+  it no longer calls Tier C an unfiled gap. `docs/deferred.md` no longer lists
+  the gap.
 - No runtime behaviour change; the change surface is the formal harness and docs.
