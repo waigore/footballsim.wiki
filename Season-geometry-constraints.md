@@ -29,12 +29,13 @@ Tiers name the proof that owns the predicate:
 |----|---------|-------|
 | C-GEOM-01 | Every active league competition holds exactly the club count its rules declare. | A, B, C |
 | C-GEOM-02 | A club holds at most one live continental entry **per confederation**; a `drop:` row is the named exception. | A, C |
-| C-GEOM-03 | A club relegated out of the deepest active tier keeps its membership: no club sits outside a known league tier. | A, B, C |
+| C-GEOM-03 | A club relegated out of the deepest active tier keeps its membership: no club sits outside a known league tier. The Portuguese reserve side sent out of the closed LP2 floor is the named exception: it reads RELEGATED and lives in the lower-tier cup pool. | A, B, C |
 | C-GEOM-04 | A promotion and relegation pair swaps equal sizes, and every branch of a conditional swap is equal: a direct promotion against a direct relegation, and a play-off winner against the conditional relegation (the Dutch nacompetitie, the French Ligue 2 stepladder plus Ligue 1 barrage, and the Portuguese two-leg 16th-vs-eligible-LP2 play-off are the conditional cases). | A, C |
 | C-GEOM-05 | Cup pool membership matches the designed seeding rules: per-round counts, no double entry, real clubs (the Coupe de France's staggered Round 8 of 92 and Round of 64 of 18, the Taça de Portugal's 24/16/18 stagger, and the Trophée des Champions, Supertaça and Taça da Liga eight-club fields are such pools). | A, C |
 | C-GEOM-06 | Cup hosting follows the round's rule: a draw round keeps the first club drawn at home whatever the tiers, only a lower round moves the lower-tier club home, a `lower_two` round moves it only when the second club drawn is two divisions lower, and the FA Cup's first five proper rounds are marked draw. | A, B |
 | C-GEOM-07 | The six nacompetitie entrants are exactly four period places plus two by place, with no ineligible, duplicate or Jong club, and every period place is substituted inside its own period. | A, B |
 | C-GEOM-08 | Each association's entrants fill its access shape once each, the `playoff` slot kind is filled from the play-off winner only for the Netherlands (so a Portuguese rank-6 fill reads the league table), each association reads its own cup, and the Dutch cup fallback names the 5th (citing C-GEOM-02 for no double entry). | A |
+| C-GEOM-10 | A reserve side never shares its senior's tier and never holds a promotion or play-off place: Spain auto-drops its filial one tier when the senior enters it (and no filial enters La Liga), while Portugal sends the filial out of the closed LP2 floor as RELEGATED with the reason SENIOR ENTERED THE TIER and refills the tier from below so it keeps its declared size. | A |
 
 Brazil and Argentina extend these predicates rather than adding new ones:
 `C-GEOM-01` covers 20/20 (`BSA`/`BSB`), 30 in two 15-club zones (`APD`) and 36 in
@@ -55,11 +56,14 @@ cup pools. A silent extra club, a double European entry or a cup pool that drops
 a stub looks exactly like a result. The oracle reads the committed tables after
 the settle and the entry regeneration and reports any id the writers break.
 
-Two exceptions are named, not breaches. The **deepest tier** has no tier below
+Three exceptions are named, not breaches. The **deepest tier** has no tier below
 it, so a relegation there changes no membership and only the zone label reads
 `RELEGATED` (`C-GEOM-03`). The **European drop-down** lets an eliminated club
 keep its original live entry and add a `drop:` row in the competition below, so
-only non-drop rows count (`C-GEOM-02`).
+only non-drop rows count (`C-GEOM-02`). The Portuguese reserve sent out of the
+closed LP2 floor is the third named case: it keeps its club identity, reads
+`RELEGATED` with the reason `SENIOR ENTERED THE TIER`, and is replaced from
+below so LP2 holds 18 (`C-GEOM-03`, `C-GEOM-10`).
 
 ## The defect the cup invariant catches
 
