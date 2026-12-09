@@ -5,20 +5,22 @@
 | **Purpose** | One player: rating shape, real-world season, career, what he has done in Footballsim |
 | **Entry** | Squad row on a club page; **PROFILE ›** on the in-match player card |
 | **Exits** | `‹ BACK`/`Esc` → club page (or match); club chip → club page; `✕` |
-| **Top bar** | `‹ BACK`, `✕` and the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)) |
-| **Rules** | None — presentation only. Data: [DR-20261123-01](dr-20261123-01) |
+| **Top bar** | `‹ BACK`, the star toggle, `✕` and the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)) |
+| **Rules** | [Season § Players of Interest](season#players-of-interest). Data: [DR-20261123-01](dr-20261123-01) |
 
 ## Regions
 
 | Region | Contents |
 |--------|----------|
 | Header | Club abbreviation, player name, `CLUB · POSITION · #NUMBER · AGE · NATIONALITY` |
+| Star | The header's custom PNG star toggle, left of `✕`, while a season is open: desktop reads `STAR` / `STARRED` with the star in gold when starred; a compact phone is a 44×44 icon-only toggle so the title keeps its width. It writes the save's `player_interest` only and hides with no save open ([Season § Players of Interest](season#players-of-interest), [DR-20261209-01](dr-20261209-01)) |
 | Summary | Overall, position, role, height, starting XI or bench; while the season has him out, one more cell reads `STATUS` — `INJ`, `BAN` (naming the competition that serves it, e.g. `BAN · CHAMPIONSHIP`) or `CUP` (a `CUP-TIED · <competition>` reading), then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)), `BACK AFTER SEASON` when a later season serves it, or `LAPSES AT SEASON END` |
 | Attributes | One shared `SIMPLIFIED` / `FULL` preference ([DR-20261128-20](dr-20261128-20)). **Simplified** (the default): six bars (Pace…Physical) or five keeper bars (Diving…Speed). **Full**: the whole sub-stat sheet as a compact multi-column grid — `ATTACKING`, `SKILL`, `MOVEMENT`, `POWER`, `MENTALITY`, `DEFENDING` (three columns on a desktop body, two on a phone), then a `CARD` block naming the source (`SOFIFA` or `SYNTHESIZED`) with potential, weak foot, skill moves and international reputation. The `SIMPLIFIED` / `FULL` door sits under the section head |
 | Development | Current and potential overall, phase (`GROWING` / `PEAK` / `DECLINING`), peak age, and a `ROSTER` cell reading `ACADEMY` for a youth. An `OVERVIEW | BY FAMILY` door under the head: **Overview** draws a `curve` of OVR by age — a solid historical line, a gold current marker, a dashed expected projection from `DevelopmentCurve.project`, and a peak tick; **By Family** is a compact table of the four outfield (or five keeper) stat families with average, peak, phase and a trend arrow ([Player development](player-development), [DR-20261208-07](dr-20261208-07)) |
 | Season | Apps, starts, goals, assists, minutes, cards — the 2026-27 snapshot |
+| Form | While a season is open, the `FORM` block: the rolling average and the last up to five ratings from `player_form` (`[4.0, 10.0]`), coloured green at `≥7.5`, neutral at `6.0–7.4` and red below `6.0`, or `—` with no appearances. A watched and an auto appearance both write it; transfer survives, retirement and rollover clear it ([Player development](player-development) §Player form) |
 | Career | Apps, goals, assists (best effort; a dash where the source has none) |
-| In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded. While a season is open it is the save's own line — `IN FOOTBALLSIM · SEASON`: apps, goals, assists, cards (the season keeps no per-match shots or rating) |
+| In Footballsim | Apps, goals, assists, shots, passes, average rating once recorded. While a season is open it is the save's own line — `IN FOOTBALLSIM · SEASON`: apps, goals, assists, cards — while per-match ratings live in the `FORM` block (the season keeps no per-match shots) |
 | Match by match | While a league season is open, his own goals, assists, cards and injuries fixture by fixture under `IN FOOTBALLSIM · MATCH BY MATCH`: the day, the gameweek, the opponent as `ARS (H)` / `ARS (A)`, the score and what he did (`2 GOALS (1 PEN)`, `1 OWN GOAL`, `1 ASSIST`, `BOOKED`, `SENT OFF`, `INJURED` — the minutes stay in the report). Newest first, ten matches; each row opens the club he played ([DR-20261127-10](dr-20261127-10)). A game he watched and one the save auto-settled show the same kinds: a watched goal stores the helper the engine validated, so its `1 ASSIST` appears like an auto goal's ([DR-20261128-19](dr-20261128-19)), and an auto fixture marks its own goals at the watched rate, so its `1 OWN GOAL` appears like a watched night's ([DR-20261203-04](dr-20261203-04)) |
 | Club chip | Tap to walk to the club page |
 | Competition chip | The competition the player's club plays in, under the club chip; tap to walk to that hub ([DR-20261126-01](dr-20261126-01)) |
@@ -33,6 +35,7 @@
 - The `SIMPLIFIED` / `FULL` door flips the attribute reading; the choice is one
   preference shared with the squad table and the in-match card
   ([DR-20261128-20](dr-20261128-20)).
+- The star toggle writes the player shortlist; holding the player's name on any listing surface raises the same card ([UX §Holding a club or player name](ux#holding-a-club-or-player-name)).
 - The club chip and the competition chip are the links out of the page besides back.
 - A log row opens the opponent's club page, the same door a result row carries on the
   club page ([DR-20261127-10](dr-20261127-10)).
@@ -49,7 +52,9 @@
 | Out of the squad | The summary carries a `STATUS` cell with the kind, the serving competition for a ban, and his return day (or `LAPSES AT SEASON END`). A fit player shows no status at all, and a page opened outside a season never shows one |
 | Nothing in the log yet | The block says `NO GOALS OR CARDS YET  ·  HE HAS NOT SCORED, ASSISTED OR BEEN BOOKED IN THIS SAVE` |
 | More than ten logged matches | The block lists the ten most recent and adds `EARLIER MATCHES NOT LISTED  ·  ONLY THE MOST RECENT ARE SHOWN` |
-| No league season open | The match-by-match block is not drawn at all: a snapshot page keeps its own sections |
+| No league season open | The match-by-match block is not drawn at all: a snapshot page keeps its own sections, and the header star is hidden |
+| No appearances this season | The `FORM` block reads `—` instead of an average or pips |
+| Player starred | The header star reads `STARRED` with a gold star, and the player's name is gold wherever the season lists him |
 
 ## Platform notes
 

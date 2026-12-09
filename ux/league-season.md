@@ -17,12 +17,14 @@
 | Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` / `FORM` reading and sort state. **Compact** is `#`, the club's full name and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits, its group captions and column heads one two-tier `ChromeRhythm` stack whose bands track `ChromeDensity.read_size` with at least 8 units clear between the caption and head glyph boxes at every density ([DR-20261208-03](dr-20261208-03)); **Form** is `#`, club, the club's last five results as `W` / `D` / `L` pips, and `PTS` ([DR-20261128-12](dr-20261128-12)). Every table that labels a club names it in full — the table, the hub's side table, the Stats leaders and the encyclopedia's league, results, scorer and log tables alike — shortening a name wider than its column with an ellipsis ([DR-20261128-13](dr-20261128-13)). Every number column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier, plus `PLY` for a play-out place; every club row opens that club's team page; `BACK` top-left and the three reading doors alone in the bottom bar. **Brazil** paints LIB GS (1–4), LIB Q2 (5–6), SUD GS (7–12) and relegation (17–20), and its caption names the CBF order `PTS · WINS · GD · GF`. **Argentina** carries a table switcher: `APD` reads `APERTURA`, `CLAUSURA` (each with its zone tabs and knockout bracket), `ANNUAL` and `PROMEDIO`; `APN` reads `ZONE A`, `ZONE B`, the Final and the Reducido. The switcher stays readable on a phone as a scrolling tab line. **Spain's Primera and Segunda Federación** are group-first: the league tab carries a group switcher (`GROUP A`, `GROUP B`, …) and each group table paints its own promotion, play-off and relegation bands over that group's places; a filial's row is marked `· FILIAL` beside its name in every Spanish table, and the mark does not move the place number ([Season](season) §Spanish place bands) |
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league and placed on the same [Results grid](#results-grid) (two columns when wide, one when narrow, full-width heads restarting it); a future day puts `ADVANCE TO DATE` in the header, which force-Autos day by day to that date and leaves its fixtures unplayed; while it runs that door reads live `STOP · <N>` (days remaining, counting down) and the calendar line reads `<CURRENT_DATE> · <N> LEFT`, and pressing it (or `Esc` on desktop) stops at the next clean day boundary, landing `STOPPED AT <date>` with that day selected and unplayed ([DR-20261206-01](dr-20261206-01)); `BACK` top-left |
 | Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games are all forced to `WATCH`, and a new draw's ties land on Watch the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
+| Players of interest | The left panel's player shortlist beside Teams of Interest, across every active competition: `SEARCH PLAYERS` filters and lists matches with an `ADD` chip; `YOUR PLAYERS` lists each starred player as two concise lines — `Name · POS · OVR` and `Club · Next Fixture · Transfer Status` — with `REMOVE` and `n STARRED` in the header; 20 per page with `< PREV · PAGE X / Y · NEXT >` above one page; the empty state reads "No players yet — search above, star a player page, or long-press a player name anywhere."; a row opens the player page. Starring writes the shortlist only and never resyncs club Watch ([Season §Players of Interest](season#players-of-interest), [DR-20261209-01](dr-20261209-01)) |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
 | Roundup | Every result from the matchday just played as a compact grid of scorelines: one row per fixture holding the home club's full name, the score and the away club's full name, and nothing else — no goals, cards or injuries on the list ([Results grid](#results-grid)). A mixed day carries a league heading before each league's block and starts that block's own grid; a mixed day also carries sticky competition chips (`ALL` + one per competition with results) and a `FOLLOWED` filter over them ([Results filters](#results-filters)); tapping a row opens that fixture's report, which keeps its two event columns, its assist brackets, its `(OG)` marks and its goal clips; `BACK` top-left and `CONTINUE` top-right, which leaves the roundup for Today's Fixtures (or Stats, when that opened it) and settles nothing ([issue #326](https://github.com/waigore/footballsim/issues/326)) |
 | Pre-match | The briefing a watched fixture opens before the sim: both expected elevens on their own pitches, `OUT` lists, a manager quote per side, a desk blurb, `CONTINUE`, `SKIP`, `BACK` and a 10 s auto-advance ([UX — Pre-match](Pre-match)); the caption and desk copy name the fixture's own competition, and a mixed friendly names both sides' leagues |
 | Report | Big score line, then one column per club — its goals, cards and injuries in minute order, each with an icon; an assist rides its goal line in brackets and an own goal is marked `(OG)` under the side that gained it. A goal's commentary names the score in fixture order (home short, both totals, away short) wherever it appears — the live line, a stored clip or the report — while lead words stay scorer-relative ([DR-20261208-04](dr-20261208-04)). A goal carries that commentary line and a `▶ PLAY` chip that plays a ten-second clip — a simulated chance on an `AUTO` fixture, the live picture on a watched one ([Season](season) goal clips); a goal with no stored clip shows the text only. A report with no events prints the score line and nothing under it; `BACK` top-left |
 | System | The season's own save and exit actions, opened from the left panel's `SYSTEM` row: `QUICK SAVE` (rewrites this save), `SAVE AS` (writes a copy under a typed name; the season keeps playing its own file), `LOAD` (opens another save, unloading this one first), `MAIN MENU` (hides the hub and keeps the season waiting on the menu; [DR-20261201-01](dr-20261201-01)), `QUIT` (the shell's quit confirm); `BACK` top-left |
 | Podium | One section per active league — champion, runner-up, European places (or, for a promoting tier, its promotion block with the playoff third marked), relegated clubs, top scorer — then one `RELEGATION` line for the two-leg tie when the save runs both German tiers, a settled play-off bracket reads as one `PLAY-OFFS` line inside its own league's block naming the final's winner, and `BACK` top-left, `TABLE`, `MAIN MENU` |
+| Players of Interest · Season update | After `NEW SEASON` rollover, when one or more starred players retired, this brief opens before Today's Fixtures: each retired player's name, age, last club and `RETIRED · REMOVED FROM SHORTLIST`, with `CONTINUE` (lands on Today's Fixtures) and `PLAYERS OF INTEREST` (opens the shortlist). It stays on the save until dismissed, and is skipped silently when no starred player retired |
 
 ## League chrome
 
@@ -45,7 +47,8 @@ name does. The field is on every season sheet except New League and Load League;
 | `EUROPE` | The UEFA hub, shown only while the save runs the UEFA club competitions ([UX — Europe](europe)) |
 | `CONMEBOL` | The CONMEBOL hub, shown only while the save runs the CONMEBOL competitions ([UX — CONMEBOL](ux/conmebol)) |
 | `CALENDAR` | The fixture calendar |
-| `TEAMS OF INTEREST` | The shortlist and its search |
+| `TEAMS OF INTEREST` | The club shortlist and its search |
+| `PLAYERS OF INTEREST` | The player shortlist, its search and `REMOVE` |
 | `TRANSFERS` | The player market hub ([UX — Transfer hub](transfer-hub)) |
 | `JOBS` | The managerial job market ([UX — Jobs hub](jobs-hub)) |
 | `STATS` | Matchday reports and the podium |
@@ -422,7 +425,11 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
    and hold with a mouse — for its card (`FOLLOW <ABBR>` / `STOP FOLLOWING
    <ABBR>`); a short tap on the name still opens the row it belongs to, and the
    team page carries the same door in its header ([Season](season),
-   [DR-20261125-12](dr-20261125-12)).
+   [DR-20261125-12](dr-20261125-12)). A **player's** name holds to the same
+   grammar: the card wears the `PLAYERS OF INTEREST` eyebrow and one
+   `STAR PLAYER` / `REMOVE STAR` door; a short tap still opens the player page,
+   and starred names turn gold on the pitch, in leader tables, on report lines
+   and in transfer rows ([UX §Holding a club or player name](ux#holding-a-club-or-player-name)).
 3. **Continue** settles every `AUTO` fixture due today and then opens the next
    **Watch** the day still holds — the hint line reads `CONTINUE OPENS THE NEXT
    WATCH` while one is pending, so the main door never looks idle. When the day
@@ -477,6 +484,8 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
 | Follow / unfollow a club | Hold a club's name (`FOLLOW` / `STOP FOLLOWING` on its card), or the team page's header door, while a season is open | Press and hold the name; tap the card's door, or the header door |
+| Star / unstar a player | Hold a player's name (`STAR PLAYER` / `REMOVE STAR` on its card), or tap the Player Wiki header star, while a season is open; the shortlist's `SEARCH PLAYERS` and `REMOVE` do the same | Press and hold the name; tap the card's door, the header star, or the sheet's `REMOVE` |
+| Open the season update brief | It opens by itself after `NEW SEASON` when a starred player retired | Same |
 | Switch the table reading | Click `COMPACT`, `FULL` or `FORM` in the table's bottom bar | Tap the door |
 | Sort the table | Click a column header; click again to reverse | Tap the header |
 | Watch a goal | Click the `▶ PLAY` chip beside it, or press `1`–`9` for that goal | Tap the chip |
@@ -496,6 +505,8 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 | No saves | The load list says to start a New League |
 | Followed club's game | The row's club name is gold and the chip reads `FOLLOWED`; a tap on the row opens the match, there is no AUTO switch |
 | Follow card open | The card sits under the held name (above it when there is no room), naming the club and stating `FOLLOWED · ITS GAMES STAY ON WATCH` or `NOT FOLLOWED · FOLLOW TO KEEP ITS GAMES ON WATCH`; every press belongs to it — the door writes, anything else dismisses, `Esc` puts it away |
+| Player star card open | The card wears `PLAYERS OF INTEREST`, the player and his `POS · OVR`, and `STARRED · PINNED AT THE TOP OF TRANSFERS` or `NOT STARRED · STAR TO PIN IN TRANSFERS`; its one door writes the star and every other press dismisses. A starred name is gold wherever the season lists the player |
+| Season update brief | After `NEW SEASON` with one or more starred retirements, the brief lists each `RETIRED · REMOVED FROM SHORTLIST` until `CONTINUE` or `PLAYERS OF INTEREST`; reloading before dismissing reopens it, and with none it never appears |
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the hint line under the title reads `CONTINUE OPENS THE NEXT WATCH` |
 | Watched match at full time | The broadcast keeps its `FULL TIME` card, its line reading `PRESS SPACE` / `TAP TO RETURN TO THE SEASON`; no match control acts on the ended game |
 | Watched match left early | The hub comes back at once, its caption reads `FINISHING THE WATCHED MATCH`, and CONTINUE waits until the result lands by itself |
@@ -519,9 +530,10 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
   hub's fixture rows, their `AUTO`/`WATCH` doors and `SUGGEST WATCHES`, the
   table's club rows and column headers, the panel's `NAV` door, every sheet's
   `BACK` / header primary, the Stats chips and month stepper, the calendar's day
-  cells and month doors, the Teams of Interest rows and their `REMOVE`, and the
-  New League toggles and the table's three reading doors are laid at **44** design
-  units or more; a desktop keeps its
+  cells and month doors, the Teams of Interest and Players of Interest rows and
+  their `REMOVE`/pager doors, the Player Wiki's compact 44×44 star toggle, and
+  the New League toggles and the table's three reading doors are laid at **44**
+  design units or more; a desktop keeps its
   dense pitch ([DR-20261126-05](dr-20261126-05),
   [DR-20261128-02](dr-20261128-02), [DR-20261128-03](dr-20261128-03),
   [UX](ux#tap-targets)).
