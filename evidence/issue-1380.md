@@ -37,6 +37,8 @@ player hits, the pre-match hold and the compact star door.
 
 ## Status
 
-Ready for review. PR #1450 carries the code; the live UX capture is the `ux-vlm`
-job's `ux-vlm-shots` artifact. Merged PRs #1442, #1444 and #1445 carry the
-earlier panel, sheet, brief and wiki/HUD hold work.
+Merged in #1450. Tier-1 checks on the squash merge: `static-lints`,
+`constraints-lint`, `build`, `tests` (2m 9s), `e2e-smoke` (2m 25s) and `ux-vlm`
+(1m 23s) all pass; patch coverage 81%. The live captures are the `ux-vlm` shots
+listed in the PR. Merged PRs #1442, #1444 and #1445 carry the earlier panel,
+sheet, brief and wiki/HUD hold work.

@@ -30,4 +30,4 @@ including the two UX pages the reopening called out: `ux/league-season` and
 
 ## Status
 
-Ready for review. The UX pages are pushed on wiki `master` at `ba8e76c`.
+Resolved. The UX pages and the evidence index are pushed on wiki `master`.
