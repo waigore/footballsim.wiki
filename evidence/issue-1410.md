@@ -1,7 +1,7 @@
 # Evidence — issue #1410
 
 - Issue: https://github.com/waigore/footballsim/issues/1410
-- PR: https://github.com/waigore/footballsim/pull/1464
+- PRs: https://github.com/waigore/footballsim/pull/1464 (merged as 6b8f2588)
 - Platform(s) exercised: CI Linux renderer at 1600×900 (the `ux-vlm` live
   capture); phone design space 913×411 and 730×411 on the macOS renderer.
 
