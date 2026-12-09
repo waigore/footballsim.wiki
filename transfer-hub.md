@@ -163,6 +163,25 @@ each time it really changes. The same war rows appear
 on the Continue roundup digest, where a still-open war reads `STILL IN DEMAND`
 so interest opened days earlier stays visible.
 
+## Starred players pin every band
+
+A player on the save's shortlist ([Players of Interest](season#players-of-interest))
+is pinned above non-starred rows in every band — `LIVE INTEREST` (within open
+wars and within recent closed wars separately), `ON LOAN`, `NEWS`, `FREE
+AGENTS`, `TOP MOVERS`, `OPEN FEED` and the Continue day digest — while peer
+order holds inside each partition. Pinning runs **before** page slicing, so a
+starred player outside the old top-N cap still surfaces on page 1.
+
+- Every band shows inline `< PREV · PAGE X / Y · NEXT >` when its total exceeds
+  the page size (`LIVE INTEREST` 8, loans 12, news 8, free agents 8, movers 6,
+  `OPEN FEED` 25); the controls hide on a single page.
+- The digest expands past `DIGEST_ROWS` when a day holds more starred items than
+  the cap, so no starred headline is dropped.
+- A pinned row carries a gold left edge and gold ink. Club-only FFP rows carry
+  `player_id = ''` and are never pinned.
+- Presentation only: `MarketNewsWrite.worthy()`/`prune()`, deal outcomes, fees,
+  rumour generation and market AI are unchanged.
+
 ## The negotiation sheet — TRANSFER NEGOTIATIONS
 
 The chrome title is **TRANSFER NEGOTIATIONS**; the simulator keeps its noun

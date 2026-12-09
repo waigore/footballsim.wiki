@@ -231,13 +231,24 @@ player ages.
 Rule from [issue #99](https://github.com/waigore/footballsim/issues/99)
 (PR #101).
 
-## Holding a club name
+## Holding a club or player name
 
 A club's name is a door to its shortlist, not only to its page. Holding one —
 press and hold on touch, click and hold with a mouse — raises the Teams of
 Interest card for that club: its name, the rule in one line, and one door
 (`FOLLOW <ABBR>` / `STOP FOLLOWING <ABBR>`), with a ✕ and a press anywhere else
 to dismiss.
+
+A player's name is the same door to the **Players of Interest** shortlist. The
+card wears the `PLAYERS OF INTEREST` eyebrow, the player and his `POS · OVR`,
+the state line (`STARRED · PINNED AT THE TOP OF TRANSFERS` /
+`NOT STARRED · STAR TO PIN IN TRANSFERS`) and one door (`STAR PLAYER` /
+`REMOVE STAR`). It is live on the roster, scorer tables, the ledger, the Player
+Wiki title and body rows, the in-match focused player card
+(`hud_player_card.gd`) and player `NEWS` rows (keyed by the structured
+`market_news.player_id`, never prose). Match pitch tokens and the scoreboard
+abbreviations (`hud_top_band.gd`) stay excluded. A club-only FFP row keeps the
+club hold.
 
 - **Short taps are unchanged.** A tap still opens the club, the fixture or the
   card it always opened; a press only waits when a name is under it.
@@ -268,7 +279,7 @@ raw name is a defect, not a style choice.
   tie wears `ESP`; a Welsh club in the English pyramid wears `WAL`.
 - **Tapping the name opens the page**, and a sheet's own `BACK` returns where the
   reader was. Holding the name still raises the Teams of Interest card
-  ([Holding a club name](#holding-a-club-name)); the tap never overrides the hold.
+  ([Holding a club or player name](#holding-a-club-or-player-name)); the tap never overrides the hold.
 - **A row that already opens the club's story may stand in for the club door** —
   a live-interest row opens its negotiation sheet rather than the seller page —
   but it still carries the flag, and every club named *inside* that sheet is its
@@ -341,8 +352,9 @@ history or another hub's. Exactly one push per choice; choosing the page already
 top closes the list and stays put.
 
 **Hold.** A held **club** row raises the Teams of Interest card on the same 0.45 s
-clock ([Holding a club name](#holding-a-club-name)) and the list closes when the
-card opens. A player or manager row does nothing on hold.
+clock ([Holding a club or player name](#holding-a-club-or-player-name)) and the
+list closes when the card opens. A player row opens the star card; a manager row
+does nothing on hold.
 
 **Collapse preference.** One boolean in `user://prefs.cfg` under the UI section:
 expanded on desktop and collapsed on touch by default, overridden only once the

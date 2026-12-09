@@ -125,6 +125,15 @@ potential overall, growth phase, peak age, and a growth curve with a
 ([UX — Transfer hub](transfer-hub)). The club page gains an `ACADEMY` hub below
 `SQUAD` with the three grades and a youth table carrying a `PROMOTE` action.
 
+### Player form
+
+The season also shows a `FORM` block on the Player Wiki while a save is open:
+the rolling average and the last five ratings from `player_form`, on the same
+`[4.0, 10.0]` scale as the match rating, coloured green (`≥ 7.5`), neutral
+(`6.0–7.4`) or red (`< 6.0`), and `—` with no appearances. The block is omitted
+from the `PLAYERS OF INTEREST` shortlist rows, which stay concise. The exact
+write/skip/clear lifecycle is on [Season](season#players-of-interest).
+
 ## For agents
 
 - Code: `scripts/sim/development/` (the curve, families, seed, bootstrap, tick),

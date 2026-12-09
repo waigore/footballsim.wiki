@@ -14,7 +14,7 @@ mechanics source of truth; the screens live in
 | Owner | Holds |
 |-------|-------|
 | Shipped game | `data/pl_seed.sqlite` — twenty-three leagues across nine nations (the English, Spanish, German, Italian, Dutch, French and Portuguese pyramids, plus the Brazilian and Argentine pairs), their twenty cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
-| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest` |
+| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
 standings at its snapshot date (25 Nov 2026: eleven games in for the Premier
@@ -178,6 +178,40 @@ supercup, and every UEFA club competition, with one set of rules:
 
 See [DR-20261125-09](dr-20261125-09) and
 [DR-20261130-01](dr-20261130-01).
+
+## Players of Interest
+
+Beside the club shortlist a save keeps one **uncapped player shortlist**
+(`player_interest`). It is not split by competition; any player currently in
+`player` may be starred, including a free agent or a player in an inactive
+league. An unknown or retired id is refused.
+
+| Case | Behaviour |
+|------|-----------|
+| Star / unstar | Writes `player_interest` only. It never changes `league_fixture.watched` and never resyncs club Watch |
+| Transfer, loan, recall, option conversion, contract expiry | Star survives |
+| Promotion or relegation | Star survives |
+| Retirement | `SeasonAgeing.release()` deletes the player row and the star in the same step, and writes one `player_interest_update` row (name, age, last club, date) |
+| Season rollover | A starred retirement keeps its update for the season brief; a rollover with no starred retirement writes none |
+
+`player_form` stores each player's last **five competitive appearances**: a
+rating in `[4.0, 10.0]` plus the goals, assists, cards and result. It is written
+strictly when a competitive fixture settles — watched (`PLSimStats.rating`) and
+auto (deterministic formula on the same scale), synthetic play-off/relegation
+ties, and `ADVANCE TO DATE` force-Auto. It is never written for an unused bench
+player, a forfeit/void fixture or a single-match friendly, survives a
+mid-season transfer, deletes on retirement, and clears on rollover (per
+hemisphere on a two-continent save). It is shown on the **Player Wiki** only;
+list rows stay concise.
+
+A player is starred from the `PLAYERS OF INTEREST` sheet (search a player, or
+star one from a list row) or from the Player Wiki header. Holding a player name
+raises the same star card as holding a club name
+([Holding a club or player name](ux#holding-a-club-or-player-name)). The
+[transfer hub](transfer-hub) pins starred rows above all others.
+
+The named invariants are [C-PINT-01..07](player-interest-constraints), proved in
+CI.
 
 ## Fixtures
 
@@ -620,8 +654,9 @@ The club, player and competition pages read the save while it is open: each
 competition's own standings, its played fixtures, its scorer chart and each
 player's own line (apps, goals, assists, cards). The real-world snapshot keeps
 its own sections, labelled `SNAPSHOT`, so a page never shows a season table
-beside snapshot results. The season keeps no per-match shots or rating — an auto
-result is synthetic — so a player's line does not promise them. See
+beside snapshot results. The season keeps no per-match shots for an auto
+result, which is synthetic; it does store a competitive appearance rating in
+`player_form` for the Player Wiki ([Players of Interest](#players-of-interest)). See
 [DR-20261125-08](dr-20261125-08); the per-competition hub is
 [DR-20261126-01](dr-20261126-01).
 
