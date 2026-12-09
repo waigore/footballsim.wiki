@@ -99,5 +99,7 @@ touch pose ([DR-20261128-02](dr-20261128-02)), and no European action is
 hover-only. Every coefficient figure — on the rankings sheet, the club page and
 the entrants list — is reachable by tap and by keyboard. The league-phase table
 lists its columns the same way the domestic table does, scrolls sideways rather
-than truncating a club name, and the bracket folds to one round per screen on a
-phone with the same `BACK` history.
+than truncating a club name, and keeps its column heads readable while the rows
+scroll — scrolling with them until the clip top, then sticking until the table
+ends ([DR-20261209-02](dr-20261209-02)) — and the bracket folds to one round per
+screen on a phone with the same `BACK` history.
