@@ -6,6 +6,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1380 Players of Interest: panel, sheet, star, gold and long-press | ready for review (PR #1450) | [evidence/issue-1380](evidence/issue-1380) |
+| #1378 Players of Interest: wiki and Design Record | ready for review (wiki `ba8e76c`) | [evidence/issue-1378](evidence/issue-1378) |
 | #1356 Player development and academies (container) | ready for review (merged #1388, #1395, #1418, #1438, #1449) | [evidence/issue-1356](evidence/issue-1356) |
 | #1357 Development sim curve, monthly tick and schema | ready for review (merged #1388, #1395) | [evidence/issue-1357](evidence/issue-1357) |
 | #1358 Academy roster, intake, promotion and eligibility | ready for review (merged #1418) | [evidence/issue-1358](evidence/issue-1358) |
