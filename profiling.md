@@ -183,6 +183,8 @@ believe it.
 
 ## Related
 
+- Data-access limits: [DR-20261209-03](dr-20261209-03) — UI data doors and the
+  cold-open query ceilings that cap how many SQLite queries a surface may run.
 - Short in-repo reference: `docs/profiling.md`.
 - Code: `tools/profile_desktop.sh`, `tools/profile_android.sh`,
   `tools/profile/` (collectors, converters, `summarize.py`).

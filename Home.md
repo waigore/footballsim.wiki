@@ -10,6 +10,7 @@ Sources of truth for product behavior. In-repo `docs/` stay short (pillars, rubr
 | [Design Records](design-records) | Accepted design decisions |
 | [UI architecture](dr-20261128-37) | Controls-first chrome, reactive bus, one Theme, canvas budget |
 | [Sim architecture](dr-20261128-39) | Sim package map, one-way dependency DAG, the season bridge |
+| [Data access architecture](dr-20261209-03) | UI data doors, runtime SQL-loop ban, cold-open query ceilings |
 | [Design Changelog](design-changelog) | Newest-first digest of records |
 | [Evidence](Evidence) | Issue proof (screenshots, logs) |
 | [Profiling](profiling) | Hot CPU profiling playbook: scenarios, Perfetto/Tracy recipes, before/after loop |
