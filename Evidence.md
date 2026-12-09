@@ -18,7 +18,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1392 Shots family: config catalogue for the shot themes | resolved (merged #1399, #1462) | [evidence/issue-1392](evidence/issue-1392) |
 | #1393 Family hygiene: fold root litter; market_sim relocate | resolved (merged #1399) | [evidence/issue-1393](evidence/issue-1393) |
 | #1394 CI and docs path cut for tools/ families | resolved (merged #1399, #1415) | [evidence/issue-1394](evidence/issue-1394) |
-| #1383 Belgium: JP/CPL, Croky Cup, Super Cup and live UEFA rank 8 | ready for review (PR #1459) | [evidence/issue-1383](evidence/issue-1383) |
+| #1383 Belgium: JP/CPL, Croky Cup, Super Cup and live UEFA rank 8 | resolved (merged #1459) | [evidence/issue-1383](evidence/issue-1383) |
 | #1380 Players of Interest: panel, sheet, star, gold and long-press | resolved (merged #1450) | [evidence/issue-1380](evidence/issue-1380) |
 | #1378 Players of Interest: wiki and Design Record | resolved (wiki `ba8e76c`) | [evidence/issue-1378](evidence/issue-1378) |
 | #1356 Player development and academies (container) | ready for review (merged #1388, #1395, #1418, #1438, #1449, #1452) | [evidence/issue-1356](evidence/issue-1356) |

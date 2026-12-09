@@ -1,7 +1,7 @@
 # Evidence — issue #1383
 
 - Issue: https://github.com/waigore/footballsim/issues/1383
-- PRs: https://github.com/waigore/footballsim/pull/1459
+- PRs: https://github.com/waigore/footballsim/pull/1459 (merged as `47a85fc2`)
 - Platform(s) exercised: desktop 1600x900 capture; headless Linux CI for the sim, seed and constraints.
 
 ## Expected
