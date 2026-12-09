@@ -29,5 +29,5 @@ Live capture from the PR:
 
 ## Status
 
-PR open; the page moves to resolved when #1465 merges and the issue's
-`resolved` label is added.
+Merged in #1465. Tier-1 checks on the squash merge: `static-lints`,
+`constraints-lint`, `build`, `tests`, `e2e-smoke` and `ux-vlm` all pass.

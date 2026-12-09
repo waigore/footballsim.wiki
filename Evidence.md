@@ -6,8 +6,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1414 Phone magnifier reaches the search door on every season sheet | PR #1463 open | [evidence/issue-1414](evidence/issue-1414) |
-| #1412 `SKIP THE DRAW` covers the pairing list on a phone | PR #1465 open | [evidence/issue-1412](evidence/issue-1412) |
+| #1414 Phone magnifier reaches the search door on every season sheet | resolved (merged #1463) | [evidence/issue-1414](evidence/issue-1414) |
+| #1412 `SKIP THE DRAW` covers the pairing list on a phone | resolved (merged #1465) | [evidence/issue-1412](evidence/issue-1412) |
 | #1411 Columnar tables keep their column heads (#DR-20261209-02) | PR #1469 open | [evidence/issue-1411](evidence/issue-1411) |
 | #1409 Phone layout: the search button covers the sheet title | ready for review (merged #1464) | [evidence/issue-1409](evidence/issue-1409) |
 | #1410 Phone layout: league sheets draw no title | ready for review (merged #1464) | [evidence/issue-1410](evidence/issue-1410) |
