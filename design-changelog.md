@@ -1,6 +1,6 @@
-## DR-20261209-02 — The league table's column heads stay pinned while the clubs scroll
-- **Change:** the season table's column-head stack (FULL's caption + head tiers, Compact / Form heads, and Form's reading caption) stays pinned on phone and desktop while club rows scroll under it; league and group tabs stay above that stack; when more clubs sit below the fold the sheet shows `MORE BELOW`.
-- **Impact:** Wiki: UX — League season, Design Records, Design Changelog; code: table head / view / scroll-cue wiring and a CI sticky-heads lint; issue #1411.
+## DR-20261209-02 — Columnar tables keep their column heads while the rows scroll
+- **Change:** every scrollable columnar data table (season TABLES, Europe / CONMEBOL stage, encyclopedia) keeps its column-label band readable while rows scroll, on phone and desktop — one `sticky` / allowlist contract, `LeagueBody` auto-pin, wiki-style sticky for mid-sheet tables, `MORE BELOW` on a scrollable season table, and a required CI lint (`lint_sticky_heads.py` + `data/sticky_heads.json`). Section titles and bracket round labels stay out unless a later record opts them in.
+- **Impact:** Wiki: UX — League season, Design Records, Design Changelog; code: `league_body.gd`, table / Europe stage layouts, scroll cue, `tools/lint/lint_sticky_heads.py`, `data/sticky_heads.json`; issue #1411.
 - **Record:** [DR-20261209-02](dr-20261209-02)
 
 ## DR-20261209-01 — A player shortlist stores form and pins every market band
