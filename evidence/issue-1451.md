@@ -1,7 +1,7 @@
 # Evidence — issue #1451
 
 - Issue: https://github.com/waigore/footballsim/issues/1451
-- PR: https://github.com/waigore/footballsim/pull/1461
+- PR: https://github.com/waigore/footballsim/pull/1461 (merged)
 - Platform(s) exercised: macOS (verification harness), Python 3 + Java 21 + Alloy 6.2.0
 
 ## Expected
