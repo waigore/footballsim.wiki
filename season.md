@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — twenty-three leagues across nine nations (the English, Spanish, German, Italian, Dutch, French and Portuguese pyramids, plus the Brazilian and Argentine pairs), their twenty cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
+| Shipped game | `data/pl_seed.sqlite` — twenty-five leagues across ten nations (the English, Spanish, German, Italian, Dutch, French, Portuguese and Belgian pyramids, plus the Brazilian and Argentine pairs), their twenty-two cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -296,12 +296,13 @@ figures; there is no separate home or away points total.
 
 ## Linked tiers
 
-The seed ships seven European countries (plus the Brazilian and Argentine
+The seed ships eight European countries (plus the Brazilian and Argentine
 pairs) as **chains**: England from the Premier League down to the National
 League, the German pair, the Italian pair ([DR-20261128-18](dr-20261128-18)), the
 Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
 [DR-20261206-03](dr-20261206-03)), the Dutch pair, the French pair (Ligue 1 over
-Ligue 2) and the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363).
+Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363) and
+the Belgian pair (Belgian Pro League over Challenger Pro League, #1383).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -315,6 +316,7 @@ next to another.
 | Netherlands | Eredivisie (18) · Eerste Divisie (20) |
 | France | Ligue 1 · Ligue 2 (18 each; AS Monaco counts as French) |
 | Portugal | Liga Portugal 1 · Liga Portugal 2 (18 each; Benfica B and Porto B are reserves) |
+| Belgium | Belgian Pro League (18) · Challenger Pro League (16; Club NXT, Jong Genk, Jong KAA Gent and RSCA Futures are U23 sides) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 
@@ -530,6 +532,46 @@ scope; Liga Portugal 2's 17th and 18th read `RELEGATED` only.
 per-competition yellow-card table; the real Liga Portugal tiebreak differences
 are noted here rather than implemented.
 
+### Belgian place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| Belgian Pro League (`JP`) | — | — | 17–18 → Challenger Pro League |
+| Challenger Pro League (`CPL`) | 1st | 2nd–5th of the eligible order (two-leg semis + final, one place) | none: the bottom two read `RELEGATED` only |
+
+The Pro League returns to the classic 18-club, 34-matchday season: the champion
+is 1st after the regular season (no Champions'/Europe/Relegation play-offs), and
+17th–18th go down. The Challenger ships a house 16-club, 30-matchday field: 1st
+goes up automatically, and 2nd–5th **of the eligible order** play a four-club
+bracket for the second place.
+
+**The Challenger bracket (`belgium_playoff`).** Two-leg semi-finals: 2nd v 5th and
+3rd v 4th of the eligible order, the higher regular-season place hosting the
+second leg; then a two-leg final with the same hosting law. A level aggregate
+goes to extra time, then penalties, and only the final winner is promoted. The
+bracket is a settle-time synthetic tie from the season seed.
+
+**U23 sides.** Club NXT (Club Brugge), Jong Genk, Jong KAA Gent and RSCA Futures
+(Anderlecht) carry `reserve_of`. A U23 side can be relegated but **never** takes a
+promotion or play-off place; the place passes to the next eligible club. U23
+sides do not enter the Croky Cup (real 2026/27 law). If a senior is relegated into
+the U23's own tier, the U23 leaves the playable pyramid: it reads `RELEGATED` with
+the reason `SENIOR ARRIVES`, and the Challenger runs the next season one club
+smaller with no stub refill (the Belgian filial rule rather than Portugal's
+refill).
+
+The Pro League ships 2 / 1 / 1 Europe at frozen rank 8: 1st–2nd to the
+Champions League (league phase and Q3 league path), the Croky Cup winner to the
+UEFA Europa League play-off round, 3rd to UEL second qualifying round and 4th to
+the Conference League second qualifying round. No `playoff` slot.
+
+**A known simplification.** The game keeps its house tiebreaker (points → goal
+difference → goals for → name) and its per-competition yellow-card table. Real
+Belgian law (both tiers) sorts points → matches won → goal difference → goals for
+→ away wins → away goal difference → away goals; those away-based steps are not
+modelled. The house Challenger also ships 16 clubs / 30 matchdays (the real
+2026/27 has 15 with a bye).
+
 ### Brazilian place bands (2026)
 
 | Competition | Automatic up | Automatic down |
@@ -599,6 +641,7 @@ automatic promotion places:
 | `primera_fed_eight` (Primera Federación) | cross-group: the 2nd–5th of each group (8 clubs) into two-leg ties, one from each half of the eligible order, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
 | `segunda_fed_twenty` (Segunda Federación) | cross-group: the 2nd–5th of each group (20 clubs) into two-leg ties, one from each half of the eligible order, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
 | `segunda_fed_permanence` (Segunda Federación) | the four worst 13th-placed clubs into two-leg ties, two-leg final, no penalties: a level tie after extra time goes to the higher regular-season place; two more relegations |
+| `belgium_playoff` (Challenger Pro League) | two-leg semi-finals 2nd v 5th and 3rd v 4th of the eligible order, then a two-leg final; the higher regular-season place hosts the second leg; a level aggregate goes to extra time, then penalties; only the final winner is promoted |
 
 - The better-placed club hosts a one-leg match and the second leg of a tie.
 - A level tie goes to extra time (half an hour at a third of the fixture's own

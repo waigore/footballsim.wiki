@@ -10,9 +10,10 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Nine associations ship with a playable league: England (FA), Spain (RFEF),
+Ten associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
-Brazil (CBF) and Argentina (AFA). An association owns its windows, its non-EU cap and its list parameters.
+Belgium (RBFA), Brazil (CBF) and Argentina (AFA). An association owns its windows,
+its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
 counties play in the English pyramid and belong to the **English** association
 ([DR-20261204-01](dr-20261204-01)).
@@ -55,6 +56,7 @@ generated from the defaults and labelled `generated`.
 | Netherlands (KNVB) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | France (FFF) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Portugal (FPF) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
+| Belgium (RBFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |

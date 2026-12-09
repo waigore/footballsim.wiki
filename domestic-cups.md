@@ -5,7 +5,8 @@ FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
 Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
 Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; France's Coupe de
 France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga and
-Supertaça Cândido de Oliveira; Brazil's Copa do Brasil and Supercopa Rei; and
+Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup;
+Brazil's Copa do Brasil and Supercopa Rei; and
 Argentina's Copa Argentina and Supercopa Argentina.
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
@@ -36,6 +37,8 @@ league play-offs already use — extra time and penalties, no away goals.
 | Portugal | Taça de Portugal (`TDP`) | 58 | R1–QF single leg, two-leg semis, neutral final | UEL league phase |
 | Portugal | Taça da Liga (`TDL`) | 8 | seeded single-leg QF, Final Four at Braga | no place |
 | Portugal | Supertaça (`SCO`) | 2 | one match, neutral venue | no place |
+| Belgium | Croky Cup (`CC`) | 48 | early round 32, round of 32 16, two-leg semis, neutral final | UEL play-off round |
+| Belgium | Belgian Super Cup (`BSC`) | 2 | one match at the champion's ground | no place |
 | Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
@@ -73,6 +76,7 @@ them (§Season two and later).
 | Coupe de France | Round 8: 18 Ligue 2 + 74 lower-tier `CDF-*` stubs (the real 92-club field, 46 ties); round of 64: the 18 Ligue 1 clubs join the 46 Round 8 winners |
 | Taça de Portugal | Round 1: 24 lower-tier `POR-*` stubs (12 ties); round 2: 12 winners + 16 Liga Portugal 2 non-reserve clubs (14 ties); round 3: 14 winners + 18 Liga Portugal 1 clubs (32 clubs, 16 ties) |
 | Taça da Liga | Eight clubs from the prior season: Liga Portugal 1 1st–6th + Liga Portugal 2 1st–2nd (a reserve place passes down the eligible LP2 order; an LP2-off save reads LP1 7th–8th) |
+| Croky Cup | Early professional round: 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two Pro League clubs the prior sends early (season one: Kortrijk and Lommel); round of 32: the other 16 Pro League clubs join the 16 winners |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
@@ -99,6 +103,7 @@ seed, not a roll-forward:
 | Supercopa de España | La Liga champion **Barcelona**, runners-up **Real Madrid**, Copa del Rey winner **Real Sociedad**, runners-up **Atlético Madrid** |
 | Supercoppa Italiana | Serie A champion **Internazionale** v the runners-up **Napoli** (Inter won the double) |
 | Johan Cruijff Schaal | Eredivisie champion **PSV Eindhoven** v KNVB Beker winner **Go Ahead Eagles**, at the champion's ground |
+| Belgian Super Cup | Pro League champion **Club Brugge** v Croky Cup winner **Union Saint-Gilloise**, at the Jan Breydelstadion |
 | UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter**, KNVB Beker winner **Go Ahead Eagles** |
 
 A cup winner already qualified for a higher European competition passes its
@@ -132,6 +137,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Coupe de France | Open draw; the first club drawn hosts unless the second is **two divisions lower** (`lower_two`), then the lower club hosts; the final is neutral |
 | Taça de Portugal | `lower` hosting: the lower-division club hosts a single leg (same division → the first club drawn); the semi-final puts leg one at the lower club; the final is neutral at the Estádio Nacional |
 | Taça da Liga | Quarter-finals are single legs seeded by prior-season place (1 v 8, 2 v 7, 3 v 6, 4 v 5), hosted by the higher place; semi-finals and final are at the Estádio Municipal de Braga |
+| Croky Cup | `lower` hosting through the semi-finals; an open draw; the final is neutral at the Koning Boudewijnstadion |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -161,10 +167,11 @@ Italiana at the Stadio Diego Armando Maradona; the KNVB Beker final at De Kuip;
 the Copa do Brasil final at the Maracanã; the Copa Argentina rounds at the
 matches' named neutral grounds; the Supercopa Rei at the Estádio Nacional de
 Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas; the Coupe de
-France final and the Trophée des Champions at the Stade de France.
-The Johan Cruijff Schaal is **not** neutral: it is played at the champion's
-ground, so the rollover writes the venue from the host club rather than freezing
-one. A neutral tie's venue is stored on
+France final and the Trophée des Champions at the Stade de France; the Croky Cup
+final at the Koning Boudewijnstadion.
+The Johan Cruijff Schaal and the Belgian Super Cup are **not** neutral: they are
+played at the champion's ground, so the rollover writes the venue from the host
+club rather than freezing one. A neutral tie's venue is stored on
 the tie and its fixtures, the Poisson draw and the watched engine both drop the
 home edge (`C-KO-07`), and the pre-match, bracket and match chrome show both
 clubs as neutral sides at that ground rather than the home club's stadium. The
@@ -204,6 +211,9 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Taça de Portugal final | extra time, then penalties | — |
 | Taça da Liga every round | penalties, no extra time | — |
 | Supertaça | penalties, no extra time | — |
+| Croky Cup every seeded round | extra time, then penalties | — |
+| Croky Cup semi-finals | — | extra time, then penalties |
+| Belgian Super Cup | penalties, no extra time | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout
@@ -261,6 +271,7 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - DFB-Pokal winner → Europa League league phase
 - Coppa Italia winner → Europa League league phase
 - KNVB Beker winner → Europa League league phase
+- Croky Cup winner → Europa League play-off round
 - Copa do Brasil winner → Libertadores group stage
 - Copa Argentina winner → Libertadores group stage
 
@@ -299,6 +310,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | Copa del Rey | Round 1: La Liga minus the Supercopa four, beside the real La Liga 2, Primera Federación and Segunda Federación clubs and any stubs that fill the rest; round 32: that season's Supercopa four |
 | DFB-Pokal | Round 1: both Bundesligas beside the 28 stubs |
 | Coppa Italia | Preliminary: the four lowest Serie B clubs beside the four Serie C stubs; round 1: the other twelve Serie A and sixteen Serie B clubs; round 16: the eight highest-placed Serie A clubs |
+| Croky Cup | Early round: the 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two clubs promoted from the Challenger the previous season; round of 32: the other 16 Pro League clubs |
 | Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |
 | Copa Argentina | Round 1: both Argentine leagues beside the 19 lower-tier stubs, cut from the finished table order |
 
@@ -314,6 +326,7 @@ The supercups open with last season's results:
 | DFL-Supercup | previous Bundesliga champion v previous DFB-Pokal winner |
 | Supercoppa Italiana | previous Serie A champion v previous Coppa Italia winner |
 | Supercopa de España | previous La Liga 1st and 2nd, previous Copa winner and runner-up; an overlap is filled by the next La Liga place |
+| Belgian Super Cup | previous Pro League champion v previous Croky Cup winner, at the champion's ground; on a **double** the opponent is the **Croky Cup runner-up** (the named Belgian exception to the league-runner-up law) |
 | Supercopa Rei | previous Série A champion v previous Copa do Brasil winner |
 | Supercopa Argentina | previous Primera División champion v previous Copa Argentina winner |
 

@@ -74,19 +74,19 @@ allocation.
 
 ## Entrants
 
-Only the six shipped associations enter real clubs: England, Spain, Germany,
-Italy, the Netherlands, France and Portugal. Every other association that appears in the 2026/27
+Only the eight shipped associations enter real clubs: England, Spain, Germany,
+Italy, the Netherlands, France, Portugal and Belgium. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
 competition. It is not licensed data, and no page claims otherwise.
 
 The seed fills **237 places**: 81 in the Champions League, 45 in the Europa League
-and 111 in the Conference League. Forty-nine are real clubs — nine English,
-eight Spanish, seven German, seven Italian, six Dutch, seven French and five
-Portuguese — and the other 188 are stubs from the other associations. Every entrant is a club the encyclopedia can
-open: a foreign club the shipped countries never play still has a name, a country
-and eleven starters.
+and 111 in the Conference League. Fifty-four are real clubs — nine English,
+eight Spanish, seven German, seven Italian, six Dutch, seven French, five
+Portuguese and five Belgian — and the other 183 are stubs from the other
+associations. Every entrant is a club the encyclopedia can open: a foreign club
+the shipped countries never play still has a name, a country and eleven starters.
 
 **The Netherlands (frozen rank 6)** carries its own six places, and one of them is
 a new slot kind. The Eredivisie fills 1–2 into the Champions League league phase,
@@ -122,6 +122,17 @@ move to rank 6 under the live coefficients, 5th would fill its Conference League
 place from the league table, never a Dutch play-off winner.
 
 
+**Belgium (frozen rank 8, #1383)** fills its five places from the Belgian Pro
+League and the Croky Cup at season one: 1st into the Champions League league
+phase, 2nd into UCL third qualifying round (league path), the Croky Cup winner
+into the Europa League play-off round, 3rd into UEL second qualifying round and
+4th into the Conference League second qualifying round. Its cup slot reads the
+Croky Cup per association. Season one replaces the five Belgian UEFA stubs (Club
+Brugge, Union Saint-Gilloise, Sint-Truiden, Anderlecht, Gent) with the real Pro
+League clubs; the post-cascade prior has Union SG in the UCL Q3 slot and
+Sint-Truiden holding the UEL play-off fallback. No `playoff` slot.
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -133,7 +144,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal and Belgium | That season's final league places and its cup winners, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |
