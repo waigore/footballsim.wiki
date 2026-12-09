@@ -6,6 +6,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1409 Phone layout: the search button covers the sheet title | in progress (PR #1464) | [evidence/issue-1409](evidence/issue-1409) |
+| #1410 Phone layout: league sheets draw no title | in progress (PR #1464) | [evidence/issue-1410](evidence/issue-1410) |
 | #1389 Collapse tools/ to essential families (container) | resolved (merged #1399, #1415, #1462) | [evidence/issue-1389](evidence/issue-1389) |
 | #1390 Constraints family: one CLI, drop shims, CI | resolved (merged #1399) | [evidence/issue-1390](evidence/issue-1390) |
 | #1391 Formal family: Alloy tools under tools/formal/ | resolved (merged #1399) | [evidence/issue-1391](evidence/issue-1391) |
