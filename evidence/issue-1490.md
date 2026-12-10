@@ -17,7 +17,7 @@ same rollover the season runs and never writing to the save.
 
 ### Screenshots
 
-![Rules & qualification, desktop](images/ux-20261210-rules-1600.png)
+![Rules & qualification, desktop](images/ux-20261210-league-rules-1600.png)
 
 ![What-if active: focus and cup state](images/ux-20261210-rules-what-if-1600.png)
 
