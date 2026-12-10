@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261210-05](dr-20261210-05) | Tier 1 selects tests from the dependency graph, and hubs are a shrink-only ratchet | accepted | architecture |
 | [DR-20261210-04](dr-20261210-04) | Defending instructions are club identity, manager levers, and a live window | accepted | rules-fidelity + presentation |
 | [DR-20261210-03](dr-20261210-03) | Scotland is the eleventh licensed nation, with a 33+5 split and no Super Cup | accepted | god-mode-season |
 | [DR-20261210-02](dr-20261210-02) | An injury replacement is one rule from first knock to final whistle | accepted | rules-fidelity |

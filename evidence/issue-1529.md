@@ -1,0 +1,39 @@
+# Evidence — issue #1529
+
+- Issue: https://github.com/waigore/footballsim/issues/1529 (children #1530, #1531, #1532, #1533, #1534)
+- PRs: #1541 (graph and layer lint), #1543 (bridge cuts), #1547 (graph selection and hub ratchet), plus the wiki record.
+- Platform(s) exercised: macOS desktop, headless Godot 4.7.2 and Python 3.11; sim/data/UI unaffected at runtime.
+
+## Expected
+
+- Tier 1 selection reads the real `class_name` + path dependency graph, not hand peels.
+- A non-hub file resolves to 1–15 suites by hub-stopped nearest-non-empty BFS; zero suites without a hub or more than 15 fails closed.
+- A new 16th test consumer fails the PR immediately.
+- Hub pins and layer debts are shrink-only, and the hub table targets fewer than five foundation hubs.
+- The player-visible game is unchanged.
+
+## Proof
+
+Child pages: [evidence/issue-1530](issue-1530), [1531](issue-1531), [1532](issue-1532), [1534](issue-1534).
+
+The measured fan-out that started the work (21 files over 15 direct suites):
+
+```text
+ 112  scripts/data/pl_db.gd
+ 111  tests/support/scratch.gd
+ 104  scripts/data/pl_repository.gd
+  98  scripts/sim/league/league_season.gd
+  91  scripts/data/league_save.gd
+  65  tests/support/season_mint.gd
+  41  scripts/data/teams.gd
+  34  scripts/sim/match_engine/match_engine.gd
+  ...
+-- 578 files with direct test consumers; 21 over 15
+```
+
+The retired hand map held 192 domains and 1,397 rules; it is no longer read.
+
+## Notes
+
+- No player-facing change in this theme: CI selection, module shape and docs only.
+- #1533 (hub splits to fewer than five foundation hubs) remains open; the hub table is the measured starting point.
