@@ -6,10 +6,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1529 Graph-driven test impact and module cones (container) | in review (merged #1541, #1543; #1547) | [evidence/issue-1529](issue-1529) |
-| #1530 Graph fan-out report and class_name layer lint | in review (merged #1541) | [evidence/issue-1530](issue-1530) |
-| #1531 Cut layer bridges (interest set; save boot) | in review (merged #1543) | [evidence/issue-1531](issue-1531) |
-| #1532 Leaf graph selection, hub allowlist, retire dead peels | in review (#1547) | [evidence/issue-1532](issue-1532) |
+| #1529 Graph-driven test impact and module cones (container) | partial: #1533 open | [evidence/issue-1529](issue-1529) |
+| #1530 Graph fan-out report and class_name layer lint | resolved (merged #1541) | [evidence/issue-1530](issue-1530) |
+| #1531 Cut layer bridges (interest set; save boot) | resolved (merged #1543) | [evidence/issue-1531](issue-1531) |
+| #1532 Leaf graph selection, hub allowlist, retire dead peels | resolved (merged #1547, #1548–#1551) | [evidence/issue-1532](issue-1532) |
 | #1534 Wiki Design Record: graph-driven test impact | done (DR-20261210-05) | [evidence/issue-1534](issue-1534) |
 | #972 Defending instructions wired to clubs and managers, plus a live dugout window | in progress (PR pending) | [evidence/issue-972](evidence/issue-972) |
 | #1485 Scotland: SPL/SCH, the Scottish Cup, the League Cup and live UEFA rank 14 (#1486 wiki, #1487 data, #1488 sim, #1489 UX) | in progress (PR #1535) | [evidence/issue-1485](evidence/issue-1485) |
