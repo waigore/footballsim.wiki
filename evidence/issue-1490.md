@@ -2,7 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1490
 - Sub-issues: #1491 (sim), #1492 (UI)
-- PRs: <merged PR URL>
+- PR: <PR URL>
+- Design Record: [DR-20261210-01](dr-20261210-01)
 - Platform(s) exercised: Linux desktop (1600×900); the 360 px and 411 px phone poses are asserted in `test_league_rules_ui.gd`
 
 ## Expected
@@ -19,6 +20,13 @@ same rollover the season runs and never writing to the save.
 ![Rules & qualification, desktop](images/ux-20261210-rules-1600.png)
 
 ![What-if active: focus and cup state](images/ux-20261210-rules-what-if-1600.png)
+
+The same reading is one tap from the Europe hub and the CONMEBOL hub (the
+`QUALIFICATION` chip), and from every Europe `RANKINGS` association row:
+
+![Europe hub: QUALIFICATION chip](images/ux-20261210-qualification-europe.png)
+
+![CONMEBOL hub: QUALIFICATION chip](images/ux-20261210-qualification-conmebol.png)
 
 ### Logs
 
@@ -49,5 +57,6 @@ python tools/constraints/check.py --domain season_geometry ...
 - The what-if keeps only what the rollover recomputes (a finish, a cup state, the Dutch
   ECL play-off); what-if on a filial, a grouped tier, and a cup cascade each have their
   own test. A post-season tie projects its bracket entry, never a winner.
-- Wiki: Design Record `DR-20261210-01`, design changelog, Simulation rules (UEFA,
-  CONMEBOL, Season), UX — League season / Europe / CONMEBOL.
+- Wiki: [Design Record DR-20261210-01](dr-20261210-01), [design changelog](design-changelog),
+  [Simulation rules — UEFA](uefa) / [CONMEBOL](conmebol) / [Season](season),
+  [UX — League season](ux/league-season) / [Europe](ux/europe) / [CONMEBOL](ux/conmebol).
