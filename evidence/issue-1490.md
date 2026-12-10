@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1490
 - Sub-issues: #1491 (sim), #1492 (UI)
-- PR: <PR URL>
+- PR: #1501
 - Design Record: [DR-20261210-01](dr-20261210-01)
 - Platform(s) exercised: Linux desktop (1600×900); the 360 px and 411 px phone poses are asserted in `test_league_rules_ui.gd`
 
