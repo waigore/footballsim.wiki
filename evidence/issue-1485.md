@@ -1,0 +1,69 @@
+# Evidence — issue #1485
+
+- Issue: https://github.com/waigore/footballsim/issues/1485
+- PRs: [#1535](https://github.com/waigore/footballsim/pull/1535) (open)
+- Platform(s) exercised: headless sim + seed (macOS); desktop and mobile UI
+  share the same `LeagueTableView` / `TableBoard` path.
+
+## Expected
+
+Scotland ships `SPL` (12 clubs, 33+5 split, 38 matchdays) and `SCH` (10 clubs,
+36-matchday quadruple round robin), the SPFL four-club play-off ladder, `SCUP`
+(52-club stagger, Hampden Park SF/F, UEL `Q3MP`) and `SLC` (UEFA-bye knockout,
+Hampden Park SF/F, no UEFA slot). All five old `SCO` UEFA stubs are superseded
+by real `SPL` clubs; season two+ access reads live `SPL` and `SCUP` results at
+rank 13/15 without Dutch play-off leakage; market rows and a dedicated Scottish
+name pool ship; the split geometry is proved formally.
+
+Sub-issues: #1486 (wiki), #1487 (data), #1488 (sim), #1489 (UX).
+
+## Proof
+
+### Seed
+
+```text
+$ python tools/seed/pl_snapshot.py verify
+seed: 57 competitions, 1671 clubs, 32806 players, starters 18381,
+metadata {'schema_version': '3', 'db_version': '51', ...}
+verify: OK
+```
+
+### Sim and cups
+
+```text
+$ gd-tools test tests/test_scotland_pyramid.gd tests/test_scotland_cups.gd
+18 passed, 0 failed
+```
+
+The suites cover the 198-fixture triple round robin (66 pairs, 3 meetings,
+2H/1A, 16/17 home), the 180-fixture quadruple round robin (36 matchdays, 4
+meetings), the locked split (6+6, 30 fixtures, 5 matchdays, no cross-half
+fixture), the locked 6/7 ordering when 7th has more points, the SPFL ladder and
+the equal conditional swap, the cup pools and draws, and `C-GEOM-12`.
+
+### Formal
+
+```text
+$ python tools/constraints/domain_season_geometry.py \
+    --check --plants --alloy tools/formal/season_geometry/model.als \
+    --oracle scripts/sim/league/geometry_constraints.gd
+12 predicates, 12 with tiers, 0 deferred, 11 plants, 1 controls, 6 alloy maps
+check 0 / plants 0 / alloy 0 / oracle 0
+```
+
+### Impacted tier 1
+
+```text
+18 impacted suites: 589 passed, 0 failed, wall 1m12s
+lint_pr_size: 58 files (max 64), 756 churn (max 2880), 18 suites (max 38)
+```
+
+## Notes
+
+- `SPL` real mode imports `sco.1` MD 1–33 from the seed and generates MD 34–38
+  from the live MD 33 table; generated mode builds all 38 matchdays.
+- `C-GEOM-11` is the existing competition-projection predicate from #1490, so
+  the split geometry ships as `C-GEOM-12` with the same acceptance intent.
+- The UI divider is tested structurally (`test_scotland_pyramid`): one divider
+  between 6th and 7th, shifted rows, and hidden on a non-position sort.
+- Wiki follow-ups (#1486) are on the pages listed on the PR.

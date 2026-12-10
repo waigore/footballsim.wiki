@@ -5,8 +5,8 @@ FA Cup, Carabao Cup and Community Shield; Spain's Copa del Rey and Supercopa;
 Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
 Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; France's Coupe de
 France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga and
-Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup;
-Brazil's Copa do Brasil and Supercopa Rei; and
+Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scotland's Scottish Cup and
+Scottish League Cup (no Super Cup); Brazil's Copa do Brasil and Supercopa Rei; and
 Argentina's Copa Argentina and Supercopa Argentina.
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
@@ -39,6 +39,8 @@ league play-offs already use — extra time and penalties, no away goals.
 | Portugal | Supertaça (`SCO`) | 2 | one match, neutral venue | no place |
 | Belgium | Croky Cup (`CC`) | 48 | early round 32, round of 32 16, two-leg semis, neutral final | UEL play-off round |
 | Belgium | Belgian Super Cup (`BSC`) | 2 | one match at the champion's ground | no place |
+| Scotland | Scottish Cup (`SCUP`) | 52 | R1–QF single leg, neutral Hampden Park semis and final | UEL Q3 main path |
+| Scotland | Scottish League Cup (`SLC`) | 27 | UEFA-bye knockout, R1 22 + five R16 byes, neutral Hampden Park semis and final | no place |
 | Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
@@ -77,6 +79,8 @@ them (§Season two and later).
 | Taça de Portugal | Round 1: 24 lower-tier `POR-*` stubs (12 ties); round 2: 12 winners + 16 Liga Portugal 2 non-reserve clubs (14 ties); round 3: 14 winners + 18 Liga Portugal 1 clubs (32 clubs, 16 ties) |
 | Taça da Liga | Eight clubs from the prior season: Liga Portugal 1 1st–6th + Liga Portugal 2 1st–2nd (a reserve place passes down the eligible LP2 order; an LP2-off save reads LP1 7th–8th) |
 | Croky Cup | Early professional round: 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two Pro League clubs the prior sends early (season one: Kortrijk and Lommel); round of 32: the other 16 Pro League clubs join the 16 winners |
+| Scottish Cup | Round 1: 30 lower-tier `SCO-*` stubs (League One, League Two, Highland/Lowland) + the 10 Championship clubs (40 clubs, 20 ties); round of 32: the 12 Premiership clubs join the 20 winners |
+| Scottish League Cup | Round 1: five tier-3 `SCO-*` stubs + the 10 Championship clubs + the seven non-UEFA Premiership clubs (22 clubs, 11 ties); round of 16: the five UEFA-qualified Premiership clubs join the 11 winners |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
@@ -138,6 +142,8 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Taça de Portugal | `lower` hosting: the lower-division club hosts a single leg (same division → the first club drawn); the semi-final puts leg one at the lower club; the final is neutral at the Estádio Nacional |
 | Taça da Liga | Quarter-finals are single legs seeded by prior-season place (1 v 8, 2 v 7, 3 v 6, 4 v 5), hosted by the higher place; semi-finals and final are at the Estádio Municipal de Braga |
 | Croky Cup | `lower` hosting through the semi-finals; an open draw; the final is neutral at the Koning Boudewijnstadion |
+| Scottish Cup | Open draw through the quarter-finals; the first club drawn hosts; neutral Hampden Park semi-finals and final; extra time then penalties |
+| Scottish League Cup | Open draw through the quarter-finals; neutral Hampden Park semi-finals and final; extra time then penalties; no UEFA slot |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.

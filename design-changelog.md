@@ -1,3 +1,8 @@
+## DR-20261210-03 — Scotland is the eleventh licensed nation, with a 33+5 split and no Super Cup
+- **Change:** Scotland ships `SPL` (12 clubs, 38 matchdays, locked 33+5 top/bottom-six split), `SCH` (10 clubs, 36-matchday quadruple round robin), the SPFL four-club play-off ladder, `SCUP` (52-club stagger, Hampden Park SF/F, UEL `Q3MP`) and `SLC` (UEFA-bye knockout, no UEFA slot), with no Super Cup; the five old `SCO` UEFA stubs become real `SPL` clubs and live rank movement keeps the cup in Europe.
+- **Impact:** Wiki: Season, Domestic cups and supercups, UEFA club competitions, Registration and associations, Season geometry constraints, Design Records, Design Changelog; code: `scottish_schedule.gd`, `scottish_split.gd`, `scottish_playoff.gd`, `geometry_split_scopes.gd`, the league tier/rules/standings/cup/Europe/UI seams, `tools/seed/scotland_seed.py`, the seed and formal registries; issue #1485.
+- **Record:** [DR-20261210-03](dr-20261210-03)
+
 ## DR-20261210-02 — An injury replacement is one rule from first knock to final whistle
 - **Change:** injury and ordinary replacements share one condition-adjusted bench pick and job groups, a substitute enters at carried condition, an injured keeper uses the window-exempt cover path, a knock spends a change and window only when a body comes on, and the commentary and dugout card name the injury and the real reason.
 - **Impact:** Wiki: Injuries, Substitutions, Match AI, Substitutions constraints, Availability constraints; code: match bench and manager, commentary, HUD card, availability settle, substitutions and availability constraints with plants and Alloy models; issue #919.

@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — twenty-five leagues across ten nations (the English, Spanish, German, Italian, Dutch, French, Portuguese and Belgian pyramids, plus the Brazilian and Argentine pairs), their twenty-two cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
+| Shipped game | `data/pl_seed.sqlite` — twenty-seven leagues across eleven nations (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian and Scottish pyramids, plus the Brazilian and Argentine pairs), their twenty-four cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -218,7 +218,7 @@ CI.
 | Mode | Build |
 |------|-------|
 | Real | Each active competition imports its own snapshot pairings and dates, results cleared. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). |
-| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. |
+| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. The Championship plays a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
 They are presentation only: a kick-off time never decides a collision, and a
@@ -301,8 +301,9 @@ pairs) as **chains**: England from the Premier League down to the National
 League, the German pair, the Italian pair ([DR-20261128-18](dr-20261128-18)), the
 Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
 [DR-20261206-03](dr-20261206-03)), the Dutch pair, the French pair (Ligue 1 over
-Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363) and
-the Belgian pair (Belgian Pro League over Challenger Pro League, #1383).
+Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
+Belgian pair (Belgian Pro League over Challenger Pro League, #1383) and the
+Scottish pair (Scottish Premiership over Scottish Championship, #1485).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -317,6 +318,7 @@ next to another.
 | France | Ligue 1 · Ligue 2 (18 each; AS Monaco counts as French) |
 | Portugal | Liga Portugal 1 · Liga Portugal 2 (18 each; Benfica B and Porto B are reserves) |
 | Belgium | Belgian Pro League (18) · Challenger Pro League (16; Club NXT, Jong Genk, Jong KAA Gent and RSCA Futures are U23 sides) |
+| Scotland | Scottish Premiership (12) · Scottish Championship (10) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 
@@ -571,6 +573,56 @@ Belgian law (both tiers) sorts points → matches won → goal difference → go
 → away wins → away goal difference → away goals; those away-based steps are not
 modelled. The house Challenger also ships 16 clubs / 30 matchdays (the real
 2026/27 has 15 with a bye).
+
+### Scottish place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| Scottish Premiership (`SPL`) | — | 11th enters the Premiership play-off final | 12th → Scottish Championship |
+| Scottish Championship (`SCH`) | 1st | 2nd–4th enter the SPFL play-off ladder | none: 9th–10th read `RELEGATED` only |
+
+The Premiership is a **12-club, 38-matchday 33+5 split**. Matchdays 1–33 are a
+triple round robin (198 fixtures; every pair meets three times, 2H/1A or 1H/2A,
+and every club plays 16H/17A or 17H/16A). When every pre-split fixture has
+played — from an Auto continue, a watched full time, or a save reopened after
+the last result — the top six and bottom six **lock**, and matchdays 34–38 are
+generated as a five-round Berger circle inside each half. The home side of a
+post-split pair is the club that hosted only once before the split, so every
+four-meeting pair finishes exactly 2H/2A. Points, wins, draws, goals for and
+against carry over intact: there is no halving. `LeagueStandings` always orders
+the locked top six in positions 1–6 and the locked bottom six in 7–12, so 7th
+can finish with more points than 6th and still stay below it; the archive,
+Europe, pyramid and prize settlement all read that lock. The five split dates
+are pre-allocated after MD 33 and deconflicted against cup and UEFA fixtures by
+`FixtureScheduler`.
+
+Real mode imports the real `sco.1` MD 1–33 from the seed and generates MD 34–38
+from the live MD 33 table; generated mode builds the whole shape from the club
+list. Both modes carry the split across rollovers: a new season clears the lock
+and installs a fresh 33 pre-split rounds. The 12th goes down directly; 11th
+enters the SPFL play-off final and stays up if it wins.
+
+The Championship is a **10-club, 36-matchday quadruple round robin** (exact
+2H/2A per opponent, 18H/18A per club). 1st is promoted; 2nd–4th enter the
+**SPFL four-club play-off ladder**. A closed floor: 9th–10th read `RELEGATED`
+only, because League One and League Two are cup stubs.
+
+**The SPFL play-off ladder (`scottish_playoff`).** Quarter-final: `SCH` 3rd v
+4th, two legs with 3rd hosting the second. Semi-final: the winner v `SCH` 2nd,
+two legs with 2nd hosting the second. Final: the winner v `SPL` 11th, two legs
+with `SPL` 11th hosting the second. No away goals; a level aggregate plays 30
+minutes of extra time, then penalties. Only a Championship winner's promotion is
+added to the automatic swap, so a Premiership 11th that wins stays put.
+
+The Premiership ships **2 / 0 / 2** Europe at frozen rank 14: 1st to the UCL
+play-off (champions path), 2nd to UCL second qualifying round (league path), the
+Scottish Cup winner to the UEL third qualifying main path, and 3rd–4th to the
+Conference League second qualifying main path. No `playoff` slot. Scotland plays
+**no Super Cup**; the Scottish Cup and Scottish League Cup are its only cups.
+
+**A known simplification.** The game keeps its house European tiebreaker and
+per-competition yellow-card table (`SPL` MD 19/32/38; `SCH` MD 19/32/36). Real
+SPFL tiebreak differences are noted here rather than implemented.
 
 ### Brazilian place bands (2026)
 
