@@ -5,6 +5,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
 | [DR-20261210-02](dr-20261210-02) | An injury replacement is one rule from first knock to final whistle | accepted | rules-fidelity |
+| [DR-20261210-01](dr-20261210-01) | Competition rules project the rollover instead of simulating it | accepted | presentation + rules transparency |
 | [DR-20261209-03](dr-20261209-03) | Data doors, a runtime SQL-loop ban, and cold-open query ceilings | accepted | architecture + performance |
 | [DR-20261209-02](dr-20261209-02) | Columnar tables keep their column heads while the rows scroll | accepted | presentation |
 | [DR-20261209-01](dr-20261209-01) | A player shortlist stores form and pins every market band | accepted | player-interest |
