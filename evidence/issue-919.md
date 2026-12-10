@@ -1,7 +1,7 @@
 # Evidence — issue #919
 
 - Issue: https://github.com/waigore/footballsim/issues/919
-- PRs: pending
+- PRs: [match law #1495](https://github.com/waigore/footballsim/pull/1495) and [stored injury row #1497](https://github.com/waigore/footballsim/pull/1497) — both merged
 - Design record: [DR-20261210-02](dr-20261210-02)
 - Platform(s) exercised: desktop (1600x900) and handset (913x411 at 2x)
 
