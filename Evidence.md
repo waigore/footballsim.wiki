@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1482 Tier-2 gate failed on main | in progress (PR #1484) | [evidence/issue-1482](evidence/issue-1482) |
 | #1414 Phone magnifier reaches the search door on every season sheet | resolved (merged #1463) | [evidence/issue-1414](evidence/issue-1414) |
 | #1412 `SKIP THE DRAW` covers the pairing list on a phone | resolved (merged #1465) | [evidence/issue-1412](evidence/issue-1412) |
 | #1411 Columnar tables keep their column heads (#DR-20261209-02) | resolved (merged #1469) | [evidence/issue-1411](evidence/issue-1411) |
