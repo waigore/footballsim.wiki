@@ -2,9 +2,9 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1490
 - Sub-issues: #1491 (sim), #1492 (UI)
-- PRs: #1508 (sim projection, merged), #1519 (formal predicates), #1520 (rules reading), continental chips to follow
+- PRs: #1508 (sim projection, merged), #1509 (rules reading, merged), #1510 (continental `QUALIFICATION` chips, merged), #1519 (formal predicates, merged), #1520 (the reading on the sheet registry, merged)
 - Design Record: [DR-20261210-01](dr-20261210-01)
-- Platform(s) exercised: Linux desktop (1600×900); the 360 px and 411 px phone poses are asserted in `test_league_rules_ui.gd`
+- Platform(s) exercised: Linux desktop (1600×900) in the ux-vlm job; the 360 px and 411 px phone poses are asserted in `test_league_rules_ui.gd`
 
 ## Expected
 
@@ -57,6 +57,10 @@ python tools/constraints/check.py --domain season_geometry ...
 - The what-if keeps only what the rollover recomputes (a finish, a cup state, the Dutch
   ECL play-off); what-if on a filial, a grouped tier, and a cup cascade each have their
   own test. A post-season tie projects its bracket entry, never a winner.
-- Wiki: [Design Record DR-20261210-01](dr-20261210-01), [design changelog](design-changelog),
+- Wiki: [Design Record DR-20261210-01](dr-20261210-01), [Design Records index](design-records),
+  [design changelog](design-changelog),
   [Simulation rules — UEFA](uefa) / [CONMEBOL](conmebol) / [Season](season),
   [UX — League season](ux/league-season) / [Europe](ux/europe) / [CONMEBOL](ux/conmebol).
+- The reading declares itself once: `LeagueView.MODES` names a `rules` family and
+  `LeagueSheets` owns the sheet, so `#1520` landed on the one registry main introduced
+  without a second field table.
