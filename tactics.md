@@ -16,8 +16,8 @@ The Football Manager–style board a side carries into a match, and the levers i
 | Possession | `crossing` | 0–1 | cross preference and cross accuracy |
 | Game management | `time_wasting` | 0–1 | how long a leading side holds dead balls from the 70th minute |
 | Roles | `roles` | role → `defend` / `support` / `attack` | push offset for that role |
-| Opposition | `opposition.press` | `standard` / `high` / `trigger` | adds 4 m to the press travel on `high` |
-| Opposition | `opposition.marking` | `zonal` / `man` | man-marking radius (30 m vs 26 m) |
+| Out of possession | `press_trigger` (alias `opposition.press`) | `standard` / `high` | `high` adds 4 m press travel, a two-presser budget away from the own third, and cover shading in the opponent's build-up third |
+| Out of possession | `marking` (alias `opposition.marking`) | `zonal` / `man` | man-marking pickup radius 30 m vs zonal 26 m, read off the defending side |
 | Set pieces | `set_pieces.corner` | `near_post` / `far_post` / `short` | corner aim toward the flag taken from, or a short restart |
 | Set pieces | `set_pieces.free_kick` | `direct` / `worked` | shoot vs work the free kick |
 
@@ -28,6 +28,41 @@ line ([DR-20261127-01](dr-20261127-01)). Outside the defending penalty area a
 marked back is clamped to `held ± 3` m; when his man leaves that band the mark
 passes to the nearest holder or midfielder and the back holds the line
 ([DR-20261203-12](dr-20261203-12)).
+
+## Out of possession
+
+The board names the two defending instructions once: **press trigger**
+(`press_trigger`, stored as `opposition.press`) and **marking** (`marking`, stored
+as `opposition.marking`). The snapshot keys `opposition.press` and
+`opposition.marking` stay compatible with older saves. The accepted values are
+closed: `standard` / `high` and `zonal` / `man`. A missing or unknown value reads
+as `standard` / `zonal`, an attempt to write anything else is ignored, and the
+old inert `trigger` value is gone ([DR-20261210-04](dr-20261210-04)).
+
+`high` press trigger changes three things:
+- **Travel.** It adds `4 m` to the press travel (`5 + 13 × press`, plus the bonus).
+- **Budget.** Away from the own third (ball depth at least `35 m`) it sends two
+  pressers instead of one; inside the own third it stays at one.
+- **Cover.** In the opponent's build-up third (ball depth above `60 m`) it lets
+  the cover shade a lateral outlet, still at least `2 m` off the carrier.
+
+`standard` plays exactly like an absent value. The separate live wide-ball or
+pass-chain escalation is the **in-play press cue**, not the tactical
+`press_trigger` ([Match AI](match-ai)).
+
+**Kickoff defaults.** A high-pressing club opens on `high`; a tight-marking,
+high-aggression identity opens on `man`; every other club opens on `standard` /
+`zonal`. An explicit club or manager preference wins. The shipped clubs that
+open on both are the sides with `press ≥ 0.72` and `aggression ≥ 0.60`
+(Bournemouth, Leeds, Liverpool, Newcastle and Tottenham in the current
+snapshot).
+
+**Dugout calls.** A manager with the `press_trigger` lever pushes to `high` when
+chasing, trailing late or playing against ten; he returns to `standard` when
+protecting a lead, tiring, or down to ten. A manager with the `marking` lever
+switches to `man` to lock down a lead, answer an opponent change or defend
+compactly; he returns to `zonal` when chasing or tiring. Both calls spend the
+same three-change tactics budget as every other lever.
 
 `crossing` is read twice: the carrier's choice of a cross at all
 (`MatchAIPlanning.cross_pull`: `0.5` is the league default and reproduces the old
@@ -65,6 +100,28 @@ an external label maps to the nearest by line counts ([DR-20261202-01](dr-202612
 - Each side has one `Tactics` object; the engine caches its effective style and MatchAI reads the cache, not the static club data.
 - `to_dict` / `from_dict` round-trip both boards plus the manager's counters (changes made, last change, windows).
 - All manager rolls use the match RNG, so a seed reproduces the same board.
+
+## The live dugout window
+
+The live match HUD carries a non-blocking **DUGOUT** window. Open it from the
+control bar (`DUGOUT`, key `D`), from the manager toast card, or from the same
+bar when it reads `CLOSE`; `HIDE HUD` closes it. The window never pauses the
+match and never covers the control bar.
+
+It shows both boards side by side on desktop and as one scrollable column on a
+phone:
+- the manager, formation and mentality;
+- the active defending setup (`marking`, press trigger);
+- the active shifts from `Tactics.describe()`, including line, press, tempo,
+  width, directness and time-wasting;
+- changes used (`X/3`) and substitutions / windows used;
+- a newest-first **Manager calls** feed built from `MatchManager.decisions`,
+  naming the minute, club, manager, reason and plain-English change labels.
+
+The feed refreshes during play, half-time and extra time without taking input
+away from the pitch. Wheel over the window on desktop and drag on a phone scroll
+the overflow. The manager card keeps its short announcement and now opens this
+window.
 
 ## Consumption map
 

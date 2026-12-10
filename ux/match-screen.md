@@ -35,7 +35,7 @@ click-only and unnamed, so the footer never advertises a key the sheet refuses.
 | Top right | Match stats (shots, on target, xG, corners, fouls, **passes** as completed/attempts) with a **momentum footer**. Passes is the last, lowest-priority row; a vertical up/down rail on the card's right edge steps a short card through every row ([DR-20261206-06](dr-20261206-06)) |
 | Right, under the stats | The **focused player card** while one is picked: number, name, club · position, overall, the attribute reading and his match line. The attributes follow the shared `SIMPLIFIED` / `FULL` preference — six bars, or the whole sub-stat sheet in a compact four-column grid — flipped in place by a `SIMPLE` / `FULL` pair above `PROFILE ›`; on a phone the card keeps its bars and offers `FULL SHEET ›` beside `PROFILE ›`, which opens his page already in Full ([DR-20261128-20](dr-20261128-20)). The match line lists passes, shots, tackles, interceptions, **dispossessions** and rating; it folds from its `MATCH STATS` header — **desktop starts open, a phone starts folded**, and the choice is remembered in the UI preferences ([DR-20261206-06](dr-20261206-06)) |
 | Pitch | Players with their **kit tokens, shirt numbers and near-ball surnames**, ball and its trail, movement trail for the pinned player, the named official — all of it survives Hide HUD ([DR-20261127-04](dr-20261127-04)) |
-| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, restart (**`PLAY AGAIN` at full time**), **menu** (touch/compact adds teams, eight). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)). At full time `PAUSE`, the speed door and `SKIP` keep their places but dim and stop answering; `PLAY AGAIN` takes the gold ([DR-20261126-20](dr-20261126-20)). On a league watch `RESTART` and (touch/compact) `TEAMS` keep their places and dim, printing no key ([DR-20261128-14](dr-20261128-14)) |
+| Bottom strip | Commentary ticker **above** the control buttons: pause, speed, mode, skip, camera, league, restart (**`PLAY AGAIN` at full time**), **menu**, **dugout** (touch/compact adds teams, ten). The mode door prints the view it is on — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — and cycles it ([DR-20261125-20](dr-20261125-20)). At full time `PAUSE`, the speed door and `SKIP` keep their places but dim and stop answering; `PLAY AGAIN` takes the gold ([DR-20261126-20](dr-20261126-20)). On a league watch `RESTART` and (touch/compact) `TEAMS` keep their places and dim, printing no key ([DR-20261128-14](dr-20261128-14)) |
 | Bottom left, above the ticker | The **HUD show/hide pill** — the one door that never hides ([DR-20261125-13](dr-20261125-13)) |
 | Bottom right | Match-view status (`HIGHLIGHTS · SIMMING 24x`, `GOALS ONLY · LIVE`, `FULL MATCH · 2x`, and `FULL TIME · MATCH OVER` once the whistle has gone) and the hover/track hint ([DR-20261126-20](dr-20261126-20)) |
 
@@ -47,7 +47,29 @@ When a manager changes tactics or sends a substitute on, the broadcast shows thr
 2. **Event log** — a `tactics` or `substitution` entry in the typed log, with the manager, the labels and the window number.
 3. **Overlay card** — left side, team colour bar, manager name, minute and up to three change labels (formation/mentality footer). Substitution cards show the players on/off and the change count.
 
-The card is presentational only: it never pauses the match, never blocks the control bar, and fades after ~7 seconds. Tap/click anywhere on it (mouse emulates touch) to dismiss early; there is no hover-only affordance. The card rect is `(24, 140, min(332, vp.x − 48), 70 + 16·lines)`, clear of the fixture panel and the control bar.
+The card is presentational only: it never pauses the match, never blocks the control bar, and fades after ~7 seconds. Tap/click anywhere on it (mouse emulates touch) to dismiss it and open the live dugout window; there is no hover-only affordance. The card rect is `(24, 140, min(332, vp.x − 48), 70 + 16·lines)`, clear of the fixture panel and the control bar.
+
+## Live dugout window
+
+The **DUGOUT** door on the control bar (key `D`) opens a persistent, non-blocking
+window over the pitch. The same door reads `CLOSE` while the window is open;
+tapping the manager card also opens it, and `HIDE HUD` closes it. The window
+never pauses the match and never covers the control bar.
+
+| Part | What it shows |
+|------|---------------|
+| Boards | Each manager's name, formation, mentality, live `marking` and press trigger, the active tactical shifts (line, press, tempo, width, directness, time-wasting), changes used (`X/3`) and substitutions / windows used |
+| Manager calls | A newest-first feed from `MatchManager.decisions`: minute, club, manager, the reason (chasing, fatigue, goal against, and so on) and the plain-English change labels |
+
+- **Desktop** places the two boards side by side and the call feed beneath them.
+  The window sits inside the pitch band, clear of the scoreboard, stats card,
+  ticker and control bar.
+- **Phone / compact** stacks the two boards and the feed as one column, starts
+  right of the HUD pill, and ends above the ticker when there is room; a very
+  short screen lets it reach the control bar and states `SWIPE OR SCROLL · MORE
+  BELOW`. Drag or the wheel scrolls the overflow.
+- The feed updates during play, half-time and extra time without taking input
+  away from the pitch ([Live tactics](tactics), [DR-20261210-04](dr-20261210-04)).
 
 ## Momentum footer
 
@@ -74,8 +96,8 @@ their geometry; the card grows by the footer.
 The commentary ticker **never** covers a control:
 
 - ticker rect = `(24, vp.y − 126, min(620, vp.x − 48), 52)`
-- control bar = `(vp.x/2 − 396, vp.y − 66, 792, 46)` on desktop (seven doors);
-  a touch/compact bar carries eight and derives its width from the viewport
+- control bar = `(vp.x/2 − 510, vp.y − 66, 1020, 46)` on desktop (nine doors);
+  a touch/compact bar carries ten and derives its width from the viewport
 - the two are read from `scripts/ui/hud_layout.gd` and a layout test asserts they never intersect, at any supported viewport.
 
 Anything else anchored to the bottom (the "simulating · next chance" chip, the intro card) sits above the ticker, never over it.
@@ -132,9 +154,9 @@ choice is one preference, reachable three ways, and it never costs the score:
 | Settings | The **MATCH HUD** switch on the [Settings](ux/settings) sheet reads and writes the same pref |
 
 - **What leaves.** The fixture panel, the match-stats card with its momentum
-  footer, the manager card, the commentary ticker, the play-state line, the
-  control bar and the player dossier. The top row lifts and the bottom strip
-  drops over 0.22 s.
+  footer, the manager card, the live dugout window, the commentary ticker, the
+  play-state line, the control bar and the player dossier. The top row lifts and
+  the bottom strip drops over 0.22 s. Hiding the HUD closes the dugout.
 - **What stays — the pitch's own action.** Everything happening on the grass is
   painted whether the chrome is up or gone, at full strength and with no fade
   ([DR-20261127-04](dr-20261127-04)): the kit tokens, their **shirt numbers**,
@@ -206,11 +228,11 @@ made it.
 | Full time | status line `FULL TIME · MATCH OVER` and no simulating chip; `PAUSE`, the speed door and `SKIP` are dimmed and answer nothing (their keys too), while the restart door reads `PLAY AGAIN`, takes the gold and still restarts — as do `MENU`, `LEAGUE`, `CAMERA`, the mode door and `TEAMS` (a watched league fixture's whistle keeps none of them; see the two league rows below); the ticker keeps the whistle line ([DR-20261126-20](dr-20261126-20)) |
 | League watch · live | the bar and the fixture card carry no way to reseed or rebind the match: `CHANGE TEAMS` / `TEAMS` / `T` and `RESTART` / `R` keep their places, dim and answer nothing, print no key and are refused by the router; `PAUSE`, the speed door, `SKIP`, the mode door, the camera, `LEAGUE`, the club names and `MENU` are untouched, and `MENU` is the season's own way out ([DR-20261128-14](dr-20261128-14)) |
 | League watch at full time | the same card, kept until the player dismisses it: `SPACE` / a tap returns to the season, and `R` does not restart a fixture already in the ledger. The card owns every press and every key, so the whole bar — the never-hiding HUD pill included — is painted dead: no door is gold, no key hint is printed, and a press there falls through to nothing ([DR-20261125-03](dr-20261125-03), [DR-20261127-02](dr-20261127-02)) |
-| Manager acts | commentary line, log entry and the dismissible manager card |
+| Manager acts | commentary line, log entry and the manager card, which fades or opens the live dugout |
 
 ## Platform notes
 
-- All chrome is drawn in the HUD's own canvas and scales with the viewport; the ticker width, control bar and manager card are the only fixed budgets.
+- All chrome is drawn in the HUD's own canvas and scales with the viewport; the ticker width, control bar, manager card and dugout window are the only fixed budgets.
 - The `MENU` door sits on the bar on every platform (phone bars also carry `TEAMS`); there is no hover-only exit.
 - A phone opens every match in the **follow** camera; the desktop opens wide. `C` / the `CAMERA` door switches either way on both platforms ([DR-20261125-13](dr-20261125-13)).
 - Menu music never plays under the match; leaving the match stops it before the shell reopens.

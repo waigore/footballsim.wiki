@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #972 Defending instructions wired to clubs and managers, plus a live dugout window | in progress (PR pending) | [evidence/issue-972](evidence/issue-972) |
 | #1485 Scotland: SPL/SCH, the Scottish Cup, the League Cup and live UEFA rank 14 (#1486 wiki, #1487 data, #1488 sim, #1489 UX) | in progress (PR #1535) | [evidence/issue-1485](evidence/issue-1485) |
 | #1490 Competition rules & live qualification projection (#1491 sim, #1492 UI) | ready for review (merged #1508, #1509, #1510, #1519, #1520) | [evidence/issue-1490](evidence/issue-1490) |
 | #919 In-match injury replacement: one bench law, keeper cover, visible knock | ready for review (merged #1495, #1497) | [evidence/issue-919](evidence/issue-919) |

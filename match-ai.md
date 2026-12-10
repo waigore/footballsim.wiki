@@ -58,7 +58,30 @@ exactly.
 - A side may change tactics at most **three** times a match (`TACTICS_CAP`), with at least seven minutes between changes and nothing inside the first fifteen. How much longer than seven minutes is the manager's own `patience`: the league's neutral value sits on the floor and a patient hand waits up to about ten ([DR-20261126-23](dr-20261126-23)). Weighted urgency × profile reactivity/stubbornness is calibrated so a normal match lands on **2–3 changes per side** (see [DR-20261122-05](dr-20261122-05)).
 - Decisions are cheap algorithmic rolls with light randomness; nothing runs per tick. Stoppages, goals, cards, injuries and half-time are event hooks, and a 120-second poll covers fatigue and momentum.
 - Substitutions are a separate budget ([Substitutions](substitutions)); they never count against the tactics cap. The manager reads the match's own named bench, changes and stoppages, including whatever extra time grants.
-- The manager's choice is always applied to the live board; MatchAI picks it up on its next shape or on-ball read.
+- The manager's choice is always applied to the live board; MatchAI picks it up on its next shape or on-board read.
+
+### Defending levers
+
+The two defending instructions are manager levers like any other, and they
+spend the same three-change budget ([Live tactics](tactics)):
+
+| Trigger | `press_trigger` | `marking` |
+|---------|-----------------|-----------|
+| Chasing | `high` | `zonal` |
+| Trailing late | `high` | stays as it is |
+| Numerical advantage (`red_for`) | `high` | `man` |
+| Protecting a lead (`goal_for`, half-time with a lead) | `standard` | `man` |
+| Opponent change | `high` when risk is high | `man` when risk is above neutral |
+| Fatigue | `standard` | `zonal` |
+| Down to ten (`red_against`) | `standard` | `man` |
+
+A side only moves a lever it lists in its profile; the return to the neutral
+`standard` / `zonal` is always allowed so a manager can unwind an aggressive
+setup. The kickoff board comes from club identity: high-pressing clubs open on
+`high`, high-aggression tight-marking clubs on `man`, and everyone else on
+`standard` / `zonal` unless the club or manager names a preference. The live
+HUD carries both boards and the newest-first call feed in the non-blocking
+**DUGOUT** window ([Live tactics](tactics)).
 
 ## Defending shape
 
@@ -117,8 +140,8 @@ bodies sent to press tracks the live `press` style, the `press_trigger` and the
 zone ([DR-20261205-05](dr-20261205-05)):
 
 - Low press (`press < 0.35`, non-high trigger): **one** presser.
-- Medium press (`0.35–0.65`) presses one normally, rising to **two** on a press
-  trigger (wide ball, or a side already chaining passes).
+- Medium press (`0.35–0.65`) presses one normally, rising to **two** on an
+  in-play press cue (wide ball, or a side already chaining passes).
 - High press (`press > 0.65` or `high` trigger): **two** pressers away from the
   own third, back to one inside it to protect the back line.
 
@@ -126,6 +149,13 @@ A hard anti-swarm cap holds at **two** outside the box; a third never joins. A
 centre-back may press only when the ball is in the defensive third (35 m). If
 nobody is eligible the block waits. Inside the box the block collapses; outside
 it never does.
+
+The **tactical `press_trigger`** (`standard` / `high`) is a separate board
+setting, not this in-play cue. `high` adds 4 m of press travel, buys the second
+presser away from the own third and enables cover shading in the opponent's
+build-up third; `standard` matches an absent value ([Live tactics](tactics),
+[Marking constraints](marking-constraints)). The wide-ball or passing-chain cue
+above is the **in-play press cue**.
 
 **Outlet-cutting.** When the budget is two, the second presser cuts the primary
 short outlet — he stands 2–5 m between carrier and the nearest teammate, ready
@@ -192,7 +222,7 @@ The old baked `style` block is the **kickoff default**; the live board is the so
 
 | Key | Used for |
 |-----|----------|
-| `press` / `press_trigger` | Defensive pressing height and how far the press travels |
+| `press` / `press_trigger` | Defensive pressing height and how far the press travels; the tactical `high` trigger adds 4 m, a second presser away from the own third and outlet shading, separate from the in-play press cue |
 | `line` | Defensive line height |
 | `width` | Attacking lateral stretch |
 | `possession` | Shape bias; GK / goal-kick short vs long |
@@ -201,7 +231,7 @@ The old baked `style` block is the **kickoff default**; the live board is the so
 | `crossing` | Cross preference and cross accuracy |
 | `aggression` | How hard the side goes into a challenge (wins and fouls) |
 | `roles` | Role duty push (attack higher, defend deeper) |
-| `marking` | Man-marking radius (zonal 26m / man 30m), read off the defending side ([DR-20261127-01](dr-20261127-01)) |
+| `marking` | Man-marking radius (zonal 26m / man 30m), read off the defending side; kickoff follows the club's defensive identity and the manager may switch it ([DR-20261127-01](dr-20261127-01), [DR-20261210-04](dr-20261210-04)) |
 | `time_wasting` | How long a leading side holds dead balls: from the 70th minute a lead multiplies the hold by `1.6 + 0.9 × time_wasting`, a deficit halves it |
 
 The keeper's `KICKING` rating is not a team lever — it is the man's own boot,
