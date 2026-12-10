@@ -67,6 +67,9 @@ lint_pr_size: 58 files (max 64), 756 churn (max 2880), 18 suites (max 38)
 - The UI divider is tested structurally (`test_scotland_pyramid`): one divider
   between 6th and 7th, shifted rows, and hidden on a non-position sort.
 - Wiki follow-ups (#1486) are on the pages listed on the PR.
+- **Merge blocker:** the #1532/#1549 graph selector caps a PR at 38 impacted
+  suites; this nation add selects 72 from the shared league, cup, Europe,
+  standings and UI seams, so it needs a stacked split before merge.
 
 ## Screenshots
 
