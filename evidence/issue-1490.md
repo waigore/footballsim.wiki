@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1490
 - Sub-issues: #1491 (sim), #1492 (UI)
-- PRs: #1508 (sim projection), #1509 (rules reading, stacked), #1510 (continental chips, stacked)
+- PRs: #1508 (sim projection, merged), #1519 (formal predicates), #1520 (rules reading), continental chips to follow
 - Design Record: [DR-20261210-01](dr-20261210-01)
 - Platform(s) exercised: Linux desktop (1600×900); the 360 px and 411 px phone poses are asserted in `test_league_rules_ui.gd`
 
