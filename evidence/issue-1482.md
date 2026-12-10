@@ -1,7 +1,7 @@
 # Evidence — issue #1482
 
 - Issue: https://github.com/waigore/footballsim/issues/1482
-- PRs: https://github.com/waigore/footballsim/pull/1484 (merged `4bf83acd`), https://github.com/waigore/footballsim/pull/1493 (pending merge)
+- PRs: https://github.com/waigore/footballsim/pull/1484 (merged `4bf83acd`), https://github.com/waigore/footballsim/pull/1493 (merged `55c28062`)
 - Platform(s) exercised: Linux headless (Godot 4.7.2), GitHub Actions
 
 ## Expected
@@ -96,3 +96,23 @@ e2e-smoke pass 3m15s | ux-vlm pass | ai-bench-report pass
 No production code changed. The scheduled tier-2 run after the squash merge is
 the final confirmation; this page records the failing run, the cause, the speed
 fix and the tier-1 proof.
+
+## Tier-2 green (run 48464631953)
+
+Manual tier-2 dispatch on `main` at the merged SHA `55c28062` completed with
+conclusion **success**. Every job the failing runs named now passes:
+
+```text
+tests-full shard 1/4, 2/4, 3/4, 4/4   success
+coverage-gate (merged 90%)            success
+census (+ assert dispersion+budget)    success
+movement-final                        success
+ux-vlm-catalogue                      success
+fuzz, shape-fuzz, match-clock-fuzz,
+added-time-fuzz (Tier B)              success
+alloy (all families, Tier C)          success
+sticky ci-tier2 issue                 success
+```
+
+The gate is green on `main`; the issue acceptance is met. Ready for
+verification.
