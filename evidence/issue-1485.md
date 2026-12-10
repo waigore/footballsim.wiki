@@ -67,3 +67,11 @@ lint_pr_size: 58 files (max 64), 756 churn (max 2880), 18 suites (max 38)
 - The UI divider is tested structurally (`test_scotland_pyramid`): one divider
   between 6th and 7th, shifted rows, and hidden on a non-position sort.
 - Wiki follow-ups (#1486) are on the pages listed on the PR.
+
+## Screenshots
+
+Affected screens captured at 1600x900 from the UX catalogue:
+
+- League table: ![league table](images/issue-1485-league-table.png)
+- League hub: ![league hub](images/issue-1485-league-hub.png)
+- Encyclopedia: ![encyclopedia](images/issue-1485-encyclopedia.png)
