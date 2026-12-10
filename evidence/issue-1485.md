@@ -1,7 +1,7 @@
 # Evidence — issue #1485
 
 - Issue: https://github.com/waigore/footballsim/issues/1485
-- PRs: [#1535](https://github.com/waigore/footballsim/pull/1535) (open)
+- PRs: [#1552](https://github.com/waigore/footballsim/pull/1552), [#1553](https://github.com/waigore/footballsim/pull/1553) (merged); [#1554](https://github.com/waigore/footballsim/pull/1554) and 3 more (open)
 - Platform(s) exercised: headless sim + seed (macOS); desktop and mobile UI
   share the same `LeagueTableView` / `TableBoard` path.
 
