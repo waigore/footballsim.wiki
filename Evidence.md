@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1490 Competition rules & live qualification projection (#1491 sim, #1492 UI) | ready for review (#1501) | [evidence/issue-1490](evidence/issue-1490) |
+| #1490 Competition rules & live qualification projection (#1491 sim, #1492 UI) | ready for review (#1508 → #1509 → #1510) | [evidence/issue-1490](evidence/issue-1490) |
 | #919 In-match injury replacement: one bench law, keeper cover, visible knock | in progress | [evidence/issue-919](evidence/issue-919) |
 | #1482 Tier-2 gate failed on main | resolved (merged #1484, #1493) | [evidence/issue-1482](evidence/issue-1482) |
 | #1414 Phone magnifier reaches the search door on every season sheet | resolved (merged #1463) | [evidence/issue-1414](evidence/issue-1414) |
