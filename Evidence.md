@@ -449,5 +449,5 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1513 Cap impact-domain width for tier-1 ≤8 min (container; #1514–#1518) | resolved (merged #1524, #1525) | [evidence/issue-1513](evidence/issue-1513) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
-| #1453 Data doors and query ceilings (container) | in progress (#1526 + stacked UI meters) | [evidence/issue-1453](evidence/issue-1453) |
-| #1457 Cold-open query ceilings and auto-ratchet | in progress (#1526 + stacked UI meters) | [evidence/issue-1457](evidence/issue-1457) |
+| #1453 Data doors and query ceilings (container) | ready for review (#1526 merged; #1528 open) | [evidence/issue-1453](evidence/issue-1453) |
+| #1457 Cold-open query ceilings and auto-ratchet | ready for review (#1526 merged; #1528 open) | [evidence/issue-1457](evidence/issue-1457) |
