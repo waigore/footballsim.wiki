@@ -1,7 +1,7 @@
 # Evidence — issue #972
 
 - Issue: https://github.com/waigore/footballsim/issues/972
-- PRs: pending
+- PRs: https://github.com/waigore/footballsim/pull/1546 (merged)
 - Platform(s) exercised: macOS desktop at 1600×900 and phone design space at
   913×411 (the HUD's compact pose)
 

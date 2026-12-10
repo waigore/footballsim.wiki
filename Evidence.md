@@ -11,7 +11,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1531 Cut layer bridges (interest set; save boot) | resolved (merged #1543) | [evidence/issue-1531](issue-1531) |
 | #1532 Leaf graph selection, hub allowlist, retire dead peels | resolved (merged #1547, #1548–#1551) | [evidence/issue-1532](issue-1532) |
 | #1534 Wiki Design Record: graph-driven test impact | done (DR-20261210-05) | [evidence/issue-1534](issue-1534) |
-| #972 Defending instructions wired to clubs and managers, plus a live dugout window | in progress (PR pending) | [evidence/issue-972](evidence/issue-972) |
+| #972 Defending instructions wired to clubs and managers, plus a live dugout window | ready for review (merged #1546) | [evidence/issue-972](evidence/issue-972) |
 | #1485 Scotland: SPL/SCH, the Scottish Cup, the League Cup and live UEFA rank 14 (#1486 wiki, #1487 data, #1488 sim, #1489 UX) | in progress (PR #1535; needs stacked split under the #1532 fan-in cap) | [evidence/issue-1485](evidence/issue-1485) |
 | #1490 Competition rules & live qualification projection (#1491 sim, #1492 UI) | ready for review (merged #1508, #1509, #1510, #1519, #1520) | [evidence/issue-1490](evidence/issue-1490) |
 | #919 In-match injury replacement: one bench law, keeper cover, visible knock | ready for review (merged #1495, #1497) | [evidence/issue-919](evidence/issue-919) |
