@@ -1,6 +1,6 @@
 # Injuries
 
-The stamina a body carries into a fixture, and how it drains, is stated once on [Match](match#stamina) ([Stamina constraints](stamina-constraints)); the fatigue-injury roll picks the side's most fatigued outfield player and reads `0.25 + 0.55 × (1 − stamina)`.
+The stamina a body carries into a fixture, and how it drains, is stated once on [Match](match#stamina) ([Stamina constraints](stamina-constraints)); the fatigue-injury roll runs only in open play, picks the side's most fatigued outfield player and reads `0.25 + 0.55 × (1 − stamina)`.
 
 In-match law, and the season that carries it. Parent: [Match](match).
 
@@ -14,20 +14,20 @@ In-match law, and the season that carries it. Parent: [Match](match).
 
 | Cause | Rule |
 |-------|------|
-| Fatigue | One roll every **45 s** of play picks a side with probability **0.6 %**; that side's most fatigued outfield player pulls up with **25 % + 55 % × (1 − stamina)**. |
-| Bad challenge | **5 %** of fouls also injure the victim. |
+| Fatigue | One roll every **45 s of open play** — never while a dead ball is waiting to be taken — picks a side with probability **0.6 %**; that side's most fatigued outfield player pulls up with **25 % + 55 % × (1 − stamina)**. The keeper slot, card keeper or stand-in, is never selected. |
+| Bad challenge | **5 %** of fouls injure the fouled player when the foul is given; the restart stays the foul's own free kick or penalty. |
 
 Both feed the same path: tired legs late in the match are the likeliest to break down, so injuries cluster in the second half.
 
 ## Consequence (in match)
 
-An injured player **never continues**:
+An injured player **never continues** and never returns. One knock is one injury:
 
-1. He is marked `injured`, counted in `stats[team][\"injuries\"]`, and an `injury` event names him.
-2. If the side has a change left **and** a window is available **and** the bench has cover for his role, a substitute comes straight on into his slot (same role, formation slot and position). This spends one of the five changes and one window, exactly as any other change ([C-SUB-04](substitutions-constraints)).
-3. Otherwise he leaves and the side plays a man short for the rest of the match.
-
-The substitute is a fresh body at full stamina; the injured player cannot return.
+1. He is marked `injured`, counted in `stats[team][\"injuries\"]`, and exactly one `injury` event names him. He earns no card, goal or assist at or after the minute he goes off.
+2. The replacement follows the same law as any other change: the unused named-bench body in his job group with the highest condition-adjusted overall, or the best unused outfield body when that group is empty. He enters at his own carried condition, not fresh, into the same role, formation slot and position ([Substitutions](substitutions), [C-SUB-04](substitutions-constraints), [C-SUB-08](substitutions-constraints)).
+3. An outfielder's replacement spends one change and one window, in the first half too. An open-play knock starts its own stoppage, so it never borrows an earlier window; two knocks spend two. A change or a window is spent only when a body actually comes on.
+4. An injured keeper skips the outfield window check: with a change left and an unused bench keeper he comes on at once (one change, no window); otherwise the stand-in takes the gloves at the dead ball for no change and no window ([DR-20261201-06](dr-20261201-06)).
+5. With no replacement he leaves and the side plays short for the rest of the match. The single injury line names the real reason — no change left, no stoppage left, or no eligible bench body — and the real headcount, never a hard-coded ten.
 
 The injury and its replacement are **one** interruption, so the added-time board credits it once ([Added time](added-time), [DR-20261201-07](dr-20261201-07)).
 
@@ -70,9 +70,14 @@ his return date, while a ban belongs to the competition that booked it
 - Open injuries are **not cleared at the season boundary**. A body still owing
   days when the season ends stays out into the new season, and the same
   day-based tick keeps running across the boundary until the days reach zero.
+- The days-out row is drawn **once when the fixture settles**, from the table
+  above, seeded from the fixture seed and the player's identity: the same save
+  rebuilds the same return. One player gets at most one injury row per fixture
+  ([C-AVAIL-14](availability-constraints)).
 - The auto path (Poisson) synthesises injuries at the engine's own rate
   (**22 %** a side per fixture) so an auto-simmed season loses players the way a
-  watched one does; the event is graded by the same table.
+  watched one does; the event is graded by the same table, and the injured
+  player is credited with nothing at or after his exit minute.
 - An injured player is **unavailable in every competition**: the expected XI
   skips him ([Season — Lineups](season)), and the briefing lists him under `OUT`
   for whichever fixture is next, league or cup. The body-wide and OUT predicates
@@ -81,7 +86,7 @@ his return date, while a ban belongs to the competition that booked it
 ## Interactions
 
 - Injuries never carry a card: `red` stays false, so no card marker is drawn.
-- A side without a keeper is repaired first: a bench keeper comes on (one change, no window), or, with no bench keeper or change left, the highest-`def` remaining on-field outfielder takes the gloves at the next dead ball for no cost. The goal is never left open ([DR-20261201-06](dr-20261201-06)).
+- A side without a keeper is repaired first: a bench keeper comes on (one change, no window), or, with no bench keeper or change left, the highest-`def` remaining on-field outfielder takes the gloves at the next dead ball for no cost. A foul-injured keeper is covered before the foul's kick is taken. The goal is never left open ([DR-20261201-06](dr-20261201-06)).
 - Replay snapshots store the `injured` flag and the injury timer, so a rewind resumes the same injury state.
 - A club with fewer than eleven fit bodies fields who it has: the remaining
   slots take the best ruled-out players, so a side kicks off with anywhere from

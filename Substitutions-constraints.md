@@ -20,10 +20,12 @@ change or an extra-time change when extra time never began.
 | C-SUB-01 | The named bench never exceeds the competition's named cap. | A |
 | C-SUB-02 | Changes never exceed the change limit and `subs_left` is never negative. | A |
 | C-SUB-03 | Windows never exceed the window limit; two changes at one stoppage share one window; half-time and extra-time breaks are free. | A, C |
-| C-SUB-04 | An injury substitution spends one change and one window; with either exhausted the injured player leaves and the side plays short. | A |
+| C-SUB-04 | An injury substitution spends one change and one window only when a body actually comes on; each open-play knock consumes its own stoppage; a missing job group never forces playing short while an outfielder is unused; an injured keeper uses the window-exempt keeper cover path. | A |
 | C-SUB-05 | The extra-time grant applies only when extra time begins and its size matches the competition block; emergency keeper spends a change not a window; no concussion extra. | A, C |
 | C-SUB-06 | At kick-off and after every removal each side holds exactly one body in the keeper slot; a side is never left with an unguarded goal. | A, C |
 | C-SUB-07 | A stand-in promotion spends neither a change nor a window and leaves both counters unchanged; a bench keeper coming on spends one change and no window. | A, C |
+| C-SUB-08 | A bench pick is the highest condition-adjusted unused body in the injured player's job group, or the highest-scoring unused outfield body when that group is empty; ties break by lower shirt number then earlier named-bench order; nobody who already appeared is selected again. | A, B, C |
+| C-SUB-09 | A fatigue injury rolls only in open play and never selects the keeper slot; a foul injury targets the fouled player. | A, B, C |
 
 ## Where the rules live
 
@@ -34,9 +36,9 @@ change or an extra-time change when extra time never began.
 ## For agents
 
 - Registry: `data/substitutions_constraints.json`; mirror: this page.
-- Checker: `python tools/check_substitutions_constraints.py --check`, `--plants`,
-  `--oracle scripts/sim/match_engine/substitutions_constraints.gd`,
+- Checker: `python tools/constraints/check.py --domain substitutions --check
+  --plants`, `--oracle scripts/sim/match_engine/substitutions_constraints.gd`,
   `--alloy tools/formal/substitutions/model.als`.
-- Domain id `substitutions`; family token `SUB`. Owns `C-SUB-01…07`. The XI
+- Domain id `substitutions`; family token `SUB`. Owns `C-SUB-01…09`. The XI
   domain cites the injury-window fact (`C-SUB-04`) and the keeper-slot facts
   (`C-SUB-06`, `C-SUB-07`).

@@ -1,6 +1,6 @@
 # Match AI
 
-The fatigue the dugout reads is one carried condition; its law and drain are on [Match](match#stamina) ([Stamina constraints](stamina-constraints)). The slow fatigue poll reads the side's average stamina, scores a body taken off by `1 − stamina` and a bench candidate by `stamina × 100 − 0.05 × distance`, so a fresher body is preferred.
+The fatigue the dugout reads is one carried condition; its law and drain are on [Match](match#stamina) ([Stamina constraints](stamina-constraints)). The slow fatigue poll reads the side's average stamina and scores a body taken off by `1 − stamina`. A bench candidate is scored by the same condition-adjusted overall the starting XI uses — `overall − (1 − condition) × 30`, with a heavy penalty below 0.40 — so quality and freshness both count ([Substitutions](substitutions), [C-SUB-08](substitutions-constraints)).
 
 Non-player systems on the pitch and in the dugout: the team brain (`MatchAI`) and the club manager (`MatchManager`). Outcomes and Laws remain in [Simulation rules](simulation-rules) — especially [Open play](open-play), [Restarts](restarts) and [Live tactics](tactics).
 
@@ -53,7 +53,7 @@ exactly.
 | Chasing | slow poll after 70' | Push mentality, line and press; sometimes change shape |
 | Half-time | interval | Tactics change and free-window changes from the bench |
 | Extra-time break | `et_break` after 90 or after the first extra period | Tactics and free-window changes, with no stoppage spent |
-| Injury | injury event | Forced change from the bench |
+| Injury | injury event | Forced change through the same condition-adjusted bench pick; an injured keeper is covered without a window |
 
 - A side may change tactics at most **three** times a match (`TACTICS_CAP`), with at least seven minutes between changes and nothing inside the first fifteen. How much longer than seven minutes is the manager's own `patience`: the league's neutral value sits on the floor and a patient hand waits up to about ten ([DR-20261126-23](dr-20261126-23)). Weighted urgency × profile reactivity/stubbornness is calibrated so a normal match lands on **2–3 changes per side** (see [DR-20261122-05](dr-20261122-05)).
 - Decisions are cheap algorithmic rolls with light randomness; nothing runs per tick. Stoppages, goals, cards, injuries and half-time are event hooks, and a 120-second poll covers fatigue and momentum.

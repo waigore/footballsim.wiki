@@ -16,13 +16,13 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 | Half-time | A free window: changes at the interval do not consume one |
 | Extra-time breaks | Both breaks after 90 and after the first extra period are free: changes there spend no stoppage |
 | Who off | The manager's pick — usually the most tired run-out outfielder; defenders are likelier when chasing; booked players carry a small nudge. Never a player already brought on |
-| Who on | Bench entry matching the role family when possible; otherwise the best available outfield body |
+| Who on | Same law for ordinary and injury changes: the unused named-bench body in the job group with the highest condition-adjusted overall (`overall − (1 − condition) × 30`, heavy penalty below 0.40), otherwise the best unused outfield body; ties by lower shirt number then earlier named-bench order. Job groups: `RCB`/`LCB` → `CB`, `RDM`/`LDM` → `CDM`, `RWB` → `RB`, `LWB` → `LB`. Nobody who already appeared comes on again |
 | Emergency keeper | If no on-field keeper remains and a bench keeper exists, he comes on. This change is exempt from the **window** count (it still spends one of the five), so a side is never left without a keeper |
 | Stand-in keeper | With no bench keeper or no change left, the keeper slot is refilled at the next dead ball by the highest-`def` remaining on-field outfielder (ties `phy`, `overall`, shirt number). The promotion spends neither a change nor a window, and the side plays on with ten |
 
 The keeper slot is never empty. The XI names its keeper before kick-off (see [Season — Lineups](season)) and the engine reads the gloves from that slot, not from the card's position, so a stand-in keeper keeps every keeper behaviour: he stands in goal, takes goal kicks and the punt, may handle in his own area, is never a challenge target, is skipped by the fatigue-injury roll, is last in the shootout order and is credited with his saves. His saves use his own card's glove bars. Whenever the slot empties, the bench keeper or the stand-in above fills it ([DR-20261201-06](dr-20261201-06)).
 
-A substitute inherits the replaced player's role, formation slot and position; stamina resets to 1.0. The engine emits a `substitution` event with the manager's name and the window number. At a break the card also names the break (`at the interval`, `at the extra-time break`), as a normal interval change does.
+A substitute inherits the replaced player's role, formation slot and position. He enters at his own carried condition, clamped to 0.25–1.0 — never reset to full. The engine emits a `substitution` event with the manager's name and the window number. At a break the card also names the break (`at the interval`, `at the extra-time break`), as a normal interval change does. When the change is forced by an injury, the same line carries the injury reason and both names, and the dugout card reads `INJURY CHANGE`.
 
 ## Extra time bench budget
 
@@ -46,7 +46,14 @@ The live-tactics board's three-change cap is unchanged: extra time grants bench 
 
 ## Injury changes
 
-An [injured](injuries) player leaves at once. The manager's replacement uses a normal change and a normal window (half-time free). With no change or no window left, the player goes off and the side plays short — the referee does not add a special injury window. Either way he takes no further part: the match report never lists a card, goal or assist for him after the minute he went off. A red card or an injury that takes a side below seven on the pitch ends the match at once as an abandon ([Match](match), [DR-20261201-11](dr-20261201-11)); the side off the pitch never keeps a lead.
+An [injured](injuries) player leaves at once and cannot return. One knock is one injury event.
+
+- **Outfielder.** The replacement uses the same bench pick as any other change and spends one change and one window, first half included. An open-play knock starts its own stoppage, so two knocks spend two windows; two changes at one dead-ball whistle still share one. A change or window is spent only when a body actually comes on. Half-time and extra-time breaks stay free.
+- **Keeper.** The keeper slot skips the outfield window check. With a change left and an unused bench keeper, the bench keeper comes on at once — one change, no window. With no bench keeper or no change, the injured keeper leaves and the stand-in takes the gloves at the dead ball for no change and no window ([DR-20261201-06](dr-20261201-06)).
+- **No replacement.** The player goes off and the side plays short. The single injury line states the real reason — no change left, no stoppage left, or no eligible bench body — and the real headcount, never a hard-coded ten. The referee does not add a special injury window.
+- **The viewer.** The referee's whistle is the acknowledgement. When a replacement comes on, exactly one injury line and one change line are logged; the change line carries the injury reason and both names so the ticker never hides that he left hurt. The dugout card marks it `INJURY CHANGE`.
+
+Either way he takes no further part: the match report never lists a card, goal or assist for him after the minute he went off. A red card or an injury that takes a side below seven on the pitch ends the match at once as an abandon ([Match](match), [DR-20261201-11](dr-20261201-11)); the side off the pitch never keeps a lead.
 
 ## Timing
 
@@ -63,5 +70,6 @@ An [injured](injuries) player leaves at once. The manager's replacement uses a n
 ## Constraints
 
 The bench, change and window budget is proved by
-[Substitutions constraints](substitutions-constraints); the injury-substitution
-window is `C-SUB-04`.
+[Substitutions constraints](substitutions-constraints): the injury-substitution
+spend is `C-SUB-04`, the unified bench order and no re-entry are `C-SUB-08`, and
+the two injury causes are `C-SUB-09`.

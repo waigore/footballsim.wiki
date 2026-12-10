@@ -25,7 +25,9 @@ a red or second-yellow ban may cross one (`C-AVAIL-11`). Every calendar advance
 heals each open injury by the elapsed days times its recovery rate, including a
 tick that crosses the season boundary (`C-AVAIL-12`), and its return date always
 follows the live days left, with the player available again once that date is
-reached (`C-AVAIL-13`).
+reached (`C-AVAIL-13`). One fixture stores at most one injury row per player,
+its drawn days sit inside the drawn grade, and the same fixture seed and player
+identity rebuild the same injury (`C-AVAIL-14`).
 
 ## The predicates
 
@@ -52,6 +54,7 @@ Tiers name the proof that owns the predicate:
 | C-AVAIL-11 | An accumulation ban stays in its association; a red or second-yellow ban may cross one. | A, B, C |
 | C-AVAIL-12 | Every calendar advance heals each open injury by the elapsed days times its recovery rate, including a tick whose span crosses a season boundary, and deletes a row whose remaining days reach zero in that same tick. | A, B, C |
 | C-AVAIL-13 | An injury's live return date is the save date plus its remaining days, and the player is available again once a heal tick reaches that return date. | A, B, C |
+| C-AVAIL-14 | At most one injury row is stored per player per fixture, its drawn days sit inside the drawn grade's range, and the same fixture seed and player identity draw the same injury. | A, B, C |
 
 ## The house yellow table
 
@@ -85,7 +88,7 @@ and removes every
 ## Tier A: the runtime oracle
 
 `scripts/sim/league/availability_constraints.gd` scopes: `ban`, `injury`, `out`,
-`settle`, `boundary`, `heal`, `yellow` and `rehome`. It is check only: it writes
+`settle`, `boundary`, `heal`, `yellow`, `rehome` and `injury_row`. It is check only: it writes
 no absence row. With `audit_enabled` it runs from `after_settle`,
 `after_boundary` and `after_move`; the suite and the plant probes turn it off so
 a planted breach is reported, not fatal. A
@@ -136,7 +139,7 @@ gameplay.
 - Checker: `python tools/check_availability_constraints.py --check
   --print-summary`, `--plants`, `--alloy tools/formal/availability/model.als`,
   `--oracle scripts/sim/league/availability_constraints.gd`.
-- Domain id `availability`; family token `AVAIL`. Owns the thirteen `C-AVAIL-*`;
+- Domain id `availability`; family token `AVAIL`. Owns the fourteen `C-AVAIL-*`;
   cites `C-ROLL-02` for the boundary order. The settle and rollover dispatch
   hook lands with the shared hook in #676.
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
