@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1457
 - Parent: #1453 Data doors and query ceilings
-- PRs: #1526 (sweep + meter + guard, merged), #1528 (UI-host meters)
+- PRs: #1526 (sweep + meter + guard, merged), #1528 (shell/match/overlay meters, merged), #1544 (search overlay meter)
 - Design Record: [DR-20261209-03](dr-20261209-03)
 - Platform(s) exercised: Linux desktop 1600×900 (headless sweep and live catalogue)
 
