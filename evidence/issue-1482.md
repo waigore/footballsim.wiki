@@ -1,7 +1,7 @@
 # Evidence — issue #1482
 
 - Issue: https://github.com/waigore/footballsim/issues/1482
-- PRs: https://github.com/waigore/footballsim/pull/1484 (merged `4bf83acd`)
+- PRs: https://github.com/waigore/footballsim/pull/1484 (merged `4bf83acd`), https://github.com/waigore/footballsim/pull/1493 (pending merge)
 - Platform(s) exercised: Linux headless (Godot 4.7.2), GitHub Actions
 
 ## Expected
@@ -29,6 +29,35 @@ the pre-Belgium counts.
 #1484 updates those three counts. `test_market_windows` (board 10 / open 10),
 `test_pl_stats` (25 leagues) and `test_pl_seed` (25 leagues, 22 cups, 6
 continental) already matched the Belgium seed.
+
+## Fourth count (run 48446731096)
+
+After #1484 merged, the scheduled tier-2 run on `main` passed every other job
+but still failed `tests-full shard 2/4`:
+
+```text
+test_conditions_constraints.test_every_family_shares_one_count
+  market counted 71 predicates, not 70
+```
+
+C-DATA-01 (#1483) added `C-DATA-01`, so `data/market_constraints.json` holds
+**71** predicates (all checked). `tests/test_market_constraints.gd` already
+pinned 71, but the cross-family table in
+`tests/test_conditions_constraints.gd` still expected 70.
+
+#1493 bumps that one expected count. I compared every family in the table
+against its registry JSON (`data/*_constraints.json`); market was the only
+stale row.
+
+## Local verification (fourth count)
+
+```text
+tests/test_conditions_constraints.gd
+  20 total | 20 passed | 0 failed
+
+tests/test_market_constraints.gd
+  37 total | 37 passed | 0 failed
+```
 
 ## Local verification
 
