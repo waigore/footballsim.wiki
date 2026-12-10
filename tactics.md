@@ -52,10 +52,9 @@ pass-chain escalation is the **in-play press cue**, not the tactical
 
 **Kickoff defaults.** A high-pressing club opens on `high`; a tight-marking,
 high-aggression identity opens on `man`; every other club opens on `standard` /
-`zonal`. An explicit club or manager preference wins. The shipped clubs that
-open on both are the sides with `press ≥ 0.72` and `aggression ≥ 0.60`
-(Bournemouth, Leeds, Liverpool, Newcastle and Tottenham in the current
-snapshot).
+`zonal`. An explicit club or manager preference wins. In the current snapshot
+Leeds opens `high` / `zonal`; Arsenal and Crystal Palace open `man`;
+Bournemouth, Liverpool, Newcastle and Tottenham open on both.
 
 **Dugout calls.** A manager with the `press_trigger` lever pushes to `high` when
 chasing, trailing late or playing against ten; he returns to `standard` when
