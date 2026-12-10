@@ -1,7 +1,7 @@
 # Evidence — issue #1513
 
 - Issue: https://github.com/waigore/footballsim/issues/1513 (covers #1514–#1518)
-- PRs: https://github.com/waigore/footballsim/pull/1524 (open; squash auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/1524 (merged as 2bff9e82; squash)
 - Platform(s) exercised: CI impact-map tooling only (desktop/mobile behaviour unaffected)
 
 ## Expected
