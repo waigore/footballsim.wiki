@@ -1,7 +1,7 @@
 # Evidence — issue #1482
 
 - Issue: https://github.com/waigore/footballsim/issues/1482
-- PRs: https://github.com/waigore/footballsim/pull/1484
+- PRs: https://github.com/waigore/footballsim/pull/1484 (merged `4bf83acd`)
 - Platform(s) exercised: Linux headless (Godot 4.7.2), GitHub Actions
 
 ## Expected
@@ -46,12 +46,24 @@ tests/test_ui_league_drawer.gd
 `python tools/ci/select_impacted_tests.py --base origin/main` maps exactly those
 three suites. `tools/lint/lint_no_comments.py` passes.
 
-The full `test_market_sandbox` suite process is slow on the 4-core box used
-here, so it was verified by its windows test alone; the tier-2 runner passes the
-suite.
+## Tier-1 proof
+
+The count fix alone put `test_market_sandbox` over the tier-1 240 s process
+budget: the suite minted a dozen separate seeded worlds, and the Belgium seed
+made every mint dearer. The second commit routes the PL-only sandbox verbs
+through one shared seed; the repeat and forced-injection checks only compare two
+runs, so they do not need distinct seeds. Clearance keeps its PL+LL pair and the
+fuzz corpus and market fixture keep their own worlds.
+
+PR checks after both commits (run 48445561433, head `e5b3e814`):
+
+```text
+tests pass 2m40s | build pass | static-lints pass | constraints-lint pass
+e2e-smoke pass 3m15s | ux-vlm pass | ai-bench-report pass
+```
 
 ## Notes
 
 No production code changed. The scheduled tier-2 run after the squash merge is
-the final confirmation; this page records the failing run, the cause and the
-local proof.
+the final confirmation; this page records the failing run, the cause, the speed
+fix and the tier-1 proof.
