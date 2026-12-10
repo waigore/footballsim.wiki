@@ -392,3 +392,21 @@ mark an interest-held tie `FOLLOWED` as the league hub does
 
 European entry geometry is [Season geometry constraints](season-geometry-constraints);
 fixture date integrity is [Fixtures constraints](fixtures-constraints).
+
+
+## Qualification projection
+
+The league table colours a place; the **Rules & qualification** screen answers what that
+place actually earns. It is a read-only reading of the same rollover the season will run:
+the season + 1 access binding (or, when the binding has no rows yet, the bundle the live
+coefficient rank would write), the cup cascade in pick order, the Eredivisie play-off
+berth, and the entry round every slot lands in. It never bootstraps the binding, never
+writes a row, and fills unresolvable places with `CARRIED OVER` or `STUB SLOT` exactly as
+the rollover does.
+
+Live EPS leaders, the title holders and any provisional season + 2 change are shown as
+**information**, not as switches: they are decisions the rollover has not taken. A
+what-if keeps only what the rollover recomputes — a club's finish, a cup winner's state
+and the Dutch ECL play-off winner — and says so when a points gap sits behind a place.
+`C-UEFA-10` (the projection matches the rollover club for club) and `C-UEFA-11` (it writes
+nothing) are checked in CI.

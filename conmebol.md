@@ -169,3 +169,14 @@ is [Fixtures constraints](Fixtures-constraints).
   ranking and 72 stubs; `confederation` is a rules key.
 - Controlled by `save_meta["conmebol"]` (`"on"`/`"off"`), fully independent of
   `save_meta["uefa"]`.
+
+
+## Qualification projection
+
+The 2026 statute is fixed: Brazil sends 7 to the Libertadores and 6 to the Sudamericana,
+Argentina 6 and 6, and the Recopa is the Libertadores winner against the Sudamericana
+winner. The **Rules & qualification** screen reads that statute from the save and projects
+the field the rollover would install — the BSA and APD tables in finishing order, the
+carried-over entrants that fill the rest, and the Recopa pair — without writing the
+membership. `CONMEBOL OFF` reads from the save, and carried slots say `CARRIED OVER`.
+`C-CONM-08` checks the projection against `LeagueConmebolEntries.regenerate`.

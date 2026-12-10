@@ -976,3 +976,15 @@ Season membership and access are proved by
 is proved by [Rollover constraints](rollover-constraints), schedule integrity by
 [Fixtures constraints](fixtures-constraints) and the follow promise by
 [Interest constraints](interest-constraints).
+
+
+## Projected qualification
+
+Every league place can be read before the season ends. A read-only projection re-runs the
+promotion, play-off, relegation, barrage, play-out and permanence places from the current
+table and the real rules, marks a filial that cannot be promoted (`FILIAL · NO PROMOTION`,
+with the place passing down), and flags a filial whose senior club sits in the relegation
+zone above as a `COHABITATION DROP`. A post-season tie projects its **bracket entry**
+(`PROMOTION PLAY-OFF · SEMI-FINALS`, `RELEGATION BARRAGE`, `PLAY-OUT`), never a simulated
+winner, and a points gap, period title or Promedio law stays live and is named in one line.
+`C-GEOM-11` checks the projection against the season's actual movers.
