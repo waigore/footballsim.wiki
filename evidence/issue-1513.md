@@ -1,7 +1,7 @@
 # Evidence — issue #1513
 
 - Issue: https://github.com/waigore/footballsim/issues/1513 (covers #1514–#1518)
-- PRs: https://github.com/waigore/footballsim/pull/1524 (merged as 2bff9e82; squash)
+- PRs: https://github.com/waigore/footballsim/pull/1524 (merged as 2bff9e82; squash); https://github.com/waigore/footballsim/pull/1525 (merged as 3f2aab67; drops the leftover shadowed `entity_label.gd` rule)
 - Platform(s) exercised: CI impact-map tooling only (desktop/mobile behaviour unaffected)
 
 ## Expected
@@ -14,7 +14,7 @@ Every `[domains.*]` lists at most 15 unique suites; `--check-complete` rejects o
 
 ```text
 $ python tools/ci/select_impacted_tests.py --check-complete
-impact map complete (900 paths)
+impact map complete (899 paths)
 
 $ python tools/ci/select_impacted_tests.py --self-test
 self-test passed (max 15 unique suites/domain, duplicates rejected)
@@ -45,3 +45,5 @@ Total 32 | Passed 32 | Failed 0 | Skipped 0
 ## Notes
 
 Sub-issues landed together so `main` stays green: #1515, #1516, and #1517 first, then #1514 and #1518 in the same squash. `lint_pr_size.py` keeps the 38-suite PR-union cap; `SOFT_MAX_LINES` is unchanged.
+
+Follow-up PR #1525 removes the last dead `entity_doors` rule: `scripts/ui/entity_label.gd*` already first-matches the earlier `data_doors` rule, so the duplicate never ran. `scripts/ui/entity_label.gd` now resolves to the 10-suite `data_doors` set, and `[domains.entity_doors]` stays at its 8-suite core.

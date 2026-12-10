@@ -445,6 +445,6 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1339 Away goals print the score the other way round in the match report | ready for review | [evidence/issue-1339](evidence/issue-1339) |
 | #1340 Load League rows print every competition name, so identical saves cannot be told apart | ready for review | [evidence/issue-1340](evidence/issue-1340) |
 
-| #1513 Cap impact-domain width for tier-1 ≤8 min (container; #1514–#1518) | resolved (merged #1524) | [evidence/issue-1513](evidence/issue-1513) |
+| #1513 Cap impact-domain width for tier-1 ≤8 min (container; #1514–#1518) | resolved (merged #1524, #1525) | [evidence/issue-1513](evidence/issue-1513) |
 
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
