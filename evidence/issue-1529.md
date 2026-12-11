@@ -98,3 +98,20 @@ Measured now: 17 hubs over 15 direct suites (#1556, #1558, #1560/#1561, #1563 re
 
 The two-step pattern from #1560/#1561 was not needed here: the test migration alone dropped the hub to 15 consumers, and the candidate removal PR only touched the test, the new host and the allowlist.
 
+## Update — 2026-12-11: WikiModel constants batch merged
+
+[#1564](https://github.com/waigore/footballsim/pull/1564) is a first batch toward the `WikiModel` hub.
+
+- Six suites (`test_interest_long_press`, `test_league_ui`, `test_player_name_holds`, `test_ui_state`, `test_ui_wiki_player_interest`, `test_wiki_render`) used the `WikiModel` dispatcher only to pass a page-kind string into a wiki screen or assert a target page. They now use a local page-kind constant.
+- `WikiModel` 31 -> 25 direct suites; no production change. Impacted suites: 6; `tests` passed in 2m30s.
+
+A second batch that moved `WikiModel.page(...)` calls onto `WikiTeam`/`WikiPlayer`/`WikiLeague` was drafted and reverted. It pushed shared wiki helpers over the cap through the concrete types:
+
+```text
+scripts/ui/wiki_competitions.gd: selects 20 suites (max 15)
+scripts/ui/wiki_history.gd:      selects 17 suites (max 15)
+scripts/ui/wiki_ledger.gd:       selects 18 suites (max 15)
+```
+
+The hub ratchet is shrink-only, so those helpers cannot be added as new hubs. Retiring `WikiModel` through page-builder call sites therefore needs a production split of those shared helpers first; constants-only and repository-door migrations stay safe.
+
