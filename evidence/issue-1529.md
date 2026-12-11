@@ -115,3 +115,30 @@ scripts/ui/wiki_ledger.gd:       selects 18 suites (max 15)
 
 The hub ratchet is shrink-only, so those helpers cannot be added as new hubs. Retiring `WikiModel` through page-builder call sites therefore needs a production split of those shared helpers first; constants-only and repository-door migrations stay safe.
 
+## Update — 2026-12-11: LeagueRules and LineupSelection hubs retired
+
+Three slices removed two more hubs (18 -> 15 at the start of this session).
+
+- [#1565](https://github.com/waigore/footballsim/pull/1565) and [#1566](https://github.com/waigore/footballsim/pull/1566) moved template/defaults-only tests onto `LeagueRulesTemplates`, which already owned the data. `LeagueRules` 23 -> 13 direct suites; `LeagueRulesTemplates` 10. [#1567](https://github.com/waigore/footballsim/pull/1567) retired the `LeagueRules` pin (allowlist 17 -> 16). The retired edit set (13 data suites) runs in 6m07s locally.
+- [#1568](https://github.com/waigore/footballsim/pull/1568) split pure XI selection into `LineupPick` and moved the reset into `pick_in` so `LineupCondition` stays at 15 suites. All pure-pick tests name `LineupPick`; `LineupSelection` keeps choose/apply/write and drops 17 -> 4 direct suites. The pin was retired in the same PR (allowlist 16 -> 15). `tests` passed in 5m45s.
+
+Measured now: 15 hubs over 15 direct suites.
+
+```text
+-- 15 hubs over 15 direct suites
+```
+
+## Update — 2026-12-11: ui_chrome attempt blocked by the per-suite timeout
+
+A `UiTokens` split was implemented (palette constants + tap/product tokens moved out of `UiChrome`, 8 token-only suites migrated) but not merged; [#1569](https://github.com/waigore/footballsim/pull/1569) was closed.
+
+Blocker: `ui_chrome.gd` is a pinned hub and its pin includes `test_league_surface`. That suite now exceeds the fixed tier-1 `--timeout 240`:
+
+```text
+test_league_surface standalone: 265s (parallel 3)
+test_league_surface in a 20-suite set: 273s
+CI: "Godot process timed out after 240s running suite 'test_league_surface'"
+```
+
+Any PR that edits `ui_chrome.gd` or `test_league_surface.gd` fails tier 1. Shrinking the pin around the slow suite would hide the coupling the theme is meant to remove, so the branch was reverted. Retiring `ui_chrome` (and the other UI hubs that select this suite) needs `test_league_surface` brought under the timeout first. The same constraint explains why `LeagueScreen`, whose remaining edit set is 12 suites and 9m00s, stays pinned.
+
