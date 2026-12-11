@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1536 Arch CI: canonical owners, door registries, function-size ratchet (container) | in progress (PR #1557) | [evidence/issue-1536](issue-1536) |
+| #1536 Arch CI: canonical owners, door registries, function-size ratchet (container) | ready for review (merged #1557; sub-issues marked resolved) | [evidence/issue-1536](issue-1536) |
 | #1529 Graph-driven test impact and module cones (container) | partial: #1533 open (hub split #1556 merged) | [evidence/issue-1529](issue-1529) |
 | #1530 Graph fan-out report and class_name layer lint | resolved (merged #1541) | [evidence/issue-1530](issue-1530) |
 | #1531 Cut layer bridges (interest set; save boot) | resolved (merged #1543) | [evidence/issue-1531](issue-1531) |

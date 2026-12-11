@@ -1,7 +1,8 @@
 # Evidence — issue #1536
 
 - Issue: https://github.com/waigore/footballsim/issues/1536 (children #1537, #1538, #1539)
-- PRs: https://github.com/waigore/footballsim/pull/1557
+- PRs: #1557 (merged as 7e4af080)
+- Wiki record: [DR-20261211-01](dr-20261211-01)
 - Platform(s) exercised: Linux, Python static linters; no game runtime needed (lint only).
 
 ## Expected
@@ -59,4 +60,4 @@ owner scan failures (should be 0): 0
 
 - The two old inline checks (cash writer and club-competition door) now live in the owner registry, so `RUB-P3-07` and `RUB-P3-01` messages are unchanged in intent.
 - Wiki follow-up: [DR-20261211-01](dr-20261211-01) records the three gates and the strict policy.
-- Status: PR open; this page will be updated to the merged commit before the issue is marked resolved.
+- Status: merged (#1557); all four issues are marked resolved and await verification.
