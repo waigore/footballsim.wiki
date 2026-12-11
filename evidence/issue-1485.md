@@ -1,7 +1,7 @@
 # Evidence — issue #1485
 
 - Issue: https://github.com/waigore/footballsim/issues/1485
-- PRs: [#1552](https://github.com/waigore/footballsim/pull/1552), [#1553](https://github.com/waigore/footballsim/pull/1553), [#1554](https://github.com/waigore/footballsim/pull/1554) (seed, rules, order); then the sim/UI stack [#1590](https://github.com/waigore/footballsim/pull/1590), [#1594](https://github.com/waigore/footballsim/pull/1594), [#1598](https://github.com/waigore/footballsim/pull/1598), [#1599](https://github.com/waigore/footballsim/pull/1599), [#1601](https://github.com/waigore/footballsim/pull/1601), [#1604](https://github.com/waigore/footballsim/pull/1604), [#1605](https://github.com/waigore/footballsim/pull/1605), [#1602](https://github.com/waigore/footballsim/pull/1602)
+- PRs: [#1552](https://github.com/waigore/footballsim/pull/1552), [#1553](https://github.com/waigore/footballsim/pull/1553), [#1554](https://github.com/waigore/footballsim/pull/1554) (seed, rules, order); then the sim/UI stack [#1590](https://github.com/waigore/footballsim/pull/1590), [#1594](https://github.com/waigore/footballsim/pull/1594), [#1598](https://github.com/waigore/footballsim/pull/1598), [#1599](https://github.com/waigore/footballsim/pull/1599), [#1601](https://github.com/waigore/footballsim/pull/1601), [#1604](https://github.com/waigore/footballsim/pull/1604), [#1606](https://github.com/waigore/footballsim/pull/1606), [#1607](https://github.com/waigore/footballsim/pull/1607), [#1602](https://github.com/waigore/footballsim/pull/1602)
 - Platform(s) exercised: headless sim + seed (macOS); desktop and mobile UI
   share the same `LeagueTableView` / `TableBoard` path.
 
