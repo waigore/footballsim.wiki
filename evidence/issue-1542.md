@@ -1,7 +1,7 @@
 # Evidence — issue #1542
 
 - Issue: https://github.com/waigore/footballsim/issues/1542
-- PRs: https://github.com/waigore/footballsim/pull/1586 (open, squash auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/1586 (merged `27dfd8a0`)
 - Platform(s) exercised: macOS headless (Godot 4.7.2), GitHub Actions
 
 ## Expected
