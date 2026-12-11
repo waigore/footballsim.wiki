@@ -37,3 +37,20 @@ The retired hand map held 192 domains and 1,397 rules; it is no longer read.
 
 - No player-facing change in this theme: CI selection, module shape and docs only.
 - #1533 (hub splits to fewer than five foundation hubs) remains open; the hub table is the measured starting point.
+
+## Update — 2026-12-11: hub-split slice (#1533)
+
+First hub split is in review ([#1556](https://github.com/waigore/footballsim/pull/1556)), proving the seam pattern for #1533.
+
+- Pure date math (`days_from`, `date_from`, `weekday_of`, `add_days`, `add_years`, `days_in_month`) moved out of `FixtureCalendar` into a small `CalendarArithmetic` type; `FixtureCalendar` delegates so its fixture generation and the ~82 production callers are unchanged.
+- Tests that only need date math now name `CalendarArithmetic`.
+- Measured direct suites: `FixtureCalendar` 17 -> 6, `CalendarArithmetic` 15 (inside the <=15 cap). Hub allowlist 21 -> 20, no expansion.
+
+```text
+ 15  scripts/sim/shared/calendar_arithmetic.gd
+  6  scripts/sim/shared/fixture_calendar.gd
+-- 20 hubs over 15 direct suites
+```
+
+`select_impacted_tests.py --check-complete` passes; arch-lint, no-comments, dep-graph/selector self-tests pass; impacted suites green (rollover 21/21 standalone). Remaining: split the domain mega-hubs (`PLRepository`, `LeagueSeason`, `LeagueSave`, `teams`, `match_engine`, `wiki_model`) and thin the support fixtures to reach fewer than five foundation hubs.
+

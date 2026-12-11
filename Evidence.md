@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1529 Graph-driven test impact and module cones (container) | partial: #1533 open | [evidence/issue-1529](issue-1529) |
+| #1529 Graph-driven test impact and module cones (container) | partial: #1533 open (hub split #1556 in review) | [evidence/issue-1529](issue-1529) |
 | #1530 Graph fan-out report and class_name layer lint | resolved (merged #1541) | [evidence/issue-1530](issue-1530) |
 | #1531 Cut layer bridges (interest set; save boot) | resolved (merged #1543) | [evidence/issue-1531](issue-1531) |
 | #1532 Leaf graph selection, hub allowlist, retire dead peels | resolved (merged #1547, #1548–#1551) | [evidence/issue-1532](issue-1532) |
