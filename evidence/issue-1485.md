@@ -1,7 +1,7 @@
 # Evidence — issue #1485
 
 - Issue: https://github.com/waigore/footballsim/issues/1485
-- PRs: [#1552](https://github.com/waigore/footballsim/pull/1552), [#1553](https://github.com/waigore/footballsim/pull/1553) (merged); [#1554](https://github.com/waigore/footballsim/pull/1554) and 3 more (open)
+- PRs: [#1552](https://github.com/waigore/footballsim/pull/1552), [#1553](https://github.com/waigore/footballsim/pull/1553), [#1554](https://github.com/waigore/footballsim/pull/1554) (seed, rules, order); then the sim/UI stack [#1590](https://github.com/waigore/footballsim/pull/1590), [#1594](https://github.com/waigore/footballsim/pull/1594), [#1598](https://github.com/waigore/footballsim/pull/1598), [#1599](https://github.com/waigore/footballsim/pull/1599), [#1601](https://github.com/waigore/footballsim/pull/1601), [#1604](https://github.com/waigore/footballsim/pull/1604), [#1605](https://github.com/waigore/footballsim/pull/1605), [#1602](https://github.com/waigore/footballsim/pull/1602)
 - Platform(s) exercised: headless sim + seed (macOS); desktop and mobile UI
   share the same `LeagueTableView` / `TableBoard` path.
 
@@ -31,8 +31,9 @@ verify: OK
 ### Sim and cups
 
 ```text
-$ gd-tools test tests/test_scotland_pyramid.gd tests/test_scotland_cups.gd
-18 passed, 0 failed
+$ gd-tools test tests/test_scotland_pyramid.gd tests/test_scotland_cups.gd \
+    tests/test_scotland_cup_map.gd
+22 passed, 0 failed
 ```
 
 The suites cover the 198-fixture triple round robin (66 pairs, 3 meetings,
@@ -54,8 +55,14 @@ check 0 / plants 0 / alloy 0 / oracle 0
 ### Impacted tier 1
 
 ```text
-18 impacted suites: 589 passed, 0 failed, wall 1m12s
-lint_pr_size: 58 files (max 64), 756 churn (max 2880), 18 suites (max 38)
+split unit:       3 suites,  48 passed,   21s
+boot wiring:      6 suites, 207 passed,   27s
+sim/watch:       10 suites, 254 passed,  140s
+rollover:         8 suites, 151 passed,  147s
+split geometry:  15 suites, 246 passed,  111s
+cup activation:  10 suites, 110 passed,   56s
+cup pools:       11 suites, 165 passed,  152s
+table divider:   11 suites, 394 passed,   63s
 ```
 
 ## Notes
@@ -64,12 +71,13 @@ lint_pr_size: 58 files (max 64), 756 churn (max 2880), 18 suites (max 38)
   from the live MD 33 table; generated mode builds all 38 matchdays.
 - `C-GEOM-11` is the existing competition-projection predicate from #1490, so
   the split geometry ships as `C-GEOM-12` with the same acceptance intent.
-- The UI divider is tested structurally (`test_scotland_pyramid`): one divider
-  between 6th and 7th, shifted rows, and hidden on a non-position sort.
-- Wiki follow-ups (#1486) are on the pages listed on the PR.
-- **Merge blocker:** the #1532/#1549 graph selector caps a PR at 38 impacted
-  suites; this nation add selects 72 from the shared league, cup, Europe,
-  standings and UI seams, so it needs a stacked split before merge.
+- The UI divider is tested structurally (`test_ui_table_board`): one divider
+  between 6th and 7th, shifted rows, both captions, and hidden on a non-position
+  sort.
+- Wiki follow-ups (#1486) are on the Season, Domestic cups, UEFA, Season
+  geometry, Design Record and Design Changelog pages.
+- The nation add ships as a stack because the #1532/#1549 graph selector caps a
+  PR at 38 impacted suites and the 8-minute test wall.
 
 ## Screenshots
 
