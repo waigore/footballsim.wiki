@@ -458,3 +458,5 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 Create `evidence/issue-N` when resolving a GitHub issue; link from the issue comment.
 | #1453 Data doors and query ceilings (container) | ready for review (merged #1526, #1528, #1544, #1545) | [evidence/issue-1453](evidence/issue-1453) |
 | #1457 Cold-open query ceilings and auto-ratchet | ready for review (merged #1526, #1528, #1544, #1545) | [evidence/issue-1457](evidence/issue-1457) |
+| #1454 Arch-lint: ban UI SQLite except profile scripts | resolved (merged #1468) | [evidence/issue-1454](evidence/issue-1454) |
+| #1458 Wiki Design Record: data doors and query ceilings | resolved (DR-20261209-03) | [evidence/issue-1458](evidence/issue-1458) |
