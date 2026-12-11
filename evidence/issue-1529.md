@@ -142,3 +142,22 @@ CI: "Godot process timed out after 240s running suite 'test_league_surface'"
 
 Any PR that edits `ui_chrome.gd` or `test_league_surface.gd` fails tier 1. Shrinking the pin around the slow suite would hide the coupling the theme is meant to remove, so the branch was reverted. Retiring `ui_chrome` (and the other UI hubs that select this suite) needs `test_league_surface` brought under the timeout first. The same constraint explains why `LeagueScreen`, whose remaining edit set is 12 suites and 9m00s, stays pinned.
 
+## Update — 2026-12-11: suite split unblocks the UI hubs
+
+[#1570](https://github.com/waigore/footballsim/pull/1570) split the slow suite without rewriting its fixture:
+
+- The eleven slowest tests moved to `test_league_surface_search.gd`; the original file keeps the rest.
+- The search and mind fixtures now mount `TestShellHost` instead of `scripts/main.gd`; the text-field save/cache paths use per-process `TestScratch` dirs.
+- Suite timings: 155s and 118s (was 217s solo / 273s under load). `main.gd` direct suites 15 -> 14.
+- Selected suites ran in 3m06s in CI.
+
+[#1571](https://github.com/waigore/footballsim/pull/1571) then moved the chrome palette, product and tap-size tokens into `UiTokens`; `UiChrome` aliases them. Eight token-only suites name `UiTokens`. The palette generator, UI lint mirror and UX catalogue now treat `UiTokens` as the Theme mirror. `UiChrome` 23 -> 15 direct suites; selected suites passed in 6m00s.
+
+[#1572](https://github.com/waigore/footballsim/pull/1572) retired the `UiChrome` pin (allowlist 15 -> 14).
+
+Measured now: 14 hubs over 15 direct suites.
+
+```text
+-- 14 hubs over 15 direct suites
+```
+
