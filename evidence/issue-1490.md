@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1490
 - Sub-issues: #1491 (sim), #1492 (UI)
-- PRs: #1508 (sim projection, merged), #1509 (rules reading, merged), #1510 (continental `QUALIFICATION` chips, merged), #1519 (formal predicates, merged), #1520 (the reading on the sheet registry, merged)
+- PRs: #1508 (sim projection, merged), #1509 (rules reading, merged), #1519 (formal predicates, merged), #1520 (the reading on the sheet registry, merged), #1562 (continental `QUALIFICATION` chips, merged). #1510 merged the chips into `feat/1490-projection` only; that branch was reset before `main` took them.
 - Design Record: [DR-20261210-01](dr-20261210-01)
 - Platform(s) exercised: Linux desktop (1600×900) in the ux-vlm job; the 360 px and 411 px phone poses are asserted in `test_league_rules_ui.gd`
 
@@ -29,7 +29,7 @@ The same reading is one tap from the Europe hub and the CONMEBOL hub (the
 ![CONMEBOL hub: QUALIFICATION chip](images/ux-20261211-league-conmebol-qualification.png)
 
 The chips were dropped from `main` when `feat/1490-projection` was reset after #1510;
-the follow-up PR re-applies them and the Europe and CONMEBOL UI suites now pin the
+#1562 re-applies them and the Europe and CONMEBOL UI suites now pin the
 `rules:qualification` / `rules:competition:<id>` doors in the layout.
 
 ### Logs
