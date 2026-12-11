@@ -40,7 +40,7 @@ The retired hand map held 192 domains and 1,397 rules; it is no longer read.
 
 ## Update — 2026-12-11: hub-split slice (#1533)
 
-First hub split is in review ([#1556](https://github.com/waigore/footballsim/pull/1556)), proving the seam pattern for #1533.
+First hub split merged ([#1556](https://github.com/waigore/footballsim/pull/1556)), proving the seam pattern for #1533.
 
 - Pure date math (`days_from`, `date_from`, `weekday_of`, `add_days`, `add_years`, `days_in_month`) moved out of `FixtureCalendar` into a small `CalendarArithmetic` type; `FixtureCalendar` delegates so its fixture generation and the ~82 production callers are unchanged.
 - Tests that only need date math now name `CalendarArithmetic`.
