@@ -161,3 +161,42 @@ Measured now: 14 hubs over 15 direct suites.
 -- 14 hubs over 15 direct suites
 ```
 
+
+## Update — 2026-12-11: PLRepository retired
+
+The `PLRepository` aggregate is now a thin shell over typed doors, and the
+hub pin is gone.
+
+- [#1577](https://github.com/waigore/footballsim/pull/1577) split the internals
+  into `PLRepositorySeason`, `PLRepositoryDoors`, `PLRepositoryPlayers` and
+  `PLRepositoryCatalogue`; `PLRepository` keeps the shared singleton, `meta()`
+  and `competition_of()`. Each type has a `shared()` accessor, and
+  `PLDatabase.invalidate_caches()` bumps the cache epoch without closing the DB.
+- Six test-migration batches ([#1588](https://github.com/waigore/footballsim/pull/1588),
+  [#1589](https://github.com/waigore/footballsim/pull/1589),
+  [#1591](https://github.com/waigore/footballsim/pull/1591),
+  [#1592](https://github.com/waigore/footballsim/pull/1592),
+  [#1593](https://github.com/waigore/footballsim/pull/1593),
+  [#1596](https://github.com/waigore/footballsim/pull/1596)) moved the 105
+  suites that named the aggregate onto the narrow door they use, and replaced
+  redundant eager cache invalidation with `PLDatabase.invalidate_caches()`.
+- [#1597](https://github.com/waigore/footballsim/pull/1597) removed the
+  `pl_repository.gd` pin (allowlist 14 → 13).
+
+Measured fan-out now:
+
+```text
+pl_repository.gd            5 direct suites
+pl_repository_players.gd    5
+pl_repository_season.gd     6
+pl_repository_catalogue.gd 10
+pl_repository_doors.gd     11
+-- 13 hubs over 15 direct suites
+```
+
+`--check-complete`, arch-lint, no-comments and the impacted suites pass.
+Remaining hubs: `PLDatabase` and `UiTheme` are the intended foundation hubs;
+`LeagueSeason`, `LeagueSave`, `TeamData`, `MatchEngine`, `WikiModel`,
+`LeagueScreen`, `MarketDealRecords`, `MarketDeals` and the support fixtures
+`scratch`, `season_mint`, `plants` still need decomposition before the
+fewer-than-five target.
