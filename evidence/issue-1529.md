@@ -82,3 +82,19 @@ Measured now: 18 hubs over 15 direct suites (#1556, #1558, #1560/#1561 removed `
 -- 18 hubs over 15 direct suites
 ```
 
+## Update — 2026-12-11: main.gd hub retired behind a thin shell host
+
+[#1563](https://github.com/waigore/footballsim/pull/1563) retired the `scripts/main.gd` hub.
+
+- `test_ui_chrome_doors` now mounts the menu and fixture-picker shell through a narrow `TestShellHost` (tests/support) instead of loading `scripts/main.gd`. It still drives the real `MenuHost`, `LeagueHost`, `FixtureSheet` and `WikiHost`, so the chrome doors keep their production wiring.
+- `scripts/main.gd` dropped from 16 to 15 direct suites, so its hub entry was deleted. The edit now selects the same 15 suites through the graph rather than a hand pin.
+- Impacted suites for the PR: `test_impact_map` and `test_ui_chrome_doors` (3 tests, 3.63 s); `--check-complete` passes, arch-lint and no-comments pass.
+
+Measured now: 17 hubs over 15 direct suites (#1556, #1558, #1560/#1561, #1563 removed `FixtureCalendar`, `PLCompetitions`, `LeagueCup`, `main.gd`).
+
+```text
+-- 17 hubs over 15 direct suites
+```
+
+The two-step pattern from #1560/#1561 was not needed here: the test migration alone dropped the hub to 15 consumers, and the candidate removal PR only touched the test, the new host and the allowlist.
+
