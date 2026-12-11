@@ -24,9 +24,13 @@ same rollover the season runs and never writing to the save.
 The same reading is one tap from the Europe hub and the CONMEBOL hub (the
 `QUALIFICATION` chip), and from every Europe `RANKINGS` association row:
 
-![Europe hub: QUALIFICATION chip](images/ux-20261210-qualification-europe.png)
+![Europe hub: QUALIFICATION chip](images/ux-20261211-league-europe-qualification.png)
 
-![CONMEBOL hub: QUALIFICATION chip](images/ux-20261210-qualification-conmebol.png)
+![CONMEBOL hub: QUALIFICATION chip](images/ux-20261211-league-conmebol-qualification.png)
+
+The chips were dropped from `main` when `feat/1490-projection` was reset after #1510;
+the follow-up PR re-applies them and the Europe and CONMEBOL UI suites now pin the
+`rules:qualification` / `rules:competition:<id>` doors in the layout.
 
 ### Logs
 
@@ -37,6 +41,12 @@ gd-tools test tests/test_competition_projection.gd tests/test_competition_projec
 All test(s) passed.
 
 projection read: describe <N> us, project <N> us   (both asserted under 5 ms)
+```
+
+```text
+gd-tools test tests/test_league_europe_ui.gd tests/test_sa_conmebol.gd \
+  tests/test_ui_europe_hub.gd tests/test_ui_plan_rows.gd
+93 test(s) passed — the Europe and CONMEBOL layouts now assert their QUALIFICATION doors.
 ```
 
 ```text
