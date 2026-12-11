@@ -54,3 +54,14 @@ First hub split merged ([#1556](https://github.com/waigore/footballsim/pull/1556
 
 `select_impacted_tests.py --check-complete` passes; arch-lint, no-comments, dep-graph/selector self-tests pass; impacted suites green (rollover 21/21 standalone). Remaining: split the domain mega-hubs (`PLRepository`, `LeagueSeason`, `LeagueSave`, `teams`, `match_engine`, `wiki_model`) and thin the support fixtures to reach fewer than five foundation hubs.
 
+## Update — 2026-12-11: second split merged, LeagueCup blocked by the tier-1 wall
+
+- [#1558](https://github.com/waigore/footballsim/pull/1558) merged: `active` / `active_ids` moved out of `PLCompetitions` into `ActiveCompetitions`. `PLCompetitions` 18 -> 15, allowlist 20 -> 19. `PLCompetitions` keeps thin forwarders for the sim lineup, ui picker and `tools/` callers so those stay on the old API for now.
+- #1559 (split `host_order` out of `LeagueCup` into `CupHosting`) was closed. Any edit to `league_cup.gd` selects its 15 direct consumer suites, including `test_cup_season` (~141 s), `test_league_cups` (~114 s) and `test_fixture_scheduler` (~89 s). Even trimmed to 18 suites the tier-1 `tests` job hit the 8 minute wall (8m15s). Rerouting tests through a delegating wrapper would be the hand peel #1529 forbids, so `LeagueCup` needs consumer-side decomposition first: move `test_cup_season` and `test_league_cups` off `LeagueCup` onto narrower rules/round types.
+
+Measured now: 19 hubs over 15 direct suites (#1556 and #1558 removed `FixtureCalendar` and `PLCompetitions`).
+
+```text
+-- 19 hubs over 15 direct suites
+```
+
