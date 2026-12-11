@@ -65,3 +65,20 @@ Measured now: 19 hubs over 15 direct suites (#1556 and #1558 removed `FixtureCal
 -- 19 hubs over 15 direct suites
 ```
 
+## Update — 2026-12-11: LeagueCup hub retired via a two-step forwarder
+
+[#1560](https://github.com/waigore/footballsim/pull/1560) and [#1561](https://github.com/waigore/footballsim/pull/1561) moved `host_order` into `CupHosting` and retired the `LeagueCup` hub.
+
+The first attempt (#1559) failed because editing `league_cup.gd` with the pin removed selected 18 suites and hit the 8m15s tier-1 wall. The working pattern:
+
+1. Keep the hub entry so editing the hub still uses its pinned 15 suites (inside the wall). Move the logic into the narrow type and leave a thin forwarder on the hub. Migrate the one `host_order`-only test that is already in the pin (`test_french_pyramid`).
+2. In a follow-up, migrate the other `host_order`-only test (`test_season_geometry_constraints`) and delete the hub entry. After the pin is gone the edit selects only that test plus `test_impact_map` — 2 suites.
+
+Result: `LeagueCup` 17 -> 15 direct suites; allowlist 19 -> 18, no expansion. `tests` passed at 7m59s in step 1.
+
+Measured now: 18 hubs over 15 direct suites (#1556, #1558, #1560/#1561 removed `FixtureCalendar`, `PLCompetitions`, `LeagueCup`).
+
+```text
+-- 18 hubs over 15 direct suites
+```
+
