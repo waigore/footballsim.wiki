@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1611 Tier-2 gate failed on main | in progress (PR #1619) | [evidence/issue-1611](issue-1611) |
+| #1611 Tier-2 gate failed on main | ready for review (merged #1619) | [evidence/issue-1611](issue-1611) |
 | #1542 Tier-2 gate failed on main | ready for review (merged #1586) | [evidence/issue-1542](issue-1542) |
 | #1536 Arch CI: canonical owners, door registries, function-size ratchet (container) | ready for review (merged #1557; sub-issues marked resolved) | [evidence/issue-1536](issue-1536) |
 | #1529 Graph-driven test impact and module cones (container) | partial: #1533 open (14 hubs; splits #1556, #1558, #1560/#1561, #1563–#1568, #1570–#1572 merged) | [evidence/issue-1529](issue-1529) |

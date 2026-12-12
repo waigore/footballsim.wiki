@@ -1,7 +1,7 @@
 # Evidence — issue #1611
 
 - Issue: https://github.com/waigore/footballsim/issues/1611
-- PRs: https://github.com/waigore/footballsim/pull/1619 (open; auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/1619 (merged `89175236`)
 - Platform(s) exercised: macOS (local Alloy 6.2.0), GitHub Actions (failing run)
 
 ## Expected
