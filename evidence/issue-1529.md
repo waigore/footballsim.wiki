@@ -222,3 +222,75 @@ wiki_ledger.gd        13 suites
 `--check-complete` passes with 12 hubs (was 13); arch-lint, no-comments and the
 dep-graph/selector self-tests pass. Impacted suites: 250/250 passed (261 s,
 headless Godot 4.7.2, Linux). No production change.
+
+## Update — 2026-12-12: LeagueScreen fan-in split into LeagueModes
+
+Two PRs split the league screen's mode protocol out of the screen, following
+the `UiChrome` -> `UiTokens` pattern from #1571.
+
+- [#1612](https://github.com/waigore/footballsim/pull/1612) adds
+  `scripts/ui/league_modes.gd` (`LeagueModes`, constants only) and makes
+  `LeagueScreen` alias its `MODE_*` constants from it. Production callers and
+  `tools/shots` keep working through the aliases; the UX catalogue lists
+  `league_modes.gd` under `support_paths` the same way `UiTokens` is listed.
+- [#1614](https://github.com/waigore/footballsim/pull/1614) moves the nine
+  suites that only name a mode string onto `LeagueModes`.
+
+Measured direct suites:
+
+```text
+24 -> 15  scripts/ui/league_screen.gd
+       9  scripts/ui/league_modes.gd
+      12  hubs still pinned
+```
+
+The pin stays for now. With it removed, `--check-complete` reports:
+
+```text
+scripts/ui/interest_layer.gd   selects 27 suites (max 15)
+scripts/ui/league_overwrite.gd selects 18 suites (max 15)
+```
+
+Both are mounted by every league, pre-match, team-select and wiki host, so
+their fan-in is the union of the UI suites above those hosts, not something a
+module split can shrink. Retiring the pin needs fewer suites above those hosts
+(the merged "family boot" folds, #1116-#1179, are the precedent) or the hosts
+reduced to <=15 suites each.
+
+Tier 1 held the budget in both PRs: #1612 ran 15 pinned suites in 6m32s,
+#1614 ran 9 suites in 6m47s; `ux-vlm` captured `league-hub` unchanged and the
+Evidence SHA-256 matched. `--check-complete`, arch-lint, no-comments and the
+dep-graph/selector self-tests pass.
+
+## Measured remaining hubs (2026-12-12, `main` `d14a8535`)
+
+```text
+117  scripts/data/pl_db.gd                  (foundation: PLDatabase)
+115  tests/support/scratch.gd               (test temp dirs)
+102  scripts/sim/league/league_season.gd
+ 95  scripts/data/league_save.gd
+ 67  tests/support/season_mint.gd           (test season mint)
+ 44  scripts/data/teams.gd
+ 37  scripts/sim/match_engine/match_engine.gd
+ 25  scripts/ui/ui_theme.gd                 (foundation: UiTheme)
+ 22  scripts/sim/market/market_deal_records.gd
+ 22  tests/support/plants.gd                (test plant specs)
+ 17  scripts/sim/market/market_deals.gd
+-- 601 files with direct test consumers; 11 over 15 (12 pins)
+```
+
+What each still needs:
+
+| Hub | Gap to <=15 | Note |
+|-----|-------------|------|
+| `pl_db`, `ui_theme` | - | foundation hubs by design |
+| `scratch`, `season_mint`, `plants` | 100 / 52 / 7 | support fixtures; every suite that needs a save dir, a season or a plant spec names them |
+| `league_season`, `league_save` | 87 / 80 | `LeagueSave` already delegates to `LeagueSaveBoot/Meta/Persist/Schema`; the façade methods (`path`, `meta`, `status`, `ensure_open`) are what suites name |
+| `teams` | 29 | `team_ids`/`get_team` are the club catalogue; the formation tables are the separable 12 functions |
+| `match_engine` | 22 | all 37 suites call `MatchEngine.new()`; the aggregate name is the engine's public type |
+| `market_deal_records`, `market_deals` | 7 / 2 | market data access and the deal lifecycle; every market suite drives propose/agree/seal and reads `active_contract` |
+
+None of these can be retired by a delegating wrapper: that is the hand peel
+#1529 forbids. They need either consumer-side suite folds above the shared type
+or a domain-wide narrow-door migration (the `PLRepository` six-batch pattern,
+#1577 + #1588-#1596).
