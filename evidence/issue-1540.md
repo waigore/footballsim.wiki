@@ -1,7 +1,7 @@
 # Evidence — issue #1540
 
 - Issue: https://github.com/waigore/footballsim/issues/1540
-- PRs: https://github.com/waigore/footballsim/pull/1620
+- PRs: https://github.com/waigore/footballsim/pull/1620 (merged)
 - Platform(s) exercised: GitHub Actions Tier 2 query-ceilings (candidate from run 48820334854)
 
 ## Expected
@@ -44,4 +44,4 @@ Candidate source: Tier 2 artifact query-ceilings from successful run on 2026-12-
 
 ## Notes
 
-Chore-only JSON ratchet. Cite DR-20261209-03. No product UI change. Ready for review once PR #1620 is merged.
+Chore-only JSON ratchet. Cite DR-20261209-03. No product UI change. PR #1620 merged. Ceiling store ratcheted; cite DR-20261209-03.
