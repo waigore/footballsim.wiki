@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1540 chore(perf): ratchet query ceilings | in progress (PR #1620) | [evidence/issue-1540](issue-1540) |
 | #1611 Tier-2 gate failed on main | ready for review (merged #1619) | [evidence/issue-1611](issue-1611) |
 | #1542 Tier-2 gate failed on main | ready for review (merged #1586) | [evidence/issue-1542](issue-1542) |
 | #1536 Arch CI: canonical owners, door registries, function-size ratchet (container) | ready for review (merged #1557; sub-issues marked resolved) | [evidence/issue-1536](issue-1536) |
