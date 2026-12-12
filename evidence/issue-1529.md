@@ -294,3 +294,40 @@ None of these can be retired by a delegating wrapper: that is the hand peel
 #1529 forbids. They need either consumer-side suite folds above the shared type
 or a domain-wide narrow-door migration (the `PLRepository` six-batch pattern,
 #1577 + #1588-#1596).
+
+## Update — 2026-12-12: market_deals hub retired by folding one subject into one suite
+
+[#1618](https://github.com/waigore/footballsim/pull/1618) folds the permit,
+permit-UI and registration suites into `tests/test_market_registration.gd`.
+They drove one subject through one fixture (a `MarketSandbox` world opened per
+seed), so one suite per subject removes two consumer files without touching
+production code — the same shape as the merged family-boot folds (#1116-#1179).
+
+- 41 test methods preserved (16 registration + 19 permit + 6 permit UI); each
+  group keeps its own seed and competition set, so no expectation moved. The
+  merged suite runs 187.6 s locally (~120 s in CI, inside the 240 s per-suite
+  timeout).
+- The retired names leave the allowlist pins, and `market_deals` drops 17 -> 15
+  direct suites, so its pin is deleted: **12 -> 11 hubs**.
+- Tier 1: tests 3m26s, e2e-smoke 2m45s, static-lints and ux-vlm green.
+
+Measured now (main `35c04edb`, 10 files over 15 direct suites):
+
+```text
+115  scripts/data/pl_db.gd                  (foundation: PLDatabase)
+113  tests/support/scratch.gd
+100  scripts/sim/league/league_season.gd
+ 93  scripts/data/league_save.gd
+ 67  tests/support/season_mint.gd
+ 44  scripts/data/teams.gd
+ 37  scripts/sim/match_engine/match_engine.gd
+ 25  scripts/ui/ui_theme.gd                 (foundation: UiTheme)
+ 22  tests/support/plants.gd
+ 20  scripts/sim/market/market_deal_records.gd
+-- 601 files with direct test consumers; 10 over 15 (11 pins)
+```
+
+The next slices follow the same rule: fold sibling suites that share one
+fixture and one subject (five more market suites would clear
+`market_deal_records`; seven constraint suites would clear `plants`), then the
+mega-hubs need the narrow-door batches.
