@@ -200,3 +200,25 @@ Remaining hubs: `PLDatabase` and `UiTheme` are the intended foundation hubs;
 `LeagueScreen`, `MarketDealRecords`, `MarketDeals` and the support fixtures
 `scratch`, `season_mint`, `plants` still need decomposition before the
 fewer-than-five target.
+
+## Update — 2026-12-12: WikiModel hub retired (test-only)
+
+[#1610](https://github.com/waigore/footballsim/pull/1610) moves the last
+`WikiModel`-only test consumers onto narrow doors and retires the pin.
+
+- Repository reads use `PLRepositoryPlayers.shared()` / `PLRepositoryDoors.shared()` instead of `WikiModel.repo()`.
+- Cup and league page reads call `WikiCup.page()` / `WikiLeague.page()` directly.
+- Tests that only needed a page-kind string use the literal (`"league"`, `"team"`, `"player"`).
+
+`WikiModel` drops from 25 to 15 direct consumers (the graph threshold is more
+than 15), so `scripts/ui/wiki_model.gd` leaves the allowlist. Its two internal
+helpers stay inside the cap once the pin is gone:
+
+```text
+wiki_competitions.gd  15 suites
+wiki_ledger.gd        13 suites
+```
+
+`--check-complete` passes with 12 hubs (was 13); arch-lint, no-comments and the
+dep-graph/selector self-tests pass. Impacted suites: 250/250 passed (261 s,
+headless Godot 4.7.2, Linux). No production change.
