@@ -1,7 +1,7 @@
 # Evidence — issue #1485
 
 - Issue: https://github.com/waigore/footballsim/issues/1485
-- PRs: [#1552](https://github.com/waigore/footballsim/pull/1552), [#1553](https://github.com/waigore/footballsim/pull/1553), [#1554](https://github.com/waigore/footballsim/pull/1554) (seed, rules, order); then the sim/UI stack [#1590](https://github.com/waigore/footballsim/pull/1590), [#1594](https://github.com/waigore/footballsim/pull/1594), [#1598](https://github.com/waigore/footballsim/pull/1598), [#1599](https://github.com/waigore/footballsim/pull/1599), [#1601](https://github.com/waigore/footballsim/pull/1601), [#1604](https://github.com/waigore/footballsim/pull/1604), [#1606](https://github.com/waigore/footballsim/pull/1606), [#1607](https://github.com/waigore/footballsim/pull/1607), [#1602](https://github.com/waigore/footballsim/pull/1602)
+- PRs: [#1552](https://github.com/waigore/footballsim/pull/1552), [#1553](https://github.com/waigore/footballsim/pull/1553), [#1554](https://github.com/waigore/footballsim/pull/1554) (seed, rules, order); then the sim/UI stack [#1590](https://github.com/waigore/footballsim/pull/1590), [#1594](https://github.com/waigore/footballsim/pull/1594), [#1598](https://github.com/waigore/footballsim/pull/1598), [#1599](https://github.com/waigore/footballsim/pull/1599), [#1601](https://github.com/waigore/footballsim/pull/1601), [#1604](https://github.com/waigore/footballsim/pull/1604), [#1606](https://github.com/waigore/footballsim/pull/1606), [#1607](https://github.com/waigore/footballsim/pull/1607), [#1602](https://github.com/waigore/footballsim/pull/1602); wiki mirror sync [#1613](https://github.com/waigore/footballsim/pull/1613)
 - Platform(s) exercised: headless sim + seed (macOS); desktop and mobile UI
   share the same `LeagueTableView` / `TableBoard` path.
 
@@ -50,6 +50,29 @@ $ python tools/constraints/domain_season_geometry.py \
     --oracle scripts/sim/league/geometry_constraints.gd
 12 predicates, 12 with tiers, 0 deferred, 11 plants, 1 controls, 6 alloy maps
 check 0 / plants 0 / alloy 0 / oracle 0
+```
+
+### Mirror sync
+
+The verification pass found the wiki's C-GEOM-04/05 Scottish clauses missing
+from the registry and its prose mirror, plus a stale docs predicate count.
+[#1613](https://github.com/waigore/footballsim/pull/1613) adds the Scottish
+four-club SPFL ladder and the Scottish Cup 40/12 / League Cup 22/5 pools to the
+registry, puts every predicate row back in the mirror table, sets the docs count
+to twelve, and lists the C-GEOM-12 split proof in the formal README.
+
+```text
+$ python tools/constraints/domain_season_geometry.py --check --plants \
+    --alloy tools/formal/season_geometry/model.als \
+    --oracle scripts/sim/league/geometry_constraints.gd --print-summary
+12 predicates, 12 with tiers, 0 deferred, 11 plants, 1 controls, 6 alloy maps
+check 0 / plants 0 / alloy 0 / oracle 0
+
+$ gd-tools test tests/test_season_geometry_constraints.gd
+24 passed, 0 failed
+
+$ python tools/lint/lint_docs_words.py
+All 36 docs ≤ 500 words.
 ```
 
 ### Impacted tier 1
