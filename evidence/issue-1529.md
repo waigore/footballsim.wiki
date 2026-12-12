@@ -331,3 +331,48 @@ The next slices follow the same rule: fold sibling suites that share one
 fixture and one subject (five more market suites would clear
 `market_deal_records`; seven constraint suites would clear `plants`), then the
 mega-hubs need the narrow-door batches.
+
+## Update — 2026-12-12: market_deal_records hub retired by the narrow-door read
+
+[#1631](https://github.com/waigore/footballsim/pull/1631) moves the contract
+read off the deal-record type. Every market suite needed a player's active
+contract, so twenty suites named `MarketDealRecords` even when that was all
+they wanted.
+
+- `MarketContracts.active_of_player(player_id)` now owns the exact active-contract
+  query; `of_player` reuses it before its latest-contract fallback, so the SQL
+  lives in one place.
+- `MarketDealRecords.active_contract` forwards to it; the twelve production call
+  sites keep working unchanged.
+- Five suites that only read a contract or a registration now name
+  `MarketContracts` / `MarketRegistration`: `test_academy_promotion`,
+  `test_market_ai`, `test_market_ffp`, `test_season_rollover`,
+  `test_youth_intake`.
+
+`market_deal_records.gd` falls from 20 to 15 direct suites, so its pin is
+deleted: **11 -> 10 hubs**.
+
+Tier 1: tests 7m48s, e2e-smoke 2m23s, static-lints and ux-vlm green. Impacted
+suites 429/429 (265 s with coverage, macOS); patch coverage 100%.
+`--check-complete` passes with 10 hubs; the dep-graph and selector self-tests
+pass; arch-lint and no-comments pass.
+
+Measured now (`main` `3fc8371c`, 9 files over 15 direct suites):
+
+```text
+ 115  scripts/data/pl_db.gd                  (foundation: PLDatabase)
+ 113  tests/support/scratch.gd
+ 100  scripts/sim/league/league_season.gd
+  93  scripts/data/league_save.gd
+  67  tests/support/season_mint.gd
+  44  scripts/data/teams.gd
+  37  scripts/sim/match_engine/match_engine.gd
+  25  scripts/ui/ui_theme.gd                 (foundation: UiTheme)
+  22  tests/support/plants.gd
+-- 9 files over 15 direct suites (10 pins, `league_screen` still pinned at 15)
+```
+
+Next: seven constraint-suite folds clear `plants`; `teams`, `match_engine`,
+`league_season` and `league_save` need the narrow-door batches; the support
+fixtures `scratch` and `season_mint` need consumer folds before the `< 5`
+foundation-hub ceiling.
