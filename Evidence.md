@@ -470,7 +470,7 @@ Create `evidence/issue-N` when resolving a GitHub issue; link from the issue com
 | #1454 Arch-lint: ban UI SQLite except profile scripts | resolved (merged #1468) | [evidence/issue-1454](evidence/issue-1454) |
 | #1458 Wiki Design Record: data doors and query ceilings | resolved (DR-20261209-03) | [evidence/issue-1458](evidence/issue-1458) |
 | #1636 Teams of Interest Auto advance flow (container) | in progress | [evidence/issue-1636](evidence/issue-1636) |
-| #1637 Post-create Set up teams of interest screen | in progress | [evidence/issue-1637](evidence/issue-1637) |
+| #1637 Post-create Set up teams of interest screen | in progress (PR #1652 in review) | [evidence/issue-1637](evidence/issue-1637) |
 | #1638 Auto advance: persist, Continue to next ToI, interrupts | ready for review (merged #1646) | [evidence/issue-1638](evidence/issue-1638) |
 | #1639 You are seeing this reason control on stop screens | ready for review (merged #1649) | [evidence/issue-1639](evidence/issue-1639) |
 | #1640 Wiki + formal verification for ToI Auto advance | ready for review (formal merged #1645) | [evidence/issue-1640](evidence/issue-1640) |
