@@ -179,6 +179,29 @@ supercup, and every UEFA club competition, with one set of rules:
 See [DR-20261125-09](dr-20261125-09) and
 [DR-20261130-01](dr-20261130-01).
 
+## Auto advance and the ToI News inbox
+
+Auto advance is a per-save preference in `save_meta.auto_advance` (`on`/`off`).
+A new save starts `on`; an existing save without the key defaults `on` when its
+shortlist is non-empty and `off` when it is empty. The value persists behind the
+scenes even while the toggle is hidden at zero followed clubs, and it survives
+season rollover with the shortlist and per-club alert settings.
+
+| Case | Behaviour |
+|------|-----------|
+| Effective Auto advance | `auto_advance == "on"` **and** the shortlist is non-empty. Otherwise Continue is the single-day walk it always was |
+| Continue with Auto advance | Skips non-interest days in a chunked job until a stop: complete season (Podium), unviewed ToI News, an unplayed followed or watched fixture, or the player's `STOP` |
+| `STOP` | Cooperative: the current day settles cleanly, the clock lands on the next day and preserves every Watch flag, the shortlist and the preference |
+| Stop reason | Every stop screen carries the right-aligned "You are seeing this" band, grouped by club with flag + Team Wiki links, plus truthful post-`STOP` and manual-visit fallbacks |
+| ToI News | A durable `interest_event` inbox captures followed-club injuries, suspensions, transfer workings and manager/job news. Unviewed events stop Auto advance; leaving the dashboard marks them viewed, so Continue never loops while history stays browsable |
+| Per-club alerts | `league_interest_alerts` stores one transfer-dealings mask per followed club. Defaults: every category on except Rumours |
+| Sibling tables | `league_interest_alerts` and `interest_event` sit beside `league_interest`; the shortlist itself stays the single `club_id` column |
+
+The constraints are C-INT-04..08 in
+[Interest constraints](interest-constraints): the stored value and alert rows,
+no skipped followed/watched fixtures or unviewed events, a valid viewed mark,
+a clean stopped day, and a complete season with nothing left unplayed.
+
 ## Players of Interest
 
 Beside the club shortlist a save keeps one **uncapped player shortlist**

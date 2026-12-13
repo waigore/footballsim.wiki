@@ -17,7 +17,9 @@
 | Table | One tab per active league above the sheet, sharing the `COMPACT` / `FULL` / `FORM` reading and sort state. **Compact** is `#`, the club's full name and the whole overall record `P W D L GF GA GD PTS`; **Full** is the same record plus the `HOME` and `AWAY` `P W D L GF GA` splits, its group captions and column heads one two-tier `ChromeRhythm` stack whose bands track `ChromeDensity.read_size` with at least 8 units clear between the caption and head glyph boxes at every density ([DR-20261208-03](dr-20261208-03)); **Form** is `#`, club, the club's last five results as `W` / `D` / `L` pips, and `PTS` ([DR-20261128-12](dr-20261128-12)). The column-head stack (and Form's reading caption) stays pinned on phone and desktop while the club rows scroll under it; league and group tabs stay above that stack; a scrollable table shows `MORE BELOW`; the same sticky contract covers Europe / CONMEBOL stage tables and encyclopedia tables ([DR-20261209-02](dr-20261209-02)). Every table that labels a club names it in full — the table, the hub's side table, the Stats leaders and the encyclopedia's league, results, scorer and log tables alike — shortening a name wider than its column with an ellipsis ([DR-20261128-13](dr-20261128-13)). Every number column header sorts (tap again to reverse); a coloured band per place with a legend that reads **this league's** own rules — UCL, UEL, UECL and relegation on a top flight, `UP`, `PLO` and `REL` on a promoting tier, plus `PLY` for a play-out place; every club row opens that club's team page; `BACK` top-left and the three reading doors alone in the bottom bar. **Brazil** paints LIB GS (1–4), LIB Q2 (5–6), SUD GS (7–12) and relegation (17–20), and its caption names the CBF order `PTS · WINS · GD · GF`. **Argentina** carries a table switcher: `APD` reads `APERTURA`, `CLAUSURA` (each with its zone tabs and knockout bracket), `ANNUAL` and `PROMEDIO`; `APN` reads `ZONE A`, `ZONE B`, the Final and the Reducido. The switcher stays readable on a phone as a scrolling tab line. **Spain's Primera and Segunda Federación** are group-first: the league tab carries a group switcher (`GROUP A`, `GROUP B`, …) and each group table paints its own promotion, play-off and relegation bands over that group's places; a filial's row is marked `· FILIAL` beside its name in every Spanish table, and the mark does not move the place number ([Season](season) §Spanish place bands) |
 | Rules & qualification | One pushed sheet for the league table's active competition, reached from the pinned `RULES` door at the table's top right (clear of the `COMPACT | FULL | FORM` bar on a 360 px phone) and from the Europe / CONMEBOL `QUALIFICATION` chips: **Rules & berths** names the points, the tiebreak chain, the structure and every promotion, play-off, relegation, barrage, play-out and permanence place, plus the filial and special laws; **Continental slots** lists the exact season + 1 rounds and their source (`UCL · LEAGUE PHASE ×4 (PLACE)`, `UEL · LEAGUE PHASE ×1 (FA CUP)`), with live EPS, title-holder and provisional `N+2` lines marked as information; **What-if** focuses a club by tapping its row and steps its finish inside its own group, with a three-state cup chip (`TOP SPOTS` / `FOCUS WINS` / `OUTSIDE WINS`), the Dutch `ECL PLAY-OFF` chip and `RESET`, and the projection updates immediately with no save write; **Projected outcomes** is a columnar table (`#`, club with flag and club door, projected destination, why) whose column band stays pinned while the rows scroll ([DR-20261209-02](dr-20261209-02)) and whose reason names the cascade, the filial skip, the cohabitation drop, `PROVISIONAL` for an undecided cup, or `UEFA OFF IN THIS SAVE` ([DR-20261210-01](dr-20261210-01)) |
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league and placed on the same [Results grid](#results-grid) (two columns when wide, one when narrow, full-width heads restarting it); a future day puts `ADVANCE TO DATE` in the header, which force-Autos day by day to that date and leaves its fixtures unplayed; while it runs that door reads live `STOP · <N>` (days remaining, counting down) and the calendar line reads `<CURRENT_DATE> · <N> LEFT`, and pressing it (or `Esc` on desktop) stops at the next clean day boundary, landing `STOPPED AT <date>` with that day selected and unplayed ([DR-20261206-01](dr-20261206-01)); `BACK` top-left |
-| Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each and `n MARKED` in the header; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games are all forced to `WATCH`, and a new draw's ties land on Watch the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
+| Set up teams of interest | The one-time step between `CREATE SEASON` and Today's Fixtures: nation → league → club browser with quick search and multi-select, `YOUR CLUBS` with per-club `ALERTS ▾` transfer settings, the `AUTO ADVANCE` toggle carried only while a club is followed, and `START SEASON` / `SKIP` top-right. `BACK` / `Esc` / the phone's Back key raises `ABANDON NEW SAVE?`; `ABANDON` deletes the just-created save and returns to New League with the wizard intact ([Teams of Interest Auto advance](#teams-of-interest-auto-advance)) |
+| Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each, an `ALERTS ▾` expander for that club's transfer-alert categories (all on except Rumours) and `n MARKED` in the header; the `AUTO ADVANCE` toggle sits above the list, hidden at zero followed clubs and shown at one or more while the stored value persists; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games are all forced to `WATCH`, and a new draw's ties land on Watch the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
+| ToI News | The durable followed-club inbox, reached from the left panel once the shortlist is non-empty and automatically by an Auto advance stop: category chips (`ALL`, `TRANSFERS`, `INJURIES`, `SUSPENSIONS`, `JOBS`), club chips at two or more clubs, a `NEW` accent on unviewed cards, and a card per event with category, date, club flag and headline. A card deep-links into `TRANSFERS` / the deal or war inspector / `JOBS` / the player or club page. `CONTINUE` top-right marks the shown items viewed before advancing; `BACK` does the same before leaving ([Teams of Interest Auto advance](#teams-of-interest-auto-advance)) |
 | Players of interest | The left panel's player shortlist beside Teams of Interest, across every active competition: `SEARCH PLAYERS` filters and lists matches with an `ADD` chip; `YOUR PLAYERS` lists each starred player as two concise lines — `Name · POS · OVR` and `Club · Next Fixture · Transfer Status` — with `REMOVE` and `n STARRED` in the header; 20 per page with `< PREV · PAGE X / Y · NEXT >` above one page; the empty state reads "No players yet — search above, star a player page, or long-press a player name anywhere."; a row opens the player page. Starring writes the shortlist only and never resyncs club Watch ([Season §Players of Interest](season#players-of-interest), [DR-20261209-01](dr-20261209-01)) |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
 | Roundup | Every result from the matchday just played as a compact grid of scorelines: one row per fixture holding the home club's full name, the score and the away club's full name, and nothing else — no goals, cards or injuries on the list ([Results grid](#results-grid)). A mixed day carries a league heading before each league's block and starts that block's own grid; a mixed day also carries sticky competition chips (`ALL` + one per competition with results) and a `FOLLOWED` filter over them ([Results filters](#results-filters)); tapping a row opens that fixture's report, which keeps its two event columns, its assist brackets, its `(OG)` marks and its goal clips; `BACK` top-left and `CONTINUE` top-right, which leaves the roundup for Today's Fixtures (or Stats, when that opened it) and settles nothing ([issue #326](https://github.com/waigore/footballsim/issues/326)) |
@@ -49,6 +51,7 @@ name does. The field is on every season sheet except New League and Load League;
 | `CONMEBOL` | The CONMEBOL hub, shown only while the save runs the CONMEBOL competitions ([UX — CONMEBOL](ux/conmebol)) |
 | `CALENDAR` | The fixture calendar |
 | `TEAMS OF INTEREST` | The club shortlist and its search |
+| `TOI NEWS` | The followed-club inbox, shown once the shortlist is non-empty |
 | `PLAYERS OF INTEREST` | The player shortlist, its search and `REMOVE` |
 | `TRANSFERS` | The player market hub ([UX — Transfer hub](transfer-hub)) |
 | `JOBS` | The managerial job market ([UX — Jobs hub](jobs-hub)) |
@@ -570,3 +573,53 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 - On a phone the system Back key takes the `BACK` door's step — one page inside the
   season, a dialog answered first, and nothing at the season root — and never ends
   the session ([UX](ux#the-phones-back-key), [DR-20261128-01](dr-20261128-01)).
+
+## Teams of Interest Auto advance
+
+Auto advance turns Continue into "advance to my clubs". It is effective only
+when `save_meta.auto_advance == "on"` **and** the shortlist is non-empty; with
+an empty shortlist (or the preference off) Continue is exactly the single-day
+walk above.
+
+| # | State when `CONTINUE` is pressed | Outcome |
+|---|---|---|
+| S1 | Auto advance on, a non-interest day | A chunked busy job with a live `STOP · <DATE>` door silently settles non-interest days until a stop |
+| S2 | The day holds a followed fixture | The day's other games settle, then the pre-match briefing opens |
+| S2b | The last watched match on a match day finishes | `RESULTS` for that day; the next `CONTINUE` re-enters the priority list (ToI News first) |
+| S3 | A manual `WATCH` on a non-followed fixture | Stops on that day's Today's Fixtures; the reason band names the manual watch |
+| S4 | `STOP` mid-jump (or desktop `Esc`) | The current day settles cleanly, the clock lands on the next day, and Today's Fixtures reads `STOPPED AT <DATE>`; the phone's Back key stays quiet |
+| S5 | Both ToI News and a followed fixture on the day | ToI News first; `CONTINUE` marks it viewed and lands on Today's Fixtures |
+| S6 | Auto advance stored on, shortlist empty | Identical to today's Continue (one day, no reason band) |
+| S7 | Auto advance off with a watched fixture | Identical to today's Continue |
+| S8 | Auto advance off with no watch | Identical to today's Continue; the roundup opens when the day played |
+| S9 | Season complete | Always stops on `PODIUM`; the next-season rollover keeps the preference, the shortlist and per-club alerts |
+
+**Stop catalog (strict priority):** complete season → unviewed qualifying ToI
+News → an unplayed followed or manually-watched fixture → `RESULTS` for a
+followed/watched matchday. There is no Results screen for skipped days.
+
+**`STOP`:** the top-right `CONTINUE` morphs through `STOP · <DATE>` to
+`◌ STOPPING`; `BACK`, the nav and the page are inert until the day settles.
+Desktop `Esc` stops; the phone's system Back key does nothing.
+
+**"You are seeing this"**: whenever Auto advance is effective, Today's
+Fixtures, Results, ToI News and Transfers carry a right-aligned
+`YOU ARE SEEING THIS ▾` pill below the header. It opens a reason tray grouped
+by club — country flag + clickable Team Wiki name — and falls back truthfully:
+after a stop it names the date and the way on; after a manual visit it says so
+and lists the followed clubs.
+
+**Persistence:** the preference lives in `save_meta.auto_advance` (never an
+`advance_mode` key). New saves start on; an existing save defaults from its
+shortlist. The setup screen and the mid-save Interest sheet hide the toggle at
+zero clubs but always keep the stored value. Per-club transfer alerts live in
+`league_interest_alerts`; the durable inbox lives in `interest_event`, with
+`viewed` driving the anti-loop. The rules page is
+[Season §Auto advance](season#auto-advance-and-the-toi-news-inbox); the
+invariants are C-INT-04..08 in
+[Interest constraints](interest-constraints).
+
+The one-time setup is guarded by `save_meta.setup_done`: it is written `0` when
+the wizard creates the season and `1` on `START SEASON` or `SKIP`. A force-quit
+during setup re-opens the step once on the next load; once done it never
+returns, including after rollover.
