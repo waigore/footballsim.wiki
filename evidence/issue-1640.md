@@ -1,7 +1,8 @@
 # Evidence — issue #1640
 
 - Issue: https://github.com/waigore/footballsim/issues/1640
-- PRs: pending
+- PRs: #1645 (merged)
+- Wiki: interest-constraints, season (§Auto advance), ux/league-season pushed
 - Wiki: interest-constraints, season (§Auto advance), ux/league-season
 
 ## Expected
