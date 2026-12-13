@@ -376,3 +376,55 @@ Next: seven constraint-suite folds clear `plants`; `teams`, `match_engine`,
 `league_season` and `league_save` need the narrow-door batches; the support
 fixtures `scratch` and `season_mint` need consumer folds before the `< 5`
 foundation-hub ceiling.
+
+## Update — 2026-12-13: plants hub retired by folding seven constraint suites
+
+Six small constraint suites drove one subject each through the plant fixture, so
+folding each into the domain sibling that already owns the same pristine shape
+removes plant consumers without moving an expectation. Seven folds across three
+PRs took `plants` from 22 to exactly 15 direct suites, so its pin is gone:
+**hub allowlist 10 -> 9**.
+
+| Fold | Into | Tests kept |
+|------|------|-----------|
+| `test_match_movement_constraints` | `test_match_shape_constraints` | 6 |
+| `test_match_clock_constraints` | `test_match_engine_fuzz` | 40 |
+| `test_player_interest_constraints` | `test_interest_constraints` | 12 |
+| `test_substitutions_constraints` | `test_lineup_constraints` | 9 |
+| `test_fixtures_constraints` | `test_season_geometry_constraints` | 7 |
+| `test_development_constraints` | `test_rollover_constraints` | 12 |
+| `test_foul_and_handball_constraints` | `test_match_report_constraints` | 39 |
+
+Each merged suite keeps both groups' seeds, save dirs and pristine snapshots; a
+per-group restore helper points `LeagueSave.dir` / `PLDatabase.cache_dir` at the
+right fixture before opening it, so the groups stay isolated. No production code
+changed.
+
+- [#1633](https://github.com/waigore/footballsim/pull/1633) movement + clock folds.
+- [#1634](https://github.com/waigore/footballsim/pull/1634) player-interest,
+  substitutions and fixtures folds.
+- [#1635](https://github.com/waigore/footballsim/pull/1635) development and
+  foul folds, then the pin deletion.
+
+Tier 1 held in all three: tests 2m10s, 2m35s and 2m31s; e2e-smoke and ux-vlm
+green. Merged suites passed locally (135, 99 and 127 tests) with
+`--check-complete` passing at every step.
+
+Measured now (`main` `1eaf15fc`, 8 files over 15 direct suites, 9 pins):
+
+```text
+113  scripts/data/pl_db.gd                  (foundation: PLDatabase)
+111  tests/support/scratch.gd
+ 98  scripts/sim/league/league_season.gd
+ 91  scripts/data/league_save.gd
+ 63  tests/support/season_mint.gd
+ 43  scripts/data/teams.gd
+ 35  scripts/sim/match_engine/match_engine.gd
+ 25  scripts/ui/ui_theme.gd                 (foundation: UiTheme)
+     scripts/ui/league_screen.gd            (pin at 15; internals still 27/18)
+```
+
+Next: `season_mint` (63) now needs 48 consumer folds or a narrower fixture;
+`teams`, `match_engine`, `league_season` and `league_save` need the narrow-door
+batches; `scratch` (111) needs its save-dir knob split away from `LeagueSave`.
+The `< 5` foundation-hub ceiling is unchanged.
