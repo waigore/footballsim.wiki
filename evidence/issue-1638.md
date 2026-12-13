@@ -1,7 +1,7 @@
 # Evidence — issue #1638
 
 - Issue: https://github.com/waigore/footballsim/issues/1638
-- PRs: pending
+- PRs: #1646 (merged)
 - Platform(s): headless sim + busy-door tests
 
 ## Expected
