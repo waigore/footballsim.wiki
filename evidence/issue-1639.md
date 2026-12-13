@@ -1,7 +1,7 @@
 # Evidence — issue #1639
 
 - Issue: https://github.com/waigore/footballsim/issues/1639
-- PRs: pending
+- PRs: #1649 (merged)
 - Platform(s): desktop + phone layout suites
 
 ## Expected
