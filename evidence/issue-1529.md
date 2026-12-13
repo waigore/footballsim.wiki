@@ -428,3 +428,53 @@ Next: `season_mint` (63) now needs 48 consumer folds or a narrower fixture;
 `teams`, `match_engine`, `league_season` and `league_save` need the narrow-door
 batches; `scratch` (111) needs its save-dir knob split away from `LeagueSave`.
 The `< 5` foundation-hub ceiling is unchanged.
+
+## Update — 2026-12-13: the save-dir knob moves off LeagueSave
+
+Most suites only touched `LeagueSave.dir` to point saves at a scratch folder.
+That made the save façade look like a domain hub when it was really a test
+convenience.
+
+- [#1642](https://github.com/waigore/footballsim/pull/1642) adds a save-dir knob
+  to `TestScratch` as a static property whose setter forwards to
+  `LeagueSave.dir` (`""` resets to `LeagueSave.DEFAULT_DIR`). It is a property,
+  not a method, so the `scratch` hub's public-method ratchet is unchanged. The
+  same PR migrates 26 assignment-only suites.
+- [#1644](https://github.com/waigore/footballsim/pull/1644) migrates the other
+  19 assignment-only suites.
+
+`LeagueSave` direct suites 91 -> 46. The remaining 46 either name the type
+(`_youngest(save: LeagueSave)`), read a fixture-set directory, or use the real
+save lifecycle (`close`, `open`, `current`, `EXT`, `last_error`).
+
+Tier 1 held: tests 7m50s and 7m36s; e2e-smoke and ux-vlm green. Local runs
+843/843 (38 suites) and 355/355 (19 suites) consecutive.
+
+### Gate fix that unblocked the scratch edits
+
+[#1641](https://github.com/waigore/footballsim/pull/1641) cleared two red gates
+so any `scratch.gd` edit could run its pinned 15 suites:
+
+- `MarketContracts.of_player` regained its contract-table guard; callers
+  without an open save no longer log `no such table: player_contract`.
+- `test_match_mode`'s skip assertion now accepts a first slice that already
+  reaches the whistle, which was load-dependent before.
+
+Measured now (`main` `8e97d20d`, 8 files over 15 direct suites, 9 pins):
+
+```text
+113  scripts/data/pl_db.gd                  (foundation: PLDatabase)
+111  tests/support/scratch.gd
+ 98  scripts/sim/league/league_season.gd
+ 63  tests/support/season_mint.gd
+ 46  scripts/data/league_save.gd
+ 43  scripts/data/teams.gd
+ 35  scripts/sim/match_engine/match_engine.gd
+ 25  scripts/ui/ui_theme.gd                 (foundation: UiTheme)
+     scripts/ui/league_screen.gd            (pin at 15; internals still 27/18)
+```
+
+Next for `league_save`: fold or re-door the 16-ish suites that use
+`close`/`current`/`open`, and route the seven fixture-set-dir readers through
+`TestMarketFixture.save_dir()`. Then `teams` (catalogue reads), `match_engine`
+and the support fixtures remain.
