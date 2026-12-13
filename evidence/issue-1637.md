@@ -1,7 +1,7 @@
 # Evidence — issue #1637
 
 - Issue: https://github.com/waigore/footballsim/issues/1637
-- PRs: #1652 (open; re-cut onto merged ToI engine/news)
+- PRs: #1652 (merged), #1655 (CI gate restore, merged)
 - Platform(s): desktop + phone layout suites; headless tests
 
 ## Expected
@@ -17,14 +17,14 @@ step once after a force-quit.
 
 ```text
 gd-tools test tests/test_league_setup.gd
-6 passed: entry/start, browse filters, alerts persist, abandon confirm,
-phone tabs, mid-save Interest toggle.
+10 passed: entry/start, browse filters, alerts persist, abandon confirm,
+phone tabs, mid-save Interest toggle, typing/Esc, nation/league switching,
+confirm hit zones.
 
-gd-tools test (tier-1 impacted set)
-808 passed, 0 failed.
-
-gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
-Patch coverage gate: PASS (81% vs 80% required).
+CI per-suite run on the merged branch
+test_league_setup 10/10; the other impacted suites passed.
+The #1655 hotfix restores the coverage + patch gate that the #1652 squash
+briefly replaced with a debug loop.
 ```
 
 The create-flow suites now consume the setup step:

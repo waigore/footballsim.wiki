@@ -1,7 +1,7 @@
 # Evidence — issue #1636
 
 - Issue: https://github.com/waigore/footballsim/issues/1636
-- PRs: pending
+- PRs: #1645, #1646, #1649, #1650, #1651, #1652 (merged); #1655 restores the CI gate
 - Platform(s) exercised: desktop + phone layout suites; headless sim
 
 ## Expected
