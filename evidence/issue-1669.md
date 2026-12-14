@@ -2,7 +2,8 @@
 
 Container for #1670 (view model and field copy) and #1671 (open and outcome
 sheet layouts). Fix PRs: [#1693](https://github.com/waigore/footballsim/pull/1693)
-and the copy revision [#1700](https://github.com/waigore/footballsim/pull/1700).
+and the revisions [#1700](https://github.com/waigore/footballsim/pull/1700) and
+[#1703](https://github.com/waigore/footballsim/pull/1703).
 
 ## Expected outcome
 
