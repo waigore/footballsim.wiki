@@ -1,7 +1,7 @@
 # Evidence — issue #1688
 
 - Issue: https://github.com/waigore/footballsim/issues/1688
-- PRs: [#1702](https://github.com/waigore/footballsim/pull/1702)
+- PRs: [#1702](https://github.com/waigore/footballsim/pull/1702) (merged)
 - Platform(s) exercised: macOS desktop 1600×900; headless suite
 
 ## Expected

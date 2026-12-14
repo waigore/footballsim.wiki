@@ -9,7 +9,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #1689 Opt out of watching ToI fixtures (container; covers #1690–#1692) | in progress (sim/data merged #1705; UX + formal open) | [evidence/issue-1689](evidence/issue-1689) |
 | #1690 ToI Watch opt-out: sim, preference store, resync | in progress (merged #1705; wiki follow-up open) | [evidence/issue-1689](evidence/issue-1689) |
-| #1688 Opponents crowd the keeper on goal kicks | in progress (PR #1702) | [evidence/issue-1688](evidence/issue-1688) |
+| #1688 Opponents crowd the keeper on goal kicks | ready for review (merged #1702) | [evidence/issue-1688](evidence/issue-1688) |
 | #1008 Clarify substitutions: carried condition, who-off / who-on, tired-legs floors | ready for review (merged #1662) | [evidence/issue-1008](evidence/issue-1008) |
 | #989 Clarify and fix the dugout poll, tactical responses, preferred levers, and toast feedback | in progress | [evidence/issue-989](evidence/issue-989) |
 | #1669 Transfer Negotiations open/closed layout clarity (container; covers #1670–#1671) | ready for review (merged #1693, #1703) | [evidence/issue-1669](issue-1669) |
