@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1694
 - Sub-issues: [#1695](https://github.com/waigore/footballsim/issues/1695) (match engine), [#1696](https://github.com/waigore/footballsim/issues/1696) (formal verification)
-- PR: https://github.com/waigore/footballsim/pull/1711
+- PR: https://github.com/waigore/footballsim/pull/1711 (merged, 8e30118)
 - Platform(s) exercised: headless desktop sim; the match core is shared with mobile.
 
 ## Expected
