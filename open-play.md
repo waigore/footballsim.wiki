@@ -147,9 +147,10 @@ The priced chance is split so the keeper is never a rubber stamp
 
 Nothing is steered at the keeper and no save is forced: `save` is the keeper's
 line-save chance (dive reach, handling, shot speed and how far he is from the
-crossing point), the same number the goal line rolls. Solving the split from
-that save keeps `clean + live · (1 − save) = xG`, so mean goals equal mean
-displayed xG while a keeper caught out of position can still be beaten.
+crossing point against his stretch), the same number the goal line rolls.
+Solving the split from that save keeps `clean + live · (1 − save) = xG`, so mean
+goals equal mean displayed xG while a keeper caught out of position can still be
+beaten.
 
 | Reading | Meaning |
 |---------|---------|
@@ -217,11 +218,23 @@ worth ~13.5 m of ground across a ~59 m ball, and a boot under the mean also
 sprays it (up to 2.5 m). A boot at or above the mean lands the engine's own
 target exactly, so the league's mean keeper is unchanged.
 
-The goal-line save chance is `0.91 + (reach − distance) × 0.06 + (handling −
-0.8) × 0.25 − speed × 0.003`, clamped to 0.18–0.985, with reach `dive_reach +
-1.05`; a keeper at least that reach plus 3.2 m from the crossing point has no
-chance. The dive starts only after his reaction time `max(0.10, 0.34 − reflex ×
-0.0024)` times a 0.75–1.35 draw.
+The goal-line save chance is `0.91 + (stretch − distance) × 0.06 + (handling −
+0.8) × 0.25 − speed × 0.003`, clamped to 0.18–0.985, with keeper stretch
+`min(2.4, dive_reach + 1.05)`. A crossing at or beyond stretch has no chance;
+there is no `+3.2 m` pad. Contact is the reachable point toward the ball, capped
+at stretch. The keeper snaps to that contact at the save tick, the ball starts
+there, and the rebound reflects the incoming velocity about the body-to-ball
+direction at 7–13 m/s. The dive starts only after his reaction time `max(0.10,
+0.34 − reflex × 0.0024)` times a 0.75–1.35 draw, and he commits only when the
+crossing point is within stretch; otherwise he holds his guard line.
+
+**Outfield blocks.** A shot block uses outfield stretch `min(1.15, 0.80 + phy ×
+0.007)`. A block is horizontal contact within stretch; outside it there is no
+block. The blocker snaps to the contact, the ball starts there, and the
+deflection reflects the incoming velocity about the body-to-ball direction at
+0.25–0.5× the incoming speed, with the own-goal keep-out bias. The keeper's
+claim and hold keep their own 1.75 m / 1.2 m radii. Height gates are unchanged:
+a block is under 1.9 m and a claim under 2.6 m.
 
 ## Expected goals
 

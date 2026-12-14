@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Bug resolutions
 
+| #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | in progress (PR #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
 | #1688 Opponents crowd the keeper on goal kicks | in progress (PR #1702) | [evidence/issue-1688](evidence/issue-1688) |
