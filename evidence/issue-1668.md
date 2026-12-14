@@ -1,7 +1,7 @@
 # Evidence — issue #1668
 
 - Issue: https://github.com/waigore/footballsim/issues/1668
-- PRs: (opening)
+- PRs: https://github.com/waigore/footballsim/pull/1679
 - Platform(s) exercised: macOS desktop 1600x900; headless phone viewport 913x411
 
 ## Expected
