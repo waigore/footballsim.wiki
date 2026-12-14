@@ -501,7 +501,8 @@ code changed; every expectation, seed and fixture shape is preserved.
 
 Proof:
 
-- PR [#1656](https://github.com/waigore/footballsim/pull/1656) (auto-merge armed).
+- PR [#1656](https://github.com/waigore/footballsim/pull/1656) merged as `5527102`.
+- Tier 1: tests 4m30s, e2e-smoke 2m57s, static-lints 37s; all required checks passed.
 - Impacted suites: 16 suites, 323 tests, all passed locally in 391 s with
   `--parallel 4` (headless Godot 4.7.2, Linux).
 - `--check-complete` passes with 9 hubs; dep-graph and selector self-tests,
