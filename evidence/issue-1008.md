@@ -1,7 +1,7 @@
 # Evidence — issue #1008
 
 - Issue: https://github.com/waigore/footballsim/issues/1008
-- PRs: https://github.com/waigore/footballsim/pull/1662
+- PRs: https://github.com/waigore/footballsim/pull/1662 (merged)
 - Platform(s) exercised: wiki + constraint checker / Alloy (desktop CI)
 
 ## Expected
