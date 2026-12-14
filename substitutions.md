@@ -15,7 +15,7 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 | Windows | The match's own stoppages per side (`window_limit`): **3** unless the competition says otherwise; two changes at the same stoppage share one window |
 | Half-time | A free window: changes at the interval do not consume one |
 | Extra-time breaks | Both breaks after 90 and after the first extra period are free: changes there spend no stoppage |
-| Who off | The manager's pick — usually the most tired run-out outfielder; defenders are likelier when chasing; booked players carry a small nudge. Never a player already brought on |
+| Who off | The outfielder with the highest need: `1 − stamina`, plus 0.22 when he is a defender and the side is chasing (losing past 65 minutes), plus 0.06 when booked. A side whose best need is at or below 0.10 makes no tired-legs change. Never a body already brought on (`id ≥ 200`) |
 | Who on | Same law for ordinary and injury changes: the unused named-bench body in the job group with the highest condition-adjusted overall (`overall − (1 − condition) × 30`, heavy penalty below 0.40), otherwise the best unused outfield body; ties by lower shirt number then earlier named-bench order. Job groups: `RCB`/`LCB` → `CB`, `RDM`/`LDM` → `CDM`, `RWB` → `RB`, `LWB` → `LB`. Nobody who already appeared comes on again |
 | Emergency keeper | If no on-field keeper remains and a bench keeper exists, he comes on. This change is exempt from the **window** count (it still spends one of the five), so a side is never left without a keeper |
 | Stand-in keeper | With no bench keeper or no change left, the keeper slot is refilled at the next dead ball by the highest-`def` remaining on-field outfielder (ties `phy`, `overall`, shirt number). The promotion spends neither a change nor a window, and the side plays on with ten |
@@ -57,8 +57,10 @@ Either way he takes no further part: the match report never lists a card, goal o
 
 ## Timing
 
-- Managers may change from the second half onward unless an injury forces one earlier.
 - There is **no fixed-minute schedule**; the old home 62/71/80 and away 58/68/78 lists are retired.
+- **Tired-legs floors.** No ordinary fatigue change before 2700 s of clock (half-time) or within 200 s of the side's last substitution. Half-time and the extra-time breaks skip both floors.
+- **Trigger roll.** Probability is `(0.02 + need × 0.12) × (0.60 + sub_style × 0.80) + urgency`, capped at 0.85. Need adds 0.25 at a break and 0.18 when losing; conceding adds urgency 0.05 and a red adds 0.08.
+- Injury replacements ignore the tired-legs floors and may fire in the first half.
 - A typical match sees two or three changes per side, spread across the second half.
 
 ## Out of scope
@@ -71,5 +73,6 @@ Either way he takes no further part: the match report never lists a card, goal o
 
 The bench, change and window budget is proved by
 [Substitutions constraints](substitutions-constraints): the injury-substitution
-spend is `C-SUB-04`, the unified bench order and no re-entry are `C-SUB-08`, and
-the two injury causes are `C-SUB-09`.
+spend is `C-SUB-04`, the unified bench order and no re-entry are `C-SUB-08`, the
+two injury causes are `C-SUB-09`, entry condition is `C-SUB-10`, who-off is
+`C-SUB-11`, and the tired-legs floors are `C-SUB-12`.

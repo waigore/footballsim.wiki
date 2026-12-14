@@ -1,3 +1,8 @@
+## DR-20261214-02 — A substitute keeps his carried condition, and the dugout names who leaves and who enters
+- **Change:** Substitutes keep carried condition; who-off, who-on and tired-legs floors are named once.
+- **Impact:** Substitutions, Match stamina, Match AI, Substitutions constraints; C-SUB-10…12
+- **Record:** [DR-20261214-02](dr-20261214-02)
+
 ## DR-20261214-01 — Dugout poll inputs, coherent responses, levers, and toast reason
 - **Change:** the dugout poll reads clock, score margin and stamina only; yellow cards never move tactics; all eight preferred levers fire; the toast heading names why
 - **Impact:** Match, Match AI, UX — Match screen, Dugout constraints; MatchManager / Tactics / HudManagers
