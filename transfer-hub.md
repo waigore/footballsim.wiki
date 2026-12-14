@@ -200,9 +200,9 @@ bidding and when the window shuts:
   note `SELLER · ASK` and the asking fee on the right; `NO ASK` when the seller
   has set none.
 - **bids** — the caption `BIDS` with `<n> LIVE` on the right, then the top three
-  live bids as **bubbles** on the right. A bubble's width carries the bid: fee
-  and the seller score, each normalised against this war's own maximum
-  (`0.6 · fee + 0.4 · score`), so the biggest offer reads biggest. The note line
+  live bids as **bubbles** on the right. A bubble's width carries the live fee,
+  normalised against this war's own maximum (`fee / max fee`), so the biggest
+  offer reads biggest. The note line
   reads, in order: `LEAD` on the single highest live bid, the versus-ask token
   when there is an ask (`AT ASK`, or signed money with its percent in brackets —
   `+£1.2M (+5%)`, `−£0.6M (−3%)`), `SELECTED` once picked, then the terminal bid
@@ -235,8 +235,9 @@ The sheet answers what happened instead of showing an empty bid board:
   winning deal's inspector; it is disabled only when the war has no deal.
 - **collapsed and blocked** — the same card paints a headline instead: the human
   collapse reason (`NO BIDS`, `SEASON ENDED`, `NO VALID BID REMAINED`,
-  `TERMS COULD NOT BE SIGNED`) or `No club may sign <player> this window.`
-  There is no `OPEN DEAL`.
+  `TERMS COULD NOT BE SIGNED`, `BIDDING COLLAPSED`), the blocked veto
+  `THIS PLAYER IS VETOED FOR EVERY BUYER THIS WINDOW`, or
+  `THIS NEGOTIATION EXPIRED`. There is no `OPEN DEAL`.
 - **footer** — `THIS NEGOTIATION IS CLOSED · OPENED <date>`.
 
 The outcome card never shows a `BIDS` caption, an `N LIVE` count, bid bubbles,

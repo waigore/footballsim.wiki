@@ -7,7 +7,8 @@ and the copy revision [#1700](https://github.com/waigore/footballsim/pull/1700).
 ## Expected outcome
 
 - A **live** war reads as an auction: `OPEN · CLOSES <date>`, a seller card
-  reading `SELLER · ASK`, `BIDS · N LIVE`, bubbles with `LEAD`,
+  reading `SELLER · ASK`, `BIDS · N LIVE`, bubbles whose width is the fee share
+  of the war's top bid, with `LEAD`,
   versus-ask (`AT ASK` or `+£1.2M (+5%)` / `−£0.6M (−3%)`), `SELECTED` and the
   terminal bid state. No seller fit score and no raw ids.
 - A **settled** war reads as an outcome: `SOLD · <settle date>`, seller → buyer
@@ -15,9 +16,10 @@ and the copy revision [#1700](https://github.com/waigore/footballsim/pull/1700).
   `OPEN DEAL` door into the winning deal.
 - **Collapsed** and **blocked** wars share the outcome card with their own
   headline and no `OPEN DEAL`. Collapse reasons read `NO BIDS`, `SEASON ENDED`,
-  `NO VALID BID REMAINED` and `TERMS COULD NOT BE SIGNED`. Closed states never
-  paint `BIDS`, `N LIVE`, bid bubbles, the god `···` menu or a future `CLOSES`
-  date.
+  `NO VALID BID REMAINED`, `TERMS COULD NOT BE SIGNED` and `BIDDING COLLAPSED`;
+  a blocked war reads `THIS PLAYER IS VETOED FOR EVERY BUYER THIS WINDOW`.
+  Closed states never paint `BIDS`, `N LIVE`, bid bubbles, the god `···` menu or
+  a future `CLOSES` date.
 - The timeline maps events to `OPENED` / `JOINED` / `RAISED` / `WITHDREW` /
   `SOLD` / `COLLAPSED` / `BLOCKED`; `WITHDREW` and `SOLD` name the buyer only,
   and `SOLD` never shows a raw deal id.
