@@ -626,3 +626,21 @@ Proof:
 
 One batch remains before `league_save` leaves the allowlist: the suites that
 still use `current` and `new` plus their error reads.
+
+## Update — 2026-12-14: container and #1533 re-scoped
+
+All container acceptance items except the `< 5` ceiling are met. #1533 was re-scoped to the remaining work only, with fresh measurements on `main` `2e98e5a8` (9 pins):
+
+```text
+118  scripts/data/pl_db.gd                  (foundation)
+116  tests/support/scratch.gd
+103  scripts/sim/league/league_season.gd
+ 75  tests/support/season_mint.gd
+ 43  scripts/data/teams.gd
+ 35  scripts/sim/match_engine/match_engine.gd
+ 25  scripts/ui/ui_theme.gd                 (foundation)
+ 19  scripts/ui/league_screen.gd            (pin at 15; internals 27/18)
+ 16  scripts/data/league_save.gd            (pin at 15; one batch out)
+```
+
+Six compact sub-issues now track the slices: #1673 (`league_save`, one batch: `current` pointer + `new()` stray), #1674 (`league_screen`, host folds above `interest_layer`/`league_overwrite`), #1675 (`match_engine`), #1676 (`teams`), #1677 (support fixture diet: `scratch`/`season_mint` — retire or accept ≤2 support hubs), #1678 (`league_season` façade split + narrow-door batches). Endgame allowlist: `pl_db` + `ui_theme` plus at most two test-support hubs.
