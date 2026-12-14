@@ -13,7 +13,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1624 Speed up FixtureScheduleIndex | ready for review (merged #1629) | [evidence/issue-1624](issue-1624) |
 | #1625 Slim LineupSelection / epoch-key table cache | ready for review (merged #1627, #1628) | [evidence/issue-1625](issue-1625) |
 | #1626 Create-season structural ceilings + pinned ratchet | ready for review (merged #1629) | [evidence/issue-1626](issue-1626) |
-| #1632 Tier-2 gate failed on main | in progress (#1657) | [evidence/issue-1632](issue-1632) |
+| #1632 Tier-2 gate failed on main | ready for review (merged #1657) | [evidence/issue-1632](issue-1632) |
 | #1611 Tier-2 gate failed on main | ready for review (merged #1619) | [evidence/issue-1611](issue-1611) |
 | #1542 Tier-2 gate failed on main | ready for review (merged #1586) | [evidence/issue-1542](issue-1542) |
 | #1536 Arch CI: canonical owners, door registries, function-size ratchet (container) | ready for review (merged #1557; sub-issues marked resolved) | [evidence/issue-1536](issue-1536) |
