@@ -185,37 +185,69 @@ starred player outside the old top-N cap still surfaces on page 1.
 ## The negotiation sheet — TRANSFER NEGOTIATIONS
 
 The chrome title is **TRANSFER NEGOTIATIONS**; the simulator keeps its noun
-(`market_war`, `MarketWars`, the `war:<id>` door). The sheet is one page with
-three bands and a menu:
+(`market_war`, `MarketWars`, the `war:<id>` door). The sheet reads one of two
+layouts from the war's state: **open** while bidding runs, **outcome** once it
+has closed. The player name under the chrome opens the player page; every club
+name is a club door.
 
-- **seller card** — the owning club, left and prominent, with its country flag:
-  `SELLING · ASKING PRICE` under the name and the asking fee on the right. The
-  card opens the seller's club page.
-- **bids** — the top three live bids, biggest fee first, as **bubbles** on the right. A bubble's
-  width carries the bid: fee and the seller score, each normalised against this
-  war's own maximum (`0.6 · fee + 0.4 · score`), so the biggest offer reads
-  biggest. The name line carries the bidder's flag; the note line reads
-  `HIGHEST` on the biggest live fee only, `SELECTED` once picked, and the seller's
-  score. A withdrawn or lost bid dims and names its state. Tapping a bubble
-  **selects** the bid (gold ring) — it never signs anything.
+### Open layout
+
+While `state = open` the sheet answers who is selling, what he costs, who is
+bidding and when the window shuts:
+
+- **status line** — `OPEN · CLOSES <date>` under the player name.
+- **seller card** — the owning club, left and prominent, with its country flag,
+  note `SELLER · ASK` and the asking fee on the right; `NO ASK` when the seller
+  has set none.
+- **bids** — the caption `BIDS` with `<n> LIVE` on the right, then the top three
+  live bids as **bubbles** on the right. A bubble's width carries the bid: fee
+  and the seller score, each normalised against this war's own maximum
+  (`0.6 · fee + 0.4 · score`), so the biggest offer reads biggest. The note line
+  reads, in order: `LEAD` on the single highest live bid, the versus-ask token
+  when there is an ask (`AT ASK`, or signed money with its percent in brackets —
+  `+£1.2M (+5%)`, `−£0.6M (−3%)`), `SELECTED` once picked, then the terminal bid
+  state (`WON`, `LOST`, `WITHDRAWN`). A withdrawn or lost bid dims. The seller
+  fit score is never shown. Tapping a bubble **selects** the bid (gold ring) —
+  it never signs anything.
+- **sole bidder** — one live bid also captions `SOLE BIDDER` above the bubbles.
 - **more** — `ALL <n> BIDS` expands the remaining bidders to a table of full
-  rows (flag, club, fee, `HIGHEST` on the lead); `TOP 3 ONLY` folds it back.
-- **timeline** — every bid, raise, withdrawal and the resolution, on the day it
-  happened, under the standard scroll contract.
+  rows; `TOP 3 ONLY` folds it back.
 - **`···` menu** — `FORCE WINNER` (needs a selected bid) and `BLOCK WINDOW`,
   each behind a confirm that names the bidder, the fee and the player. A block
   kills the war and vetoes that player for **every** buyer that window.
+- `TAP A BID TO SELECT · USE ··· TO FORCE OR BLOCK` spells the gesture out.
 
-The player's name in the sheet title opens the player page; every bidder name
-opens that club's page. Wide windows put the seller card in a left column and
-the bids right; phone-width windows stack seller, bids and timeline in one
-column. `TAP A BID TO SELECT · USE ··· TO FORCE OR BLOCK` spells the gesture out
-while the war is open, so the menu is never the only clue.
+Wide windows put the seller card in a left column and the bids right; phone
+widths stack seller, bids and timeline in one column. A full war is taller than a
+phone screen, so the sheet scrolls inside the standard scroll contract.
 
-A full war — the registry allows six bidders at most — is taller than a phone
-screen, so the sheet scrolls inside the standard scroll contract: the bubbles,
-`TIPH`, the timeline and the menu keep their full width and tap height at 360
-dp, and a control scrolled into view stays pressable rather than only drawn.
+### Outcome layout
+
+Once `state` is `settled`, `collapsed` or `blocked` the auction chrome is gone.
+The sheet answers what happened instead of showing an empty bid board:
+
+- **status line** — `SOLD · <date>`, `COLLAPSED · <date>` or `BLOCKED · <date>`.
+  A terminal war never appends a future `CLOSES` date.
+- **outcome card** — for a sale it paints `SELLER → BUYER` with both country
+  flags, then one metrics band: `ASK <fee>` (omitted when there is no ask),
+  `FEE <fee>`, and the delta as signed money with its percent (`−£0.6M (−3%)`,
+  `AT ASK` when the fee matches). A full-width **`OPEN DEAL`** door opens the
+  winning deal's inspector; it is disabled only when the war has no deal.
+- **collapsed and blocked** — the same card paints a headline instead: the human
+  collapse reason (`No bids`, `Window closed`, `No valid bid`) or
+  `No club may sign <player> this window.` There is no `OPEN DEAL`.
+- **footer** — `THIS NEGOTIATION IS CLOSED · OPENED <date>`.
+
+The outcome card never shows a `BIDS` caption, an `N LIVE` count, bid bubbles,
+the seller ask card as a peer of a bid, or the god `···` menu.
+
+### Timeline
+
+The `TIMELINE` block follows both layouts, one row per event: `OPENED` with the
+opening buyer, `JOINED`, `RAISED`, `WITHDREW` (with a short human reason when the
+sim has one), `SOLD` with the buyer name only — never a raw deal id —,
+`COLLAPSED` with its reason, and `BLOCKED`. Deal access is the `OPEN DEAL` door
+only.
 
 A resolved war stays readable in the hub for **7 days** after it closes, then
 leaves the band. The lifecycle, both weight matrices and the tunables are pinned
