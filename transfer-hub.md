@@ -234,8 +234,9 @@ The sheet answers what happened instead of showing an empty bid board:
   `AT ASK` when the fee matches). A full-width **`OPEN DEAL`** door opens the
   winning deal's inspector; it is disabled only when the war has no deal.
 - **collapsed and blocked** — the same card paints a headline instead: the human
-  collapse reason (`No bids`, `Window closed`, `No valid bid`) or
-  `No club may sign <player> this window.` There is no `OPEN DEAL`.
+  collapse reason (`NO BIDS`, `SEASON ENDED`, `NO VALID BID REMAINED`,
+  `TERMS COULD NOT BE SIGNED`) or `No club may sign <player> this window.`
+  There is no `OPEN DEAL`.
 - **footer** — `THIS NEGOTIATION IS CLOSED · OPENED <date>`.
 
 The outcome card never shows a `BIDS` caption, an `N LIVE` count, bid bubbles,
@@ -244,9 +245,9 @@ the seller ask card as a peer of a bid, or the god `···` menu.
 ### Timeline
 
 The `TIMELINE` block follows both layouts, one row per event: `OPENED` with the
-opening buyer, `JOINED`, `RAISED`, `WITHDREW` (with a short human reason when the
-sim has one), `SOLD` with the buyer name only — never a raw deal id —,
-`COLLAPSED` with its reason, and `BLOCKED`. Deal access is the `OPEN DEAL` door
+opening buyer, `JOINED`, `RAISED`, `WITHDREW` with the buyer name only, `SOLD`
+with the buyer name only — never a raw deal id —, `COLLAPSED` with its reason,
+and `BLOCKED`. Deal access is the `OPEN DEAL` door
 only.
 
 A resolved war stays readable in the hub for **7 days** after it closes, then
