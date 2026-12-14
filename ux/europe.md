@@ -70,7 +70,9 @@ COMPETITIONS (2026/27)`**, defaulting **on** whenever the feature is available.
 Turning it off creates a domestic-only save; turning it on adds `UCL`, `UEL` and
 `UECL` to the save's active competitions without touching the country cascade
 below it. The toggle is not a competition in the cascade: it cannot be switched
-on for one competition and off for another, because a drop has nowhere to go.
+on for one competition and off for another, because a drop has nowhere to go. A
+region `ALL` fill switches this control on with the region's deepest floors
+([UX — League season](ux/league-season) §New league).
 
 The load sheet's active-league badge names Europe the same way it names the
 domestic leagues (`PL+UCL`, `SA+SB+UCL+UEL+UECL`).

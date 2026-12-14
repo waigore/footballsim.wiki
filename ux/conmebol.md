@@ -64,7 +64,8 @@ when Brazil or Argentina gets a floor, remembers a manual off, and is disabled i
 place with `NEEDS A SOUTH AMERICAN NATION` while both nations are off. It is not a
 competition in the cascade — a drop has nowhere to go — and it is fully
 independent of the `UEFA CLUB COMPETITIONS` toggle, so a mixed save can run
-either, both, or neither.
+either, both, or neither. A region `ALL` fill switches this control on with the
+region's deepest floors ([UX — League season](ux/league-season) §New league).
 
 The wizard's `SEASON START` picker (`EUROPE · JUL 2026` / `SOUTH AMERICA · JAN
 2026`) chooses where the shared clock begins, with an auto default and an always-

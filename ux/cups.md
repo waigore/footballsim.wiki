@@ -67,7 +67,10 @@ The wizard adds one toggle under each active country's heading:
 
 The toggle is not a competition in the league cascade: it cannot be switched on
 for one cup and off for another inside a country, because a cup winner feeds one
-access list. A country with no active league cannot switch its cups on.
+access list. A country with no active league cannot switch its cups on. A
+region's `ALL` fill turns its cups on and clears its remembered cups-off choices;
+a per-nation `CUPS` tweak after that stays until the next fill or clear on the
+region ([UX — League season](ux/league-season) §New league).
 
 The load sheet's active-competition badge names cups the way it names Europe:
 `PL+FAC+EFLC+CS`, `LL+CDR+SCE`, `BL+DFBP+DFLS`.

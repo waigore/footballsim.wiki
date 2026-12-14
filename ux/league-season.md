@@ -377,6 +377,17 @@ regions, then the calendar and the clock choices.
   nation is off. The choice is remembered: turning a nation off and back on
   never silently switches its cups on
   ([Domestic cups and supercups](domestic-cups)).
+- **Each region heading carries one `ALL` tri-state tick** on its right edge: a
+  tick when every nation there is on, a dash when only some are, and an empty box
+  when none are. A press on a dash or an empty box **fills that region only**:
+  every nation drops to its deepest floor, its remembered cups-off choices are
+  cleared so its cups run, and the region's continental control switches on when
+  its data is available. A press on a tick **clears that region only**: every
+  nation becomes `NOT IN THIS SAVE`, its remembered cups choices are wiped, and
+  the continental control goes off with the floors. The other region never moves,
+  and there is no confirmation because one fill press reverses it. A per-nation
+  `CUPS` tweak made after a fill stays until the next fill or clear on that
+  region. `UNGROUPED` nations get no select-all control.
 - **Every nation off** dims `CREATE SEASON` and shows
   `Pick at least one nation to include.` The wizard never substitutes a league
   of its own, so a season is never created behind the player's back. This
