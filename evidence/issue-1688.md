@@ -9,9 +9,10 @@
 From the moment a goal kick is awarded until the ball is kicked, every opponent
 stands outside the kicking side's penalty area. The award walks anyone inside
 straight out to the 18-yard line at his own width; the restart tick holds that
-line, including clamping a target that aims inside; an opponent already outside
-is never pulled in. Team-mates of the taker may stay inside, there is no
-goal-line exception, and the hold ends at the kick.
+line, including clamping a target that aims inside back to the line at the
+opponent's own width; an opponent already outside is never pulled in.
+Team-mates of the taker may stay inside, there is no goal-line exception, and
+the hold ends at the kick.
 
 ## Proof
 
@@ -33,7 +34,7 @@ GOALKICK after=[103.6, 16.5, 16.5, 16.5, 16.5, 16.5, 16.5, 16.5, 16.5, 16.5, 16.
 SHOT restart_1688_goal_kick 1600x900
 
 gd-tools test tests/test_match_phase_constraints.gd --timeout 240
-[OK] All 120 test(s) passed.
+[OK] All 121 test(s) passed.
 
 gd-tools test --coverage ... (14 impacted suites)
 [OK] All 624 test(s) passed.
@@ -49,6 +50,16 @@ pass
 python3 tools/formal/alloy_check.py --model tools/formal/match_phase/model.als \
   --broken-from data/match_phase_plants.json
 alloy: model.als clean and satisfiable; 31 broken variant(s) caught
+
+python tools/ci/check_ai_bench_report.py --base origin/main
+match_movement band-pass: PASS
+  in_band : 7 / 7
+  width   : 39.2 m   block: 35.0 m   runs/10m: 15.0
+  goals   : 2.33 per match (Poisson smoke, lambda/side 1.77)
+  xg      : 1.87 per match
+  mci_ips : goals 2.67 - 0.33 vs lambda 3.55 - 0.62
+  mci_mci : goals 0.67 - 1.00 vs lambda 1.58 - 1.35
+Movement stays inside its frozen bands and hard gates.
 ```
 
 ## Notes
@@ -59,6 +70,9 @@ alloy: model.als clean and satisfiable; 31 broken variant(s) caught
   produces a counterexample.
 - The live-tick suite walks 120 ticks of a goal kick and finds no opponent
   inside the area on any tick.
+- A target clamp keeps the opponent's own width, so the cleared line stays
+  spread instead of clustering every presser on the ball's width; the movement
+  and Poisson smoke bands stay green.
 - Wiki follow-up done: [Restarts](https://github.com/waigore/footballsim/wiki/restarts)
   and [Match phase constraints](https://github.com/waigore/footballsim/wiki/match-phase-constraints);
   [DR-20261214-03](https://github.com/waigore/footballsim/wiki/dr-20261214-03).

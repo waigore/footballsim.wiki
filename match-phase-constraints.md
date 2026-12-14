@@ -159,12 +159,12 @@ their ground until the throw is taken.
 `C-PHASE-34` keeps Law 16's penalty-area exclusion. When a goal kick is awarded
 the engine pushes any opponent strictly inside the kicking side's penalty area
 straight out to the 18-yard line, keeping his own width, and holds that line on
-every restart tick: a target that would take him inside is clamped to the line,
-and an opponent already outside is never pulled in. Team-mates of the taker may
-stay inside, there is no goal-line exception, and the hold ends when the kick is
-taken. The oracle checks the box at the award and on each restart tick; the
-seeded fuzz drives a corrupt box fact; the model proves the box over every goal
-kick.
+every restart tick: a target that would take him inside is clamped to the line
+at his own width, and an opponent already outside is never pulled in.
+Team-mates of the taker may stay inside, there is no goal-line exception, and
+the hold ends when the kick is taken. The oracle checks the box at the award
+and on each restart tick; the seeded fuzz drives a corrupt box fact; the model
+proves the box over every goal kick.
 
 ## The silent drift this domain fixes
 
