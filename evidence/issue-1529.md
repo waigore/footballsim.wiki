@@ -526,3 +526,38 @@ Measured now (`main` `d693c7cb` before the slice, 9 hubs):
 Next for `league_save`: the suites that still use `last_error`, `current`,
 `open` and the bare type annotation need the lifecycle/error doors, then
 `teams`, `match_engine` and the support fixtures remain.
+
+## Update — 2026-12-14: save fixtures own their dir and type
+
+Second `league_save` batch: six suites stopped naming the aggregate for things
+a narrower owner already provides.
+
+- Goal highlights reopens through `LeagueSaveBoot.open` and points the save dir
+  through `TestScratch.save_dir`.
+- The Europe, development and FFP suites infer the save from the season
+  (`var save := season.save`) instead of annotating `LeagueSave`;
+  `test_development_tick` drops an unused parameter and `test_market_ffp` takes
+  the season in its settle helper.
+- Market FFP reads its dir from `TestMarketFixture`.
+- Market finance builds its pristine in per-process `TestScratch` dirs. It used
+  to read `TestMarketFixture.save_dir()` before the fixture was opened, which
+  returned an empty path, so the test wrote its save into the project root;
+  that is fixed here.
+
+`scripts/data/league_save.gd` direct test consumers: 33 → 27.
+`scripts/data/league_save_boot.gd`: 5.
+
+Proof:
+
+- PR [#1658](https://github.com/waigore/footballsim/pull/1658) merged as `f2f806e`.
+- Tier 1: tests 2m44s, e2e-smoke 3m22s, static-lints 52s; all required checks passed.
+- Impacted suites: 6 suites, 140 tests, all passed locally (277 s, parallel 4).
+- `--check-complete` passes with 9 hubs; dep-graph and selector self-tests,
+  arch-lint, no-comments and the PR-size estimate pass.
+
+Three batches of `LeagueSave` consumers remain, and none may grow past 15 on
+its own: the `last_error` readers, the live-save `current` pointer, and the
+`EXT` path builders. The `league_player_interest` cone already sits exactly on
+the cap, so a `LeagueSaveBoot` consumer added now comes straight out of another
+module's allowance. The next slice needs a sibling-suite fold alongside the
+door, not just a rename.
