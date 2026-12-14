@@ -1,7 +1,8 @@
 # Evidence — #1669 Transfer Negotiations open/closed layout clarity
 
 Container for #1670 (view model and field copy) and #1671 (open and outcome
-sheet layouts). Fix PR: [#1693](https://github.com/waigore/footballsim/pull/1693).
+sheet layouts). Fix PRs: [#1693](https://github.com/waigore/footballsim/pull/1693)
+and the copy revision [#1700](https://github.com/waigore/footballsim/pull/1700).
 
 ## Expected outcome
 
@@ -13,11 +14,13 @@ sheet layouts). Fix PR: [#1693](https://github.com/waigore/footballsim/pull/1693
   with both flags, one metrics band (`ASK`, `FEE`, signed delta), and a full-width
   `OPEN DEAL` door into the winning deal.
 - **Collapsed** and **blocked** wars share the outcome card with their own
-  headline and no `OPEN DEAL`. Closed states never paint `BIDS`, `N LIVE`, bid
-  bubbles, the god `···` menu or a future `CLOSES` date.
+  headline and no `OPEN DEAL`. Collapse reasons read `NO BIDS`, `SEASON ENDED`,
+  `NO VALID BID REMAINED` and `TERMS COULD NOT BE SIGNED`. Closed states never
+  paint `BIDS`, `N LIVE`, bid bubbles, the god `···` menu or a future `CLOSES`
+  date.
 - The timeline maps events to `OPENED` / `JOINED` / `RAISED` / `WITHDREW` /
-  `SOLD` / `COLLAPSED` / `BLOCKED`; a `SOLD` row names the buyer and never a
-  raw deal id.
+  `SOLD` / `COLLAPSED` / `BLOCKED`; `WITHDREW` and `SOLD` name the buyer only,
+  and `SOLD` never shows a raw deal id.
 
 ## Captures
 
