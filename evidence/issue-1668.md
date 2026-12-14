@@ -14,7 +14,7 @@ a press clears that region only. Create Season still blocks an empty save.
 
 ### Screenshot
 
-![New League region selects](images/ux-issue1668-new-league.png)
+![New League region selects](images/ux-issue1668-r2-new-league.png)
 
 Europe's header shows the partial dash because only England has a floor. South
 America's header shows the empty box. Both controls sit on the header row's right
