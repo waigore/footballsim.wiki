@@ -478,3 +478,50 @@ Next for `league_save`: fold or re-door the 16-ish suites that use
 `close`/`current`/`open`, and route the seven fixture-set-dir readers through
 `TestMarketFixture.save_dir()`. Then `teams` (catalogue reads), `match_engine`
 and the support fixtures remain.
+
+## Update — 2026-12-14: LeagueSave dir readers move to the save fixtures
+
+The first batch from the recorded `league_save` plan: suites that only used
+`LeagueSave.dir`, `LeagueSave.EXT` or `LeagueSave.close()` for test isolation
+now name the fixture or module that owns that concern.
+
+- Market suites (`test_market_clauses`, `test_market_clearance`,
+  `test_market_deals`, `test_market_wars`) read the directory through
+  `TestMarketFixture.save_dir()` and tear down with `TestMarketFixture.close()`.
+- Pyramid, interest and player-form suites (`test_spanish_pyramid`,
+  `test_spanish_lower`, `test_italian_pyramid`, `test_interest_long_press`,
+  `test_league_player_interest`, `test_player_form`, `test_sa_conmebol`,
+  `test_sa_season`, `test_season_availability`) point the directory through
+  `TestScratch.save_dir`. Their hand-written restore helpers now call
+  `TestSeasonMint.restore`, so `LeagueSave.EXT` is no longer rebuilt in tests.
+- Teardown calls `LeagueSaveBoot.close()`, which owns the singleton reset.
+
+`scripts/data/league_save.gd` direct test consumers: 49 → 33. No production
+code changed; every expectation, seed and fixture shape is preserved.
+
+Proof:
+
+- PR [#1656](https://github.com/waigore/footballsim/pull/1656) (auto-merge armed).
+- Impacted suites: 16 suites, 323 tests, all passed locally in 391 s with
+  `--parallel 4` (headless Godot 4.7.2, Linux).
+- `--check-complete` passes with 9 hubs; dep-graph and selector self-tests,
+  arch-lint, no-comments and the PR-size estimate pass (16 files / 190 churn /
+  16 suites).
+
+Measured now (`main` `d693c7cb` before the slice, 9 hubs):
+
+```text
+119  scripts/data/pl_db.gd                  (foundation: PLDatabase)
+117  tests/support/scratch.gd
+104  scripts/sim/league/league_season.gd
+ 75  tests/support/season_mint.gd           (69 before this slice)
+ 33  scripts/data/league_save.gd            (49 before this slice)
+ 43  scripts/data/teams.gd
+ 35  scripts/sim/match_engine/match_engine.gd
+ 25  scripts/ui/ui_theme.gd                 (foundation: UiTheme)
+ 19  scripts/ui/league_screen.gd            (pin at 15; internals still 27/18)
+```
+
+Next for `league_save`: the suites that still use `last_error`, `current`,
+`open` and the bare type annotation need the lifecycle/error doors, then
+`teams`, `match_engine` and the support fixtures remain.
