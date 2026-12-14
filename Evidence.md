@@ -478,4 +478,4 @@ Create `evidence/issue-N` when resolving a GitHub issue; link from the issue com
 | #1639 You are seeing this reason control on stop screens | ready for review (merged #1649) | [evidence/issue-1639](evidence/issue-1639) |
 | #1640 Wiki + formal verification for ToI Auto advance | ready for review (formal merged #1645) | [evidence/issue-1640](evidence/issue-1640) |
 | #1643 Teams of Interest News dashboard | ready for review (merged #1650, #1651) | [evidence/issue-1643](evidence/issue-1643) |
-| #1668 New League wizard: select all / clear per region | in progress | [evidence/issue-1668](evidence/issue-1668) |
+| #1668 New League wizard: select all / clear per region | ready for review (merged #1679) | [evidence/issue-1668](evidence/issue-1668) |
