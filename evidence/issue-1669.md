@@ -31,6 +31,13 @@ items inside the viewport, seller stacks above a full-width bid lane, outcome
 card and `OPEN DEAL` are full content width). Captures above were taken from
 the macOS desktop build at 1600×900.
 
+CI captures of the catalogue screens the shared board change touches:
+
+| Screen | Image | SHA-256 |
+|--------|-------|---------|
+| `league-transfers` | [ux-20261214-league-transfers](images/ux-20261214-league-transfers.png) | `a50241bc…b3ac` |
+| `league-jobs` | [ux-20261214-league-jobs](images/ux-20261214-league-jobs.png) | `606d22ff…ca96` |
+
 ## Logs
 
 ```text
