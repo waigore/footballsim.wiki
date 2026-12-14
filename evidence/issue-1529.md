@@ -561,3 +561,27 @@ its own: the `last_error` readers, the live-save `current` pointer, and the
 the cap, so a `LeagueSaveBoot` consumer added now comes straight out of another
 module's allowance. The next slice needs a sibling-suite fold alongside the
 door, not just a rename.
+
+## Update — 2026-12-14: the save layer stops sweeping interest; boot budgets fold
+
+Two slices unblock the next save-lifecycle door.
+
+- [#1659](https://github.com/waigore/footballsim/pull/1659) moved
+  `LeaguePlayerInterest.sweep_orphans_static()` out of `LeagueSaveBoot.open`
+  and into `SeasonBootstrap.resume`, which runs at the same point in the
+  season-open flow. The save layer no longer owns an interest-domain concern, so
+  the `league_player_interest` cone fell from 11 to 7 suites. A new test proves a
+  resume sweeps a ghost id.
+- [#1660](https://github.com/waigore/footballsim/pull/1660) folded
+  `test_boot_write_budget` and `test_season_boot_budget` into
+  `tests/test_boot_budget.gd`. All three tests are preserved; each opens its own
+  save. `LeagueSave.last_error` readers fall from 16 to 15, `league_save` 27 ->
+  26, `league_season_boot` 9 -> 8.
+
+Both merged as `318619f` and `6a0b7f9`. Tier 1: tests 4m20s and 1m39s,
+e2e-smoke 2m15s and 3m22s; all required checks passed. Patch coverage 100% on
+the save-boot slice; `--check-complete` passes with 9 hubs.
+
+The `LeagueSaveBoot` cone now has room (7 suites at depth 2) and the error
+reader set is exactly at the 15-suite cap, so the next slice can add the error
+and lifecycle doors and migrate the remaining test batches.
