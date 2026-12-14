@@ -51,6 +51,7 @@ cites them.
 | C-PHASE-31 | The keeper's own decision path never elects a hand claim the law forbids in ordinary play: outside his area he plays with his feet, and on a teammate's kick or throw-in he controls with his feet. | A, B |
 | C-PHASE-32 | While a keeper is legally holding the ball no opponent may take it off him; the hold is never stripped and the normal release stays at the short hold. | A, B, C |
 | C-PHASE-33 | A keeper kicks short from his hands only when the side's possession is above 0.58, the pressure on him is under 0.9, a 62-in-100 roll passes and a teammate is within 34 m; otherwise he punts. | A, B |
+| C-PHASE-34 | After a goal kick is awarded, and on every restart tick until the kick, every opponent stands outside the kicking side's penalty area; the award moves anyone inside straight out to the 18-yard line at his own width, a target inside is clamped there, and an opponent already outside is never pulled in. | A, B, C |
 
 Tiers name the proof that owns the predicate:
 
@@ -152,6 +153,18 @@ on every restart tick: a defender already outside it is never pulled in, and an
 opponent whose pressing target would take him inside is aimed at his current
 radius instead. The ring is a floor, not a target — opponents further out keep
 their ground until the throw is taken.
+
+## The goal-kick box
+
+`C-PHASE-34` keeps Law 16's penalty-area exclusion. When a goal kick is awarded
+the engine pushes any opponent strictly inside the kicking side's penalty area
+straight out to the 18-yard line, keeping his own width, and holds that line on
+every restart tick: a target that would take him inside is clamped to the line,
+and an opponent already outside is never pulled in. Team-mates of the taker may
+stay inside, there is no goal-line exception, and the hold ends when the kick is
+taken. The oracle checks the box at the award and on each restart tick; the
+seeded fuzz drives a corrupt box fact; the model proves the box over every goal
+kick.
 
 ## The silent drift this domain fixes
 

@@ -8,7 +8,7 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 |------|------------|-----------------|-------|
 | Kick-off | 1.6s | no | No shape wait; short pass forward; opponents outside centre circle |
 | Throw-in | 1.5s | no (routine) | Nearest outfield taker; opponents held 2 m every tick |
-| Goal kick | 2.4s | no | GK takes; short if style possession > 0.58 else long |
+| Goal kick | 2.4s | no | GK takes; opponents held outside the area every tick; short if style possession > 0.58 else long |
 | Corner | 3.2s | no (routine) | Routine cross to the near or far post of the flag taken from; opponents held 9.15 m every tick |
 | Free kick | 2.8s | no (routine; a booked foul credits) | Shoot / cross / short; opponents held 9.15 m every tick, goal-line exception |
 | Penalty | 3.6s | no | Best SHO/OVR outfield taker; no shape wait; always taken from the penalty mark |
@@ -65,6 +65,14 @@ spot: the award pushes anyone inside out to 2.35 m and the restart tick holds th
 ring, so pressing shape cannot drag a defender onto the taker. Opponents already
 outside the ring are never pulled in. Proved by `C-PHASE-16` in
 [Match phase constraints](match-phase-constraints).
+
+**Goal-kick penalty-area hold.** From the award until the kick, every opponent
+stands outside the kicking side's penalty area (Law 16). The award moves anyone
+inside straight out to the 18-yard line at his own width, and the restart tick
+holds that line: a target that would take him inside is clamped to the line, and
+an opponent already outside is never pulled in. Team-mates of the taker may stay
+inside, there is no goal-line exception, and the hold ends when the kick is
+taken. Proved by `C-PHASE-34` in [Match phase constraints](match-phase-constraints).
 
 **The corner.** The side's set-piece routine decides the kick.
 

@@ -1,3 +1,8 @@
+## DR-20261214-03 — A goal kick clears opponents to the 18-yard line and holds them there
+- **Change:** a goal-kick award walks every opponent inside the kicking side's penalty area straight out to the 18-yard line at his own width, the restart tick holds that line and clamps an inside target, team-mates may stay in, and the hold ends at the kick.
+- **Impact:** Wiki: Restarts, Match phase constraints, Design Records, Design Changelog, evidence/issue-1688; code: match restarts and restart checks; `C-PHASE-34` with oracle, plant and Alloy model; match-phase suite and restart shot theme.
+- **Record:** [DR-20261214-03](dr-20261214-03)
+
 ## DR-20261214-02 — A substitute keeps his carried condition, and the dugout names who leaves and who enters
 - **Change:** Substitutes keep carried condition; who-off, who-on and tired-legs floors are named once.
 - **Impact:** Substitutions, Match stamina, Match AI, Substitutions constraints; C-SUB-10…12

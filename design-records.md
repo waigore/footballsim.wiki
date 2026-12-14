@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261214-03](dr-20261214-03) | A goal kick clears opponents to the 18-yard line and holds them there | accepted | rules-fidelity |
 | [DR-20261214-02](dr-20261214-02) | A substitute keeps his carried condition, and the dugout names who leaves and who enters | accepted | rules-fidelity |
 | [DR-20261214-01](dr-20261214-01) | Dugout poll inputs, coherent responses, levers, and toast reason | accepted | rules-fidelity + presentation |
 | [DR-20261211-01](dr-20261211-01) | Architecture CI fails closed on copied rules, door ladders and god-functions | accepted | architecture |
