@@ -585,3 +585,44 @@ the save-boot slice; `--check-complete` passes with 9 hubs.
 The `LeagueSaveBoot` cone now has room (7 suites at depth 2) and the error
 reader set is exactly at the 15-suite cap, so the next slice can add the error
 and lifecycle doors and migrate the remaining test batches.
+
+## Update — 2026-12-14: the save error door and two consumer batches
+
+`LeagueSave` held the save error message even though every producer is
+`LeagueSaveBoot` or `LeagueSavePersist`. The state now lives on its own type.
+
+- [#1665](https://github.com/waigore/footballsim/pull/1665) adds
+  `scripts/data/league_save_errors.gd` (`LeagueSaveErrors.last`) and makes
+  `LeagueSave.last_error` a static property forwarding to it. Behaviour-neutral;
+  every existing caller keeps working.
+- [#1666](https://github.com/waigore/footballsim/pull/1666) moves six suites
+  (`test_boot_budget`, `test_league_cup_ui`, `test_league_panel_ui`,
+  `test_league_ui`, `test_ui_chrome_doors`, `test_market_registration`) onto
+  `LeagueSaveErrors.last`, `TestScratch.save_dir` and `LeagueSaveBoot.close`.
+- [#1667](https://github.com/waigore/footballsim/pull/1667) moves the cup,
+  interest and league-surface suites onto `TestSeasonMint.restore` for their
+  pristine, and onto the error/boot doors for everything else.
+
+Direct test consumers:
+
+```text
+league_save.gd         26 -> 16   (still pinned at 15 until one more batch)
+league_save_boot.gd     5 -> 12
+league_save_errors.gd   0 -> 10
+```
+
+Proof:
+
+- Merged as `1fbc73d`, `62e81da`, `2e98e5a`.
+- Tier 1: tests 5m14s (after a retry), 4m35s, 3m03s; e2e-smoke 2m51s, 3m19s,
+  3m26s; all required checks passed.
+- `--check-complete` passes with 9 hubs; arch-lint, no-comments, dep-graph and
+  selector self-tests pass.
+- Impacted suites: 421 (pinned league-save set), 109 and 111 tests, all green
+  locally.
+- The first #1665 run hit the 8-minute tests-job wall at 8m14s on a slow runner
+  and was canceled; the re-run passed at 5m14s. The `league_save` pin is close
+  to the wall, so hub edits there should be re-run-ready.
+
+One batch remains before `league_save` leaves the allowlist: the suites that
+still use `current` and `new` plus their error reads.
