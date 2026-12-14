@@ -1,0 +1,11 @@
+                  Test Results                  
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+┃ Total ┃ Passed ┃ Failed ┃ Skipped ┃ Duration ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+│    11 │     11 │      0 │       0 │    0.69s │
+└───────┴────────┴────────┴─────────┴──────────┘
+Run artifacts: 
+/home/waigore/footballsim/2/.gd-tools/artifacts/789b7bb9f0074e6ab7ef2a9b07425bdc
+/artifacts.json
+[OK] All 11 test(s) passed.
+6 predicates, 6 with tiers, 0 deferred, 13 plants, 1 controls, 0 alloy maps

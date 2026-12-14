@@ -1,3 +1,8 @@
+## DR-20261214-01 — Dugout poll inputs, coherent responses, levers, and toast reason
+- **Change:** the dugout poll reads clock, score margin and stamina only; yellow cards never move tactics; all eight preferred levers fire; the toast heading names why
+- **Impact:** Match, Match AI, UX — Match screen, Dugout constraints; MatchManager / Tactics / HudManagers
+- **Record:** [DR-20261214-01](dr-20261214-01)
+
 ## DR-20261211-01 — Architecture CI fails closed on copied rules, door ladders and god-functions
 - **Change:** `static-lints` now enforces seven canonical-owner fingerprints, a UI door registry with a 5-branch press budget (8 pre-guards when delegating), and per-function 80/25 soft plus 130/80 hard body-line ceilings; all three allowlists are shrink-only and fail on stale or slack rows.
 - **Impact:** Wiki: Design Records, Design Changelog, Evidence; code: `lint_arch*.py`, `tools/arch/arch_owners.json`, `arch_doors.json`, `arch_fn_size_allowlist.txt`, `docs/rubric.md`; issue #1536.

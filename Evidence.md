@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #989 Clarify and fix the dugout poll, tactical responses, preferred levers, and toast feedback | in progress | [evidence/issue-989](evidence/issue-989) |
 | #1540 chore(perf): ratchet query ceilings | ready for review (merged #1620) | [evidence/issue-1540](issue-1540) |
 | #1621 Cut max season-create cost ≥50% (container; covers #1622–#1626) | ready for review (merged #1627, #1628, #1629, #1630) | [evidence/issue-1621](issue-1621) |
 | #1622 Defer schedule apply/scan/resync during season boot | ready for review (merged #1629, #1630) | [evidence/issue-1622](issue-1622) |

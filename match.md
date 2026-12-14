@@ -134,7 +134,7 @@ Same seed + same clubs + identical `tick` / `begin_second_half` / `resume_after_
 
 ## Managers
 
-Each side is managed by its real named manager ([AI](ai), [Match AI](match-ai)) with an identity profile that biases urgency, risk and preferred levers. Managers change the live [tactics](tactics) board at most three times a game and choose [substitutions](substitutions) inside IFAB limits; the viewer never controls them. All decisions are event-driven (goals, cards, injuries, stoppages, half-time) with a slow fatigue/momentum poll, never per-tick work.
+Each side is managed by its real named manager ([AI](ai), [Match AI](match-ai)) with an identity profile that biases urgency, risk and preferred levers. Managers change the live [tactics](tactics) board at most three times a game and choose [substitutions](substitutions) inside IFAB limits; the viewer never controls them. All decisions are event-driven (goals, red cards, injuries, stoppages, half-time and the extra-time break) with a 120-second poll that reads **clock, score margin and active outfielder average stamina** only — never momentum ([DR-20261125-01](dr-20261125-01), [DR-20261214-01](dr-20261214-01)). Yellow cards bias substitution priority; they never move the tactics board. Momentum stays a broadcast and summary reading.
 
 ## Outputs
 

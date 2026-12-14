@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261214-01](dr-20261214-01) | Dugout poll inputs, coherent responses, levers, and toast reason | accepted | rules-fidelity + presentation |
 | [DR-20261211-01](dr-20261211-01) | Architecture CI fails closed on copied rules, door ladders and god-functions | accepted | architecture |
 | [DR-20261210-05](dr-20261210-05) | Tier 1 selects tests from the dependency graph, and hubs are a shrink-only ratchet | accepted | architecture |
 | [DR-20261210-04](dr-20261210-04) | Defending instructions are club identity, manager levers, and a live window | accepted | rules-fidelity + presentation |
