@@ -29,7 +29,7 @@ CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics)
 | Cups | [ux/cups](ux/cups) | The domestic cups beside the season: cups hub, cup hub, knockout bracket, skippable draw ceremony, cup nights on the calendar, domestic honours on the podium. Reached from the season's left panel `CUPS`; cups keep their own page history |
 | Transfer market | [UX — Transfer hub](transfer-hub) | The market beside the season: window bands per association, news and rumours, free agents, top movers, the deal inspector with its god doors, club finances and squad, a player's contract and history; plus the war addition's `LIVE INTEREST` band and its `TRANSFER NEGOTIATIONS` sheet. Reached from the season's left panel `TRANSFERS`; the market keeps its own page history |
 | Jobs hub | [UX — Jobs hub](ux/jobs-hub) | The managerial market beside the season: vacancies, shortlists, rumours, moves, contracts, unemployed, the episode inspector with `SACK` / `APPOINT` / `BLOCK`. Reached from the season's left panel `JOBS`; the hub keeps its own page history |
-| Pre-match | [Pre-match](Pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, KICK OFF / SKIP / auto-advance |
+| Pre-match | [UX — Pre-match](ux/pre-match) | The briefing before a watched league match or a single-match kick-off: elevens, absences, quotes, news, CONTINUE / KICK OFF, and SKIP on a season Watch |
 
 _(add `ux/<screen>` and link here)_
 
@@ -62,9 +62,11 @@ on the match raises the same quit confirm.
 **Match flow.** Nothing that is watched starts on the press that asks for it
 any more: a league **Continue** that reaches a **Watch**, and the picker's
 **KICK OFF**, both raise the [pre-match briefing](ux/pre-match) first. Its
-`CONTINUE` / `KICK OFF` or its ten-second auto-advance starts the sim; `SKIP`
-holds the briefing; `BACK` / `Esc` returns to the hub or the picker without
-starting. A Continue day with nothing to watch still settles on the same press.
+`CONTINUE` / `KICK OFF` starts the sim. On a season Watch, `SKIP` settles that
+fixture through the AUTO path and returns to the hub with the result recorded.
+`BACK` / `Esc` returns to the hub or the picker without starting, and a friendly
+briefing has no `SKIP`. A Continue day with nothing to watch still settles on the
+same press.
 
 **Browse flow.** The sheet is a modal surface: opening it pauses the match (or
 keeps the fixture picker underneath) and closing restores exactly what was
@@ -121,9 +123,11 @@ Every non-match sheet keeps its exits in the same corners
   the line stops short of the door, and a title too long for the band is
   shortened with an ellipsis rather than painted through ([issue
   #180](https://github.com/waigore/footballsim/issues/180)).
-- **Secondary actions stay secondary.** The pre-match `SKIP`, the table's
-  `COMPACT` / `FULL` and the podium's `TABLE` / `MAIN MENU` keep their own bar;
-  only the primary door takes the top-right corner.
+- **Secondary actions stay secondary.** The table's `COMPACT` / `FULL` and the
+  podium's `TABLE` / `MAIN MENU` keep their own bar; only the primary door takes
+  the top-right corner. A season Watch's pre-match `SKIP` shares the header
+  cluster, set one 12-unit gutter to the left of the primary
+  ([DR-20261215-05](dr-20261215-05)).
 - The fixture picker's `LEAGUE` encyclopedia door takes the corner opposite
   `BACK`, and the settings sheet keeps its centred title below the same corner.
 - The main menu's door stack and the quit confirm are unchanged: they carry no
@@ -146,7 +150,7 @@ thumb's room.
 | League hub | `SUGGEST WATCHES` | 20 | 44 |
 | League sheets | `BACK`, the header primary | 32 | 44 |
 | League table | its reading doors (`COMPACT`, `FULL`, `FORM`) | 38 | 44 |
-| Pre-match briefing | `BACK`, `KICK OFF` / `CONTINUE` | 32 | 44 |
+| Pre-match briefing | `BACK`, `SKIP`, `KICK OFF` / `CONTINUE` | 32 | 44 |
 | Encyclopedia | `‹ BACK`, `✕` | 30 / 34 | 44 |
 | Load league | a save row, its `✕` delete | 40 / 32 | 48 / 44 |
 | Stats | league chip, `GOALS` / `ASSISTS`, month `<` / `>` | 30, 28 | 44 |

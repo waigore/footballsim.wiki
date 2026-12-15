@@ -1,3 +1,8 @@
+## DR-20261215-05 — Pre-match SKIP settles the Watch as AUTO beside CONTINUE
+- **Change:** on a season Watch briefing, `SKIP` / `S` settles that fixture through the AUTO path and returns to the hub with the result recorded; `CONTINUE` stays the door into the broadcast, the hold copy, ten-second auto-advance, bottom-bar `SKIP` and bottom bar are gone, and a friendly briefing has no `SKIP`.
+- **Impact:** Wiki: UX — Pre-match, UX, UX — League season, Design Records, Design Changelog, evidence/issue-1795; code: `pre_match.gd`, `pre_match_view.gd`, `pre_match_host.gd`, `pre_match_model.gd`, `league_watch.gd`, `league_season_watch.gd`, pre-match suites; issue #1795.
+- **Record:** [DR-20261215-05](dr-20261215-05)
+
 ## DR-20261215-04 — A held dead ball credits added time once, and a late lead holds it
 - **Change:** a held throw-in, goal kick, corner or free kick before the half's board is posted earns one significant-restart credit at 2.4 s unless the stoppage already credited; a late leading side with time-wasting above 0.25 holds to `patience × time-wasting`, and the 2.4 s crossing emits a referee-watch cue.
 - **Impact:** Wiki: Added time, Restarts, Match, Added time constraints, Match phase constraints, Design Records, Design Changelog, evidence/issue-996; code: restart hold and stoppage credit wiring, commentary cue, `C-ADDED-07` oracle/plants/Alloy, `C-PHASE-26` oracle update, match suites; issue #996.
