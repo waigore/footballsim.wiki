@@ -23,7 +23,7 @@ machine-checked.
 - [Season](season) pre-season section and clock/Advance-to-date updates.
 - [Domestic cups and supercups](domestic-cups) friendly-cup separation and supercup
   order.
-- [DR-20261215-07](dr-20261215-06) accepted Design Record; [Design Records](design-records)
+- [DR-20261215-07](dr-20261215-07) accepted Design Record; [Design Records](design-records)
   and [Design Changelog](design-changelog) updated.
 - [Friendlies constraints](Friendlies-constraints) registry/prose mirror page.
 
