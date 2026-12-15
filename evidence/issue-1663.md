@@ -1,7 +1,7 @@
 # Evidence — issue #1663
 
 - Issue: https://github.com/waigore/footballsim/issues/1663
-- PRs: https://github.com/waigore/footballsim/pull/1784
+- PRs: https://github.com/waigore/footballsim/pull/1784 (merged)
 - Platform(s) exercised: GitHub Actions Tier 2 query-ceilings (candidate from run 49463195047)
 
 ## Expected
