@@ -26,13 +26,13 @@ snapshot) says so on the page instead of drawing five flat 50s.
 
 **Carrier decide cadence.** `MatchAIPlanning.decide_cadence(tempo, pressure,
 deep_attack)` is the wait between a carrier's decisions: base `0.30 s` deep
-attack / `0.55 s` open play × `2.00`, ×
+attack / `0.55 s` open play × `2.08`, ×
 `clamp(1 + (0.5 − tempo) × 0.9, 0.55, 1.60)` from the live tempo knob, ×
 `1 − 0.18 × pressure`, plus `0–0.12 s` jitter. At neutral tempo `0.5` that is
-`0.60 s` deep and `1.10 s` open; club tempo `0.54–0.62` puts the open base at
-`0.98–1.06 s`. The same cooldown starts when a player claims the ball, so a
+`0.62 s` deep and `1.14 s` open; club tempo `0.54–0.62` puts the open base at
+`1.02–1.10 s`. The same cooldown starts when a player claims the ball, so a
 one-touch chain cannot decide instantly on receipt. A pass must beat the dribble
-score by `1.72` in the middle and defensive thirds; the final third and
+score by `1.50` in the middle and defensive thirds; the final third and
 cross/through balls keep the pre-tuning bar. The cadence and the pass bar
 together land the combined pass-volume envelope — typical `700–900`, 1000+
 rarer than 3 in 40 ([Pass volume constraints](pass-volume-constraints),

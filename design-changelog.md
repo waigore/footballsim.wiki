@@ -4,7 +4,7 @@
 - **Record:** [DR-20261215-03](dr-20261215-03)
 
 ## DR-20261215-02 — Pass volume is one calibrated envelope, and the decide cadence reads live tempo
-- **Change:** one `decide_cadence(tempo, pressure, deep_attack)` law (also started on receipt), a 1.72 middle-third pass-vs-dribble margin with the final third restored, and a combined-attempt envelope (700–900 typical, 1000+ rare) with a seeded full-match gate.
+- **Change:** one `decide_cadence(tempo, pressure, deep_attack)` law (also started on receipt), a 1.50 middle-third pass-vs-dribble margin with the final third restored, and a combined-attempt envelope (700–900 typical, 1000+ rare) with a seeded full-match gate.
 - **Impact:** Match AI, Open play, Pass volume constraints, Constraints registry; `match_ai_choices.gd`, `match_engine_actions.gd`, `pass_volume_constraints.gd`, `data/pl_pass_volume_envelope.json`, `tools/sim/pass_volume*.gd`; issue #1697.
 - **Record:** [DR-20261215-02](dr-20261215-02)
 
