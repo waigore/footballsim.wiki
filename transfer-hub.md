@@ -50,32 +50,50 @@ top-left. The bands follow, in this order, top to bottom:
 
 ### The deal inspector
 
-`DEAL` header with the market day. One player's move, in four blocks:
+`DEAL` header with the market day. One player's move reads top to bottom as a
+board briefing:
 
 | Block | Contents |
 |-------|----------|
-| **Title + state line** | the player's name; then `state · reason · date`, where a deal with no refusal reads `NO REFUSAL` |
-| `TERMS` | `PLAYER`, `FROM`, `TO`, `FEE`, `WAGE`, `YEARS`, `AGENT`, `BONUS`, `SELL-ON` — each a label with its value right-aligned |
-| `VALIDATION` | the eight validators in engine order, each `OK` in gold or its reason code in red; a permit warning row reads its bar |
-| `TIMELINE` | one line per event: `date  state`, with the reason in dim on the right |
+| **Player title** | the player's name once; it opens the player page |
+| **Verdict strip** | state and human reason, dated on the right: `SIGNED · NO REFUSAL`, `AWAITING CLEARANCE · CLEARS <day>`, or `FAILED · THE BUYER CANNOT PAY`. `NO REFUSAL` is reserved for a clean signed deal; open and terminal deals read their own state |
+| **Briefing** | one plain sentence for the state (`<player> moved from <from> to <to> for <fee> on <wage>`, `God blocked this deal...`, and so on) sourced from recorded deal fields only, never a live re-read |
+| **Route \| Package** | wide screens sit route and package side by side; phones stack them in the same order. Route is `FROM → TO` with both country flags and club doors, reusing the war outcome card. Package leads with the fee, then `WAGE · YEARS`, with agent, bonus and sell-on as dim footnotes rather than peers of the fee |
+| **Compliance** | real blockers first as red callouts; permit and cup-tied warnings stay visible in gold; passing gates collapse behind `DETAILS` and read in human words (no raw codes). `PAPER TRAIL` toggles the muted timeline; a signed deal opens it, a blocked deal keeps it closed |
+| **God verbs** | unchanged, behind the `···` header menu |
 
-The eight validation rows are the pipeline of
+The `DETAILS` and `PAPER TRAIL` toggles are independent, session-only (never
+saved), and keep a 44-unit touch height.
+
+The eight validator rows are the **pre-sign** pipeline of
 [Transfers](transfers), in order: `window`, `club`, `terms`, `consent`, `cash`,
-`wage_budget`, `ffp`, `list`. A free agent's `window` row reads `OK` with the
-note `free agent` because the exception satisfies it. A club in arrears fails
-its `list` step with `arrears`, the gate refusing the registration ahead of the
-FFP check, and its FINANCES block reads **IN ARREARS** with the shortfall. A full
-list is not a refusal: the `list` step passes and the club block warns
+`wage_budget`, `ffp`, `list`. A free agent's `window` row reads `FREE AGENT`
+because the exception satisfies it. A club in arrears fails its `list` step with
+`arrears`, the gate refusing the registration ahead of the FFP check, and its
+FINANCES block reads **IN ARREARS** with the shortfall. A full list is not a
+refusal: the `list` step passes and the club block warns
 `SIGNS UNREGISTERED · LIST_FULL`, so the signing is named as unregistered before
 the deal ([DR-20261130-04](dr-20261130-04)).
 Clearance is not a row: it is a state on the deal, and a pending clearance reads
-`CLEARANCE · CLEARS <day>` in the state line and the timeline; a clear that
-resolves after the buying window has shut still seals, and a refused clearance
-reads `NO CLEARANCE` on the deal and the timeline
+`AWAITING CLEARANCE · CLEARS <day>` in the verdict strip and the timeline; a
+clear that resolves after the buying window has shut still seals, and a refused
+clearance reads `NO CLEARANCE` on the deal and the timeline
 ([Transfers](transfers), [DR-20261130-09](dr-20261130-09)). A move that will fail the labour permit
 carries one warning row, `PERMIT` right-aligned `SIGNS UNREGISTERED · PERMIT 68 /
 72` (gold, not red), so the cost is named before the deal; it never refuses the
 deal ([Registration and associations](registration), [DR-20261130-03](dr-20261130-03)).
+A cup-tied move keeps its `CUP-TIED` warning row; warnings stay visible on a
+signed deal rather than hiding the compliance block.
+
+**Sealed validation is a recorded verdict, not a live re-run.** On a `signed`
+deal the validator rows read the seal, not the market today: `window` reads
+`SEALED`; `club` checks the player's new club (the buyer); `terms` is a pure
+re-check of the deal fields; and `consent`, `cash`, `wage_budget`, `ffp` and
+`list` read `PASSED AT SIGNING`. A gate god forced keeps its override note
+(`OVERRIDDEN BY GOD · WAGE BUDGET`, `OVERRIDDEN BY GOD · FFP`, `OVERRIDDEN BY
+GOD · ARREARS`). A sealed deal therefore never re-presents seller-membership as
+a red `not_at_club` failure. `failed` and `blocked` deals keep their live
+pre-sign checks, where the player is normally still at the seller.
 
 ### God's three verbs, behind the header `···`
 
@@ -97,7 +115,7 @@ closes on an outside press and on `Esc`.
 When the doors are disabled the sheet says why in one line:
 `THE WINDOW IS CLOSED · OPENS <date>`, or `A FREE AGENT MAY STILL SIGN` when the
 free-agent exception is what keeps god's hand in. A refusal after a press is
-written into the state line, so the reason is never a silent no-op.
+written into the verdict strip, so the reason is never a silent no-op.
 
 ## Actions (incl. god-actions)
 
@@ -125,9 +143,9 @@ inspector.
 | **default** | the four bands, the feed door, the doors enabled on an actionable deal |
 | **empty** | `The window has not moved yet.` under `NEWS`, and on a feed with no items |
 | **closed window** | every window plate reads `CLOSED · OPENS <date>`, one dim line names the earliest opening, and a fee-paying deal's doors are disabled with the reason |
-| **free agent** | the inspector's `window` row reads `OK · free agent`, and the doors stay live while the window is shut |
+| **free agent** | the inspector's `window` row reads `FREE AGENT`, and the doors stay live while the window is shut |
 | **deal gone** | `That deal is no longer in the book.` and `BACK` only |
-| **refused press** | the state line carries the verb's outcome `state:reason`; nothing else on the page changes |
+| **refused press** | the verdict strip carries the verb's outcome `state:reason`; nothing else on the page changes |
 
 ## Platform notes
 

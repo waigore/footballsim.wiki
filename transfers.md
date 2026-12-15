@@ -108,6 +108,13 @@ registration's FFP check, and nothing moves. The list above stays the target
 order from [DR-20261129-04](dr-20261129-04), which names the steps at their
 position so the pipeline never reshuffles when they land.
 
+**The pipeline is pre-sign.** The DEAL inspector shows these steps live while a
+deal is open or terminal, but a `signed` deal reads the recorded seal verdict
+instead: it must never re-present seller-membership as a live `not_at_club`
+failure just because the player now sits at the buyer. `failed` and `blocked`
+deals keep the live checks because no move committed. See
+[UX — Transfer hub](transfer-hub#the-deal-inspector).
+
 Money moves **only** on `signed`. A failed clearance leaves every balance
 unchanged. A signing that cannot be registered — no slot, a floor shortfall, a
 failed permit — still signs the deal and moves the fee, but the player is
