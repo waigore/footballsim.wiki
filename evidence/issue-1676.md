@@ -1,7 +1,7 @@
 # Evidence — issue #1676
 
 - Issue: https://github.com/waigore/footballsim/issues/1676 (part of #1533, container #1529)
-- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807
+- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
