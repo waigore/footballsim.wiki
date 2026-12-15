@@ -1,7 +1,7 @@
 # Evidence — issue #996
 
 - Issue: https://github.com/waigore/footballsim/issues/996
-- PRs: https://github.com/waigore/footballsim/pull/1785
+- PRs: https://github.com/waigore/footballsim/pull/1785 (merged `c5848d80`)
 - Platform(s) exercised: headless sim on macOS (desktop and mobile share the same match engine, restart hold, commentary renderer and added-time board)
 
 ## Expected
@@ -15,7 +15,7 @@ A late leading side with time-wasting active visibly holds a goal kick, corner o
 ```text
 HOLD wait=4.50 credits=1 credited=true phase=play
 EVENT restart_wait | MUN are still organising.
-EVENT restart_delay | The goal kick is being slowed right down — the referee adds time on.
+EVENT restart_delay | MUN drag out the goal kick — the referee taps his watch.
 BOOKED_HOLD wait=3.60 credits=1 credited=true delay_cues=0
 ```
 
