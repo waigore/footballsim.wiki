@@ -43,3 +43,4 @@ e2e smoke: SMOKE OK ENG-MUN1 1-1 ENG-MCI1 seed=1000 ticks=338194 wall=41.6s
 - Code and tests: deliberate hold floor in `MatchRestarts.should_wait`, `significant_restart` crediting at 2.4 s with `restart["credited"]` guarded across card/injury/substitution and snapshots, and the `restart_delay` commentary cue.
 - Wiki follow-ups finished: Added time, Restarts, Match, Added time constraints, Match phase constraints, plus `DR-20261215-04` and the design record index/changelog.
 - Formal verification finished: `C-ADDED-07` oracle, plants, Alloy model and broken variants; `C-PHASE-26` oracle and predicate text updated.
+- CI: all required checks passed; the `ai-bench-report` path filter was narrowed from `*ai*.gd` to `*_ai*.gd` because the old glob also matched `*constraints*.gd` files.
