@@ -2,10 +2,10 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1697
 - Design: [DR-20261215-02](../dr-20261215-02)
-- PR: https://github.com/waigore/footballsim/pull/1777
-- Platform(s) exercised: Linux headless (Godot 4.7.2). The match engine and
-  the pass counters are shared by desktop and mobile; no UI or export path
-  changed.
+- PRs: https://github.com/waigore/footballsim/pull/1777 (merged, `8fc95a31`) ·
+  https://github.com/waigore/footballsim/pull/1780 (merged, `1a62bf3e`)
+- Platform(s) exercised: Linux headless (Godot 4.7.2). The match engine and the
+  pass counters are shared by desktop and mobile; no UI or export path changed.
 
 ## Expected
 
@@ -31,30 +31,33 @@ The 40 seeds `20000–20039` were run as four 10-match shards on this machine
 
 | Row | Value | Gate |
 |-----|-------|------|
-| p10 combined attempts | 834.7 | 700–860 |
-| p50 combined attempts | 879.5 | 700–900 |
-| p90 combined attempts | 949.7 | 860–1100 |
+| p10 combined attempts | 841.9 | 700–860 |
+| p50 combined attempts | 881.5 | 700–900 |
+| p90 combined attempts | 959.2 | 860–1100 |
 | Combined 1000+ | 0 of 40 | ≤3 |
 | Unfinished | 0 | 0 |
 
-Sorted sample: 800, 804, 827, 832, 835, 838, 841, 844, 846, 849, 850, 852, 854,
-857, 859, 860, 863, 864, 871, 876, 883, 884, 886, 890, 894, 898, 910, 911, 915,
-920, 927, 931, 943, 945, 945, 949, 956, 964, 981, 986. Mean 886.0, max 986, so
-the high tail is rare and no mid-match clamp exists.
+Sorted sample: 758, 835, 836, 841, 842, 849, 852, 860, 862, 862, 862, 865, 867,
+868, 870, 873, 875, 876, 877, 880, 883, 883, 885, 888, 888, 894, 894, 900, 901,
+912, 922, 922, 927, 931, 942, 959, 961, 962, 966, 976. Mean 887.6, min 758, max
+976, so the high tail is rare and no mid-match clamp exists.
 
-Live support in the same sample: 8.97 shots and 1.90 goals a match.
+Live support in the same sample: 15.05 shots and 2.35 goals a match. The
+movement evaluator and Poisson scoring smoke pass (`ai-bench-report` green on
+both PRs).
 
 Every shard passed its own gate:
 
 | Shard | Seeds | p10 | p50 | p90 | 1000+ | Gate |
 |-------|-------|-----|-----|-----|-------|------|
-| A | 20000–20009 | 837 | 902 | 982 | 0 | passes but pooled below |
-| B | 20010–20019 | 852 | 862 | 915 | 0 | all pass |
-| C | 20020–20029 | 837 | 888 | 945 | 0 | all pass |
-| D | 20030–20039 | 829 | 870 | 957 | 0 | all pass |
+| A | 20000–20009 | 840 | 868 | 891 | 0 | all pass |
+| B | 20010–20019 | 852 | 891 | 926 | 0 | all pass |
+| C | 20020–20029 | 834 | 898 | 967 | 0 | all pass |
+| D | 20030–20039 | 858 | 886 | 932 | 0 | all pass |
 
-The pooled sample passes every row; shard A's own median of 902 is why the
-pooled figure, not a single shard, is the gate.
+The first merged pass (#1777) landed at p10 866.2 / p50 903.5 — just over the
+bands. #1780 raised the base cadence scale from 2.00 to 2.08 with the 1.50
+midfield pass bar unchanged, which centred the pooled sample above.
 
 ## Checks
 
@@ -66,17 +69,20 @@ pooled figure, not a single shard, is the gate.
   — the oracle's deferral table matches the registry.
 - `python tools/constraints/check.py --all --check` — 32 registries, 330 facts,
   0 pending.
-- `gd-tools test tests/test_pass_volume_constraints.gd` — 10 tests: envelope
-  source and bands, cadence monotonicity and live-tempo wiring, monotone
-  uncapped counter, all plants, percentile and U-shape/tail gates.
+- `gd-tools test tests/test_pass_volume_constraints.gd` — 11 tests: envelope
+  source and bands, cadence monotonicity and live-tempo wiring, the calibrated
+  midfield/final-third pass bars, monotone uncapped counter, all plants,
+  percentile and U-shape/tail gates.
 - `tests/test_poisson_model.gd` — 28 tests pass, so the Poisson / scoring
   envelope is unchanged.
-- Impacted suite — 636 tests pass.
-- `arch-lint`, `no-comments-lint`, `tools-hygiene`, `dupes`,
-  `dep-graph --check-complete` and `lint_pr_size --estimate` all pass.
+- `ai-bench-report` — movement bands and the Poisson scoring smoke pass on both
+  PRs.
+- `arch-lint` (including RUB-P3-04 / rubric-test rules), `no-comments-lint`,
+  `tools-hygiene`, `dupes`, `dep-graph --check-complete` and
+  `lint_pr_size --estimate` all pass.
 
 ## Status
 
-PR #1777 open with squash auto-merge armed; awaiting required checks. The wiki
-follow-up (Match AI cadence line, Open play pass volume, Pass volume
-constraints, DR-20261215-02) is pushed separately.
+Merged in #1777 and #1780. Wiki follow-up (Match AI cadence line replaced,
+Open play pass volume, Pass volume constraints, DR-20261215-02) is pushed. Issue
+#1697 is marked `resolved` and left open for review.

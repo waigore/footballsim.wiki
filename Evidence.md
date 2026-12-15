@@ -11,7 +11,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1685 TOI auto-advance reliability (container; covers #1686–#1687) | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
 | #1686 CONTINUE stalls on resume screens when watched fixtures remain | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
 | #1687 Tier-2 e2e: follow MUN + RMA through end of August | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
-| #1697 Calibrate match pass volume to a realistic combined distribution | ready for review (PR #1777) | [evidence/issue-1697](issue-1697) |
+| #1697 Calibrate match pass volume to a realistic combined distribution | ready for review (merged #1777, #1780) | [evidence/issue-1697](issue-1697) |
 | #1680 Interest News transfer saga chronicle (container; covers #1681–#1684) | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #1681 Interest News: saga aggregation + card/timeline UI | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #1682 Interest News: seller→buyer copy, null-safe detail, stage lines | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
