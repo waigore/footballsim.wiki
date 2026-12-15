@@ -38,7 +38,7 @@ competition directly — the floor's close-up is the set
 and every season table carries `competition_id`. A save may also run its
 countries' domestic cups and supercups: they share the clock, the fixture table
 and the ledger, and keep their own round and tie state
-([Domestic cups and supercups](domestic-cups)).
+([Domestic cups and supercups](domestic-cups)). Every new and rolled season also opens with a save-wide [pre-season friendlies](friendlies) window before matchweek one.
 
 | Rule | Behaviour |
 |------|-----------|
@@ -64,8 +64,47 @@ leaves play on the season's own file; **Load** closes the open save (returning t
 connection to the cached seed) and every reading held in memory is cleared before
 the chosen save is bound. See [DR-20261124-07](dr-20261124-07).
 
+## Pre-season friendlies
+
+Every league-season save opens with a **pre-season window** on the shared
+calendar before the first competitive matchweek; the full rules live in
+[Friendlies (pre-season)](friendlies).
+
+- **Clock opens on the first friendly date.** New and rolled seasons start on the
+  earliest friendly fixture. If an existing cup tie falls earlier than the
+  default two-week block, the window reaches back to include it.
+- **One save-wide window.** Every active league shares the same window. Domestic
+  supercups install first and keep their reserved dates; friendly mint yields to
+  supercup dates and matchweek one.
+- **3–5 ties per active-floor club, targeting 4.** Friendly cup games count
+  toward the band; one-off friendlies fill the rest at neutral venues, preferring
+  cross-nation opponents, then cross-league same nation, then same league.
+- **Cups.** At least one hosted cup per active top-flight nation (host stadium,
+  champion or number-one seed, hosted style fixed per nation per seed) plus
+  exactly three tour cups: Audi Cup knockout, classic Emirates Cup mini-table,
+  and International Champions Cup tour table.
+- **Non-effects.** No league points, cup-tied appearances, season stats ledger
+  rows, cards or suspensions; a red card is wiped and suspensions are not served.
+  Injuries stay body-scoped and may carry; stamina drains as in any match; soft
+  form is none for v1. No podium honours, prizes, arrange/cancel verbs or amateur
+  warm-ups.
+- **View and Watch only.** Calendar marks friendlies `FRIENDLY` / cup names and
+  carries a `FRIENDLY` filter chip; billing names the friendly or cup round,
+  never a league matchday; Watch and Teams of Interest follow the same rules as
+  other ties.
+- **Advance to date.** It may not skip the pre-season window when a Teams of
+  Interest club is involved in a friendly: the run stops on that friendly date.
+  Otherwise skipping the window is allowed.
+
+The named invariants are [Friendlies constraints](Friendlies-constraints)
+(`C-FRIEND-01..08`), and the accepted record is
+[DR-20261215-07](dr-20261215-06).
+
 ## Season clock
 
+- The clock opens on the first [pre-season friendly](friendlies) date for a new
+  or rolled season; existing saves already past matchweek one keep an empty
+  pre-season.
 - A Continue plays the fixtures due on the current date in **every active
   competition**. If that date still holds a **Watch**, Continue then hands the
   viewer the next one; once no watch is left the clock moves on.
@@ -151,7 +190,7 @@ supercup, and every UEFA club competition, with one set of rules:
 
 | Case | Behaviour |
 |------|-----------|
-| Mark a club | Every unplayed fixture involving it defaults to **Watch** — league, cup, supercup or UEFA — and its preference row starts on Watch |
+| Mark a club | Every unplayed fixture involving it defaults to **Watch** — league, cup, supercup, friendly or UEFA — and its preference row starts on Watch |
 | Unmark a club | Its unplayed fixtures go back to **Auto** and its preference row is removed, unless the other side is still followed |
 | Either side followed | The fixture is **Watch** if either side prefers Watch; Auto only when both prefer Auto |
 | Player chooses Auto on one fixture | The tie keeps an explicit `auto` marker and stays Auto through every re-sync, whatever the club preference |

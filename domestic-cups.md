@@ -17,6 +17,13 @@ The domestic league pages stay the mechanics source of truth for their own
 leagues. This page covers only the cups, and its tie rules are the ones the
 league play-offs already use — extra time and penalties, no away goals.
 
+**Friendly cups are not domestic cups.** The pre-season exhibition cups (Audi
+Cup, classic Emirates Cup, International Champions Cup and each nation's hosted
+cup) run on the calendar before matchweek one, carry no prize money or podium
+honours, and never touch the table, cup-tied records, season stats or cards; see
+[Friendlies (pre-season)](friendlies). Supercups remain competitive and keep
+their reserved dates ahead of friendly minting.
+
 ## What a save runs
 
 | Country | Cup (`id`) | Clubs | Shape | Winner enters |

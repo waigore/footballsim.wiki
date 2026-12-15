@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261215-07](dr-20261215-07) | Pre-season friendlies open the season before matchweek one | accepted | god-mode-season |
 | [DR-20261215-06](dr-20261215-06) | The FULL league table reads by one ink ladder, zebra rows and coded competition chips | accepted | presentation |
 | [DR-20261215-05](dr-20261215-05) | Pre-match SKIP settles the Watch as AUTO beside CONTINUE | accepted | god-mode-season |
 | [DR-20261215-04](dr-20261215-04) | A held dead ball credits added time once, and a late lead holds it | accepted | rules-fidelity + presentation |

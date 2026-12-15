@@ -37,7 +37,7 @@ python tools/check_constraints_all.py --bench
 Domains: [Availability constraints](availability-constraints),
 [Lineup constraints](lineup-constraints), [Season geometry constraints](season-geometry-constraints),
 [Rollover constraints](rollover-constraints), [Substitutions constraints](substitutions-constraints),
-[Fixtures constraints](fixtures-constraints), [Market constraints](market-constraints),
+[Fixtures constraints](fixtures-constraints), [Friendlies constraints](Friendlies-constraints), [Market constraints](market-constraints),
 [Match report constraints](match-report-constraints),
 [Interest constraints](interest-constraints),
 [Player interest constraints](player-interest-constraints),
