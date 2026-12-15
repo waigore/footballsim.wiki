@@ -1,6 +1,7 @@
 # Evidence — issue #1680
 
 - Issue: https://github.com/waigore/footballsim/issues/1680
+- PR: https://github.com/waigore/footballsim/pull/1775
 - Sub-issues: #1681 (saga aggregation + card UI), #1682 (copy, null-safe detail, stage lines), #1683 (UNREGISTERED deal/war refs), #1684 (tests + wiki Evidence)
 - Platform(s) exercised: desktop 1600×900 render capture; headless desktop + phone 913×411 layout suites
 
@@ -65,6 +66,6 @@ lens, `+N earlier` across the 300-row feed window, desktop 2-column / phone
 
 ## Notes
 
-Fix PR and merge status will be updated on the issue and this page. The
+Fix PR: https://github.com/waigore/footballsim/pull/1775. Merge status will be updated on the issue and this page. The
 container's acceptance checklist is covered by the saga suite, constraint
 switches and the desktop render capture above.
