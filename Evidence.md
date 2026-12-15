@@ -7,11 +7,11 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
-| #1680 Interest News transfer saga chronicle (container; covers #1681–#1684) | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1681 Interest News: saga aggregation + card/timeline UI | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1682 Interest News: seller→buyer copy, null-safe detail, stage lines | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1683 Interest News: attach UNREGISTERED to deal/war saga refs | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1684 Interest News saga chronicle: tests + wiki Evidence | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1680 Interest News transfer saga chronicle (container; covers #1681–#1684) | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1681 Interest News: saga aggregation + card/timeline UI | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1682 Interest News: seller→buyer copy, null-safe detail, stage lines | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1683 Interest News: attach UNREGISTERED to deal/war saga refs | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1684 Interest News saga chronicle: tests + wiki Evidence | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #1689 Opt out of watching ToI fixtures (container; covers #1690–#1692) | in progress (sim/data merged #1705; UX + formal open) | [evidence/issue-1689](evidence/issue-1689) |
 | #1690 ToI Watch opt-out: sim, preference store, resync | in progress (merged #1705; wiki follow-up open) | [evidence/issue-1689](evidence/issue-1689) |
 | #1688 Opponents crowd the keeper on goal kicks | ready for review (merged #1702) | [evidence/issue-1688](evidence/issue-1688) |
@@ -266,11 +266,11 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1680 Interest News transfer saga chronicle (container; covers #1681–#1684) | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1681 Interest News: saga aggregation + card/timeline UI | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1682 Interest News: seller→buyer copy, null-safe detail, stage lines | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1683 Interest News: attach UNREGISTERED to deal/war saga refs | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1684 Interest News saga chronicle: tests + wiki Evidence | in progress (PR #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1680 Interest News transfer saga chronicle (container; covers #1681–#1684) | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1681 Interest News: saga aggregation + card/timeline UI | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1682 Interest News: seller→buyer copy, null-safe detail, stage lines | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1683 Interest News: attach UNREGISTERED to deal/war saga refs | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
+| #1684 Interest News saga chronicle: tests + wiki Evidence | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #904 Dead-ball restarts: taker, kick, 9.15 m ring, and waits | ready for review (merged #1245, #1251) | [evidence/issue-904](issue-904) |
 | #936 An auto fixture can mark an own goal at the watched rate | resolved (merged #1000) | [evidence/issue-936](evidence/issue-936) |
 | #978 Fixture lists: Results-style 2-column grid (container #979, #980) | ready for review (merged #984) | [evidence/issue-978](evidence/issue-978) |

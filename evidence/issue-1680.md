@@ -1,7 +1,7 @@
 # Evidence — issue #1680
 
 - Issue: https://github.com/waigore/footballsim/issues/1680
-- PR: https://github.com/waigore/footballsim/pull/1775
+- PR: https://github.com/waigore/footballsim/pull/1775 (merged)
 - Sub-issues: #1681 (saga aggregation + card UI), #1682 (copy, null-safe detail, stage lines), #1683 (UNREGISTERED deal/war refs), #1684 (tests + wiki Evidence)
 - Platform(s) exercised: desktop 1600×900 render capture; headless desktop + phone 913×411 layout suites
 
@@ -48,6 +48,9 @@ python tools/lint/lint_sticky_heads.py            OK
 python tools/ux_vlm/test_catalogue.py             OK
 ```
 
+CI on PR #1775 passed static-lints, constraints-lint, tests, build,
+e2e-smoke, ai-bench-report and ux-vlm.
+
 Covered: saga grouping and key resolution (deal and war), UNREGISTERED fold
 and war-deal refs, per-saga dedupe and two failing deals, clearance-pending →
 signed completion stage, seller → buyer direction, humanised and unknown
@@ -66,6 +69,6 @@ lens, `+N earlier` across the 300-row feed window, desktop 2-column / phone
 
 ## Notes
 
-Fix PR: https://github.com/waigore/footballsim/pull/1775. Merge status will be updated on the issue and this page. The
+Merged in https://github.com/waigore/footballsim/pull/1775. All issue tasks finished; ready for verification. The
 container's acceptance checklist is covered by the saga suite, constraint
 switches and the desktop render capture above.
