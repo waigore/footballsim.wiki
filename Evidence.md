@@ -9,12 +9,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
-<<<<<<< HEAD
 | #1791 Keepers concede own goals from illegal contests and line jostles | in progress (PR #1793) | [evidence/issue-1791](evidence/issue-1791) |
-| #996 Held dead ball credits added time once, late lead holds it | in progress (PR #1785) | [evidence/issue-996](evidence/issue-996) |
-=======
 | #996 Held dead ball credits added time once, late lead holds it | ready for review (merged #1785) | [evidence/issue-996](evidence/issue-996) |
->>>>>>> af052a8 (Mark evidence for issue #996 ready for review.)
 | #1776 Tier-2 gate failed on main | ready for review (merged #1779) | [evidence/issue-1776](evidence/issue-1776) |
 | #1685 TOI auto-advance reliability (container; covers #1686–#1687) | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
 | #1686 CONTINUE stalls on resume screens when watched fixtures remain | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
