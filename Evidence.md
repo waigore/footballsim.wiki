@@ -17,8 +17,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1682 Interest News: seller→buyer copy, null-safe detail, stage lines | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #1683 Interest News: attach UNREGISTERED to deal/war saga refs | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #1684 Interest News saga chronicle: tests + wiki Evidence | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
-| #1689 Opt out of watching ToI fixtures (container; covers #1690–#1692) | in progress (sim/data merged #1705; UX + formal open) | [evidence/issue-1689](evidence/issue-1689) |
-| #1690 ToI Watch opt-out: sim, preference store, resync | in progress (merged #1705; wiki follow-up open) | [evidence/issue-1689](evidence/issue-1689) |
+| #1689 Opt out of watching ToI fixtures (container; covers #1690–#1692) | ready for review (merged #1705, #1781, #1782) | [evidence/issue-1689](evidence/issue-1689) |
+| #1690 ToI Watch opt-out: sim, preference store, resync | ready for review (merged #1705) | [evidence/issue-1689](evidence/issue-1689) |
+| #1691 ToI Watch opt-out: confirm sheet and ToI Watch all | ready for review (merged #1781) | [evidence/issue-1689](evidence/issue-1689) |
+| #1692 ToI Watch opt-out: revise C-INT-02, wiki, formal checks | ready for review (merged #1782) | [evidence/issue-1689](evidence/issue-1689) |
 | #1688 Opponents crowd the keeper on goal kicks | ready for review (merged #1702) | [evidence/issue-1688](evidence/issue-1688) |
 | #1008 Clarify substitutions: carried condition, who-off / who-on, tired-legs floors | ready for review (merged #1662) | [evidence/issue-1008](evidence/issue-1008) |
 | #989 Clarify and fix the dugout poll, tactical responses, preferred levers, and toast feedback | in progress | [evidence/issue-989](evidence/issue-989) |
