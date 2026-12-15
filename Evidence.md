@@ -7,6 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
+| #1776 Tier-2 gate failed on main | in progress (#1779) | [evidence/issue-1776](evidence/issue-1776) |
 | #1685 TOI auto-advance reliability (container; covers #1686–#1687) | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
 | #1686 CONTINUE stalls on resume screens when watched fixtures remain | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
 | #1687 Tier-2 e2e: follow MUN + RMA through end of August | ready for review (merged #1778) | [evidence/issue-1685](evidence/issue-1685) |
