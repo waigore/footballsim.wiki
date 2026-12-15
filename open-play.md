@@ -217,9 +217,9 @@ catch he puts down — opponents may close him down but the tackle gate is off
 against him for **2.0 seconds**, or until he releases the ball (pass, clear or
 punt leaves his possession), whichever comes first. After the window he is an
 ordinary carrier and normal tackles apply. The window is deterministic and runs
-on the match clock. Inside his own six-yard box the keeper clears rather than
-carries, and a loose crowd scatter there is biased away from his goal so a body
-pile cannot deflect the ball in without a fair touch.
+on the match clock. Inside his own six-yard box the keeper does not carry; under
+pressure he clears or uses his hands. A loose crowd scatter there is biased away
+from his goal so a body pile cannot deflect the ball in without a fair touch.
 
 A legal catch rolls a hold chance of `clamp(0.55 + handling × 0.5 − speed × 0.018,
 0.25, 0.98)`; handling is the bar divided by 100 and speed is the ball's speed. A
