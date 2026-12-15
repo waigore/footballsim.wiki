@@ -176,8 +176,8 @@ supercup, and every UEFA club competition, with one set of rules:
   fixtures goes back to `Auto` with the rest. Mark the fixture again once the
   club is off the shortlist.
 
-See [DR-20261125-09](dr-20261125-09) and
-[DR-20261130-01](dr-20261130-01).
+See [DR-20261125-09](dr-20261125-09),
+[DR-20261130-01](dr-20261130-01) and [DR-20261215-03](dr-20261215-03).
 
 ## Auto advance and the ToI News inbox
 
@@ -191,6 +191,7 @@ season rollover with the shortlist and per-club alert settings.
 |------|-----------|
 | Effective Auto advance | `auto_advance == "on"` **and** the shortlist is non-empty. Otherwise Continue is the single-day walk it always was |
 | Continue with Auto advance | Skips non-interest days in a chunked job until a stop: complete season (Podium), unviewed ToI News, an unplayed followed or watched fixture, or the player's `STOP` |
+| Resume on Continue | Every player Continue is a resume on the sheets that carry the door — league hub, ToI News, report roundup, cups hub, cup hub, cup bracket, Europe hub and CONMEBOL hub (stage, draw and stats sheets carry no Continue door). Same-day followed or watched fixtures open a watch; otherwise the loop advances. Internal auto steps still stop and wait on watched fixtures ([DR-20261215-03](dr-20261215-03)) |
 | `STOP` | Cooperative: the current day settles cleanly, the clock lands on the next day and preserves every Watch flag, the shortlist and the preference |
 | Stop reason | Every stop screen carries the right-aligned "You are seeing this" band, grouped by club with flag + Team Wiki links, plus truthful post-`STOP` and manual-visit fallbacks |
 | ToI News | A durable `interest_event` inbox captures followed-club injuries, suspensions, transfer workings and manager/job news. Unviewed events stop Auto advance; leaving the dashboard marks them viewed, so Continue never loops while history stays browsable |

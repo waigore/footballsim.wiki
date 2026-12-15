@@ -1,3 +1,8 @@
+## DR-20261215-03 — Every player Continue is a resume on every Continue screen
+- **Change:** every Continue door resumes Auto advance on its first step: ToI News, report roundups, the league hub, cups/cup/bracket and Europe/CONMEBOL hubs open a same-day watched match or move on instead of stalling, while internal auto steps still stop and wait on watched fixtures.
+- **Impact:** Wiki: Season, Design Records, Design Changelog, evidence/issue-1685; code: `league_season_doors.gd`, `league_season_advance.gd`, `tests/test_league_auto_advance.gd`, tier-2 `tools/e2e/toi_august.gd` and workflow; issues #1685 (#1686–#1687).
+- **Record:** [DR-20261215-03](dr-20261215-03)
+
 ## DR-20261215-02 — Pass volume is one calibrated envelope, and the decide cadence reads live tempo
 - **Change:** one `decide_cadence(tempo, pressure, deep_attack)` law (also started on receipt), a 0.95 middle-third / 0.15 final-third pass-vs-dribble margin, and a combined-attempt envelope (700–900 typical, 1000+ rare) with a seeded full-match gate.
 - **Impact:** Match AI, Open play, Pass volume constraints, Constraints registry; `match_ai_choices.gd`, `match_engine_actions.gd`, `pass_volume_constraints.gd`, `data/pl_pass_volume_envelope.json`, `tools/sim/pass_volume*.gd`; issue #1697.
