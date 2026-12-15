@@ -39,11 +39,11 @@ A full regulation match (90 minutes plus added time) carries a combined
 `700–900` pass attempts as the typical mass, with 1000+ in at most 3 of a
 40-match seeded sample. Attempts are counted in `pass_ball`; completions on a
 teammate claim. A carrier's decide cooldown is
-`decide_cadence(tempo, pressure, deep_attack)` — `0.83 s` deep / `1.51 s` open at
+`decide_cadence(tempo, pressure, deep_attack)` — `0.60 s` deep / `1.10 s` open at
 neutral tempo, shorter at higher tempo and under pressure — and the same
 cooldown starts on receipt, so a one-touch chain cannot bypass it. A pass must
-beat the dribble score by `0.95` in the middle and defensive thirds and by
-`0.15` in the final third or for a cross/through ball. There is no mid-match
+beat the dribble score by `1.50` in the middle and defensive thirds; the final
+third and cross/through balls keep the pre-tuning bar. There is no mid-match
 ceiling: a high total stays possible but rare
 ([Pass volume constraints](pass-volume-constraints),
 [DR-20261215-02](dr-20261215-02)).
