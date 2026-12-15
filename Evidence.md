@@ -46,7 +46,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1536 Arch CI: canonical owners, door registries, function-size ratchet (container) | ready for review (merged #1557; sub-issues marked resolved) | [evidence/issue-1536](issue-1536) |
 | #1529 Graph-driven test impact and module cones (container) | partial: #1533 open (8 hubs; splits #1556–#1792 merged) | [evidence/issue-1529](issue-1529) |
 | #1673 Retire the league_save hub: one batch (current pointer + new()) | ready for review (merged #1792) | [evidence/issue-1673](issue-1673) |
-| #1676 Retire the teams hub: club-catalogue door and formation-table split | in progress (slice 1 merged #1807; catalogue half open) | [evidence/issue-1676](issue-1676) |
+| #1676 Retire the teams hub: club-catalogue door and formation-table split | in progress (slice 1 + 2 batches merged #1807 #1811 #1813; 43 -> 31) | [evidence/issue-1676](issue-1676) |
 | #1530 Graph fan-out report and class_name layer lint | resolved (merged #1541) | [evidence/issue-1530](issue-1530) |
 | #1531 Cut layer bridges (interest set; save boot) | resolved (merged #1543) | [evidence/issue-1531](issue-1531) |
 | #1532 Leaf graph selection, hub allowlist, retire dead peels | resolved (merged #1547, #1548–#1551) | [evidence/issue-1532](issue-1532) |

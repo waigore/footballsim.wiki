@@ -1,7 +1,7 @@
 # Evidence — issue #1676
 
 - Issue: https://github.com/waigore/footballsim/issues/1676 (part of #1533, container #1529)
-- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged)
+- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged); slice 2 batches https://github.com/waigore/footballsim/pull/1811 and https://github.com/waigore/footballsim/pull/1813 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -56,6 +56,16 @@ estimate: under cap — OK to open one PR for this diff
 $ gd-tools test --timeout 240 --parallel 4 <17 impacted suites>
 631 passed, 0 failed  (342.49 s)
 ```
+
+### Slice 2 batches so far
+
+| PR | Suites repointed | Door | teams.gd after |
+|----|------------------|------|----------------|
+| #1811 | 5 `team_ids`-only | `PLRepositoryCatalogue.shared().club_ids()` (15, cap) | 38 |
+| #1813 | 7 `get_team`-only | `PLRepositoryPlayers.shared().team()` (15, cap) | 31 |
+
+The remaining 31 consumers mostly need squad data, so they cannot move until the
+two full doors free headroom or suites fold; the `teams` pin stays until then.
 
 ## Notes
 
