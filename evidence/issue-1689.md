@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1689
 - Container sub-issues: #1690 (sim/data, merged #1705), #1691 (UX, merged #1781), #1692 (constraints/wiki/formal, merged #1782)
-- PRs: https://github.com/waigore/footballsim/pull/1705 · https://github.com/waigore/footballsim/pull/1781 · https://github.com/waigore/footballsim/pull/1782
+- PRs: https://github.com/waigore/footballsim/pull/1705 · https://github.com/waigore/footballsim/pull/1781 · https://github.com/waigore/footballsim/pull/1782 · https://github.com/waigore/footballsim/pull/1783
 - Platform(s) exercised: headless Godot 4.7.2 (shared sim path) and desktop 1600×900 captures (touch shares the same controls at 44 units)
 
 ## Expected
@@ -36,6 +36,8 @@ Continue / Auto Advance auto-sim opted-out ties without opening the viewer.
   `ALERTS` and `REMOVE`; it restores the club preference and re-arms its
   unplayed ties.
 - The follow card states that a followed club's games default to Watch.
+- The confirm choices stay on one line (follow-up #1783) so label and subtitle
+  cannot collide in the shared tick layout.
 
 ![League hub with a followed fixture on Watch](images/ux-issue1689-league-hub-ci2.png)
 
@@ -91,7 +93,7 @@ marker table, watch-wins and the ADVANCE TO DATE carve-out.
 
 ### CI
 
-#1705, #1781 and #1782 all merged with their required checks green:
+#1705, #1781, #1782 and #1783 all merged with their required checks green:
 `static-lints`, `constraints-lint`, `tests`, `build`, `e2e-smoke`,
 `ai-bench-report` and `ux-vlm`.
 
