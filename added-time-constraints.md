@@ -27,6 +27,7 @@ nothing. Each half builds its board from that half's own credit count.
 | C-ADDED-04 | A goal awards one credit and the following kick-off awards none. | A, B, C |
 | C-ADDED-05 | A substitution that delays play awards exactly one credit and does not double-count the same interruption's card or injury credit. | A, B, C |
 | C-ADDED-06 | Each half's board uses that half's credit count with the published base, random band and cap; the tally resets at half-time. | A, B, C |
+| C-ADDED-07 | A held throw-in, goal kick, corner or free kick earns exactly one significant-restart credit if and only if, before that half's board is posted, its hold reaches 2.4 s and the stoppage has not already earned a catalog credit; sub-threshold holds, already-credited stoppages, post-board or extra-time holds, kick-offs and penalties earn none, and no restart credits more than once. | A, B, C |
 
 ## Where the rules live
 
@@ -37,8 +38,8 @@ nothing. Each half builds its board from that half's own credit count.
 ## For agents
 
 - Registry: `data/added_time_constraints.json`; mirror: `data/added_time_constraints.md`.
-- Checker: `python tools/check_added_time_constraints.py --check`, `--plants`,
-  `--oracle scripts/sim/match_engine/added_time_constraints.gd`,
+- Checker: `python tools/constraints/check.py --domain added-time --check`,
+  `--plants`, `--oracle scripts/sim/match_engine/added_time_constraints.gd`,
   `--alloy tools/formal/added_time/model.als`.
-- Domain id `added-time`; family token `ADDED`. Owns `C-ADDED-01…06`. It cites
+- Domain id `added-time`; family token `ADDED`. Owns `C-ADDED-01…07`. It cites
   none of the season facts and keeps a separate registry.

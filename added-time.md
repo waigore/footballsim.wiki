@@ -22,11 +22,16 @@ Each of these earns **exactly one** credit when it happens in that half:
 | Injury | When a player is assessed and leaves or is replaced, the injury credits once — including through its replacement. |
 | Card | Yellow, second yellow or red credits when the card is the head of the interruption; the free kick or penalty that follows adds nothing. |
 | Substitution | A change that delays the restart credits once. A change that is the injury replacement is the same interruption as the injury, so it does not credit again. |
-| Significant restart delay | A delay not already covered (for example a long ceremonial set piece or a penalty award that holds play). |
+| Significant restart delay | A held throw-in, goal kick, corner or free kick whose extra hold reaches 2.4 s before that half's board is posted earns one credit — in either half, whatever the score ([DR-20261215-04](dr-20261215-04)). |
 
-**Never credited:** open play, goal kicks, kick-offs, and routine throw-ins,
-corners and free kicks with no significant delay. A single interruption that
-awards a card and a free kick or penalty earns **one** credit, not two.
+**Never credited:** open play, kick-offs, penalties, and routine throw-ins,
+corners and free kicks whose hold stays under 2.4 s. A single interruption
+credits at most once: a card, injury or substitution at the dead ball already
+credits it, so a long hold after one adds nothing; a held restart itself
+credits at most once across its 0.3 s steps. Once a half's board is posted at
+45:00 or 90:00, held restarts during added time or extra time earn no credit.
+A single interruption that awards a card and a free kick or penalty earns
+**one** credit, not two.
 
 ## First half
 
@@ -59,11 +64,12 @@ The stoppage tally **resets when extra time begins** and again when the second e
 - A penalty awarded in a period is taken before the whistle: the limit is a floor, not a wall. The clock may read past it and the posted board is unchanged by the wait ([Restarts](restarts), [Match clock constraints](match-clock-constraints), [DR-20261201-08](dr-20261201-08)).
 - The broadcast clock reads `45:00 +mm:ss` and `90:00 +mm:ss` once the limit is passed; the half only ends when added time is played out. Extra time reads `91:00–105:00` and `106:00–120:00` the same way.
 - The scoreboard label switches to **HALF TIME** / **FULL TIME** in the same tick the half ends.
+- A late leading side with time-wasting above 0.25 holds restarts to at least `patience × time-wasting` (see [Restarts](restarts)); crossing 2.4 s shows a referee-watch commentary cue and adds one `significant_restart` credit.
 
 ## Constraints
 
 The catalog and the board formulas are
-[Added time constraints](added-time-constraints) (`C-ADDED-01..06`). The
+[Added time constraints](added-time-constraints) (`C-ADDED-01..07`). The
 extra-time bench grant is [Substitutions constraints](substitutions-constraints)
 (`C-SUB-05`). The period extension for a pending penalty is
 [Match clock constraints](match-clock-constraints) (`C-CLOCK-01..04`).

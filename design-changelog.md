@@ -1,3 +1,8 @@
+## DR-20261215-04 — A held dead ball credits added time once, and a late lead holds it
+- **Change:** a held throw-in, goal kick, corner or free kick before the half's board is posted earns one significant-restart credit at 2.4 s unless the stoppage already credited; a late leading side with time-wasting above 0.25 holds to `patience × time-wasting`, and the 2.4 s crossing emits a referee-watch cue.
+- **Impact:** Wiki: Added time, Restarts, Match, Added time constraints, Match phase constraints, Design Records, Design Changelog, evidence/issue-996; code: restart hold and stoppage credit wiring, commentary cue, `C-ADDED-07` oracle/plants/Alloy, `C-PHASE-26` oracle update, match suites; issue #996.
+- **Record:** [DR-20261215-04](dr-20261215-04)
+
 ## DR-20261215-03 — Every player Continue is a resume on every Continue screen
 - **Change:** every Continue door resumes Auto advance on its first step: ToI News, report roundups, the league hub, cups/cup/bracket and Europe/CONMEBOL hubs open a same-day watched match or move on instead of stalling, while internal auto steps still stop and wait on watched fixtures.
 - **Impact:** Wiki: Season, Design Records, Design Changelog, evidence/issue-1685; code: `league_season_doors.gd`, `league_season_advance.gd`, `tests/test_league_auto_advance.gd`, tier-2 `tools/e2e/toi_august.gd` and workflow; issues #1685 (#1686–#1687).

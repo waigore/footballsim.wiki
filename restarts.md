@@ -7,10 +7,10 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 | Kind | Base delay | Stoppage event? | Notes |
 |------|------------|-----------------|-------|
 | Kick-off | 1.6s | no | No shape wait; short pass forward; opponents outside centre circle |
-| Throw-in | 1.5s | no (routine) | Nearest outfield taker; opponents held 2 m every tick |
-| Goal kick | 2.4s | no | GK takes; opponents held outside the area every tick; short if style possession > 0.58 else long |
-| Corner | 3.2s | no (routine) | Routine cross to the near or far post of the flag taken from; opponents held 9.15 m every tick |
-| Free kick | 2.8s | no (routine; a booked foul credits) | Shoot / cross / short; opponents held 9.15 m every tick, goal-line exception |
+| Throw-in | 1.5s | no (routine; a 2.4 s hold credits) | Nearest outfield taker; opponents held 2 m every tick |
+| Goal kick | 2.4s | no (routine; a 2.4 s hold credits) | GK takes; opponents held outside the area every tick; short if style possession > 0.58 else long |
+| Corner | 3.2s | no (routine; a 2.4 s hold credits) | Routine cross to the near or far post of the flag taken from; opponents held 9.15 m every tick |
+| Free kick | 2.8s | no (routine; a booked foul or 2.4 s hold credits) | Shoot / cross / short; opponents held 9.15 m every tick, goal-line exception |
 | Penalty | 3.6s | no | Best SHO/OVR outfield taker; no shape wait; always taken from the penalty mark |
 
 Every penalty — a foul or a handball in the box — is placed on the penalty mark
@@ -136,7 +136,9 @@ After the base delay, the taker may **hold** in 0.3s steps until his side looks 
 - **Ready needed:** `0.45 + read*0.35` where `read` mixes PAS/OVR and home factor.
 - **One wait per kind:** the wait is the kind's own and nothing else shortens it — kick-off 1.6 s, throw-in 1.5 s, goal kick 2.4 s, corner 3.2 s, free kick 2.8 s, penalty 3.6 s. A foul and an offside free kick both wait 2.8 s.
 - **Hold:** after the wait the taker may still hold, up to 4.5 s, in the same 0.3 s steps. Kick-off and penalty never hold. A throw-in keeps 0.35 of that extra hold, a goal kick 0.7, a corner 1.2 and a free kick the full hold. From the 70th minute a leading side multiplies the hold by `1.6 + 0.9 × time-wasting` (none stays 1.6, full time-wasting reaches 2.5), a side behind multiplies by 0.5, and a level score changes nothing. No hold runs past the time left in the period.
-- If the picture stops improving for ≥1.2s, the taker proceeds early.
+- **Deliberate late hold:** from the 70th minute, when the taking side is leading and its `time_wasting` is above 0.25, it ignores the early set-picture and stalled-picture exits until `wait >= patience × time_wasting` ([DR-20261215-04](dr-20261215-04)). The floor stays inside patience, the 4.5 s cap and the time left in the period; with shipped dugout values goal kicks, free kicks and corners hold to roughly 2.5–2.7 s while throw-ins stay shorter.
+- **Added-time credit:** a held throw-in, goal kick, corner or free kick that reaches 2.4 s before the half's board is posted earns one `significant_restart` credit and a referee-watch commentary cue ([Added time](added-time), [DR-20261215-04](dr-20261215-04)). A stoppage that already credited through a card, injury or substitution adds nothing, and a kick-off, penalty, post-board or extra-time hold earns none.
+- If the picture stops improving for ≥1.2s, the taker proceeds early — except while the deliberate late hold is below its floor.
 
 Proven by `tests/test_match_laws.gd` and by `C-PHASE-22`–`C-PHASE-26` in
 [Match phase constraints](match-phase-constraints).

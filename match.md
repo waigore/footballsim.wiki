@@ -47,7 +47,7 @@ kick the period ends on the strict end-of-period completion rule ([Restarts](res
 
 **Stoppage:** every period earns its own added time, and the post-2022 stoppage catalog and tally resets live on [Added time](added-time) ([DR-20261201-07](dr-20261201-07)); Match only cites them. The ninety's stoppage tally does not carry into extra time.
 
-`stoppage_events` counts only the catalog credits — goals, injuries, cards and substitutions — and routine restarts never move it. The catalog and one-credit rule are on [Added time](added-time).
+`stoppage_events` counts only the catalog credits — goals, injuries, cards, substitutions and significant restart delays (a held dead ball reaching 2.4 s before the half's board is posted) — and routine restarts never move it. The catalog and one-credit rule are on [Added time](added-time).
 
 An out ball keeps its velocity for up to 3.0 m past the crossed line (or until it nearly stops) before the restart is set; the clock runs through the coast and the set-up, and changing ends moves corners and goal kicks with the defending end ([Restarts](restarts), [DR-20261205-02](dr-20261205-02)).
 
