@@ -1,7 +1,7 @@
 # Evidence — issue #1776
 
 - Issue: https://github.com/waigore/footballsim/issues/1776
-- PRs: https://github.com/waigore/footballsim/pull/1779 (open, squash auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/1779 (merged)
 - Platform(s) exercised: Linux CI (tier-2 `tests-full` shard 1/4) + local `gd-tools`
 
 ## Expected
@@ -34,3 +34,7 @@ gd-tools test tests/test_conditions_constraints.gd
 ## Notes
 
 No wiki Design Record or formal-verification work on this sticky CI issue — predicate counts already live in the market / pass-volume registries from #1777; this only re-syncs the shared family-count assert.
+
+### Merged
+
+https://github.com/waigore/footballsim/pull/1779 landed on main.
