@@ -93,6 +93,12 @@ not on the keeper or the ball. The named taker is exempt, and the four corner
 box runners are exempt while they occupy their set spots. The hold ends when the
 ball is in play. Proved by `C-PHASE-35` in [Match phase constraints](match-phase-constraints).
 
+Once the kick goes live the box hold is over, as IFAB says. If the keeper then
+has the ball at his feet inside his own area, the separate two-second protected
+distribution window applies ([Open play](open-play#goalkeeping)); that contest
+protection is what stops an opponent looting the ball at the restart, not an
+extended box hold.
+
 **The corner.** The side's set-piece routine decides the kick.
 
 - **Short:** a ground pass to the nearest teammate about 6 m infield of the

@@ -211,6 +211,16 @@ cross from the other side may still be caught.
 While he is legally holding a catch, no opponent may strip the ball (no tackle
 credit, no strip).
 
+When the keeper gains feet possession inside his own penalty area — a goal kick
+he keeps or receives, a back-pass control, a parry he plays with his feet, or a
+catch he puts down — opponents may close him down but the tackle gate is off
+against him for **2.0 seconds**, or until he releases the ball (pass, clear or
+punt leaves his possession), whichever comes first. After the window he is an
+ordinary carrier and normal tackles apply. The window is deterministic and runs
+on the match clock. Inside his own six-yard box the keeper clears rather than
+carries, and a loose crowd scatter there is biased away from his goal so a body
+pile cannot deflect the ball in without a fair touch.
+
 A legal catch rolls a hold chance of `clamp(0.55 + handling × 0.5 − speed × 0.018,
 0.25, 0.98)`; handling is the bar divided by 100 and speed is the ball's speed. A
 held ball is kept for the **0.8 s** short hold. A miss is a parry: the ball
@@ -266,13 +276,21 @@ Penalty conversion bias ≈ `0.76 + sho*0.0018`.
 
 ## Assists / own goals
 
-The last touch decides. A ball that has crossed the line between the posts and
-under the bar is one goal for the side attacking that goal, whoever touched it
-last — the defending keeper included. It is never a corner and never returned to
-play; the next phase is the conceding side's kick-off. When the last touch is a
-defending player the goal is an own goal: the benefiting side's score rises, the
-defender is named, his own-goals tally rises, and his goals tally does not.
-Kick-off still goes to the side that conceded.
+The last fair touch decides. A ball that has crossed the line between the posts
+and under the bar is one goal for the side attacking that goal, whoever touched
+it last — the defending keeper included. It is never a corner and never returned
+to play; the next phase is the conceding side's kick-off. When the last fair
+touch is a defending player the goal is an own goal: the benefiting side's score
+rises, the defender is named, his own-goals tally rises, and his goals tally
+does not. Kick-off still goes to the side that conceded.
+
+A touch from an illegal contest — a strip of a held ball or of the two-second
+protected distribution window — is not a fair touch and does not transfer the
+last touch for goal crediting. A loot-and-deflect goal therefore credits the
+attacking side and is never a keeper own goal. Lawful own goals still follow the
+last fair touch, including the penalty carried over the line below. Repeated
+near-line jostle own goals against the keeper are a fidelity defect, not
+intended last-touch scoring.
 
 The ordinary assist window is about sixteen seconds on the prior kick. An own
 goal's helper is the benefiting side's last touch inside that same window, never
