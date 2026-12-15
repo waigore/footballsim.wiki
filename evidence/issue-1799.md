@@ -44,7 +44,7 @@ python3 tools/constraints/check.py --domain friendlies --check --print-summary
 python3 tools/constraints/check.py --domain friendlies --plants --print-summary
 0 predicates, 0 with tiers, 0 deferred, 15 plants, 1 controls, 0 alloy maps
 python3 tools/constraints/check.py --domain friendlies --oracle scripts/sim/league/friendlies_constraints.gd
-ok
+(exit 0)
 python3 tools/ci/select_impacted_tests.py --check-complete
 graph impact complete (784 .gd files, 8 hubs)
 python3 tools/lint/lint_docs_words.py
