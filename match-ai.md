@@ -21,8 +21,22 @@ snapshot) says so on the page instead of drawing five flat 50s.
 - `MatchManager` sits beside it and owns each side's [live tactics](tactics) board, tactics counter and substitution budget. MatchAI reads the engine's cached live style (`e.style_of(t)`), never the static club data.
 - Uses the engine RNG only — no private entropy. Manager rolls draw from the same stream, so a seed reproduces every decision.
 - Geometry helpers: `PitchQueries` (reach time, offside line, lane risk, space).
-- Update cadence in open play: shape ~0.11s; marks ~0.45s; carrier decide with cooldown ~0.3–0.55s (+ pressure).
+- Update cadence in open play: shape ~0.11s; marks ~0.45s; carrier decide with the calibrated cooldown below.
 - On restart: shapes refresh ~0.15s; taker driven by engine judgement.
+
+**Carrier decide cadence.** `MatchAIPlanning.decide_cadence(tempo, pressure,
+deep_attack)` is the wait between a carrier's decisions: base `0.30 s` deep
+attack / `0.55 s` open play × `2.75`, ×
+`clamp(1 + (0.5 − tempo) × 0.9, 0.55, 1.60)` from the live tempo knob, ×
+`1 − 0.18 × pressure`, plus `0–0.12 s` jitter. At neutral tempo `0.5` that is
+`0.83 s` deep and `1.51 s` open; club tempo `0.54–0.62` puts the open base at
+`1.35–1.46 s`. The same cooldown starts when a player claims the ball, so a
+one-touch chain cannot decide instantly on receipt. A pass must beat the dribble
+score by `0.95` in the middle and defensive thirds, and by `0.15` in the final
+third or for a cross/through ball. The cadence and the pass bar together land
+the combined pass-volume envelope — typical `700–900`, 1000+ rarer than 3 in 40
+([Pass volume constraints](pass-volume-constraints),
+[DR-20261215-02](dr-20261215-02)).
 
 ## One ball path per shape pass
 

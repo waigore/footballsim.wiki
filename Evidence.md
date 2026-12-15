@@ -7,6 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
+| #1697 Calibrate match pass volume to a realistic combined distribution | ready for review (PR #1777) | [evidence/issue-1697](issue-1697) |
 | #1680 Interest News transfer saga chronicle (container; covers #1681–#1684) | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #1681 Interest News: saga aggregation + card/timeline UI | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |
 | #1682 Interest News: seller→buyer copy, null-safe detail, stage lines | ready for review (merged #1775) | [evidence/issue-1680](evidence/issue-1680) |

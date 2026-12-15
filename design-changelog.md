@@ -1,3 +1,8 @@
+## DR-20261215-02 — Pass volume is one calibrated envelope, and the decide cadence reads live tempo
+- **Change:** one `decide_cadence(tempo, pressure, deep_attack)` law (also started on receipt), a 0.95 middle-third / 0.15 final-third pass-vs-dribble margin, and a combined-attempt envelope (700–900 typical, 1000+ rare) with a seeded full-match gate.
+- **Impact:** Match AI, Open play, Pass volume constraints, Constraints registry; `match_ai_choices.gd`, `match_engine_actions.gd`, `pass_volume_constraints.gd`, `data/pl_pass_volume_envelope.json`, `tools/sim/pass_volume*.gd`; issue #1697.
+- **Record:** [DR-20261215-02](dr-20261215-02)
+
 ## DR-20261215-01 — Interest News shows one transfer saga card with dated stages
 - **Change:** followed-club Interest News groups each transfer by saga key (`war|war_id` when the deal has a war id, else `deal|deal_id`) into one card with seller → buyer, plain-English outcome and up to five dated stages plus `+N earlier`; registration refuses humanise their code and war-deal clearance completion ends its saga.
 - **Impact:** Wiki: UX — League season, Transfers, Market constraints, Design Records, Design Changelog, evidence/issue-1680; code: Interest News view/saga/copy/card/sheet, market news write path, `C-NEWS-01..05` oracle/plants/fuzz, saga/constraint/fuzz suites; issues #1680 (#1681–#1684).

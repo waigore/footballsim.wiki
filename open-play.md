@@ -33,6 +33,21 @@ Engine APIs used by AI: `pass_ball`, `shoot_ball`, `clear_ball`, headers via aer
 
 **Kick-off lock:** AI waits 1.2s after kick-off before normal on-ball decisions.
 
+## Pass volume
+
+A full regulation match (90 minutes plus added time) carries a combined
+`700–900` pass attempts as the typical mass, with 1000+ in at most 3 of a
+40-match seeded sample. Attempts are counted in `pass_ball`; completions on a
+teammate claim. A carrier's decide cooldown is
+`decide_cadence(tempo, pressure, deep_attack)` — `0.83 s` deep / `1.51 s` open at
+neutral tempo, shorter at higher tempo and under pressure — and the same
+cooldown starts on receipt, so a one-touch chain cannot bypass it. A pass must
+beat the dribble score by `0.95` in the middle and defensive thirds and by
+`0.15` in the final third or for a cross/through ball. There is no mid-match
+ceiling: a high total stays possible but rare
+([Pass volume constraints](pass-volume-constraints),
+[DR-20261215-02](dr-20261215-02)).
+
 ## First touch
 
 `chance = clamp(0.80 + q*0.26 - speed*0.006 - pressure*0.09, 0.42, 0.99)` (control quality from attrs).
