@@ -32,7 +32,7 @@ attack / `0.55 s` open play × `2.00`, ×
 `0.60 s` deep and `1.10 s` open; club tempo `0.54–0.62` puts the open base at
 `0.98–1.06 s`. The same cooldown starts when a player claims the ball, so a
 one-touch chain cannot decide instantly on receipt. A pass must beat the dribble
-score by `1.50` in the middle and defensive thirds; the final third and
+score by `1.72` in the middle and defensive thirds; the final third and
 cross/through balls keep the pre-tuning bar. The cadence and the pass bar
 together land the combined pass-volume envelope — typical `700–900`, 1000+
 rarer than 3 in 40 ([Pass volume constraints](pass-volume-constraints),
