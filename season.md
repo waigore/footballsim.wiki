@@ -151,30 +151,48 @@ supercup, and every UEFA club competition, with one set of rules:
 
 | Case | Behaviour |
 |------|-----------|
-| Mark a club | Every unplayed fixture involving it is forced to **Watch** — league, cup, supercup or UEFA |
-| Unmark a club | Its unplayed fixtures go back to **Auto**, unless the other side is still followed |
-| Either side followed | The fixture stays on Watch until neither side is |
-| Any sync (mark, unmark, load, new season) | A followed club's unplayed fixture is put back on Watch — interest always wins |
-| A new cup or UEFA draw | The round's ties install and interest re-syncs in that same step, so a followed club's new tie lands on Watch before Continue can auto-sim it |
-| Played fixture | Untouched: a result in the ledger is never re-flagged |
+| Mark a club | Every unplayed fixture involving it defaults to **Watch** — league, cup, supercup or UEFA — and its preference row starts on Watch |
+| Unmark a club | Its unplayed fixtures go back to **Auto** and its preference row is removed, unless the other side is still followed |
+| Either side followed | The fixture is **Watch** if either side prefers Watch; Auto only when both prefer Auto |
+| Player chooses Auto on one fixture | The tie keeps an explicit `auto` marker and stays Auto through every re-sync, whatever the club preference |
+| Player chooses Watch on one fixture | The tie keeps an explicit `watch` marker and stays Watch; the club preference does not change |
+| Watch all for a club | The club preference returns to Watch and every one of its unplayed ties is re-armed on Watch, with the per-fixture markers cleared |
+| Auto for a club | The club preference becomes Auto and its unplayed ties are released, with the per-fixture markers cleared |
+| Any sync (mark, unmark, load, new season) | A re-sync writes the followed default only to ties with no explicit choice; explicit Watch and Auto both survive |
+| A new cup or UEFA draw | The round's ties install and interest re-syncs in that same step, so a followed club's new tie takes its default before Continue can auto-sim it |
+| Played fixture | Untouched: a result in the ledger is never re-flagged, whichever side of the toggle it settled on |
 
 - Interest never changes the outcome model, the RNG or the match engine; it only
   decides which fixtures the clock holds for the viewer. A followed fixture the
-  clock reaches is handed to the [match engine](match) exactly as a watched one.
-- On the hub the followed game's chip reads `FOLLOWED` and carries no door: the
-  shortlist, not the chip, owns that flag.
-- The followed club's name is **gold** where the season lists clubs — the hub's
-  fixture rows and both table readings, whichever league they belong to.
+  clock reaches is handed to the [match engine](match) exactly as a watched one;
+  an opted-out followed tie is auto-simmed exactly as any other Auto tie.
+- The preference lives in `league_watch_pref` beside the shortlist; the
+  per-fixture marker lives on `league_fixture` as `watch_choice`
+  (`unset`, `watch` or `auto`). A missing preference row means Watch, which is
+  how existing saves migrate.
+- On the hub the chip reads `WATCH` or `AUTO` and is always the switch; the
+  followed club's name stays **gold** where the season lists clubs — the hub's
+  fixture rows and both table readings, whichever league they belong to. Turning
+  Watch off on a followed tie raises a confirm: `THIS MATCH ONLY`, `ALL FOR`
+  each followed side, or `CANCEL`. Turning Watch on for one fixture leaves the
+  club preference as it was.
+- The Teams of Interest sheet carries a per-club `WATCH ALL` control beside
+  `ALERTS` and `REMOVE`; it restores the club preference to Watch and re-arms
+  every unplayed tie.
 - The cup hubs, the cup bracket, the Europe hub, the Europe bracket and Today's
-  Fixtures mark an interest-held tie `FOLLOWED` exactly as the league hub does.
+  Fixtures mark a followed tie with the gold name and `FOLLOWED` plate; the
+  league hub's chip is the only watch switch.
 - A club is marked on its team page — the header carries `FOLLOW` while a season
   is open, `FOLLOWING` once the club is on the shortlist — or from any club name
   the season prints: holding the name raises the same door
   ([DR-20261125-12](dr-20261125-12)). The door is absent with no save loaded,
   because the shortlist belongs to a save.
-- Unmarking is the release: a manual `WATCH` on one of that club's unplayed
-  fixtures goes back to `Auto` with the rest. Mark the fixture again once the
-  club is off the shortlist.
+- Unmarking is the release: the club's unplayed ties go back to Auto and its
+  preference row goes. A later manual `WATCH` is an ordinary fixture choice and
+  stays until the player changes it.
+- `ADVANCE TO DATE` force-Autos every game on the way, held ones included, and
+  leaves each unplayed fixture's Watch flag, choice marker, preference and the
+  shortlist unchanged; the played tie is then outside the default rule.
 
 See [DR-20261125-09](dr-20261125-09),
 [DR-20261130-01](dr-20261130-01) and [DR-20261215-03](dr-20261215-03).
@@ -190,18 +208,19 @@ season rollover with the shortlist and per-club alert settings.
 | Case | Behaviour |
 |------|-----------|
 | Effective Auto advance | `auto_advance == "on"` **and** the shortlist is non-empty. Otherwise Continue is the single-day walk it always was |
-| Continue with Auto advance | Skips non-interest days in a chunked job until a stop: complete season (Podium), unviewed ToI News, an unplayed followed or watched fixture, or the player's `STOP` |
-| Resume on Continue | Every player Continue is a resume on the sheets that carry the door — league hub, ToI News, report roundup, cups hub, cup hub, cup bracket, Europe hub and CONMEBOL hub (stage, draw and stats sheets carry no Continue door). Same-day followed or watched fixtures open a watch; otherwise the loop advances. Internal auto steps still stop and wait on watched fixtures ([DR-20261215-03](dr-20261215-03)) |
-| `STOP` | Cooperative: the current day settles cleanly, the clock lands on the next day and preserves every Watch flag, the shortlist and the preference |
+| Continue with Auto advance | Skips non-interest days in a chunked job until a stop: complete season (Podium), unviewed ToI News, an unplayed Watch fixture, or the player's `STOP`. An opted-out followed tie is auto-simmed and does not stop the run |
+| Resume on Continue | Every player Continue is a resume on the sheets that carry the door — league hub, ToI News, report roundup, cups hub, cup hub, cup bracket, Europe hub and CONMEBOL hub (stage, draw and stats sheets carry no Continue door). Same-day Watch fixtures open a watch; opted-out followed ties are settled by the loop. Internal auto steps still stop and wait on watched fixtures ([DR-20261215-03](dr-20261215-03)) |
+| `STOP` | Cooperative: the current day settles cleanly, the clock lands on the next day and preserves every Watch flag, choice marker, the shortlist and the preferences |
 | Stop reason | Every stop screen carries the right-aligned "You are seeing this" band, grouped by club with flag + Team Wiki links, plus truthful post-`STOP` and manual-visit fallbacks |
 | ToI News | A durable `interest_event` inbox captures followed-club injuries, suspensions, transfer workings and manager/job news. Unviewed events stop Auto advance; leaving the dashboard marks them viewed, so Continue never loops while history stays browsable |
 | Per-club alerts | `league_interest_alerts` stores one transfer-dealings mask per followed club. Defaults: every category on except Rumours |
-| Sibling tables | `league_interest_alerts` and `interest_event` sit beside `league_interest`; the shortlist itself stays the single `club_id` column |
+| Sibling tables | `league_watch_pref`, `league_interest_alerts` and `interest_event` sit beside `league_interest`; the shortlist itself stays the single `club_id` column |
 
-The constraints are C-INT-04..08 in
+The constraints are C-INT-04..11 in
 [Interest constraints](interest-constraints): the stored value and alert rows,
-no skipped followed/watched fixtures or unviewed events, a valid viewed mark,
-a clean stopped day, and a complete season with nothing left unplayed.
+no skipped Watch fixture or unviewed event, a valid viewed mark, a clean stopped
+day, a complete season with nothing left unplayed, the explicit choice marker,
+watch-wins, and the player bulk reset.
 
 ## Players of Interest
 

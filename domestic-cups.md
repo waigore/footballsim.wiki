@@ -256,11 +256,12 @@ shootout score and winner are the ones the player watched, and the season draws
 no decider again for that leg. The next round draws as it would after an auto tie
 ([DR-20261128-22](dr-20261128-22), [DR-20261130-02](dr-20261130-02)).
 
-Interest is one shortlist for every competition: a followed club's cup tie is
-forced to **Watch** exactly as its league game is, and when a new round draws the
-ties install and interest re-syncs in that same step, so the new cup night lands
-on Watch before Continue can auto-sim it. The cup hub, the bracket and Today's
-Fixtures mark an interest-held tie `FOLLOWED` as the league hub does
+Interest is one shortlist for every competition: a followed club's cup tie
+defaults to **Watch** exactly as its league game does, unless the player chose
+Auto for that tie or for the whole club. When a new round draws the ties install
+and interest re-syncs in that same step, so the new cup night takes the club
+default before Continue can auto-sim it. The cup hub, the bracket and Today's
+Fixtures mark a followed tie `FOLLOWED` as the league hub marks the club in gold
 ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)).
 
 Cup fixtures never enter a league table. A cup competition has no table: its

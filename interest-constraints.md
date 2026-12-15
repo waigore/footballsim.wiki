@@ -3,21 +3,31 @@
 The follow promise's named invariants live in `data/interest_constraints.json`;
 the prose mirror is `data/interest_constraints.md`.
 
-One shortlist covers every competition. A followed club's unplayed league, cup,
-supercup and UEFA fixtures are forced to **Watch**, and every mid-season fixture
-install re-syncs interest in the same step, so a new cup or UEFA night lands on
-Watch before Continue can auto-sim it. `ADVANCE TO DATE` is the one exception: it force-Autos every game on the way, held ones included, and keeps each unplayed fixture's Watch flag and the shortlist unchanged.
+A save keeps one shortlist of followed clubs. It is not split by competition,
+so a followed club's league, cup, supercup and UEFA ties all inherit the watch
+default. A new tie defaults to Watch unless every followed side's preference is
+Auto. The per-fixture choice marker (`unset`, `watch` or `auto`) records the
+player's own choice; a re-sync writes the club default only to `unset` ties, so
+an explicit Watch or Auto survives. A player bulk (Watch all or Auto for the
+club) clears the marker on that club's unplayed ties and re-applies the club
+preference. Two followed sides resolve watch-wins. The preference and marker
+sit in `league_watch_pref` and `league_fixture` beside the shortlist.
+`ADVANCE TO DATE` plays ties without changing Watch flags, markers or
+preferences, and a played tie is outside the default rule.
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
-| C-INT-01 | One interest shortlist covers every competition. | A |
-| C-INT-02 | Every unplayed fixture that involves a followed club is Watch. | A, B, C |
+| C-INT-01 | One interest shortlist covers every competition: leagues, domestic cups and supercups, and UEFA all read the same club set. | A |
+| C-INT-02 | A followed club's unplayed tie with no explicit choice defaults to Watch unless every followed side's watch preference is Auto; an explicit Watch or Auto choice on the tie wins. ADVANCE TO DATE may play a Watch tie without changing its Watch flag, choice marker or club preference, and a played tie is outside this rule. | A, B, C |
 | C-INT-03 | After any mid-season pending-fixture install, interest has re-synced before Continue can auto-sim. | A, B |
 | C-INT-04 | Auto advance is stored as on or off; every followed club carries alert settings and no unfollowed club does. | A, B |
-| C-INT-05 | An active Auto advance run never passes an unplayed followed or watched fixture, or an unviewed followed event, before the clock. | A, B |
+| C-INT-05 | An active Auto advance run never passes an unplayed Watch fixture or an unviewed followed event before the clock. | A, B |
 | C-INT-06 | Every interest event carries a valid viewed mark and names a kind and club, so viewed events never re-stop Auto advance. | A, B |
 | C-INT-07 | A cooperative STOP lands on a clean day: no fixture before the clock is unplayed. | A, B |
 | C-INT-08 | A complete season leaves no fixture unplayed, so Auto advance can only stop on the Podium. | A, B |
+| C-INT-09 | A re-sync writes the followed default only to unplayed ties that carry no explicit choice, so a per-fixture Watch or Auto choice survives every re-sync. | A, B |
+| C-INT-10 | When two followed clubs share an unplayed tie that carries no explicit choice, the tie is Watch if either side prefers Watch, and Auto only when both sides prefer Auto. | A, B |
+| C-INT-11 | A player bulk for a club (Watch all or Auto for the club) clears the explicit choice on that club's unplayed ties before the club preference re-applies. | B |
 
 The rule is [DR-20261130-01](dr-20261130-01); the mechanics are
 [Season §Teams of Interest](season).
@@ -25,16 +35,18 @@ The rule is [DR-20261130-01](dr-20261130-01); the mechanics are
 ## Checker
 
 ```bash
-python tools/check_interest_constraints.py --check --print-summary
-python tools/check_interest_constraints.py --plants --print-summary
-python tools/check_interest_constraints.py --oracle scripts/sim/league/interest_constraints.gd
-python tools/check_interest_constraints.py --alloy tools/formal/interest/model.als
+python tools/constraints/check.py --domain interest --check --print-summary
+python tools/constraints/check.py --domain interest --plants --print-summary
+python tools/constraints/check.py --domain interest --oracle scripts/sim/league/interest_constraints.gd
+python tools/constraints/check.py --domain interest --alloy tools/formal/interest/model.als
 ```
 
 Tier A is `InterestConstraints.scan("interest")`, also registered on the rollover
 commit. `LeagueInterest.resync()` runs inside every fixture install and on mark,
-boot and rollover. Tier B is the fuzz tail of `tests/test_interest_constraints.gd` (including
-the Auto advance clean-day and STOP cases); tier C is `tools/formal/interest/`
-and still proves C-INT-02.
+boot and rollover. Tier B is the fuzz tail of
+`tests/test_interest_constraints.gd`, which also proves marker survival,
+watch-wins and bulk resets. Tier C is `tools/formal/interest/`; the broken
+variant drops a followed fixture to Auto, and the sanity run sanctions the
+ADVANCE TO DATE carve-out.
 
 Do not carry IDs in `.gd` comments; the registry is the machine view.

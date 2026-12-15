@@ -368,11 +368,12 @@ boundary ([DR-20261130-05](dr-20261130-05)).
 ## Interest and Watch
 
 Interest is one shortlist for every competition, so a followed club's UEFA night
-is forced to **Watch** exactly as its league game is. Every UEFA install — a
-play-off or knockout draw, or the league phase's own fixture write — re-syncs
-interest in that same step, so a followed club's new tie lands on Watch before
+defaults to **Watch** exactly as its league game does, unless the player chose
+Auto for that tie or for the whole club. Every UEFA install — a play-off or
+knockout draw, or the league phase's own fixture write — re-syncs interest in
+that same step, so a followed club's new tie takes the club default before
 Continue can auto-sim it. The Europe hub, the qualifying columns and the bracket
-mark an interest-held tie `FOLLOWED` as the league hub does
+mark a followed tie `FOLLOWED` as the league hub marks the club in gold
 ([Season §Teams of Interest](season), [Interest constraints](interest-constraints),
 [DR-20261130-01](dr-20261130-01)).
 

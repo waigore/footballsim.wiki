@@ -151,7 +151,7 @@ thumb's room.
 | Load league | a save row, its `✕` delete | 40 / 32 | 48 / 44 |
 | Stats | league chip, `GOALS` / `ASSISTS`, month `<` / `>` | 30, 28 | 44 |
 | Calendar | a day cell (height), `<` / `>` month doors | 30 / 34, 24 | 44, 44 |
-| Teams of Interest | a result or shortlist row, its `REMOVE` | 34, 26 | 48, 44 |
+| Teams of Interest | a result or shortlist row, its `REMOVE` and `WATCH ALL` | 34, 26 | 48, 44 |
 | New League | a league or fixtures toggle | 40 | 44 |
 
 - Raising a row **re-centres its ink**; it never grows the type. A caption keeps
@@ -261,8 +261,9 @@ club hold.
 - **Season only.** Without a league save there is no shortlist to edit: the hold
   is an ordinary press and no card appears.
 - **The mark travels.** A followed club's name is gold on every surface that
-  prints it, and the card states the rule (`FOLLOWED · ITS GAMES STAY ON WATCH`)
-  rather than offering a switch the rule would refuse.
+  prints it, and the card states the default (`FOLLOWED · ITS GAMES DEFAULT TO
+  WATCH`); the per-fixture and whole-club Auto choices live on the fixture chip
+  and the Teams of Interest `WATCH ALL` control.
 
 Rule from [issue #107](https://github.com/waigore/footballsim/issues/107)
 ([DR-20261125-12](dr-20261125-12)).

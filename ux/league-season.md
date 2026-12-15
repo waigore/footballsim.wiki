@@ -18,7 +18,7 @@
 | Rules & qualification | One pushed sheet for the league table's active competition, reached from the pinned `RULES` door at the table's top right (clear of the `COMPACT | FULL | FORM` bar on a 360 px phone) and from the Europe / CONMEBOL `QUALIFICATION` chips: **Rules & berths** names the points, the tiebreak chain, the structure and every promotion, play-off, relegation, barrage, play-out and permanence place, plus the filial and special laws; **Continental slots** lists the exact season + 1 rounds and their source (`UCL · LEAGUE PHASE ×4 (PLACE)`, `UEL · LEAGUE PHASE ×1 (FA CUP)`), with live EPS, title-holder and provisional `N+2` lines marked as information; **What-if** focuses a club by tapping its row and steps its finish inside its own group, with a three-state cup chip (`TOP SPOTS` / `FOCUS WINS` / `OUTSIDE WINS`), the Dutch `ECL PLAY-OFF` chip and `RESET`, and the projection updates immediately with no save write; **Projected outcomes** is a columnar table (`#`, club with flag and club door, projected destination, why) whose column band stays pinned while the rows scroll ([DR-20261209-02](dr-20261209-02)) and whose reason names the cascade, the filial skip, the cohabitation drop, `PROVISIONAL` for an undecided cup, or `UEFA OFF IN THIS SAVE` ([DR-20261210-01](dr-20261210-01)) |
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league and placed on the same [Results grid](#results-grid) (two columns when wide, one when narrow, full-width heads restarting it); a future day puts `ADVANCE TO DATE` in the header, which force-Autos day by day to that date and leaves its fixtures unplayed; while it runs that door reads live `STOP · <N>` (days remaining, counting down) and the calendar line reads `<CURRENT_DATE> · <N> LEFT`, and pressing it (or `Esc` on desktop) stops at the next clean day boundary, landing `STOPPED AT <date>` with that day selected and unplayed ([DR-20261206-01](dr-20261206-01)); `BACK` top-left |
 | Set up teams of interest | The one-time step between `CREATE SEASON` and Today's Fixtures: nation → league → club browser with quick search and multi-select, `YOUR CLUBS` with per-club `ALERTS ▾` transfer settings, the `AUTO ADVANCE` toggle carried only while a club is followed, and `START SEASON` / `SKIP` top-right. `BACK` / `Esc` / the phone's Back key raises `ABANDON NEW SAVE?`; `ABANDON` deletes the just-created save and returns to New League with the wizard intact ([Teams of Interest Auto advance](#teams-of-interest-auto-advance)) |
-| Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each, an `ALERTS ▾` expander for that club's transfer-alert categories (all on except Rumours) and `n MARKED` in the header; the `AUTO ADVANCE` toggle sits above the list, hidden at zero followed clubs and shown at one or more while the stored value persists; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games are all forced to `WATCH`, and a new draw's ties land on Watch the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
+| Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each, a `WATCH ALL` chip that restores the club's Watch preference, an `ALERTS ▾` expander for that club's transfer-alert categories (all on except Rumours) and `n MARKED` in the header; the `AUTO ADVANCE` toggle sits above the list, hidden at zero followed clubs and shown at one or more while the stored value persists; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games default to `WATCH`; the player can turn a fixture to Auto or a whole club to Auto, and `WATCH ALL` restores the club. A new draw's ties take the club default the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
 | ToI News | The durable followed-club inbox, reached from the left panel once the shortlist is non-empty and automatically by an Auto advance stop: category chips (`ALL`, `TRANSFERS`, `INJURIES`, `SUSPENSIONS`, `JOBS` — `TRANSFERS` counts saga cards after the club lens), club chips at two or more clubs, and a two-column desktop / one-column phone card grid. One transfer saga is one card with a dated timeline: badge and latest date (gold stripe and `NEW` when any stage is unread), player, seller → buyer with both flags (stacked with a down arrow when narrow), latest plain-English outcome, a hairline, the five newest dated stages oldest-first, and `+N earlier stages`; a single tap anywhere on the card opens its war, deal or club page. Injuries, jobs, suspensions and club-level transfer kinds stay flat one-stage cards. The NEW header counts cards with an unread stage. `CONTINUE` top-right marks the shown items viewed before advancing; `BACK` does the same before leaving ([ToI News saga cards](#toi-news-saga-cards), [DR-20261215-01](dr-20261215-01)) |
 | Players of interest | The left panel's player shortlist beside Teams of Interest, across every active competition: `SEARCH PLAYERS` filters and lists matches with an `ADD` chip; `YOUR PLAYERS` lists each starred player as two concise lines — `Name · POS · OVR` and `Club · Next Fixture · Transfer Status` — with `REMOVE` and `n STARRED` in the header; 20 per page with `< PREV · PAGE X / Y · NEXT >` above one page; the empty state reads "No players yet — search above, star a player page, or long-press a player name anywhere."; a row opens the player page. Starring writes the shortlist only and never resyncs club Watch ([Season §Players of Interest](season#players-of-interest), [DR-20261209-01](dr-20261209-01)) |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
@@ -439,20 +439,23 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 2. **Plan** the matchday: tap a fixture's chip to switch `AUTO`↔`WATCH`; tap a
    watched fixture to open the match viewer. `SUGGEST WATCHES` flags the games
    between clubs in the current top six. A club on the **Teams of Interest**
-   shortlist has its games on `WATCH` already — league, cup and UEFA alike: its
-   chip reads `FOLLOWED` (no
-   switch — unmark the club to release them) and its name is gold wherever the
-   season lists clubs. When a cup or UEFA round draws, its new ties install with
-   interest already re-synced, so a followed club's new tie reads `FOLLOWED` and
-   holds the clock. **Hold** a club's name — press and hold on touch, click
-   and hold with a mouse — for its card (`FOLLOW <ABBR>` / `STOP FOLLOWING
-   <ABBR>`); a short tap on the name still opens the row it belongs to, and the
-   team page carries the same door in its header ([Season](season),
-   [DR-20261125-12](dr-20261125-12)). A **player's** name holds to the same
-   grammar: the card wears the `PLAYERS OF INTEREST` eyebrow and one
-   `STAR PLAYER` / `REMOVE STAR` door; a short tap still opens the player page,
-   and starred names turn gold on the pitch, in leader tables, on report lines
-   and in transfer rows ([UX §Holding a club or player name](ux#holding-a-club-or-player-name)).
+   shortlist has its games on `WATCH` by default — league, cup and UEFA alike —
+   and its name is gold wherever the season lists clubs. Turning Watch off on a
+   followed tie opens a confirm: `THIS MATCH ONLY`, `ALL FOR` each followed side
+   (both sides appear when both clubs are followed), or `CANCEL`. Turning Watch
+   on for one fixture skips the confirm and leaves the club preference as it
+   was. When a cup or UEFA round draws, its new ties install with interest
+   already re-synced, so a followed club's new tie takes its club default and,
+   when on Watch, holds the clock. **Hold** a club's name — press and hold on
+   touch, click and hold with a mouse — for its card (`FOLLOW <ABBR>` /
+   `STOP FOLLOWING <ABBR>`); a short tap on the name still opens the row it
+   belongs to, and the team page carries the same door in its header
+   ([Season](season), [DR-20261125-12](dr-20261125-12)). A **player's** name
+   holds to the same grammar: the card wears the `PLAYERS OF INTEREST` eyebrow
+   and one `STAR PLAYER` / `REMOVE STAR` door; a short tap still opens the
+   player page, and starred names turn gold on the pitch, in leader tables, on
+   report lines and in transfer rows
+   ([UX §Holding a club or player name](ux#holding-a-club-or-player-name)).
 3. **Continue** settles every `AUTO` fixture due today and then opens the next
    **Watch** the day still holds — the hint line reads `CONTINUE OPENS THE NEXT
    WATCH` while one is pending, so the main door never looks idle. When the day
@@ -507,6 +510,9 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
 | Follow / unfollow a club | Hold a club's name (`FOLLOW` / `STOP FOLLOWING` on its card), or the team page's header door, while a season is open | Press and hold the name; tap the card's door, or the header door |
+| Turn a followed fixture to Auto | Click its `WATCH` chip, then choose `THIS MATCH ONLY`, `ALL FOR <ABBR>` for each followed side, or `CANCEL` in the confirm; `Enter` picks the focused choice and `Esc` cancels | Tap the `WATCH` chip, tap the choices (one or both sides), then `CONFIRM`; `CANCEL` leaves it on Watch |
+| Restore a club's Watch | Click `WATCH ALL` on the club's Teams of Interest row | Tap `WATCH ALL` |
+| Turn a followed fixture back to Watch | Click its `AUTO` chip; no confirm, and the club preference stays as it was | Tap the `AUTO` chip |
 | Star / unstar a player | Hold a player's name (`STAR PLAYER` / `REMOVE STAR` on its card), or tap the Player Wiki header star, while a season is open; the shortlist's `SEARCH PLAYERS` and `REMOVE` do the same | Press and hold the name; tap the card's door, the header star, or the sheet's `REMOVE` |
 | Open the season update brief | It opens by itself after `NEW SEASON` when a starred player retired | Same |
 | Switch the table reading | Click `COMPACT`, `FULL` or `FORM` in the table's bottom bar | Tap the door |
@@ -526,8 +532,8 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 | State | Feedback |
 |-------|----------|
 | No saves | The load list says to start a New League |
-| Followed club's game | The row's club name is gold and the chip reads `FOLLOWED`; a tap on the row opens the match, there is no AUTO switch |
-| Follow card open | The card sits under the held name (above it when there is no room), naming the club and stating `FOLLOWED · ITS GAMES STAY ON WATCH` or `NOT FOLLOWED · FOLLOW TO KEEP ITS GAMES ON WATCH`; every press belongs to it — the door writes, anything else dismisses, `Esc` puts it away |
+| Followed club's game | The row's club name is gold and the chip reads `WATCH` by default; a tap on the row opens the match, and the chip opens the watch confirm. An opted-out followed tie reads `AUTO` and is auto-simmed |
+| Follow card open | The card sits under the held name (above it when there is no room), naming the club and stating `FOLLOWED · ITS GAMES DEFAULT TO WATCH` or `NOT FOLLOWED · FOLLOW TO DEFAULT ITS GAMES TO WATCH`; every press belongs to it — the door writes, anything else dismisses, `Esc` puts it away |
 | Player star card open | The card wears `PLAYERS OF INTEREST`, the player and his `POS · OVR`, and `STARRED · PINNED AT THE TOP OF TRANSFERS` or `NOT STARRED · STAR TO PIN IN TRANSFERS`; its one door writes the star and every other press dismisses. A starred name is gold wherever the season lists the player |
 | Season update brief | After `NEW SEASON` with one or more starred retirements, the brief lists each `RETIRED · REMOVED FROM SHORTLIST` until `CONTINUE` or `PLAYERS OF INTEREST`; reloading before dismissing reopens it, and with none it never appears |
 | Watched fixture pending | The hub keeps its date; the chip reads `WATCH`; the hint line under the title reads `CONTINUE OPENS THE NEXT WATCH` |
@@ -554,7 +560,8 @@ See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
   table's club rows and column headers, the panel's `NAV` door, every sheet's
   `BACK` / header primary, the Stats chips and month stepper, the calendar's day
   cells and month doors, the Teams of Interest and Players of Interest rows and
-  their `REMOVE`/pager doors, the Player Wiki's compact 44×44 star toggle, and
+  their `REMOVE`/`WATCH ALL`/pager doors, the Player Wiki's compact 44×44 star
+  toggle, and
   the New League toggles and the table's three reading doors are laid at **44**
   design units or more; a desktop keeps its
   dense pitch ([DR-20261126-05](dr-20261126-05),
@@ -595,19 +602,21 @@ walk above.
 | # | State when `CONTINUE` is pressed | Outcome |
 |---|---|---|
 | S1 | Auto advance on, a non-interest day | A chunked busy job with a live `STOP · <DATE>` door silently settles non-interest days until a stop |
-| S2 | The day holds a followed fixture | The day's other games settle, then the pre-match briefing opens |
+| S2 | The day holds a followed fixture still on Watch | The day's other games settle, then the pre-match briefing opens |
 | S2b | The last watched match on a match day finishes | `RESULTS` for that day; the next `CONTINUE` re-enters the priority list (ToI News first) |
+| S2c | The day holds an opted-out followed fixture | The tie auto-sims with the day; no briefing opens |
 | S3 | A manual `WATCH` on a non-followed fixture | Stops on that day's Today's Fixtures; the reason band names the manual watch |
 | S4 | `STOP` mid-jump (or desktop `Esc`) | The current day settles cleanly, the clock lands on the next day, and Today's Fixtures reads `STOPPED AT <DATE>`; the phone's Back key stays quiet |
 | S5 | Both ToI News and a followed fixture on the day | ToI News first; `CONTINUE` marks it viewed and lands on Today's Fixtures |
 | S6 | Auto advance stored on, shortlist empty | Identical to today's Continue (one day, no reason band) |
 | S7 | Auto advance off with a watched fixture | Identical to today's Continue |
 | S8 | Auto advance off with no watch | Identical to today's Continue; the roundup opens when the day played |
-| S9 | Season complete | Always stops on `PODIUM`; the next-season rollover keeps the preference, the shortlist and per-club alerts |
+| S9 | Season complete | Always stops on `PODIUM`; the next-season rollover keeps the preference, the shortlist, the watch preferences and per-club alerts |
 
 **Stop catalog (strict priority):** complete season → unviewed qualifying ToI
-News → an unplayed followed or manually-watched fixture → `RESULTS` for a
-followed/watched matchday. There is no Results screen for skipped days.
+News → an unplayed Watch fixture (followed default or manual) → `RESULTS` for a
+watched matchday. An opted-out followed tie is auto-simmed, so it is not a
+stop. There is no Results screen for skipped days.
 
 **`STOP`:** the top-right `CONTINUE` morphs through `STOP · <DATE>` to
 `◌ STOPPING`; `BACK`, the nav and the page are inert until the day settles.
@@ -625,9 +634,11 @@ and lists the followed clubs.
 shortlist. The setup screen and the mid-save Interest sheet hide the toggle at
 zero clubs but always keep the stored value. Per-club transfer alerts live in
 `league_interest_alerts`; the durable inbox lives in `interest_event`, with
-`viewed` driving the anti-loop. The rules page is
+`viewed` driving the anti-loop. The club watch preference lives in
+`league_watch_pref` beside the shortlist, and the per-fixture marker on
+`league_fixture.watch_choice`. The rules page is
 [Season §Auto advance](season#auto-advance-and-the-toi-news-inbox); the
-invariants are C-INT-04..08 in
+invariants are C-INT-04..11 in
 [Interest constraints](interest-constraints).
 
 The one-time setup is guarded by `save_meta.setup_done`: it is written `0` when
