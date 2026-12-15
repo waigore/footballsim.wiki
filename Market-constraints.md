@@ -4,7 +4,7 @@ The market's named invariants: what the ledger, the deal engine, the wage bill,
 prizes and arrears must always hold true. This page is the prose view. The
 machine view is `data/market_constraints.json`, and this file is that wiki
 page's mirror, so both move in the same change. The checker
-`python tools/check_market_constraints.py --check --print-summary` fails when an
+`python tools/constraints/domain_market.py --check --print-summary` fails when an
 ID is on one side and not the other, when an ID repeats, when an entry has
 neither tiers nor a deferral, or when a tier is not A, B or C.
 
@@ -92,6 +92,12 @@ deferred table may only name them.
 | C-PERMIT-02 | Every nationality string in the seed resolves in the published table (including Stateless), a nationality's full name and its code give the same answer, and the seed contains no blank nationality. | A |
 | C-PERMIT-03 | An `ineligible` registration still takes a squad slot and still counts toward homegrown, association-trained and non-EU places on every list; the non-EU cap is per competition where the competition sets one (France: 4 in Ligue 1, 2 in Ligue 2) and per association otherwise (Spain 3, Italy 2, Germany 0). | A |
 | C-PERMIT-04 | No deal is refused for `permit`; the inspector's preview equals the commit's verdict. | A |
+| C-DATA-01 | Every seeded domestic competition resolves an explicit market row: a league carries a revenue multiplier, a ticket price and a prize pool; a cup carries a cup prize pool; a supercup carries a supercup prize pool. None falls silently to a default. | A |
+| C-NEWS-01 | Saga key uniqueness: every deal/war-keyed transfer `interest_event` row resolves to its saga's single key (`war|war_id` when the deal has a `war_id`, else `deal|deal_id`); no saga key maps to more than one move. | A, B |
+| C-NEWS-02 | Unregistered fold: an `UNREGISTERED` event with deal/war context shares its saga key with a `signed`, `forced` or `war_resolved` event of the same saga; an `UNREGISTERED` event without deal context (orphan) stays standalone. | A, B |
+| C-NEWS-03 | One move per saga: every event of one saga describes the same seller, buyer and player move (per-row perspective may permute the two clubs); the rendered direction is seller → buyer. | A, B |
+| C-NEWS-04 | Null-safe render: no rendered Interest News detail contains `<null>`, an empty counterparty arrow, or a lone `→`; club-only events render club-only prose. | A |
+| C-NEWS-05 | Per-saga dedupe: each `UNREGISTERED` stage with deal/war context keeps a saga-scoped dedupe key, so two different deals for the same player and club that both fail registration yield two `UNREGISTERED` stages (one per saga key). | A |
 
 ## Tier A: the runtime oracle
 
@@ -108,9 +114,10 @@ never inside it, so it can never change an outcome.
 | `rollback` | a rolled back commit | total cash and the ledger's high-water mark, armed before `BEGIN` |
 | `boot` | a save's bootstrap | C-BOOT-01 over the fresh finance rows |
 | `permit` | the seed audit and the permit plants | every registration's permit verdict, the whole seed's nationality table (C-PERMIT-02), and the ineligible signings' slots (C-PERMIT-03) |
+| `news` | the interest-news write and plant checks | `interest_event` rows, `deal`/`market_war` context and the saga copy render |
 
 The oracle's `DEFERRED` table must equal the registry's deferred set:
-`python tools/check_market_constraints.py --check --oracle
+`python tools/constraints/domain_market.py --check --oracle
 scripts/sim/market/market_constraints.gd` fails in either direction.
 
 **Severity.** Tests and the sandbox hard fail (non-zero exit, failed assert).
@@ -122,7 +129,7 @@ sandbox and the suite turn off so a planted breach is reported, not fatal.
 **Proving it is not vacuous.** `tests/test_market_constraints.gd` plants a
 breach for every tiered ID and asserts the ID is reported; without the plant
 the same scan is clean. Every plant lives once in `data/market_plants.json`
-(34 plants) and is loaded by `MarketPlants`, so the sandbox, the fuzz verb, the
+(69 plants) and is loaded by `MarketPlants`, so the sandbox, the fuzz verb, the
 suite and the Alloy gate share one name per defect. One plant, `control_noop`,
 is flagged `miss`: its SQL touches only `deal.war_id`, a column no family
 reads, so it must never report its id — the must-miss control that proves the
@@ -158,10 +165,10 @@ binds `?` to the deal; a `{sql, binds}` object names its arguments), typed
 `prize`, `fuzz`), the `miss` control flag and, for tier-C plants, an
 `alloy.broken` stem under `tools/formal/market/broken/`. Alloy linkage is
 map-only — no stub generation from SQL — and
-`tools/check_alloy.py --broken-from data/market_plants.json` turns the maps into
+`tools/formal/alloy_check.py --broken-from data/market_plants.json` turns the maps into
 the tier-2 variant list, so no workflow keeps a second one.
 
-`python tools/check_market_constraints.py --check` and `--plants` fail when a
+`python tools/constraints/domain_market.py --check` and `--plants` fail when a
 plant id is not in the registry or is deferred, when a scope is not one the
 oracle declares, when a mapped broken variant is missing, when a broken variant
 has no plant, when the corpus holds no `miss` control, or when a consumer
@@ -202,6 +209,10 @@ twice, mode parity, `--plant signed_after_commit` (C-MONEY-02) with a stop-at
 replay, and the bench budget. Tier 1 runs `test_market_constraints.gd` only for
 oracle edits; the fuzz never enters the merge gate.
 
+### News scope
+
+The `news` oracle scans transfer `interest_event` rows with their deal/war context and the saga copy render. It proves `C-NEWS-01..05`; the seeded fuzz covers `C-NEWS-01..03`, and the five news plants in the corpus (`news_saga_key_split`, `news_unregistered_without_saga_stage`, `news_saga_foreign_move`, `news_render_null_name`, `news_unregistered_shared_dedupe`) prove each predicate is caught.
+
 ## Tier C: the Alloy model
 
 `tools/formal/market/model.als` declares every tier-C ID and checks it at a
@@ -213,9 +224,9 @@ by the plant corpus maps (`signed_after_commit`, `one_shot_amort`,
 The model must
 also be satisfiable, so a `sanity` run must find an instance.
 
-`tools/check_alloy.py` runs the proof against a pinned Alloy 6.2.0 jar whose
+`tools/formal/alloy_check.py` runs the proof against a pinned Alloy 6.2.0 jar whose
 SHA-256 the tier-2 workflow verifies, inside a 10-minute job. The drift gate
-`python tools/check_market_constraints.py --check --alloy
+`python tools/constraints/domain_market.py --check --alloy
 tools/formal/market/model.als` fails when a tier-C ID is missing, when the
 model declares an unknown ID, or when an assert carries no ID. Alloy never
 runs during gameplay or on the PR merge gate.
@@ -230,7 +241,7 @@ runs during gameplay or on the PR merge gate.
 ## For agents
 
 - Registry: `data/market_constraints.json`; mirror: this page.
-- Checker: `python tools/check_market_constraints.py --check --print-summary`,
+- Checker: `python tools/constraints/domain_market.py --check --print-summary`,
   `--plants`, `--alloy tools/formal/market/model.als`, `--oracle <file>`.
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
   the machine view.

@@ -195,6 +195,21 @@ that war's sheet rather than a dead end.
   days ago stays visible until it settles. Rows stay inside the 500-row season
   cap and the usual prune.
 
+### Interest News sagas
+
+Interest News (the followed-club inbox) presents one card per transfer saga with
+dated plain-English stages instead of separate milestone tiles. A saga key is
+`war|war_id` when the deal carries a war id, otherwise `deal|deal_id`; a war
+deal's `UNREGISTERED` registration stage joins the war card rather than opening
+a sibling deal card. Registration news is deduped per saga key, so two failing
+deals for the same player and club each keep their own failure stage. When a
+war deal clears from `clearance_pending` to `signed`, the saga emits a
+`Cleared and signed — move completed` stage. No backfill is done for older
+club-only `UNREGISTERED` rows; they stay orphan one-stage cards. Loan event
+kinds stay out of saga scope in v1. `Live Interest` on the transfer hub is
+unchanged. The UI is [UX — League season](ux/league-season#toi-news-saga-cards)
+and the record is [DR-20261215-01](dr-20261215-01).
+
 ## Free agents
 
 A player whose contract has ended is a free agent the day after his `end_date`.

@@ -1,3 +1,8 @@
+## DR-20261215-01 — Interest News shows one transfer saga card with dated stages
+- **Change:** followed-club Interest News groups each transfer by saga key (`war|war_id` when the deal has a war id, else `deal|deal_id`) into one card with seller → buyer, plain-English outcome and up to five dated stages plus `+N earlier`; registration refuses humanise their code and war-deal clearance completion ends its saga.
+- **Impact:** Wiki: UX — League season, Transfers, Market constraints, Design Records, Design Changelog, evidence/issue-1680; code: Interest News view/saga/copy/card/sheet, market news write path, `C-NEWS-01..05` oracle/plants/fuzz, saga/constraint/fuzz suites; issues #1680 (#1681–#1684).
+- **Record:** [DR-20261215-01](dr-20261215-01)
+
 ## DR-20261214-03 — A goal kick clears opponents to the 18-yard line and holds them there
 - **Change:** a goal-kick award walks every opponent inside the kicking side's penalty area straight out to the 18-yard line at his own width, the restart tick holds that line and clamps an inside target, team-mates may stay in, and the hold ends at the kick.
 - **Impact:** Wiki: Restarts, Match phase constraints, Design Records, Design Changelog, evidence/issue-1688; code: match restarts and restart checks; `C-PHASE-34` with oracle, plant and Alloy model; match-phase suite and restart shot theme.

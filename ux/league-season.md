@@ -19,7 +19,7 @@
 | Calendar | Month grid with a played/total count on fixture days, named once on the month's line (`FIXTURES PLAYED / TOTAL`, shortened to `PLAYED / TOTAL` when the lane is tight and drawn only when the month has counters) ([DR-20261128-09](dr-20261128-09)), and a league mark when more than one is active, `<`/`>` month doors, the selected day's fixtures below grouped by league and placed on the same [Results grid](#results-grid) (two columns when wide, one when narrow, full-width heads restarting it); a future day puts `ADVANCE TO DATE` in the header, which force-Autos day by day to that date and leaves its fixtures unplayed; while it runs that door reads live `STOP · <N>` (days remaining, counting down) and the calendar line reads `<CURRENT_DATE> · <N> LEFT`, and pressing it (or `Esc` on desktop) stops at the next clean day boundary, landing `STOPPED AT <date>` with that day selected and unplayed ([DR-20261206-01](dr-20261206-01)); `BACK` top-left |
 | Set up teams of interest | The one-time step between `CREATE SEASON` and Today's Fixtures: nation → league → club browser with quick search and multi-select, `YOUR CLUBS` with per-club `ALERTS ▾` transfer settings, the `AUTO ADVANCE` toggle carried only while a club is followed, and `START SEASON` / `SKIP` top-right. `BACK` / `Esc` / the phone's Back key raises `ABANDON NEW SAVE?`; `ABANDON` deletes the just-created save and returns to New League with the wizard intact ([Teams of Interest Auto advance](#teams-of-interest-auto-advance)) |
 | Teams of interest | The left panel's shortlist reading across **every** active league, cup and UEFA competition: `SEARCH CLUBS` filters the clubs and lists the matches with an `ADD` chip; `YOUR CLUBS` lists the followed clubs with a `REMOVE` chip each, an `ALERTS ▾` expander for that club's transfer-alert categories (all on except Rumours) and `n MARKED` in the header; the `AUTO ADVANCE` toggle sits above the list, hidden at zero followed clubs and shown at one or more while the stored value persists; an empty shortlist says "No teams yet — search above, or long-press a team name anywhere."; `BACK`. A followed club's league, cup, supercup and UEFA games are all forced to `WATCH`, and a new draw's ties land on Watch the moment they install ([Season §Teams of Interest](season), [DR-20261130-01](dr-20261130-01)) |
-| ToI News | The durable followed-club inbox, reached from the left panel once the shortlist is non-empty and automatically by an Auto advance stop: category chips (`ALL`, `TRANSFERS`, `INJURIES`, `SUSPENSIONS`, `JOBS`), club chips at two or more clubs, a `NEW` accent on unviewed cards, and a card per event with category, date, club flag and headline. A card deep-links into `TRANSFERS` / the deal or war inspector / `JOBS` / the player or club page. `CONTINUE` top-right marks the shown items viewed before advancing; `BACK` does the same before leaving ([Teams of Interest Auto advance](#teams-of-interest-auto-advance)) |
+| ToI News | The durable followed-club inbox, reached from the left panel once the shortlist is non-empty and automatically by an Auto advance stop: category chips (`ALL`, `TRANSFERS`, `INJURIES`, `SUSPENSIONS`, `JOBS` — `TRANSFERS` counts saga cards after the club lens), club chips at two or more clubs, and a two-column desktop / one-column phone card grid. One transfer saga is one card with a dated timeline: badge and latest date (gold stripe and `NEW` when any stage is unread), player, seller → buyer with both flags (stacked with a down arrow when narrow), latest plain-English outcome, a hairline, the five newest dated stages oldest-first, and `+N earlier stages`; a single tap anywhere on the card opens its war, deal or club page. Injuries, jobs, suspensions and club-level transfer kinds stay flat one-stage cards. The NEW header counts cards with an unread stage. `CONTINUE` top-right marks the shown items viewed before advancing; `BACK` does the same before leaving ([ToI News saga cards](#toi-news-saga-cards), [DR-20261215-01](dr-20261215-01)) |
 | Players of interest | The left panel's player shortlist beside Teams of Interest, across every active competition: `SEARCH PLAYERS` filters and lists matches with an `ADD` chip; `YOUR PLAYERS` lists each starred player as two concise lines — `Name · POS · OVR` and `Club · Next Fixture · Transfer Status` — with `REMOVE` and `n STARRED` in the header; 20 per page with `< PREV · PAGE X / Y · NEXT >` above one page; the empty state reads "No players yet — search above, star a player page, or long-press a player name anywhere."; a row opens the player page. Starring writes the shortlist only and never resyncs club Watch ([Season §Players of Interest](season#players-of-interest), [DR-20261209-01](dr-20261209-01)) |
 | Stats | League chips (`ALL` + each active), a month filter, a team query field, and `GOALS` / `ASSISTS` leader doors. `MATCHDAY REPORTS` lists every played day that matches the filters as `MATCHDAY n`, its date and `n RESULTS`, each row opening that matchday's roundup; `PODIUM` sits beside the reports door once **every** active league is complete (a season with no played day says "No matchdays played yet."); `BACK` |
 | Roundup | Every result from the matchday just played as a compact grid of scorelines: one row per fixture holding the home club's full name, the score and the away club's full name, and nothing else — no goals, cards or injuries on the list ([Results grid](#results-grid)). A mixed day carries a league heading before each league's block and starts that block's own grid; a mixed day also carries sticky competition chips (`ALL` + one per competition with results) and a `FOLLOWED` filter over them ([Results filters](#results-filters)); tapping a row opens that fixture's report, which keeps its two event columns, its assist brackets, its `(OG)` marks and its goal clips; `BACK` top-left and `CONTINUE` top-right, which leaves the roundup for Today's Fixtures (or Stats, when that opened it) and settles nothing ([issue #326](https://github.com/waigore/footballsim/issues/326)) |
@@ -634,3 +634,34 @@ The one-time setup is guarded by `save_meta.setup_done`: it is written `0` when
 the wizard creates the season and `1` on `START SEASON` or `SKIP`. A force-quit
 during setup re-opens the step once on the next load; once done it never
 returns, including after rollover.
+
+
+## ToI News saga cards
+
+Interest News groups transfer events into one card per saga key: `war|war_id`
+when the deal carries a war id, otherwise `deal|deal_id`. War bids and resolve
+live on the war card; a deal's signing, registration failure and clearance
+completion live on that same card. A second failing deal for the same player
+and club is its own saga, not a swallowed duplicate. Pre-existing club-only
+`UNREGISTERED` rows stay orphan one-stage cards with no backfill. Loan event
+kinds stay out of saga scope in v1; FFP, shed, relisted and released rows keep
+flat `TRANSFER` cards.
+
+The card shows the true move, never one row's club perspective: seller → buyer
+is read from the war/deal record (`war.from → winning bidder`, `deal.from → to`).
+Registration reasons are plain English (`squad list full`, `homegrown quota`,
+`Italian club-trained quota`, `non-EU quota`, `work permit`, `FFP embargo`, and
+so on); an unknown code reads `registration rules blocked the move`, never the
+raw code. A war deal awaiting clearance reads `Deal agreed — waiting on
+international clearance`; its signing later emits `Cleared and signed — move
+completed`. A sealed signing that cannot register reads `Signed but not listed
+— cannot register (<reason>)` and its tile shows the same reason as the latest
+outcome. Missing counterparties never render `<null>`, an empty arrow or a lone
+`→`; club-only events keep club-only prose.
+
+The card shows the five newest stages oldest-first with `+N earlier stages` when
+the saga has more, and the count stays correct when the 300-row feed window
+cuts a saga. There is no scroll inside a card; the sheet scrolls. `Live
+Interest`, the transfer hub band, is unchanged. The write path and invariants
+are `C-NEWS-01..05` in [Market constraints](Market-constraints); the record is
+[DR-20261215-01](dr-20261215-01).
