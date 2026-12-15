@@ -69,6 +69,7 @@ lens, `+N earlier` across the 300-row feed window, desktop 2-column / phone
 
 ## Notes
 
-Merged in https://github.com/waigore/footballsim/pull/1775. All issue tasks finished; ready for verification. The
-container's acceptance checklist is covered by the saga suite, constraint
-switches and the desktop render capture above.
+Merged in https://github.com/waigore/footballsim/pull/1775. All issue tasks
+finished; ready for verification. The container's acceptance checklist is
+covered by the saga suite, constraint switches and the desktop render capture
+above.
