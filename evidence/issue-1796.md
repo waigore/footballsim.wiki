@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/1796
 - Covers: #1797 (FULL table contrast, zebra, club/stats width) and #1798
   (competition chips: codes with full-name reveal)
-- PRs: to follow
+- PRs: https://github.com/waigore/footballsim/pull/1817 (merged)
 - Platform(s) exercised: desktop 1600×900 and phone portrait (450-unit design
   space), Godot 4.7 macOS renderer; headless suites for the layout properties.
 
