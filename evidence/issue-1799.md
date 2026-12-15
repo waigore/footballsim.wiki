@@ -2,7 +2,14 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1799
 - Sub-issues: #1800 wiki/Design Record, #1801 schema/mint/pairing/settle, #1802 friendly cups, #1803 UX, #1804 formal verification
-- PRs: (to be added after merge)
+- PRs (all merged):
+  - [#1826](https://github.com/waigore/footballsim/pull/1826) — core schema, mint, cups and auto settlement foundation
+  - [#1832](https://github.com/waigore/footballsim/pull/1832) — boot mint and league table/fixture guards
+  - [#1837](https://github.com/waigore/footballsim/pull/1837) — rollover mint
+  - [#1845](https://github.com/waigore/footballsim/pull/1845) — calendar marks, filter and headings
+  - [#1846](https://github.com/waigore/footballsim/pull/1846) — formal verification domain, oracle, plants and fuzz
+  - [#1840](https://github.com/waigore/footballsim/pull/1840) — billing, neutral venue and watch rules
+  - [#1848](https://github.com/waigore/footballsim/pull/1848) — advance-to-date, watched friendlies and neutral venue rules
 - Platform(s) exercised: headless desktop engine; UI layouts exercised at desktop and phone viewports in tests
 
 ## Expected
@@ -30,13 +37,18 @@ machine-checked.
 ### Formal verification
 
 ```text
-python tools/constraints/run_constraints_lint.py
+python3 tools/constraints/run_constraints_lint.py
 All 32 domains and the cross-domain pass passed.
-python tools/constraints/check.py --domain friendlies --check --print-summary
+python3 tools/constraints/check.py --domain friendlies --check --print-summary
 8 predicates, 8 with tiers, 0 deferred, 0 plants, 0 controls, 0 alloy maps
-python tools/constraints/check.py --domain friendlies --plants --print-summary
+python3 tools/constraints/check.py --domain friendlies --plants --print-summary
 0 predicates, 0 with tiers, 0 deferred, 15 plants, 1 controls, 0 alloy maps
-python tools/constraints/check.py --domain friendlies --oracle scripts/sim/league/friendlies_constraints.gd
+python3 tools/constraints/check.py --domain friendlies --oracle scripts/sim/league/friendlies_constraints.gd
+ok
+python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (784 .gd files, 8 hubs)
+python3 tools/lint/lint_docs_words.py
+All 39 docs ≤ 500 words.
 ```
 
 Tier A runtime oracle `FriendliesConstraints.scan("friendlies")` proves the eight
@@ -47,15 +59,14 @@ and asserts every predicate stays green.
 ### Code and tests
 
 ```text
-gd-tools test --timeout 300 tests/test_friendlies_mint.gd
-[OK] All 8 test(s) passed.
-gd-tools test --timeout 300 tests/test_friendlies_constraints.gd
-[OK] All 6 test(s) passed.
-gd-tools test --timeout 300 tests/test_friendlies_fuzz.gd
-[OK] All 3 test(s) passed.
-gd-tools test --timeout 300 tests/test_friendlies_ui.gd
-[OK] All 4 test(s) passed.
+gd-tools test tests/test_friendlies_mint.gd tests/test_friendlies_constraints.gd \
+  tests/test_friendlies_fuzz.gd tests/test_friendlies_ui.gd \
+  tests/test_friendlies_billing.gd tests/test_friendlies_flows.gd
+[OK] All 23 test(s) passed.
 ```
+
+Each PR's impacted-suite coverage run passed in CI, including the full 8-minute
+tier-1 gate and the desktop/phone `ux-vlm` visual gate on the UI PRs.
 
 The mint suite covers the pre-season window, clock opening, 3–5 tie band, neutral
 venue and cross-nation preference, all three borrowed cup formats plus hosted
@@ -69,11 +80,18 @@ venue reading, the calendar `FRIENDLY` filter, and calendar `FRIENDLY` / cup nam
 ### Full impacted suites
 
 ```text
-1364 passed (run before final docs edits; engine leak warnings only in parallel)
+Covered by the per-PR tier-1 impacted suites on each merged PR:
+#1826 core / #1832 boot / #1837 rollover / #1845 calendar / #1846 formal /
+#1840 billing / #1848 flows — all green in CI with >= 80% patch coverage.
 ```
 
 ## Notes
 
 - Save schema adds `league_fixture.venue`; friendly competitions are competition
   kind `friendly` written into the save copy, with no change to the shipped seed.
+- Screenshots for the UI gates:
+  [league-calendar](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-friendlies-league-calendar-1600.png),
+  [league-hub](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-friendlies-league-hub-1600.png),
+  [new-league](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-friendlies-new-league-1600.png),
+  [load-league](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/ux-friendlies-load-league-1600.png).
 - Wiki changes pushed directly to the wiki repository; code PRs link this page.
