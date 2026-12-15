@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Bug resolutions
 
+| #1790 Dead-ball exclusion holds leak after physics; teammates crowd the spot | in progress (PR #1794) | [evidence/issue-1790](evidence/issue-1790) |
 | #1663 chore(perf): ratchet query ceilings | ready for review (merged #1784) | [evidence/issue-1663](evidence/issue-1663) |
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |

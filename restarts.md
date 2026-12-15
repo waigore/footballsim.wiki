@@ -7,10 +7,10 @@ Dead-ball set pieces and judgement while `phase == restart`. Parent: [Match](mat
 | Kind | Base delay | Stoppage event? | Notes |
 |------|------------|-----------------|-------|
 | Kick-off | 1.6s | no | No shape wait; short pass forward; opponents outside centre circle |
-| Throw-in | 1.5s | no (routine; a 2.4 s hold credits) | Nearest outfield taker; opponents held 2 m every tick |
-| Goal kick | 2.4s | no (routine; a 2.4 s hold credits) | GK takes; opponents held outside the area every tick; short if style possession > 0.58 else long |
-| Corner | 3.2s | no (routine; a 2.4 s hold credits) | Routine cross to the near or far post of the flag taken from; opponents held 9.15 m every tick |
-| Free kick | 2.8s | no (routine; a booked foul or 2.4 s hold credits) | Shoot / cross / short; opponents held 9.15 m every tick, goal-line exception |
+| Throw-in | 1.5s | no (routine; a 2.4 s hold credits) | Nearest outfield taker; opponents held 2 m after every tick; teammates 3 m from the spot |
+| Goal kick | 2.4s | no (routine; a 2.4 s hold credits) | GK takes; opponents held outside the area after every tick; teammates 3 m from the spot; short if style possession > 0.58 else long |
+| Corner | 3.2s | no (routine; a 2.4 s hold credits) | Routine cross to the near or far post of the flag taken from; opponents held 9.15 m after every tick; teammates 3 m from the spot (corner runners exempt) |
+| Free kick | 2.8s | no (routine; a booked foul or 2.4 s hold credits) | Shoot / cross / short; opponents held 9.15 m after every tick, goal-line exception; teammates 3 m from the spot |
 | Penalty | 3.6s | no | Best SHO/OVR outfield taker; no shape wait; always taken from the penalty mark |
 
 Every penalty — a foul or a handball in the box — is placed on the penalty mark
@@ -52,27 +52,46 @@ before the kick. The commentary names him.
 
 **The 9.15 m ring.** On a corner or a free kick, until the ball is kicked again,
 every opponent stands at least 9.15 m from the spot — the keeper included. The
-award walks anyone closer straight back to 9.55 m. The restart tick then holds
-the ring: an opponent who would step inside is walked out again, and a target
-that aims inside the ring is clamped to it. An opponent already outside is never
-pulled in, and nobody is pulled in to form a wall. If walking a free-kick
-defender out would put him past his own goal line, he stands on that goal line
-between the posts instead — the only place closer than 9.15 m that is allowed
-(Law 13). Corners have no such exception (Law 17).
+award walks anyone closer straight back to 9.55 m. The restart tick holds the
+ring before and after movement each tick: an opponent who would step inside is
+walked out again, and a target that aims inside the ring is clamped to it. An
+opponent at or inside the edge with inward speed has the inward radial part of
+that speed removed so he glides along the wall instead of walking back in, and
+the post-move hold clamps him back out if he does cross. An opponent already
+outside is never pulled in, and nobody is pulled in to form a wall. If walking a
+free-kick defender out would put him past his own goal line, he stands on that
+goal line between the posts instead — the only place closer than 9.15 m that is
+allowed (Law 13). Corners have no such exception (Law 17).
 
 **Throw-in stand-off.** An opponent is never allowed inside 2 m of the throw-in
 spot: the award pushes anyone inside out to 2.35 m and the restart tick holds the
-ring, so pressing shape cannot drag a defender onto the taker. Opponents already
-outside the ring are never pulled in. Proved by `C-PHASE-16` in
+ring before and after movement, removing inward radial speed and clamping any
+target aimed inside, so pressing shape cannot drag a defender onto the taker.
+Opponents already outside the ring are never pulled in. The hold ends when the
+throw is taken. Proved by `C-PHASE-16` in
 [Match phase constraints](match-phase-constraints).
 
 **Goal-kick penalty-area hold.** From the award until the kick, every opponent
 stands outside the kicking side's penalty area (Law 16). The award moves anyone
 inside straight out to the 18-yard line at his own width, and the restart tick
-holds that line: a target that would take him inside is clamped to the line at
-his own width, and an opponent already outside is never pulled in. Team-mates
-of the taker may stay inside, there is no goal-line exception, and the hold ends
-when the kick is taken. Proved by `C-PHASE-34` in [Match phase constraints](match-phase-constraints).
+holds that line before and after movement: inward x-speed is stripped at the
+edge, a target that would take him inside is clamped to the line at his own
+width, and an opponent already outside is never pulled in. Team-mates of the
+taker may stay inside, there is no goal-line exception, and the hold ends when
+the kick is taken. Proved by `C-PHASE-34` in [Match phase constraints](match-phase-constraints).
+
+**Teammate standoff.** During a throw-in, goal kick, corner or free kick hold,
+every non-taker teammate of the restart side must stay at least 3.0 m from the
+restart spot (the ball spot used for the restart). The mechanism mirrors the
+opponent holds: the award pushes anyone inside 3.35 m straight out to 3.35 m
+(3.0 m plus the 0.35 m margin), the restart tick holds that ring before and
+after movement, a target that would take a teammate inside is clamped, and a
+teammate already outside is never pulled in — the standoff is a floor, not a
+target. Distance is centre-to-centre Euclidean metres from `restart.pos` with no
+radius expansion. On a goal kick teammates may stay inside the penalty area, but
+not on the keeper or the ball. The named taker is exempt, and the four corner
+box runners are exempt while they occupy their set spots. The hold ends when the
+ball is in play. Proved by `C-PHASE-35` in [Match phase constraints](match-phase-constraints).
 
 **The corner.** The side's set-piece routine decides the kick.
 
