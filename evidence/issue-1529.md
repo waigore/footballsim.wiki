@@ -651,3 +651,21 @@ Six compact sub-issues now track the slices: #1673 (`league_save`, one batch: `c
 dugout fuzz suites folded into their constraint survivors (tests merged, folded
 files deleted; details on [evidence/issue-1675](issue-1675)). Eight hubs
 measured; `#1533` is still open.
+
+## Update — 2026-12-16: teams slice blocked, league_screen cone re-measured
+
+Attempted the next slice (#1676 catalogue half) and found it blocked; nothing was merged and the working tree is clean.
+
+- `TeamData.team_ids` is a proxy for `PLRepositoryCatalogue.club_ids`, and `TeamData.get_team` for `PLRepositoryPlayers.team`. The door family is one inheritance chain (`Season -> Doors -> Players -> Catalogue`), so `club_ids` is only callable on `PLRepositoryCatalogue` (or a subclass), not on `PLRepositoryDoors`.
+- Every door that serves these reads is at the 15-suite cap: `PLRepositoryPlayers` 15, `PLRepositoryCatalogue` 15, `PLRepositoryDoors` 12, `PLRepositorySeason` 6. Direct repoints would push a door past the cap, which is exactly the condition `--check-complete` fails on.
+- Six suites already reach `PLRepositoryDoors` and could use `club()` / `team()` there, but their `team_ids` calls still need `Catalogue`, so the batch cannot retire the `teams` pin on its own. The catalogue half needs the fold/re-door program the issue describes.
+
+`league_screen` cone re-measured (BFS with the `league_screen` pin removed, `main` `23707ca6`):
+
+```text
+30  interest_layer.gd      (issue recorded 31 on 2e98e5a8)
+22  league_overwrite.gd     (issue recorded 22)
+33  union of both cones     (issue recorded 34)
+```
+
+The pin itself still lists 15 suites. Gap to the acceptance (both internals <=15) is unchanged in kind: it needs the listed fold pairs plus re-dooring, and a single fold pair cannot be validated end-to-end because editing `league_screen.gd` selects its pinned 15, which excludes the suites being folded (`test_ui_chrome_doors`, `test_league_surface_search`). Those folds need the multi-PR effort #1674 describes.
