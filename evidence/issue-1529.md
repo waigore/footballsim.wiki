@@ -644,3 +644,10 @@ All container acceptance items except the `< 5` ceiling are met. #1533 was re-sc
 ```
 
 Six compact sub-issues now track the slices: #1673 (`league_save`, one batch: `current` pointer + `new()` stray), #1674 (`league_screen`, host folds above `interest_layer`/`league_overwrite`), #1675 (`match_engine`), #1676 (`teams`), #1677 (support fixture diet: `scratch`/`season_mint` — retire or accept ≤2 support hubs), #1678 (`league_season` façade split + narrow-door batches). Endgame allowlist: `pl_db` + `ui_theme` plus at most two test-support hubs.
+
+## Update — 2026-12-16: match_engine fold batch (#1675, PR #1877)
+
+`match_engine` 39 -> 35 direct suites: the marking, stamina, OOP-block and
+dugout fuzz suites folded into their constraint survivors (tests merged, folded
+files deleted; details on [evidence/issue-1675](issue-1675)). Eight hubs
+measured; `#1533` is still open.
