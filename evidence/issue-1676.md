@@ -1,7 +1,7 @@
 # Evidence — issue #1676
 
 - Issue: https://github.com/waigore/footballsim/issues/1676 (part of #1533, container #1529)
-- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged); slice 2 batches https://github.com/waigore/footballsim/pull/1811, https://github.com/waigore/footballsim/pull/1813 and https://github.com/waigore/footballsim/pull/1871 (merged)
+- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged); slice 2 batches https://github.com/waigore/footballsim/pull/1811, https://github.com/waigore/footballsim/pull/1813, https://github.com/waigore/footballsim/pull/1871 and https://github.com/waigore/footballsim/pull/1873 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -64,6 +64,7 @@ $ gd-tools test --timeout 240 --parallel 4 <17 impacted suites>
 | #1811 | 5 `team_ids`-only | `PLRepositoryCatalogue.shared().club_ids()` (15, cap) | 38 |
 | #1813 | 7 `get_team`-only | `PLRepositoryPlayers.shared().team()` (15, cap) | 31 |
 | #1871 | 8 already in a door's cone | `PLRepository` / `Catalogue` / `Players` (no new consumer) | 23 |
+| #1873 | leftovers: `other()` to `TestSquad`, 2 club-id-only suites | `PLRepository` | 22 |
 
 #1871 is the no-headroom batch: each suite already reached the door it now
 names, so the capped doors absorb them without growth. Six further suites were
@@ -71,8 +72,33 @@ tried against `PLRepositoryDoors`, but that class sits below the catalogue in
 the inheritance chain and has no `club_ids` / `team`, so those edits were
 reverted.
 
-The remaining 23 consumers mostly need squad data, so they cannot move until the
+#1873 moves `TeamData.other()` (test-only) onto `TestSquad` and repoints
+`test_fixture_calendar` / `test_reserve_teams`, which only wanted club ids.
+
+The remaining 22 consumers mostly need squad data, so they cannot move until the
 two full doors free headroom or suites fold; the `teams` pin stays until then.
+
+### #1873 logs
+
+```text
+$ gd-tools test --timeout 240 --parallel 4 <16 impacted suites>
+[OK] All 519 test(s) passed.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 6 files (max 64), 20 churn (max 2880), 16 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (789 .gd files, 8 hubs)
+```
+
+CI on the merged PR: tests 4m26s, e2e-smoke 3m54s, static-lints,
+constraints-lint, build, ux-vlm and ai-bench-report all green.
+
+Two trims were deferred: removing the dead `PLRepository.CANONICAL_ROLES` copy
+and moving `REFEREE` to `MatchOfficial`. Both fan out to suites with
+pre-existing failures (`test_wiki_season` 12 failed / 21 passed on `main` too)
+or to 39 suites (over the 38/PR cap), so they need their own PRs.
 
 ### #1871 logs
 
