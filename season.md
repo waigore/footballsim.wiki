@@ -247,6 +247,7 @@ season rollover with the shortlist and per-club alert settings.
 | Case | Behaviour |
 |------|-----------|
 | Effective Auto advance | `auto_advance == "on"` **and** the shortlist is non-empty. Otherwise Continue is the single-day walk it always was |
+| Entry seek | With Auto advance active, starting a season from Teams of Interest setup, the podium's NEW SEASON rollover, and leaving Player Brief for the hub seek the next ToI stop when the landing day has no followed fixture or unviewed ToI News. A followed fixture day stays put |
 | Continue with Auto advance | Skips non-interest days in a chunked job until a stop: complete season (Podium), unviewed ToI News, an unplayed Watch fixture, or the player's `STOP`. An opted-out followed tie is auto-simmed and does not stop the run |
 | Resume on Continue | Every player Continue is a resume on the sheets that carry the door — league hub, ToI News, report roundup, cups hub, cup hub, cup bracket, Europe hub and CONMEBOL hub (stage, draw and stats sheets carry no Continue door). Same-day Watch fixtures open a watch; opted-out followed ties are settled by the loop. Internal auto steps still stop and wait on watched fixtures ([DR-20261215-03](dr-20261215-03)) |
 | `STOP` | Cooperative: the current day settles cleanly, the clock lands on the next day and preserves every Watch flag, choice marker, the shortlist and the preferences |
