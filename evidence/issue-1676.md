@@ -1,7 +1,7 @@
 # Evidence — issue #1676
 
 - Issue: https://github.com/waigore/footballsim/issues/1676 (part of #1533, container #1529)
-- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged); slice 2 batches https://github.com/waigore/footballsim/pull/1811 and https://github.com/waigore/footballsim/pull/1813 (merged)
+- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged); slice 2 batches https://github.com/waigore/footballsim/pull/1811, https://github.com/waigore/footballsim/pull/1813 and https://github.com/waigore/footballsim/pull/1871 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -63,9 +63,40 @@ $ gd-tools test --timeout 240 --parallel 4 <17 impacted suites>
 |----|------------------|------|----------------|
 | #1811 | 5 `team_ids`-only | `PLRepositoryCatalogue.shared().club_ids()` (15, cap) | 38 |
 | #1813 | 7 `get_team`-only | `PLRepositoryPlayers.shared().team()` (15, cap) | 31 |
+| #1871 | 8 already in a door's cone | `PLRepository` / `Catalogue` / `Players` (no new consumer) | 23 |
 
-The remaining 31 consumers mostly need squad data, so they cannot move until the
+#1871 is the no-headroom batch: each suite already reached the door it now
+names, so the capped doors absorb them without growth. Six further suites were
+tried against `PLRepositoryDoors`, but that class sits below the catalogue in
+the inheritance chain and has no `club_ids` / `team`, so those edits were
+reverted.
+
+The remaining 23 consumers mostly need squad data, so they cannot move until the
 two full doors free headroom or suites fold; the `teams` pin stays until then.
+
+### #1871 logs
+
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (789 .gd files, 8 hubs)
+
+$ python3 tools/lint/lint_arch.py   (GITHUB_BASE_REF=origin/main)
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 8 files (max 64), 112 churn (max 2880), 8 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ gd-tools test --timeout 240 --parallel 4 <7 impacted suites>
+[OK] All 122 test(s) passed.
+
+CI on the merged PR: tests 2m34s, e2e-smoke 2m57s, static-lints,
+constraints-lint, build, ux-vlm and ai-bench-report all green.
+```
+
+`test_spanish_pyramid` was dropped from this batch: its one failing calendar
+assertion (922 vs 842 fixtures) reproduces on unmodified `main`, so it is a
+pre-existing failure unrelated to the repoint.
 
 ## Notes
 
