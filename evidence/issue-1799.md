@@ -31,7 +31,10 @@ machine-checked.
 - [Domestic cups and supercups](domestic-cups) friendly-cup separation and supercup
   order.
 - [DR-20261215-07](dr-20261215-07) accepted Design Record; [Design Records](design-records)
-  and [Design Changelog](design-changelog) updated.
+  and [Design Changelog](design-changelog) updated. The Design Record links in
+  [Friendlies (pre-season)](friendlies), [Season](season) and
+  [UX — League season](ux/league-season) now point to `dr-20261215-07`, and the
+  Full-table clauses on the UX page point to [DR-20261215-06](dr-20261215-06).
 - [Friendlies constraints](Friendlies-constraints) registry/prose mirror page.
 
 ### Formal verification

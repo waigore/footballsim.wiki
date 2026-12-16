@@ -8,7 +8,7 @@ no arrange, cancel, or amateur warm-up.
 
 The mechanics below match the registry in
 [Friendlies constraints](Friendlies-constraints) and the accepted
-[DR-20261215-07](dr-20261215-06).
+[DR-20261215-07](dr-20261215-07).
 
 ## The window and the clock
 

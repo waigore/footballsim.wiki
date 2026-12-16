@@ -98,7 +98,7 @@ calendar before the first competitive matchweek; the full rules live in
 
 The named invariants are [Friendlies constraints](Friendlies-constraints)
 (`C-FRIEND-01..08`), and the accepted record is
-[DR-20261215-07](dr-20261215-06).
+[DR-20261215-07](dr-20261215-07).
 
 ## Season clock
 
