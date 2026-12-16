@@ -1,7 +1,7 @@
 # Evidence — issue #1676
 
 - Issue: https://github.com/waigore/footballsim/issues/1676 (part of #1533, container #1529)
-- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged); slice 2 batches https://github.com/waigore/footballsim/pull/1811, https://github.com/waigore/footballsim/pull/1813, https://github.com/waigore/footballsim/pull/1871 and https://github.com/waigore/footballsim/pull/1873 (merged)
+- PRs: slice 1 https://github.com/waigore/footballsim/pull/1807 (merged); slice 2 batches https://github.com/waigore/footballsim/pull/1811, https://github.com/waigore/footballsim/pull/1813, https://github.com/waigore/footballsim/pull/1871 and https://github.com/waigore/footballsim/pull/1873 (merged); final batch https://github.com/waigore/footballsim/pull/1883 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -124,6 +124,66 @@ constraints-lint, build, ux-vlm and ai-bench-report all green.
 assertion (922 vs 842 fixtures) reproduces on unmodified `main`, so it is a
 pre-existing failure unrelated to the repoint.
 
+### Slice 2 completed — teams hub retired (PR #1883)
+
+[#1883](https://github.com/waigore/footballsim/pull/1883) merged as `7c912a7c`.
+The remaining 22 consumers were cleared without a single capped door growing:
+
+- `competitions`, `leagues` and `club_ids` moved down to
+  `PLRepositoryDoors` (club/competition reads). `PLRepositoryCatalogue`
+  inherits them and gets thinner, and the door has a wider club-list API.
+- Two `PLRepositoryDoors` slots were freed by moving `test_german_relegation`
+  and `test_market_move` onto the deeper door they already named
+  (`PLRepositoryCatalogue.shared()` / `PLRepositoryPlayers.shared()`, which
+  inherit the Doors methods). No door gained a consumer.
+- Seven `TeamData` consumers switched to
+  `PLRepositoryDoors.shared().club()` / `.club_ids()`: `test_belgium_cups`,
+  `test_portugal_cups`, `test_jobs_ui`, `test_managers`, `test_tactics`,
+  `test_marking_constraints` and `test_match_engine_fuzz`. The `club()` dict
+  already carries `manager`, `formation`, `style` and `stadium`, which is all
+  those suites read, so no assertion changed.
+
+Measured direct suites:
+
+```text
+scripts/data/teams.gd                 22 -> 15   (pin deleted)
+scripts/data/pl_repository_doors.gd   12 -> 15   (cap 15)
+scripts/data/pl_repository_catalogue.gd 15 -> 15 (inherits the moved reads)
+scripts/data/pl_repository_players.gd 15 -> 15
+scripts/data/pl_repository.gd         15 -> 15
+scripts/data/pl_repository_season.gd   6 -> 6
+```
+
+The hub allowlist drops from 8 to 7 entries. Formation tables live on
+`Formations` from slice 1, and the catalogue door is thinner.
+
+### #1883 logs
+
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (789 .gd files, 7 hubs)
+
+$ python3 tools/lint/lint_arch.py --base-ref origin/main
+only local failure: shots/ux_driver.gd (gitignored artifact, not in repo diff);
+no other failures; CI static-lints green
+
+$ python3 tools/lint/lint_no_comments.py
+All 946 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 12 files (max 64), 152 churn (max 2880), 31 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ gd-tools test --timeout 240 --parallel 4 <31 impacted suites>
+[OK] All 775 test(s) passed.  (51.02 s)
+
+$ gd-tools test --timeout 240 --parallel 4 <13 key suites>
+[OK] All 279 test(s) passed.  (26.64 s)
+```
+
+CI on the merged PR: tests 6m4s, e2e-smoke 2m46s, static-lints,
+constraints-lint, build, ux-vlm and ai-bench-report all green.
+
 ## Notes
 
 - Slice 1 is a pure decomposition: no rule, seed, save-dir or pristine snapshot
@@ -131,4 +191,4 @@ pre-existing failure unrelated to the repoint.
 - The full formation rename in one PR measured 61 impacted suites (over the
   38/PR cap), so the production call-site migration is split into follow-up
   batches; each batch stays under the cap.
-- #1676 stays open until slice 2 lands and the `teams` pin is deleted.
+- Slice 2 landed with #1883: `teams.gd` is at 15 direct suites, the pin is deleted, and every door-family file stays within 15.

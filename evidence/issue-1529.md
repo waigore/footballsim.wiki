@@ -669,3 +669,28 @@ Attempted the next slice (#1676 catalogue half) and found it blocked; nothing wa
 ```
 
 The pin itself still lists 15 suites. Gap to the acceptance (both internals <=15) is unchanged in kind: it needs the listed fold pairs plus re-dooring, and a single fold pair cannot be validated end-to-end because editing `league_screen.gd` selects its pinned 15, which excludes the suites being folded (`test_ui_chrome_doors`, `test_league_surface_search`). Those folds need the multi-PR effort #1674 describes.
+
+## Update — 2026-12-16: teams hub retired (#1676, PR #1883)
+
+The `teams` hub is retired: [#1883](https://github.com/waigore/footballsim/pull/1883)
+(merged `7c912a7c`) moves `competitions` / `leagues` / `club_ids` down to
+`PLRepositoryDoors`, frees two Doors slots by moving two suites onto the deeper
+door they already named, and repoints seven `TeamData` suites onto the Doors
+club reads. `scripts/data/teams.gd` direct suites 22 -> 15; its pin is deleted.
+
+Measured hubs (`main` `7c912a7c`, 7 over 15 direct suites):
+
+```text
+125  scripts/data/pl_db.gd                  (foundation: PLDatabase)
+118  tests/support/scratch.gd               (accepted support hub)
+108  scripts/sim/league/league_season.gd
+ 75  tests/support/season_mint.gd           (accepted support hub)
+ 35  scripts/sim/match_engine/match_engine.gd
+ 25  scripts/ui/ui_theme.gd                 (foundation: UiTheme)
+ 19  scripts/ui/league_screen.gd
+-- 7 measured hubs over 15 direct suites (7 pins)
+```
+
+Details and logs: [evidence/issue-1676](issue-1676). The remaining gap to the
+`< 5` foundation-hub ceiling is `league_season`, `match_engine` and
+`league_screen` (slices #1678, #1675, #1674). The container stays `todo`.
