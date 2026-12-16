@@ -1,7 +1,7 @@
 # Evidence — issue #1872
 
 - Issue: https://github.com/waigore/footballsim/issues/1872
-- PRs: https://github.com/waigore/footballsim/pull/1874 (open)
+- PRs: https://github.com/waigore/footballsim/pull/1874 (merged)
 - Platform(s) exercised: Linux desktop (local gd-tools); GitHub Actions tier-2 / PR CI
 
 ## Expected
@@ -39,3 +39,8 @@ Failures cleared:
 ## Notes
 
 Sticky `ci-tier2` issue. Fix PR cites Refs #1872 only. After merge, mark this page ready for review.
+
+### Merged
+
+https://github.com/waigore/footballsim/pull/1874
+
