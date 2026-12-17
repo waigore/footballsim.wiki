@@ -39,7 +39,7 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | `quit-confirm` | flow | **QUIT** or **YES** |
 | `match-hud` | overlay | none — other rubrics only |
 | `match-hud-hidden` | overlay | none — other rubrics only; chrome gone, pitch action present ([DR-20261127-04](dr-20261127-04)) |
-| `settings`, `load-league`, `match-report`, `league-system`, `league-stats`, `league-interest`, `league-europe`, `league-cups`, `league-transfers`, `league-news`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
+| `settings`, `load-league`, `match-report`, `league-system`, `league-stats`, `league-interest`, `league-europe`, `league-cups`, `league-transfers`, `league-jobs`, `league-news`, `league-pulse`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
 
 `tools/ux_vlm/screens.yaml` carries the same map as `kind` + `primary_cta` and
 is validated on load, so a flow screen cannot ship without a CTA. The grader
@@ -69,6 +69,8 @@ press/behaviour test.
 | `league-cups` | Domestic cups | `league_cup*.gd`, `cup_draw_board.gd`, … |
 | `league-transfers` | Transfers / deal / war | `league_transfer_sheet.gd`, `market_board.gd`, `league_deal_sheet.gd`, `league_war_sheet.gd`, … |
 | `league-news` | News | `league_news_sheet.gd` |
+| `league-jobs` | Jobs hub | `league_jobs_sheet.gd`, `market_board.gd`, `market_board_rows.gd`, … |
+| `league-pulse` | World Pulse | `league_pulse_sheet.gd`, `league_pulse_view.gd`, `pulse_board.gd`, `pulse_arc_card.gd`, `pulse_pill.gd`, … |
 | `league-table` | League table | `league_table_*.gd`, `table_board.gd`, … |
 | `league-calendar` | League calendar | `league_calendar*.gd`, … |
 | `encyclopedia` | Encyclopedia (with its own search field) | `wiki_*.gd`, `search_*.gd`, `ui/components/search_overlay.gd`, … |

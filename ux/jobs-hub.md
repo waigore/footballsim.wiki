@@ -5,7 +5,7 @@
 | **Purpose** | Watch managers move between clubs — vacancies, searches, appointments, retirements — and sack, appoint or block as god, without managing a club |
 | **Entry** | The season's left panel → `JOBS`, right beside `TRANSFERS`, when the save runs the job market |
 | **Exits** | `BACK` walks the hub's page history and stops at its root; `CONTINUE` advances the shared clock from the hub exactly as from Today's Fixtures |
-| **Rules** | [Managerial jobs](manager-jobs), [DR-20261203-06](dr-20261203-06), [DR-20261203-07](dr-20261203-07) |
+| **Rules** | [Managerial jobs](manager-jobs), [DR-20261203-06](dr-20261203-06), [DR-20261203-07](dr-20261203-07), [DR-20261217-05](dr-20261217-05) |
 | **Status** | playable — sim, save and hub land together |
 
 The job market is a **destination, not a band under Transfers**. A god-player asks
@@ -20,7 +20,7 @@ world without a club being selected first.
 
 | Screen | Contents |
 |--------|----------|
-| Jobs hub | Seven bands in order: `VACANCIES` (8, each `club · VACANT <days>` with the caretaker's name), `SHORTLISTS` (5 per seat over 8 seats, club and top candidate with fit), `RUMOURS` (8, club → manager with state), `MOVES` (12, club ← manager with role and date), `CONTRACTS` (8, seated manager + `EXPIRES <date>`), `UNEMPLOYED` (8, manager + last club and record), `OPEN FEED` (100, the full `job_news` log newest first). An empty band names its state (`NO VACANCIES · EVERY SEAT IS FILLED`) rather than drawing an empty table |
+| Jobs hub | Eight bands in order: `VACANCIES` (8, each `club · VACANT <days>` with the caretaker's name), `UNDER PRESSURE` (8, seated managers at `ON THE BRINK` then `UNDER PRESSURE` with `<POS> (TGT <TGT>) · <BAND>` tinted `danger` or `gold`, no one-tap `SACK`; empty `NO SEATS UNDER PRESSURE · EVERY BOARD IS CALM`), `SHORTLISTS` (5 per seat over 8 seats, club and top candidate with fit), `RUMOURS` (8, club → manager with state), `MOVES` (12, club ← manager with role and date), `CONTRACTS` (8, seated manager + `EXPIRES <date>`), `UNEMPLOYED` (8, manager + last club and record), `OPEN FEED` (100, the full `job_news` log newest first). An empty band names its state (`NO VACANCIES · EVERY SEAT IS FILLED`) rather than drawing an empty table |
 | Job inspector | One episode: a title and `state · reason · date` line, the `TERMS` (club, manager, role, wage, years, compensation or severance), the `SHORTLIST` when a seat is searching (each candidate with `APPOINT` and `BLOCK` / `UNBLOCK`), and a `TIMELINE` of one line per event. A seated club shows `SACK`; a searching club shows `PROMOTE CARETAKER` |
 | Appoint picker | The `APPOINT…` sheet from a vacancy: `SHORTLIST` (top candidates with fit), `UNEMPLOYED` (the pool with reputation lines) and `EMPLOYED` (seated managers, each with his club), a filter field that narrows the employed set by name or club, and `APPOINT` on every row. `BACK` returns to the hub with the club and filter restored |
 | Manager dashboard | Follows the person by `manager_id`: current club or `UNEMPLOYED` / `RETIRED`, board and preferred shape, temperament, career totals (seasons, games, W/D/L, points, PPG, league pace, trophies) and a spell table, newest first |
@@ -45,7 +45,7 @@ world without a club being selected first.
 
 | State | Reading |
 |-------|---------|
-| No vacancies | `NO VACANCIES · EVERY SEAT IS FILLED` |
+| No seats under pressure | `NO SEATS UNDER PRESSURE · EVERY BOARD IS CALM`; Scrutiny seats stay on Pulse and Manager pages |
 | No shortlists | `NO SHORTLISTS · NO SEAT IS SEARCHING` |
 | No moves yet | `NO MOVES YET` |
 | No free managers | `NO MANAGER IS OUT OF WORK` |

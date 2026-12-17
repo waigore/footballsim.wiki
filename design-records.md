@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261217-05](dr-20261217-05) | World Pulse living arcs and manager hot-seat pressure bands | accepted | presentation + rules-fidelity |
 | [DR-20261217-04](dr-20261217-04) | Czechia is the fourteenth licensed nation, with a three-band split and no Super Cup | accepted | god-mode-season |
 | [DR-20261217-03](dr-20261217-03) | Greece is the thirteenth licensed nation, with a three-way split and reserve B teams | accepted | god-mode-season |
 | [DR-20261217-02](dr-20261217-02) | Matchday storylines, headlines and match stories | accepted | presentation + rules-fidelity |

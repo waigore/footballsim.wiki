@@ -52,6 +52,31 @@ The summer is **one instant**: the clock jumps from a season's last fixture to
 the next opener, so close-season business resolves inside the rollover and only
 mid-season searches are paced per day.
 
+## Seat pressure and living arcs
+
+A seat carries four plain-English pressure bands read from the exact
+`JobExitLaw` sack chance `c = clamp((pressure - (board_patience - 0.40)) * 0.20,
+0, 0.20)`: `Secure` is `c = 0`, including fewer than 6 league games and the
+28-day honeymoon; `Scrutiny` is `c in (0, 0.10]`; `Under Pressure` is
+`c in (0.10, 0.20)`; `On the Brink` is the `0.20` cap or `pressure > 0.75`.
+Vacant seats emit no band. Bands use the shared `live`, `soft`, `gold` and
+`danger` theme colours.
+
+World Pulse turns current-season stored rows into three living-arc families:
+Hot Seat (Scrutiny and above, vacancy and appointment transitions), Clubs
+(unbeaten/winless runs, 5-matchday swings, title/relegation run-ins, FFP and
+financial crises) and Players (form and scoring streaks, Golden Boot and assist
+races, youngster breakthroughs, one-yellow suspension tightropes). Cards read
+newest 2–4 dated beats oldest-first with `+N earlier beats`, group one entity
+per family, and rank by urgency tier then `Hot Seat > Club > Player`, family
+severity, club id and `arc_key`. `WORLD` and `MY TEAMS` use the shared interest
+set and each lens × category view caps at 12 cards. The detector is read-only
+and proves `C-PULSE-01..03` ([Pulse constraints](pulse-constraints),
+[DR-20261217-05](dr-20261217-05)); the Jobs hub shows `UNDER PRESSURE` at #2
+and Manager pages show the live band chip plus `SEAT` and `TABLE` beside
+`BOARD <n>%` ([UX — Jobs hub](ux/jobs-hub),
+[UX — Manager dashboard](ux/manager-dashboard)).
+
 ## Search and appointment
 
 - Vacant clubs search each tick. Desperation rises with vacant days, widens the
