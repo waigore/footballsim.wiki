@@ -4,7 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Bug resolutions
 
-| #1923 World Pulse living arcs and manager hot-seat pressure (container; covers #1924–#1926) | in progress | [evidence/issue-1923](evidence/issue-1923) |
+| #1923 World Pulse living arcs and manager hot-seat pressure (container; covers #1924–#1926) | ready for review (merged #1948, #1996, #2016, #2020, #2021) | [evidence/issue-1923](evidence/issue-1923) |
 | #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | ready for review (merged #1932, #1934) | [evidence/issue-1919](evidence/issue-1919) |
 
 | #1003 Strict availability across XI, bench and friendlies (container) | ready for review | [evidence/issue-1003](evidence/issue-1003) |
