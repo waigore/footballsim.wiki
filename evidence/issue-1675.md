@@ -1,7 +1,8 @@
 # Evidence — issue #1675
 
 - Issue: https://github.com/waigore/footballsim/issues/1675 (part of #1533, container #1529)
-- PRs: fold batch https://github.com/waigore/footballsim/pull/1877 (merged)
+- PRs: fold batch https://github.com/waigore/footballsim/pull/1877 (merged);
+  kit-colour door https://github.com/waigore/footballsim/pull/1936 (merged `be410276`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -36,6 +37,22 @@ Measured direct suites:
 ```text
 scripts/sim/match_engine/match_engine.gd   39 -> 35   (pin stays; target <=15)
 ```
+
+### Kit-colour door (PR #1936)
+
+`MatchEngine.kit_color` was the only reason `test_team_data` named the engine:
+two assertions read a shirt colour. `Kits.shirt(team)` now owns that read (kit
+shirt, else the club colour), the engine method forwards to it, and the suite
+drives `Kits.assign` / `Kits.shirt` on plain side dictionaries.
+
+```text
+scripts/sim/match_engine/match_engine.gd   36 -> 35   (pin stays; target <=15)
+tests/test_team_data.gd                     left the cone
+```
+
+Impacted tier-1 run: 681 tests passed in 11.31 s. The first e2e-smoke run
+failed the all-leagues leg on its 120 s wall (127 s, a slow runner); the rerun
+passed in 3m41s.
 
 ### Logs
 
