@@ -51,6 +51,11 @@ required checks passed.
 
 ## Notes
 
+Fold batch 3 ([#1952](https://github.com/waigore/footballsim/pull/1952), merged):
+`test_ui_picker` moved into `test_ui_theme`, which already owned the picker
+palette case. `interest_layer` true cone 28 -> 27; the two UI cones' union
+30 -> 29. `league_screen` direct suites stay at 17, so the pin stays.
+
 Fold batch 2 ([#1949](https://github.com/waigore/footballsim/pull/1949), merged):
 `test_ui_chrome_doors` shared the shell-host fixture and the minted pristine
 with `test_league_surface_search`, so its three tests moved into the survivor
