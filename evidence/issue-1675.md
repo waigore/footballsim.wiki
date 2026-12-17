@@ -3,7 +3,8 @@
 - Issue: https://github.com/waigore/footballsim/issues/1675 (part of #1533, container #1529)
 - PRs: fold batch https://github.com/waigore/footballsim/pull/1877 (merged);
   kit-colour door https://github.com/waigore/footballsim/pull/1936 (merged `be410276`);
-  offside-mark chain split https://github.com/waigore/footballsim/pull/1940 (merged)
+  offside-mark chain split https://github.com/waigore/footballsim/pull/1940 (merged);
+  commentary facts door https://github.com/waigore/footballsim/pull/1943 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -66,6 +67,22 @@ direct count did not move. `offside_keep_snapshot` gained its first direct test.
 scripts/sim/match_engine/match_engine.gd   35 -> 35   (pin stays; target <=15)
 scripts/sim/match_engine/match_engine_pitch.gd   183 -> 113 lines
 ```
+
+### Commentary facts door (PR #1943)
+
+`CommentaryLive.live` read the engine, so `test_commentary` built a `MatchEngine`
+for two lines. The renderer is now `CommentaryLive.line(facts)` and the engine
+adapter lives in `CommentaryLiveEngine`, which the HUD uses. The suite drives
+facts only, so it left the cone.
+
+```text
+scripts/sim/match_engine/match_engine.gd   35 -> 34   (pin stays; target <=15)
+```
+
+The HUD adapter was checked against a real engine in a scratch probe (same
+facts and lines for play, restart and keeper states) before the probe was
+removed. The ux-vlm job first failed for a missing `## UX screenshots` entry on
+the PR body; the capture was uploaded to the wiki and the rerun passed.
 
 ### Logs
 
