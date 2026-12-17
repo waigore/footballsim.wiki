@@ -51,6 +51,13 @@ required checks passed.
 
 ## Notes
 
+Fold batch 2 ([#1949](https://github.com/waigore/footballsim/pull/1949), merged):
+`test_ui_chrome_doors` shared the shell-host fixture and the minted pristine
+with `test_league_surface_search`, so its three tests moved into the survivor
+and the file is deleted. `league_overwrite` true cone 20 -> 19; the two UI
+cones' union 31 -> 30. `league_screen` direct suites stay at 17, so the pin
+stays.
+
 The `test_league_busy` -> `test_league_advance_date` fold from the same issue is
 deferred. Putting all three suites in one file reached 260 s process time
 against the 240 s per-suite timeout (56 tests, 186 s test time plus fixture
