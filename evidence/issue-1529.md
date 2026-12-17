@@ -694,3 +694,12 @@ Measured hubs (`main` `7c912a7c`, 7 over 15 direct suites):
 Details and logs: [evidence/issue-1676](issue-1676). The remaining gap to the
 `< 5` foundation-hub ceiling is `league_season`, `match_engine` and
 `league_screen` (slices #1678, #1675, #1674). The container stays `todo`.
+
+## Update — 2026-12-17: league_screen fold batch (#1674, PR #1885)
+
+`league_screen` direct suites fell 19 -> 17 after two within-cone folds moved
+their tests to surviving suites (details on
+[evidence/issue-1674](issue-1674)). With the `league_screen` pin removed, the
+`interest_layer` / `league_overwrite` cones measure 28 / 20 and their union
+31 (was 30 / 22 / 33). Merged as `9399552c`; 7 hubs remain and `#1533` stays
+open.

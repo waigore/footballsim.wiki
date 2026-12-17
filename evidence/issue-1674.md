@@ -1,0 +1,62 @@
+# Evidence — issue #1674
+
+- Issue: https://github.com/waigore/footballsim/issues/1674 (part of #1533, container #1529)
+- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged)
+- Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
+
+## Expected
+
+- `interest_layer.gd` and `league_overwrite.gd` at most 15 nearest suites without new pins.
+- `league_screen.gd` at most 15 direct suites; pin deleted.
+- Caps (at most 15 per file, 38 per PR) and the 8-minute tier-1 wall hold; no merged survivor over the 240 s per-suite timeout.
+- No fold pushes a capped support fixture (`scratch` / `season_mint`) as a new consumer.
+
+## Proof
+
+### Fold batch 1 (PR #1885, merged `9399552c`)
+
+Two direct-consumer pairs from the issue's fold list moved their tests into the
+surviving suite and deleted the folded files. Test bodies are unchanged apart
+from helper-variable renames needed by the shared fixtures. The auto-advance
+tests reuse the advance-date pristine instead of minting a second season.
+
+| Folded | Survivor | Tests |
+|---|---|---|
+| `test_league_reason` | `test_league_interest_news` | 6 |
+| `test_league_auto_advance` | `test_league_advance_date` | 19 |
+
+Measured on `main` `7c912a7c` before the PR and after the merge:
+
+```text
+league_screen.gd direct suites   19 -> 17
+interest_layer.gd cone           30 -> 28   (BFS with the pin removed)
+league_overwrite.gd cone         22 -> 20   (BFS with the pin removed)
+union of both cones              33 -> 31
+```
+
+Local checks:
+
+- `select_impacted_tests.py --check-complete`: graph impact complete (789 `.gd`
+  files, 7 hubs).
+- Merged `test_league_advance_date`: 42 tests pass, 127 s test time (163 s
+  process including fixture setup).
+- Merged `test_league_interest_news`: 16 tests pass in 8.5 s.
+- `test_impact_map`: 9 tests pass in 98 s.
+- `lint_arch.py --require-rules-tests`, `lint_no_comments.py`,
+  `lint_dupes.py --base origin/main`, and `lint_pr_size.py`: all clean.
+- PR size: 6 changed files, 618 additions / 757 deletions, 3 impacted suites.
+
+Tier 1 on the PR: `tests` passed in 2m27s; `e2e-smoke` passed in 2m50s; all
+required checks passed.
+
+## Notes
+
+The `test_league_busy` -> `test_league_advance_date` fold from the same issue is
+deferred. Putting all three suites in one file reached 260 s process time
+against the 240 s per-suite timeout (56 tests, 186 s test time plus fixture
+setup), so that fold needs its own slice.
+
+The hub pin is unchanged and still shrink-only. Remaining acceptance for this
+issue is the `interest_layer` / `league_overwrite` cones down to 15 and
+`league_screen` down to 15 direct suites, which needs the remaining fold pairs
+and re-dooring described in the issue.

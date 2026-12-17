@@ -48,10 +48,11 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1611 Tier-2 gate failed on main | ready for review (merged #1619) | [evidence/issue-1611](issue-1611) |
 | #1542 Tier-2 gate failed on main | ready for review (merged #1586) | [evidence/issue-1542](issue-1542) |
 | #1536 Arch CI: canonical owners, door registries, function-size ratchet (container) | ready for review (merged #1557; sub-issues marked resolved) | [evidence/issue-1536](issue-1536) |
-| #1529 Graph-driven test impact and module cones (container) | partial: #1533 open (7 hubs; splits #1556–#1883 merged) | [evidence/issue-1529](issue-1529) |
+| #1529 Graph-driven test impact and module cones (container) | partial: #1533 open (7 hubs; splits #1556–#1885 merged) | [evidence/issue-1529](issue-1529) |
 | #1673 Retire the league_save hub: one batch (current pointer + new()) | ready for review (merged #1792) | [evidence/issue-1673](issue-1673) |
 | #1676 Retire the teams hub: club-catalogue door and formation-table split | ready for review (slice 1 + 2 merged #1807 #1811 #1813 #1871 #1873 #1883; 22 -> 15, pin deleted) | [evidence/issue-1676](issue-1676) |
 | #1675 Retire the match_engine hub: consumer folds and narrow doors | in progress (fold batch merged #1877; 39 -> 35) | [evidence/issue-1675](issue-1675) |
+| #1674 Retire the league_screen hub: fold UI host suites above interest_layer / league_overwrite | in progress (fold batch 1 merged #1885; direct 19 -> 17, cones 30/22 -> 28/20) | [evidence/issue-1674](issue-1674) |
 | #1677 Support fixture diet: retire season_mint / scratch pins or accept ≤2 support hubs | in progress (decision: both accepted; surface shrinks #1876 merged) | [evidence/issue-1677](issue-1677) |
 | #1530 Graph fan-out report and class_name layer lint | resolved (merged #1541) | [evidence/issue-1530](issue-1530) |
 | #1531 Cut layer bridges (interest set; save boot) | resolved (merged #1543) | [evidence/issue-1531](issue-1531) |
