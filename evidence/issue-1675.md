@@ -2,7 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1675 (part of #1533, container #1529)
 - PRs: fold batch https://github.com/waigore/footballsim/pull/1877 (merged);
-  kit-colour door https://github.com/waigore/footballsim/pull/1936 (merged `be410276`)
+  kit-colour door https://github.com/waigore/footballsim/pull/1936 (merged `be410276`);
+  offside-mark chain split https://github.com/waigore/footballsim/pull/1940 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -53,6 +54,18 @@ tests/test_team_data.gd                     left the cone
 Impacted tier-1 run: 681 tests passed in 11.31 s. The first e2e-smoke run
 failed the all-leagues leg on its 120 s wall (127 s, a slow runner); the rerun
 passed in 3m41s.
+
+### Offside-mark chain split (PR #1940)
+
+The offside bookkeeping moved out of `match_engine_pitch.gd` into
+`match_engine_offside_mark.gd` (spliced between separation and presentation).
+It is a chain split, not a cone cut: suites name `MatchEngine` directly, so the
+direct count did not move. `offside_keep_snapshot` gained its first direct test.
+
+```text
+scripts/sim/match_engine/match_engine.gd   35 -> 35   (pin stays; target <=15)
+scripts/sim/match_engine/match_engine_pitch.gd   183 -> 113 lines
+```
 
 ### Logs
 
