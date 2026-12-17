@@ -25,15 +25,16 @@ snapshot) says so on the page instead of drawing five flat 50s.
 - On restart: shapes refresh ~0.15s; taker driven by engine judgement.
 
 **Carrier decide cadence.** `MatchAIPlanning.decide_cadence(tempo, pressure,
-deep_attack)` is the wait between a carrier's decisions: base `0.30 s` deep
-attack / `0.55 s` open play × `2.08`, ×
+deep_attack)` is the wait between a carrier's decisions: base `0.15 s` deep
+attack / `0.68 s` open play × `2.08`, ×
 `clamp(1 + (0.5 − tempo) × 0.9, 0.55, 1.60)` from the live tempo knob, ×
-`1 − 0.18 × pressure`, plus `0–0.12 s` jitter. At neutral tempo `0.5` that is
-`0.62 s` deep and `1.14 s` open; club tempo `0.54–0.62` puts the open base at
-`1.02–1.10 s`. The same cooldown starts when a player claims the ball, so a
-one-touch chain cannot decide instantly on receipt. A pass must beat the dribble
-score by `1.50` in the middle and defensive thirds; the final third and
-cross/through balls keep the pre-tuning bar. The cadence and the pass bar
+`1 − 0.18 × pressure`, floored at `0.15 s`, plus `0–0.12 s` jitter. At neutral
+tempo `0.5` that is `0.31 s` deep and `1.41 s` open; club tempo `0.54–0.62`
+puts the open base at `1.26–1.36 s`. The same cooldown starts when a player
+claims the ball, so a one-touch chain cannot decide instantly on receipt. A pass
+must beat the dribble score by `1.60` in the middle and defensive thirds; the
+final third and cross/through balls keep the pre-tuning bar. The cadence and
+the pass bar
 together land the combined pass-volume envelope — typical `700–900`, 1000+
 rarer than 3 in 40 ([Pass volume constraints](pass-volume-constraints),
 [DR-20261215-02](dr-20261215-02)).
@@ -129,7 +130,7 @@ higher than centre-backs and the whole line stays inside a 6 m depth band.
   front line a further `14–18 m`, scaled by how deep the ball is (a parked
   low block stays reachable without packing the shooting corridor shut).
 - **Lateral pendulum.** The block centroid shifts toward the ball's side
-  (`0.50` coupling) and its width compresses to about `0.82` of the base span,
+  (`0.55` coupling) and its width compresses to about `0.82` of the base span,
   so the ball-side flank seals while the weak side tucks in (`0.18` narrower).
 - **Natural curve.** The ball-side flank steps about `1.5 m` higher and the weak
   side drops `2 m`, giving the line a small banana rather than a ruler. `roles`
