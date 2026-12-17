@@ -62,6 +62,10 @@ The league-setup domain is settle-free: setup has no commit to dispatch from, so
 its predicates are proved by the registry lint (`--check`, `--plants`, `--prove`)
 and the wizard suites instead of an oracle hook.
 
+The storyline domain owns matchday storyline scoring invariants
+`C-STORY-01..12` ([Storyline constraints](storyline-constraints)) and cites none of
+the season facts.
+
 The match-report domain joined the map after the six season domains. It owns the
 AUTO report's own invariants and cites none of the season facts, so it keeps a
 separate registry while sharing the same schema and checker.

@@ -1,3 +1,8 @@
+## DR-20261217-02 — Matchday storylines, headlines and match stories
+- **Change:** matchday storyline scorer and shared derby catalogue drive responsive whole-day headline strips, at most one sub-line tag pill per qualifying row, additive Suggest Watches from matchweek one, and a dynamic Match Story header on every competitive report; friendlies, forfeits and voids emit none.
+- **Impact:** Wiki: Season, UX — League season, Storyline constraints, Constraints registry, Design Changelog, evidence/issue-1919; code: `match_storylines*.gd`, `match_story_copy.gd`, `pre_match_copy.gd`, `league_planner.gd`, `headline_strip.gd`, `story_pill.gd`, `match_story_block.gd`, `headline_card.gd`, report/hub views, `storyline_constraints.gd`; issues #1919 (#1920–#1921).
+- **Record:** [DR-20261217-02](dr-20261217-02)
+
 ## DR-20261217-01 — Strict availability: no ruled-out body on the pitch or the bench
 - **Change:** neither the XI nor the named bench ever holds an injured, suspended or ineligible player; a side with 7–10 fit bodies kicks off short with an empty bench, below seven forfeits or voids (serving one match of pending bans for both sides), and the AUTO Poisson path scales a short side's expected goals.
 - **Impact:** Wiki: Season, Injuries, Suspensions, Substitutions, Friendlies, Poisson outcome model, UX — Pre-match, Lineup constraints, Availability constraints, Substitutions constraints, Design Records, Design Changelog, evidence/issue-1003; code: lineup pick, bench rules, league floor, season simulation, Poisson model, constraints and pre-match UI.

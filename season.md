@@ -1116,6 +1116,45 @@ registrations, windows, club money and the season rollover beside its football
 [Multi-season](multi-season), [Registration and associations](registration)).
 What stays out is any coefficient roll into a second season.
 
+## Matchday storylines
+
+Today's Fixtures, Results and Match Report read saved facts into storyline
+tags, whole-day headline cards and Match Stories
+([DR-20261217-02](dr-20261217-02), [Storyline constraints](storyline-constraints)).
+Scoring starts at matchweek one; pre-season friendlies, forfeits and voids emit
+no tag, headline, Match Story or suggestion candidate.
+
+- **Pre-match priority** (at most one tag per fixture): `FINAL`, `SEMI-FINAL`,
+  `KNOCKOUT`, `TITLE RACE`, `TOP-4 CLASH`, `RELEGATION`, `DERBY`,
+  `GIANT-KILLING`, `STREAK` (5+ unbeaten or winless league run), `HOT SEAT`
+  (board pressure). A lower-tier host against a higher tier in a knockout tie
+  takes `GIANT-KILLING` over the generic `KNOCKOUT` tag.
+- **Post-match priority** (at most one tag per result): `SHOOTOUT`, `EXTRA TIME`,
+  `UPSET`, `LATE WINNER` (decisive goal from minute 85), `10-MAN WIN`,
+  `COMEBACK`, `HAT-TRICK`, `NEW LEADERS`, `STREAK SNAPPED`, `STREAK`, then
+  calm-finish fallbacks `FINAL` and `DERBY`.
+- **Fact-backed claims.** Every tag implies its saved fact: the shared derby
+  catalogue pair, table band on the date, late goal minute, winning-side red
+  card, three non-own goals by one player, a goal-sequence lead change, or a
+  tier/reputation gap. Weighted score breaks same-tag ties, then fixture id.
+- **Whole-day headlines (D2).** Today's Fixtures headlines score the whole
+  unfiltered day: pre-match cards while an unplayed competitive fixture remains,
+  then post-match stories once all are played. Results scores the whole
+  unfiltered roundup, including multi-day `ADVANCE TO DATE` roundups. Active
+  competition and `FOLLOWED` filters hide list rows only and never shrink or
+  reshuffle headlines. One to three distinct cards show, or none when nothing
+  qualifies.
+- **Match Story.** Every played competitive report shows a truthful 1–2 line
+  story with an optional tag pill above the event columns; quiet matches get a
+  grounded factual line, and friendly/forfeit/void reports show none.
+- **Suggest Watches.** No round-5 or top-six gate. Pressing it picks the top
+  3–5 storyline-qualified unplayed fixtures across active competitions, sets
+  `suggested`, and additively arms `WATCH` unless the player explicitly set that
+  fixture to `AUTO`, never clearing existing watches.
+- **Invariants.** `C-STORY-01..12` prove fact-backed single tags, priority
+  order, headline bounds, determinism, friendly exclusion and truthful stories
+  via the runtime oracle and seeded fuzz.
+
 ## Constraints
 
 Season membership and access are proved by
