@@ -15,6 +15,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
+| #1884 CI tier 2: gate failed on main | ready for review (merged #1922) | [evidence/issue-1884](evidence/issue-1884) |
 | #1872 CI tier 2: gate failed on main | ready for review (merged #1874) | [evidence/issue-1872](evidence/issue-1872) |
 | #1791 Keepers concede own goals from illegal contests and line jostles | ready for review (merged #1793) | [evidence/issue-1791](evidence/issue-1791) |
 | #996 Held dead ball credits added time once, late lead holds it | ready for review (merged #1785) | [evidence/issue-996](evidence/issue-996) |
