@@ -1,7 +1,7 @@
 # Evidence — issue #1003
 
 - Issue: https://github.com/waigore/footballsim/issues/1003
-- PRs: core PR (lineup/bench/availability) and UI/AUTO PR — links added after merge
+- PRs: [core lineup/bench/availability #1912](https://github.com/waigore/footballsim/pull/1912), [cup/friendly AUTO parity #1917](https://github.com/waigore/footballsim/pull/1917), [Poisson lineup/handicap API #1915](https://github.com/waigore/footballsim/pull/1915), [league AUTO parity #1918](https://github.com/waigore/footballsim/pull/1918), [pre-match SHORT label #1914](https://github.com/waigore/footballsim/pull/1914)
 - Platform(s) exercised: Linux headless tests (GDScript), Alloy 6.2.0 (Java), local UX catalogue capture
 
 ## Expected
