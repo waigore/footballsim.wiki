@@ -107,13 +107,17 @@ the same kind of football at his current club, keeping their count:
   UEFA league phase settle the same way as a league game.
 - The club's **next** fixture **of the same competition** serves one match of
   the ban: a ban taken today starts tomorrow, in that competition.
-- A banned player is **unavailable for that competition**: the expected XI for
-  the fixture skips him ([Season — Lineups](season)), the pre-match briefing
-  lists him under `OUT` as `N MATCHES`, and the encyclopedia reads the day his
-  ban ends (`BACK 5/SEP/2026`, the fixture that serves the last match of it, or
-  `BACK AFTER SEASON` when the competition has none left). The XI fields nobody
-  unavailable unless fewer than eleven are fit ([Lineup
-  constraints](lineup-constraints), `C-LINEUP-02`).
+- A banned player is **unavailable for that competition**: neither the expected
+  XI nor the named bench holds him ([Season — Lineups](season)), the pre-match
+  briefing lists him under `OUT` as `N MATCHES`, and the encyclopedia reads the
+  day his ban ends (`BACK 5/SEP/2026`, the fixture that serves the last match of
+  it, or `BACK AFTER SEASON` when the competition has none left). No exception:
+  a club with fewer than seven eligible fit bodies never borrows a banned body;
+  it forfeits or voids ([Lineup constraints](lineup-constraints), `C-LINEUP-02`,
+  `C-SUB-13`).
+- A **forfeited or voided competitive fixture** serves one match of pending bans
+  in that competition for **both sides**, so a ban cannot deadlock a club into
+  permanent forfeits. A friendly serves no competitive ban.
 
 ## Save
 

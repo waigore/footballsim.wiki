@@ -75,6 +75,7 @@ kind `friendly`, not domestic cups.
 | Yellow cards | No accumulation and no discipline rows |
 | Red cards | Fully wiped: no suspension row and no ban into the season |
 | Suspensions | Not served during friendlies |
+| Availability | Same fit-only rule for body-wide injuries: an injured player is never fielded as a fallback; 7–10 fit bodies kick off short with an empty bench, and fewer than seven forfeits 0–3 or voids 0–0. Competitive suspensions remain unserved and non-blocking ([DR-20261217-01](dr-20261217-01)) |
 | Finish result | Saved on the fixture for reports and highlights |
 
 ## Watch, Continue and the calendar

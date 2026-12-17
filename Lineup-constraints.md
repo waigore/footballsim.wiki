@@ -35,12 +35,12 @@ Tiers name the proof that owns the predicate:
 | ID | Meaning | Tiers |
 |----|---------|-------|
 | C-LINEUP-01 | The XI never holds a player ineligible for that competition (registration, list or cup-tied), with no exception. | A, B, C |
-| C-LINEUP-02 | The XI holds no unavailable player unless fewer than eleven eligible players are fit; then it fills from injured and suspended only and may kick off short, but never with fewer than seven. | A, B, C |
-| C-LINEUP-03 | Exactly one keeper when a keeper is eligible and available; with none, the keeper slot holds the highest-`def` fit outfielder in the named XI (ties `phy`, `overall`, shirt number) and the saved XI names him. | A, B, C |
+| C-LINEUP-02 | The XI holds no unavailable player, with no exception: neither an injured (body-wide) nor a suspended (competition-scoped) body is ever fielded to reach eleven. | A, B, C |
+| C-LINEUP-03 | Exactly one keeper when a keeper is eligible and available; with none, slot 1 holds the highest-`def` fit outfielder (ties `phy`, `overall`, shirt number) for any kicked-off XI of seven to eleven. | A, B, C |
 | C-LINEUP-04 | The XI saved against the competition is the XI both outcome paths field, keeper slot included; the stand-in saved is the body the watched engine puts in goal. | A, B, C |
-| C-LINEUP-05 | A side never kicks off with between one and six able bodies; below seven it forfeits 0–3, and both sides short is a 0–0 void with no points. | A, B, C |
-| C-LINEUP-06 | A shirt is scored overall plus twelve for an exact job and five for one in the same family; the eleven shirts are filled best-first in the published order. | A, B, C |
-| C-LINEUP-07 | No two starters share a shirt and the man given a shirt stands in that shirt, on the briefing and at kick-off, even after a shape change. | A, B, C |
+| C-LINEUP-05 | The floor counts eligible fit bodies: one to six never kicks off (forfeit 0-3, or 0-0 void when both are short), scoped to kicked-off fixtures. | A, B, C |
+| C-LINEUP-06 | A shirt is scored overall plus twelve for an exact job and five for one in the same family; slots 1..N fill best-first in the published order with slot 1 keeper or stand-in first, and a short XI keeps unique shirts 1..N with trailing slots empty. | A, B, C |
+| C-LINEUP-07 | No two starters share a shirt and the man given a shirt stands in that shirt, on the briefing and at kick-off, even after a shape change; a short XI fills shirts 1..N contiguously and trailing slots stay empty. | A, B, C |
 | C-LINEUP-08 | The shape a side fields is one of the closed catalogue's twelve ids, and so is every property a manager may name; an unknown label is never fielded as a shape. | A, B, C |
 | C-LINEUP-09 | The preferred shape survives matchday selection unless the best alternative clears the stubbornness bar, and equality keeps the preferred. | A, B, C |
 | C-LINEUP-10 | The chosen shape and XI are a pure function of the profile and the day's pool: the same squad gives the same shape and the same eleven. | A, B, C |
@@ -51,10 +51,11 @@ Tiers name the proof that owns the predicate:
 `scripts/sim/league/strongest_xi.gd` used to refill the XI from one bucket that
 held availability and eligibility together. When fewer than eleven players were
 fit, a cup-tied or unlisted player could take a slot that `C-ELIG-08` says he
-must not — while the market said the XI skips him. The pick now drops every
-ineligible player before any refill, so `C-LINEUP-01` holds with no exception.
-Only the availability-only fallback (`C-LINEUP-02`) can field an injured or
-suspended body, and only when the fit list is short of eleven.
+must not. The pick now excludes every ineligible player before any refill, and
+availability is strict: no injured or suspended body is ever fielded to reach
+eleven. A side with seven to ten fit bodies kicks off short with an empty bench,
+slot 1 filled first by the best fit keeper or the highest-`def` stand-in, and
+every fit body holding a unique shirt in `1..N` ([DR-20261217-01](dr-20261217-01)).
 
 ## Tier A: the runtime oracle
 
@@ -111,10 +112,11 @@ control.
 `tools/formal/lineup/model.als` declares every tier-C ID and checks it at a
 finite scope: a `Player` with eligibility, availability and keeper bits plus the
 `def`, `phy`, `ovr` and `number` the nomination order reads, and a `Lineup` with
-its saved and fielded sets and its `glove` slot. Each file under `broken/`
-removes one fact and must produce a counterexample (`ineligible_fielded`,
-`unavailable_fielded`, `two_keepers`, `keeperless`); the model must also be
-satisfiable. It
+its saved and fielded sets, its `glove` slot, its `kicked_off` bit and its
+per-player shirt assignment for the short-XI contiguous `1..N` rule. Each file
+under `broken/` removes one fact and must produce a counterexample
+(`ineligible_fielded`, `unavailable_fielded`, `two_keepers`, `keeperless`,
+`short_kickoff`); the model must also be satisfiable. It
 runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during gameplay.
 
 ## Where the rules live

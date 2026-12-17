@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Bug resolutions
 
+| #1003 Strict availability across XI, bench and friendlies (container) | ready for review | [evidence/issue-1003](evidence/issue-1003) |
 | #1805 START SEASON lands on day-1 fixtures with no ToI clubs | ready for review (merged #1806) | [evidence/issue-1805](evidence/issue-1805) |
 | #1799 Pre-season friendlies (container; covers #1800–#1804) | ready for review | [evidence/issue-1799](evidence/issue-1799) |
 | #1796 Readable FULL league table + competition chip codes (container; covers #1797–#1798) | ready for review (merged #1817) | [evidence/issue-1796](evidence/issue-1796) |

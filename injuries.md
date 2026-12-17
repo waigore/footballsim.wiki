@@ -88,8 +88,11 @@ his return date, while a ban belongs to the competition that booked it
 - Injuries never carry a card: `red` stays false, so no card marker is drawn.
 - A side without a keeper is repaired first: a bench keeper comes on (one change, no window), or, with no bench keeper or change left, the highest-`def` remaining on-field outfielder takes the gloves at the next dead ball for no cost. A foul-injured keeper is covered before the foul's kick is taken. The goal is never left open ([DR-20261201-06](dr-20261201-06)).
 - Replay snapshots store the `injured` flag and the injury timer, so a rewind resumes the same injury state.
-- A club with fewer than eleven fit bodies fields who it has: the remaining
-  slots take the best ruled-out players, so a side kicks off with anywhere from
-  seven to eleven. A side with fewer than seven able bodies never kicks off: it
-  forfeits 0–3, or two short sides is a 0–0 void with no points, and a side
-  knocked below seven mid-match abandons it at once ([DR-20261201-11](dr-20261201-11)).
+- A club fields only eligible, fit bodies: an injured or suspended player is
+  never fielded as a fallback and never sits on the named bench. With eleven or
+  more fit bodies the side fields eleven; with seven to ten it kicks off short
+  with every fit body and an empty bench; with fewer than seven it never kicks
+  off, forfeiting 0–3 (or a 0–0 void when both are short, with pending bans in
+  that competition served one match for both sides). A side knocked below seven
+  mid-match abandons at once ([DR-20261217-01](dr-20261217-01),
+  [DR-20261201-11](dr-20261201-11)).

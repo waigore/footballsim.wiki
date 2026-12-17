@@ -10,7 +10,7 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 |------|-------|
 | Who decides | The club's real manager (`MatchManager`), from fatigue, cards and game state |
 | When | At a stoppage (any dead ball), at half-time, or when an injury forces one |
-| Named bench | The match's own cap from the competition rules (nine in the FA Cup, twelve where the regulations allow it); only those players may come on |
+| Named bench | The match's own cap from the competition rules (nine in the FA Cup, twelve where the regulations allow it); only those players may come on. It holds eligible, available non-starters only: a side starting with seven to ten fit bodies names an empty bench, and no ineligible, injured or suspended body ever sits on it or comes on |
 | Limit | The match's own changes per side (`subs_left`, `sub_limit`): **5** unless the competition says otherwise |
 | Windows | The match's own stoppages per side (`window_limit`): **3** unless the competition says otherwise; two changes at the same stoppage share one window |
 | Half-time | A free window: changes at the interval do not consume one |
@@ -75,4 +75,5 @@ The bench, change and window budget is proved by
 [Substitutions constraints](substitutions-constraints): the injury-substitution
 spend is `C-SUB-04`, the unified bench order and no re-entry are `C-SUB-08`, the
 two injury causes are `C-SUB-09`, entry condition is `C-SUB-10`, who-off is
-`C-SUB-11`, and the tired-legs floors are `C-SUB-12`.
+`C-SUB-11`, and the tired-legs floors are `C-SUB-12`; the eligible, fit named
+bench and empty short bench are `C-SUB-13`.

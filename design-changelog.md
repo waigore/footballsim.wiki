@@ -1,3 +1,8 @@
+## DR-20261217-01 — Strict availability: no ruled-out body on the pitch or the bench
+- **Change:** neither the XI nor the named bench ever holds an injured, suspended or ineligible player; a side with 7–10 fit bodies kicks off short with an empty bench, below seven forfeits or voids (serving one match of pending bans for both sides), and the AUTO Poisson path scales a short side's expected goals.
+- **Impact:** Wiki: Season, Injuries, Suspensions, Substitutions, Friendlies, Poisson outcome model, UX — Pre-match, Lineup constraints, Availability constraints, Substitutions constraints, Design Records, Design Changelog, evidence/issue-1003; code: lineup pick, bench rules, league floor, season simulation, Poisson model, constraints and pre-match UI.
+- **Record:** [DR-20261217-01](dr-20261217-01)
+
 ## DR-20261215-07 — Pre-season friendlies open the season before matchweek one
 - **Change:** new and rolled seasons mint a save-wide pre-season window before matchweek one with 3–5 friendlies per active-floor club (target 4), neutral-venue cross-nation one-offs, one hosted cup per active top-flight nation and three borrowed tour cups (Audi knock-out, classic Emirates mini-table, ICC tour table); the clock opens on the first friendly date, friendlies write no table/cup-tied/season-stats/card rows, injuries may carry, and Watch/calendar read `FRIENDLY` or cup names.
 - **Impact:** Wiki: Season, Friendlies (pre-season), Domestic cups and supercups, UX — League season, UX — Cups, Friendlies constraints, Constraints registry, Design Records, Design Changelog, evidence/issue-1799; code: season boot/rollover, save schema, `friendlies*.gd`/`friendly_*.gd`, match billing/venue, calendar UI, `C-FRIEND-01..08` registry/oracle/fuzz; issues #1799 (#1800–#1804).

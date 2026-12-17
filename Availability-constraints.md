@@ -11,16 +11,18 @@ has neither tiers nor a deferral, or when a tier is not A, B or C.
 
 The domain owns the availability facts other domains read, and cites the
 rollover order rather than restating it. A ban is scoped to one competition
-(`C-AVAIL-01`); an injury is body-wide (`C-AVAIL-02`); the briefing's OUT list is
+(`C-AVAIL-01`); an injury is body-wide and no fixture fields an OUT body in the XI,
+named bench, or a friendly (`C-AVAIL-02`); the briefing's OUT list is
 the rows that apply (`C-AVAIL-03`); AUTO and WATCH settle through one function
 (`C-AVAIL-04`); and the season boundary is `C-AVAIL-05`, which cites
 `C-ROLL-02` from [Rollover constraints](rollover-constraints). The house yellow
 table adds two more: only a domestic league thresholds on yellows
 (`C-AVAIL-06`), and each league clamps those cut-offs to its own length
 (`C-AVAIL-07`). A ban follows the man: when the competition leaves him it is
-re-scoped once rather than stranded (`C-AVAIL-08`), it keeps its booked count
-(`C-AVAIL-09`), the printed BAN line always names a competition the pitch
-enforces (`C-AVAIL-10`), and an accumulation ban stays in its association while
+re-scoped once rather than stranded (`C-AVAIL-08`), it keeps its booked count and
+a competitive forfeit or void serves one match for both sides (`C-AVAIL-09`),
+the printed BAN line always names a competition the pitch enforces and no
+fixture fields an OUT body (`C-AVAIL-10`), and an accumulation ban stays in its association while
 a red or second-yellow ban may cross one (`C-AVAIL-11`). Every calendar advance
 heals each open injury by the elapsed days times its recovery rate, including a
 tick that crosses the season boundary (`C-AVAIL-12`), and its return date always
@@ -42,15 +44,15 @@ Tiers name the proof that owns the predicate:
 | ID | Meaning | Tiers |
 |----|---------|-------|
 | C-AVAIL-01 | A suspension is competition-scoped: it makes the player unavailable only for the competition it names, and only a fixture in that competition serves it. | A, B, C |
-| C-AVAIL-02 | An injury is body-wide: an injured player is unavailable in every competition. | A, B, C |
+| C-AVAIL-02 | An injury is body-wide: an injured player is unavailable in every competition, and no fixture fields an OUT body in the XI, the named bench, or a friendly. | A, B, C |
 | C-AVAIL-03 | The OUT list equals the rows that apply: every applicable injury or competition ban appears once, and nothing else is listed. | A, B |
 | C-AVAIL-04 | AUTO and WATCH settle the same event set through one settle function, so the same well-formed absence rows result. | A |
 | C-AVAIL-05 | After a season boundary, suspension rows survive with their matches left, injury rows survive with their remaining days, and league_discipline is empty. | A, B, C |
 | C-AVAIL-06 | Only a domestic league applies the yellow accumulation table: a yellow-total ban is booked in a domestic league, never in a domestic cup, supercup or UEFA competition. | A, B, C |
 | C-AVAIL-07 | Every domestic league reads the house yellow cut-offs against its own length: the fifteen-card cut-off is that league's last scheduled matchday, and no earlier cut-off passes it. | A, B, C |
 | C-AVAIL-08 | No stranded ban: every pending suspension row names a competition the player's club plays, or is due to lapse at the next boundary; no row survives a boundary that no fixture can serve. | A, B, C |
-| C-AVAIL-09 | A ban is served exactly as booked: each booked match decrements once, and a re-scope neither duplicates the row nor resets the count. | A, B, C |
-| C-AVAIL-10 | Print matches the pitch: a BAN line names a competition the player is unavailable for, and no fixture fields a player that his BAN line names for that fixture. | A, B, C |
+| C-AVAIL-09 | A ban is served exactly as booked: each booked match decrements once, a re-scope neither duplicates the row nor resets the count, and a competitive forfeit or void decrements pending bans in that competition by one for both sides while a friendly serves none. | A, B, C |
+| C-AVAIL-10 | Print matches the pitch: a BAN line names a competition the player is unavailable for, and no fixture (XI, named bench, or friendly) fields an OUT body for that competition or injured. | A, B, C |
 | C-AVAIL-11 | An accumulation ban stays in its association; a red or second-yellow ban may cross one. | A, B, C |
 | C-AVAIL-12 | Every calendar advance heals each open injury by the elapsed days times its recovery rate, including a tick whose span crosses a season boundary, and deletes a row whose remaining days reach zero in that same tick. | A, B, C |
 | C-AVAIL-13 | An injury's live return date is the save date plus its remaining days, and the player is available again once a heal tick reaches that return date. | A, B, C |
@@ -88,7 +90,7 @@ and removes every
 ## Tier A: the runtime oracle
 
 `scripts/sim/league/availability_constraints.gd` scopes: `ban`, `injury`, `out`,
-`settle`, `boundary`, `heal`, `yellow`, `rehome` and `injury_row`. It is check only: it writes
+`settle`, `boundary`, `heal`, `yellow`, `rehome`, `injury_row` and `forfeit`. It is check only: it writes
 no absence row. With `audit_enabled` it runs from `after_settle`,
 `after_boundary` and `after_move`; the suite and the plant probes turn it off so
 a planted breach is reported, not fatal. A
@@ -119,10 +121,14 @@ finite scope: an `Absence` with its kind, competition and pending bit, a
 after a tick and the stale and due-reached sets, and a `League` carrying its last
 matchday and clamped cut-offs, and a `Club` with its association and the kinds of
 football it plays plus a `Ban` with its class, printed class, association, count
-and accumulation bit, so the re-scope facts can be checked. Each file under
+and accumulation bit, so the re-scope facts can be checked, plus `Fielding`
+(eligible/available body bits) and `Forfeit` (pending-ban counts before and
+after a fixture with its friendly flag). Each file under
 `broken/` removes one fact (`ban_leaks`, `injury_scoped`,
 `yellow_outside_league`, `fifteen_hardcoded`, `ban_stranded`,
-`accumulation_crosses_association`, `heal_skips_same_month`, `due_date_skewed`)
+`accumulation_crosses_association`, `ban_count_zero`, `forfeit_skips_serve`,
+`ban_print_mismatch`, `heal_skips_same_month`, `due_date_skewed`,
+`injury_row_duplicate`)
 and must produce a counterexample; the model must also be satisfiable. It runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during
 gameplay.
 

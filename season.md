@@ -934,16 +934,28 @@ briefing, the HUD and the engine field one value ([DR-20261202-01](dr-20261202-0
 Every club fills the strongest eligible player into each shirt of that shape: the
 exact role first, then another role on the same line, then the best remaining
 player (a keeper only keeps). A shirt is scored overall plus twelve for an exact
-job and five for a same-family job, and two shirts may share a job. A player **ineligible** for the
-competition — unregistered, unlisted or cup-tied — is never fielded, with no
-exception. A player the season has ruled out (injured or suspended) is skipped
-unless fewer than eleven eligible players are fit; then the remaining slots take
-the best ruled-out bodies so the side still kicks off, possibly short. A side
-fielding fewer than seven able bodies never kicks off: it forfeits 0–3, and two
-sides short is a 0–0 void with no points ([DR-20261201-11](dr-20261201-11)). The
+job and five for a same-family job, and two shirts may share a job. A player the season has ruled out (injured or suspended) is never fielded and
+never named on the bench, with no exception; a player **ineligible** for the
+competition — unregistered, unlisted or cup-tied — is likewise never fielded or
+benched ([DR-20261217-01](dr-20261217-01)). With eleven or more fit bodies the
+side fields eleven and fills the named bench from the remaining eligible, fit
+bodies up to the competition cap. With seven to ten fit bodies it kicks off
+short with every fit body and an **empty bench**. Slots fill contiguously from
+1: slot 1 (keeper) first — the best fit keeper if one exists, otherwise the
+highest-`def` fit outfielder (ties `phy`, `overall`, shirt number) — then
+formation slots `2..N` best-first in published order, so trailing slots stay
+empty and every starter holds a unique shirt in `1..N`. A ruled-out keeper is
+never fielded in goal. The seven-player floor counts eligible fit bodies: with
+fewer than seven the side never kicks off, forfeiting 0–3 (or 0–0 void when both
+sides are short, with no points) ([DR-20261201-11](dr-20261201-11)). A forfeited
+or voided competitive fixture serves one match of pending bans in that
+competition for both sides; no cards, injuries, appearances or form rows are
+written, and injuries keep healing by calendar days. Pre-season friendlies
+follow the same fit-only rule for body-wide injuries, with competitive
+suspensions unserved and non-blocking ([DR-20261215-07](dr-20261215-07)). The
 chosen eleven is written into the save's own player rows, so the Poisson path
-and the match engine field the same side all season. The XI also names its
-keeper: the best eligible, available keeper when one is fit; otherwise the
+and the match engine read the same fit-only XI and floor decision all season.
+The XI also names its keeper: the best fit keeper when one is fit; otherwise the
 highest-`def` fit outfielder chosen into that XI, then higher `phy`, then higher
 `overall`, then lower shirt number. That body wears the gloves in the watched
 match, and the same order refills an emptied keeper slot mid-match

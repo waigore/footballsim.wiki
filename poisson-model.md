@@ -41,6 +41,14 @@ sampled seasons average **2.77 goals a game**, and a top side at home against th
 weakest club sits at **3.68** — where the real league's best attacks sit. An even
 fixture is 1.63 : 1.40 (3.03 goals) because both sides are above the league mean.
 
+When a side starts with fewer than eleven fit bodies (`n` in `7..10`, so `m = 11 − n`
+missing players), its own expected goals scale by `0.85^m` and its opponent's by
+`1.20^m`, applied before the `[0.05, 6.5]` clamp. At 11v11 (`m = 0`) both
+multipliers are `1.0`, leaving the calibrated envelope untouched. The AUTO path
+reads the same fit-only XI and floor decision as Watch, passing that XI into team
+strength so a short side is priced from the bodies it can actually field
+([DR-20261217-01](dr-20261217-01)).
+
 The elasticities fell from 0.98 when the ratings became FC-derived
 ([Player attributes](player-attributes)): the old hand-made set squeezed the league
 into a ten-point band, while real player ratings separate top from bottom by about
