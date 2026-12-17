@@ -4,7 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Bug resolutions
 
-| #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | in progress (PRs #1932, #1933) | [evidence/issue-1919](evidence/issue-1919) |
+| #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | ready for review (merged #1932, #1934) | [evidence/issue-1919](evidence/issue-1919) |
 
 | #1003 Strict availability across XI, bench and friendlies (container) | ready for review | [evidence/issue-1003](evidence/issue-1003) |
 | #1805 START SEASON lands on day-1 fixtures with no ToI clubs | ready for review (merged #1806) | [evidence/issue-1805](evidence/issue-1805) |

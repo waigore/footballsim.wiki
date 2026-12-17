@@ -354,7 +354,9 @@ stakes/drama, alert for relegation/hot seat/ten-man win, live accent for
 giant-killing/comeback/streak — with ≥ 8 u left/right and ≥ 4 u top/bottom inset
 and no corner-breaking edge stripes. Filters never change headline selection;
 tapping a headline card whose row is filtered out still toggles, opens the
-briefing or opens the Match Report directly. See [Season](season#matchday-storylines).
+briefing or opens the Match Report directly. The pre-season window stays dark
+(no headline strip, row tags or `SUGGEST WATCHES`). See
+[Season](season#matchday-storylines).
 
 ## Dates
 

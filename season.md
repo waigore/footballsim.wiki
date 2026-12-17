@@ -1121,8 +1121,9 @@ What stays out is any coefficient roll into a second season.
 Today's Fixtures, Results and Match Report read saved facts into storyline
 tags, whole-day headline cards and Match Stories
 ([DR-20261217-02](dr-20261217-02), [Storyline constraints](storyline-constraints)).
-Scoring starts at matchweek one; pre-season friendlies, forfeits and voids emit
-no tag, headline, Match Story or suggestion candidate.
+Scoring starts at matchweek one: the whole pre-season window
+(`friendly_window_start..friendly_window_end`), forfeits and voids emit no tag,
+headline, Match Story or suggestion candidate.
 
 - **Pre-match priority** (at most one tag per fixture): `FINAL`, `SEMI-FINAL`,
   `KNOCKOUT`, `TITLE RACE`, `TOP-4 CLASH`, `RELEGATION`, `DERBY`,
