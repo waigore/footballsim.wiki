@@ -4,7 +4,7 @@ Sources of truth for product behavior. In-repo `docs/` stay short (pillars, rubr
 
 | Area | Role |
 |------|------|
-| [Simulation rules](simulation-rules) | Mechanics / outcomes SoT |
+| [Simulation rules](simulation-rules) | Mechanics / outcomes SoT. Greece is the thirteenth nation ([DR-20261217-03](dr-20261217-03)) |
 | [AI](ai) | Non-player systems (cite rules; do not redefine them) |
 | [UX](ux) | Screens, flows, control behavior SoT |
 | [Design Records](design-records) | Accepted design decisions |

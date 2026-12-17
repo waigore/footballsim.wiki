@@ -17,11 +17,11 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Handball | [Handball](handball) | playable ([DR-20261122-03](dr-20261122-03), box booking + mark [DR-20261201-05](dr-20261201-05)) |
 | Officiating | [Officiating](officiating) | playable ([DR-20261122-03](dr-20261122-03)) |
 | Outcome model | [Poisson outcome model](poisson-model) | playable ([DR-20261122-04](dr-20261122-04)) |
-| Season (god-mode league) | [Season](season) | playable ([DR-20261124-01](dr-20261124-01)) |
+| Season (god-mode league) | [Season](season) | playable ([DR-20261124-01](dr-20261124-01)); Greece is the thirteenth nation ([DR-20261217-03](dr-20261217-03)) |
 | Player attributes | [Player attributes](player-attributes) | specified — sub-stats derive the face bars and overall ([DR-20261128-20](dr-20261128-20)) |
 | UEFA club competitions | [UEFA club competitions](uefa) | playable — UCL, UEL, UECL ([DR-20261128-15](dr-20261128-15)) |
 | CONMEBOL club competitions | [CONMEBOL club competitions](conmebol) | specified — Libertadores, Sudamericana, Recopa, the 2026 field and stubs ([DR-20261204-01](dr-20261204-01)) |
-| Domestic cups and supercups | [Domestic cups and supercups](domestic-cups) | playable — FA Cup, Carabao Cup, Community Shield, Copa del Rey, Supercopa, DFB-Pokal, DFL-Supercup ([DR-20261128-17](dr-20261128-17)) |
+| Domestic cups and supercups | [Domestic cups and supercups](domestic-cups) | playable — FA Cup, Carabao Cup, Community Shield, Copa del Rey, Supercopa, DFB-Pokal, DFL-Supercup, Greek Football Cup, Greek Super Cup ([DR-20261128-17](dr-20261128-17), [DR-20261217-03](dr-20261217-03)) |
 | Transfers | [Transfers](transfers) | specified — three records with the war and bid span, the deal lifecycle and bidding wars, loans, clauses, clearance and the god verbs ([DR-20261128-23](dr-20261128-23), [DR-20261128-27](dr-20261128-27), [DR-20261128-28](dr-20261128-28), [DR-20261129-05](dr-20261129-05)) |
 | Managerial jobs | [Managerial jobs](manager-jobs) | playable — first-class managers, exits, vacancy and caretaker, search, retirement, the career ledger and the god verbs ([DR-20261203-06](dr-20261203-06), [DR-20261203-07](dr-20261203-07)) |
 | Finances | [Finances](finances) | specified — one pound unit and three displays, the ledger, domestic FFP ([DR-20261128-24](dr-20261128-24), [DR-20261128-29](dr-20261128-29)) |

@@ -10,10 +10,11 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Eleven associations ship with a playable league: England (FA), Spain (RFEF),
+Thirteen associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
-Belgium (RBFA), Scotland (SFA), Brazil (CBF) and Argentina (AFA). An association owns its windows,
-its non-EU cap and its list parameters.
+Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Brazil (CBF) and
+Argentina (AFA). Greece is the thirteenth. Turkey is already in the seed. An
+association owns its windows, its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
 counties play in the English pyramid and belong to the **English** association
 ([DR-20261204-01](dr-20261204-01)).
@@ -58,6 +59,7 @@ generated from the defaults and labelled `generated`.
 | Portugal (FPF) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Belgium (RBFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Scotland (SFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
+| Greece (EPO) | 1 July – 11 September 2026 | 2 January – 5 February 2027 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
@@ -98,8 +100,24 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead) |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2 |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
+
+**Greece (EPO).** EU and EEA players are exempt. Greece is already on the EU
+nationality list, and there is no labour-permit floor. Super League 1's list
+holds at most 25 seniors (under-21 EU and Greek players do not take a senior
+slot), at most 8 non-EU players, and at most 5 of those non-EU players may be
+senior. A non-EU player is senior when he was born before 1 January of the
+season's start year minus 23 (before 1 January 2003 in 2026/27). That leaves
+three under-23 non-EU places inside the eight. Super League 2 holds at most 5
+non-EU players, with no separate senior split. A matchday sheet in Super League
+1, Super League 2, the Greek Football Cup or the Greek Super Cup — the starting
+eleven plus the bench — holds at most 5 non-EU players. If enforcing that would
+leave a side below seven fit players, the sheet limit gives way first. An
+over-cap signing is not refused: the player lands unregistered with `non_eu_cap`
+or `senior_non_eu_cap`. At window close the club sheds excess non-EU players and
+keeps two goalkeepers and the domestic floors. Later seasons use the same
+month-days and are labelled `generated`.
 
 - **Academy players sit outside every list.** A `roster = 'academy'` youth holds
   no `player_registration` row, so he is never in the 25, the U21 count or a
@@ -191,7 +209,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France) runs no permit test. The bar
+  France, Greece) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

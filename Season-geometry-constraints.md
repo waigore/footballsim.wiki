@@ -38,7 +38,20 @@ Tiers name the proof that owns the predicate:
 | C-GEOM-09 | Spain is a four-tier cascade. La Liga 2 sends four down to Primera Federación and Primera Federación promotes four up (two group champions plus two cross-group ladder winners); Primera Federación sends five per group (ten) down to Segunda Federación and Segunda Federación promotes ten up (five group champions plus five ladder winners). Each adjacent pair swaps equal sizes, and a save may run any contiguous run. | A, B, C |
 | C-GEOM-10 | A reserve side never shares its senior's tier and never holds a promotion or play-off place: Spain auto-drops its filial one tier when the senior enters it (and no filial enters La Liga); Portugal sends the filial out of the closed LP2 floor as RELEGATED with the reason SENIOR ENTERED THE TIER and refills the tier from below so it keeps its declared size; Belgium sends the U23 out of the playable CPL as RELEGATED with the reason SENIOR ARRIVES and runs the tier one club smaller, with no refill (and no U23 enters the Croky Cup). | A |
 | C-GEOM-11 | Domestic projection for final standings matches `LeaguePyramid`, `LeagueDirectSwap`, `LeaguePromotion` and `LeagueSpainPyramid` automatic movers, filial skips and cohabitation drops with zero mutation. | A |
-| C-GEOM-12 | A split league partitions its locked table into two halves of six: every pre-split fixture has played, the halves are disjoint and exhaustive, the five post-split rounds hold each pair exactly once, and no fixture crosses the halves. | A, B, C |
+| C-GEOM-12 | A split league partitions its locked table into two halves of six: every pre-split fixture has played, the halves are disjoint and exhaustive, the five post-split rounds hold each pair exactly once, and no fixture crosses the halves. Scotland is the proved case. | A, B, C |
+
+**Greece (agreed on #1886, proof on the sim issue).** Super League 1 generalizes
+`C-GEOM-12`: after matchday 26 the table locks into three disjoint bands of 4,
+4 and 6; each band plays only inside itself (6, 6 and 10 extra matchdays); the
+middle band starts on regular-season points halved and rounded up; the final
+order stays band-locked. Scotland's two halves of six stay the special case the
+row above already proves. Super League 2's reserve sides extend `C-GEOM-03`,
+`C-GEOM-04` and `C-GEOM-10`: no promotion, a parent-relegation drop that reads
+`RELEGATED · SENIOR ENTERED THE TIER`, and a refill from senior Gamma Ethniki
+stubs so the league holds 16. The Greek Football Cup's 50-club field is a
+`C-GEOM-05` pool, its lower hosting is `C-GEOM-06`, and the rank-12 cup slot is
+the `C-GEOM-08` per-association reading. Those rows change when the sim issue
+lands the proof.
 
 Brazil and Argentina extend these predicates rather than adding new ones:
 `C-GEOM-01` covers 20/20 (`BSA`/`BSB`), 30 in two 15-club zones (`APD`) and 36 in

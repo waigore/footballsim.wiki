@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — twenty-seven leagues across eleven nations (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian and Scottish pyramids, plus the Brazilian and Argentine pairs), their twenty-four cups and supercups with their cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones |
+| Shipped game | `data/pl_seed.sqlite` — twenty-nine leagues across twelve nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish and Turkish pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -354,7 +354,19 @@ and any shootout.
 **Brazil is the named exception.** The Brasileirão sorts by **points, then wins,
 then goal difference, then goals for, then club name** — a real CBF law that puts
 wins above goal difference, carried on the competition's rules row as
-`wins_before_gd`. Every other league keeps the European chain above.
+`wins_before_gd`.
+
+**Greece is a named exception.** Super League 1 and Super League 2 sort by
+points, then head-to-head points, then head-to-head goal difference, then — after
+the Super League 1 split only — the regular-season finish, then overall goal
+difference, then overall goals for, then club name. Head-to-head counts every
+meeting that season, including the split games, and is used only once every pair
+in the tied group has played both ways. Until then the table falls back to
+overall goal difference, then goals for. A tie of three or more clubs is sorted
+once, not by breaking the group apart and sorting again. There is no extra
+decider match. The other leagues written up here keep the European chain.
+Turkey's Süper Lig and 1. Lig also break ties on head-to-head; that chain is
+not spelled out on this page.
 
 This row is the top-flight template: the Premier League and La Liga ship these
 integers (Spain's own band counts match England's in this window), while each
@@ -379,14 +391,15 @@ figures; there is no separate home or away points total.
 
 ## Linked tiers
 
-The seed ships eight European countries (plus the Brazilian and Argentine
-pairs) as **chains**: England from the Premier League down to the National
-League, the German pair, the Italian pair ([DR-20261128-18](dr-20261128-18)), the
+The seed ships these **chains** (plus the Brazilian and Argentine pairs, and
+Turkey's Süper Lig over 1. Lig): England from the Premier League down to the
+National League, the German pair, the Italian pair ([DR-20261128-18](dr-20261128-18)), the
 Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
 [DR-20261206-03](dr-20261206-03)), the Dutch pair, the French pair (Ligue 1 over
 Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
-Belgian pair (Belgian Pro League over Challenger Pro League, #1383) and the
-Scottish pair (Scottish Premiership over Scottish Championship, #1485).
+Belgian pair (Belgian Pro League over Challenger Pro League, #1383), the
+Scottish pair (Scottish Premiership over Scottish Championship, #1485) and the
+Greek pair (Super League 1 over Super League 2, #1886).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -402,6 +415,8 @@ next to another.
 | Portugal | Liga Portugal 1 · Liga Portugal 2 (18 each; Benfica B and Porto B are reserves) |
 | Belgium | Belgian Pro League (18) · Challenger Pro League (16; Club NXT, Jong Genk, Jong KAA Gent and RSCA Futures are U23 sides) |
 | Scotland | Scottish Premiership (12) · Scottish Championship (10) |
+| Turkey | Süper Lig (18) · 1. Lig (20) |
+| Greece | Super League 1 (14) · Super League 2 (16; PAOK B, Olympiacos B and Asteras Tripolis B are reserves) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 
@@ -706,6 +721,80 @@ Conference League second qualifying main path. No `playoff` slot. Scotland plays
 **A known simplification.** The game keeps its house European tiebreaker and
 per-competition yellow-card table (`SPL` MD 19/32/38; `SCH` MD 19/32/36). Real
 SPFL tiebreak differences are noted here rather than implemented.
+
+### Greek place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| Super League 1 (`GSL`) | — | — | 13–14 → Super League 2 |
+| Super League 2 (`GSL2`) | 1–2 (next eligible) | — | none: the bottom four read `RELEGATED` only |
+
+Super League 1 is a **14-club** league. Matchdays 1–26 are a double round-robin
+(182 fixtures). When every one of those fixtures has been played — from an Auto
+continue, a watched full time, or a save reopened after the last result — the
+table **locks into three bands**, and the rest of the season is played inside
+each band. Season one's clubs are AEK Athens, Aris, Asteras Tripolis,
+Atromitos, Iraklis 1908, Kalamata, Kifisia, Levadiakos, OFI Crete, Olympiacos,
+Panaitolikos, Panathinaikos, PAOK and Volos NFC.
+
+| Band | Clubs | Extra matchdays | Points carried in |
+|------|------:|----------------:|-------------------|
+| 1–4 Championship | 4 | 6 (matchdays 27–32) | every regular-season point |
+| 5–8 Europe | 4 | 6 (matchdays 27–32) | regular-season points halved and rounded up |
+| 9–14 Relegation | 6 | 10 (matchdays 27–36) | every regular-season point |
+
+That is 54 extra fixtures, 236 in the whole season. The Europe band starts on
+`(regular points + 1) / 2`. A club on 31 points starts that band on 16. The lock
+stores the points taken off (16 − 31 = −15) so a reload shows the same total.
+The championship band decides the champion and the top European places. The
+Europe band's winner finishes 5th overall. After the lock, places 1–4 always
+sit above 5–8, and 5–8 always sit above 9–14, even when a relegation club has
+more points after its extra games. 13th and 14th, the bottom two of the
+relegation band, go straight down. There is no barrage match.
+
+Real mode imports the 2026/27 regular-season dates and builds the split from
+the live matchday-26 table. Generated mode builds the whole shape. A new season
+clears the lock.
+
+Super League 2 is **one** 16-club division (no north/south split), 30 matchdays,
+double round-robin, and no league play-offs. The top two **eligible** clubs go
+up. A reserve that finishes in a promotion place passes it down the eligible
+order. The bottom four read `RELEGATED` only, because Gamma Ethniki is cup
+stubs. The next season always opens with 16 clubs: two eligible clubs go up,
+four leave at the floor, any reserve sent out because its senior came down also
+leaves, and two clubs come down from Super League 1. Senior Gamma Ethniki stubs
+fill the empty places (`refill = 4 +` the reserves sent out). A B team is never
+one of the clubs promoted, and a B team is never added to refill the division.
+
+**Reserve sides.** PAOK B, Olympiacos B and Asteras Tripolis B play in Super
+League 2 with `reserve_of` pointing at their seniors. A reserve can be
+relegated but never takes a promotion place, and it does not enter the Greek
+Football Cup. If its senior is relegated into Super League 2, the reserve
+leaves the playable pyramid: it reads `RELEGATED · SENIOR ENTERED THE TIER`,
+keeps its identity, and can still be drawn into the cup as a lower-tier club.
+
+**Europe.** At frozen rank 12, 1st goes to the Champions League play-off
+(champions path), 2nd to the Champions League third qualifying round (league
+path), the Greek Football Cup winner to the Europa League play-off, and 3rd to
+the Europa League second qualifying round. The Conference League second
+qualifying main path goes to **5th** when the cup winner finished 1st–4th (that
+5th is the Europe-band winner), and to **4th** when the cup winner finished
+5th–14th. A Super League 2 or lower cup winner keeps the Europa League place.
+The full list is [UEFA club competitions](uefa).
+
+**Registration.** EU and EEA players are exempt, and Greece has no
+labour-permit floor. Super League 1 lists at most 25 seniors, at most 8 non-EU
+players, and at most 5 of those non-EU players may be senior. Super League 2
+lists at most 5 non-EU players. A matchday sheet in either league, the cup or
+the Super Cup holds at most 5 non-EU players. Windows run 1 July–11 September
+and 2 January–5 February. The detail is
+[Registration and associations](registration).
+
+**A known simplification.** The house yellow-card table stays (5 / 10 / 15).
+The table order is the Greek head-to-head chain above, not the house
+goal-difference chain. Gamma Ethniki is not a playable league. The real Greek
+Cup's league phase, an on-pitch Greek under-21 rule, and a barrage decider are
+out of scope.
 
 ### Brazilian place bands (2026)
 
@@ -1097,7 +1186,9 @@ is the four tiers, their ladders, the permanence play-out and the floor. Below
 Brazil and Argentina, Brazil's state championships,
 the Copa do Nordeste and Copa Verde, Série C and D, and Argentina's provincial
 cups, Primera B and Federal A stay out of scope
-([DR-20261204-01](dr-20261204-01)).
+([DR-20261204-01](dr-20261204-01)). Greece's Gamma Ethniki stays cup stubs
+only, and the Greek Cup ships as a knockout rather than a league phase
+([DR-20261217-03](dr-20261217-03)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the

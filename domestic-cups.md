@@ -6,7 +6,8 @@ Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
 Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; France's Coupe de
 France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga and
 Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scotland's Scottish Cup and
-Scottish League Cup (no Super Cup); Brazil's Copa do Brasil and Supercopa Rei; and
+Scottish League Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
+Cup; Brazil's Copa do Brasil and Supercopa Rei; and
 Argentina's Copa Argentina and Supercopa Argentina.
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
@@ -48,6 +49,8 @@ their reserved dates ahead of friendly minting.
 | Belgium | Belgian Super Cup (`BSC`) | 2 | one match at the champion's ground | no place |
 | Scotland | Scottish Cup (`SCUP`) | 52 | R1–QF single leg, neutral Hampden Park semis and final | UEL Q3 main path |
 | Scotland | Scottish League Cup (`SLC`) | 27 | UEFA-bye knockout, R1 22 + five R16 byes, neutral Hampden Park semis and final | no place |
+| Greece | Greek Football Cup (`GFC`) | 50 | R1–QF single leg, two-leg semis, neutral final | UEL play-off round |
+| Greece | Greek Super Cup (`GSC`) | 2 | one August match, neutral venue | no place |
 | Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
@@ -88,6 +91,7 @@ them (§Season two and later).
 | Croky Cup | Early professional round: 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two Pro League clubs the prior sends early (season one: Kortrijk and Lommel); round of 32: the other 16 Pro League clubs join the 16 winners |
 | Scottish Cup | Round 1: 30 lower-tier `SCO-*` stubs (League One, League Two, Highland/Lowland) + the 10 Championship clubs (40 clubs, 20 ties); round of 32: the 12 Premiership clubs join the 20 winners |
 | Scottish League Cup | Round 1: five tier-3 `SCO-*` stubs + the 10 Championship clubs + the seven non-UEFA Premiership clubs (22 clubs, 11 ties); round of 16: the five UEFA-qualified Premiership clubs join the 11 winners |
+| Greek Football Cup | Round 1: 23 lower-tier `GRE-*` stubs + 13 eligible Super League 2 clubs (36 clubs, 18 ties; the three B teams are left out); round of 32: those 18 winners + the 14 Super League 1 clubs (32 clubs, 16 ties). The field is always 50. Later seasons keep 18 first-round ties; the stub / Super League 2 mix can move. A save that runs Super League 1 only still draws the seeded Super League 2 clubs |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
@@ -115,6 +119,7 @@ seed, not a roll-forward:
 | Supercoppa Italiana | Serie A champion **Internazionale** v the runners-up **Napoli** (Inter won the double) |
 | Johan Cruijff Schaal | Eredivisie champion **PSV Eindhoven** v KNVB Beker winner **Go Ahead Eagles**, at the champion's ground |
 | Belgian Super Cup | Pro League champion **Club Brugge** v Croky Cup winner **Union Saint-Gilloise**, at the Jan Breydelstadion |
+| Greek Super Cup | Super League 1 champion **AEK Athens** v Greek Football Cup winner **OFI Crete**, at the Olympic Stadium (OAKA), Athens |
 | UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter**, KNVB Beker winner **Go Ahead Eagles** |
 
 A cup winner already qualified for a higher European competition passes its
@@ -151,6 +156,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Croky Cup | `lower` hosting through the semi-finals; an open draw; the final is neutral at the Koning Boudewijnstadion |
 | Scottish Cup | Open draw through the quarter-finals; the first club drawn hosts; neutral Hampden Park semi-finals and final; extra time then penalties |
 | Scottish League Cup | Open draw through the quarter-finals; neutral Hampden Park semi-finals and final; extra time then penalties; no UEFA slot |
+| Greek Football Cup | `lower` hosting: the lower-tier club hosts (same division → the first club drawn). Seed is tier, then the finished table. The semi-final puts leg one at the lower seed and leg two at the higher seed. The final is neutral at the Olympic Stadium (OAKA), Athens |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -181,7 +187,8 @@ the Copa do Brasil final at the Maracanã; the Copa Argentina rounds at the
 matches' named neutral grounds; the Supercopa Rei at the Estádio Nacional de
 Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas; the Coupe de
 France final and the Trophée des Champions at the Stade de France; the Croky Cup
-final at the Koning Boudewijnstadion.
+final at the Koning Boudewijnstadion; the Greek Football Cup final and the
+Greek Super Cup at the Olympic Stadium (OAKA), Athens.
 The Johan Cruijff Schaal and the Belgian Super Cup are **not** neutral: they are
 played at the champion's ground, so the rollover writes the venue from the host
 club rather than freezing one. A neutral tie's venue is stored on
@@ -227,6 +234,10 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Croky Cup every seeded round | extra time, then penalties | — |
 | Croky Cup semi-finals | — | extra time, then penalties |
 | Belgian Super Cup | penalties, no extra time | — |
+| Greek Football Cup R1–QF | extra time, then penalties | — |
+| Greek Football Cup semi-finals | — | extra time, then penalties |
+| Greek Football Cup final | extra time, then penalties | — |
+| Greek Super Cup | extra time, then penalties | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout
@@ -240,7 +251,8 @@ on a weekday rule. The shipped dates fall on cup nights — Tuesday and Wednesda
 with the final in its own weekend slot — but the date, not the weekday, is what
 the save uses. The supercups open their season — the Community Shield and
 DFL-Supercup in August, the Supercopa and Supercoppa in January, the Johan
-Cruijff Schaal in early August at the champion's ground.
+Cruijff Schaal in early August at the champion's ground, and the Greek Super Cup
+in August at the Olympic Stadium, clear of the pre-season friendlies.
 
 A cup date is fixed. When a cup tie shares a date with a league fixture, the
 **league** fixture yields: it is postponed to the next free midweek in its
@@ -286,6 +298,7 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - Coppa Italia winner → Europa League league phase
 - KNVB Beker winner → Europa League league phase
 - Croky Cup winner → Europa League play-off round
+- Greek Football Cup winner → Europa League play-off round
 - Copa do Brasil winner → Libertadores group stage
 - Copa Argentina winner → Libertadores group stage
 
@@ -325,6 +338,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | DFB-Pokal | Round 1: both Bundesligas beside the 28 stubs |
 | Coppa Italia | Preliminary: the four lowest Serie B clubs beside the four Serie C stubs; round 1: the other twelve Serie A and sixteen Serie B clubs; round 16: the eight highest-placed Serie A clubs |
 | Croky Cup | Early round: the 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two clubs promoted from the Challenger the previous season; round of 32: the other 16 Pro League clubs |
+| Greek Football Cup | 14 Super League 1 clubs plus 36 clubs from below Super League 1, cut from the finished Super League 2 table and the Gamma Ethniki stub pool. B teams are always left out. Round 1 stays 18 ties. The season-one mix (23 stubs + 13 eligible Super League 2 clubs) can move |
 | Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |
 | Copa Argentina | Round 1: both Argentine leagues beside the 19 lower-tier stubs, cut from the finished table order |
 
@@ -341,6 +355,7 @@ The supercups open with last season's results:
 | Supercoppa Italiana | previous Serie A champion v previous Coppa Italia winner |
 | Supercopa de España | previous La Liga 1st and 2nd, previous Copa winner and runner-up; an overlap is filled by the next La Liga place |
 | Belgian Super Cup | previous Pro League champion v previous Croky Cup winner, at the champion's ground; on a **double** the opponent is the **Croky Cup runner-up** (the named Belgian exception to the league-runner-up law) |
+| Greek Super Cup | previous Super League 1 champion v previous Greek Football Cup winner, at the Olympic Stadium (OAKA), Athens; on a **double** the opponent is the **Greek Football Cup runner-up** (the same exception as Belgium, not the league runner-up) |
 | Supercopa Rei | previous Série A champion v previous Copa do Brasil winner |
 | Supercopa Argentina | previous Primera División champion v previous Copa Argentina winner |
 
@@ -386,6 +401,7 @@ Amounts are balance knobs in `data/market_rules.json` §`prize`;
 - Replays, away goals, and a second leg in a round the real competition plays
   over one.
 - Geography beyond the seed's north/south band.
+- The real Greek Cup's 20-club league phase. v1 is the 50-club knockout.
 
 ## For agents
 

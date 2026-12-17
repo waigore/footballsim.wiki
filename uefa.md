@@ -74,18 +74,20 @@ allocation.
 
 ## Entrants
 
-Only the nine shipped associations enter real clubs: England, Spain, Germany,
-Italy, the Netherlands, France, Portugal, Belgium and Scotland. Every other association that appears in the 2026/27
+Only the ten shipped associations enter real clubs: England, Spain, Germany,
+Italy, the Netherlands, France, Portugal, Belgium, Scotland and Greece. Turkey's
+domestic leagues are in the seed; its five European clubs are still stubs. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
 competition. It is not licensed data, and no page claims otherwise.
 
 The seed fills **237 places**: 81 in the Champions League, 45 in the Europa League
-and 111 in the Conference League. Fifty-nine are real clubs — nine English,
-eight Spanish, seven German, seven Italian, six Dutch, seven French, five
-Portuguese, five Belgian and five Scottish — and the other 178 are stubs from
-the other associations. Every entrant is a club the encyclopedia can open: a foreign club
+and 111 in the Conference League. Fifty-nine of today's entrants are real clubs —
+nine English, eight Spanish, seven German, seven Italian, six Dutch, seven French,
+five Portuguese, five Belgian and five Scottish — and the other 178 are stubs.
+Greece's five stubs become real Super League 1 clubs, which takes the real count
+to 64 and the stubs to 173. Every entrant is a club the encyclopedia can open: a foreign club
 the shipped countries never play still has a name, a country and eleven starters.
 
 **The Netherlands (frozen rank 6)** carries its own six places, and one of them is
@@ -146,6 +148,22 @@ a UEL cup slot at every rank, so a live move to rank 13 or 15 never drops the
 Scottish Cup out of Europe.
 
 
+**Greece (frozen rank 12, #1886)** fills its five places from Super League 1 and
+the Greek Football Cup. Season one keeps the frozen 2026/27 entrants and
+replaces the five Greek UEFA stubs (`GRE-AA1` AEK Athens, `GRE-OLY1` Olympiacos,
+`GRE-OFI1` OFI, `GRE-PAO1` PAOK, `GRE-PAN1` Panathinaikos) with the real Super
+League 1 clubs in those same slots. The shape is: 1st into the Champions League
+play-off (champions path), 2nd into the Champions League third qualifying round
+(league path), the Greek Football Cup winner into the Europa League play-off,
+3rd into the Europa League second qualifying round, and the Conference League
+second qualifying main path to **5th** when the cup winner finished 1st–4th, or
+to **4th** when the cup winner finished outside the top four (5th–14th). Its cup
+slot reads the Greek Football Cup per association. A cup winner from Super
+League 2 or below keeps that Europa League place; there is no special case. No
+`playoff` slot. Season two refills this same rank-12 shape from the live table
+and cup. From season three the shape can move with the live coefficients.
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -157,7 +175,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium and Scotland | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland and Greece | That season's final league places and its cup winners, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |
