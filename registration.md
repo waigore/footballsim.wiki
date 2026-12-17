@@ -10,10 +10,11 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Thirteen associations ship with a playable league: England (FA), Spain (RFEF),
+Fourteen associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
-Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Brazil (CBF) and
-Argentina (AFA). Greece is the thirteenth. Turkey is already in the seed. An
+Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
+Brazil (CBF) and Argentina (AFA). Czechia is the fourteenth. Greece is the
+thirteenth. Turkey is already in the seed. An
 association owns its windows, its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
 counties play in the English pyramid and belong to the **English** association
@@ -60,6 +61,7 @@ generated from the defaults and labelled `generated`.
 | Belgium (RBFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Scotland (SFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Greece (EPO) | 1 July – 11 September 2026 | 2 January – 5 February 2027 |
+| Czechia (FAČR) | 21 June – 8 September 2026 | 15 January – 15 February 2027 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
@@ -100,7 +102,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2 |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup) |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
 **Greece (EPO).** EU and EEA players are exempt. Greece is already on the EU
@@ -118,6 +120,18 @@ over-cap signing is not refused: the player lands unregistered with `non_eu_cap`
 or `senior_non_eu_cap`. At window close the club sheds excess non-EU players and
 keeps two goalkeepers and the domestic floors. Later seasons use the same
 month-days and are labelled `generated`.
+
+**Czechia (FAČR).** EU and EEA players are exempt. Czechia is already on the EU
+nationality list, and there is no labour-permit floor. The domestic A-list is
+the standard 25, with no extra non-EU cap on the list. A matchday in Chance
+Liga, Chance Národní Liga or the MOL Cup may have at most 5 non-EU players on
+the pitch at once. The limit is checked on the starting eleven and at every
+live substitution. It gives way only when enforcing it would leave fewer than
+seven selectable players, so the seven-player floor never fires because of the
+cap. An injury-forced replacement still obeys the cap: the club plays short
+rather than fielding a sixth non-EU player, and the lineup cue names the reason.
+Windows run 21 June–8 September and 15 January–15 February. Later seasons use
+the same month-days and are labelled `generated`.
 
 - **Academy players sit outside every list.** A `roster = 'academy'` youth holds
   no `player_registration` row, so he is never in the 25, the U21 count or a
@@ -209,7 +223,7 @@ month-days and are labelled `generated`.
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France, Greece) runs no permit test. The bar
+  France, Greece, Czechia) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

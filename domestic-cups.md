@@ -7,7 +7,7 @@ Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; France's Coupe d
 France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga and
 Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scotland's Scottish Cup and
 Scottish League Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
-Cup; Brazil's Copa do Brasil and Supercopa Rei; and
+Cup; Czechia's MOL Cup (no Super Cup); Brazil's Copa do Brasil and Supercopa Rei; and
 Argentina's Copa Argentina and Supercopa Argentina.
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
@@ -51,6 +51,7 @@ their reserved dates ahead of friendly minting.
 | Scotland | Scottish League Cup (`SLC`) | 27 | UEFA-bye knockout, R1 22 + five R16 byes, neutral Hampden Park semis and final | no place |
 | Greece | Greek Football Cup (`GFC`) | 50 | R1–QF single leg, two-leg semis, neutral final | UEL play-off round |
 | Greece | Greek Super Cup (`GSC`) | 2 | one August match, neutral venue | no place |
+| Czechia | MOL Cup (`CZC`) | 48 | R1–SF single leg, neutral final | UEL play-off round |
 | Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
@@ -92,6 +93,7 @@ them (§Season two and later).
 | Scottish Cup | Round 1: 30 lower-tier `SCO-*` stubs (League One, League Two, Highland/Lowland) + the 10 Championship clubs (40 clubs, 20 ties); round of 32: the 12 Premiership clubs join the 20 winners |
 | Scottish League Cup | Round 1: five tier-3 `SCO-*` stubs + the 10 Championship clubs + the seven non-UEFA Premiership clubs (22 clubs, 11 ties); round of 16: the five UEFA-qualified Premiership clubs join the 11 winners |
 | Greek Football Cup | Round 1: 23 lower-tier `GRE-*` stubs + 13 eligible Super League 2 clubs (36 clubs, 18 ties; the three B teams are left out); round of 32: those 18 winners + the 14 Super League 1 clubs (32 clubs, 16 ties). The field is always 50. Later seasons keep 18 first-round ties; the stub / Super League 2 mix can move. A save that runs Super League 1 only still draws the seeded Super League 2 clubs |
+| MOL Cup | Round 1: 18 lower-tier `CZE-*` stubs + 14 eligible Chance Národní Liga clubs (32 clubs, 16 ties; Slavia Prague B and Baník Ostrava B are left out; the lower tier hosts). Round of 32: those 16 winners + the 16 Chance Liga clubs. Then the round of 16, quarter-finals and semi-finals, all single leg. The final is one neutral match at Fortuna Arena (Eden), Prague. Czechia ships no Super Cup (discontinued in 2015). A save that runs Chance Liga only still draws the seeded Chance Národní Liga clubs |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
@@ -157,6 +159,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Scottish Cup | Open draw through the quarter-finals; the first club drawn hosts; neutral Hampden Park semi-finals and final; extra time then penalties |
 | Scottish League Cup | Open draw through the quarter-finals; neutral Hampden Park semi-finals and final; extra time then penalties; no UEFA slot |
 | Greek Football Cup | `lower` hosting: the lower-tier club hosts (same division → the first club drawn). Seed is tier, then the finished table. The semi-final puts leg one at the lower seed and leg two at the higher seed. The final is neutral at the Olympic Stadium (OAKA), Athens |
+| MOL Cup | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at Fortuna Arena (Eden), Prague. Extra time, then penalties. No Super Cup |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -188,7 +191,8 @@ matches' named neutral grounds; the Supercopa Rei at the Estádio Nacional de
 Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas; the Coupe de
 France final and the Trophée des Champions at the Stade de France; the Croky Cup
 final at the Koning Boudewijnstadion; the Greek Football Cup final and the
-Greek Super Cup at the Olympic Stadium (OAKA), Athens.
+Greek Super Cup at the Olympic Stadium (OAKA), Athens; the MOL Cup final at
+Fortuna Arena (Eden), Prague. Czechia has no Super Cup.
 The Johan Cruijff Schaal and the Belgian Super Cup are **not** neutral: they are
 played at the champion's ground, so the rollover writes the venue from the host
 club rather than freezing one. A neutral tie's venue is stored on
@@ -238,6 +242,7 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Greek Football Cup semi-finals | — | extra time, then penalties |
 | Greek Football Cup final | extra time, then penalties | — |
 | Greek Super Cup | extra time, then penalties | — |
+| MOL Cup every round | extra time, then penalties | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout

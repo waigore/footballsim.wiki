@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — twenty-nine leagues across twelve nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish and Turkish pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)) |
+| Shipped game | `data/pl_seed.sqlite` — twenty-nine leagues across twelve nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish and Turkish pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -364,7 +364,18 @@ meeting that season, including the split games, and is used only once every pair
 in the tied group has played both ways. Until then the table falls back to
 overall goal difference, then goals for. A tie of three or more clubs is sorted
 once, not by breaking the group apart and sorting again. There is no extra
-decider match. The other leagues written up here keep the European chain.
+decider match.
+
+**Czechia is a named exception.** Chance Liga and Chance Národní Liga sort by
+points, then head-to-head points, then head-to-head goal difference, then
+head-to-head goals for, then overall goal difference, then overall goals for,
+then club name. Head-to-head counts every meeting that season, including the
+split leg in the championship and relegation bands, and is used only once every
+pair in the tied group has played both ways. Until then the table falls back to
+overall goal difference, then goals for. There is no regular-season-finish step
+and no extra decider match.
+
+The other leagues written up here keep the European chain.
 Turkey's Süper Lig and 1. Lig also break ties on head-to-head; that chain is
 not spelled out on this page.
 
@@ -398,8 +409,9 @@ Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
 [DR-20261206-03](dr-20261206-03)), the Dutch pair, the French pair (Ligue 1 over
 Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
 Belgian pair (Belgian Pro League over Challenger Pro League, #1383), the
-Scottish pair (Scottish Premiership over Scottish Championship, #1485) and the
-Greek pair (Super League 1 over Super League 2, #1886).
+Scottish pair (Scottish Premiership over Scottish Championship, #1485), the
+Greek pair (Super League 1 over Super League 2, #1886) and the
+Czech pair (Chance Liga over Chance Národní Liga, #1892).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -417,6 +429,7 @@ next to another.
 | Scotland | Scottish Premiership (12) · Scottish Championship (10) |
 | Turkey | Süper Lig (18) · 1. Lig (20) |
 | Greece | Super League 1 (14) · Super League 2 (16; PAOK B, Olympiacos B and Asteras Tripolis B are reserves) |
+| Czechia | Chance Liga (16) · Chance Národní Liga (16; Slavia Prague B and Baník Ostrava B are reserves) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 
@@ -795,6 +808,71 @@ The table order is the Greek head-to-head chain above, not the house
 goal-difference chain. Gamma Ethniki is not a playable league. The real Greek
 Cup's league phase, an on-pitch Greek under-21 rule, and a barrage decider are
 out of scope.
+
+### Czech place bands (2026/27)
+
+| Competition | Automatic up | Barrage | Automatic down |
+|-------------|-------------:|---------|----------------|
+| Chance Liga (`CZ1`) | — | 14th and 15th | 16th → Chance Národní Liga |
+| Chance Národní Liga (`CZ2`) | 1st eligible | 2nd and 3rd eligible | none: 15th–16th read `RELEGATED` only |
+
+Chance Liga is a **16-club** league. Matchdays 1–30 are a double round-robin
+(240 fixtures). When every one of those fixtures has been played, the table
+**locks into three bands** (`cz1_split_lock`) and every point carries. Season
+one's clubs are the 2026/27 sixteen: Baník Ostrava, Bohemians 1905, Hradec
+Králové, Jablonec, Mladá Boleslav, Pardubice, Sigma Olomouc, Slavia Prague,
+Slovácko, Slovan Liberec, Sparta Prague, Teplice, Viktoria Plzeň, Zbrojovka
+Brno, Zlín and Artis Brno.
+
+| Band | Clubs | Extra matchdays | Points carried in |
+|------|------:|----------------:|-------------------|
+| 1–6 Championship | 6 | 5 (matchdays 31–35) | every regular-season point |
+| 7–10 Middle | 4 | none — locked at matchday 30 | every regular-season point |
+| 11–16 Relegation | 6 | 5 (matchdays 31–35) | every regular-season point |
+
+That is 30 extra fixtures, 270 in the whole season. In each six-club band the
+top three host three matches and the bottom three host two. The championship
+band decides the champion and the European places. After the lock, places 1–6
+always sit above 7–10, and 7–10 always sit above 11–16, so a 35-match club
+cannot finish above a 30-match one. 16th goes straight down. 14th plays Chance
+Národní Liga's 3rd and 15th plays its 2nd: two legs, the Chance Liga club at
+home in the second, aggregate then extra time then penalties, no away goals. A
+Chance Liga-only save skips the barrages. Real mode uses the 2026/27 calendar;
+generated mode builds the same shape. A new season clears the lock.
+
+Chance Národní Liga is **one** 16-club division, 30 matchdays, double
+round-robin, and no split. The first **eligible** club goes up. The next two
+eligible clubs enter the barrages above. A reserve in a promotion or barrage
+place passes it down the eligible order. The bottom two read `RELEGATED` only,
+because ČFL and MSFL are cup stubs. The next season refills to 16 from senior
+lower-tier stubs.
+
+**Reserve sides.** Slavia Prague B and Baník Ostrava B play in Chance Národní
+Liga with `reserve_of` pointing at their seniors. A reserve never takes a
+promotion or barrage place, and it does not enter the MOL Cup. If it finishes
+15th or 16th it reads `RELEGATED` and leaves the floor. If its senior is
+relegated into Chance Národní Liga, the reserve leaves the playable pyramid and
+reads `RELEGATED · SENIOR ENTERED THE TIER`.
+
+**Europe.** At frozen rank 9, 1st goes to the Champions League league phase,
+2nd to the Champions League third qualifying round (league path), the MOL Cup
+winner to the Europa League play-off, 3rd to the Europa League second
+qualifying round, and 4th to the Conference League second qualifying main path.
+The five Czech stubs become real Chance Liga clubs, which closes the last
+permanent Champions League league-phase stub. The full list is
+[UEFA club competitions](uefa).
+
+**Registration.** EU and EEA players are exempt, and Czechia has no
+labour-permit floor. The domestic list is the standard 25, with no extra non-EU
+cap on the list. A matchday in either league or the MOL Cup may have at most 5
+non-EU players on the pitch at once. Windows run 21 June–8 September and
+15 January–15 February. The detail is
+[Registration and associations](registration).
+
+**A known simplification.** The house yellow-card table stays. The table order
+is the Czech head-to-head chain above. ČFL and MSFL are not playable leagues.
+The real 7th–10th prize bracket, fair-play and random-draw tiebreakers, and a
+Czech Super Cup are out of scope ([DR-20261217-04](dr-20261217-04)).
 
 ### Brazilian place bands (2026)
 
@@ -1188,7 +1266,9 @@ the Copa do Nordeste and Copa Verde, Série C and D, and Argentina's provincial
 cups, Primera B and Federal A stay out of scope
 ([DR-20261204-01](dr-20261204-01)). Greece's Gamma Ethniki stays cup stubs
 only, and the Greek Cup ships as a knockout rather than a league phase
-([DR-20261217-03](dr-20261217-03)).
+([DR-20261217-03](dr-20261217-03)). Czechia's ČFL and MSFL stay cup stubs
+only, the 7th–10th prize bracket is not played, and there is no Czech Super Cup
+([DR-20261217-04](dr-20261217-04)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the

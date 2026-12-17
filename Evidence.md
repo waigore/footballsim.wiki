@@ -17,6 +17,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
+| #1892 Czech leagues through Chance Národní Liga + MOL Cup + UEFA (container; #1893 wiki, #1894 data, #1895 sim, #1896 UX) | in progress (seed #1951; sim and UX follow) | [evidence/issue-1892](evidence/issue-1892) |
 | #1887 Wiki: Greek Super League 1 / 2, cups, non-EU rules, head-to-head, UEFA rank 12 | ready for review (wiki + merged #1944) | [evidence/issue-1887](evidence/issue-1887) |
 | #1886 Greek leagues through Super League 2 + domestic cups + UEFA (container) | in progress (wiki #1887 ready for review) | [evidence/issue-1886](evidence/issue-1886) |
 | #1884 CI tier 2: gate failed on main | ready for review (merged #1922) | [evidence/issue-1884](evidence/issue-1884) |

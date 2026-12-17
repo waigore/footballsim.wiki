@@ -74,9 +74,9 @@ allocation.
 
 ## Entrants
 
-Only the ten shipped associations enter real clubs: England, Spain, Germany,
-Italy, the Netherlands, France, Portugal, Belgium, Scotland and Greece. Turkey's
-domestic leagues are in the seed; its five European clubs are still stubs. Every other association that appears in the 2026/27
+Only the eleven shipped associations enter real clubs: England, Spain, Germany,
+Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece and Czechia.
+Turkey's domestic leagues are in the seed; its five European clubs are still stubs. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
@@ -87,8 +87,11 @@ and 111 in the Conference League. Fifty-nine of today's entrants are real clubs 
 nine English, eight Spanish, seven German, seven Italian, six Dutch, seven French,
 five Portuguese, five Belgian and five Scottish — and the other 178 are stubs.
 Greece's five stubs become real Super League 1 clubs, which takes the real count
-to 64 and the stubs to 173. Every entrant is a club the encyclopedia can open: a foreign club
-the shipped countries never play still has a name, a country and eleven starters.
+to 64 and the stubs to 173. Czechia's five stubs become real Chance Liga clubs,
+which takes the real count to 69 and the stubs to 168, and retires the last
+permanent direct Champions League league-phase stub. Every entrant is a club the
+encyclopedia can open: a foreign club the shipped countries never play still has
+a name, a country and eleven starters.
 
 **The Netherlands (frozen rank 6)** carries its own six places, and one of them is
 a new slot kind. The Eredivisie fills 1–2 into the Champions League league phase,
@@ -164,6 +167,21 @@ League 2 or below keeps that Europa League place; there is no special case. No
 and cup. From season three the shape can move with the live coefficients.
 
 
+**Czechia (frozen rank 9, #1892)** fills its five places from Chance Liga and
+the MOL Cup. Season one keeps the frozen 2026/27 entrants and replaces the five
+Czech UEFA stubs (`CZE-SP1` Slavia Prague, `CZE-SP21` Sparta Prague, `CZE-VP1`
+Viktoria Plzeň, `CZE-HK1` Hradec Králové, `CZE-JAB1` Jablonec) with the real
+Chance Liga clubs in those same slots. That replacement closes the last
+permanent direct Champions League league-phase stub. The shape is: 1st into the
+Champions League league phase, 2nd into the Champions League third qualifying
+round (league path), the MOL Cup winner into the Europa League play-off, 3rd
+into the Europa League second qualifying round, and 4th into the Conference
+League second qualifying main path. Its cup slot reads the MOL Cup per
+association. No `playoff` slot. Season two refills this same rank-9 shape from
+the live table and cup. From season three the shape can move with the live
+coefficients.
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -175,7 +193,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland and Greece | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece and Czechia | That season's final league places and its cup winners, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |
