@@ -4,7 +4,8 @@
 - PRs: fold batch https://github.com/waigore/footballsim/pull/1877 (merged);
   kit-colour door https://github.com/waigore/footballsim/pull/1936 (merged `be410276`);
   offside-mark chain split https://github.com/waigore/footballsim/pull/1940 (merged);
-  commentary facts door https://github.com/waigore/footballsim/pull/1943 (merged)
+  commentary facts door https://github.com/waigore/footballsim/pull/1943 (merged);
+  pitch geometry sheet https://github.com/waigore/footballsim/pull/2036 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -83,6 +84,23 @@ The HUD adapter was checked against a real engine in a scratch probe (same
 facts and lines for play, restart and keeper states) before the probe was
 removed. The ux-vlm job first failed for a missing `## UX screenshots` entry on
 the PR body; the capture was uploaded to the wiki and the rerun passed.
+
+### Pitch geometry sheet (PR #2036)
+
+The pure pitch geometry moved to the static `MatchPitchSheet`: the pitch
+constants, end positions, box tests, axis mapping and goal angle. The engine
+methods now pass their side direction to the sheet and keep their old
+behaviour. `test_pitch_geometry` drives the sheet directly and uses
+`TestEngineBoot` for the remaining engine paths, so it left the engine cone
+and its stale pin line was removed.
+
+```text
+scripts/sim/match_engine/match_engine.gd   34 -> 33   (pin stays; target <=15)
+scripts/sim/match_engine/pitch_sheet/match_pitch_sheet.gd   1 direct suite
+tests/test_pitch_geometry.gd                left the cone
+```
+
+Impacted tier-1 suites: 15 suites, 675 tests passed locally.
 
 ### Logs
 
