@@ -1,7 +1,7 @@
 # Evidence — issue #1674
 
 - Issue: https://github.com/waigore/footballsim/issues/1674 (part of #1533, container #1529)
-- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged)
+- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -49,7 +49,37 @@ Local checks:
 Tier 1 on the PR: `tests` passed in 2m27s; `e2e-smoke` passed in 2m50s; all
 required checks passed.
 
+### Fold batch 4 (PR #2040, open)
+
+The multi-league UI suite moved its 19 tests and stand-in screens into
+`test_multi_league`, which already owns the two-league season fixture, and the
+separate file is deleted. Two moved tests reopen the shared season save
+explicitly so test order cannot change what they see.
+
+Measured on `main` `7b8f313f` vs the branch:
+
+```text
+interest_layer.gd 2-hop cone    28 -> 27
+league_overwrite.gd 2-hop cone  20 -> 20
+league_screen.gd direct suites  18 -> 18
+```
+
+Local checks:
+
+- `select_impacted_tests.py --check-complete`: graph impact complete (840 `.gd`
+  files, 7 hubs).
+- Merged `test_multi_league`: 35 tests pass, 22.9 s test time.
+- Impacted pair `test_impact_map` + `test_multi_league`: 44 tests pass, 82.8 s
+  without coverage and 104.3 s with coverage.
+- Patch coverage diff: no changed executable lines.
+- `lint_arch.py`, `lint_no_comments.py`, `lint_docs_words.py`, and
+  `lint_pr_size.py --estimate` (2 files, 1011 churn, 2 suites): all clean.
+
 ## Notes
+
+Fold batch 4 ([#2040](https://github.com/waigore/footballsim/pull/2040), open):
+`test_multi_ui` folded into `test_multi_league`; `interest_layer` 2-hop cone
+28 -> 27, `league_screen` direct stays at 18, so the pin stays.
 
 Fold batch 3 ([#1952](https://github.com/waigore/footballsim/pull/1952), merged):
 `test_ui_picker` moved into `test_ui_theme`, which already owned the picker

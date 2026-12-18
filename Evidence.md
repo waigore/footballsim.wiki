@@ -67,7 +67,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1673 Retire the league_save hub: one batch (current pointer + new()) | ready for review (merged #1792) | [evidence/issue-1673](issue-1673) |
 | #1676 Retire the teams hub: club-catalogue door and formation-table split | ready for review (slice 1 + 2 merged #1807 #1811 #1813 #1871 #1873 #1883; 22 -> 15, pin deleted) | [evidence/issue-1676](issue-1676) |
 | #1675 Retire the match_engine hub: consumer folds and narrow doors | in progress (through PR #2038; 39 -> 30) | [evidence/issue-1675](issue-1675) |
-| #1674 Retire the league_screen hub: fold UI host suites above interest_layer / league_overwrite | in progress (fold batch 1 merged #1885; direct 19 -> 17, cones 30/22 -> 28/20) | [evidence/issue-1674](issue-1674) |
+| #1674 Retire the league_screen hub: fold UI host suites above interest_layer / league_overwrite | in progress (through PR #2040; fold batches merged #1885 #1949 #1952; direct 17, interest cone 27) | [evidence/issue-1674](issue-1674) |
 | #1677 Support fixture diet: retire season_mint / scratch pins or accept ≤2 support hubs | ready for review (decision: both accepted; surface shrink #1876 merged) | [evidence/issue-1677](issue-1677) |
 | #1530 Graph fan-out report and class_name layer lint | resolved (merged #1541) | [evidence/issue-1530](issue-1530) |
 | #1531 Cut layer bridges (interest set; save boot) | resolved (merged #1543) | [evidence/issue-1531](issue-1531) |
