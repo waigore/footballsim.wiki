@@ -28,6 +28,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1889 Sim: Greek pyramid, 3-way split, B-teams, GFC/GSC, H2H, non-EU, UEFA GRE | ready for review (merged sim + formal stack) | [evidence/issue-1889](evidence/issue-1889) |
 | #1890 UX: Greece on nation, league, cup, Super Cup, Europe, registration surfaces | ready for review (merged #2014, #2023, #2022) | [evidence/issue-1890](evidence/issue-1890) |
 | #1969 CI tier 2: gate failed on main | ready for review (merged #2028) | [evidence/issue-1969](evidence/issue-1969) |
+| #2045 CI tier 2: gate failed on main | ready for review (merged #2048, #2049; tier-2 green) | [evidence/issue-2045](evidence/issue-2045) |
 | #1884 CI tier 2: gate failed on main | ready for review (merged #1922) | [evidence/issue-1884](evidence/issue-1884) |
 | #1872 CI tier 2: gate failed on main | ready for review (merged #1874) | [evidence/issue-1872](evidence/issue-1872) |
 | #1791 Keepers concede own goals from illegal contests and line jostles | ready for review (merged #1793) | [evidence/issue-1791](evidence/issue-1791) |
