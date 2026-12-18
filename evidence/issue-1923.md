@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/1923
 - Sub-issues: https://github.com/waigore/footballsim/issues/1924 · https://github.com/waigore/footballsim/issues/1925 · https://github.com/waigore/footballsim/issues/1926
 - PRs: https://github.com/waigore/footballsim/pull/1948 (data, merged) · https://github.com/waigore/footballsim/pull/1996 (formal verification, merged) · https://github.com/waigore/footballsim/pull/2016 (World Pulse core UX, merged) · https://github.com/waigore/footballsim/pull/2020 (Pulse drawer entry, merged) · https://github.com/waigore/footballsim/pull/2021 (Jobs/Manager pressure UX, merged)
-- Platform(s) exercised: headless macOS tests; live 1600×900 captures for league-hub, league-pulse, league-jobs, league-transfers and encyclopedia; layout suites cover desktop 1600×900, compact phone 913×411 and narrow phone 411×913.
+- Platform(s) exercised: headless macOS tests; live 1600×900 captures for league-hub, league-drawer, league-pulse, league-jobs, manager page, league-transfers and encyclopedia; layout suites cover desktop 1600×900, compact phone 913×411 and narrow phone 411×913.
 
 ## Expected
 World Pulse derives read-only Hot Seat, Club and Player living arcs from the current season's stored rows, with four manager hot-seat bands that match `JobExitLaw` exactly; the League drawer opens `PULSE` at #2 into a browse-only World Pulse screen with lens/category filters, saga-style cards, one-tap Watch doors, a 12-per-view cap and named empty states. Jobs hub adds `UNDER PRESSURE` at #2 and Manager pages show the live band chip with `SEAT` and `TABLE` beside `BOARD`. Formal `C-PULSE-01..03` prove band agreement, determinism and read-only truthfulness; Design Records and wiki pages match.
@@ -12,12 +12,14 @@ World Pulse derives read-only Hot Seat, Club and Player living arcs from the cur
 
 ### Screenshots
 ![league hub](images/issue-1923-league-hub.png)
+![league drawer](images/issue-1923-league-drawer.png)
 ![world pulse](images/issue-1923-league-pulse.png)
 ![jobs hub](images/issue-1923-league-jobs.png)
+![manager page](images/issue-1923-manager.png)
 ![transfers](images/issue-1923-league-transfers.png)
 ![encyclopedia](images/issue-1923-encyclopedia.png)
 
-The World Pulse capture shows the `WORLD` lens and category chips with counts, two-column arc cards with severity stripes, dated beats, and `CLUB` / `WATCH` door strips. The Jobs hub capture shows `UNDER PRESSURE` directly after `VACANCIES` with danger/gold band text and no one-tap SACK.
+The League drawer capture shows `PULSE` directly below `TODAY'S FIXTURES` at position 2 with its authored icon. The World Pulse capture (refreshed from current main) shows the `WORLD` lens and category chips with counts, two-column arc cards with severity stripes, dated beats, and `CLUB` / `WATCH` door strips. The Jobs hub capture shows `UNDER PRESSURE` directly after `VACANCIES` with danger/gold band text and no one-tap SACK. The Manager page capture shows the live `ON THE BRINK` chip beside the club chip and `BOARD`, `SEAT`, and `TABLE` fields beside each other, with `TEMPERAMENT` kept separate.
 
 ### Logs
 ```text
