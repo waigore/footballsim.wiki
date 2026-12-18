@@ -9,7 +9,8 @@
   availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged);
   restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (merged);
   dugout, marking, pass-volume and friendlies boot door https://github.com/waigore/footballsim/pull/2043 (merged `6d0e80e8`);
-  match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (merged `0865af08`)
+  match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (merged `0865af08`);
+  availability envelope doors https://github.com/waigore/footballsim/pull/2050 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -308,3 +309,61 @@ constraints-lint, build, ux-vlm and ai-bench-report all green.
 Remaining: the other narrow doors (knockout decider, league season/cups
 drive-once probe, goal capture) and the remaining small-cluster direct suites
 (attributes, lineup, contact, shape, stamina).
+
+### Review: the wrapper detour does not count (2026-12-18)
+
+Review found the 39 -> 15 drop is not a real door program. Eighteen suites left
+the direct cone only because `TestEngineBoot` and `TestMatchProbe` construct a
+`MatchEngine` and hand the raw object back, so tests still reach into engine
+internals. Both this issue and #1533 rule out wrapper peels. The pin deletion
+does not stand on its own until the real doors land.
+
+### Availability envelope doors (PR #2050, open)
+
+The three availability suites now drive `TestMatchEnvelope`, a drive-once probe
+that constructs the engine, drives one match, settles the watch and returns
+facts only — never the engine:
+
+- `settle_watch(record, seed, home, away, date, matchday, competition, settle_seed)`
+  ticks once, marks one home injury and one second yellow, calls
+  `LeagueSettle.watch`, and returns `home_club`, `away_club`, `hurt_id`,
+  `booked_id`. Each suite keeps its own assertions on the season absence rows.
+- `injury_outcome(seed, home, away)` applies `_injure` and returns `injured`,
+  `sent_off`, `still_named`.
+
+So no test can reach into the engine through the probe, and the suites keep
+their seeds, fixture pairs, dates and assertions.
+
+```text
+tests/support/engine_boot.gd consumers    18 -> 15   (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_availability_constraints.gd    wrapper removed (parity test kept)
+tests/test_league_rules.gd                wrapper removed (injury test kept)
+tests/test_season_availability.gd         wrapper removed (watch settle kept)
+```
+
+Local proof:
+
+```text
+$ gd-tools test --timeout 240 tests/test_league_rules.gd tests/test_season_availability.gd tests/test_availability_constraints.gd
+[OK] All 123 test(s) passed.
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (843 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 4 files (max 64), 59 churn (max 2880), 3 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: the other raw-engine wrapper consumers —
+`test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
+`test_friendlies_flows`, `test_knockout_constraints`, `test_league_cups`,
+`test_league_season`, `test_lineup_constraints`, `test_marking_constraints`,
+`test_match_contact_constraints`, `test_match_restart_kicks`,
+`test_match_stats`, `test_pass_volume_constraints`, `test_pitch_geometry`,
+`test_stamina_law` — each needs a real narrow door, an envelope probe or a
+genuine fold.
