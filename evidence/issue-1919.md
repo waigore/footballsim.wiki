@@ -8,6 +8,58 @@
 ## Expected
 Today's Fixtures, Results and Match Report surface up to three whole-day headline cards and at most one sub-line storyline tag per qualifying row, Suggest Watches additively arms top picks from matchweek one, and every competitive Match Report shows a 1–2 line Match Story header; friendlies, forfeits and voids emit none. The pre-season window stays dark. Formal `storyline` checks (C-STORY-01..12) prove truthfulness, priority, headline bounds, determinism and pre-season exclusion; wiki and Design Record updated.
 
+## Revision proof — draw/shootout copy and phone filter spacing
+The two owner-reported defects on `main` are fixed:
+
+- Penalty shootouts now take their winner and loser from the shootout score instead of defaulting to the home side, and the Shootout facts carry the penalty score; the Match Story and card hook name the correct winner and the shootout score.
+- Draw copy never claims a winner: derbies share the honours, a drawn final says the sides drew, a level extra-time story stays level, and a drawn hat-trick copy names the draw. The scorer facts on a draw no longer assign the home side as winner.
+- On touch screens with an active filter chip, the filter summary line sits above the full-width `SUGGEST WATCHES` band instead of overlapping its top edge; the hint, summary, button and first fixture row stay clear of each other.
+
+### Evidence screenshots
+Live `league-hub` capture for the ux-vlm gate:
+![ux league hub](images/ux-issue-1919-league-hub.png)
+
+Refreshed competitive-matchweek captures (same theme as above):
+![hub desktop](images/issue-1919-hub-desktop.png)
+![hub phone](images/issue-1919-hub-phone.png)
+![hub suggest phone](images/issue-1919-hub-suggest-phone.png)
+![results phone](images/issue-1919-results-phone.png)
+![report phone](images/issue-1919-report-phone.png)
+
+### Logs
+```text
+gd-tools test tests/test_match_storylines.gd tests/test_league_sheets.gd
+  tests/test_matchday_storylines_ui.gd tests/test_storyline_constraints.gd
+[OK] All 162 test(s) passed.
+
+gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
+Patch coverage gate: PASS (93% vs 80% required)
+
+python3 tools/constraints/check.py --domain storyline --check --print-summary
+12 predicates, 12 with tiers, 0 deferred, 0 plants, 0 controls, 0 alloy maps
+python3 tools/constraints/check.py --domain storyline --oracle
+  scripts/sim/league/storyline_constraints.gd
+python3 tools/constraints/check.py --domain storyline --self-test
+self-test: the storyline registry, plant, oracle and model shapes were caught
+
+python3 tools/lint/lint_arch.py
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+python3 tools/lint/lint_ui.py
+ui-lint OK (RUB-P3-06: canvas, palette, fonts, hit-rects, reactive views).
+python3 tools/lint/lint_entity_doors.py
+entity-doors: 52 surfaces clean
+python3 tools/lint/lint_no_comments.py
+All 1003 in-scope .gd files are comment-free.
+
+xvfb-run -a --server-args="-screen 0 1920x1080x24" godot --path . \
+  --resolution 1600x900 --script res://tools/shots/run.gd \
+  -- --theme=ux_catalogue_shots --screens=league-hub
+xvfb-run -a --server-args="-screen 0 1920x1080x24" godot --path . \
+  --script res://tools/shots/run.gd -- --theme=storyline_shots
+SHOT issue-1919-hub-desktop … issue-1919-report-desktop
+EXIT ok
+```
+
 ## Revision proof
 The owner-reported defects on `main` are fixed:
 
