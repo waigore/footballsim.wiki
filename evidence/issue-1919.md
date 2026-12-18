@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1919
 - Sub-issues: https://github.com/waigore/footballsim/issues/1920 · https://github.com/waigore/footballsim/issues/1921
-- PRs: https://github.com/waigore/footballsim/pull/1932 (data, merged) · https://github.com/waigore/footballsim/pull/1934 (UX, merged; replaces the feature-branch-only squash #1933) · https://github.com/waigore/footballsim/pull/2034 (revision, merged) · https://github.com/waigore/footballsim/pull/2037 (draw/shootout and phone-spacing revision)
+- PRs: https://github.com/waigore/footballsim/pull/1932 (data, merged) · https://github.com/waigore/footballsim/pull/1934 (UX, merged; replaces the feature-branch-only squash #1933) · https://github.com/waigore/footballsim/pull/2034 (revision, merged) · https://github.com/waigore/footballsim/pull/2037 (draw/shootout and phone-spacing revision, merged)
 - Platform(s) exercised: headless Linux tests plus live 1280×720/1600×900 desktop, 730×411 landscape phone and 360×640 portrait phone captures on a competitive matchweek.
 
 ## Expected
