@@ -357,8 +357,11 @@ giant-killing/comeback/streak — with ≥ 8 u left/right and ≥ 4 u top/bottom
 and no corner-breaking edge stripes. Filters never change headline selection;
 tapping a headline card whose row is filtered out still toggles, opens the
 briefing or opens the Match Report directly. The pre-season window stays dark
-(no headline strip, row tags or `SUGGEST WATCHES`). See
-[Season](season#matchday-storylines).
+(no headline strip, row tags or `SUGGEST WATCHES`). On touch, the hint,
+`SUGGEST WATCHES` (its own full-width band below the hint), headline strip,
+Results roundup and Match Report scoreline all clear the global search field;
+pill text stays centred inside its pill and Match Report header flags hide
+when leaving a report. See [Season](season#matchday-storylines).
 
 ## Dates
 

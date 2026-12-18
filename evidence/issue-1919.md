@@ -2,40 +2,67 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1919
 - Sub-issues: https://github.com/waigore/footballsim/issues/1920 · https://github.com/waigore/footballsim/issues/1921
-- PRs: https://github.com/waigore/footballsim/pull/1932 (data, merged) · https://github.com/waigore/footballsim/pull/1934 (UX, merged; replaces the feature-branch-only squash #1933)
-- Platform(s) exercised: headless Linux tests plus live 1600×900 captures for league-hub and match-report; layout contracts also covered at 730×411 and 360×640.
+- PRs: https://github.com/waigore/footballsim/pull/1932 (data, merged) · https://github.com/waigore/footballsim/pull/1934 (UX, merged; replaces the feature-branch-only squash #1933) · revision PR (pending)
+- Platform(s) exercised: headless Linux tests plus live 1280×720/1600×900 desktop, 730×411 landscape phone and 360×640 portrait phone captures on a competitive matchweek.
 
 ## Expected
 Today's Fixtures, Results and Match Report surface up to three whole-day headline cards and at most one sub-line storyline tag per qualifying row, Suggest Watches additively arms top picks from matchweek one, and every competitive Match Report shows a 1–2 line Match Story header; friendlies, forfeits and voids emit none. The pre-season window stays dark. Formal `storyline` checks (C-STORY-01..12) prove truthfulness, priority, headline bounds, determinism and pre-season exclusion; wiki and Design Record updated.
 
-## Proof
+## Revision proof
+The owner-reported defects on `main` are fixed:
 
-### Screenshots
-![league hub](images/ux-pr1934-league-hub.png)
-![match report](images/ux-pr1934-match-report.png)
+- Results roundups now render the `TODAY'S STORIES` heading and 1–3 headline cards through `ReportBoard` (no blank gap).
+- The retired `TOP-6` row tag is gone from `PlanRow`; storyline tags use the shared pill only.
+- `HeadlineCard` fills the competition short code, centres pill text inside its pill, clears the touch watch chip, and touch sheets clear the global search field (hint, full-width Suggest Watches band, headlines, roundup and report scoreline).
+- `MatchStoryCopy` uses one phase-aware `STREAK` branch with real club names, English ordinals (`91st`), and no false "at home" on away wins; table-band tags wait for a played sample so matchweek one stays quiet. The raw predicate mirrors that boundary.
+- Leaving a Match Report hides its header flags before Results paints.
+
+### Screenshots (competitive matchweek, 22/AUG/2026, GW 2)
+Today's Fixtures desktop (headlines, Suggest Watches, row tags):
+![hub desktop](images/issue-1919-hub-desktop.png)
+
+Today's Fixtures landscape (2-column strip) and portrait (1-column, full-width Suggest Watches):
+![hub landscape](images/issue-1919-hub-landscape.png)
+![hub phone](images/issue-1919-hub-phone.png)
+
+Suggest Watches armed the two headline picks on portrait:
+![hub suggest phone](images/issue-1919-hub-suggest-phone.png)
+
+Results roundup desktop and portrait (stories, row tags, report cue):
+![results desktop](images/issue-1919-results-desktop.png)
+![results phone](images/issue-1919-results-phone.png)
+
+Match Report desktop and portrait (Match Story panel, captions shifted, clear of search):
+![report desktop](images/issue-1919-report-desktop.png)
+![report phone](images/issue-1919-report-phone.png)
 
 ### Logs
 ```text
-python tools/constraints/run_constraints_lint.py
-All 33 domains and the cross-domain pass passed.
-storyline: 12 predicates, 12 with tiers, 0 deferred
+python tools/constraints/check.py --domain storyline --check --print-summary
+12 predicates, 12 with tiers, 0 deferred, 0 plants, 0 controls, 0 alloy maps
 
-gd-tools test tests/test_match_storylines.gd tests/test_storyline_constraints.gd tests/test_matchday_storylines_ui.gd
-[OK] All 20 test(s) passed.
+gd-tools test (impacted suites)
+[OK] All 511 test(s) passed.
 
-gd-tools test (new + impacted data suites)
-[OK] All 249 test(s) passed.
+gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
+Patch coverage gate: PASS (92% vs 80% required)
 
-PR #1934 final CI on merged main state:
-tests pass, e2e-smoke pass, ux-vlm pass, constraints-lint pass, static-lints pass, build pass.
+python tools/lint/lint_arch.py
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
 
-lint_pr_size.py --estimate
-data PR: 21 files, 2410 churn, 19 suites — under cap
-UX PR: 23 files, 898 churn, 22 suites — under cap
+python tools/lint/lint_ui.py
+canvas points: 180 (outside allowlist: 0; fixed ceiling 180)
+ui-lint OK (RUB-P3-06: canvas, palette, fonts, hit-rects, reactive views).
+
+python tools/lint/lint_entity_doors.py
+entity-doors: 52 surfaces clean
+
+xvfb-run -a godot --path . --script res://tools/shots/run.gd -- --theme=storyline_shots
+SHOT issue-1919-hub-desktop … issue-1919-report-desktop
+EXIT ok
 ```
 
 ## Notes
 - Design Record: [DR-20261217-02](dr-20261217-02).
-- Wiki updates: Season (`Matchday storylines`), UX — League season (`Storyline cues` plus Hub/Roundup/Report rows and Flow), Storyline constraints, Constraints registry, Design Records, Design Changelog.
-- Data PR #1932 carries the scorer, shared derby catalogue (all verified pairs listed in the issue table), Suggest Watches upgrade and formal `storyline` domain. UX PR #1934 carries the headline strips, row tags, hint feedback and Match Story header; it also keeps the whole pre-season window dark and re-pins the seeded competition count for the Turkish seed.
+- Wiki updates: Season (`Matchday storylines` table-band boundary and copy), UX — League season (`Storyline cues` touch/search-band and pill rules), Storyline constraints.
 - Existing saves work with no schema migration; all reads are on-demand from existing tables with per-day caching.

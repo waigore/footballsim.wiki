@@ -5,7 +5,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 ## Bug resolutions
 
 | #1923 World Pulse living arcs and manager hot-seat pressure (container; covers #1924–#1926) | ready for review (merged #1948, #1996, #2016, #2020, #2021, #2033) | [evidence/issue-1923](evidence/issue-1923) |
-| #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | ready for review (merged #1932, #1934) | [evidence/issue-1919](evidence/issue-1919) |
+| #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | ready for review (merged #1932, #1934; revised) | [evidence/issue-1919](evidence/issue-1919) |
 | #1927 Season-aware pre-match briefings and live broadcast commentary (container; covers #1928–#1929) | ready for review (merged #2029, #2031, #2032) | [evidence/issue-1927](evidence/issue-1927) |
 | #1928 Data: Read-once match narrative context and season-aware broadcast commentary | ready for review (merged #2029, #2031) | [evidence/issue-1928](evidence/issue-1928) |
 | #1929 UX: Enriched Pre-Match subplots, kick-off stakes banner, and HT/FT consequence lines | ready for review (merged #2032) | [evidence/issue-1929](evidence/issue-1929) |

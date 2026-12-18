@@ -1308,7 +1308,10 @@ headline, Match Story or suggestion candidate.
 - **Fact-backed claims.** Every tag implies its saved fact: the shared derby
   catalogue pair, table band on the date, late goal minute, winning-side red
   card, three non-own goals by one player, a goal-sequence lead change, or a
-  tier/reputation gap. Weighted score breaks same-tag ties, then fixture id.
+  tier/reputation gap. Table-band tags (`TITLE RACE`, `TOP-4 CLASH`,
+  `RELEGATION`) need a played sample for both clubs, so matchweek one stays
+  quiet; pre-match streak copy names the club, never its raw id. Weighted
+  score breaks same-tag ties, then fixture id.
 - **Whole-day headlines (D2).** Today's Fixtures headlines score the whole
   unfiltered day: pre-match cards while an unplayed competitive fixture remains,
   then post-match stories once all are played. Results scores the whole
