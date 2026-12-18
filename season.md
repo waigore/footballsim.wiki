@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — twenty-nine leagues across twelve nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish and Turkish pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)) |
+| Shipped game | `data/pl_seed.sqlite` — thirty-one leagues across thirteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish and Greek pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -781,10 +781,10 @@ one of the clubs promoted, and a B team is never added to refill the division.
 
 **Reserve sides.** PAOK B, Olympiacos B and Asteras Tripolis B play in Super
 League 2 with `reserve_of` pointing at their seniors. A reserve can be
-relegated but never takes a promotion place, and it does not enter the Greek
+relegated but never takes a promotion place, and it never enters the Greek
 Football Cup. If its senior is relegated into Super League 2, the reserve
-leaves the playable pyramid: it reads `RELEGATED · SENIOR ENTERED THE TIER`,
-keeps its identity, and can still be drawn into the cup as a lower-tier club.
+leaves the playable pyramid: it reads `RELEGATED · SENIOR ENTERED THE TIER`
+and keeps its identity.
 
 **Europe.** At frozen rank 12, 1st goes to the Champions League play-off
 (champions path), 2nd to the Champions League third qualifying round (league

@@ -3,6 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/1887
 - Parent: https://github.com/waigore/footballsim/issues/1886
 - Docs PR: https://github.com/waigore/footballsim/pull/1944 (merged)
+- Follow-up PR: https://github.com/waigore/footballsim/pull/2051 (merged)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-03
 - Platform(s) exercised: none — documentation only
 
@@ -68,15 +69,24 @@ What those pages now say:
 
 ### In-repo docs
 
-Merged https://github.com/waigore/footballsim/pull/1944:
+Merged https://github.com/waigore/footballsim/pull/1944 first, then corrected
+by https://github.com/waigore/footballsim/pull/2051:
 
 - `docs/data.md` names Greece as the thirteenth nation (Super League 1 and 2,
-  Greek Football Cup and Greek Super Cup). The seed snapshot itself still has
-  twelve nations; the Greek rows are not in it yet.
-- `docs/deferred.md` says thirteen nations ship, and Greek Gamma Ethniki is
-  cup stubs only.
+  Greek Football Cup and Greek Super Cup). The seed snapshot now holds
+  thirteen nations, thirty-one leagues, 704 real clubs and twenty-eight
+  domestic cups and supercups, including `GFC` and `GSC`.
+- `docs/deferred.md` lists Greece among the live pyramids, says thirteen
+  nations ship, and marks Greek Gamma Ethniki as cup stubs only.
 - `docs/requirements.md` limits licensed data to the thirteen shipped pyramids
   and points at the Greece design record.
+
+### Re-review fixes
+
+- The season page no longer contradicts itself on reserve sides: PAOK B,
+  Olympiacos B and Asteras Tripolis B never enter the Greek Football Cup,
+  including after a senior club's relegation sends them out of the playable
+  pyramid. This matches the design record and the domestic cups page.
 
 ## Notes
 
