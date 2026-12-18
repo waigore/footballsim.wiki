@@ -1,7 +1,7 @@
 # Evidence — issue #1969
 
 - Issue: https://github.com/waigore/footballsim/issues/1969
-- PRs: https://github.com/waigore/footballsim/pull/2028
+- PRs: https://github.com/waigore/footballsim/pull/2028 (merged)
 - Platform(s) exercised: Linux desktop (local gd-tools), GitHub Actions tier-2
 
 ## Expected
