@@ -7,7 +7,8 @@
   commentary facts door https://github.com/waigore/footballsim/pull/1943 (merged);
   pitch geometry sheet https://github.com/waigore/footballsim/pull/2036 (merged);
   availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged);
-  restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (merged)
+  restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (merged);
+  dugout, marking, pass-volume and friendlies boot door https://github.com/waigore/footballsim/pull/2043 (merged `6d0e80e8`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -173,6 +174,54 @@ estimate: under cap — OK to open one PR for this diff
 CI on the merged PR: tests 2m5s, e2e-smoke 3m16s, static-lints, constraints-lint,
 build, ux-vlm and ai-bench-report all green.
 
+### Dugout, marking, pass-volume and friendlies boot door (PR #2043)
+
+`test_dugout_constraints`, `test_marking_constraints`,
+`test_pass_volume_constraints` and `test_friendlies_flows` each built a
+`MatchEngine` to drive a match fixture. All four now build it through
+`TestEngineBoot.match(...)`, which constructs the engine internally and accepts
+the club ids where the suite passes them. The boot door uses the same
+constructor defaults and quiet logging, so test behaviour is unchanged.
+
+`TestEngineBoot` is used by 10 suites (under the 15-suite limit), so no hub
+entry was added. The pin is unchanged because none of the four suites was
+pinned.
+
+```text
+scripts/sim/match_engine/match_engine.gd   27 -> 23   (pin stays; target <=15)
+tests/support/engine_boot.gd               6 -> 10 direct suites (limit 15)
+tests/test_dugout_constraints.gd           left the cone
+tests/test_friendlies_flows.gd             left the cone
+tests/test_marking_constraints.gd          left the cone
+tests/test_pass_volume_constraints.gd      left the cone
+```
+
+Local proof:
+
+```text
+$ gd-tools test --timeout 240 tests/test_dugout_constraints.gd tests/test_friendlies_flows.gd tests/test_marking_constraints.gd tests/test_pass_volume_constraints.gd
+[OK] All 36 test(s) passed.
+
+$ gd-tools test --timeout 240 tests/test_impact_map.gd
+[OK] All 9 test(s) passed.
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (841 .gd files, 7 hubs)
+
+$ python3 tools/lint/lint_arch.py
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1003 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 4 files (max 64), 30 churn (max 2880), 4 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+CI on the merged PR: tests 2m24s, e2e-smoke 2m36s, static-lints,
+constraints-lint, build, ux-vlm and ai-bench-report all green.
+
 ### Logs
 
 ```text
@@ -196,4 +245,6 @@ estimate: under cap — OK to open one PR for this diff
 CI on the merged PR: tests 2m10s, e2e-smoke 2m50s, static-lints,
 constraints-lint, build, ux-vlm and ai-bench-report all green.
 
-Remaining: the other narrow doors (knockout decider, stats/report narrow sheets via remaining paths) and the drive-once probe.
+Remaining: the other narrow doors (knockout decider, league season/cups
+drive-once probe, goal capture) and the remaining small-cluster direct suites
+(attributes, lineup, contact, shape, stamina).
