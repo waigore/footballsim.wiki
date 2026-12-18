@@ -7,7 +7,7 @@
   commentary facts door https://github.com/waigore/footballsim/pull/1943 (merged);
   pitch geometry sheet https://github.com/waigore/footballsim/pull/2036 (merged);
   availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged);
-  restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (open; auto-merge armed)
+  restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -169,6 +169,9 @@ $ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
 PR size: 3 files (max 64), 60 churn (max 2880), 3 suites (max 38)
 estimate: under cap — OK to open one PR for this diff
 ```
+
+CI on the merged PR: tests 2m5s, e2e-smoke 3m16s, static-lints, constraints-lint,
+build, ux-vlm and ai-bench-report all green.
 
 ### Logs
 
