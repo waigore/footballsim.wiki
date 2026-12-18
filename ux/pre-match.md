@@ -18,8 +18,9 @@ Established by [DR-20261125-14](dr-20261125-14); controls and doors by [DR-20261
 | Pitch (per side) | The expected XI in the club's own shape and kit, facing the other side; shirt number in each disc, the armband ringed in gold, surnames under the discs when the pitch is wide enough (numbers only on a narrow window) |
 | `IN GOAL` (per side) | One gold line under the pitch when the club's own keeper does not start: `IN GOAL · <NAME> · STAND-IN`. Silent when a card keeper starts ([DR-20261201-06](dr-20261201-06)) |
 | `OUT` (per side) | One line per absentee, `INJ`, `BAN` or `CUP` with the player's name and a public return: injuries in weeks or months, bans in matches, and a cup-tie reading `CUP-TIED · <competition>` or `CUP-TIED · UEFA`. No absence reads `NO ABSENCES`; a long list shows four (three on a phone) and counts the rest `+n MORE`. When the side has seven to ten fit bodies the heading appends `SHORT · N/11` |
-| Quote (per side) | The manager's name and one line — derby, recent form, table pressure or the plain respect line |
-| News strip | `◈` and a short desk blurb: derby day, title race, survival watch, the plain matchday briefing, or `FRIENDLY` for a single match |
+| Quote (per side) | The manager's name and one line inside the 46-unit quote box — richer pools cover knockout ties, derbies, title races, board pressure, good or poor form, unbeaten runs and the plain respect line |
+| `ONES TO WATCH` | A Controls-first strip directly above the news strip, at the same width, with at least 8-unit gaps below the quotes and above the news. Up to two rows on desktop (`54` units for two, `30` for one) and one row on a compact or phone viewport (`30`, or `44` for an interactive entity row). Each row reads `[CATEGORY] · [flag if club] [Entity] — [fact]`, such as `GOLDEN BOOT · HAALAND — 22 goals, 1 clear at top`. Hidden completely when no competitive stake applies, including single-match and pre-season friendlies |
+| News strip | `◈` and a short desk blurb chosen first by stake priority: knockout or 2nd-leg aggregate, derby day, title race, survival watch, pressure game, form watch, the plain matchday briefing, or `FRIENDLY` for a single match |
 | Doors | `KICK OFF` (single match) or `CONTINUE` (season Watch) as the gold primary in the top-right corner, `BACK` top-left, and `SKIP` beside the primary only while the briefing belongs to a season Watch. There is no bottom bar |
 
 ## Actions
@@ -69,3 +70,28 @@ Established by [DR-20261125-14](dr-20261125-14); controls and doors by [DR-20261
   ([UX](ux#tap-targets), [DR-20261128-02](dr-20261128-02)).
 - The news strip anchors to the bottom 12-unit inset. The bottom bar, its
   countdown and its key line no longer exist.
+- On a compact viewport the `ONES TO WATCH` strip yields before the pitches:
+  if reserving it would take either pitch below its 76-unit floor the `OUT`
+  panel drops from three rows to two (`+n MORE` counts the rest); if the strip
+  still would not fit it hides cleanly and the three `OUT` rows return.
+
+## Ones to watch
+
+The strip lists up to two further stakes on desktop and at most one on a
+compact or touch viewport. The news headline is chosen first; the strip then
+fills from remaining distinct hooks in this order:
+
+1. Knockout or 2nd-leg aggregate stakes not already named in the news.
+2. Golden Boot or scoring-race clash.
+3. Hot form or a starter one goal from a milestone.
+4. Former-club reunion starter.
+5. Starter one yellow card from a live suspension cut-off.
+6. Manager seat pressure or a club streak not already named in the news.
+
+The strip never repeats the news headline, never duplicates a player or
+category, and only names players in today's starting eleven; anyone listed
+under `OUT` or `IN GOAL · STAND-IN` is skipped. A row centred on a player is a
+player door — tap opens the Player Wiki, hold opens the Players of Interest star
+card. A single-club row carries the country flag and is a club door — tap opens
+the Club Wiki, hold opens Teams of Interest. A fixture-wide aggregate row stays
+plain text. On touch builds an interactive row is 44 design units high.

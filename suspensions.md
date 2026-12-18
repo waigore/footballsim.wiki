@@ -35,6 +35,11 @@ reach before the league season ends.
 - A threshold reached **after** its cut-off spends itself without a ban: five
   cards on matchday 25 ban nobody, and the next threshold the player can pay is
   ten. The mark is kept, so ten never pays twice for five.
+- In a watched match, the live booking commentary names a suspension only when
+  the booking actually triggers a ban under this same domestic-league
+  `5 / 10 / 15` cut-off law (`J. Rodri — 5TH BOOKING, MISSES NEXT LEAGUE
+  MATCH`). A booking after the cut-off, a cup or European booking, and a
+  second-yellow red never produce a league-ban line.
 - A second yellow is a red card for the match and counts as **two** yellows
   towards the accumulation table. Both
   outcome paths count it the same way, so a watched send-off and a background one

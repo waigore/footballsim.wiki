@@ -102,6 +102,17 @@ The commentary ticker **never** covers a control:
 
 Anything else anchored to the bottom (the "simulating · next chance" chip, the intro card) sits above the ticker, never over it.
 
+- **Measured ticker fit.** The ticker fits its body against the font's measured
+  width inside the panel's inner padding and cuts at a word boundary with an
+  ellipsis; it never guesses a character count. Season-aware copy puts the event
+  and stake first (`GOAL! B. Šeško — AGG 2–1, MUN AHEAD`,
+  `YELLOW! J. Rodri — 5TH BOOKING, MISSES NEXT LEAGUE MATCH`) so a narrow phone
+  keeps the stake.
+- **No popup duplication or rewind side effects.** A season narrative line
+  never repeats on the 3.4-second `GOAL` popup card (the gold ticker carries it),
+  and season-aware triggers never change which moments rewind in Highlights,
+  Goals Only or Full Match.
+
 ## Match views
 
 The broadcast has three views and one preference
@@ -178,6 +189,24 @@ choice is one preference, reachable three ways, and it never costs the score:
   and restored on the next launch and the next match. Chrome is shown until the
   player turns it off; the launcher's `--clear-cache` resets it.
 
+## Opening team sheet
+
+At kick-off the opening team sheet names the competition, venue, both clubs,
+their formations and their managers. When a stake applies it grows by one row
+(96 to 118 design units) and adds a centred gold subtitle such as
+`1ST v 2ND · TITLE SIX-POINTER` or `LEVEL ON AGGREGATE`.
+
+- The card is clamped inside the safe band between the scoreboard, including its
+  possession strip, and the HUD toggle pill or ticker; it never intersects
+  either.
+- On a short phone where the taller card does not fit that band, the stakes
+  subtitle drops first so the club names, formations and managers stay intact.
+- It sits on the always-visible event layer, so it survives `HIDE HUD`.
+- It holds for 5.5 seconds of real screen time and fades over 2 seconds after
+  sliding in, so Highlights and Goals Only 24x viewers can read the stakes. It
+  dismisses immediately on `SKIP`, goal, half time, extra-time break, shootout,
+  full time, stored report goal clips and live highlight rewinds.
+
 ## The whistle card
 
 Half time and full time are one card — the **whistle card** — centred over the
@@ -190,6 +219,7 @@ made it.
 | Score | `2 – 1` |
 | Clubs | `MCI · IPS` on desktop metrics |
 | Goal rows | One row per goal, with the minute and the scorer; own goals are marked `(OG)` |
+| Consequence | One soft-gold line between the goal rows and the hint, ellipsized to one line: `AS IT STANDS: HOM LEAD 2–1 ON AGG`, `AGG 1–1 · EXTRA TIME DECIDES IT`, `HOM THROUGH · AWY OUT`, or `MUN UNBEATEN IN 6` |
 | Hint | `SECOND HALF STARTS SHORTLY`, `PRESS R TO PLAY AGAIN` on a keyboard, `TAP PLAY AGAIN` on a phone whose bar is up, `TAP THE CARD TO PLAY AGAIN` on a phone with the chrome hidden, or the season's `TAP` / `PRESS SPACE TO RETURN TO THE SEASON` ([DR-20261126-11](dr-20261126-11), [DR-20261126-20](dr-20261126-20)) |
 
 - **Desktop** lists the goals in two columns: the home side left, the visitors
@@ -205,6 +235,19 @@ made it.
   it has, keeping the title and the score and dropping the goal rows and the hint.
 - A watched league fixture keeps this card until the player dismisses it
   ([DR-20261125-03](dr-20261125-03)), so the summary is read, not glimpsed.
+- **Consequence squeeze ladder.** The card prioritises, in order: the title,
+  score and action hint; as many goal rows as the band holds; and the consequence
+  line only when it still fits without removing a goal row or growing past the
+  band. On a squeezed card or a high-scoring phone match the consequence drops
+  before any goal row or hint, and a squeezed card never paints a clipped hint
+  below its edge.
+- **Phase truth.** Half time states stakes as provisional only (`AS IT STANDS: …`,
+  `LEVEL ON AGGREGATE`) and never a settled streak or final finish. The
+  extra-time break shows live knockout or aggregate stakes (`AGG 1–1 · EXTRA TIME
+  DECIDES IT`). A live shootout and an abandoned match print no consequence. Full
+  time states settled outcomes — club streaks, knockout progression or
+  elimination using the shootout winner when penalties decided the tie, and cup
+  wins — while same-day league positions stay `AS IT STANDS: …`.
 - **A hidden HUD's card is the door it names** ([DR-20261126-11](dr-20261126-11)).
   With the chrome fully gone the bar's `PLAY AGAIN` has left with it, so a phone's
   full-time card says `TAP THE CARD TO PLAY AGAIN` and the whole card answers the
