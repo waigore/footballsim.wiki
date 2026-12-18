@@ -1,7 +1,7 @@
 # Evidence — issue #1674
 
 - Issue: https://github.com/waigore/footballsim/issues/1674 (part of #1533, container #1529)
-- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (merged `e6350055`); fold batch 5 https://github.com/waigore/footballsim/pull/2041 (open)
+- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (merged `e6350055`); fold batch 5 https://github.com/waigore/footballsim/pull/2041 (merged `af476ec3`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -79,7 +79,7 @@ Tier 1 on the PR: all required checks passed (`static-lints` 56 s,
 `constraints-lint` 13 s, `tests` 1m45s, `e2e-smoke` 2m32s, `ux-vlm` 8 s,
 `build` 30 s, `ai-bench-report` 23 s).
 
-### Fold batch 5 (PR #2041, open)
+### Fold batch 5 (PR #2041, merged `af476ec3`)
 
 The academy UI suite moved its eight tests and stand-in host into
 `test_wiki_season`, which shares the wiki save fixture and screen subject, and
@@ -105,7 +105,7 @@ Local checks:
 
 ## Notes
 
-Fold batch 5 ([#2041](https://github.com/waigore/footballsim/pull/2041), open):
+Fold batch 5 ([#2041](https://github.com/waigore/footballsim/pull/2041), merged `af476ec3`):
 `test_academy_ui` folded into `test_wiki_season`; `interest_layer` 2-hop cone
 27 -> 26, `league_screen` direct stays at 18, so the pin stays.
 
