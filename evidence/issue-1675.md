@@ -6,7 +6,8 @@
   offside-mark chain split https://github.com/waigore/footballsim/pull/1940 (merged);
   commentary facts door https://github.com/waigore/footballsim/pull/1943 (merged);
   pitch geometry sheet https://github.com/waigore/footballsim/pull/2036 (merged);
-  availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged)
+  availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged);
+  restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (open; auto-merge armed)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -127,6 +128,48 @@ the merged PR: tests 1m58s, e2e-smoke 3m34s, static-lints, constraints-lint,
 build, ux-vlm and ai-bench-report all green. The `--check-complete` graph check
 passes with 7 hubs.
 
+### Restart-kicks and stats boot door (PR #2042)
+
+`test_match_restart_kicks` and `test_match_stats` each built a `MatchEngine` in
+their local fixture helper and the stats snapshot test. Both now build it
+through `TestEngineBoot.match(seed)`, which constructs the engine internally,
+so neither suite names `MatchEngine` directly anymore. Test behaviour is
+unchanged; the helper results are dynamic locals, the same pattern the
+availability boot-door slice used.
+
+`TestEngineBoot` is used by 6 suites (under the 15-suite limit), so no hub entry
+was added. The pin drops the two stale suite lines and stays.
+
+```text
+scripts/sim/match_engine/match_engine.gd   29 -> 27   (pin stays; target <=15)
+tests/support/engine_boot.gd               4 -> 6 direct suites (limit 15)
+tests/test_match_restart_kicks.gd          left the cone
+tests/test_match_stats.gd                  left the cone
+```
+
+Local proof:
+
+```text
+$ gd-tools test tests/test_match_stats.gd tests/test_match_restart_kicks.gd
+[OK] All 31 test(s) passed.
+
+$ gd-tools test tests/test_impact_map.gd
+[OK] All 9 test(s) passed.
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (841 .gd files, 7 hubs)
+
+$ python3 tools/lint/lint_arch.py --base origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1003 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 3 files (max 64), 60 churn (max 2880), 3 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
 ### Logs
 
 ```text
@@ -150,4 +193,4 @@ estimate: under cap — OK to open one PR for this diff
 CI on the merged PR: tests 2m10s, e2e-smoke 2m50s, static-lints,
 constraints-lint, build, ux-vlm and ai-bench-report all green.
 
-Remaining: the other narrow doors and the drive-once probe.
+Remaining: the other narrow doors (knockout decider, stats/report narrow sheets via remaining paths) and the drive-once probe.
