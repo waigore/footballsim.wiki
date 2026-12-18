@@ -6,6 +6,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | #1923 World Pulse living arcs and manager hot-seat pressure (container; covers #1924–#1926) | ready for review (merged #1948, #1996, #2016, #2020, #2021) | [evidence/issue-1923](evidence/issue-1923) |
 | #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | ready for review (merged #1932, #1934) | [evidence/issue-1919](evidence/issue-1919) |
+| #1927 Season-aware pre-match briefings and live broadcast commentary (container; covers #1928–#1929) | ready for review (merged #2029, #2031, #2032) | [evidence/issue-1927](evidence/issue-1927) |
+| #1928 Data: Read-once match narrative context and season-aware broadcast commentary | ready for review (merged #2029, #2031) | [evidence/issue-1928](evidence/issue-1928) |
+| #1929 UX: Enriched Pre-Match subplots, kick-off stakes banner, and HT/FT consequence lines | ready for review (merged #2032) | [evidence/issue-1929](evidence/issue-1929) |
 
 | #1003 Strict availability across XI, bench and friendlies (container) | ready for review | [evidence/issue-1003](evidence/issue-1003) |
 | #1805 START SEASON lands on day-1 fixtures with no ToI clubs | ready for review (merged #1806) | [evidence/issue-1805](evidence/issue-1805) |
