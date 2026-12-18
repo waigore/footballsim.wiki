@@ -1,7 +1,7 @@
 # Evidence — issue #1674
 
 - Issue: https://github.com/waigore/footballsim/issues/1674 (part of #1533, container #1529)
-- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (merged `e6350055`)
+- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (merged `e6350055`); fold batch 5 https://github.com/waigore/footballsim/pull/2041 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -79,7 +79,35 @@ Tier 1 on the PR: all required checks passed (`static-lints` 56 s,
 `constraints-lint` 13 s, `tests` 1m45s, `e2e-smoke` 2m32s, `ux-vlm` 8 s,
 `build` 30 s, `ai-bench-report` 23 s).
 
+### Fold batch 5 (PR #2041, open)
+
+The academy UI suite moved its eight tests and stand-in host into
+`test_wiki_season`, which shares the wiki save fixture and screen subject, and
+the separate file is deleted. Both pristines mint into the same scratch save
+folder under distinct snapshot names, and each academy test restores its own
+snapshot explicitly.
+
+Measured on `main` `e6350055` vs the branch:
+
+```text
+interest_layer.gd 2-hop cone    27 -> 26
+league_overwrite.gd 2-hop cone  20 -> 20
+league_screen.gd direct suites  18 -> 18
+```
+
+Local checks:
+
+- `select_impacted_tests.py --check-complete`: graph impact complete (841 `.gd`
+  files, 7 hubs).
+- Merged `test_wiki_season`: 40 tests pass, 24.6 s.
+- `lint_arch.py`, `lint_no_comments.py`, `lint_docs_words.py`, and
+  `lint_pr_size.py --estimate` (2 files, 705 churn, 2 suites): all clean.
+
 ## Notes
+
+Fold batch 5 ([#2041](https://github.com/waigore/footballsim/pull/2041), open):
+`test_academy_ui` folded into `test_wiki_season`; `interest_layer` 2-hop cone
+27 -> 26, `league_screen` direct stays at 18, so the pin stays.
 
 Fold batch 4 ([#2040](https://github.com/waigore/footballsim/pull/2040), merged `e6350055`):
 `test_multi_ui` folded into `test_multi_league`; `interest_layer` 2-hop cone
