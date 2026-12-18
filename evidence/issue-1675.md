@@ -318,7 +318,7 @@ the direct cone only because `TestEngineBoot` and `TestMatchProbe` construct a
 internals. Both this issue and #1533 rule out wrapper peels. The pin deletion
 does not stand on its own until the real doors land.
 
-### Availability envelope doors (PR #2050, open)
+### Availability envelope doors (PR #2050, merged)
 
 The three availability suites now drive `TestMatchEnvelope`, a drive-once probe
 that constructs the engine, drives one match, settles the watch and returns
@@ -367,3 +367,57 @@ Remaining after this slice: the other raw-engine wrapper consumers —
 `test_match_stats`, `test_pass_volume_constraints`, `test_pitch_geometry`,
 `test_stamina_law` — each needs a real narrow door, an envelope probe or a
 genuine fold.
+
+### Watched-match envelope doors (PR #2052, open)
+
+`test_league_season`, `test_league_cups` and `test_friendlies_flows` now drive
+`TestMatchEnvelope` helpers that build the match internally and return facts
+only — never the engine:
+
+- `finish_active(seed, home, away, home_goals, away_goals)` records a finished
+  watch into the active season and returns the stored score.
+- `finish_late(seed, home, away)` runs the late-match fast skip, returning the
+  zero-budget and completed flags, final phase and score.
+- `finish_substituted_goals`, `finish_skipped_goal` and `finish_assisted_goal`
+  stage the watched goal, substitution and assist paths and return the scorer,
+  away scorer, helper and bench facts the suites assert on.
+- `finish_shootout(season, ...)`, `finish_recorded(season, ...)` and
+  `finish_friendly(season, ...)` settle the cup, league and friendly watch
+  paths and return the facts (pens, score, hurt key).
+
+```text
+raw-engine wrapper suites   15 -> 12   (TestMatchProbe 8 -> 6, TestEngineBoot 7 -> 6)
+TestMatchEnvelope consumers  3 -> 6    (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_league_season.gd               wrapper removed
+tests/test_league_cups.gd                 wrapper removed
+tests/test_friendlies_flows.gd            wrapper removed
+```
+
+Local proof:
+
+```text
+$ gd-tools test --timeout 240 --parallel 3 tests/test_league_season.gd tests/test_league_cups.gd tests/test_friendlies_flows.gd
+[OK] All 53 test(s) passed.
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (843 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1005 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 4 files (max 64), 284 churn (max 2880), 6 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: the other raw-engine wrapper consumers —
+`test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
+`test_knockout_constraints`, `test_lineup_constraints`,
+`test_marking_constraints`, `test_match_contact_constraints`,
+`test_match_restart_kicks`, `test_match_stats`, `test_pass_volume_constraints`,
+`test_pitch_geometry`, `test_stamina_law` — each needs a real narrow door, an
+envelope probe or a genuine fold.
