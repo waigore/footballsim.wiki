@@ -9,7 +9,7 @@
   availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged);
   restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (merged);
   dugout, marking, pass-volume and friendlies boot door https://github.com/waigore/footballsim/pull/2043 (merged `6d0e80e8`);
-  match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (open)
+  match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (merged `0865af08`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -276,7 +276,11 @@ $ gd-tools test --timeout 400 tests/test_lineup_constraints.gd
 
 The 9-suite coverage run passed the other seven suites (186 tests); the two
 heavy suites above timed out only while another job saturated the four-core
-box and passed solo.
+box and passed solo. CI on the merged PR: tests 4m23s, e2e-smoke 3m24s,
+static-lints 51s, constraints-lint 14s, build 26s, ux-vlm 23s and
+ai-bench-report 22s all green.
+
+Remaining: none. The hub is closed and the pin is deleted; ready for review.
 
 ### Logs
 
