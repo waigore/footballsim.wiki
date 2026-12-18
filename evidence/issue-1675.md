@@ -5,7 +5,8 @@
   kit-colour door https://github.com/waigore/footballsim/pull/1936 (merged `be410276`);
   offside-mark chain split https://github.com/waigore/footballsim/pull/1940 (merged);
   commentary facts door https://github.com/waigore/footballsim/pull/1943 (merged);
-  pitch geometry sheet https://github.com/waigore/footballsim/pull/2036 (open)
+  pitch geometry sheet https://github.com/waigore/footballsim/pull/2036 (merged);
+  availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -102,6 +103,30 @@ tests/test_pitch_geometry.gd                left the cone
 
 Impacted tier-1 suites: 15 suites, 675 tests passed locally.
 
+### Availability and injury boot door (PR #2038)
+
+`test_league_rules`, `test_season_availability` and `test_availability_constraints`
+each built a `MatchEngine` for one injury or watch-settlement check. They now
+build it through `TestEngineBoot`, which takes the home and away club ids, so
+`test_availability_constraints` keeps its own fixture pair. None of the three
+suites names the engine anymore, so all three left the direct cone.
+
+`TestEngineBoot` is used by 4 suites (under the 15-suite limit), so no hub entry
+was added. The pin stays.
+
+```text
+scripts/sim/match_engine/match_engine.gd   33 -> 30   (pin stays; target <=15)
+tests/support/engine_boot.gd               1 -> 4 direct suites (limit 15)
+tests/test_availability_constraints.gd      left the cone
+tests/test_league_rules.gd                  left the cone
+tests/test_season_availability.gd           left the cone
+```
+
+Impacted tier-1 suites: 4 suites, 143 tests passed locally in 71.83 s. CI on
+the merged PR: tests 1m58s, e2e-smoke 3m34s, static-lints, constraints-lint,
+build, ux-vlm and ai-bench-report all green. The `--check-complete` graph check
+passes with 7 hubs.
+
 ### Logs
 
 ```text
@@ -125,4 +150,4 @@ estimate: under cap — OK to open one PR for this diff
 CI on the merged PR: tests 2m10s, e2e-smoke 2m50s, static-lints,
 constraints-lint, build, ux-vlm and ai-bench-report all green.
 
-Remaining: the narrow doors, the drive-once probe and the availability doors.
+Remaining: the other narrow doors and the drive-once probe.
