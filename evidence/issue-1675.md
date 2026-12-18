@@ -8,7 +8,8 @@
   pitch geometry sheet https://github.com/waigore/footballsim/pull/2036 (merged);
   availability and injury boot door https://github.com/waigore/footballsim/pull/2038 (merged);
   restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (merged);
-  dugout, marking, pass-volume and friendlies boot door https://github.com/waigore/footballsim/pull/2043 (merged `6d0e80e8`)
+  dugout, marking, pass-volume and friendlies boot door https://github.com/waigore/footballsim/pull/2043 (merged `6d0e80e8`);
+  match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -221,6 +222,61 @@ estimate: under cap — OK to open one PR for this diff
 
 CI on the merged PR: tests 2m24s, e2e-smoke 2m36s, static-lints,
 constraints-lint, build, ux-vlm and ai-bench-report all green.
+
+### Match-engine hub closure (PR #2046)
+
+The eight remaining small-cluster direct suites — `test_attributes`,
+`test_clip_wait`, `test_knockout_constraints`, `test_league_cups`,
+`test_league_season`, `test_lineup_constraints`,
+`test_match_contact_constraints` and `test_stamina_law` — built
+`MatchEngine` directly. They now build it through the new `TestMatchProbe`
+door (`tests/support/match_probe.gd`), which constructs the engine internally
+and forwards `match(seed, home, away, narrator, rules)` and `parry_away(...)`.
+The door is used by 8 suites (limit 15), so no hub entry was added, and
+`TestEngineBoot` stays at 10 direct suites.
+
+The `scripts/sim/match_engine/match_engine.gd` pin is deleted. Direct suites
+drop 23 -> 15, so the file is no longer a hub (allowlist 7 -> 6 hubs).
+
+```text
+scripts/sim/match_engine/match_engine.gd   23 -> 15   (pin deleted)
+tests/support/match_probe.gd               0 -> 8 direct suites (limit 15)
+tests/test_attributes.gd                   left the cone
+tests/test_clip_wait.gd                    left the cone
+tests/test_knockout_constraints.gd         left the cone
+tests/test_league_cups.gd                  left the cone
+tests/test_league_season.gd                left the cone
+tests/test_lineup_constraints.gd           left the cone
+tests/test_match_contact_constraints.gd    left the cone
+tests/test_stamina_law.gd                  left the cone
+```
+
+Local proof:
+
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (842 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py --base origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1004 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 10 files (max 64), 174 churn (max 2880), 9 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ gd-tools test --timeout 400 tests/test_league_cups.gd
+[OK] All 23 test(s) passed.
+
+$ gd-tools test --timeout 400 tests/test_lineup_constraints.gd
+[OK] All 46 test(s) passed.
+```
+
+The 9-suite coverage run passed the other seven suites (186 tests); the two
+heavy suites above timed out only while another job saturated the four-core
+box and passed solo.
 
 ### Logs
 
