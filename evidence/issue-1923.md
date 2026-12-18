@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1923
 - Sub-issues: https://github.com/waigore/footballsim/issues/1924 · https://github.com/waigore/footballsim/issues/1925 · https://github.com/waigore/footballsim/issues/1926
-- PRs: https://github.com/waigore/footballsim/pull/1948 (data, merged) · https://github.com/waigore/footballsim/pull/1996 (formal verification, merged) · https://github.com/waigore/footballsim/pull/2016 (World Pulse core UX, merged) · https://github.com/waigore/footballsim/pull/2020 (Pulse drawer entry, merged) · https://github.com/waigore/footballsim/pull/2021 (Jobs/Manager pressure UX, merged)
+- PRs: https://github.com/waigore/footballsim/pull/1948 (data, merged) · https://github.com/waigore/footballsim/pull/1996 (formal verification, merged) · https://github.com/waigore/footballsim/pull/2016 (World Pulse core UX, merged) · https://github.com/waigore/footballsim/pull/2020 (Pulse drawer entry, merged) · https://github.com/waigore/footballsim/pull/2021 (Jobs/Manager pressure UX, merged) · https://github.com/waigore/footballsim/pull/2033 (card door layering and baseline URL fix)
 - Platform(s) exercised: headless macOS tests; live 1600×900 captures for league-hub, league-drawer, league-pulse, league-jobs, manager page, league-transfers and encyclopedia; layout suites cover desktop 1600×900, compact phone 913×411 and narrow phone 411×913.
 
 ## Expected
@@ -37,6 +37,12 @@ gd-tools test tests/test_world_pulse.gd tests/test_pulse_constraints.gd
 
 gd-tools test tests/test_league_pulse_ui.gd tests/test_ui_league_drawer.gd
 [OK] All 37 test(s) passed.
+
+gd-tools test tests/test_league_pulse_ui.gd
+[OK] All 11 test(s) passed.
+
+gd-tools test tests/test_ui_league_drawer.gd tests/test_jobs_ui.gd
+[OK] All 49 test(s) passed.
 
 gd-tools test tests/test_jobs_ui.gd tests/test_jobs.gd
 [OK] All 47 test(s) passed.
