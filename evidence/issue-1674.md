@@ -1,7 +1,7 @@
 # Evidence — issue #1674
 
 - Issue: https://github.com/waigore/footballsim/issues/1674 (part of #1533, container #1529)
-- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (open)
+- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (merged `e6350055`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -49,7 +49,7 @@ Local checks:
 Tier 1 on the PR: `tests` passed in 2m27s; `e2e-smoke` passed in 2m50s; all
 required checks passed.
 
-### Fold batch 4 (PR #2040, open)
+### Fold batch 4 (PR #2040, merged `e6350055`)
 
 The multi-league UI suite moved its 19 tests and stand-in screens into
 `test_multi_league`, which already owns the two-league season fixture, and the
@@ -75,9 +75,13 @@ Local checks:
 - `lint_arch.py`, `lint_no_comments.py`, `lint_docs_words.py`, and
   `lint_pr_size.py --estimate` (2 files, 1011 churn, 2 suites): all clean.
 
+Tier 1 on the PR: all required checks passed (`static-lints` 56 s,
+`constraints-lint` 13 s, `tests` 1m45s, `e2e-smoke` 2m32s, `ux-vlm` 8 s,
+`build` 30 s, `ai-bench-report` 23 s).
+
 ## Notes
 
-Fold batch 4 ([#2040](https://github.com/waigore/footballsim/pull/2040), open):
+Fold batch 4 ([#2040](https://github.com/waigore/footballsim/pull/2040), merged `e6350055`):
 `test_multi_ui` folded into `test_multi_league`; `interest_layer` 2-hop cone
 28 -> 27, `league_screen` direct stays at 18, so the pin stays.
 
