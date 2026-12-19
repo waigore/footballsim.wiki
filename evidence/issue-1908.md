@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1908
 - Parent: https://github.com/waigore/footballsim/issues/1907
-- Docs PR: https://github.com/waigore/footballsim/pull/2058
+- Docs PR: https://github.com/waigore/footballsim/pull/2058 (merged)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261219-01
 - Platform(s) exercised: none — documentation only
 
@@ -82,10 +82,11 @@ What those pages now say:
 ### In-repo docs
 
 `docs/deferred.md` now names the Eliteserien / OBOS-ligaen pyramid as designed
-and documented ahead of the seed, pointing at `DR-20261219-01` and #1907. The
-seed still holds thirteen nations, which stays correct until the Norway data
-issue lands; `docs/data.md` will name Norway as shipped at that point, as the
-issue asks.
+and documented ahead of the seed, pointing at `DR-20261219-01` and #1907
+(https://github.com/waigore/footballsim/pull/2058, merged `b3c7c3eb`). The seed
+still holds thirteen nations, which stays correct until the Norway data issue
+lands; `docs/data.md` will name Norway as shipped at that point, as the issue
+asks.
 
 ## Notes
 

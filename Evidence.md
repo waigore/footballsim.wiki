@@ -21,7 +21,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1694 Contact-realistic save and block rebounds (container; covers #1695, #1696) | ready for review (merged #1711) | [evidence/issue-1694](evidence/issue-1694) |
 | Issue | Status | Page |
 |-------|--------|------|
-| #1908 Wiki: Norwegian Eliteserien / OBOS-ligaen, NM Cupen, calendar rollover, NFF quota, UEFA rank 11 | in progress (wiki pushed; docs #2058) | [evidence/issue-1908](evidence/issue-1908) |
+| #1908 Wiki: Norwegian Eliteserien / OBOS-ligaen, NM Cupen, calendar rollover, NFF quota, UEFA rank 11 | ready for review (wiki pushed; merged #2058) | [evidence/issue-1908](evidence/issue-1908) |
 | #1892 Czech leagues through Chance Národní Liga + MOL Cup + UEFA (container; #1893 wiki, #1894 data, #1895 sim, #1896 UX) | in progress (seed #1951; sim and UX follow) | [evidence/issue-1892](evidence/issue-1892) |
 | #1886 Greek leagues through Super League 2 + domestic cups + UEFA (container; #1887–#1890) | ready for review (merged wiki/data/sim/UX stack) | [evidence/issue-1886](evidence/issue-1886) |
 | #1887 Wiki: Greek Super League 1 / 2, cups, non-EU rules, head-to-head, UEFA rank 12 | ready for review (wiki + merged #1944, #2051) | [evidence/issue-1887](evidence/issue-1887) |

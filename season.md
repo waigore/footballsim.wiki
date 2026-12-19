@@ -150,8 +150,8 @@ The named invariants are [Friendlies constraints](Friendlies-constraints)
 - Leaving a watched match before full time does not cancel it: the engine plays
   the rest out at its fastest and the result is saved as if full time had been
   reached. Until it lands, the hub says it is finishing the match.
-- The season ends when no active competition has a fixture pending: the clock
-  stops on the podium, which reads one section per league.
+- A season ends when no competition in its **cycle** has a fixture pending: the
+  clock stops on that cycle's podium, which reads one section per league.
 
 ### Season Start and the shared clock
 
