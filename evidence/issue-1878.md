@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1878
 - Sub-issues: [#1879](https://github.com/waigore/footballsim/issues/1879), [#1880](https://github.com/waigore/footballsim/issues/1880), [#1881](https://github.com/waigore/footballsim/issues/1881), [#1882](https://github.com/waigore/footballsim/issues/1882)
-- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073) (all merged)
+- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101) (all merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux)
 
 ## Expected
@@ -29,14 +29,42 @@ extra time then penalties), the venue on the final tie and bracket plus the
 home-edge cancellation, the three-up / three-down swap with a clean geometry
 scan, the TSL-only skip, and the rules-drift guard.
 
-### Formal verification (season geometry)
+### TFF A-list foreign quotas and repair (merged #2100)
 
-`C-GEOM-13` is in the registry, prose mirror, ownership map and plant corpus,
-and the pyramid oracle checks the 1. Lig ladder shape:
+```text
+$ gd-tools test tests/test_turkey_registration.gd
+9 passed, 0 failed
+```
+
+`TSL` now holds at most 28 slot-counted players, 14 foreigners and 10 senior
+foreigners with at least 14 Turkish players; `TL1` holds at most 28, 8
+foreigners and 6 senior foreigners with at least 18 Turkish players. Any
+non-Turkish nationality is foreign (no EU exemption), under-21 players take no
+slot but stay in the foreign totals, and the senior cutoff rolls with the
+season. Signing past a cap lands a registration outcome (`foreign_cap` /
+`senior_foreign_cap`) rather than a refused transfer; repair sheds only the
+excess senior foreigners and protects the Turkish and two-keeper floors.
+
+The impacted set (14 suites, 288 tests) passed locally and in CI tier 1
+(tests job 4m 27s).
+
+### Formal verification (season geometry and market)
+
+`C-GEOM-13` is in the season-geometry registry, prose mirror, ownership map and
+plant corpus, and the pyramid oracle checks the 1. Lig ladder shape:
 
 ```text
 $ python3 tools/constraints/check.py --domain season_geometry --check --plants --print-summary
 13 predicates, 13 with tiers, 0 deferred, 12 plants, 1 controls, 6 alloy maps
+```
+
+`C-ELIG-17` is in the market registry, prose mirror and ownership map (merged
+#2101); the listing oracle checks TSL/TL1 clubs and treats `foreign_cap`,
+`senior_foreign_cap` and `domestic_min` as review-only registration outcomes:
+
+```text
+$ python3 tools/constraints/check.py --domain market --check --plants --print-summary
+78 predicates, 78 with tiers, 0 deferred, 70 plants, 1 controls, 38 alloy maps
 ```
 
 ```text
@@ -44,10 +72,11 @@ $ gd-tools test tests/test_season_geometry_constraints.gd tests/test_turkey_pyra
 41 passed, 0 failed
 ```
 
-### CI tier 1
-
-The merge of #2073 passed all required checks, including the impacted test set
-(14 suites, 6m 54s), static lints, constraints lint, build and e2e smoke.
+```text
+$ gd-tools test tests/test_conditions_constraints.gd tests/test_market_constraints.gd \
+    tests/test_squad_list.gd tests/test_turkey_registration.gd
+78 passed, 0 failed
+```
 
 ### Merged PR themes so far
 
@@ -59,10 +88,13 @@ The merge of #2073 passed all required checks, including the impacted test set
 | TFF Art. 9 head-to-head order | #2001 |
 | Turkish competition chrome labels | #2006 |
 | 1. Lig play-off ladder, neutral final and C-GEOM-13 | #2073 |
+| TFF A-list foreign quotas, domestic floor and repair | #2100 |
+| Market quota predicate C-ELIG-17 | #2101 |
 | e2e all-leagues leg budget with the twelfth nation | #1937 |
 
 ## Notes
 
-Status: in progress. Still open on the container: the foreign A-list and
-matchday rules, the Season 1 `TK` exemption and live UEFA `TUR` access on #1881,
-the UX sub-issue #1882, and the wiki sub-issue #1879.
+Status: in progress. Still open on the container: the `TL1` 6-on-pitch cap and
+relaxation trigger, the Season 1 `TK` exemption, live UEFA `TUR` access and the
+lineup formal predicate on #1881, the UX sub-issue #1882, and the wiki
+sub-issue #1879.
