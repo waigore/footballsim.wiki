@@ -14,7 +14,8 @@
   watched-match envelope doors https://github.com/waigore/footballsim/pull/2052 (merged `b0c3e86c`);
   bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`);
   marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056 (merged `85aae7ef`);
-  contact constraints envelope probes https://github.com/waigore/footballsim/pull/2057 (merged `6133727c`)
+  contact constraints envelope probes https://github.com/waigore/footballsim/pull/2057 (merged `6133727c`);
+  restart-kicks envelope probes https://github.com/waigore/footballsim/pull/2060 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -624,3 +625,59 @@ still take a raw engine back from `TestEngineBoot` / `TestMatchProbe` —
 permanent full-engine suites named in the issue). Those need real narrow doors
 so a match_engine change selects them through the graph; the direct count alone
 does not cover them.
+
+### Restart-kicks envelope probes (PR #2060, open)
+
+`test_match_restart_kicks` no longer takes a raw `MatchEngine` back from
+`TestEngineBoot`. It drives fact-only `TestMatchEnvelope` probes that build the
+engine internally and return plain facts:
+
+- `restart_kickoff(seed, lone_taker)` starts a kickoff, optionally sends off
+  every mate but the taker, executes the restart and returns the phase, pass
+  delta, ball owner and taker ids.
+- `restart_throw_in(seed, spot)` places a nearby mate, executes the throw-in
+  and returns the phase and recorded play kind.
+- `restart_goal_kick(seed, possession, short_outlet)` executes the goal kick,
+  optionally staging a nearby outlet, and returns the phase, ball speed and
+  pass delta.
+- `restart_corner(seed, short_routine)` optionally applies the short-corner
+  tactic and stages a runner, then returns the kick kind, routine and cross
+  delta.
+- `restart_penalty(seed)` takes the penalty and returns the kick kind, whether
+  `penalty_taken` was announced and the phase.
+
+```text
+raw-engine wrapper suites   8 -> 7   (TestEngineBoot 4 -> 3, TestMatchProbe 4)
+TestMatchEnvelope consumers  10 -> 11  (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_match_restart_kicks.gd          wrapper removed
+```
+
+Local proof:
+
+```text
+$ gd-tools test tests/test_match_restart_kicks.gd --timeout 240
+[OK] All 8 test(s) passed.
+
+$ gd-tools test --parallel 4 --timeout 240 <all 11 impacted suites>
+[OK] All 263 test(s) passed.  (285.93s)
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (843 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py --base origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1005 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 2 files (max 64), 206 churn (max 2880), 11 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: six shared-door wrapper suites plus the permanent
+`test_clip_wait` — `test_attributes`, `test_clip_wait`,
+`test_dugout_constraints`, `test_knockout_constraints`, `test_match_stats`,
+`test_pitch_geometry`, `test_stamina_law` — each needs a real narrow door, an
+envelope probe or a genuine fold.
