@@ -16,7 +16,9 @@
   marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056 (merged `85aae7ef`);
   contact constraints envelope probes https://github.com/waigore/footballsim/pull/2057 (merged `6133727c`);
   restart-kicks envelope probes https://github.com/waigore/footballsim/pull/2060 (merged);
-  dugout envelope probes https://github.com/waigore/footballsim/pull/2063 (open)
+  dugout envelope probes https://github.com/waigore/footballsim/pull/2063 (merged `5c2a5dca`);
+  TestEngineBoot retirement https://github.com/waigore/footballsim/pull/2064 (merged `5c965052`);
+  stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -744,3 +746,61 @@ Remaining after this slice: five shared-door wrapper suites plus the permanent
 `test_knockout_constraints`, `test_match_stats`, `test_pitch_geometry`,
 `test_stamina_law` — each needs a real narrow door, an envelope probe or a
 genuine fold.
+
+### Stamina envelope probes (PR #2066, open)
+
+On `main` after #2064, four suites still took a raw `MatchEngine` back from
+`TestMatchProbe`. `test_stamina_law` no longer does: it drives fact-only
+`TestMatchEnvelope` probes that build and tick the engine internally and return
+plain facts:
+
+- `stamina_exertion_facts(seed)` runs the jogger/runner loop and returns the
+  keeper and runner stamina.
+- `stamina_carried_start(seed, club, away, player_id, condition)` builds the
+  carried-condition match and returns whether the player reached the engine and
+  his starting stamina.
+- `stamina_substitute_entry(seed, condition)` stages the bench substitution and
+  returns the bench-found, off-removed, entered flags and the entrant's stamina.
+- `stamina_half_time_cap(seed, start_stamina)` runs the half-time top-up and
+  returns the lowest and highest stamina.
+- `stamina_most_tired(seed)` returns the picked and tired player ids.
+- `stamina_watched_carry(seed, home, away, ticks)` ticks the match, applies the
+  engine conditions and returns the end stamina and stored condition.
+- `stamina_seeded_bounds(seed, carried, ticks)` ticks the match and returns the
+  low/high stamina bounds.
+
+```text
+raw-engine wrapper suites   4 -> 3   (TestMatchProbe 4 -> 3)
+TestMatchEnvelope consumers  14 -> 15  (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_stamina_law.gd                 wrapper removed
+```
+
+Local proof:
+
+```text
+$ python3 tools/ci/dep_graph.py --names scripts/sim/match_engine/match_engine.gd tests/support/match_probe.gd tests/support/match_envelope.gd
+scripts/sim/match_engine/match_engine.gd                      15    55       15 1
+tests/support/match_probe.gd                                   3     3        3 1
+tests/support/match_envelope.gd                               15    15       15 1
+
+$ gd-tools test --timeout 240 tests/test_stamina_law.gd
+[OK] All 31 test(s) passed.
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (844 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1006 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 2 files (max 64), 298 churn (max 2880), 15 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: three wrapper suites — `test_attributes`,
+`test_clip_wait`, `test_knockout_constraints` — each needs a real narrow door,
+an envelope probe or a genuine fold, and `match_probe.gd` is then deleted.
