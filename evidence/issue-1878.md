@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1878
 - Sub-issues: [#1879](https://github.com/waigore/footballsim/issues/1879), [#1880](https://github.com/waigore/footballsim/issues/1880), [#1881](https://github.com/waigore/footballsim/issues/1881), [#1882](https://github.com/waigore/footballsim/issues/1882)
-- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073) (merged or in flight)
-- Platform(s) exercised: headless gd-tools + constraints lint (macOS)
+- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073) (all merged)
+- Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux)
 
 ## Expected
 
@@ -15,17 +15,17 @@ the Season 1 `TK` exemption; and live UEFA rank-10 access after season one.
 
 ## Proof
 
-### 1. Lig play-off ladder (#2073)
+### 1. Lig play-off ladder (merged #2073)
 
 ```text
 $ gd-tools test tests/test_turkey_pyramid.gd
-11 passed, 0 failed
+10 passed, 0 failed
 ```
 
 The suite covers the 3rd–7th ladder shape (one-leg quarters for 4th v 7th and
 5th v 6th at the higher club, two-leg semi-final with the lower regular-season
 place hosting first, neutral one-leg final at the Atatürk Olympic Stadium with
-extra time then penalties), the neutral venue on the final tie fixture and
+extra time then penalties), the venue on the final tie and bracket plus the
 home-edge cancellation, the three-up / three-down swap with a clean geometry
 scan, the TSL-only skip, and the rules-drift guard.
 
@@ -41,16 +41,13 @@ $ python3 tools/constraints/check.py --domain season_geometry --check --plants -
 
 ```text
 $ gd-tools test tests/test_season_geometry_constraints.gd tests/test_turkey_pyramid.gd
-42 passed, 0 failed
+41 passed, 0 failed
 ```
 
-### Impacted regression set
+### CI tier 1
 
-```text
-$ gd-tools test --parallel 4 --timeout 240 <22 impacted suites>
-424 passed, 0 failed (first set); 42 passed, 0 failed (season geometry + Turkey);
-30 passed, 0 failed (Greece pyramid + live UEFA)
-```
+The merge of #2073 passed all required checks, including the impacted test set
+(14 suites, 6m 54s), static lints, constraints lint, build and e2e smoke.
 
 ### Merged PR themes so far
 
