@@ -21,6 +21,7 @@
   stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (merged `f1d5162e`)
   knockout envelope probes https://github.com/waigore/footballsim/pull/2068 (merged `bf98d3ea`)
   attribute and clip-wait envelope probes https://github.com/waigore/footballsim/pull/2069 (merged `5e57c90f`)
+  fact-only watched-match settlement https://github.com/waigore/footballsim/pull/2070 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -945,3 +946,40 @@ $ grep -c match_engine tools/arch/arch_test_hubs.toml
 `match_engine.gd` has 15 direct suites (the intended permanent full-engine
 set), its pin is deleted, no new hub entry exists, and the big five remain
 separate. Ready for review.
+
+### Fact-only watched-match settlement (PR #2070)
+
+Review revision slice. `LeagueSettle.watch_facts` now settles player lines and
+availability from plain per-club appearance facts; the engine adapter
+`LeagueSettle.watch` extracts those facts and forwards. `test_availability_constraints`
+and `test_season_availability` call the production door directly, so neither
+suite names `MatchEngine` or `TestMatchEnvelope` any more. Suites still on the
+test envelopes drop from 18 to 16.
+
+```text
+selected graph suites                   4 suites
+gd-tools test                           121 tests passed in 39.75 s
+tests/support/match_envelope.gd         not touched in this PR
+```
+
+Local proof:
+
+```text
+$ gd-tools test --parallel 4 --timeout 240 tests/test_availability_constraints.gd tests/test_player_form.gd tests/test_season_availability.gd tests/test_stamina_law.gd
+[OK] All 121 test(s) passed.  (39.75s)
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (846 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1008 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 3 files (max 64), 113 churn (max 2880), 4 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+PR: https://github.com/waigore/footballsim/pull/2070
