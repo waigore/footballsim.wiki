@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2072 Goal ball caught inside the conceding net for the whole celebration | in progress (PR #2095 open) | [evidence/issue-2072](evidence/issue-2072) |
 | #2079 Keeper save rebounds leave at a share of shot speed and stay near the keeper | in progress (PR #2096 open) | [evidence/issue-2079](evidence/issue-2079) |
 | #2074 Flat news card layout and full ux-vlm screen coverage (container; covers #2075–#2076) | in progress (PR #2093 open) | [evidence/issue-2074](evidence/issue-2074) |
 | #2061 CI tier 2: gate failed on main | ready for review (merged #2062) | [evidence/issue-2061](evidence/issue-2061) |

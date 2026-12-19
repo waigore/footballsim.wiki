@@ -54,6 +54,7 @@ cites them.
 | C-PHASE-34 | After a goal kick is awarded, and on every restart tick until the kick after movement, every opponent stands outside the kicking side's penalty area; the award moves anyone inside straight out to the 18-yard line at his own width, a target inside is clamped there, and an opponent already outside is never pulled in. | A, B, C |
 | C-PHASE-35 | During a throw-in, goal kick, corner or free kick hold, every non-taker teammate of the restart side stands at least 3.0 m from the restart spot on every restart tick after movement; the award pushes anyone inside 3.35 m out to 3.35 m, a target inside is clamped to the floor, a teammate already outside is never pulled in, and the taker and assigned corner runners are exempt. | A, B, C |
 | C-PHASE-36 | A keeper's feet possession inside his own penalty area is never stripped during the two-second distribution window that opens when he gains the ball there (a goal kick kept or received, a back-pass control, a parry played with the feet, or a catch put down) and ends when he releases it or the window expires, whichever comes first; after the window he is an ordinary carrier and normal tackles apply. | A, B, C |
+| C-PHASE-37 | During the goal phase, from the scoring tick through every tick until the kick-off, the ball stays on the turf (z = 0) inside the conceding goal's net (0 to GOAL_D = 2.1 m past that goal line and within GOAL_W = 7.32 m across mid-width, inset 0.35 m from the back and side netting), rebounding with damping off the back and side netting and never exiting back onto the pitch. | A, B |
 
 Tiers name the proof that owns the predicate:
 
@@ -89,6 +90,28 @@ and time.
 helper. A penalty a keeper holds and carries over his own line is an own goal
 with no penalty mark, and any helper is a different player on the scoring side
 inside the sixteen-second window ([DR-20261203-13](https://github.com/waigore/footballsim/wiki/dr-20261203-13)).
+
+## The goal net
+
+`C-PHASE-37` keeps the ball in the conceding goal's net for the whole goal
+phase ([DR-20261219-05](dr-20261219-05)). The net is 2.1 m deep and 7.32 m wide,
+and the ball's back and side collision planes are inset 0.35 m from the drawn
+netting, so the drawn ball sits cradled inside the mesh. The conceding side's
+defending end names the net, so half-time and extra-time side swaps, own goals
+and end-of-period penalties all use the goal that was breached; a harness that
+forces the goal phase without a recorded conceding side falls back to the nearest
+end. On the scoring tick the ball sits on the turf (`z = 0`, `vz = 0`,
+`spin = 0`), keeps 20% of its incoming horizontal speed and is resolved against
+those bounds. On every goal-phase tick it rolls at 55% speed with normal ground
+deceleration and rebounds off the back or side netting at 0.25 normal
+restitution with 0.45 tangential damping; the mouth clamps at the goal line with
+its pitch-ward speed zeroed and lateral speed damped by 0.45. Live watched
+replays and synthesized goal highlight clips record engine frames directly, so
+both show the same contained ball with no view-side override. Penalty shootouts
+and AUTO scoreline matches carry no ball flight and are unchanged. The oracle
+checks `"goal"` on the scoring tick and the dedicated `"goal_net"` scope on each
+goal-phase tick without re-planting the goal-once check; the seeded suite drives
+both ends, side swaps, own goals and end-of-period penalties.
 
 ## The dead-ball restart
 

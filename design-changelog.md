@@ -1,3 +1,8 @@
+## DR-20261219-05 — A goal's ball is caught inside the conceding net for the whole celebration
+- **Change:** once a goal is scored, the ball stays on the turf inside the conceding goal's net (2.1 m deep, collision planes inset 0.35 m) for the whole 3.4-second celebration, rebounding off the back and side netting at 0.25 normal restitution with 0.45 tangential damping and never crossing back onto the pitch.
+- **Impact:** Wiki: Match, Open play, Match phase constraints, Design Records, Design Changelog, evidence/issue-2072; code: `match_pitch_sheet.gd`, `match_goal_line_sheet.gd`, `match_engine_ball.gd`, `match_engine_rules.gd`, `match_engine_clock.gd`, `match_phase_constraints.gd`, `pitch_paint.gd`, `C-PHASE-37` registry/plants/tests; issue #2072.
+- **Record:** [DR-20261219-05](dr-20261219-05)
+
 ## DR-20261219-04 — Keeper save rebounds leave at a share of shot speed and stay near the keeper
 - **Change:** All three keeper save rebound paths (goal-line save, claim parry, and end-of-period penalty parry) now leave at a handling-scaled share of incoming shot speed (0.25 weak down to 0.12 strong, ±6% seeded draw) capped at 4.5 m/s with a softened pop-up (`z = 0.25 m`, `vz = 0.55 m/s`), so untouched rebounds settle 3–12 m from the save spot.
 - **Impact:** Wiki: Open play, Match contact constraints, Design Records, Design Changelog, evidence/issue-2079; code: `attr_keeper.gd`, `match_engine_rules.gd`, `match_engine_actions.gd`, `match_engine_period_penalty.gd`, `match_contact_constraints.gd`, constraint registry/plants/tests; issue #2079 (PR #2096).

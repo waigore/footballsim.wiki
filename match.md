@@ -81,7 +81,7 @@ An empty bundle is a sandbox match at clear 1.0.
 | `restart` | Dead ball; AI shapes; restart wait/execute → `play` |
 | `play` | Manager poll → AI → move → ball physics → interactions → rules → possession → trails → emergency keeper |
 | dead ball | At `restart`, `goal`, a break or a shootout the engine fills an empty keeper slot: a bench keeper (one change, no window) or a stand-in by the published order (free) |
-| `goal` | Celebrate ~3.4s, then kick-off for conceding side |
+| `goal` | Celebrate ~3.4s with the ball kept on the turf inside the conceding goal's net (2.1 m deep, 0.35 m inset), rebounding softly off the back and side netting; then kick-off for conceding side |
 | `half_time` | `tick()` returns until `begin_second_half()` |
 | `et_break` | After 90 or after the first extra-time period; `tick()` returns until `resume_after_break()`. Both breaks are free dugout moments: the manager may change without spending a stoppage |
 | `shootout` | Clock frozen; a kick every 3 s, best of five then sudden death, until one side cannot be caught |
@@ -158,4 +158,6 @@ behind it: [DR-20261125-01](dr-20261125-01).
 
 ## Pitch constants
 
-L=105, W=68, GOAL_W=7.32, GOAL_H=2.44, BOX_D=16.5, PEN_D=11, center (52.5, 34).
+L=105, W=68, GOAL_W=7.32, GOAL_H=2.44, GOAL_D=2.1, BOX_D=16.5, PEN_D=11, center (52.5, 34).
+The match engine and the pitch renderer read the same `GOAL_D`, so the drawn
+net and the simulated net never drift apart ([DR-20261219-05](dr-20261219-05)).

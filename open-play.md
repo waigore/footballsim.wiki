@@ -142,6 +142,20 @@ The goal mouth is a plane, and the frame around it is real geometry
 | Within `0.17 m` of a post, or the same band over the bar | **Woodwork**: credited to the shooting side, ball rebounds into play, no restart |
 | Anything else over the line | Corner or goal kick, by last touch |
 
+Once a goal is scored, the ball stays on the turf inside the conceding goal's
+net for the whole 3.4-second celebration ([DR-20261219-05](dr-20261219-05)). The
+net is 2.1 m deep and 7.32 m wide, with its back and side collision planes inset
+0.35 m from the drawn netting. On the scoring tick the ball sits on the turf
+(`z = 0`, `vz = 0`, `spin = 0`), keeps 20% of its incoming horizontal speed and
+is resolved against those bounds. On every goal-phase tick it rolls at 55% speed
+with normal ground deceleration and rebounds deterministically off the back and
+side netting at 0.25 normal restitution with 0.45 tangential damping, never
+crossing back onto the pitch; a rebound that reaches the goal line is clamped
+there with its pitch-ward speed zeroed and lateral speed damped by 45%. Live
+replays and goal highlight clips record those engine frames directly, so both
+show the same contained ball. Penalty shootouts and AUTO scoreline matches have
+no ball flight and are unchanged.
+
 ## xG and on target
 
 **A team's xG is the goals its chances are worth.** Each shot carries exactly
