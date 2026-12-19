@@ -14,6 +14,7 @@
   watched-match envelope doors https://github.com/waigore/footballsim/pull/2052 (merged `b0c3e86c`);
   bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`);
   marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056 (merged `85aae7ef`)
+  contact constraints envelope probes https://github.com/waigore/footballsim/pull/2057 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -532,3 +533,54 @@ Remaining after this slice: the other nine raw-engine wrapper consumers —
 `test_match_restart_kicks`, `test_match_stats`, `test_pitch_geometry`,
 `test_stamina_law` — each needs a real narrow door, an envelope probe or a
 genuine fold.
+
+
+### Contact constraints envelope probes (PR #2057, open)
+
+`test_match_contact_constraints` no longer takes a raw `MatchEngine` back from
+`TestMatchProbe`. It drives fact-only `TestMatchEnvelope` probes that build the
+engine internally and return plain facts:
+
+- `contact_line_save(seed, gk_spot)` stages the goal-line shot and returns the
+  save event count, keeper stretch and position distances, the rebound's
+  distance from the crossing and x velocity, the score and breach list.
+- `contact_block_run(seed_start, blocker_offset, seed_count)` stages the
+  shot-block lane (searching seeds for the first block, or a fixed seed for the
+  unreachable lane) and returns block detection, blocker and rebound distances
+  against the stretch, velocity direction and movement facts, and breaches.
+
+```text
+raw-engine wrapper suites   9 -> 8   (TestMatchProbe 5 -> 4)
+TestMatchEnvelope consumers  9 -> 10  (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_match_contact_constraints.gd   wrapper removed
+```
+
+Local proof:
+
+```text
+$ gd-tools test --timeout 240 tests/test_match_contact_constraints.gd
+[OK] All 13 test(s) passed.
+
+$ gd-tools test --timeout 240 --parallel 3 <all 10 impacted suites>
+[OK] All 255 test(s) passed.  (303.42s)
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (843 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py --base-ref origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1005 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 2 files (max 64), 244 churn (max 2880), 10 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: the other raw-engine wrapper consumers —
+`test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
+`test_knockout_constraints`, `test_match_restart_kicks`, `test_match_stats`,
+`test_pitch_geometry`, `test_stamina_law` — each needs a real narrow door, an
+envelope probe or a genuine fold.
