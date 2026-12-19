@@ -1,7 +1,7 @@
 # Evidence — issue #2079
 
 - Issue: https://github.com/waigore/footballsim/issues/2079
-- PRs: https://github.com/waigore/footballsim/pull/2096 (open; auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/2096 (merged 2026-12-19T12:34:09Z)
 - Design Record: [DR-20261219-04](https://github.com/waigore/footballsim/wiki/dr-20261219-04)
 - Platform(s) exercised: macOS headless simulation, tests, e2e smoke, and 64-match calibration census (shared sim code for desktop and mobile)
 
@@ -99,4 +99,4 @@ H/D/A vs pre-tune: 0.434 (0.421..0.461) / 0.207 (0.169..0.209) / 0.359 (0.351..0
 
 - Headless sim and rule change only (no UI screens changed).
 - Wiki pages updated: `open-play`, `match-contact-constraints`, `design-records`, `design-changelog`, `dr-20261219-04`, `Evidence`, `evidence/issue-2079`.
-- Waiting on PR #2096 checks and squash auto-merge before flipping status to `ready for review` and labelling #2079 `resolved`.
+- PR #2096 passed all 8 required CI checks (`automerge`, `static-lints`, `constraints-lint`, `build`, `ai-bench-report`, `ux-vlm`, `e2e-smoke`, `tests`) and squash-merged into `main`. All issue tasks are complete; ready for review.
