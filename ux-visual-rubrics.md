@@ -9,8 +9,10 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 - **Desktop** screenshots only (wiki Evidence raw image URLs + live CI captures).
 - **No screen excludes** — every catalogue screen is graded.
 - **Fail-closed:** every `scripts/ui/**/*.gd` maps to a screen’s `scripts:` list or `support_paths` (shrink-only helpers). Incomplete maps fail tier-1 `ux-vlm` and tier-2 `ux-vlm-catalogue`.
+- **Pose-to-catalogue parity:** every pose captured by `_catalogue_shot("<id>")` in `tools/shots/scenarios/match.gd` must be a graded screen in `tools/ux_vlm/screens.yaml`, every catalogue screen must have a matching `_catalogue_shot("<id>")`, every catalogue screen must be independently capturable with `--screens=<id>` without requesting a sibling screen, and every season screen id must be listed in `_season_block()`’s `need_season` list.
+- **Script ownership:** each UI script maps to the screen(s) whose screenshot actually displays it. Dedicated sheet, view and card scripts never ride an unrelated sibling screen; shared board and chrome helpers stay listed on every screen that draws with them.
 - **Live capture:** CI grades Godot/xvfb PNGs (`shots/ux_vlm/<id>.png`), not frozen baselines. Baselines are reference only.
-- PR gate: live capture of affected screens (cap = catalogue size, ≤24); Evidence URL SHA-256 must match the capture; VLM grades the live PNG. Tier-2: full live catalogue.
+- PR gate: live capture of affected screens (cap = catalogue size, ≤30); Evidence URL SHA-256 must match the capture; VLM grades the live PNG. Tier-2: full live catalogue.
 
 ## Criteria
 
@@ -34,12 +36,14 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 | `fixture-picker` | flow | **KICK OFF** |
 | `pre-match` | flow | **KICK OFF** or **CONTINUE** |
 | `league-hub` | flow | **CONTINUE**, right-hand side |
+| `league-interest-news` | flow | **CONTINUE**, right-hand side |
 | `new-league` | flow | **CREATE SEASON** |
+| `league-setup` | flow | **SKIP** or **START SEASON**, right-hand side |
 | `league-podium` | flow | **NEW SEASON** |
 | `quit-confirm` | flow | **QUIT** or **YES** |
 | `match-hud` | overlay | none — other rubrics only |
 | `match-hud-hidden` | overlay | none — other rubrics only; chrome gone, pitch action present ([DR-20261127-04](dr-20261127-04)) |
-| `settings`, `load-league`, `match-report`, `league-system`, `league-stats`, `league-interest`, `league-europe`, `league-cups`, `league-transfers`, `league-jobs`, `league-news`, `league-pulse`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
+| `settings`, `load-league`, `match-report`, `league-system`, `league-stats`, `league-interest`, `league-player-interest`, `league-europe`, `league-conmebol`, `league-cups`, `league-transfers`, `league-jobs`, `league-jobs-pick`, `league-news`, `league-pulse`, `league-rules`, `league-table`, `league-calendar`, `encyclopedia` | browse | **BACK** is acceptable |
 
 `tools/ux_vlm/screens.yaml` carries the same map as `kind` + `primary_cta` and
 is validated on load, so a flow screen cannot ship without a CTA. The grader
@@ -59,18 +63,24 @@ press/behaviour test.
 | `match-hud-hidden` | Match HUD hidden | `hud*.gd` |
 | `league-hub` | League hub (with the header search field) | `league_screen.gd`, `league_sheet.gd`, `search_*.gd`, `ui/components/search_overlay.gd`, … |
 | `new-league` | New League wizard | `league_start_sheet.gd`, `start_board.gd`, `league_wizard_actions.gd`, … |
+| `league-setup` | Set up teams of interest | `league_setup_sheet.gd`, `league_setup_view.gd`, `league_setup_confirm.gd`, `interest_board.gd`, … |
 | `load-league` | Load League | `league_start_sheet.gd`, `start_board.gd`, `league_save_doors.gd`, … |
 | `match-report` | Match / day report | `league_report_sheet.gd`, `report_board.gd`, … |
 | `league-podium` | Season podium | `league_podium_*.gd` |
 | `league-system` | System sheet | `league_system.gd`, `system_board.gd`, … |
 | `league-stats` | Stats sheet | `league_stats_sheet.gd`, `stats_board.gd`, … |
-| `league-interest` | Teams of interest | `league_interest_sheet.gd`, `interest_board.gd`, … |
+| `league-interest` | Teams of interest | `league_interest_sheet.gd`, `interest_board.gd`, `interest_rows.gd`, … |
+| `league-interest-news` | ToI News | `league_interest_news_sheet.gd`, `interest_news_board.gd`, `interest_news_card.gd`, `league_interest_news_view.gd`, … |
+| `league-player-interest` | Players of interest | `league_player_interest_sheet.gd`, `interest_sheet.gd`, `interest_board.gd`, … |
 | `league-europe` | Europe | `league_europe_*.gd`, `europe_*_board.gd`, … |
+| `league-conmebol` | CONMEBOL | `league_conmebol_sheet.gd`, `league_conmebol_view.gd`, `europe_stage_board.gd`, … |
 | `league-cups` | Domestic cups | `league_cup*.gd`, `cup_draw_board.gd`, … |
 | `league-transfers` | Transfers / deal / war | `league_transfer_sheet.gd`, `market_board.gd`, `league_deal_sheet.gd`, `league_war_sheet.gd`, … |
 | `league-news` | News | `league_news_sheet.gd` |
-| `league-jobs` | Jobs hub | `league_jobs_sheet.gd`, `market_board.gd`, `market_board_rows.gd`, … |
+| `league-jobs` | Jobs hub | `league_jobs_sheet.gd`, `league_job_sheet.gd`, `market_board.gd`, `market_board_rows.gd`, … |
+| `league-jobs-pick` | Appoint manager | `league_job_pick_sheet.gd`, `league_board_sheet.gd`, `market_board.gd`, … |
 | `league-pulse` | World Pulse | `league_pulse_sheet.gd`, `league_pulse_view.gd`, `pulse_board.gd`, `pulse_arc_card.gd`, `pulse_pill.gd`, … |
+| `league-rules` | Competition rules and qualification | `league_rules_sheet.gd`, `league_rules_doors.gd`, `rules_board.gd`, … |
 | `league-table` | League table | `league_table_*.gd`, `table_board.gd`, … |
 | `league-calendar` | League calendar | `league_calendar*.gd`, … |
 | `encyclopedia` | Encyclopedia (with its own search field) | `wiki_*.gd`, `search_*.gd`, `ui/components/search_overlay.gd`, … |

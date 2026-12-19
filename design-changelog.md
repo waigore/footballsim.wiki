@@ -1,3 +1,13 @@
+## DR-20261219-03 — Every captured UX pose is graded and each UI script maps to the screen that shows it
+- **Change:** the UX visual catalogue grows from 27 to 30 screens (adding `league-interest-news`, `league-jobs-pick` and `league-setup`), every captured pose must match a graded screen and be independently capturable, and each UI script maps only to the screen that displays it.
+- **Impact:** Wiki: UX — Visual rubrics, UX — League season, Design Records, Design Changelog, evidence/issue-2074; code: `tools/ux_vlm/screens.yaml`, `tools/ux_vlm/check_screens.py`, `tools/ux_vlm/README.md`, `tools/ux_vlm/test_catalogue.py`, `tools/shots/scenarios/match.gd`; issue #2074 (#2076).
+- **Record:** [DR-20261219-03](dr-20261219-03)
+
+## DR-20261219-02 — Flat ToI News cards use four clear bands with an inline club flag
+- **Change:** injury, suspension, job and club-level transfer cards on ToI News keep a 96-unit desktop / 104-unit touch card with four bands at baselines 17, 38, 58 and 78, an 11-unit flag inline before the club name (flush at the inset when no flag exists), `NEW` right-aligned beside the club, and 8-unit right-edge clearance for the badge, club name and text.
+- **Impact:** Wiki: UX — League season, UX — Visual rubrics, Design Records, Design Changelog, evidence/issue-2074; code: `scripts/ui/interest_news_card.gd`, `tests/test_league_interest_news.gd`; issue #2074 (#2075).
+- **Record:** [DR-20261219-02](dr-20261219-02)
+
 ## DR-20261219-01 — Norway is the seventeenth licensed nation, with a calendar-year league and an Aug–May cup
 - **Change:** Norway ships Eliteserien (`ELS`: 16 clubs, 30 matchdays, March–November calendar year, 15th–16th down, 14th into a two-leg final) and OBOS-ligaen (`OBO`: 16 clubs, 30 matchdays, 1st–2nd up, 3rd–6th single-leg step-ladder then a two-leg final against `ELS` 14th, closed floor, no B teams), the 64-club Aug–May NM Cupen (all 64 enter round 1, Ullevaal Stadion final, no Super Cup) and a generalized calendar-year rollover cycle that settles Norway in December while the NM Cupen and standard European leagues roll in June; NFF GD → GF → head-to-head tiebreaks, a max-9 non-locally-trained A-list rule and rank-11 UEFA places replace the five `NOR` stubs through a cross-cycle June lookup.
 - **Impact:** Wiki: Season, Domestic cups and supercups, UEFA club competitions, Registration and associations, Multi-season, Season geometry constraints, Simulation rules, Home, Design Records, Design Changelog, evidence/issue-1908; code lands on the data, sim and UX sub-issues; issue #1907.
