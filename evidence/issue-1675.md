@@ -13,8 +13,8 @@
   availability envelope doors https://github.com/waigore/footballsim/pull/2050 (merged `cbf189f4`);
   watched-match envelope doors https://github.com/waigore/footballsim/pull/2052 (merged `b0c3e86c`);
   bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`);
-  marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056 (merged `85aae7ef`)
-  contact constraints envelope probes https://github.com/waigore/footballsim/pull/2057 (open)
+  marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056 (merged `85aae7ef`);
+  contact constraints envelope probes https://github.com/waigore/footballsim/pull/2057 (merged `6133727c`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -584,3 +584,43 @@ Remaining after this slice: the other raw-engine wrapper consumers —
 `test_knockout_constraints`, `test_match_restart_kicks`, `test_match_stats`,
 `test_pitch_geometry`, `test_stamina_law` — each needs a real narrow door, an
 envelope probe or a genuine fold.
+
+### Verification on merged main (2026-12-19, `6133727c`)
+
+PR #2057 merged after its branch was brought up to date; all eight checks are
+green (`tests` 5m9s, `e2e-smoke` 3m27s, `static-lints` 58s, `build` 29s,
+`ux-vlm` 26s, `constraints-lint` 11s, `ai-bench-report` 12s, `automerge` 5s).
+
+```text
+$ python3 tools/lint/lint_arch.py --base-ref origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 -c "<dep_graph direct_suite_consumers>"
+scripts/sim/match_engine/match_engine.gd  15 direct suites
+tests/test_engine_rules.gd, tests/test_goal_highlights.gd,
+tests/test_hud_chrome.gd, tests/test_injury_replacement.gd,
+tests/test_managers.gd, tests/test_match_ai_choices.gd,
+tests/test_match_engine_fuzz.gd, tests/test_match_floor.gd,
+tests/test_match_laws.gd, tests/test_match_mode.gd,
+tests/test_match_movement_fuzz.gd, tests/test_match_phase_constraints.gd,
+tests/test_match_report_constraints.gd, tests/test_match_shape_constraints.gd,
+tests/test_tactics.gd
+
+$ grep -c match_engine tools/arch/arch_test_hubs.toml
+0
+```
+
+The 15 direct suites are the intended permanent full-engine consumers. The pin
+is deleted and no other hub entry was added. The big five
+(`test_match_phase_constraints`, `test_match_engine_fuzz`,
+`test_match_report_constraints`, `test_hud_chrome`, `test_match_laws`) remain
+separate suites.
+
+Still open against the issue's "every door actually lands" bar: seven suites
+still take a raw engine back from `TestEngineBoot` / `TestMatchProbe` —
+`test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
+`test_knockout_constraints`, `test_match_restart_kicks`, `test_match_stats`,
+`test_pitch_geometry`, `test_stamina_law` (`test_clip_wait` is one of the
+permanent full-engine suites named in the issue). Those need real narrow doors
+so a match_engine change selects them through the graph; the direct count alone
+does not cover them.
