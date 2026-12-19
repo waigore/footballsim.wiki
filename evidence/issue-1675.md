@@ -15,7 +15,8 @@
   bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`);
   marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056 (merged `85aae7ef`);
   contact constraints envelope probes https://github.com/waigore/footballsim/pull/2057 (merged `6133727c`);
-  restart-kicks envelope probes https://github.com/waigore/footballsim/pull/2060 (open)
+  restart-kicks envelope probes https://github.com/waigore/footballsim/pull/2060 (merged);
+  dugout envelope probes https://github.com/waigore/footballsim/pull/2063 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -681,3 +682,65 @@ Remaining after this slice: six shared-door wrapper suites plus the permanent
 `test_dugout_constraints`, `test_knockout_constraints`, `test_match_stats`,
 `test_pitch_geometry`, `test_stamina_law` — each needs a real narrow door, an
 envelope probe or a genuine fold.
+
+### Dugout envelope probes (PR #2063, open)
+
+`test_dugout_constraints` no longer takes a raw `MatchEngine` back from
+`TestEngineBoot`. It drives fact-only `TestMatchEnvelope` probes that build the
+engine internally and return plain facts:
+
+- `dugout_choose(seed, minute, score, team, trigger, levers, risk)` sets the
+  profile levers and optional risk, asks the dugout tactics chooser for one
+  trigger and returns the proposed change dictionary.
+- `dugout_card(seed, minute, team, red)` sends one card event and returns the
+  tactic-change counts before and after plus the last decision reason.
+- `dugout_poll(seed, minute, score, stamina, ticks, step)` ticks the manager
+  poll and returns the decision reasons only.
+- `dugout_snapshot(seed, other_seed, minute, press_delta, reason)` applies one
+  tactics change, snapshots it, restores it into a fresh engine and returns the
+  before/after manager dictionaries, the decisions equality flag and the stored
+  reason.
+- `dugout_momentum_pair(seed, minute, score, momentum_a, momentum_b, stamina)`
+  ticks two identical matches with different momentum and returns decisions and
+  tactics-board equality flags.
+
+```text
+raw-engine wrapper suites   7 -> 6   (shared-door 6 -> 5, permanent clip_wait stays)
+TestMatchEnvelope consumers  11 -> 12  (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_dugout_constraints.gd           wrapper removed
+```
+
+Local proof:
+
+```text
+$ gd-tools test tests/test_dugout_constraints.gd
+[OK] All 11 test(s) passed.  (1.81s)
+
+$ gd-tools test --timeout 240 --parallel 4 <all 12 impacted suites>
+205 passed in 338.24s; test_lineup_constraints and test_league_cups timed out
+under other agents' CPU load and passed solo:
+$ gd-tools test --timeout 600 tests/test_lineup_constraints.gd
+[OK] All 46 test(s) passed.  (166.59s)
+$ gd-tools test --timeout 600 tests/test_league_cups.gd
+[OK] All 23 test(s) passed.  (182.89s)
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (845 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1007 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 2 files (max 64), 177 churn (max 2880), 12 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: five shared-door wrapper suites plus the permanent
+`test_clip_wait` — `test_attributes`, `test_clip_wait`,
+`test_knockout_constraints`, `test_match_stats`, `test_pitch_geometry`,
+`test_stamina_law` — each needs a real narrow door, an envelope probe or a
+genuine fold.
