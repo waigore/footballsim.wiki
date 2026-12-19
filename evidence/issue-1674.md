@@ -1,7 +1,7 @@
 # Evidence — issue #1674
 
 - Issue: https://github.com/waigore/footballsim/issues/1674 (part of #1533, container #1529)
-- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (merged `e6350055`); fold batch 5 https://github.com/waigore/footballsim/pull/2041 (merged `af476ec3`)
+- PRs: first fold batch https://github.com/waigore/footballsim/pull/1885 (merged); fold batch 4 https://github.com/waigore/footballsim/pull/2040 (merged `e6350055`); fold batch 5 https://github.com/waigore/footballsim/pull/2041 (merged `af476ec3`); final slice https://github.com/waigore/footballsim/pull/2065 (merged `4a1b3689`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -103,6 +103,40 @@ Local checks:
 - `lint_arch.py`, `lint_no_comments.py`, `lint_docs_words.py`, and
   `lint_pr_size.py --estimate` (2 files, 705 churn, 2 suites): all clean.
 
+### Final slice — re-dooring and pin retirement (PR #2065, merged `4a1b3689`)
+
+Four suites stopped mounting `LeagueScreen` so the two UI cones fell to the cap,
+and the `scripts/ui/league_screen.gd` hub pin was deleted.
+
+- `test_league_pulse_ui` reads pulse and interest mode strings from `LeagueModes`
+  (which gains `MODE_PULSE`) and hands its one live-screen test to
+  `test_league_interest_news`.
+- `test_clip_wait` drives `LeagueWatch` through a small fake screen host.
+- `test_market_finance` checks the currency switch through `WikiModel`; the live
+  click path stays in `test_wiki_screen`.
+- `test_league_sheets` drops its picker and pre-match header checks (now in
+  `test_ui_theme` and `test_ui_pre_match`) and uses `LeagueUiState` for the
+  default wizard name.
+
+Measured on `main` `5e57c90f` after the merge:
+
+```text
+scripts/ui/league_screen.gd direct suites        9   (at most 15; pin deleted)
+scripts/ui/interest_layer.gd nearest suites     15   (at most 15; 2-hop and hub-BFS)
+scripts/ui/league_overwrite.gd nearest suites   14   (at most 15; 2-hop and hub-BFS)
+tools/arch/arch_test_hubs.toml hubs              5   (was 6)
+```
+
+Local checks:
+
+- `select_impacted_tests.py --check-complete`: graph impact complete (846 `.gd`
+  files, 5 hubs).
+- PR #2065 required checks: all passed (`static-lints`, `constraints-lint`,
+  `tests`, `e2e-smoke`, `ux-vlm`, `build`, `ai-bench-report`, `automerge`).
+- The allowlist change deletes only the `league_screen.gd` section; no new pin
+  and no suite added to `scratch` / `season_mint`, so the #1658 pairing rule
+  holds.
+
 ## Notes
 
 Fold batch 5 ([#2041](https://github.com/waigore/footballsim/pull/2041), merged `af476ec3`):
@@ -128,9 +162,10 @@ stays.
 The `test_league_busy` -> `test_league_advance_date` fold from the same issue is
 deferred. Putting all three suites in one file reached 260 s process time
 against the 240 s per-suite timeout (56 tests, 186 s test time plus fixture
-setup), so that fold needs its own slice.
+setup), so that fold needs its own slice. The final slice (#2065) reached the
+cone targets by re-dooring instead, so no merged survivor exceeds the per-suite
+timeout.
 
-The hub pin is unchanged and still shrink-only. Remaining acceptance for this
-issue is the `interest_layer` / `league_overwrite` cones down to 15 and
-`league_screen` down to 15 direct suites, which needs the remaining fold pairs
-and re-dooring described in the issue.
+All acceptance items are met after #2065: `interest_layer` 15 nearest suites,
+`league_overwrite` 14 nearest suites, `league_screen` 9 direct suites with its
+pin deleted. The issue is marked `resolved` for verification.
