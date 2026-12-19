@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1889
 - Parent: https://github.com/waigore/footballsim/issues/1886
-- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099) (open)
+- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099), [#2105](https://github.com/waigore/footballsim/pull/2105) (open)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS)
 
 ## Expected
@@ -24,10 +24,11 @@ season one. Formal geometry, market and lineup checks stay green.
   (`SENIOR ENTERED THE TIER`), sends the bottom four to the closed floor, and
   refills Super League 2 to 16 from senior Gamma Ethniki stubs. The summary
   stamps the filial reason.
-- **Cups and Europe ([#2098](https://github.com/waigore/footballsim/pull/2098)):**
+- **Cups and Europe ([#2098](https://github.com/waigore/footballsim/pull/2098), [#2105](https://github.com/waigore/footballsim/pull/2105)):**
   Greece is in `LeagueCup.COUNTRY_LEAGUES` and `LEAGUE_TIER` (so rollover
   pools, calendar shifts, lower-tier hosting and two-leg semi-final seeding
-  read GFC/GSC); Cup and league screens use `LeagueCupActive.ids`. Third-place
+  read GFC/GSC); cup pools and Cup/league screens use `LeagueCupActive.ids`;
+  the Greek cup pool skips reserve sides. Third-place
   and lower-tier Greek Cup winners keep the Europa League play-off slot;
   1st/2nd-place winners pass it down from fourth.
 - **Head-to-head ([#2097](https://github.com/waigore/footballsim/pull/2097)):**
@@ -81,6 +82,6 @@ All 35 domains and the cross-domain pass passed.
 
 ## Notes
 
-Gap-fix PRs #2098 and #2099 are open; this page will be marked ready once they
+Gap-fix PRs #2098, #2099 and #2105 are open; this page will be marked ready once they
 merge. Screens and labels are on #1890.
 Container evidence: https://github.com/waigore/footballsim/wiki/evidence/issue-1886

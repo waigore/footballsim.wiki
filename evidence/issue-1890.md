@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1890
 - Parent: https://github.com/waigore/footballsim/issues/1886
-- PRs: [#2014](https://github.com/waigore/footballsim/pull/2014), [#2023](https://github.com/waigore/footballsim/pull/2023), [#2022](https://github.com/waigore/footballsim/pull/2022) (merged); gap-fix PR [#2098](https://github.com/waigore/footballsim/pull/2098) (open)
+- PRs: [#2014](https://github.com/waigore/footballsim/pull/2014), [#2023](https://github.com/waigore/footballsim/pull/2023), [#2022](https://github.com/waigore/footballsim/pull/2022) (merged); gap-fix PR [#2105](https://github.com/waigore/footballsim/pull/2105) (open)
 - Platform(s) exercised: desktop 1600×900 shots (macOS and CI); mobile shares the same table, encyclopedia and registration paths
 
 ## Expected
@@ -81,5 +81,5 @@ part of the passing Greece suites on #2098 / #2099
 
 ## Notes
 
-Gap-fix PR #2098 is open; this page will be marked ready once it merges.
+Gap-fix PR #2105 is open; this page will be marked ready once it merges.
 Container evidence: https://github.com/waigore/footballsim/wiki/evidence/issue-1886

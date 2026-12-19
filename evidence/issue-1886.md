@@ -23,8 +23,8 @@ Formal geometry / market / lineup checks stay green. Seed data carries a real
 |-------|------|--------|
 | Wiki | [evidence/issue-1887](issue-1887) | ready for review |
 | Data | [evidence/issue-1888](issue-1888) | gap fixes open (#2097) |
-| Simulation + formal | [evidence/issue-1889](issue-1889) | gap fixes open (#2098, #2099) |
-| Screens | [evidence/issue-1890](issue-1890) | gap fixes open (#2098) |
+| Simulation + formal | [evidence/issue-1889](issue-1889) | gap fixes open (#2098, #2099, #2105) |
+| Screens | [evidence/issue-1890](issue-1890) | gap fix open (#2105) |
 
 Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-03
 
@@ -33,7 +33,8 @@ Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-03
 | Slice | PR | Content |
 |-------|----|---------|
 | Data / calendar / H2H / formal | [#2097](https://github.com/waigore/footballsim/pull/2097) | ESPN GSL rosters + Big-4 rating mapping, real 26-round March calendar, seed checks, band-locked H2H, generalized C-GEOM-12 and Greek C-GEOM-04/05/10, Greek screenshot scenario |
-| Simulation / cups / UI reachability | [#2098](https://github.com/waigore/footballsim/pull/2098) | GSL/GSL2 direct swap, B-team skip/drop/refill, Greek cup maps, UEFA slot pass-down, Cup/league screen active ids, RULES H2H caption |
+| Simulation / UEFA | [#2098](https://github.com/waigore/footballsim/pull/2098) | GSL/GSL2 direct swap, B-team skip/drop/refill, Greek cup pool reserve filter, UEFA slot pass-down |
+| Cups / screen reachability / RULES | [#2105](https://github.com/waigore/footballsim/pull/2105) | Greek `COUNTRY_LEAGUES`/`LEAGUE_TIER`, `LeagueCupActive.ids` on cup pools and league screens, two-leg cup bracket legs, RULES H2H caption |
 | Non-EU registration + matchday bench | [#2099](https://github.com/waigore/footballsim/pull/2099) | cap-aware repair (U21 exempt, outfield before GK), birth-date admission, bench/live-sub five-non-EU cap |
 
 ### Seed
