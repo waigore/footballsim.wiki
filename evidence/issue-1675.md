@@ -19,6 +19,7 @@
   dugout envelope probes https://github.com/waigore/footballsim/pull/2063 (merged `5c2a5dca`);
   TestEngineBoot retirement https://github.com/waigore/footballsim/pull/2064 (merged `5c965052`);
   stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (merged `f1d5162e`)
+  knockout envelope probes https://github.com/waigore/footballsim/pull/2068 (merged `bf98d3ea`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -804,3 +805,64 @@ estimate: under cap — OK to open one PR for this diff
 Remaining after this slice: three wrapper suites — `test_attributes`,
 `test_clip_wait`, `test_knockout_constraints` — each needs a real narrow door,
 an envelope probe or a genuine fold, and `match_probe.gd` is then deleted.
+
+### Knockout envelope probes (PR #2068, merged `bf98d3ea`)
+
+`test_knockout_constraints` no longer takes a raw `MatchEngine` back from
+`TestMatchProbe`. It drives a new fact-only `TestKnockoutEnvelope` helper that
+builds, drives and restores the engine internally and returns plain facts:
+
+- `shootout_state(seed)` starts a shootout, takes kicks until decided and
+  returns the `KnockoutConstraints.shootout_state` facts only.
+- `straight_to_pens(seed)` and `extra_time_break(seed)` run the ninety-minute
+  decider tick and return the phase, half and event flags only.
+- `shootout_order(seed)` and `short_side_limit(seed)` begin the shootout and
+  return order sizes, last taker ids, keeper ids and kick limits only.
+- `extra_time_goals(seed, et_grant_done, regulation_score, score)` returns
+  `extra_time_played` and `extra_time_goals` facts only.
+- `snapshot_keeps_decider(seed, extra_time_allowed, regulation_score)`
+  round-trips the snapshot and returns the restored decider fields only.
+- `neutral_edges(seed, home, away, rules)` returns the neutral and default
+  home advantages, neutral flag and venue name only.
+- `record_watched(season, seed, home, away, spec)` builds the watched engine
+  internally, applies the decider spec and calls `season.record_engine`; the
+  tests assert the stored fixture and tie rows.
+- `uefa_guards(season, fx, seed)` returns the three UEFA guard outcomes only.
+
+```text
+raw-engine wrapper suites   3 -> 2   (TestMatchProbe 3 -> 2)
+tests/support/knockout_envelope.gd  1 consumer (tests/test_knockout_constraints.gd; limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_knockout_constraints.gd        wrapper removed
+```
+
+Local proof:
+
+```text
+$ python3 tools/ci/dep_graph.py --names scripts/sim/match_engine/match_engine.gd tests/support/match_probe.gd tests/support/match_envelope.gd tests/support/knockout_envelope.gd
+scripts/sim/match_engine/match_engine.gd                      15    55       15 1
+tests/support/match_probe.gd                                   2     2        2 1
+tests/support/match_envelope.gd                               15    15       15 1
+tests/support/knockout_envelope.gd                             1     1        1 1
+
+$ gd-tools test --timeout 240 tests/test_knockout_constraints.gd
+[OK] All 29 test(s) passed.  (49.48s)
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (845 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1007 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 2 files (max 64), 201 churn (max 2880), 1 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+CI: all eight checks green (tests 2m38s, e2e-smoke 2m39s) after merging main
+(`#2065`). Remaining after this slice: two wrapper suites — `test_attributes`
+and `test_clip_wait` — each needs a real narrow door, an envelope probe or a
+genuine fold, and `match_probe.gd` is then deleted.
