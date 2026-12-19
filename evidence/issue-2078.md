@@ -1,7 +1,7 @@
 # Evidence — issue #2078
 
 - Issue: https://github.com/waigore/footballsim/issues/2078
-- PR: https://github.com/waigore/footballsim/pull/2104 (open)
+- PR: https://github.com/waigore/footballsim/pull/2104 (merged)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261219-07
 - Platform(s) exercised: headless Godot 4.7.2 on macOS (the shared match engine
   runs on desktop and mobile; no platform-specific code or UI changed)

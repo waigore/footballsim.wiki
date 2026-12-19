@@ -1,6 +1,6 @@
 ## DR-20261219-07 — Challenges settle quickly with clean wins, quick release and a two-player duel cap
 - **Change:** a won tackle is either a clean claim or a knock-loose with a longer beaten-carrier lockout, pressed carriers release sooner and pass more readily in midfield, and a same-pair duel resolves by the 3.0 s backstop or 3.5 s ceiling without counting as a tackle.
-- **Impact:** Wiki: Open play, Match AI, Pass volume constraints, Match contact constraints, Design Records, Design Changelog; code: match engine duels/actions/ball/core/snapshot/clock/restarts/rules, `match_ai_choices.gd`, `match_contact.gd`, `match_contact_constraints.gd`, registry/plants/oracle, tests, `tools/sim/duel_survey.gd`; issue #2078.
+- **Impact:** Wiki: Open play, Match AI, Pass volume constraints, Match contact constraints, Design Records, Design Changelog; code: match engine duels/actions/ball/core/snapshot/clock/restarts/rules, `match_pressure_planning.gd`, `match_contact.gd`, `match_contact_constraints.gd`, registry/plants/oracle, tests, `tools/sim/duel_survey.gd`; issue #2078.
 - **Record:** [DR-20261219-07](dr-20261219-07)
 
 ## DR-20261219-06 — Goal-line exits lock to the crossed end and frame-aimed shots hit woodwork
