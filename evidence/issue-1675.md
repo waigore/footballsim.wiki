@@ -20,6 +20,7 @@
   TestEngineBoot retirement https://github.com/waigore/footballsim/pull/2064 (merged `5c965052`);
   stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (merged `f1d5162e`)
   knockout envelope probes https://github.com/waigore/footballsim/pull/2068 (merged `bf98d3ea`)
+  attribute and clip-wait envelope probes https://github.com/waigore/footballsim/pull/2069 (open, auto-merge armed)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -866,3 +867,61 @@ CI: all eight checks green (tests 2m38s, e2e-smoke 2m39s) after merging main
 (`#2065`). Remaining after this slice: two wrapper suites — `test_attributes`
 and `test_clip_wait` — each needs a real narrow door, an envelope probe or a
 genuine fold, and `match_probe.gd` is then deleted.
+
+### Attribute and clip-wait envelope probes (PR #2069, open)
+
+The last two raw-engine wrapper suites no longer take a raw `MatchEngine`
+back from `TestMatchProbe`. They drive fact-only helpers that build the
+engine internally and return plain facts:
+
+- `TestAttrEnvelope` (`tests/support/attr_envelope.gd`) covers the attribute
+  match-rule tests (loose-ball control, heavy touch, keeper carry, claims,
+  parries, smothers, challenges, headers, tackles, fouls and cards, shot
+  blocks and crowd loose balls) and the live sub-stat sheet, snapshot,
+  specialist shot price and close/long gate tests. Every helper returns a
+  dictionary of counts, flags, ids or error strings only.
+- `TestWatchEnvelope` (`tests/support/watch_envelope.gd`) finishes the
+  leftover watch handover (`leftover_watch`) and returns the season finishing
+  flag, watched fixture id and played flag only.
+
+`match_probe.gd` is deleted because it has no consumers. `match_envelope.gd`
+stays at 15 consumers (limit 15); the two new helpers have one consumer each.
+`match_engine.gd` stays at 15 direct suites with its pin deleted and no new
+hub entry. No production code changed.
+
+```text
+raw-engine wrapper suites   2 -> 0   (TestMatchProbe 2 -> 0)
+tests/support/match_probe.gd          deleted
+tests/support/attr_envelope.gd        1 consumer (tests/test_attributes.gd; limit 15)
+tests/support/watch_envelope.gd       1 consumer (tests/test_clip_wait.gd; limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+```
+
+Local proof:
+
+```text
+$ python3 tools/ci/dep_graph.py --names scripts/sim/match_engine/match_engine.gd tests/support/match_envelope.gd tests/support/attr_envelope.gd tests/support/watch_envelope.gd
+scripts/sim/match_engine/match_engine.gd                      15    55       15 1
+tests/support/match_envelope.gd                               15    15       15 1
+tests/support/attr_envelope.gd                                 1     1        1 1
+tests/support/watch_envelope.gd                                1     1        1 1
+
+$ gd-tools test --timeout 240 --parallel 3 tests/test_attributes.gd tests/test_clip_wait.gd tests/test_impact_map.gd
+[OK] All 88 test(s) passed.  (160.68s)
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (846 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1008 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 5 files (max 64), 521 churn (max 2880), 3 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: none. Every raw-engine wrapper suite is gone and
+`match_probe.gd` is deleted; ready for review once PR #2069 merges.
