@@ -83,6 +83,13 @@ midfield recycling is cut. Shots and goals are not clamped; the live support
 figures print beside the gate, and the Poisson scoring envelope remains the
 guard on the scoreline model.
 
+Two heavy-pressure exceptions join the cadence in
+[DR-20261219-07](dr-20261219-07): a claim at `pressure ≥ 0.70` caps the initial
+receipt wait at `0.35 s` (including a waiting carrier that comes under that
+pressure), and `pressure ≥ 0.80` in the middle or defensive thirds drops the
+pass-over-dribble margin to `0`, matching the final third. Unpressed play
+keeps the law and the `1.60` margin.
+
 ## Checker
 
 ```bash

@@ -64,10 +64,14 @@ teammate claim. A carrier's decide cooldown is
 neutral tempo, shorter at higher tempo and under pressure — and the same
 cooldown starts on receipt, so a one-touch chain cannot bypass it. A pass must
 beat the dribble score by `1.60` in the middle and defensive thirds; the final
-third and cross/through balls keep the pre-tuning bar. There is no mid-match
-ceiling: a high total stays possible but rare
+third and cross/through balls keep the pre-tuning bar. Under heavy pressure
+(`pressure ≥ 0.80`) in the middle or defensive thirds that margin drops to `0`,
+and a claim at `pressure ≥ 0.70` caps the initial receipt wait at `0.35 s`; a
+carrier waiting on an unpressed timer may decide once `0.35 s` has passed since
+claiming when pressure reaches `0.70`. Unpressed play keeps the same cadence
+and margin. There is no mid-match ceiling: a high total stays possible but rare
 ([Pass volume constraints](pass-volume-constraints),
-[DR-20261215-02](dr-20261215-02)).
+[DR-20261215-02](dr-20261215-02), [DR-20261219-07](dr-20261219-07)).
 
 ## First touch
 
@@ -83,6 +87,25 @@ A won tackle that strips the carrier also counts one **dispossession** on that
 carrier. It is the duel's other side: the defender's tackle and the carrier's
 dispossession rise together. A failed tackle, a foul, an intercepted pass or a
 loose miscontrol is not a dispossession ([DR-20261206-06](dr-20261206-06)).
+
+**Winning a tackle.** A won tackle splits by the defender's `def` rating. A
+clean win when the same roll lands inside
+`clamp(0.35 + def × 0.40, 0.35, 0.75)` of the chance claims the ball with a
+`0.0 s` tackler lockout and `0.25 s` action time. Any other win is a
+knock-loose: a `0.28 s` tackler lockout, the ball `0.45 m` from the tackler on
+the ground at `4.5–7.0 m/s` away from the beaten carrier (never back through
+his body; biased away from the defender's own goal in the defending box). The
+beaten carrier is locked out for `0.95 s`; a missed tackle without a foul
+locks the defender out for `0.75 s`.
+
+**Two-player duel cap.** The engine tracks the active opposing pair, start
+clock and opposing transfer count. A third-player touch, out of play, restart,
+goal, half-time or clean separation above `3.5 m` while one holds the ball
+resets it. At `3.0 s` with at least two opposing transfers the backstop fouls
+the challenger (`30%` when one owns the ball) or clears the ball away at
+`8.0–11.5 m/s` (`vz 0.8–1.8`, `z 0.2`) and locks both out for `0.85 s`. No
+active exchange exceeds `3.5 s`, and backstop events never count as tackles or
+dispossessions ([DR-20261219-07](dr-20261219-07)).
 
 **A last-man (DOGSO) foul is one geometry.** It needs the victim in the
 opponents' half, attacking progress past the shipped `0.62 × length` band, and

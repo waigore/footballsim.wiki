@@ -33,11 +33,15 @@ tempo `0.5` that is `0.31 s` deep and `1.41 s` open; club tempo `0.54–0.62`
 puts the open base at `1.26–1.36 s`. The same cooldown starts when a player
 claims the ball, so a one-touch chain cannot decide instantly on receipt. A pass
 must beat the dribble score by `1.60` in the middle and defensive thirds; the
-final third and cross/through balls keep the pre-tuning bar. The cadence and
-the pass bar
+final third and cross/through balls keep the pre-tuning bar. Two narrow
+pressure exceptions apply: a claim at `pressure ≥ 0.70` caps the first wait at
+`0.35 s` (and a waiting carrier under `pressure ≥ 0.70` may decide after
+`0.35 s` since claiming), and `pressure ≥ 0.80` in the middle or defensive
+thirds drops the pass margin to `0`. Unpressed play keeps the same law. The
+cadence and pass bar
 together land the combined pass-volume envelope — typical `700–900`, 1000+
 rarer than 3 in 40 ([Pass volume constraints](pass-volume-constraints),
-[DR-20261215-02](dr-20261215-02)).
+[DR-20261215-02](dr-20261215-02), [DR-20261219-07](dr-20261219-07)).
 
 ## One ball path per shape pass
 
