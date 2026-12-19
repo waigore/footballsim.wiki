@@ -74,8 +74,9 @@ allocation.
 
 ## Entrants
 
-Only the eleven shipped associations enter real clubs: England, Spain, Germany,
-Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece and Czechia.
+Only the twelve shipped associations enter real clubs: England, Spain, Germany,
+Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece, Czechia and
+Norway.
 Turkey's domestic leagues are in the seed; its five European clubs are still stubs. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
@@ -89,7 +90,8 @@ five Portuguese, five Belgian and five Scottish — and the other 178 are stubs.
 Greece's five stubs become real Super League 1 clubs, which takes the real count
 to 64 and the stubs to 173. Czechia's five stubs become real Chance Liga clubs,
 which takes the real count to 69 and the stubs to 168, and retires the last
-permanent direct Champions League league-phase stub. Every entrant is a club the
+permanent direct Champions League league-phase stub. Norway's five stubs become
+real Eliteserien clubs, which takes the real count to 74 and the stubs to 163. Every entrant is a club the
 encyclopedia can open: a foreign club the shipped countries never play still has
 a name, a country and eleven starters.
 
@@ -182,6 +184,23 @@ the live table and cup. From season three the shape can move with the live
 coefficients.
 
 
+**Norway (frozen rank 11, #1907)** fills its five places from Eliteserien and
+the NM Cupen. Season one keeps the frozen 2026/27 entrants and replaces the five
+Norwegian UEFA stubs (`NOR-VIK1` Viking, `NOR-BG1` Bodø/Glimt, `NOR-LIL1`
+Lillestrøm, `NOR-TRO1` Tromsø, `NOR-BRA1` Brann) with the real Eliteserien clubs
+in those same slots. The shape is: 1st into the Champions League play-off round
+(champions path), 2nd into the Champions League third qualifying round (league
+path), the NM Cupen winner into the Europa League play-off, 3rd into the Europa
+League second qualifying round, and 4th into the Conference League second
+qualifying main path. Its cup slot reads the NM Cupen per association. Norway is
+the first **calendar-year** association: the June rollover reads the most
+recently completed Eliteserien archive table together with the NM Cupen winner
+crowned the previous May (the November 2026 table and the May 2027 final feed
+2027/28), and the Rules & qualification projection performs the same lookup, so
+`C-UEFA-10` holds club for club. No `playoff` slot. From season three the shape
+can move with the live coefficients.
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -193,7 +212,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece and Czechia | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece, Czechia and Norway | That season's final league places and its cup winners, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |
@@ -203,6 +222,10 @@ membership at the rollover ([Multi-season](multi-season)):
 - League places are spent in order across the three competitions: England's five
   Champions League places are its top five, its Europa League cup slot is the FA
   Cup winner, and its Conference League slot is the League Cup winner.
+- **A calendar-year association reads its most recently completed season.**
+  Norway's June rollover takes the latest completed Eliteserien archive table
+  and the NM Cupen winner crowned the previous May, so a league that finished
+  the previous November still fills the coming season's places.
 - **A club is entered once.** The place it takes is consumed, so a cup winner who
   finished in a higher competition's places passes the cup place down.
 - **Title holders enter the league phase.** The previous Champions League and

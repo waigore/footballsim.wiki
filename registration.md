@@ -10,11 +10,12 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Fourteen associations ship with a playable league: England (FA), Spain (RFEF),
+Fifteen associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
-Brazil (CBF) and Argentina (AFA). Czechia is the fourteenth. Greece is the
-thirteenth. Turkey is already in the seed. An
+Norway (NFF), Brazil (CBF) and Argentina (AFA). Norway is the seventeenth
+licensed nation. Czechia is the fourteenth. Greece is the thirteenth. Turkey is
+already in the seed. An
 association owns its windows, its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
 counties play in the English pyramid and belong to the **English** association
@@ -62,6 +63,7 @@ generated from the defaults and labelled `generated`.
 | Scotland (SFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Greece (EPO) | 1 July – 11 September 2026 | 2 January – 5 February 2027 |
 | Czechia (FAČR) | 21 June – 8 September 2026 | 15 January – 15 February 2027 |
+| Norway (NFF) | 30 January – 31 March 2026 | 24 July – 31 August 2026 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
@@ -70,7 +72,10 @@ Brazil's and Argentina's windows are **calendar-year aware**: their leagues run
 January/February–December, so a calendar-year window may open and close inside one
 year rather than straddling the June boundary the split-year associations use. The
 window engine reads the association's rule (`BRA`, `ARG`) rather than assuming
-July–May ([DR-20261204-01](dr-20261204-01)).
+July–May ([DR-20261204-01](dr-20261204-01)). Norway is calendar-year aligned too:
+its two windows both fall inside the same year — pre-season 30 January–31 March
+and mid-season 24 July–31 August — so its cells read the first and second window
+of the year rather than a summer/winter split.
 
 - Window state is **derived from the date and the rules**. There is no window
   state table; each deal stores the `window_id` it was signed in — the season and
@@ -102,7 +107,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup) |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Norway at most 9 non-locally-trained on a 25-man A-list |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
 **Greece (EPO).** EU and EEA players are exempt. Greece is already on the EU
@@ -132,6 +137,17 @@ cap. An injury-forced replacement still obeys the cap: the club plays short
 rather than fielding a sixth non-EU player, and the lineup cue names the reason.
 Windows run 21 June–8 September and 15 January–15 February. Later seasons use
 the same month-days and are labelled `generated`.
+
+**Norway (NFF).** EU and EEA players are exempt. Norway is already on the EU
+nationality list, and there is no labour-permit floor. The domestic A-list is
+the standard 25 with **at most 9 non-locally-trained players**, so at least 16
+places are Norwegian or association-trained (or Norwegian club-trained). Under-21
+Norwegian-trained players stay slot-exempt above 25. An over-cap signing is not
+refused: the player lands unregistered with `non_local_cap`. At window close the
+club sheds excess non-locally-trained players while keeping two goalkeepers and
+the local floors. Windows run 30 January–31 March and 24 July–31 August; later
+seasons use the same month-days and are labelled `generated`. PostNord-ligaen is
+cup stubs only, so a bottom-two finish reads `RELEGATED` with nowhere to go.
 
 - **Academy players sit outside every list.** A `roster = 'academy'` youth holds
   no `player_registration` row, so he is never in the 25, the U21 count or a
@@ -223,7 +239,7 @@ the same month-days and are labelled `generated`.
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France, Greece, Czechia) runs no permit test. The bar
+  France, Greece, Czechia, Norway) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

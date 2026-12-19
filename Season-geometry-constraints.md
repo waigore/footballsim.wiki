@@ -68,6 +68,19 @@ finish or a parent drop reads `RELEGATED` (the parent drop adds
 ships no Super Cup, and the rank-9 cup slot is the `C-GEOM-08` per-association
 reading. Those rows change when the sim issue lands the proof.
 
+**Norway (agreed on #1907, proof on the sim issue).** Eliteserien and
+OBOS-ligaen are 16-club, 30-matchday leagues with no split, so they do not extend
+`C-GEOM-12`. OBOS-ligaen's 3rd–6th single-leg step-ladder and the two-leg final
+against Eliteserien's 14th extend `C-GEOM-04` (every branch swaps equal sizes:
+the conditional final is 2 up / 2 down or 3 up / 3 down) and `C-GEOM-03` (the
+bottom two read `RELEGATED` on a closed floor, because PostNord-ligaen is cup
+stubs only). The NM Cupen's 64-club all-in-round-1 field is a `C-GEOM-05` pool,
+its lower hosting through the semi-finals is `C-GEOM-06`, Norway ships no Super
+Cup, and the rank-11 cup slot is the `C-GEOM-08` per-association reading. The
+calendar-year cycle cites `C-ROLL-01`/`C-ROLL-02` for its scoped December
+rollover rather than restating them here. Those rows change when the sim issue
+lands the proof.
+
 Brazil and Argentina extend these predicates rather than adding new ones:
 `C-GEOM-01` covers 20/20 (`BSA`/`BSB`), 30 in two 15-club zones (`APD`) and 36 in
 two 18-club zones (`APN`); `C-GEOM-03` keeps Série B's and Primera Nacional's

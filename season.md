@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — thirty-one leagues across thirteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish and Greek pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)) |
+| Shipped game | `data/pl_seed.sqlite` — thirty-one leagues across thirteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish and Greek pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -181,6 +181,35 @@ one setting, `season_start_epoch` on the save, with two values:
   `south_america` **iff** active South American tiers strictly outnumber active
   European tiers, and an explicit override is always honoured.
 
+### Calendar-year leagues (Norway)
+
+Eliteserien and OBOS-ligaen play a **March–November calendar year** and roll
+over in **December**. The NM Cupen keeps the standard August–May European
+calendar, and so do the other European leagues. One monotonic clock therefore
+carries two cycles, and each cycle settles and rolls only its own competitions
+and clubs: the December rollover never touches an August–May season in
+progress, and a Norway-only save runs exactly one cycle
+([DR-20261219-01](dr-20261219-01), [DR-20261204-01](dr-20261204-01)).
+
+- **The season label is the year.** The calendar-year pair reads `2026`, then
+  `2027`; its archive rows carry the year, so a later lookup cannot confuse a
+  November table with an August–May one.
+- **The clock only moves forward.** The same Season Start rule applies: a
+  calendar-year league opens its next full calendar year at or after the
+  chosen epoch rather than being rewound behind it.
+- **The June European handoff is cross-cycle.** When the European cycle rolls
+  in June, Norway's five places read the most recently completed Eliteserien
+  archive table and the NM Cupen winner crowned the previous May. The
+  projection on the Rules & qualification screen performs the same lookup, so
+  `C-UEFA-10` holds club for club.
+- **A cup tie is fixed.** The NM Cupen runs on its own August–May dates; a
+  league fixture due on a cup date is the one postponed, exactly as any other
+  cup night.
+- **A finishing cycle is its own end of season.** The clock does not wait for
+  the August–May competitions: when the calendar-year pair has no fixture
+  pending, that cycle presents its own podium and its NEW SEASON door rolls only
+  Eliteserien and OBOS-ligaen ([Multi-season](multi-season)).
+
 ## Teams of Interest
 
 A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
@@ -301,7 +330,7 @@ CI.
 | Mode | Build |
 |------|-------|
 | Real | Each active competition imports its own snapshot pairings and dates, results cleared. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). |
-| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. The Championship plays a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). |
+| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. A calendar-year competition (Norway's pair) spreads the same double round-robin from March to November. The Championship plays a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
 They are presentation only: a kick-off time never decides a collision, and a
@@ -375,6 +404,15 @@ pair in the tied group has played both ways. Until then the table falls back to
 overall goal difference, then goals for. There is no regular-season-finish step
 and no extra decider match.
 
+**Norway is a named exception.** Eliteserien and OBOS-ligaen sort by points,
+then **overall goal difference**, then **overall goals for**, then head-to-head
+points, then head-to-head goal difference, then head-to-head goals for, then
+club name. The overall steps come first, per NFF law. The head-to-head
+mini-table counts every meeting that season and is used only when points,
+overall goal difference and overall goals for are all level. The table then
+reads at most one batch query, and none when the tie is already broken. An
+exact tie of three or more clubs is sorted once.
+
 The other leagues written up here keep the European chain.
 Turkey's Süper Lig and 1. Lig also break ties on head-to-head; that chain is
 not spelled out on this page.
@@ -411,7 +449,8 @@ Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
 Belgian pair (Belgian Pro League over Challenger Pro League, #1383), the
 Scottish pair (Scottish Premiership over Scottish Championship, #1485), the
 Greek pair (Super League 1 over Super League 2, #1886) and the
-Czech pair (Chance Liga over Chance Národní Liga, #1892).
+Czech pair (Chance Liga over Chance Národní Liga, #1892), plus the Norwegian
+pair (Eliteserien over OBOS-ligaen, #1907) on its March–November calendar year.
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -430,6 +469,7 @@ next to another.
 | Turkey | Süper Lig (18) · 1. Lig (20) |
 | Greece | Super League 1 (14) · Super League 2 (16; PAOK B, Olympiacos B and Asteras Tripolis B are reserves) |
 | Czechia | Chance Liga (16) · Chance Národní Liga (16; Slavia Prague B and Baník Ostrava B are reserves) |
+| Norway | Eliteserien (16) · OBOS-ligaen (16; no reserve sides; March–November calendar year) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 
@@ -874,6 +914,70 @@ is the Czech head-to-head chain above. ČFL and MSFL are not playable leagues.
 The real 7th–10th prize bracket, fair-play and random-draw tiebreakers, and a
 Czech Super Cup are out of scope ([DR-20261217-04](dr-20261217-04)).
 
+### Norwegian place bands (2026/27)
+
+| Competition | Automatic up | Play-off / final | Automatic down |
+|-------------|-------------:|------------------|----------------|
+| Eliteserien (`ELS`) | — | 14th into the two-leg final | 15–16 → OBOS-ligaen |
+| OBOS-ligaen (`OBO`) | 1–2 | 3rd–6th step-ladder; its winner into the two-leg final | none: 15th–16th read `RELEGATED` only |
+
+Eliteserien is a **16-club** league on its real **March–November calendar
+year**: 30 matchdays, a double round-robin (240 fixtures), and no split. Season
+one's clubs are Aalesund, Bodø/Glimt, Brann, Fredrikstad, HamKam, IK Start,
+KFUM Oslo, Kristiansund BK, Lillestrøm, Molde, Rosenborg, Sandefjord, Sarpsborg
+08, Tromsø, Vålerenga and Viking. 15th and 16th go straight down. 14th enters
+the two-leg promotion/relegation final. Real mode imports the 2026 calendar;
+generated mode builds the same shape. A new season clears the tables and opens
+the next calendar year.
+
+OBOS-ligaen is **one** 16-club division, 30 matchdays, double round-robin, no
+split, on the same March–November calendar. 1st and 2nd are promoted
+automatically. 3rd–6th play a **single-leg step-ladder** inside the higher
+place:
+
+| Round | Tie |
+|-------|-----|
+| 1 | 5th hosts 6th |
+| 2 | 4th hosts the round 1 winner |
+| 3 | 3rd hosts the round 2 winner |
+
+Every step-ladder tie is one leg, settled by extra time then penalties. The
+round 3 winner meets Eliteserien's 14th in a **two-leg final**: the step-ladder
+winner hosts the first leg and the Eliteserien club hosts the second. A level
+aggregate plays extra time, then penalties; there are no away goals. The swap is
+conditional — two up and two down when the Eliteserien club survives, three up
+and three down when the OBOS-ligaen side wins — so both leagues stay at 16. A
+save that runs Eliteserien only has no OBOS-ligaen entrant, so the step-ladder
+and the final are not played. The bottom two read `RELEGATED` on a closed floor,
+because PostNord-ligaen is cup stubs only. Neither league carries reserve B
+teams.
+
+**Europe.** At frozen rank 11, 1st goes to the Champions League play-off round
+(champions path), 2nd to the Champions League third qualifying round (league
+path), the NM Cupen winner to the Europa League play-off round, 3rd to the
+Europa League second qualifying round, and 4th to the Conference League second
+qualifying main path. The five Norwegian stubs become real Eliteserien clubs.
+From season two the June rollover reads the most recently completed
+calendar-year Eliteserien table and the May NM Cupen winner. The full list is
+[UEFA club competitions](uefa).
+
+**Registration.** EU and EEA players are exempt, and Norway has no
+labour-permit floor. The domestic A-list is the standard 25 with at most 9
+non-locally-trained players, so at least 16 places are Norwegian or
+association-trained (or Norwegian club-trained); under-21 Norwegian-trained
+players are slot-exempt above 25. An over-cap signing lands unregistered with
+`non_local_cap` rather than being refused, and the club repairs itself at
+window close while keeping two goalkeepers and its local floors. Windows run
+30 January–31 March and 24 July–31 August. The detail is
+[Registration and associations](registration).
+
+**A known simplification.** The house yellow-card table stays (5 / 10 / 15).
+The table order is the NFF chain above, not the house goal-difference chain.
+PostNord-ligaen is not a playable league, the OBOS-ligaen 14th-place 2.
+divisjon barrage is out of scope, and there is no Norwegian Super Cup
+(*Mesterfinalen* has been inactive since 2018)
+([DR-20261219-01](dr-20261219-01)).
+
 ### Brazilian place bands (2026)
 
 | Competition | Automatic up | Automatic down |
@@ -944,6 +1048,7 @@ automatic promotion places:
 | `segunda_fed_twenty` (Segunda Federación) | cross-group: the 2nd–5th of each group (20 clubs) into two-leg ties, one from each half of the eligible order, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
 | `segunda_fed_permanence` (Segunda Federación) | the four worst 13th-placed clubs into two-leg ties, two-leg final, no penalties: a level tie after extra time goes to the higher regular-season place; two more relegations |
 | `belgium_playoff` (Challenger Pro League) | two-leg semi-finals 2nd v 5th and 3rd v 4th of the eligible order, then a two-leg final; the higher regular-season place hosts the second leg; a level aggregate goes to extra time, then penalties; only the final winner is promoted |
+| `norway_step_ladder` (OBOS-ligaen) | one-leg step-ladder 5v6 at the 5th, then the winner at the 4th, then the winner at the 3rd, extra time then penalties; the round 3 winner meets Eliteserien's 14th in a two-leg final, the step-ladder winner hosting the first leg; aggregate, then extra time, then penalties, no away goals; the final is not played on an Eliteserien-only save |
 
 - The better-placed club hosts a one-leg match and the second leg of a tie.
 - A level tie goes to extra time (half an hour at a third of the fixture's own
@@ -1249,7 +1354,9 @@ European places and the relegated clubs, all read from that competition's
 points it names the **prize that place actually paid**, and each cup and
 continental honour carries the money its crown paid; a competition that paid
 nothing shows none ([Finances](finances)). It appears only when
-every active competition has no fixture pending. **NEW SEASON** beside `TABLE`
+every active competition has no fixture pending, or — in a save with more than
+one cycle — when every competition of the finishing cycle has none.
+**NEW SEASON** beside `TABLE`
 and `MAIN MENU` runs one ordered rollover and sets the clock to season 2's first
 fixture ([Multi-season](multi-season)).
 
@@ -1268,7 +1375,9 @@ cups, Primera B and Federal A stay out of scope
 only, and the Greek Cup ships as a knockout rather than a league phase
 ([DR-20261217-03](dr-20261217-03)). Czechia's ČFL and MSFL stay cup stubs
 only, the 7th–10th prize bracket is not played, and there is no Czech Super Cup
-([DR-20261217-04](dr-20261217-04)).
+([DR-20261217-04](dr-20261217-04)). Norway's PostNord-ligaen stays cup stubs
+only, the OBOS-ligaen 14th-place barrage is not played, and there is no
+Norwegian Super Cup ([DR-20261219-01](dr-20261219-01)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the

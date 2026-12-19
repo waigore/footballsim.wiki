@@ -4,7 +4,7 @@ Sources of truth for product behavior. In-repo `docs/` stay short (pillars, rubr
 
 | Area | Role |
 |------|------|
-| [Simulation rules](simulation-rules) | Mechanics / outcomes SoT. Czechia is the fourteenth nation ([DR-20261217-04](dr-20261217-04)) |
+| [Simulation rules](simulation-rules) | Mechanics / outcomes SoT. Norway is the seventeenth nation, with a calendar-year league ([DR-20261219-01](dr-20261219-01)) |
 | [AI](ai) | Non-player systems (cite rules; do not redefine them) |
 | [UX](ux) | Screens, flows, control behavior SoT |
 | [Design Records](design-records) | Accepted design decisions |
