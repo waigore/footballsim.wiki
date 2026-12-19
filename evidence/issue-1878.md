@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1878
 - Sub-issues: [#1879](https://github.com/waigore/footballsim/issues/1879), [#1880](https://github.com/waigore/footballsim/issues/1880), [#1881](https://github.com/waigore/footballsim/issues/1881), [#1882](https://github.com/waigore/footballsim/issues/1882)
-- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101) (all merged)
+- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107) (all merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux)
 
 ## Expected
@@ -31,12 +31,7 @@ scan, the TSL-only skip, and the rules-drift guard.
 
 ### TFF A-list foreign quotas and repair (merged #2100)
 
-```text
-$ gd-tools test tests/test_turkey_registration.gd
-9 passed, 0 failed
-```
-
-`TSL` now holds at most 28 slot-counted players, 14 foreigners and 10 senior
+`TSL` holds at most 28 slot-counted players, 14 foreigners and 10 senior
 foreigners with at least 14 Turkish players; `TL1` holds at most 28, 8
 foreigners and 6 senior foreigners with at least 18 Turkish players. Any
 non-Turkish nationality is foreign (no EU exemption), under-21 players take no
@@ -45,8 +40,33 @@ season. Signing past a cap lands a registration outcome (`foreign_cap` /
 `senior_foreign_cap`) rather than a refused transfer; repair sheds only the
 excess senior foreigners and protects the Turkish and two-keeper floors.
 
-The impacted set (14 suites, 288 tests) passed locally and in CI tier 1
-(tests job 4m 27s).
+### Season 1 TK exemption, matchday cap and live UEFA access
+
+- **#2103** — In Season 1 (`season_index == 0`) `TK` lets contracted seniors who
+  are domestic-unlisted or over the domestic foreign/senior-foreign cap play
+  while pending, other ineligible rows and cup-tied players stay barred; from
+  Season 2 each club reads its own tier A-list in `TK`.
+- **#2106** — live UEFA picks and entries map `TUR` to `TSL` and `TK`; the cup
+  winner takes the UEL play-off place, the next free league place takes UEL Q2,
+  and a qualified cup winner cascades down the TSL table.
+- **#2107** — `TL1` matchday sheets keep at most six foreigners; the cap relaxes
+  only when enforcement would leave fewer than seven selectable players, and
+  only by the smallest amount needed. `TSL` has no cap. Season 1 `TK` applies
+  the six-foreigner cap to `TL1` clubs only; Season 2+ `TK` has no cap.
+
+```text
+$ gd-tools test tests/test_turkey_registration.gd
+12 passed, 0 failed
+```
+
+```text
+$ gd-tools test tests/test_turkey_europe.gd
+4 passed, 0 failed
+```
+
+The matchday-cap impacted set (16 suites, 462 tests) passed locally and in CI
+tier 1 (tests job 6m 44s). The Europe impacted set (11 suites, 112 tests)
+passed locally and in CI tier 1.
 
 ### Formal verification (season geometry and market)
 
@@ -90,11 +110,13 @@ $ gd-tools test tests/test_conditions_constraints.gd tests/test_market_constrain
 | 1. Lig play-off ladder, neutral final and C-GEOM-13 | #2073 |
 | TFF A-list foreign quotas, domestic floor and repair | #2100 |
 | Market quota predicate C-ELIG-17 | #2101 |
+| Season 1 TK exemption and Season 2 tier A-list in TK | #2103 |
+| Live UEFA TUR access through TSL and TK | #2106 |
+| TL1 six-on-pitch matchday sheet cap and relaxation | #2107 |
 | e2e all-leagues leg budget with the twelfth nation | #1937 |
 
 ## Notes
 
-Status: in progress. Still open on the container: the `TL1` 6-on-pitch cap and
-relaxation trigger, the Season 1 `TK` exemption, live UEFA `TUR` access and the
-lineup formal predicate on #1881, the UX sub-issue #1882, and the wiki
-sub-issue #1879.
+Status: in progress. Still open on the container: the live engine substitution
+guard for the `TL1` cap and the lineup formal predicate on #1881, the UX
+sub-issue #1882, and the wiki sub-issue #1879.
