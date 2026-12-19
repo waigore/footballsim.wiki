@@ -13,7 +13,7 @@
   availability envelope doors https://github.com/waigore/footballsim/pull/2050 (merged `cbf189f4`);
   watched-match envelope doors https://github.com/waigore/footballsim/pull/2052 (merged `b0c3e86c`);
   bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`);
-  marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056
+  marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056 (merged `85aae7ef`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -482,7 +482,7 @@ Remaining after this slice: the other raw-engine wrapper consumers —
 genuine fold.
 
 
-### Marking dugout envelope probe (PR #2056)
+### Marking dugout envelope probe (PR #2056, merged)
 
 `test_marking_constraints` no longer takes a raw `MatchEngine` back from
 `TestEngineBoot`. It drives a fact-only `TestMatchEnvelope.dugout_board_run`
@@ -520,6 +520,13 @@ estimate: under cap — OK to open one PR for this diff
 ```
 
 Remaining after this slice: the other raw-engine wrapper consumers —
+`test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
+`test_knockout_constraints`, `test_match_contact_constraints`,
+`test_match_restart_kicks`, `test_match_stats`, `test_pitch_geometry`,
+`test_stamina_law` — each needs a real narrow door, an envelope probe or a
+genuine fold.
+
+Remaining after this slice: the other nine raw-engine wrapper consumers —
 `test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
 `test_knockout_constraints`, `test_match_contact_constraints`,
 `test_match_restart_kicks`, `test_match_stats`, `test_pitch_geometry`,
