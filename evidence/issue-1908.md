@@ -63,8 +63,9 @@ What those pages now say:
   Eliteserien archive table together with the May NM Cupen winner, and the
   Rules & qualification projection performs the same lookup so `C-UEFA-10`
   holds.
-- NFF rules: EU and EEA players are exempt and there is no work-permit floor.
-  The A-list is 25 with at most 9 non-locally-trained players (at least 16
+- NFF rules: there is no non-EU cap and no work-permit floor; any player
+  trained abroad, EU and EEA nationals included, counts toward the quota. The
+  A-list is 25 with at most 9 non-locally-trained players (at least 16
   Norwegian or association-trained, under-21 Norwegian-trained exempt above
   25). An over-cap signing lands unregistered with `non_local_cap`, and the
   club repairs at window close while keeping two goalkeepers and its local
@@ -93,5 +94,11 @@ asks.
 The parent container is still open. Data (#1909), simulation (#1910) and
 screens (#1911) are separate issues. Formal checks stay on the simulation
 issue. Container: https://github.com/waigore/footballsim/issues/1907
+
+Revision: the Norway NFF wording on Registration, Season and the design record
+now states that there is no non-EU cap and that EU/EEA players trained abroad
+count toward the 9 non-locally-trained places. The cycle note on Season now
+distinguishes a league-only Norway save (one cycle) from a Norway save that
+includes the NM Cupen (two cycles), matching Multi-season.
 
 Status: ready for review.

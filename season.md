@@ -188,8 +188,10 @@ over in **December**. The NM Cupen keeps the standard August–May European
 calendar, and so do the other European leagues. One monotonic clock therefore
 carries two cycles, and each cycle settles and rolls only its own competitions
 and clubs: the December rollover never touches an August–May season in
-progress, and a Norway-only save runs exactly one cycle
-([DR-20261219-01](dr-20261219-01), [DR-20261204-01](dr-20261204-01)).
+progress. A league-only Norway save runs one cycle; a Norway save that includes
+the NM Cupen runs two, because the cup stays on the August–May cycle
+([Multi-season](multi-season), [DR-20261219-01](dr-20261219-01),
+[DR-20261204-01](dr-20261204-01)).
 
 - **The season label is the year.** The calendar-year pair reads `2026`, then
   `2027`; its archive rows carry the year, so a later lookup cannot confuse a
@@ -961,9 +963,10 @@ From season two the June rollover reads the most recently completed
 calendar-year Eliteserien table and the May NM Cupen winner. The full list is
 [UEFA club competitions](uefa).
 
-**Registration.** EU and EEA players are exempt, and Norway has no
-labour-permit floor. The domestic A-list is the standard 25 with at most 9
-non-locally-trained players, so at least 16 places are Norwegian or
+**Registration.** Norway has no non-EU cap and no labour-permit floor; any
+player trained abroad, EU and EEA nationals included, counts toward the quota
+of 9 non-locally-trained players. The domestic A-list is the standard 25 with
+at most 9 non-locally-trained players, so at least 16 places are Norwegian or
 association-trained (or Norwegian club-trained); under-21 Norwegian-trained
 players are slot-exempt above 25. An over-cap signing lands unregistered with
 `non_local_cap` rather than being refused, and the club repairs itself at

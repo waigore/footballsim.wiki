@@ -107,7 +107,8 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Norway at most 9 non-locally-trained on a 25-man A-list |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup) |
+| Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
 **Greece (EPO).** EU and EEA players are exempt. Greece is already on the EU
@@ -138,16 +139,17 @@ rather than fielding a sixth non-EU player, and the lineup cue names the reason.
 Windows run 21 June–8 September and 15 January–15 February. Later seasons use
 the same month-days and are labelled `generated`.
 
-**Norway (NFF).** EU and EEA players are exempt. Norway is already on the EU
-nationality list, and there is no labour-permit floor. The domestic A-list is
-the standard 25 with **at most 9 non-locally-trained players**, so at least 16
-places are Norwegian or association-trained (or Norwegian club-trained). Under-21
-Norwegian-trained players stay slot-exempt above 25. An over-cap signing is not
-refused: the player lands unregistered with `non_local_cap`. At window close the
-club sheds excess non-locally-trained players while keeping two goalkeepers and
-the local floors. Windows run 30 January–31 March and 24 July–31 August; later
-seasons use the same month-days and are labelled `generated`. PostNord-ligaen is
-cup stubs only, so a bottom-two finish reads `RELEGATED` with nowhere to go.
+**Norway (NFF).** There is no non-EU cap and no labour-permit floor. The
+domestic A-list is the standard 25 with **at most 9 non-locally-trained
+players**, so at least 16 places are Norwegian or association-trained (or
+Norwegian club-trained). Any player trained abroad counts toward the 9,
+including EU and EEA nationals. Under-21 Norwegian-trained players stay
+slot-exempt above 25. An over-cap signing is not refused: the player lands
+unregistered with `non_local_cap`. At window close the club sheds excess
+non-locally-trained players while keeping two goalkeepers and the local floors.
+Windows run 30 January–31 March and 24 July–31 August; later seasons use the
+same month-days and are labelled `generated`. PostNord-ligaen is cup stubs only,
+so a bottom-two finish reads `RELEGATED` with nowhere to go.
 
 - **Academy players sit outside every list.** A `roster = 'academy'` youth holds
   no `player_registration` row, so he is never in the 25, the U21 count or a
