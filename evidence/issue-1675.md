@@ -10,7 +10,9 @@
   restart-kicks and stats boot door https://github.com/waigore/footballsim/pull/2042 (merged);
   dugout, marking, pass-volume and friendlies boot door https://github.com/waigore/footballsim/pull/2043 (merged `6d0e80e8`);
   match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (merged `0865af08`);
-  availability envelope doors https://github.com/waigore/footballsim/pull/2050 (open)
+  availability envelope doors https://github.com/waigore/footballsim/pull/2050 (merged `cbf189f4`);
+  watched-match envelope doors https://github.com/waigore/footballsim/pull/2052 (merged `b0c3e86c`);
+  bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (open)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -368,7 +370,7 @@ Remaining after this slice: the other raw-engine wrapper consumers —
 `test_stamina_law` — each needs a real narrow door, an envelope probe or a
 genuine fold.
 
-### Watched-match envelope doors (PR #2052, open)
+### Watched-match envelope doors (PR #2052, merged)
 
 `test_league_season`, `test_league_cups` and `test_friendlies_flows` now drive
 `TestMatchEnvelope` helpers that build the match internally and return facts
@@ -421,3 +423,59 @@ Remaining after this slice: the other raw-engine wrapper consumers —
 `test_match_restart_kicks`, `test_match_stats`, `test_pass_volume_constraints`,
 `test_pitch_geometry`, `test_stamina_law` — each needs a real narrow door, an
 envelope probe or a genuine fold.
+
+
+### Bench and pass-volume envelope doors (PR #2054, open)
+
+`test_lineup_constraints` and `test_pass_volume_constraints` no longer take a
+raw `MatchEngine` back from `TestEngineBoot` / `TestMatchProbe`. They drive
+fact-only `TestMatchEnvelope` probes that build the engine internally and
+return plain facts:
+
+- `bench_facts(seed, home, away, rules)` returns the short-side bench count,
+  the named-bench player ids and the fielded player count.
+- `cadence_holds(seed, home, away)` returns the receipt hold under high and
+  low live tempo.
+- `pass_volume_reports(seed, home, away)` returns the half-time and full-time
+  audit reports for the counter check.
+
+```text
+raw-engine wrapper suites   12 -> 10   (TestMatchProbe 6 -> 5, TestEngineBoot 6 -> 5)
+TestMatchEnvelope consumers  6 -> 8    (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_lineup_constraints.gd          wrapper removed
+tests/test_pass_volume_constraints.gd     wrapper removed
+```
+
+Local proof:
+
+```text
+$ gd-tools test --timeout 240 tests/test_lineup_constraints.gd
+[OK] All 46 test(s) passed.
+
+$ gd-tools test --timeout 240 tests/test_pass_volume_constraints.gd
+[OK] All 11 test(s) passed.
+
+$ gd-tools test --timeout 240 --parallel 3 tests/test_availability_constraints.gd tests/test_friendlies_flows.gd tests/test_league_cups.gd tests/test_league_rules.gd tests/test_league_season.gd tests/test_season_availability.gd
+[OK] All 176 test(s) passed.
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (843 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1005 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 3 files (max 64), 102 churn (max 2880), 8 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: the other raw-engine wrapper consumers —
+`test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
+`test_knockout_constraints`, `test_marking_constraints`,
+`test_match_contact_constraints`, `test_match_restart_kicks`,
+`test_match_stats`, `test_pitch_geometry`, `test_stamina_law` — each needs a
+real narrow door, an envelope probe or a genuine fold.
