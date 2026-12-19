@@ -3,7 +3,8 @@
 - Issue: https://github.com/waigore/footballsim/issues/1892
 - Sub-issues: #1893 wiki, #1894 data, #1895 simulation, #1896 screens
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-04
-- Seed pull request: https://github.com/waigore/footballsim/pull/1985 (open data-only; supersedes #1951)
+- Merged PRs: #2090 (FAČR windows), #2091 (Czech rules templates and projection), #2092 (season order reads the tier graph)
+- Seed and tier graph pull request: https://github.com/waigore/footballsim/pull/2110 (open)
 - Platform(s): desktop and mobile — not exercised yet
 
 ## Expected
@@ -33,29 +34,26 @@ Rules pages: Season, Domestic cups and supercups, UEFA club competitions,
 Registration and associations, Season geometry constraints, Simulation rules
 and Home.
 
-### Seed (open)
+### Rules wiring (merged)
 
-https://github.com/waigore/footballsim/pull/1985 seeds Chance Liga, Chance
-Národní Liga, the MOL Cup, the market rows and the rank-9 move off the five
-stubs (data-only; supersedes closed #1951). Simulation and screens are drafted
-as a stack that must not squash into the seed branch before #1985 is on main.
+- https://github.com/waigore/footballsim/pull/2090 opens Czechia's FAČR transfer windows.
+- https://github.com/waigore/footballsim/pull/2091 adds the Czech rules templates and domestic projection entries.
+- https://github.com/waigore/footballsim/pull/2092 makes the season competition order read the tier graph, so a tier lands in one place.
 
-### Sim / UX stack (draft — after #1985)
+### Seed and tier graph (open)
 
-| Hop | PR |
-|-----|----|
-| Split / barrages / H2H | https://github.com/waigore/footballsim/pull/1986 |
-| FAČR 5 non-EU on-pitch | https://github.com/waigore/footballsim/pull/1987 |
-| MOL Cup + UEFA + templates | https://github.com/waigore/footballsim/pull/1988 |
-| Table bands / labels / cue | https://github.com/waigore/footballsim/pull/1989 |
-| C-GEOM-12 multi-band | https://github.com/waigore/footballsim/pull/1990 |
-
-Branches: `feat/czechia-*-wait` on `feat/czechia-seed-only-1894`.
+https://github.com/waigore/footballsim/pull/2110 seeds Chance Liga (`CZ1`),
+Chance Národní Liga (`CZ2`), the 48-club MOL Cup (`CZC`), the Czech market rows
+and youth names, and moves the five Czech UEFA stubs onto real clubs under the
+rank-9 list. It also adds Czechia to the Europe region and tier graph.
 
 ### Still open
 
-- #1895 simulation, including the formal checks
-- #1896 New League, tables, barrages, the cup, Europe and the lineup screens
+- #1895 simulation: split, two-leg barrages, B-teams, LFA head-to-head, FAČR
+  5-non-EU on-pitch cap, MOL Cup pools / UEFA access, and the formal checks.
+  This work still sits on the `feat/czechia-*-wait` side branches and needs
+  re-landing on main in small PRs.
+- #1896 New League, tables, barrages, the cup, Europe and the lineup screens.
 
 No match screenshots yet. Desktop and mobile both still need a played season.
 
