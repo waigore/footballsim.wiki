@@ -1,7 +1,7 @@
 # Evidence — issue #2072
 
 - Issue: https://github.com/waigore/footballsim/issues/2072
-- PRs: https://github.com/waigore/footballsim/pull/2095 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2095 (merged), https://github.com/waigore/footballsim/pull/2111 (merged)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261219-05
 - Platform(s) exercised: headless Godot engine (the same match engine runs on
   desktop and mobile; no platform-specific code or UI changed)
@@ -55,16 +55,15 @@ Automated checks:
 
 ```text
 $ python3 tools/constraints/check.py --all --check
-35 registries, 366 facts, 0 pending
+35 registries, 371 facts, 0 pending
 
 $ python3 tools/constraints/check.py --domain match_phase --check --plants --oracle scripts/sim/match_engine/match_phase_constraints.gd --alloy tools/formal/match_phase/model.als
-37 predicates, 37 with tiers, 0 deferred, 45 plants, 1 controls, 33 alloy maps
+39 predicates, 39 with tiers, 0 deferred, 49 plants, 1 controls, 36 alloy maps
 
-$ gd-tools test (impacted 31 suites, --coverage)
-Total 1233  Passed 1233  Failed 0  Skipped 0
-
-$ gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
-Patch coverage gate: PASS (98% vs 80% required)
+$ CI on PR #2095 (engine + C-PHASE-37): static-lints, constraints-lint, tests (18 suites, 4m19s),
+  build, e2e-smoke, ai-bench-report and ux-vlm all passed; patch-coverage gate passed.
+$ CI on PR #2111 (renderer shared constant): static-lints, constraints-lint, tests (1 suite, 1m53s),
+  build, e2e-smoke, ai-bench-report and ux-vlm all passed; patch-coverage gate passed.
 ```
 
 No screenshots: this change touches ball physics and the shared goal-depth
@@ -73,9 +72,10 @@ constant, not a screen, panel, HUD or control layout (issue UX layouts: N/A).
 ## Notes
 
 - Code: `GOAL_D = 2.1 m` and the `0.35 m` inset live once in `MatchPitchSheet`;
-  the match engine mirrors `GOAL_D` and `PitchPaint` reads it, so the drawn net
-  and simulated net share one depth. Scoring-tick clamping, per-tick 55% rolling,
-  damped back/side rebounds and the goal-line mouth stop are in the engine.
+  the match engine mirrors `GOAL_D` and `PitchPaint` reads it (PR #2111), so the
+  drawn net and simulated net share one depth. Scoring-tick clamping, per-tick
+  55% rolling, damped back/side rebounds and the goal-line mouth stop are in the
+  engine.
 - Formal verification: `C-PHASE-37` is in the registry, prose mirrors (repo and
   wiki), plant corpus, and runtime oracle on `goal` (scoring tick) and the
   dedicated `goal_net` per-tick scope. Seeded and unit tests cover both ends,
@@ -83,5 +83,5 @@ constant, not a screen, panel, HUD or control layout (issue UX layouts: N/A).
   goal highlight clips.
 - Wiki: Match, Open play and Match phase constraints updated; Design Record
   `DR-20261219-05` added and indexed with the Design Changelog.
-- All issue tasks are done in the open PR; this page moves to `ready for
-  review` once the PR is merged.
+- Both PRs (#2095 and #2111) are merged; all issue tasks are finished. Ready for
+  verification.
