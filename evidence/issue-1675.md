@@ -21,7 +21,7 @@
   stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (merged `f1d5162e`)
   knockout envelope probes https://github.com/waigore/footballsim/pull/2068 (merged `bf98d3ea`)
   attribute and clip-wait envelope probes https://github.com/waigore/footballsim/pull/2069 (merged `5e57c90f`)
-  fact-only watched-match settlement https://github.com/waigore/footballsim/pull/2070 (open)
+  fact-only watched-match settlement https://github.com/waigore/footballsim/pull/2070 (merged `dea8e103`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -982,4 +982,7 @@ PR size: 3 files (max 64), 113 churn (max 2880), 4 suites (max 38)
 estimate: under cap — OK to open one PR for this diff
 ```
 
-PR: https://github.com/waigore/footballsim/pull/2070
+CI on the merged PR (#2070): tests 1m51s, e2e-smoke 3m29s, static-lints 36s,
+constraints-lint 11s, build 24s, ux-vlm 26s, ai-bench-report 9s, automerge 5s.
+Merged as `dea8e103`. Patch coverage gate passed at 96% (28/29 changed lines).
+Remaining review work: stats/report, restart-kicks, knockout and injury doors.
