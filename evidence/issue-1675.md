@@ -18,7 +18,7 @@
   restart-kicks envelope probes https://github.com/waigore/footballsim/pull/2060 (merged);
   dugout envelope probes https://github.com/waigore/footballsim/pull/2063 (merged `5c2a5dca`);
   TestEngineBoot retirement https://github.com/waigore/footballsim/pull/2064 (merged `5c965052`);
-  stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (open)
+  stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (merged `f1d5162e`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -747,7 +747,7 @@ Remaining after this slice: five shared-door wrapper suites plus the permanent
 `test_stamina_law` — each needs a real narrow door, an envelope probe or a
 genuine fold.
 
-### Stamina envelope probes (PR #2066, open)
+### Stamina envelope probes (PR #2066, merged `f1d5162e`)
 
 On `main` after #2064, four suites still took a raw `MatchEngine` back from
 `TestMatchProbe`. `test_stamina_law` no longer does: it drives fact-only
