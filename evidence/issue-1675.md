@@ -12,7 +12,7 @@
   match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (merged `0865af08`);
   availability envelope doors https://github.com/waigore/footballsim/pull/2050 (merged `cbf189f4`);
   watched-match envelope doors https://github.com/waigore/footballsim/pull/2052 (merged `b0c3e86c`);
-  bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (open)
+  bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -425,7 +425,7 @@ Remaining after this slice: the other raw-engine wrapper consumers —
 envelope probe or a genuine fold.
 
 
-### Bench and pass-volume envelope doors (PR #2054, open)
+### Bench and pass-volume envelope doors (PR #2054, merged)
 
 `test_lineup_constraints` and `test_pass_volume_constraints` no longer take a
 raw `MatchEngine` back from `TestEngineBoot` / `TestMatchProbe`. They drive
