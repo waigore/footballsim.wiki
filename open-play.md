@@ -224,7 +224,8 @@ from his goal so a body pile cannot deflect the ball in without a fair touch.
 A legal catch rolls a hold chance of `clamp(0.55 + handling × 0.5 − speed × 0.018,
 0.25, 0.98)`; handling is the bar divided by 100 and speed is the ball's speed. A
 held ball is kept for the **0.8 s** short hold. A miss is a parry: the ball
-leaves at once at 6–11 m/s into the field. A hold or a parry on a shot from the
+leaves wide into the field using the shared save-rebound speed and loft rule
+below ([DR-20261219-04](dr-20261219-04)). A hold or a parry on a shot from the
 other side inside four seconds counts as a save.
 
 The keeper AI plays the legal option first: outside his area he uses his feet,
@@ -249,9 +250,16 @@ The goal-line save chance is `0.91 + (stretch − distance) × 0.06 + (handling 
 there is no `+3.2 m` pad. Contact is the reachable point toward the ball, capped
 at stretch. The keeper snaps to that contact at the save tick, the ball starts
 there, and the rebound reflects the incoming velocity about the body-to-ball
-direction at 7–13 m/s. The dive starts only after his reaction time `max(0.10,
-0.34 − reflex × 0.0024)` times a 0.75–1.35 draw, and he commits only when the
-crossing point is within stretch; otherwise he holds his guard line.
+direction. On all three save rebound paths — the goal-line save, a claim parry,
+and the parry of an end-of-period penalty — outgoing speed is the incoming shot
+speed times a share running from **0.25** (weak handling) down to **0.12**
+(strong handling), with a small seeded draw (`±6%`, clamped inside `0.12–0.25`),
+capped at **4.5 m/s** ([DR-20261219-04](dr-20261219-04)). All three paths use a
+softened pop-up (`0.25 m` high, `0.55 m/s` upward) so an untouched rebound drops
+near the keeper and settles **3–12 m** from the save spot. The dive starts only
+after his reaction time `max(0.10, 0.34 − reflex × 0.0024)` times a 0.75–1.35
+draw, and he commits only when the crossing point is within stretch; otherwise
+he holds his guard line.
 
 **Outfield blocks.** A shot block uses outfield stretch `min(1.15, 0.80 + phy ×
 0.007)`. A block is horizontal contact within stretch; outside it there is no

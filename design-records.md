@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261219-04](dr-20261219-04) | Keeper save rebounds leave at a share of shot speed and stay near the keeper | accepted | rules-fidelity + presentation |
 | [DR-20261219-03](dr-20261219-03) | Every captured UX pose is graded and each UI script maps to the screen that shows it | accepted | architecture + presentation |
 | [DR-20261219-02](dr-20261219-02) | Flat ToI News cards use four clear bands with an inline club flag | accepted | presentation |
 | [DR-20261219-01](dr-20261219-01) | Norway is the seventeenth licensed nation, with a calendar-year league and an Aug–May cup | accepted | god-mode-season |

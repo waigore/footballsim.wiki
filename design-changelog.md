@@ -1,3 +1,8 @@
+## DR-20261219-04 — Keeper save rebounds leave at a share of shot speed and stay near the keeper
+- **Change:** All three keeper save rebound paths (goal-line save, claim parry, and end-of-period penalty parry) now leave at a handling-scaled share of incoming shot speed (0.25 weak down to 0.12 strong, ±6% seeded draw) capped at 4.5 m/s with a softened pop-up (`z = 0.25 m`, `vz = 0.55 m/s`), so untouched rebounds settle 3–12 m from the save spot.
+- **Impact:** Wiki: Open play, Match contact constraints, Design Records, Design Changelog, evidence/issue-2079; code: `attr_keeper.gd`, `match_engine_rules.gd`, `match_engine_actions.gd`, `match_engine_period_penalty.gd`, `match_contact_constraints.gd`, constraint registry/plants/tests; issue #2079 (PR #2096).
+- **Record:** [DR-20261219-04](dr-20261219-04)
+
 ## DR-20261219-03 — Every captured UX pose is graded and each UI script maps to the screen that shows it
 - **Change:** the UX visual catalogue grows from 27 to 30 screens (adding `league-interest-news`, `league-jobs-pick` and `league-setup`), every captured pose must match a graded screen and be independently capturable, and each UI script maps only to the screen that displays it.
 - **Impact:** Wiki: UX — Visual rubrics, UX — League season, Design Records, Design Changelog, evidence/issue-2074; code: `tools/ux_vlm/screens.yaml`, `tools/ux_vlm/check_screens.py`, `tools/ux_vlm/README.md`, `tools/ux_vlm/test_catalogue.py`, `tools/shots/scenarios/match.gd`; issue #2074 (#2076).
