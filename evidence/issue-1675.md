@@ -20,7 +20,7 @@
   TestEngineBoot retirement https://github.com/waigore/footballsim/pull/2064 (merged `5c965052`);
   stamina envelope probes https://github.com/waigore/footballsim/pull/2066 (merged `f1d5162e`)
   knockout envelope probes https://github.com/waigore/footballsim/pull/2068 (merged `bf98d3ea`)
-  attribute and clip-wait envelope probes https://github.com/waigore/footballsim/pull/2069 (open, auto-merge armed)
+  attribute and clip-wait envelope probes https://github.com/waigore/footballsim/pull/2069 (merged `5e57c90f`)
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -868,7 +868,7 @@ CI: all eight checks green (tests 2m38s, e2e-smoke 2m39s) after merging main
 and `test_clip_wait` — each needs a real narrow door, an envelope probe or a
 genuine fold, and `match_probe.gd` is then deleted.
 
-### Attribute and clip-wait envelope probes (PR #2069, open)
+### Attribute and clip-wait envelope probes (PR #2069, merged `5e57c90f`)
 
 The last two raw-engine wrapper suites no longer take a raw `MatchEngine`
 back from `TestMatchProbe`. They drive fact-only helpers that build the
@@ -924,4 +924,24 @@ estimate: under cap — OK to open one PR for this diff
 ```
 
 Remaining after this slice: none. Every raw-engine wrapper suite is gone and
-`match_probe.gd` is deleted; ready for review once PR #2069 merges.
+`match_probe.gd` is deleted; ready for review.
+
+### Verification on merged main (2026-12-19, `5e57c90f`)
+
+All eight PR checks passed on #2069 (`tests` 1m29s, `e2e-smoke` 2m56s,
+`static-lints` 59s, `constraints-lint` 14s, `build` 27s, `ux-vlm` 20s,
+`ai-bench-report` 20s, `automerge` 4s).
+
+```text
+$ python3 tools/ci/dep_graph.py --names scripts/sim/match_engine/match_engine.gd tests/support/attr_envelope.gd tests/support/watch_envelope.gd
+scripts/sim/match_engine/match_engine.gd                      15    55       15 1
+tests/support/attr_envelope.gd                                 1     1        1 1
+tests/support/watch_envelope.gd                                1     1        1 1
+
+$ grep -c match_engine tools/arch/arch_test_hubs.toml
+0
+```
+
+`match_engine.gd` has 15 direct suites (the intended permanent full-engine
+set), its pin is deleted, no new hub entry exists, and the big five remain
+separate. Ready for review.
