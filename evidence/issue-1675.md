@@ -12,7 +12,8 @@
   match-engine hub closure probe door https://github.com/waigore/footballsim/pull/2046 (merged `0865af08`);
   availability envelope doors https://github.com/waigore/footballsim/pull/2050 (merged `cbf189f4`);
   watched-match envelope doors https://github.com/waigore/footballsim/pull/2052 (merged `b0c3e86c`);
-  bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`)
+  bench and pass-volume envelope doors https://github.com/waigore/footballsim/pull/2054 (merged `ecdeaf8d`);
+  marking dugout envelope probe https://github.com/waigore/footballsim/pull/2056
 - Platform(s) exercised: Linux desktop, headless Godot 4.7.2, Python 3.11
 
 ## Expected
@@ -475,7 +476,52 @@ estimate: under cap — OK to open one PR for this diff
 
 Remaining after this slice: the other raw-engine wrapper consumers —
 `test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
-`test_knockout_constraints`, `test_marking_constraints`,
-`test_match_contact_constraints`, `test_match_restart_kicks`,
-`test_match_stats`, `test_pitch_geometry`, `test_stamina_law` — each needs a
-real narrow door, an envelope probe or a genuine fold.
+`test_knockout_constraints`, `test_match_contact_constraints`,
+`test_match_restart_kicks`, `test_match_stats`, `test_pitch_geometry`,
+`test_stamina_law` — each needs a real narrow door, an envelope probe or a
+genuine fold.
+
+
+### Marking dugout envelope probe (PR #2056)
+
+`test_marking_constraints` no longer takes a raw `MatchEngine` back from
+`TestEngineBoot`. It drives a fact-only `TestMatchEnvelope.dugout_board_run`
+probe that runs the scripted dugout events internally and returns the closed
+styles, tactics board dictionaries and tactic-change counts only.
+
+```text
+raw-engine wrapper suites   10 -> 9   (TestEngineBoot 5 -> 4)
+TestMatchEnvelope consumers  8 -> 9   (limit 15)
+scripts/sim/match_engine/match_engine.gd  15 -> 15   (not a hub; pin stays deleted)
+tests/test_marking_constraints.gd         wrapper removed
+```
+
+Local proof:
+
+```text
+$ gd-tools test --timeout 240 tests/test_marking_constraints.gd
+[OK] All 9 test(s) passed.
+
+$ gd-tools test --timeout 300 tests/test_league_cups.gd
+[OK] All 23 test(s) passed.  (112.84s)
+
+$ gd-tools test --timeout 300 tests/test_lineup_constraints.gd
+[OK] All 46 test(s) passed.  (162.57s)
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (843 .gd files, 6 hubs)
+
+$ python3 tools/lint/lint_arch.py --base-ref origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 2 files (max 64), 72 churn (max 2880), 9 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+```
+
+Remaining after this slice: the other raw-engine wrapper consumers —
+`test_attributes`, `test_clip_wait`, `test_dugout_constraints`,
+`test_knockout_constraints`, `test_match_contact_constraints`,
+`test_match_restart_kicks`, `test_match_stats`, `test_pitch_geometry`,
+`test_stamina_law` — each needs a real narrow door, an envelope probe or a
+genuine fold.
