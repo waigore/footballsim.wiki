@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1889
 - Parent: https://github.com/waigore/footballsim/issues/1886
-- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged)
+- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099) (open)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS)
 
 ## Expected
@@ -16,48 +16,59 @@ season one. Formal geometry, market and lineup checks stay green.
 
 ## Proof
 
+### Gap fixes landed on the open PRs
+
+- **Pyramid ([#2098](https://github.com/waigore/footballsim/pull/2098)):**
+  GSL/GSL2 direct swap in `league_direct_swap.gd`; reserve B sides are skipped
+  for promotion; `greece_b_teams.gd` drops a filial whose senior is relegated
+  (`SENIOR ENTERED THE TIER`), sends the bottom four to the closed floor, and
+  refills Super League 2 to 16 from senior Gamma Ethniki stubs. The summary
+  stamps the filial reason.
+- **Cups and Europe ([#2098](https://github.com/waigore/footballsim/pull/2098)):**
+  Greece is in `LeagueCup.COUNTRY_LEAGUES` and `LEAGUE_TIER` (so rollover
+  pools, calendar shifts, lower-tier hosting and two-leg semi-final seeding
+  read GFC/GSC); Cup and league screens use `LeagueCupActive.ids`. Third-place
+  and lower-tier Greek Cup winners keep the Europa League play-off slot;
+  1st/2nd-place winners pass it down from fourth.
+- **Head-to-head ([#2097](https://github.com/waigore/footballsim/pull/2097)):**
+  locked split bands stay band-locked under H2H; Greek order is points,
+  head-to-head points, head-to-head goal difference, regular-season finish
+  (GSL post-split only), overall goal difference, goals for, club name;
+  mid-season falls back to goal difference then goals for; the mini-table
+  counts all season meetings.
+- **Non-EU and bench ([#2099](https://github.com/waigore/footballsim/pull/2099)):**
+  non-EU caps read as ceilings; registration repair sheds excess non-EU players
+  (senior cap first, U21 exempt when the total cap needs it, outfield before
+  goalkeepers, keeper floor protected); admission passes `date_of_birth` for
+  the U23 cutoff; `match_engine_bench` caps the named bench and live
+  substitutions to the five-non-EU matchday sheet rule; relist checks cap room.
+
 ### Greece suites
 
 ```text
 $ gd-tools test tests/test_greece_pyramid.gd tests/test_greece_europe.gd \
     tests/test_greece_non_eu.gd tests/test_greece_registration_ui.gd \
-    tests/test_greece_ux_labels.gd
-20 passed, 0 failed
+    tests/test_league_cups.gd tests/test_scotland_pyramid.gd
+61 passed, 0 failed
+
+$ gd-tools test tests/test_market_clearance.gd tests/test_lineup_constraints.gd \
+    tests/test_greece_non_eu.gd
+66 passed, 0 failed
 ```
 
-```text
-$ gd-tools test tests/test_league_cups.gd
-23 passed, 0 failed
-```
-
-These cover the locked three-band split and halved-points carry-over, reserve
-B-team promotion bar and parent-drop leave, cup pools and Super Cup, UEFA
-rank-12 live access, EPO registration caps and the five-player matchday sheet
-cap.
-
-### Formal verification (season geometry)
-
-Registry prose for C-GEOM-12 names the Greek bands of four, four and six after
-matchday 26, 54 post-split fixtures, and half-points (rounded up) for places
-5–8. Alloy and runtime oracle stay green:
+### Formal verification
 
 ```text
 $ python3 tools/constraints/domain_season_geometry.py --check --plants \
     --alloy tools/formal/season_geometry/model.als \
     --oracle scripts/sim/league/geometry_constraints.gd --print-summary
-12 predicates, 12 with tiers, 0 deferred, 11 plants, 1 controls, 6 alloy maps
+13 predicates, 13 with tiers, 0 deferred, 12 plants, 1 controls, 6 alloy maps
+
+$ python3 tools/constraints/run_constraints_lint.py
+All 35 domains and the cross-domain pass passed.
 ```
 
-```text
-$ gd-tools test tests/test_season_geometry_constraints.gd
-31 passed, 0 failed
-```
-
-Market registry text names Greece Super League `8 (5 senior)` and second
-division `5` non-EU places; market domain lint exits clean
-(`77 predicates, 0 deferred`).
-
-### Merged PR themes
+### Merged PR themes (earlier stack)
 
 | Theme | PRs |
 |-------|-----|
@@ -70,5 +81,6 @@ division `5` non-EU places; market domain lint exits clean
 
 ## Notes
 
-Status: ready for review. Screens and labels are on #1890.
+Gap-fix PRs #2098 and #2099 are open; this page will be marked ready once they
+merge. Screens and labels are on #1890.
 Container evidence: https://github.com/waigore/footballsim/wiki/evidence/issue-1886

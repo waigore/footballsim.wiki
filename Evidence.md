@@ -32,11 +32,11 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1908 Wiki: Norwegian Eliteserien / OBOS-ligaen, NM Cupen, calendar rollover, NFF quota, UEFA rank 11 | ready for review (wiki pushed; merged #2058) | [evidence/issue-1908](evidence/issue-1908) |
 | #1878 Turkish leagues through 1. Lig + domestic cups + UEFA (container; #1879 wiki, #1880 data, #1881 sim, #1882 UX) | in progress (merged seed/data/rules/cups/H2H stack; 1. Lig play-off ladder #2073; foreign rules, UX and wiki follow) | [evidence/issue-1878](evidence/issue-1878) |
 | #1892 Czech leagues through Chance Národní Liga + MOL Cup + UEFA (container; #1893 wiki, #1894 data, #1895 sim, #1896 UX) | in progress (seed #1951; sim and UX follow) | [evidence/issue-1892](evidence/issue-1892) |
-| #1886 Greek leagues through Super League 2 + domestic cups + UEFA (container; #1887–#1890) | ready for review (merged wiki/data/sim/UX stack) | [evidence/issue-1886](evidence/issue-1886) |
+| #1886 Greek leagues through Super League 2 + domestic cups + UEFA (container; #1887–#1890) | gap fixes open (#2097, #2098, #2099) | [evidence/issue-1886](evidence/issue-1886) |
 | #1887 Wiki: Greek Super League 1 / 2, cups, non-EU rules, head-to-head, UEFA rank 12 | ready for review (wiki + merged #1944, #2051) | [evidence/issue-1887](evidence/issue-1887) |
-| #1888 Data: Seed Greek GSL/GSL2, GFC/GSC, market rules, migrate GRE UEFA stubs | ready for review (merged #1945) | [evidence/issue-1888](evidence/issue-1888) |
-| #1889 Sim: Greek pyramid, 3-way split, B-teams, GFC/GSC, H2H, non-EU, UEFA GRE | ready for review (merged sim + formal stack) | [evidence/issue-1889](evidence/issue-1889) |
-| #1890 UX: Greece on nation, league, cup, Super Cup, Europe, registration surfaces | ready for review (merged #2014, #2023, #2022) | [evidence/issue-1890](evidence/issue-1890) |
+| #1888 Data: Seed Greek GSL/GSL2, GFC/GSC, market rules, migrate GRE UEFA stubs | gap fix open (#2097) | [evidence/issue-1888](evidence/issue-1888) |
+| #1889 Sim: Greek pyramid, 3-way split, B-teams, GFC/GSC, H2H, non-EU, UEFA GRE | gap fixes open (#2098, #2099) | [evidence/issue-1889](evidence/issue-1889) |
+| #1890 UX: Greece on nation, league, cup, Super Cup, Europe, registration surfaces | gap fix open (#2098) | [evidence/issue-1890](evidence/issue-1890) |
 | #1969 CI tier 2: gate failed on main | ready for review (merged #2028) | [evidence/issue-1969](evidence/issue-1969) |
 | #2045 CI tier 2: gate failed on main | ready for review (merged #2048, #2049; tier-2 green) | [evidence/issue-2045](evidence/issue-2045) |
 | #1884 CI tier 2: gate failed on main | ready for review (merged #1922) | [evidence/issue-1884](evidence/issue-1884) |

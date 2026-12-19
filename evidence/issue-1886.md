@@ -12,7 +12,8 @@ play Super League 1, Super League 2, the Greek Football Cup and the Greek Super
 Cup on desktop and mobile. The three-way split, reserve B teams, the 50-club
 cup, the August Super Cup, the non-EU caps, head-to-head tiebreaks and UEFA
 rank-12 places all settle correctly. The written rules are part of that.
-Formal geometry / market / lineup checks stay green.
+Formal geometry / market / lineup checks stay green. Seed data carries a real
+26-round Super League 1 calendar, ESPN identities and Big-4 ratings.
 
 ## Proof
 
@@ -21,65 +22,82 @@ Formal geometry / market / lineup checks stay green.
 | Slice | Page | Status |
 |-------|------|--------|
 | Wiki | [evidence/issue-1887](issue-1887) | ready for review |
-| Data | [evidence/issue-1888](issue-1888) | ready for review |
-| Simulation + formal | [evidence/issue-1889](issue-1889) | ready for review |
-| Screens | [evidence/issue-1890](issue-1890) | ready for review |
+| Data | [evidence/issue-1888](issue-1888) | gap fixes open (#2097) |
+| Simulation + formal | [evidence/issue-1889](issue-1889) | gap fixes open (#2098, #2099) |
+| Screens | [evidence/issue-1890](issue-1890) | gap fixes open (#2098) |
 
 Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-03
+
+### Gap-fix PRs (open)
+
+| Slice | PR | Content |
+|-------|----|---------|
+| Data / calendar / H2H / formal | [#2097](https://github.com/waigore/footballsim/pull/2097) | ESPN GSL rosters + Big-4 rating mapping, real 26-round March calendar, seed checks, band-locked H2H, generalized C-GEOM-12 and Greek C-GEOM-04/05/10, Greek screenshot scenario |
+| Simulation / cups / UI reachability | [#2098](https://github.com/waigore/footballsim/pull/2098) | GSL/GSL2 direct swap, B-team skip/drop/refill, Greek cup maps, UEFA slot pass-down, Cup/league screen active ids, RULES H2H caption |
+| Non-EU registration + matchday bench | [#2099](https://github.com/waigore/footballsim/pull/2099) | cap-aware repair (U21 exempt, outfield before GK), birth-date admission, bench/live-sub five-non-EU cap |
 
 ### Seed
 
 ```text
 $ python3 tools/seed/pl_snapshot.py verify
-seed: 65 competitions, 1768 clubs, 34552 players, starters 19448,
-metadata {..., 'db_version': '63', ...,
+seed: 65 competitions, 1768 clubs, 34664 players, starters 19448,
+metadata {..., 'db_version': '66', ...,
 'competition_ids': '...GSL,GSL2,GFC,GSC', ...}
 verify: OK
 ```
 
-### Simulation suites
+### Checks
 
 ```text
+$ gd-tools test tests/test_greece_calendar.gd tests/test_greece_ux_labels.gd \
+    tests/test_league_season.gd tests/test_season_geometry_constraints.gd
+62 passed, 0 failed
+
 $ gd-tools test tests/test_greece_pyramid.gd tests/test_greece_europe.gd \
     tests/test_greece_non_eu.gd tests/test_greece_registration_ui.gd \
-    tests/test_greece_ux_labels.gd
-20 passed, 0 failed
+    tests/test_league_cups.gd tests/test_scotland_pyramid.gd
+61 passed, 0 failed
 
-$ gd-tools test tests/test_league_cups.gd
-23 passed, 0 failed
+$ gd-tools test tests/test_market_clearance.gd tests/test_lineup_constraints.gd \
+    tests/test_greece_non_eu.gd
+66 passed, 0 failed
 
-$ gd-tools test tests/test_season_geometry_constraints.gd
-31 passed, 0 failed
-```
-
-### Formal verification
-
-```text
 $ python3 tools/constraints/domain_season_geometry.py --check --plants \
     --alloy tools/formal/season_geometry/model.als \
     --oracle scripts/sim/league/geometry_constraints.gd --print-summary
-12 predicates, 12 with tiers, 0 deferred, 11 plants, 1 controls, 6 alloy maps
+13 predicates, 13 with tiers, 0 deferred, 12 plants, 1 controls, 6 alloy maps
+
+$ python3 tools/constraints/run_constraints_lint.py
+All 35 domains and the cross-domain pass passed.
 ```
 
-C-GEOM-12 prose names the Greek 4/4/6 bands, 54 post-split fixtures and
-half-points (rounded up) for places 5–8. Market registry text names Greece
-Super League `8 (5 senior)` and second division `5` non-EU places.
+### Screens (new Greek captures)
 
-### Screens
+![New League wizard](images/issue-1890-wizard-1600.png)
 
 ![League hub](images/issue-1890-league-hub-1600.png)
 
 ![Three-band table](images/issue-1890-league-table-1600.png)
 
-![Encyclopedia](images/issue-1890-encyclopedia-1600.png)
+![RULES tiebreaks](images/issue-1890-rules-1600.png)
 
-### Merged fix PRs (container theme)
+![Cups tab](images/issue-1890-cups-1600.png)
+
+![Greek Cup](images/issue-1890-cup-1600.png)
+
+![Greek Cup bracket](images/issue-1890-cup-bracket-1600.png)
+
+![Greek Super Cup](images/issue-1890-super-cup-1600.png)
+
+![Registration cues](images/issue-1890-registration-1600.png)
+
+### Merged fix PRs (earlier stack)
 
 Wiki / docs: [#1944](https://github.com/waigore/footballsim/pull/1944)
 
 Data: [#1945](https://github.com/waigore/footballsim/pull/1945)
 
-Sim stack: [#1950](https://github.com/waigore/footballsim/pull/1950),
+Sim: [#1950](https://github.com/waigore/footballsim/pull/1950),
 [#2002](https://github.com/waigore/footballsim/pull/2002),
 [#2004](https://github.com/waigore/footballsim/pull/2004),
 [#2007](https://github.com/waigore/footballsim/pull/2007),
@@ -96,5 +114,6 @@ UX: [#2014](https://github.com/waigore/footballsim/pull/2014),
 
 ## Notes
 
-Status: ready for review. All sub-issue tasks and merged fix PRs are in.
-Leave the container open for the review agent.
+Status: container returned to `todo` after verification; gap fixes are in open
+PRs #2097, #2098 and #2099. Container can be marked ready only after they merge
+and verification passes.
