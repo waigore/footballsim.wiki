@@ -3,8 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/1892
 - Sub-issues: #1893 wiki, #1894 data, #1895 simulation, #1896 screens
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-04
-- Merged PRs: #2090 (FAČR windows), #2091 (Czech rules templates and projection), #2092 (season order reads the tier graph)
-- Seed and tier graph pull request: https://github.com/waigore/footballsim/pull/2110 (open)
+- Merged PRs: #2090 (FAČR windows), #2091 (Czech rules templates and projection), #2092 (season order reads the tier graph), #2110 (seed CZ1/CZ2, MOL Cup and tier graph)
 - Platform(s): desktop and mobile — not exercised yet
 
 ## Expected
@@ -40,7 +39,7 @@ and Home.
 - https://github.com/waigore/footballsim/pull/2091 adds the Czech rules templates and domestic projection entries.
 - https://github.com/waigore/footballsim/pull/2092 makes the season competition order read the tier graph, so a tier lands in one place.
 
-### Seed and tier graph (open)
+### Seed and tier graph (merged)
 
 https://github.com/waigore/footballsim/pull/2110 seeds Chance Liga (`CZ1`),
 Chance Národní Liga (`CZ2`), the 48-club MOL Cup (`CZC`), the Czech market rows
