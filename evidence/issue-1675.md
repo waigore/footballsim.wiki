@@ -984,5 +984,5 @@ estimate: under cap — OK to open one PR for this diff
 
 CI on the merged PR (#2070): tests 1m51s, e2e-smoke 3m29s, static-lints 36s,
 constraints-lint 11s, build 24s, ux-vlm 26s, ai-bench-report 9s, automerge 5s.
-Merged as `dea8e103`. Patch coverage gate passed at 96% (28/29 changed lines).
+Merged as `dea8e103`. Patch coverage gate passed at 97% (28/29 changed lines).
 Remaining review work: stats/report, restart-kicks, knockout and injury doors.
