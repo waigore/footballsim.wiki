@@ -8,7 +8,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #2072 Goal ball caught inside the conceding net for the whole celebration | in progress (PR #2095 open) | [evidence/issue-2072](evidence/issue-2072) |
 | #2079 Keeper save rebounds leave at a share of shot speed and stay near the keeper | ready for review (merged #2096) | [evidence/issue-2079](evidence/issue-2079) |
-| #2074 Flat news card layout and full ux-vlm screen coverage (container; covers #2075–#2076) | in progress (PR #2093 open) | [evidence/issue-2074](evidence/issue-2074) |
+| #2074 Flat news card layout and full ux-vlm screen coverage (container; covers #2075–#2076) | ready for review (merged #2093) | [evidence/issue-2074](evidence/issue-2074) |
+| #2075 Club flag overlaps club name and headline on flat news cards | ready for review (merged #2093) | [evidence/issue-2075](evidence/issue-2075) |
+| #2076 Grade league-interest-news, league-jobs-pick and league-setup in the ux-vlm gate | ready for review (merged #2093) | [evidence/issue-2076](evidence/issue-2076) |
 | #2061 CI tier 2: gate failed on main | ready for review (merged #2062) | [evidence/issue-2061](evidence/issue-2061) |
 | #1923 World Pulse living arcs and manager hot-seat pressure (container; covers #1924–#1926) | ready for review (merged #1948, #1996, #2016, #2020, #2021, #2033) | [evidence/issue-1923](evidence/issue-1923) |
 | #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | ready for review (merged #1932, #1934, #2034) | [evidence/issue-1919](evidence/issue-1919) |
