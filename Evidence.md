@@ -4,7 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Bug resolutions
 
-| #2061 CI tier 2: gate failed on main | in progress (PR #2062 open) | [evidence/issue-2061](evidence/issue-2061) |
+| #2061 CI tier 2: gate failed on main | ready for review (merged #2062) | [evidence/issue-2061](evidence/issue-2061) |
 | #1923 World Pulse living arcs and manager hot-seat pressure (container; covers #1924–#1926) | ready for review (merged #1948, #1996, #2016, #2020, #2021, #2033) | [evidence/issue-1923](evidence/issue-1923) |
 | #1919 Matchday storylines, headlines and match stories (container; covers #1920–#1921) | ready for review (merged #1932, #1934, #2034) | [evidence/issue-1919](evidence/issue-1919) |
 | #1927 Season-aware pre-match briefings and live broadcast commentary (container; covers #1928–#1929) | ready for review (merged #2029, #2031, #2032) | [evidence/issue-1927](evidence/issue-1927) |
