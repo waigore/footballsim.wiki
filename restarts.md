@@ -23,7 +23,17 @@ closes on the mark for the whistle.
 The restart is locked the moment the ball's point crosses a line, from that line
 and the last touch, then the ball coasts up to 3.0 m into the run-off (or stops)
 before the spot is taken ([Open play](open-play), [Match phase
-constraints](match-phase-constraints), [DR-20261205-02](dr-20261205-02)).
+constraints](match-phase-constraints), [DR-20261205-02](dr-20261205-02),
+[DR-20261219-06](dr-20261219-06)).
+
+A goal-line exit locks to the line the ball actually crossed, which is the
+defending side's own goal line in every half and extra-time period; the ball
+never snaps to the opposite end, and the resulting corner or goal kick is set
+at that same crossed end. The early out-of-play lock only takes crossings
+outside the goal mouth plus the `0.17 m` frame band (`|cross_y − W/2| >
+GOAL_W/2 + 0.17 m`); every crossing inside that band is resolved as a goal, a
+line save, a woodwork rebound or a goal-line out before the coast starts. No
+player or keeper touches the ball behind the line before that check runs.
 
 | Exit | Restart | Side | Where it is put down |
 |------|---------|------|----------------------|
@@ -34,8 +44,8 @@ constraints](match-phase-constraints), [DR-20261205-02](dr-20261205-02)).
 | Touchline, no touch and no possession | Throw-in | The away side | As above |
 
 A point past a goal line is a goal-line exit even at a corner flag. Changing
-ends moves the corner and goal-kick ends with the sides, while a throw-in stays
-on the touchline it crossed. The match clock runs through the coast and the
+ends moves the corner and goal-kick ends with the sides, and the ball never
+snaps to the other end, while a throw-in stays on the touchline it crossed. The match clock runs through the coast and the
 restart preparation; routine outs do not credit the added-time board
 ([Added time](added-time)).
 

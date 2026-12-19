@@ -16,9 +16,30 @@ Continuous possession, actions, and Laws checks while `phase == play`. Parent: [
 
 ## Out of play
 
-The match ball is a point. The instant that point crosses a touchline or goal line the ball is out: no further touch or claim is allowed, and height does not keep it in. If the point has gone past a goal line, that line wins even at a corner flag. A goal-line crossing inside the posts and under the bar is resolved first as a goal, a line save or woodwork.
+The match ball is a point. The instant that point crosses a touchline or goal
+line the ball is out: no further touch or claim is allowed, and height does
+not keep it in. When it crosses a goal line, the engine first calculates the
+exact point `(y, z)` where the flight crossed that line. While the ball is
+behind the line, no player or keeper may touch it before the goal-line check
+runs. The early out-of-play lock only takes crossings well wide of the frame
+(`|y − W/2| > GOAL_W/2 + 0.17 m`, more than 3.83 m from mid-width); every
+crossing inside the goal mouth plus the `0.17 m` frame band goes to the
+goal-line verdict, so post shots and angled crossings inside the frame are
+never locked out early. A point past a goal line wins even at a corner flag.
 
-After it is out the ball keeps its velocity into the run-off. The coast ends at **3.0 m** past the crossed line, or earlier when the horizontal speed falls to **0.05 m/s**; then the ball is placed on the restart spot and the restart phase begins. A carrier may take the ball over the line, and players may step slightly into the run-off before returning to the pitch. The match clock runs through the coast and the restart set-up, and routine outs do not credit added time ([Restarts](restarts), [Match phase constraints](match-phase-constraints), [DR-20261205-02](dr-20261205-02)).
+The line the ball crossed is also the defending side's own goal line in every
+half and extra-time period. A goal-line exit locks to that line, never the
+opposite end, and the ball coasts up to **3.0 m** behind the line it crossed
+(or stops at **0.05 m/s**). The corner or goal kick is then set at that same
+crossed end. A ball that crosses between the posts and under the bar is
+resolved before any out-of-play lock as a goal, a line save, woodwork or a
+goal-line out ([Restarts](restarts), [Match phase constraints](match-phase-constraints),
+[DR-20261205-02](dr-20261205-02), [DR-20261219-06](dr-20261219-06)).
+
+After it is out the ball keeps its velocity into the run-off. The match clock
+runs through the coast and the restart set-up, and routine outs do not credit
+added time. A carrier may take the ball over the line, and players may step
+slightly into the run-off before returning to the pitch.
 
 ## Carrier actions
 
@@ -134,13 +155,23 @@ scoreline model with no phases, so it carries no offside detail.
 ## The frame
 
 The goal mouth is a plane, and the frame around it is real geometry
-([DR-20261125-01](dr-20261125-01)):
+([DR-20261125-01](dr-20261125-01), [DR-20261219-06](dr-20261219-06)):
+
+Shots carry one explicit branch: a **planned goal**, a **save** shot, a
+**frame** shot, or a wide **miss** (deflections, loose balls and passes carry
+none). At the goal line:
 
 | Crossing point | Result |
 |----------------|--------|
-| Inside the posts, under the bar | Goal (the keeper may still keep it out at the line) |
-| Within `0.17 m` of a post, or the same band over the bar | **Woodwork**: credited to the shooting side, ball rebounds into play, no restart |
+| Inside the posts, under the bar | Goal (the keeper may still keep it out at the line). A miss or frame shot can never score here: only planned, save and loose crossings may resolve as the goal mouth |
+| Within `0.17 m` of a post, or the same band around the bar (including its underside) | **Woodwork** when the attacking side touched the ball last: credited to the shooting side, the shot state is cleared, and the ball rebounds `0.55 m` back into play with inward horizontal speed — `0.45 ×` the incoming x-speed off the bar, `0.55 ×` plus lateral roll off a post. Play continues live; there is no restart. A defending last touch earns no woodwork credit and falls through to a goal-line exit |
 | Anything else over the line | Corner or goal kick, by last touch |
+
+A planned goal is never denied by the frame, and a wide miss goes out without
+a frame check. About one in five misses takes the frame branch: 25 in 100 are
+aimed at the bar and the rest at a post. Bar shots aim `0.05 m` over the bar
+and post shots `0.07 m` outside a post, with their flight time taken to that
+aim point rather than the goal's centre.
 
 Once a goal is scored, the ball stays on the turf inside the conceding goal's
 net for the whole 3.4-second celebration ([DR-20261219-05](dr-20261219-05)). The
@@ -172,7 +203,7 @@ The priced chance is split so the keeper is never a rubber stamp
 |------|--------------------|--------------------|
 | Clean finish | `(xG − on_target · (1 − save)) / save` | Aimed inside a post; a **planned goal**, never denied by the frame or a save |
 | Live shot | `residual = on_target − clean`, with `on_target = min(0.26 + xG, xG / (1 − save), 0.92)` | Aimed inside a post with no flag: the **goal line** rolls the keeper's own save chance; beat him and the shot is a goal |
-| Miss | the rest | Wide of the post, or (`WOODWORK_P`, about one in five of these) 7 cm off a post or just over the bar |
+| Miss | the rest | Wide of the post, or (`WOODWORK_P`, about one in five of these) 7 cm off a post or just over the bar, taking the frame branch |
 
 Nothing is steered at the keeper and no save is forced: `save` is the keeper's
 line-save chance (dive reach, handling, shot speed and how far he is from the

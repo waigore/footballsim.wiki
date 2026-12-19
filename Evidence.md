@@ -6,6 +6,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2089 Live sim goal-line exits: wrong end after side swaps and missing woodwork (container; covers #2087–#2088) | in progress (PR #2102 open) | [evidence/issue-2089](evidence/issue-2089) |
+| #2087 Second-half shots over the bar snap to the wrong goal line instead of running out | in progress (PR #2102 open) | [evidence/issue-2087](evidence/issue-2087) |
+| #2088 Shots aimed at the post or bar never register as woodwork | in progress (PR #2102 open) | [evidence/issue-2088](evidence/issue-2088) |
 | #2072 Goal ball caught inside the conceding net for the whole celebration | in progress (PR #2095 open) | [evidence/issue-2072](evidence/issue-2072) |
 | #2079 Keeper save rebounds leave at a share of shot speed and stay near the keeper | ready for review (merged #2096) | [evidence/issue-2079](evidence/issue-2079) |
 | #2074 Flat news card layout and full ux-vlm screen coverage (container; covers #2075–#2076) | ready for review (merged #2093) | [evidence/issue-2074](evidence/issue-2074) |
