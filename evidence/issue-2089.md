@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2089
 - Sub-issues: https://github.com/waigore/footballsim/issues/2087 · https://github.com/waigore/footballsim/issues/2088
-- PRs: https://github.com/waigore/footballsim/pull/2102 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2102 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 on macOS; engine tests, constraint checks, Alloy model and full-match probes; no UI or platform-specific surface changed.
 
 ## Expected
@@ -59,6 +59,7 @@ blocked before the line); scoring-envelope and census-level tests stay green.
 ```
 
 ## Notes
+- Merged as PR #2102 on 2026-12-19.
 - Design Record: [DR-20261219-06](dr-20261219-06).
 - Wiki updates: [Open play](open-play), [Restarts](restarts), [Match phase constraints](match-phase-constraints), [Design Records](design-records), [Design Changelog](design-changelog), [Evidence](Evidence).
 - Formal verification: `C-PHASE-38` (goal-line exit end-lock), `C-PHASE-39` (goal-line woodwork resolution); `C-PHASE-17` fuzz extended to both halves. Registry, prose mirror, plants, ownership and Alloy model updated.
