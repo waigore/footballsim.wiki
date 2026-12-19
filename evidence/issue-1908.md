@@ -91,6 +91,6 @@ issue asks.
 
 The parent container is still open. Data (#1909), simulation (#1910) and
 screens (#1911) are separate issues. Formal checks stay on the simulation
-issue. Container evidence: https://github.com/waigore/footballsim/wiki/evidence/issue-1907
+issue. Container: https://github.com/waigore/footballsim/issues/1907
 
 Status: ready for review.
