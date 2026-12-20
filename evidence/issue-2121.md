@@ -1,7 +1,7 @@
 # Evidence — issue #2121
 
 - Issue: https://github.com/waigore/footballsim/issues/2121
-- PRs: https://github.com/waigore/footballsim/pull/2125 (merged), https://github.com/waigore/footballsim/pull/2131 (compact card revision)
+- PRs: https://github.com/waigore/footballsim/pull/2125 (merged), https://github.com/waigore/footballsim/pull/2131 (merged compact card revision)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261220-03
 - Platform(s) exercised: Godot 4.7.2; desktop 1600×900 and phone 913×411 design captures, plus headless test and constraint runs over the shared simulation core.
 
