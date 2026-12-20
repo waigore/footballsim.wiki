@@ -1,9 +1,9 @@
 # Evidence — issue #2121
 
 - Issue: https://github.com/waigore/footballsim/issues/2121
-- PRs: https://github.com/waigore/footballsim/pull/2125 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/2125 (merged), https://github.com/waigore/footballsim/pull/2131 (compact card revision)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261220-03
-- Platform(s) exercised: Godot 4.7.2 on macOS; desktop 1600×900 and phone 913×411 design captures, plus headless test and constraint runs over the shared simulation core.
+- Platform(s) exercised: Godot 4.7.2; desktop 1600×900 and phone 913×411 design captures, plus headless test and constraint runs over the shared simulation core.
 
 ## Expected
 
@@ -43,26 +43,34 @@ python3 tools/constraints/check.py --all --check --strict
 gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
 Patch coverage gate: PASS (98% vs 80% required)
 
+gd-tools test --timeout 240 tests/test_dugout_constraints.gd tests/test_hud_chrome.gd tests/test_injury_replacement.gd tests/test_match_engine_fuzz.gd
+[OK] All 240 test(s) passed. (10.89s)
+
+gd-tools test --timeout 240 tests/test_hud_chrome.gd tests/test_hud_toggle.gd
+[OK] All 118 test(s) passed. (3.12s)
+
 python3 tools/lint/lint_docs_words.py
 All 40 docs ≤ 500 words.
 python3 tools/lint/lint_no_comments.py
-All 1025 in-scope .gd files are comment-free.
+All 1026 in-scope .gd files are comment-free.
 python3 tools/lint/lint_arch.py --require-rules-tests
 arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
 python3 tools/lint/lint_dupes.py --base origin/main
-no duplicate scripts among 12 changed file(s)
+no duplicate scripts among 2 changed file(s); 70% threshold, Rule B <= 2 definitions
 python3 tools/lint/lint_pr_size.py --base origin/main --estimate
-PR size: 35 files (max 64), 1222 churn (max 2880), 21 suites (max 38)
+PR size: 3 files (max 64), 72 churn (max 2880), 4 suites (max 38)
 ```
 
 ### New coverage
 
 - `tests/test_managers.gd`: final-window sharing, double/triple batches with batch metadata and one window, half-time and final-window batches, need floor, 200 s stopping gap, reserve before and after 4800 s, injury/keeper reserve use, single added-time credit, goal and open-play red-card token advances, and yellow cards not advancing the token.
 - `tests/test_commentary.gd`: double/triple headline, team fallback and follow-on lines, plus renderer batch fields.
-- `tests/test_hud_chrome.gd`: grouped `DOUBLE CHANGE` / `TRIPLE CHANGE` card rows and single counter, interval and extra-time break notes, metadata-less same-stoppage grouping, separate changes, and injury non-grouping.
+- `tests/test_hud_chrome.gd`: grouped `DOUBLE CHANGE` / `TRIPLE CHANGE` card rows and single counter, interval and extra-time break notes, metadata-less same-stoppage grouping, separate changes, injury non-grouping, compact card placement beside the HIDE HUD pill, and pill tap priority.
 - `tests/test_lineup_constraints.gd` and `tests/test_conditions_constraints.gd`: 14 substitutions predicates, batch scope, and the new plant corpus.
 - Alloy model and broken variants for `C-SUB-03`, `C-SUB-12` and `C-SUB-14`.
 
 ## Notes
 
 Code, registry/prose mirrors, plants, Alloy model, commentary, HUD manager card and the screen-capture scenario merged in PR #2125 with all required checks green. Wiki rules, AI, UX, constraints, design record and changelog are updated. The three screenshots come from `godot --path . --resolution 1600x900 --script res://tools/shots/run.gd -- --theme=multi_sub_change_shots`; CI ux-vlm passed and its captures for `match-hud` and `match-hud-hidden` are attached in the PR body.
+
+PR #2131 revises the compact manager card: on phone viewports the card now starts just right of the HIDE HUD pill with its width clamped to the remaining margin, so the triple-change card keeps its counter and TAP FOR DUGOUT clear, and the pill keeps tap priority over the card. The phone screenshot above is refreshed from the same capture command, and `tests/test_hud_chrome.gd` adds the compact layout and tap-priority checks.
