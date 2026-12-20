@@ -1,3 +1,8 @@
+## DR-20261220-04 — Match calibration brings passes, tackles, fouls and scoring back into band
+- **Change:** the tackle chance is scaled by `0.055` and the foul chance by `0.65`, build-up uses a longer open-play hold whose dribble run stretches with the hold, proactive runs wait for the next decision, and the duel survey gates sample-mean tackles in `12–25`.
+- **Impact:** Wiki: Open play, Match AI, Pass volume constraints, Design Records, Design Changelog, Evidence; code: match AI choices/runs/pressure planning, movement params, stats sheet, shared contact helpers, pass-volume cadence bound, duel survey and test fixtures; issue #2078.
+- **Record:** [DR-20261220-04](dr-20261220-04)
+
 ## DR-20261220-03 — AI managers batch substitutions in one stoppage and hold a late reserve
 - **Change:** a side that already holds a stoppage's window can make another change there even on its final window, each distinct stoppage (including goals and open-play red cards) advances its token, the AI manager plans zero to three changes per stoppage or break (0.24 follow-on need floor, trigger and follow-on rolls capped at 0.85, one added-time credit per stoppage), ordinary changes keep one change in reserve before 4800 s, and the broadcast groups a batch into one `DOUBLE CHANGE` / `TRIPLE CHANGE` card; `C-SUB-03` and `C-SUB-12` are updated and `C-SUB-14` is added.
 - **Impact:** Wiki: Substitutions, Match AI, UX — Match screen, Substitutions constraints, Design Records, Design Changelog, Evidence; code: match engine bench/rules/duels/restarts/injuries/core, manager subs planner, commentary, Manager toast card, substitutions registry/prose/plants/Alloy model, tests; issue #2121.

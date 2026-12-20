@@ -14,7 +14,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2089 Live sim goal-line exits: wrong end after side swaps and missing woodwork (container; covers #2087–#2088) | ready for review (merged #2102) | [evidence/issue-2089](evidence/issue-2089) |
 | #2087 Second-half shots over the bar snap to the wrong goal line instead of running out | ready for review (merged #2102) | [evidence/issue-2087](evidence/issue-2087) |
 | #2088 Shots aimed at the post or bar never register as woodwork | ready for review (merged #2102) | [evidence/issue-2088](evidence/issue-2088) |
-| #2078 Two opposing players can fight over the ball for 10-45 seconds | in progress (merged #2104; calibration targets open) | [evidence/issue-2078](evidence/issue-2078) |
+| #2078 Two opposing players can fight over the ball for 10-45 seconds | in progress (merged #2104; calibration PR #2129 open) | [evidence/issue-2078](evidence/issue-2078) |
 | #2072 Goal ball caught inside the conceding net for the whole celebration | ready for review (merged #2095, #2111) | [evidence/issue-2072](evidence/issue-2072) |
 | #2079 Keeper save rebounds leave at a share of shot speed and stay near the keeper | ready for review (merged #2096) | [evidence/issue-2079](evidence/issue-2079) |
 | #2074 Flat news card layout and full ux-vlm screen coverage (container; covers #2075–#2076) | ready for review (merged #2093) | [evidence/issue-2074](evidence/issue-2074) |

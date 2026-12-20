@@ -26,22 +26,27 @@ snapshot) says so on the page instead of drawing five flat 50s.
 
 **Carrier decide cadence.** `MatchAIPlanning.decide_cadence(tempo, pressure,
 deep_attack)` is the wait between a carrier's decisions: base `0.15 s` deep
-attack / `0.68 s` open play × `2.08`, ×
+attack × `2.08`, and `0.68 s` open play × `12.0`, ×
 `clamp(1 + (0.5 − tempo) × 0.9, 0.55, 1.60)` from the live tempo knob, ×
 `1 − 0.18 × pressure`, floored at `0.15 s`, plus `0–0.12 s` jitter. At neutral
-tempo `0.5` that is `0.31 s` deep and `1.41 s` open; club tempo `0.54–0.62`
-puts the open base at `1.26–1.36 s`. The same cooldown starts when a player
-claims the ball, so a one-touch chain cannot decide instantly on receipt. A pass
+tempo `0.5` that is `0.31 s` deep and `8.16 s` open; club tempo `0.54–0.62`
+puts the open base at `7.3–7.9 s`, before pressure compression. The same
+cooldown starts when a player claims the ball, so a one-touch chain cannot
+decide instantly on receipt. A pass
 must beat the dribble score by `1.60` in the middle and defensive thirds; the
 final third and cross/through balls keep the pre-tuning bar. Two narrow
 pressure exceptions apply: a claim at `pressure ≥ 0.70` caps the first wait at
 `0.35 s` (and a waiting carrier under `pressure ≥ 0.70` may decide after
 `0.35 s` since claiming), and `pressure ≥ 0.80` in the middle or defensive
 thirds drops the pass margin to `0`. Unpressed play keeps the same law. The
-cadence and pass bar
+longer build-up hold is matched by the carrier's dribble run (target distance
+`max(9 m, top speed × remaining hold × 0.68)`) and by proactive runner commits
+that wait until the carrier's next decision, including the pressure receipt
+rescue, is within `1.6 s`. The cadence, dribble and pass bar
 together land the combined pass-volume envelope — typical `700–900`, 1000+
 rarer than 3 in 40 ([Pass volume constraints](pass-volume-constraints),
-[DR-20261215-02](dr-20261215-02), [DR-20261219-07](dr-20261219-07)).
+[DR-20261215-02](dr-20261215-02), [DR-20261219-07](dr-20261219-07),
+[DR-20261220-04](dr-20261220-04)).
 
 ## One ball path per shape pass
 
@@ -221,7 +226,13 @@ typed off-ball runs that a pass then picks out
   hands, the runner arrives, or the line drops past his target, and then rests
   on a `~3.5 s` cooldown so a body does not sprint non-stop. At most **three**
   proactive runners are live at once, one of each kind, and every commit is
-  onside (`C-MOVE-02`, `C-MOVE-04`).
+  onside (`C-MOVE-02`, `C-MOVE-04`). A commit waits until the carrier's next
+  decision, including the `0.35 s` pressure receipt rescue, is within `1.6 s`,
+  so a longer build-up hold still ends with a pass to the runner.
+- **Carrier dribble run.** A carrier keeping the ball sets his run target from
+  the remaining decision hold: `max(9 m, top speed × remaining hold × 0.68)`.
+  The ball keeps moving through a long open-play hold instead of stalling at a
+  fixed 9 m target, while deep-attack holds stay short ([DR-20261220-04](dr-20261220-04)).
 - **On-ball link.** `_best_pass` rewards an active runner and aims a lead pass
   into his path, onside, so overlapping full-backs and surging midfielders
   actually get fed rather than running decoratively. Pass reception is its own

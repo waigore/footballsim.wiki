@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261220-04](dr-20261220-04) | Match calibration brings passes, tackles, fouls and scoring back into band | accepted | rules-fidelity |
 | [DR-20261220-03](dr-20261220-03) | AI managers batch substitutions in one stoppage and hold a late reserve | accepted | rules-fidelity |
 | [DR-20261220-02](dr-20261220-02) | Turkey is the twelfth licensed nation, with a 1. Lig play-off ladder and a January Super Kupa | accepted | god-mode-season |
 | [DR-20261220-01](dr-20261220-01) | Every starter stands in his own shirt's slot, live and after a switch | accepted | rules-fidelity |

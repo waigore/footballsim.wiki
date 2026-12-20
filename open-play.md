@@ -60,7 +60,7 @@ A full regulation match (90 minutes plus added time) carries a combined
 `700–900` pass attempts as the typical mass, with 1000+ in at most 3 of a
 40-match seeded sample. Attempts are counted in `pass_ball`; completions on a
 teammate claim. A carrier's decide cooldown is
-`decide_cadence(tempo, pressure, deep_attack)` — `0.31 s` deep / `1.41 s` open at
+`decide_cadence(tempo, pressure, deep_attack)` — `0.31 s` deep / `8.16 s` open at
 neutral tempo, shorter at higher tempo and under pressure — and the same
 cooldown starts on receipt, so a one-touch chain cannot bypass it. A pass must
 beat the dribble score by `1.60` in the middle and defensive thirds; the final
@@ -69,9 +69,13 @@ third and cross/through balls keep the pre-tuning bar. Under heavy pressure
 and a claim at `pressure ≥ 0.70` caps the initial receipt wait at `0.35 s`; a
 carrier waiting on an unpressed timer may decide once `0.35 s` has passed since
 claiming when pressure reaches `0.70`. Unpressed play keeps the same cadence
-and margin. There is no mid-match ceiling: a high total stays possible but rare
+and margin. The longer build-up hold is matched by a dribble run that stretches
+to the next decision and proactive runs that commit inside `1.6 s` of it, so
+slow possession does not stall attacks. There is no mid-match ceiling: a high
+total stays possible but rare
 ([Pass volume constraints](pass-volume-constraints),
-[DR-20261215-02](dr-20261215-02), [DR-20261219-07](dr-20261219-07)).
+[DR-20261215-02](dr-20261215-02), [DR-20261219-07](dr-20261219-07),
+[DR-20261220-04](dr-20261220-04)).
 
 ## First touch
 
@@ -79,9 +83,9 @@ and margin. There is no mid-match ceiling: a high total stays possible but rare
 
 ## Tackle / foul / cards
 
-Tackle chance ≈ `clamp(0.10 + def*0.50 - dri*0.30 + …, 0.04, 0.60)` with home/away nudge.
+Tackle chance ≈ `0.055 × clamp(0.10 + def*0.50 - dri*0.30 + …, 0.04, 0.60)` with home/away nudge, calibrated so the automatic 0.75 s challenge rhythm lands team tackles in the 12–25 band.
 
-On miss, small foul probability (lower in the box). Foul in defending box → penalty; else free kick.
+On miss, the small foul probability (scaled by `0.65`, lower in the box) is rolled. Foul in defending box → penalty; else free kick ([DR-20261220-04](dr-20261220-04)).
 
 A won tackle that strips the carrier also counts one **dispossession** on that
 carrier. It is the duel's other side: the defender's tackle and the carrier's
