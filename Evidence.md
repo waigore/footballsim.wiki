@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2132 chore(perf): ratchet query ceilings | ready for review (merged #2135) | [evidence/issue-2132](evidence/issue-2132) |
 | #2081 Refactor: Match engine duel/keeper doors and retire attr_envelope.gd | ready for review (merged #2123) | [evidence/issue-2081](evidence/issue-2081) |
 | #2114 CI tier 2: gate failed on main | ready for review (merged #2122, #2126) | [evidence/issue-2114](evidence/issue-2114) |
 | #2121 Feature: AI managers make multiple substitutions per stoppage window | ready for review (merged #2125, #2131) | [evidence/issue-2121](evidence/issue-2121) |
