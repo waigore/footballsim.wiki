@@ -74,10 +74,9 @@ allocation.
 
 ## Entrants
 
-Only the twelve shipped associations enter real clubs: England, Spain, Germany,
-Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece, Czechia and
-Norway.
-Turkey's domestic leagues are in the seed; its five European clubs are still stubs. Every other association that appears in the 2026/27
+Only the thirteen shipped associations enter real clubs: England, Spain,
+Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey,
+Greece, Czechia and Norway. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
@@ -91,7 +90,9 @@ Greece's five stubs become real Super League 1 clubs, which takes the real count
 to 64 and the stubs to 173. Czechia's five stubs become real Chance Liga clubs,
 which takes the real count to 69 and the stubs to 168, and retires the last
 permanent direct Champions League league-phase stub. Norway's five stubs become
-real Eliteserien clubs, which takes the real count to 74 and the stubs to 163. Every entrant is a club the
+real Eliteserien clubs, which takes the real count to 74 and the stubs to 163.
+Turkey's five stubs become real Süper Lig clubs, which takes the real count to
+79 and the stubs to 158. Every entrant is a club the
 encyclopedia can open: a foreign club the shipped countries never play still has
 a name, a country and eleven starters.
 
@@ -201,6 +202,20 @@ crowned the previous May (the November 2026 table and the May 2027 final feed
 can move with the live coefficients.
 
 
+**Turkey (frozen rank 10, #1878)** fills its five places from the Süper Lig and
+the Türkiye Kupası. Season one keeps the frozen 2026/27 entrants and replaces
+the five Turkish UEFA stubs with real Süper Lig clubs in those same slots
+(Galatasaray, Fenerbahçe, Trabzonspor, Beşiktaş and İstanbul Başakşehir). The
+shape is: 1st into the Champions League league phase, 2nd into the Champions
+League second qualifying round (league path), the Türkiye Kupası winner into the
+Europa League play-off, 3rd into the Europa League second qualifying round, and
+4th into the Conference League second qualifying main path. Its cup slot reads
+the Türkiye Kupası per association, and a cup winner already in those places
+cascades down the Süper Lig table. No `playoff` slot. Season two refills this
+same rank-10 shape from the live table and cup. From season three the shape can
+move with the live coefficients.
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -212,7 +227,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Greece, Czechia and Norway | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia and Norway | That season's final league places and its cup winners, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |

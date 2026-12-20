@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — thirty-one leagues across thirteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish and Greek pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
+| Shipped game | `data/pl_seed.sqlite` — thirty-one leagues across thirteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish and Greek pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -415,9 +415,16 @@ overall goal difference and overall goals for are all level. The table then
 reads at most one batch query, and none when the tie is already broken. An
 exact tie of three or more clubs is sorted once.
 
+**Turkey is a named exception.** Süper Lig and 1. Lig sort by points, then
+head-to-head points, then head-to-head goal difference, then head-to-head goals
+for (no away goals), then overall goal difference, then overall goals for, then
+fewer forfeit losses, then club name. Head-to-head counts every meeting that
+season and is used only once every pair in the tied group has played both ways.
+Until then the table falls back to overall goal difference, then goals for, then
+forfeit losses. A tie of three or more clubs is sorted once, not by breaking the
+group apart and sorting again. There is no decider match.
+
 The other leagues written up here keep the European chain.
-Turkey's Süper Lig and 1. Lig also break ties on head-to-head; that chain is
-not spelled out on this page.
 
 This row is the top-flight template: the Premier League and La Liga ship these
 integers (Spain's own band counts match England's in this window), while each
@@ -776,6 +783,78 @@ Conference League second qualifying main path. No `playoff` slot. Scotland plays
 **A known simplification.** The game keeps its house European tiebreaker and
 per-competition yellow-card table (`SPL` MD 19/32/38; `SCH` MD 19/32/36). Real
 SPFL tiebreak differences are noted here rather than implemented.
+
+### Turkish place bands (2026/27)
+
+| Competition | Automatic up | Play-off / final | Automatic down |
+|-------------|-------------:|------------------|----------------|
+| Süper Lig (`TSL`) | — | — | 16–18 → 1. Lig |
+| 1. Lig (`TL1`) | 1st–2nd | 3rd–7th enter the 1. Lig play-off ladder | none: the bottom four read `RELEGATED` only |
+
+The Süper Lig is an **18-club**, 34-matchday double round-robin (306 fixtures),
+14 August 2026 – 23 May 2027, with no split. Season one's clubs are Alanyaspor,
+Amed SFK, Beşiktaş, Çorum FK, Erzurum BB, Eyüpspor, Fenerbahçe, Galatasaray,
+Gaziantep FK, Gençlerbirliği, Göztepe, Kasımpaşa, Konyaspor, Kocaelispor,
+Çaykur Rizespor, Samsunspor, İstanbul Başakşehir and Trabzonspor. 16th–18th go
+straight down to 1. Lig. Real mode uses the 2026/27 calendar; generated mode
+builds the same shape.
+
+1. Lig is a **20-club**, 38-matchday double round-robin (380 fixtures),
+14 August 2026 – 16 May 2027, with no split. Season one's clubs are Adana
+Demirspor, Altay, MKE Ankaragücü, Bandırmaspor, Bodrum FK, Boluspor, Erokspor,
+Iğdır FK, İstanbulspor, Kayserispor, Keçiörengücü, Fatih Karagümrük, Yeni
+Malatyaspor, Manisa FK, Pendikspor, Sakaryaspor, Sivasspor, Serik Belediyespor,
+Ümraniyespor and Şanlıurfaspor. 1st and 2nd are promoted automatically. The next
+five places play the **1. Lig play-off ladder** (`turkey_playoff`):
+
+| Round | Tie |
+|-------|-----|
+| Quarter-finals | 4th hosts 7th and 5th hosts 6th, one leg each |
+| Semi-final | the two winners meet over two legs; the lower regular-season place hosts the first leg |
+| Final | 3rd v the semi-final winner, one leg at the Atatürk Olympic Stadium |
+
+Every ladder tie plays extra time, then penalties; there are no away goals. The
+ladder winner is the third promoted club: three go up and the Süper Lig's
+16th–18th go down. The bottom four of 1. Lig read `RELEGATED` only on a closed
+floor, because the lower tiers are cup stubs. A Süper Lig-only save skips the
+ladder. Neither league carries reserve B teams.
+
+**Europe.** At frozen rank 10, 1st goes to the Champions League league phase,
+2nd to the Champions League second qualifying round (league path), the Türkiye
+Kupası winner to the Europa League play-off, 3rd to the Europa League second
+qualifying round, and 4th to the Conference League second qualifying main path.
+The five Turkish UEFA stubs become real Süper Lig clubs. Season one keeps the
+frozen entrants; season two refills the same rank-10 shape from the live table
+and cup, with a qualified cup winner cascading down the Süper Lig table. From
+season three the shape can move with the live coefficients. The full list is
+[UEFA club competitions](uefa). The Süper Kupa has no European place.
+
+**Registration.** Any non-Turkish nationality is foreign (no EU or EEA
+exemption), and there is no labour-permit floor. Each league's domestic A-list
+holds at most 28 slot-counted players: the Süper Lig at most 14 foreigners, at
+most 10 senior foreigners and at least 14 Turkish players; 1. Lig at most 8
+foreigners, at most 6 senior foreigners and at least 18 Turkish players. An
+under-21 player takes no slot of any nationality (the 28 ceiling counts players
+21+), while an under-21 foreigner stays in the 14 / 8 foreign totals. A foreign
+player is senior when born before 1 January of the season's start year minus 23
+(before 1 January 2003 in 2026/27). An over-cap signing lands unregistered with
+`foreign_cap` or `senior_foreign_cap`, and repair at window close sheds excess
+senior foreigners while keeping two goalkeepers and the Turkish floors. A 1. Lig
+matchday sheet (starting eleven plus bench) holds at most 6 foreigners; the
+Süper Lig has no matchday cap. The cap relaxes only when enforcing it would
+leave fewer than seven selectable players, and only by the smallest amount
+needed. In Season 1 the Türkiye Kupası applies that cap to 1. Lig clubs only and
+lets contracted seniors who are domestic-unlisted or over the foreign or
+senior-foreign cap play; other ineligible rows and cup-tied players stay barred.
+From Season 2 each club reads its own tier's A-list in the cup and the cap does
+not apply. Windows run 30 June–12 September and 2 January–6 February. The detail
+is [Registration and associations](registration).
+
+**A known simplification.** The house yellow-card table stays (5 / 10 / 15).
+The table order is the Turkish head-to-head chain above, not the house
+goal-difference chain. Lower tiers below 1. Lig are cup stubs only. Grandfathered
+Turkic / mavi kart extras, a young-domestic sub-floor and women's leagues are
+out of scope ([DR-20261220-02](dr-20261220-02)).
 
 ### Greek place bands (2026/27)
 

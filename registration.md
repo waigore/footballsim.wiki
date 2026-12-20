@@ -15,7 +15,7 @@ Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
 Norway (NFF), Brazil (CBF) and Argentina (AFA). Norway is the seventeenth
 licensed nation. Czechia is the fourteenth. Greece is the thirteenth. Turkey is
-already in the seed. An
+the twelfth ([DR-20261220-02](dr-20261220-02)). An
 association owns its windows, its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
 counties play in the English pyramid and belong to the **English** association
@@ -61,6 +61,7 @@ generated from the defaults and labelled `generated`.
 | Portugal (FPF) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Belgium (RBFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Scotland (SFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
+| Turkey (TFF) | 30 June – 12 September 2026 | 2 January – 6 February 2027 |
 | Greece (EPO) | 1 July – 11 September 2026 | 2 January – 5 February 2027 |
 | Czechia (FAČR) | 21 June – 8 September 2026 | 15 January – 15 February 2027 |
 | Norway (NFF) | 30 January – 31 March 2026 | 24 July – 31 August 2026 |
@@ -107,7 +108,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup) |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig matchday sheet 6 foreigners |
 | Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
@@ -150,6 +151,29 @@ non-locally-trained players while keeping two goalkeepers and the local floors.
 Windows run 30 January–31 March and 24 July–31 August; later seasons use the
 same month-days and are labelled `generated`. PostNord-ligaen is cup stubs only,
 so a bottom-two finish reads `RELEGATED` with nowhere to go.
+
+**Turkey (TFF).** Any non-Turkish nationality is foreign — EU and EEA players
+are not exempt — and there is no labour-permit floor. The domestic A-list holds
+at most 28 slot-counted players. The Super Lig list holds at most 14 foreigners,
+at most 10 senior foreigners and at least 14 Turkish players; the 1. Lig list
+holds at most 8 foreigners, at most 6 senior foreigners and at least 18 Turkish
+players. Under-21 players take no slot of any nationality (the 28 ceiling counts
+players 21+), while under-21 foreigners stay in the 14 / 8 foreign totals. A
+foreign player is senior when born before 1 January of the season's start year
+minus 23 (before 1 January 2003 in 2026/27), leaving four younger foreign places
+in the Super Lig and two in 1. Lig. An over-cap signing is not refused: the
+player lands unregistered with `foreign_cap` or `senior_foreign_cap`. At window
+close the club sheds excess senior foreigners while keeping two goalkeepers and
+the Turkish floors. A 1. Lig matchday sheet (starting eleven plus bench) holds
+at most 6 foreigners; the Super Lig has no matchday cap. The cap relaxes only
+when enforcing it would leave fewer than seven selectable players, and only by
+the smallest amount needed. In Season 1 (`season_index == 0`) the Türkiye Kupası
+applies the six-foreigner cap to 1. Lig clubs only and lets contracted seniors
+who are domestic-unlisted or over the foreign or senior-foreign cap play while
+pending and other ineligible rows, and cup-tied players, stay barred. From
+Season 2 each club reads its own tier's A-list in the cup and the cap does not
+apply. Windows run 30 June–12 September and 2 January–6 February; later seasons
+use the same month-days and are labelled `generated`.
 
 - **Academy players sit outside every list.** A `roster = 'academy'` youth holds
   no `player_registration` row, so he is never in the 25, the U21 count or a
@@ -241,7 +265,7 @@ so a bottom-two finish reads `RELEGATED` with nowhere to go.
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France, Greece, Czechia, Norway) runs no permit test. The bar
+  France, Greece, Czechia, Turkey, Norway) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

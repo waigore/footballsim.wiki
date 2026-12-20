@@ -4,7 +4,7 @@ Sources of truth for product behavior. In-repo `docs/` stay short (pillars, rubr
 
 | Area | Role |
 |------|------|
-| [Simulation rules](simulation-rules) | Mechanics / outcomes SoT. Norway is the seventeenth nation, with a calendar-year league ([DR-20261219-01](dr-20261219-01)) |
+| [Simulation rules](simulation-rules) | Mechanics / outcomes SoT. Turkey is the twelfth nation, with a 1. Lig play-off ladder and a January Super Kupa ([DR-20261220-02](dr-20261220-02)) |
 | [AI](ai) | Non-player systems (cite rules; do not redefine them) |
 | [UX](ux) | Screens, flows, control behavior SoT |
 | [Design Records](design-records) | Accepted design decisions |

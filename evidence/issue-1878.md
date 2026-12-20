@@ -118,5 +118,6 @@ $ gd-tools test tests/test_conditions_constraints.gd tests/test_market_constrain
 ## Notes
 
 Status: in progress. Still open on the container: the live engine substitution
-guard for the `TL1` cap and the lineup formal predicate on #1881, the UX
-sub-issue #1882, and the wiki sub-issue #1879.
+guard for the `TL1` cap and the lineup formal predicate on #1881, and the UX
+sub-issue #1882. The wiki sub-issue #1879 is done: DR-20261220-02 and the rules
+pages are written.

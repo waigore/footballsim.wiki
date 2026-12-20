@@ -82,6 +82,18 @@ calendar-year cycle cites `C-ROLL-01`/`C-ROLL-02` for its scoped December
 rollover rather than restating them here. Those rows change when the sim issue
 lands the proof.
 
+**Turkey (agreed on #1878, proof on the sim issue).** The 1. Lig play-off ladder
+is `C-GEOM-13`: a 20-club, 38-matchday league promotes 1st and 2nd automatically
+and settles the third promotion between 3rd and the 4th–7th single-leg quarters,
+two-leg semi-final and neutral Atatürk final, with the bottom four reading
+`RELEGATED` on a closed floor of four and no direct relegation. The equal
+three-up, three-down swap with the 18-club Süper Lig extends `C-GEOM-04`. The
+Türkiye Kupası's 54-club field (16 lower-tier stubs in round 1, the 20 1. Lig
+clubs in round 2, the 18 Süper Lig clubs in round 32) is a `C-GEOM-05` pool,
+its lower hosting through the semi-finals is `C-GEOM-06`, and the rank-10 UEL
+play-off cup slot is the `C-GEOM-08` per-association reading. The row above is
+live; the remaining tiers follow when the sim issue lands the proof.
+
 Brazil and Argentina extend these predicates rather than adding new ones:
 `C-GEOM-01` covers 20/20 (`BSA`/`BSB`), 30 in two 15-club zones (`APD`) and 36 in
 two 18-club zones (`APN`); `C-GEOM-03` keeps Série B's and Primera Nacional's
@@ -164,7 +176,7 @@ cites that fact rather than restating it. The two move together — see
   --print-summary`, `--plants`, `--alloy
   tools/formal/season_geometry/model.als`, `--oracle
   scripts/sim/league/geometry_constraints.gd`.
-- Domain id `season-geometry`; family token `GEOM`. Owns the twelve `C-GEOM-*`;
+- Domain id `season-geometry`; family token `GEOM`. Owns the thirteen `C-GEOM-*`;
   cites the pyramid, European and cup writers. Cross-domain resolution and the
   settle/rollover dispatch hook land with the ownership map in #676.
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
