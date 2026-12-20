@@ -11,7 +11,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2081 Refactor: Match engine duel/keeper doors and retire attr_envelope.gd | ready for review (merged #2123) | [evidence/issue-2081](evidence/issue-2081) |
 | #2114 CI tier 2: gate failed on main | ready for review (merged #2122, #2126) | [evidence/issue-2114](evidence/issue-2114) |
 | #2121 Feature: AI managers make multiple substitutions per stoppage window | ready for review (merged #2125, #2131, #2138) | [evidence/issue-2121](evidence/issue-2121) |
-| #2082 Refactor: LeagueSeason six-layer inheritance chain and fixture widening | in progress (PRs #2118, #2119, #2120 open) | [evidence/issue-2082](evidence/issue-2082) |
+| #2082 Refactor: LeagueSeason six-layer inheritance chain and fixture widening | in progress (PR #2118 open, chain-only; boot and fixture widening follow-ups pending) | [evidence/issue-2082](evidence/issue-2082) |
 | #2094 Watched match stacks two defenders on one spot when the XI does not match the formation's jobs | ready for review (merged #2116) | [evidence/issue-2094](evidence/issue-2094) |
 | #2089 Live sim goal-line exits: wrong end after side swaps and missing woodwork (container; covers #2087–#2088) | ready for review (merged #2102) | [evidence/issue-2089](evidence/issue-2089) |
 | #2087 Second-half shots over the bar snap to the wrong goal line instead of running out | ready for review (merged #2102) | [evidence/issue-2087](evidence/issue-2087) |
