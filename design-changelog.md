@@ -1,3 +1,8 @@
+## DR-20261220-05 — A held ball ends the duel exchange without the backstop
+- **Change:** the duel tracker now stamps the last touch clock, and a held ball with no opposing touch for 1.2 s ends the exchange without touching the ball or starting a restart, so settled challenges no longer reach the 3.5 s ceiling and turn into phantom backstop fouls or forced clearances.
+- **Impact:** Wiki: Open play, Match contact constraints, Design Records, Design Changelog, Evidence; code: `MatchContact.duel_touch` and the duel tick in `match_engine_ball.gd`, contact tests, duel-survey timing in the contact harness; issue #2078.
+- **Record:** [DR-20261220-05](dr-20261220-05)
+
 ## DR-20261220-04 — Match calibration brings passes, tackles, fouls and scoring back into band
 - **Change:** the tackle chance is scaled by `0.055` and the foul chance by `0.65`, build-up uses a longer open-play hold whose dribble run stretches with the hold, proactive runs wait for the next decision, and the duel survey gates sample-mean tackles in `12–25`.
 - **Impact:** Wiki: Open play, Match AI, Pass volume constraints, Design Records, Design Changelog, Evidence; code: match AI choices/runs/pressure planning, movement params, stats sheet, shared contact helpers, pass-volume cadence bound, duel survey and test fixtures; issue #2078.

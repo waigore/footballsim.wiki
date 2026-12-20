@@ -104,3 +104,27 @@ open cadence. UX layouts are N/A — no screen, panel or control changed.
   Records, Design Changelog.
 - Formal predicates: `C-CONTACT-07` (scope `tackle`) and `C-CONTACT-08` (scope
   `duel`), with runtime oracle, planted-fault cases and seeded fuzz.
+
+## Follow-up: the hold reset (PR: https://github.com/waigore/footballsim/pull/2141, record [DR-20261220-05](dr-20261220-05))
+
+After the calibration landed, a three-seed probe of the duel tracker still
+showed the backstop resolving ordinary holds: about `9-14` backstops per match
+reached the `3.5 s` ceiling while one pair member legally held the ball, and
+about `3-4` of them turned into fouls awarded against the challenger
+([DR-20261220-05](dr-20261220-05)). The duel tracker now stamps the last touch
+clock and resets the exchange once one pair member holds the ball with no
+opposing touch for `1.2 s`.
+
+- Seeded probe (seeds 101, 202, 303, `ENG-MUN1 v ENG-MCI1`): owned backstops
+  `9-14` per match on main before the fix, `0` after; backstop fouls `3-4`
+  per match on main before the fix, `0` after.
+- Six-seed full-match survey after the fix: all gates pass — tackles per side
+  mean `18.1` (range `14..23`, target `12-25`), mean combined passes `862`
+  (target `700-900`), mean goals `2.50`, worst active duel `3.50 s`, recovery
+  breaches `0`, contact-oracle breaches `0`.
+- Focused checks: `check.py --domain match-contact --check --plants` clean
+  (8 predicates, 16 plants), `run_constraints_lint.py` all 35 domains pass,
+  `lint_arch.py` OK, `lint_pr_size.py --estimate` under cap, and the impacted
+  suite `1193 + 72` tests pass (the two slow suites hit runner contention and
+  pass on a quiet rerun).
+

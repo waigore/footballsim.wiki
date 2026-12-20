@@ -103,13 +103,15 @@ beaten carrier is locked out for `0.95 s`; a missed tackle without a foul
 locks the defender out for `0.75 s`.
 
 **Two-player duel cap.** The engine tracks the active opposing pair, start
-clock and opposing transfer count. A third-player touch, out of play, restart,
-goal, half-time or clean separation above `3.5 m` while one holds the ball
-resets it. At `3.0 s` with at least two opposing transfers the backstop fouls
+clock, opposing transfer count and the last touch clock. A third-player touch,
+out of play, restart, goal, half-time, clean separation above `3.5 m` while
+one holds the ball, or a held ball with no opposing touch for `1.2 s` resets
+it. At `3.0 s` with at least two opposing transfers the backstop fouls
 the challenger (`30%` when one owns the ball) or clears the ball away at
 `8.0–11.5 m/s` (`vz 0.8–1.8`, `z 0.2`) and locks both out for `0.85 s`. No
 active exchange exceeds `3.5 s`, and backstop events never count as tackles or
-dispossessions ([DR-20261219-07](dr-20261219-07)).
+dispossessions ([DR-20261219-07](dr-20261219-07),
+[DR-20261220-05](dr-20261220-05)).
 
 **A last-man (DOGSO) foul is one geometry.** It needs the victim in the
 opponents' half, attacking progress past the shipped `0.62 × length` band, and
