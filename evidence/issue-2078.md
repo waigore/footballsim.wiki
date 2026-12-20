@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2078
 - PRs: https://github.com/waigore/footballsim/pull/2104 (merged),
-  https://github.com/waigore/footballsim/pull/2129 (calibration)
+  https://github.com/waigore/footballsim/pull/2129 (merged, calibration)
 - Design records: [DR-20261219-07](dr-20261219-07),
   [DR-20261220-04](dr-20261220-04)
 - Platform(s) exercised: headless Godot 4.7.2 on macOS (the shared match engine
