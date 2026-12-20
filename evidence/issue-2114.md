@@ -1,7 +1,7 @@
 # Evidence — issue #2114
 
 - Issue: https://github.com/waigore/footballsim/issues/2114
-- PRs: https://github.com/waigore/footballsim/pull/2122
+- PRs: https://github.com/waigore/footballsim/pull/2122 (merged `940972a`), https://github.com/waigore/footballsim/pull/2126 (merged `e3cf225`)
 - Platform(s) exercised: macOS desktop, headless Godot 4.7; Linux CI
 
 ## Expected
@@ -35,4 +35,4 @@ League hub after the picker label change (CI `ux-vlm-shots` capture, 1600×900):
 
 ## Notes
 
-No rule change; wiki Simulation rules unaffected.
+Split into two PRs because the union of impacted tier-1 suites (22) exceeded the 8-minute budget under coverage: #2122 covers sql-loops and shard 4 (8 suites), #2126 covers query ceilings (15 suites). No rule change; wiki Simulation rules unaffected.

@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2114 CI tier 2: gate failed on main | ready for review (merged #2122, #2126) | [evidence/issue-2114](evidence/issue-2114) |
 | #2121 Feature: AI managers make multiple substitutions per stoppage window | in progress (PR #2125 open) | [evidence/issue-2121](evidence/issue-2121) |
 | #2082 Refactor: LeagueSeason six-layer inheritance chain and fixture widening | in progress (PRs #2118, #2119, #2120 open) | [evidence/issue-2082](evidence/issue-2082) |
 | #2094 Watched match stacks two defenders on one spot when the XI does not match the formation's jobs | ready for review (merged #2116) | [evidence/issue-2094](evidence/issue-2094) |
