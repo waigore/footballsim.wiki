@@ -12,7 +12,7 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 | When | At a stoppage (any dead ball), at half-time, or when an injury forces one |
 | Named bench | The match's own cap from the competition rules (nine in the FA Cup, twelve where the regulations allow it); only those players may come on. It holds eligible, available non-starters only: a side starting with seven to ten fit bodies names an empty bench, and no ineligible, injured or suspended body ever sits on it or comes on |
 | Limit | The match's own changes per side (`subs_left`, `sub_limit`): **5** unless the competition says otherwise |
-| Windows | The match's own stoppages per side (`window_limit`): **3** unless the competition says otherwise; changes at the same stoppage share one window, and a side on its final stoppage may still make another change while that stoppage already holds the window |
+| Windows | The match's own stoppages per side (`window_limit`): **3** unless the competition says otherwise; changes at the same stoppage share one window, and a side on its final stoppage may still make another change while that stoppage already holds the window; every distinct stoppage (restart, goal, open-play red card, open-play injury) advances the stoppage token so an earlier stoppage's window never returns |
 | Half-time | A free window: changes at the interval do not consume one |
 | Extra-time breaks | Both breaks after 90 and after the first extra period are free: changes there spend no stoppage |
 | Who off | The outfielder with the highest need: `1 − stamina`, plus 0.22 when he is a defender and the side is chasing (losing past 65 minutes), plus 0.06 when booked. A side whose best need is at or below 0.10 makes no tired-legs change. Never a body already brought on (`id ≥ 200`) |
@@ -22,7 +22,7 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 
 The keeper slot is never empty. The XI names its keeper before kick-off (see [Season — Lineups](season)) and the engine reads the gloves from that slot, not from the card's position, so a stand-in keeper keeps every keeper behaviour: he stands in goal, takes goal kicks and the punt, may handle in his own area, is never a challenge target, is skipped by the fatigue-injury roll, is last in the shootout order and is credited with his saves. His saves use his own card's glove bars. Whenever the slot empties, the bench keeper or the stand-in above fills it ([DR-20261201-06](dr-20261201-06)).
 
-A substitute inherits the replaced player's role, formation slot, position **and shirt** — so he stands where the man he replaced stood ([Seating by shirt](tactics#seating-by-shirt), [DR-20261220-01](dr-20261220-01)). A promoted stand-in keeper takes shirt `1` and the keeper slot, and his old outfield shirt stays empty until the next shape change compacts the actives into `1..N`. A red card or unreplaced injury leaves the shirt empty; the remaining players keep their shirts until the manager changes formation. He enters at his own carried condition, clamped to 0.25–1.0 — never reset to full. The engine emits a `substitution` event with the manager's name and the window number. At a break the card also names the break (`at the interval`, `at the extra-time break`), as a normal interval change does. When the change is forced by an injury, the same line carries the injury reason and both names, and the dugout card reads `INJURY CHANGE`.
+A substitute inherits the replaced player's role, formation slot, position **and shirt** — so he stands where the man he replaced stood ([Seating by shirt](tactics#seating-by-shirt), [DR-20261220-01](dr-20261220-01)). A promoted stand-in keeper takes shirt `1` and the keeper slot, and his old outfield shirt stays empty until the next shape change compacts the actives into `1..N`. A red card or unreplaced injury leaves the shirt empty; the remaining players keep their shirts until the manager changes formation. He enters at his own carried condition, clamped to 0.25–1.0 — never reset to full. The engine emits one `substitution` event per change with the manager's name, window number, batch size and batch index. A batch of two or three emits a `double change` / `triple change` commentary headline and a short follow-on line for each later change, and the manager card groups the batch into one `DOUBLE CHANGE` or `TRIPLE CHANGE` card: one `<On> on for <Off>` row per change and a single `<subs_made>/<sub_limit> changes · window <n>/<window_limit>` line. A break appends ` · at the interval` or ` · at the extra-time break`. Single ordinary changes read `CHANGE`; an injury replacement carries the injury reason and both names and reads `INJURY CHANGE`. A new stoppage closes the old window even after a goal or an open-play red card, and a batch earns one added-time credit for the stoppage whose window it opens.
 
 ## Extra time bench budget
 
@@ -59,9 +59,9 @@ Either way he takes no further part: the match report never lists a card, goal o
 
 - There is **no fixed-minute schedule**; the old home 62/71/80 and away 58/68/78 lists are retired.
 - **Tired-legs floors.** No ordinary fatigue change before 2700 s of clock (half-time) or at a new stoppage within 200 s of the side's last substitution stoppage. Later changes inside the same batch share that stoppage's window and skip the 200 s floor; half-time and the extra-time breaks skip both floors.
-- **Batched changes.** At a stoppage, half-time or the extra-time break the manager may make any number of changes from zero up to the changes left. Each pick takes the current highest-need outfielder and the normal like-for-like bench choice; the roll is repeated for each change and stops on a miss or an empty pool.
+- **Batched changes.** At a stoppage, half-time or the extra-time break the AI manager may make zero to three changes in one visit. Change one rolls the normal trigger; each follow-on needs 0.24 or more (otherwise the batch stops), rolls `(0.18 + (need − 0.24) × 0.90 + bonus) × (0.70 + sub_style × 0.60) × step_decay`, and is capped at 0.85, with bonuses 0.12 when losing, 0.10 at a break and 0.15 on the side's final window, and step decay 0.55 for the third change. The batch stops on a failed roll, an empty pool or the reserve. Each pick takes the current highest-need outfielder and the normal like-for-like bench choice.
 - **Late reserve.** Before 4800 s (80 minutes) of normal time, ordinary changes leave one change in reserve for a later injury or keeper cover. Injury replacements and emergency keeper changes may still use that last change; the reserve lifts from 4800 s.
-- **Trigger roll.** Probability is `(0.02 + need × 0.12) × (0.60 + sub_style × 0.80) + urgency`, capped at 0.85. Need adds 0.25 at a break and 0.18 when losing; conceding adds urgency 0.05 and a red adds 0.08.
+- **Trigger roll.** Trigger probability is `(0.02 + need × 0.12) × (0.60 + sub_style × 0.80) + urgency`, capped at 0.85; follow-on rolls share that cap. Need adds 0.25 at a break and 0.18 when losing; conceding adds urgency 0.05 and a red adds 0.08.
 - Injury replacements ignore the tired-legs floors and may fire in the first half.
 - A typical match sees two or three changes per side, spread across the second half, with the occasional double change at one stoppage ([DR-20261220-03](dr-20261220-03)).
 
@@ -74,8 +74,10 @@ Either way he takes no further part: the match report never lists a card, goal o
 ## Constraints
 
 The bench, change and window budget is proved by
-[Substitutions constraints](substitutions-constraints): the injury-substitution
-spend is `C-SUB-04`, the unified bench order and no re-entry are `C-SUB-08`, the
-two injury causes are `C-SUB-09`, entry condition is `C-SUB-10`, who-off is
-`C-SUB-11`, and the tired-legs floors are `C-SUB-12`; the eligible, fit named
-bench and empty short bench are `C-SUB-13`.
+[Substitutions constraints](substitutions-constraints): window sharing and
+stoppage-token hygiene are `C-SUB-03`, the injury-substitution spend is
+`C-SUB-04`, the unified bench order and no re-entry are `C-SUB-08`, the two
+injury causes are `C-SUB-09`, entry condition is `C-SUB-10`, who-off is
+`C-SUB-11`, the tired-legs floors and roll caps are `C-SUB-12`, the eligible
+fit named bench and empty short bench are `C-SUB-13`, and the AI batch cap,
+follow-on need floor and late reserve are `C-SUB-14`.
