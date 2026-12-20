@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1881
 - Parent: [#1878](https://github.com/waigore/footballsim/issues/1878)
-- PRs (all merged): [#1891](https://github.com/waigore/footballsim/pull/1891), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124)
+- PRs (all merged): [#1891](https://github.com/waigore/footballsim/pull/1891), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124), [#2139](https://github.com/waigore/footballsim/pull/2139)
 - Platform(s) exercised: headless gd-tools + constraint checks (Linux); desktop and mobile share the same simulation code
 
 ## Expected
@@ -56,11 +56,34 @@ with the Season 1 `TK` exemption; and live UEFA rank-10 access after season one.
   leaving player out) with the seven-player relaxation, so foreign-for-foreign
   swaps stay legal; the `C-LINEUP-12` prose matches the on-pitch wording.
 
+### Review gap fixes
+
+- **#2139** — later Super Kupa draws read the live field's slot order ahead of
+  the Season 1 pinned semi-finals, so the same four clubs qualifying in a new
+  order pair Slot 1 v Slot 4 and Slot 3 v Slot 2 instead of replaying old
+  match-ups. A Turkish signing is admitted while a club sits below its 14/18
+  Turkish floor so the list can build back up, while foreign signings stay
+  blocked below the floor.
+
 ### Checks run
 
 ```text
 $ gd-tools test tests/test_turkey_pyramid.gd tests/test_turkey_registration.gd tests/test_turkey_europe.gd
 28 passed, 0 failed
+```
+
+```text
+$ gd-tools test --test test_the_super_kupa_draw_prefers_the_live_field_over_the_season_one_pins tests/test_league_cups.gd
+1 passed, 0 failed
+
+$ gd-tools test --test test_a_turkish_signing_is_admitted_below_the_domestic_floor tests/test_turkey_registration.gd
+1 passed, 0 failed
+
+$ gd-tools test tests/test_league_cups.gd
+26 passed, 0 failed
+
+$ gd-tools test tests/test_turkey_registration.gd
+passed
 ```
 
 ```text
@@ -80,13 +103,16 @@ $ python3 tools/constraints/check.py --all --check
 ```
 
 `test_league_season.gd` covers the TFF Art. 9 head-to-head ordering (merged
-#2001, 25 passed at landing). CI tier 1 (Linux) passed on each merged PR.
+#2001, 25 passed at landing). CI tier 1 (Linux) passed on each merged PR;
+#2139 ran 153 tests green with the patch coverage gate passing.
 
 ## Notes
 
 All sim tasks on #1881 are merged and verified: pyramid, play-offs, `TK`/`TSK`,
 head-to-head, foreign lists and repair, matchday and live-bench cap, Season 1
 `TK` exemption, live UEFA access, and formal predicates `C-GEOM-13`,
-`C-ELIG-17`, `C-LINEUP-12`. The wiki sub-issue #1879 is done
+`C-ELIG-17`, `C-LINEUP-12`. The review gaps are closed in #2133 (Turkey cup
+pools at rollover) and #2139 (live Super Kupa slot order and Turkish signings
+below the floor). The wiki sub-issue #1879 is done
 ([evidence/issue-1879](issue-1879)). The parent container #1878 stays open only
 for the UX sub-issue #1882.
