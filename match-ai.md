@@ -38,9 +38,11 @@ final third and cross/through balls keep the pre-tuning bar. Two narrow
 pressure exceptions apply: a claim at `pressure ≥ 0.70` caps the first wait at
 `0.35 s` (and a waiting carrier under `pressure ≥ 0.70` may decide after
 `0.35 s` since claiming), and `pressure ≥ 0.80` in the middle or defensive
-thirds drops the pass margin to `0`. Unpressed play keeps the same law. The
+thirds drops the pass margin to `0`. Unpressed play keeps the same law; an
+intent-driven goal re-enactment keeps the pre-calibration `2.08` open scale so
+its clip still reaches the delivery deadline. The
 longer build-up hold is matched by the carrier's dribble run (target distance
-`max(9 m, top speed × remaining hold × 0.68)`) and by proactive runner commits
+`max(9 m, top speed × remaining hold × 0.70)`) and by proactive runner commits
 that wait until the carrier's next decision, including the pressure receipt
 rescue, is within `1.6 s`. The cadence, dribble and pass bar
 together land the combined pass-volume envelope — typical `700–900`, 1000+
@@ -230,7 +232,7 @@ typed off-ball runs that a pass then picks out
   decision, including the `0.35 s` pressure receipt rescue, is within `1.6 s`,
   so a longer build-up hold still ends with a pass to the runner.
 - **Carrier dribble run.** A carrier keeping the ball sets his run target from
-  the remaining decision hold: `max(9 m, top speed × remaining hold × 0.68)`.
+  the remaining decision hold: `max(9 m, top speed × remaining hold × 0.70)`.
   The ball keeps moving through a long open-play hold instead of stalling at a
   fixed 9 m target, while deep-attack holds stay short ([DR-20261220-04](dr-20261220-04)).
 - **On-ball link.** `_best_pass` rewards an active runner and aims a lead pass

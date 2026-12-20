@@ -24,9 +24,7 @@ bands.
 
 The accepted rules are live: the two-player duel cap is enforced by the runtime
 oracle and fuzz, the beaten carrier is locked for 0.95 s, and knock-loose balls
-start away from the carrier at `4.5–7.0 m/s` on the ground. The earlier PR's
-survey read `max-duel 3.50s` and `recovery 0`; the calibration PR keeps those
-invariants green while fixing the match totals.
+start away from the carrier at `4.5–7.0 m/s` on the ground.
 
 ### Final six-seed full-match survey
 
@@ -34,45 +32,45 @@ Command: `godot --headless --path . --script res://tools/sim/duel_survey.gd`
 
 ```text
 Duel survey - 6 matches, ENG-MUN1 v ENG-MCI1
-  seed 101   5690.2s  combined  855  goals 2-3  fouls 13-12  tackles 18-16  max-duel 3.50s  max-xfer 3  recovery 0  PASS
-  seed 202   5691.1s  combined  795  goals 2-2  fouls 13-14  tackles 13-22  max-duel 3.50s  max-xfer 3  recovery 0  PASS
-  seed 303   5651.5s  combined  815  goals 1-2  fouls 10-12  tackles 14-18  max-duel 3.50s  max-xfer 3  recovery 0  PASS
-  seed 404   5683.9s  combined  806  goals 0-0  fouls 16-13  tackles 23-18  max-duel 3.50s  max-xfer 3  recovery 0  PASS
-  seed 505   5622.3s  combined  841  goals 0-2  fouls 14- 7  tackles 20-18  max-duel 3.50s  max-xfer 3  recovery 0  PASS
-  seed 606   5697.5s  combined  816  goals 2-0  fouls  4- 9  tackles 30-20  max-duel 3.50s  max-xfer 3  recovery 0  PASS
+  seed 101   5627.9s  combined  776  goals 3-2  fouls  5-15  tackles 22-11  max-duel 3.50s  max-xfer 3  recovery 0  PASS
+  seed 202   5698.4s  combined  818  goals 0-1  fouls 13-13  tackles 26-16  max-duel 3.50s  max-xfer 3  recovery 0  PASS
+  seed 303   5669.4s  combined  899  goals 0-3  fouls  5-13  tackles 19-24  max-duel 3.50s  max-xfer 2  recovery 0  PASS
+  seed 404   5636.1s  combined  852  goals 1-0  fouls 10- 8  tackles 14-18  max-duel 3.50s  max-xfer 4  recovery 0  PASS
+  seed 505   5634.0s  combined  812  goals 3-4  fouls  8-13  tackles 21-10  max-duel 3.50s  max-xfer 2  recovery 0  PASS
+  seed 606   5621.8s  combined  793  goals 0-0  fouls 12-10  tackles 20-16  max-duel 3.50s  max-xfer 2  recovery 0  PASS
 
-Sample - 6 matches in 313.6s
-  worst active duel 3.50s (cap 3.50s), tackles per side mean 19.2 range 13..30 (target 12..25)
-  mean combined passes 821 (target 700..900), mean goals 2.67
+Sample - 6 matches in 284.1s
+  worst active duel 3.50s (cap 3.50s), tackles per side mean 18.1 range 10..26 (target 12..25)
+  mean combined passes 825 (target 700..900), mean goals 2.83
   contact-oracle breaches 0
 
 All duel-survey gates pass
 ```
 
-Won-tackle next-possession probe (seed 101, same calibration):
+Won-tackle next-possession probe (seed 101, merged branch):
 
 ```text
-OUTCOME wins=34 clean=19 loose=15 tackler_side_next=31 carrier_back=0 unclaimed=0 carrier_touch_2.5s=0
+OUTCOME wins=33 clean=19 loose=14 tackler_side_next=24 carrier_back=0 unclaimed=0 carrier_touch_2.5s=0
 ```
 
-So 31 of 34 won tackles ended with the tackler's side on the ball, the beaten
-carrier was never the next owner and never touched within 2.5 s, and every
-clean/knock-loose split stayed inside the contact oracle.
+The tackler's side owned the next ball 24 of 33 times; the beaten carrier was
+never the next owner and never touched within 2.5 s.
 
 ### Pass volume, scoring and movement
 
 - 40-seed rotated-fixture full-match sample (same seeds and harness as
   `tools/sim/pass_volume.gd -- 40 20000`, run in parallel):
-  `p10 793`, `p50 844`, `p90 915`, mean 851, max 979, 0 matches at 1000+
+  `p10 783`, `p50 852`, `p90 924`, mean 853, max 1010, 1 match at 1000+
   (gate: p10 `700–860`, p50 `700–900`, p90 `860–1100`, tail ≤ 3).
 - `godot --headless --path . --script res://tools/sim/scoring_smoke.gd`:
-  `poisson_goals_ok=true` (`gap 0.201`, `tol 0.525`), `mci_ips_ok=true`,
-  `mci_mci_ok=true`, `goals_xg_ok=true`, `goals_per_game 2.83`,
-  `shots_per_game 35.0`.
+  `poisson_goals_ok=true` (`gap 0.342`, `tol 0.525`), `mci_ips_ok=true`,
+  `mci_mci_ok=true`, `goals_xg_ok=true` (`gap 0.264`, `tol 0.362`),
+  `goals_per_game 2.33`, `shots_per_game 35.8`, `xg_per_game 3.17`.
 - `python tools/sim/match_movement_eval.py`:
-  `passed=true`, `in_band 7/7`, `failures []`; `run_to_pass 0.222`,
-  `runs_per_10min 18.4`, `active_runner_share 0.032`, `hard_ok=true`,
-  `coupling_ok 0.889`, `rest_defence_share 1.0`, `offsides_per_game 0.875`.
+  `passed=true`, `in_band 7/7`, `failures []`; `width_oop_avg 38.8`,
+  `block_len_avg 34.1`, `runs_per_10min 16.9`, `active_runner_share 0.032`,
+  `run_to_pass 0.266`, `offsides_per_game 0.875`, `end_stamina_avg 0.969`,
+  `hard_ok=true`, `coupling_ok 0.915`, `rest_defence_share 1.0`.
 
 ### Focused checks
 
@@ -85,17 +83,19 @@ $ python tools/constraints/check.py --domain fouls --check --plants --print-summ
 4 predicates, 4 with tiers, 0 deferred, 12 plants, 1 controls, 6 alloy maps
 $ python tools/constraints/run_constraints_lint.py
 All 35 domains and the cross-domain pass passed.
-$ gd-tools test --parallel 4 --timeout 240 $(python tools/ci/select_impacted_tests.py --base main)
-470 passed, 0 failed
-$ gd-tools coverage diff --patch --base main --patch-fail-under 80
-Patch coverage gate: PASS (91% vs 80% required)
-$ python tools/lint/lint_arch.py
+$ gd-tools test --parallel 4 --timeout 300 $(python tools/ci/select_impacted_tests.py --base origin/main)
+471 passed, 0 failed
+$ gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
+Patch coverage gate: PASS (84% vs 80% required)
+$ python tools/lint/lint_arch.py --require-rules-tests
 arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08)
 ```
 
 `lint_no_comments.py`, `lint_docs_words.py`, `lint_tools_hygiene.py`,
 `select_impacted_tests.py --check-complete` and `lint_pr_size.py --estimate`
-are green. UX layouts are N/A — no screen, panel or control changed.
+are green. `tests/test_goal_highlights.gd`, `test_match_ai_choices.gd` and
+`test_match_laws.gd` also pass after keeping clip intents on the pre-calibration
+open cadence. UX layouts are N/A — no screen, panel or control changed.
 
 ## Notes
 
