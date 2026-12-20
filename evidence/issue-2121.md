@@ -1,7 +1,7 @@
 # Evidence — issue #2121
 
 - Issue: https://github.com/waigore/footballsim/issues/2121
-- PRs: https://github.com/waigore/footballsim/pull/2125 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2125 (merged)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261220-03
 - Platform(s) exercised: Godot 4.7.2 on macOS; desktop 1600×900 and phone 913×411 design captures, plus headless test and constraint runs over the shared simulation core.
 
@@ -65,4 +65,4 @@ PR size: 35 files (max 64), 1222 churn (max 2880), 21 suites (max 38)
 
 ## Notes
 
-Code, registry/prose mirrors, plants, Alloy model, commentary, HUD manager card and the screen-capture scenario are in PR #2125. Wiki rules, AI, UX, constraints, design record and changelog are updated. The three screenshots come from `godot --path . --resolution 1600x900 --script res://tools/shots/run.gd -- --theme=multi_sub_change_shots`; CI ux-vlm captures for `match-hud` and `match-hud-hidden` are attached in the PR body.
+Code, registry/prose mirrors, plants, Alloy model, commentary, HUD manager card and the screen-capture scenario merged in PR #2125 with all required checks green. Wiki rules, AI, UX, constraints, design record and changelog are updated. The three screenshots come from `godot --path . --resolution 1600x900 --script res://tools/shots/run.gd -- --theme=multi_sub_change_shots`; CI ux-vlm passed and its captures for `match-hud` and `match-hud-hidden` are attached in the PR body.
