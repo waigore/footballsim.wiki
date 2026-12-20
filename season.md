@@ -839,13 +839,14 @@ under-21 player takes no slot of any nationality (the 28 ceiling counts players
 player is senior when born before 1 January of the season's start year minus 23
 (before 1 January 2003 in 2026/27). An over-cap signing lands unregistered with
 `foreign_cap` or `senior_foreign_cap`, and repair at window close sheds excess
-senior foreigners while keeping two goalkeepers and the Turkish floors. A 1. Lig
-matchday sheet (starting eleven plus bench) holds at most 6 foreigners; the
-Süper Lig has no matchday cap. The cap relaxes only when enforcing it would
-leave fewer than seven selectable players, and only by the smallest amount
-needed. In Season 1 the Türkiye Kupası applies that cap to 1. Lig clubs only and
-lets contracted seniors who are domestic-unlisted or over the foreign or
-senior-foreign cap play; other ineligible rows and cup-tied players stay barred.
+foreigners under both the total and senior foreign caps while keeping two
+goalkeepers and the Turkish floors. 1. Lig league play enforces at most 6
+foreigners on the pitch at once, checked on the starting eleven and at every
+live substitution; the Süper Lig has no on-pitch cap. The cap relaxes only when
+enforcing it would leave fewer than seven selectable players, and only by the
+smallest amount needed. In Season 1 the Türkiye Kupası applies that cap to 1. Lig
+clubs only and lets contracted seniors who are domestic-unlisted or over the
+foreign or senior-foreign cap play; other ineligible rows and cup-tied players stay barred.
 From Season 2 each club reads its own tier's A-list in the cup and the cap does
 not apply. Windows run 30 June–12 September and 2 January–6 February. The detail
 is [Registration and associations](registration).

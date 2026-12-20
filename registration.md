@@ -108,7 +108,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig matchday sheet 6 foreigners |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
 | Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
@@ -163,14 +163,16 @@ foreign player is senior when born before 1 January of the season's start year
 minus 23 (before 1 January 2003 in 2026/27), leaving four younger foreign places
 in the Super Lig and two in 1. Lig. An over-cap signing is not refused: the
 player lands unregistered with `foreign_cap` or `senior_foreign_cap`. At window
-close the club sheds excess senior foreigners while keeping two goalkeepers and
-the Turkish floors. A 1. Lig matchday sheet (starting eleven plus bench) holds
-at most 6 foreigners; the Super Lig has no matchday cap. The cap relaxes only
-when enforcing it would leave fewer than seven selectable players, and only by
-the smallest amount needed. In Season 1 (`season_index == 0`) the Türkiye Kupası
-applies the six-foreigner cap to 1. Lig clubs only and lets contracted seniors
-who are domestic-unlisted or over the foreign or senior-foreign cap play while
-pending and other ineligible rows, and cup-tied players, stay barred. From
+close the club sheds excess foreigners under both the total and senior foreign
+caps while keeping two goalkeepers and the Turkish floors. 1. Lig league play
+enforces at most 6 foreigners on the pitch at once, checked on the starting
+eleven and at every live substitution; the Super Lig has no on-pitch cap. The
+cap relaxes only when enforcing it would leave fewer than seven selectable
+players, and only by the smallest amount needed. In Season 1
+(`season_index == 0`) the Türkiye Kupası applies the six-foreigner cap to 1. Lig
+clubs only and lets contracted seniors who are domestic-unlisted or over the
+foreign or senior-foreign cap play while pending and other ineligible rows, and
+cup-tied players, stay barred. From
 Season 2 each club reads its own tier's A-list in the cup and the cap does not
 apply. Windows run 30 June–12 September and 2 January–6 February; later seasons
 use the same month-days and are labelled `generated`.

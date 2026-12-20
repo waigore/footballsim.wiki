@@ -78,3 +78,16 @@ seed rows and the Turkish rules code (`TurkeyPlayoff`, `TurkeyCupRows`,
 All issue tasks finished. This is a wiki-only issue: the rules pages and the
 Design Record are pushed; the container's remaining work stays on #1878 (sim
 substitution guard/formal predicate and UX #1882).
+
+A second review pass corrected three wordings so the pages match the agreed
+Turkey rules:
+
+- The 1. Lig list limit is now written as at most six foreigners on the pitch
+  at once, checked on the starting eleven and at every live substitution.
+- The Süper Kupa cascade now says a duplicate or empty slot cascades to the
+  next unused Süper Lig club (one not already in another slot).
+- Window-close repair now says the club sheds excess foreigners under both the
+  total and senior foreign caps.
+
+The edits are on Registration and associations, Season, Domestic cups and
+supercups, the Design Record DR-20261220-02 and the Design Changelog.

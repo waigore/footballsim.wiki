@@ -390,7 +390,7 @@ The supercups open with last season's results:
 | Supercopa de España | previous La Liga 1st and 2nd, previous Copa winner and runner-up; an overlap is filled by the next La Liga place |
 | Belgian Super Cup | previous Pro League champion v previous Croky Cup winner, at the champion's ground; on a **double** the opponent is the **Croky Cup runner-up** (the named Belgian exception to the league-runner-up law) |
 | Greek Super Cup | previous Super League 1 champion v previous Greek Football Cup winner, at the Olympic Stadium (OAKA), Athens; on a **double** the opponent is the **Greek Football Cup runner-up** (the same exception as Belgium, not the league runner-up) |
-| Süper Kupa | previous Süper Lig 1st and 2nd, previous Türkiye Kupası winner and runner-up; slots fill in order 1→4, pairing Slot 1 v Slot 4 and Slot 3 v Slot 2; an unused slot fills from the next Süper Lig place; semi-finals and final at neutral venues |
+| Süper Kupa | previous Süper Lig 1st and 2nd, previous Türkiye Kupası winner and runner-up; slots fill in order 1→4, pairing Slot 1 v Slot 4 and Slot 3 v Slot 2; a duplicate or empty slot cascades to the next unused Süper Lig club (one not already in another slot); semi-finals and final at neutral venues |
 | Supercopa Rei | previous Série A champion v previous Copa do Brasil winner |
 | Supercopa Argentina | previous Primera División champion v previous Copa Argentina winner |
 
