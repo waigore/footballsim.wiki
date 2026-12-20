@@ -1,3 +1,8 @@
+## DR-20261220-01 — Every starter stands in his own shirt's slot, live and after a switch
+- **Change:** kick-off seats every starter in his own shirt's slot of the live catalogue formation (row-order fallback, keeper in shirt 1, never fallback coordinates), a mid-match shape change reseats the actives into contiguous 1..N with a deterministic exact → same-family → remaining pass order, and shirts survive substitutions, stand-in keepers, removals and snapshots; the engine-side `C-LINEUP-07` audit, seeded corpus and strengthened Alloy model prove it.
+- **Impact:** Wiki: Live tactics, Match, Substitutions, Lineup constraints, Design Records, Design Changelog, Evidence; code: `pl_repository_players.gd`, `match_engine_squad.gd`, `match_manager_tactics.gd`, `match_engine_bench.gd`, `match_player.gd`, `pre_match_pitch.gd`, `attr_roles.gd`, `strongest_xi.gd`, shared `LineupSeating` audit, lineup registry/Alloy model, tests; issue #2094.
+- **Record:** [DR-20261220-01](dr-20261220-01)
+
 ## DR-20261219-07 — Challenges settle quickly with clean wins, quick release and a two-player duel cap
 - **Change:** a won tackle is either a clean claim or a knock-loose with a longer beaten-carrier lockout, pressed carriers release sooner and pass more readily in midfield, and a same-pair duel resolves by the 3.0 s backstop or 3.5 s ceiling without counting as a tackle.
 - **Impact:** Wiki: Open play, Match AI, Pass volume constraints, Match contact constraints, Design Records, Design Changelog; code: match engine duels/actions/ball/core/snapshot/clock/restarts/rules, `match_pressure_planning.gd`, `match_contact.gd`, `match_contact_constraints.gd`, registry/plants/oracle, tests, `tools/sim/duel_survey.gd`; issue #2078.

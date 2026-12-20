@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261220-01](dr-20261220-01) | Every starter stands in his own shirt's slot, live and after a switch | accepted | rules-fidelity |
 | [DR-20261219-07](dr-20261219-07) | Challenges settle quickly with clean wins, quick release and a two-player duel cap | accepted | rules-fidelity |
 | [DR-20261219-06](dr-20261219-06) | Goal-line exits lock to the crossed end and frame-aimed shots hit woodwork | accepted | rules-fidelity |
 | [DR-20261219-05](dr-20261219-05) | A goal's ball is caught inside the conceding net for the whole celebration | accepted | rules-fidelity |

@@ -88,11 +88,20 @@ Shirt identity is the index, not the job: `4-4-2` fields two strikers and
 `5-3-2` three centre-backs. A shape the side fields is always one of these ids;
 an external label maps to the nearest by line counts ([DR-20261202-01](dr-20261202-01)).
 
+## Seating by shirt
+
+Every starter stands in his own shirt's slot of the live shape
+([DR-20261220-01](dr-20261220-01)):
+
+- Saved starter rows carry their `1..N` slot order as the shirt; the engine uses explicit unique `shirt` values when present and otherwise assigns `1..N` from row order. The nominated keeper always holds shirt `1`. A short side of seven to ten fills shirts `1..N` contiguously and leaves the trailing slots empty — never a generic fallback coordinate.
+- A formation change reseats the `N` active players into the new shape's slots `1..N` (trailing slots stay empty for a short side). Slot 1 takes the active keeper; outfielders fill slots `2..N` in three passes over open slots in published order — exact job, then same role family (`GK`; `FB` = `RB/LB/RWB/LWB`; `CB` = `RCB/CB/LCB`; `PIVOT` = `RDM/LDM/CDM/CM`; `WING` = `RW/LW/RM/LM`; `CAM`; `ST`), then any remaining body — highest overall first, ties by lower squad number then player id. Each man updates his shirt and his slot; the card's role stays unchanged.
+- Shirts survive substitutions (the incoming body inherits the outgoing shirt), stand-in keepers (shirt `1`), removals (the shirt stays empty until the next shape change) and snapshots. The seating law is `C-LINEUP-07`, audited in the engine at kick-off, every change, every substitution and every promotion.
+
 ## Defaults
 
 - Kick-off values come from the club `style` in squad data; **balanced** mentality applies a zero shift, so a match with no manager input plays exactly the documented club style.
 - Effective style = club style + mentality shift + manager deltas, each clamped to 0–1.
-- A formation change re-slots the same eleven players by role; it never invents or removes a player.
+- A formation change reseats the active players by shirt into contiguous `1..N` slots of the new shape; it never invents or removes a player ([Seating by shirt](tactics#seating-by-shirt), [DR-20261220-01](dr-20261220-01)).
 
 ## Live state and snapshots
 

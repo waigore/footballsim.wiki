@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2094 Watched match stacks two defenders on one spot when the XI does not match the formation's jobs | in progress | [evidence/issue-2094](evidence/issue-2094) |
 | #2089 Live sim goal-line exits: wrong end after side swaps and missing woodwork (container; covers #2087–#2088) | ready for review (merged #2102) | [evidence/issue-2089](evidence/issue-2089) |
 | #2087 Second-half shots over the bar snap to the wrong goal line instead of running out | ready for review (merged #2102) | [evidence/issue-2087](evidence/issue-2087) |
 | #2088 Shots aimed at the post or bar never register as woodwork | ready for review (merged #2102) | [evidence/issue-2088](evidence/issue-2088) |

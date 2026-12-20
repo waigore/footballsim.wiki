@@ -21,7 +21,7 @@ Established by [DR-20261122-02](dr-20261122-02). Related: [Open play](open-play)
 `MatchEngine.new(seed, home_id, away_id, narrator, bench_rules)`:
 
 1. Seeds RNG; loads both clubs (default `MUN`/`MCI`); assigns kits. `bench_rules` is the competition bundle from `MatchBenchRules` (named bench, changes, stoppages, extra-time grants); empty uses five changes and three stoppages.
-2. Builds starters from team data and slots them in the club formation.
+2. Builds starters from team data, seats each man in his own shirt's slot of the club formation — saved starter rows carry their `1..N` row order as the shirt, the nominated keeper holds shirt `1`, and a short side of seven to ten fills shirts `1..N` contiguously with trailing slots empty ([Seating by shirt](tactics#seating-by-shirt), [DR-20261220-01](dr-20261220-01)).
 3. Creates `MatchManager` (the dugout: identity profile + live [tactics](tactics) board) and `MatchAI` (the pitch brain); calls `setup_kickoff` (random kicking side).
 4. `start()` is a no-op — kick-off already armed.
 
