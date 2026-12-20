@@ -38,7 +38,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #1908 Wiki: Norwegian Eliteserien / OBOS-ligaen, NM Cupen, calendar rollover, NFF quota, UEFA rank 11 | ready for review (wiki pushed; merged #2058) | [evidence/issue-1908](evidence/issue-1908) |
 | #1879 Wiki: Turkish Süper Lig / 1. Lig, cups, foreign rules, H2H, UEFA rank 10 | ready for review (wiki pushed; DR-20261220-02) | [evidence/issue-1879](evidence/issue-1879) |
-| #1878 Turkish leagues through 1. Lig + domestic cups + UEFA (container; #1879 wiki, #1880 data, #1881 sim, #1882 UX) | in progress (merged seed/data/rules/cups/H2H/playoff stack, TFF A-list quotas #2100 + C-ELIG-17 #2101, TK exemption #2103, UEFA TUR access #2106, TL1 sheet cap #2107; live sub guard and UX follow) | [evidence/issue-1878](evidence/issue-1878) |
+| #1881 Sim: Turkish pyramid, TL1 play-offs, TK knockout, January TSK, H2H, foreign lists, UEFA TUR access | ready for review (merged #2001, #2073, #2100, #2101, #2103, #2106, #2107, #2124) | [evidence/issue-1881](evidence/issue-1881) |
+| #1878 Turkish leagues through 1. Lig + domestic cups + UEFA (container; #1879 wiki, #1880 data, #1881 sim, #1882 UX) | in progress (sim #1881 and wiki #1879 done; UX #1882 follows) | [evidence/issue-1878](evidence/issue-1878) |
 | #1892 Czech leagues through Chance Národní Liga + MOL Cup + UEFA (container; #1893 wiki, #1894 data, #1895 sim, #1896 UX) | in progress (rules #2091/#2092 and seed #2110 merged; sim and UX follow) | [evidence/issue-1892](evidence/issue-1892) |
 | #1886 Greek leagues through Super League 2 + domestic cups + UEFA (container; #1887–#1890) | gap fixes open (#2097, #2098, #2099) | [evidence/issue-1886](evidence/issue-1886) |
 | #1887 Wiki: Greek Super League 1 / 2, cups, non-EU rules, head-to-head, UEFA rank 12 | ready for review (wiki + merged #1944, #2051) | [evidence/issue-1887](evidence/issue-1887) |
