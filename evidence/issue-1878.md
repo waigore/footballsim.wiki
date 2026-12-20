@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1878
 - Sub-issues: [#1879](https://github.com/waigore/footballsim/issues/1879), [#1880](https://github.com/waigore/footballsim/issues/1880), [#1881](https://github.com/waigore/footballsim/issues/1881), [#1882](https://github.com/waigore/footballsim/issues/1882)
-- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124), [#2127](https://github.com/waigore/footballsim/pull/2127) (all merged)
+- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124), [#2127](https://github.com/waigore/footballsim/pull/2127), [#2128](https://github.com/waigore/footballsim/pull/2128), [#2130](https://github.com/waigore/footballsim/pull/2130), [#2133](https://github.com/waigore/footballsim/pull/2133), [#2136](https://github.com/waigore/footballsim/pull/2136) (all merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux)
 
 ## Expected
@@ -151,11 +151,15 @@ coverage 170/188 lines (90%).
 | TL1 six-on-pitch matchday sheet cap and relaxation | #2107 |
 | TL1 live bench guard and lineup predicate C-LINEUP-12 | #2124 |
 | Align the TL1 substitution guard to the on-pitch rule | #2127 |
+| Turkey's TFF rules captions and registration foreign-list cues | #2128 |
+| Super Kupa neutral venues on the bracket and cup page | #2130 |
+| Turkey cup pool rebuild and Super Kupa FIELD line | #2133 |
+| Super Kupa second semi-final venue at match time | #2136 |
 | e2e all-leagues leg budget with the twelfth nation | #1937 |
 
 ## Notes
 
-Status: in progress. Still open on the container: the UX sub-issue #1882. The
-sim sub-issue #1881's live bench guard and `C-LINEUP-12` merged in #2124; the
-wiki sub-issue #1879 is done: DR-20261220-02 and the rules pages are written
-(the Lineup constraints page carries `C-LINEUP-12`).
+Status: ready for review. All sub-issues are done: wiki #1879 (closed),
+sim #1881 (evidence/issue-1881), data #1880 seeded in #1891, and UX #1882
+(evidence/issue-1882) merged in #2128, #2130, #2133 and #2136. Keep the
+container open for the review agent.
