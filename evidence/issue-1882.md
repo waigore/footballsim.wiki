@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1882
 - Parent: https://github.com/waigore/footballsim/issues/1878
-- PRs: [#2128](https://github.com/waigore/footballsim/pull/2128), [#2130](https://github.com/waigore/footballsim/pull/2130), [#2133](https://github.com/waigore/footballsim/pull/2133), [#2136](https://github.com/waigore/footballsim/pull/2136) (merged), [#2143](https://github.com/waigore/footballsim/pull/2143) (open)
+- PRs: [#2128](https://github.com/waigore/footballsim/pull/2128), [#2130](https://github.com/waigore/footballsim/pull/2130), [#2133](https://github.com/waigore/footballsim/pull/2133), [#2136](https://github.com/waigore/footballsim/pull/2136) (merged), [#2143](https://github.com/waigore/footballsim/pull/2143) (merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux), desktop 1600×900 and phone 914×411 xvfb captures, ux-vlm encyclopedia capture
 
 ## Expected
@@ -98,6 +98,12 @@ $ gd-tools test tests/test_turkey_cup_pools.gd
 
 $ gd-tools test tests/test_turkey_ux.gd tests/test_turkey_registration.gd
 20 passed, 0 failed
+
+$ impacted suites: test_academy_promotion, test_attributes, test_greece_non_eu,
+  test_greece_registration_ui, test_league_interest_sagas, test_market_contracts,
+  test_market_registration, test_market_ui, test_squad_list, test_squad_quota,
+  test_turkey_registration, test_turkey_ux, test_wiki_season, test_youth_intake
+293 passed, 0 failed
 ```
 
 CI tier 1 passed on each PR (patch coverage 91% on #2128; 251, 109, 55 and
