@@ -42,6 +42,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #1908 Wiki: Norwegian Eliteserien / OBOS-ligaen, NM Cupen, calendar rollover, NFF quota, UEFA rank 11 | ready for review (wiki pushed; merged #2058) | [evidence/issue-1908](evidence/issue-1908) |
 | #1879 Wiki: Turkish Süper Lig / 1. Lig, cups, foreign rules, H2H, UEFA rank 10 | ready for review (wiki pushed; DR-20261220-02) | [evidence/issue-1879](evidence/issue-1879) |
+| #1880 Data: Seed Turkish TSL/TL1, TK/TSK, market rules, and migrate TUR UEFA stubs | ready for review (merged #1891, #1938, #1939, #1941) | [evidence/issue-1880](evidence/issue-1880) |
 | #1881 Sim: Turkish pyramid, TL1 play-offs, TK knockout, January TSK, H2H, foreign lists, UEFA TUR access | ready for review (merged #2001, #2073, #2100, #2101, #2103, #2106, #2107, #2124, #2139) | [evidence/issue-1881](evidence/issue-1881) |
 | #1882 UX: Turkey on every nation, league, cup, Super Cup, Europe and registration surface | ready for review (merged #2128, #2130, #2133, #2136, #2143) | [evidence/issue-1882](evidence/issue-1882) |
 | #1878 Turkish leagues through 1. Lig + domestic cups + UEFA (container; #1879 wiki, #1880 data, #1881 sim, #1882 UX) | ready for review (sim #1881 and wiki #1879 done; UX #1882 merged #2128, #2130, #2133, #2136) | [evidence/issue-1878](evidence/issue-1878) |
