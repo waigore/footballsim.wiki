@@ -1,7 +1,7 @@
 # Evidence — issue #2094
 
 - Issue: https://github.com/waigore/footballsim/issues/2094
-- PRs: https://github.com/waigore/footballsim/pull/2116
+- PRs: https://github.com/waigore/footballsim/pull/2116 (merged as 833512d)
 - Platform(s) exercised: desktop (headless sim + watched-match path); no platform-specific code touched, so mobile plays the same
 
 ## Expected
