@@ -1,7 +1,7 @@
 # Evidence — issue #2121
 
 - Issue: https://github.com/waigore/footballsim/issues/2121
-- PRs: https://github.com/waigore/footballsim/pull/2125 (merged), https://github.com/waigore/footballsim/pull/2131 (merged compact card revision), https://github.com/waigore/footballsim/pull/2138 (compact chip and commentary clearance)
+- PRs: https://github.com/waigore/footballsim/pull/2125 (merged), https://github.com/waigore/footballsim/pull/2131 (merged compact card revision), https://github.com/waigore/footballsim/pull/2138 (merged compact chip and commentary clearance)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261220-03
 - Platform(s) exercised: Godot 4.7.2; desktop 1600×900 and phone 913×411 design captures, plus headless test and constraint runs over the shared simulation core.
 
@@ -75,4 +75,4 @@ Code, registry/prose mirrors, plants, Alloy model, commentary, HUD manager card 
 
 PR #2131 revises the compact manager card: on phone viewports the card now starts just right of the HIDE HUD pill with its width clamped to the remaining margin, so the triple-change card keeps its counter and TAP FOR DUGOUT clear, and the pill keeps tap priority over the card. The phone screenshot above is refreshed from the same capture command, and `tests/test_hud_chrome.gd` adds the compact layout and tap-priority checks.
 
-PR #2138 finishes the compact layout: the card uses a 40-point header and 14-point rows (or a 38-point header when no row fits) and sits below the simulating chip beside the HIDE HUD pill, or right of the chip under the stats panel when that fits more rows, keeping clear of the chip, commentary bar, stats panel, pill and control bar. The phone screenshot above is refreshed again from the same capture command, and `tests/test_hud_chrome.gd` covers chip and commentary clearance on 913x411, 800x360 and 640x300.
+PR #2138 finishes the compact layout: the card uses a 40-point header and 14-point rows (or a 38-point header when no row fits) and sits below the simulating chip beside the HIDE HUD pill, or right of the chip under the stats panel when that fits more rows, keeping clear of the chip, commentary bar, stats panel, pill and control bar. The phone screenshot above is refreshed again from the same capture command, and `tests/test_hud_chrome.gd` covers chip and commentary clearance on 913x411, 800x360 and 640x300. CI checks passed and the PR merged.
