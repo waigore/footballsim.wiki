@@ -3,50 +3,66 @@
 - Issue: https://github.com/waigore/footballsim/issues/2121
 - PRs: https://github.com/waigore/footballsim/pull/2125 (open)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261220-03
-- Platform(s) exercised: headless Godot 4.7.2 on Linux; shared simulation core, no UI or platform-specific surface changed.
+- Platform(s) exercised: Godot 4.7.2 on macOS; desktop 1600×900 and phone 913×411 design captures, plus headless test and constraint runs over the shared simulation core.
 
 ## Expected
-AI managers can make several substitutions in one stoppage window and at half-time or extra-time breaks, keeping the IFAB change and window limits and the like-for-like bench order. A second change at the same stoppage succeeds even on the side's final window without spending another window, the 200 s tired-legs floor applies between stoppages rather than inside a batch, and ordinary changes leave one change in reserve before 4800 s for later injuries and keeper cover. Commentary and the dugout feed show each change with the shared window count.
+
+AI managers can make zero to three substitutions in one stoppage and at half-time or extra-time breaks, keeping the IFAB change and window limits and the like-for-like bench order. A second change at the same stoppage succeeds even on the side's final window without spending another window, while every distinct stoppage (restart, goal, open-play red card, open-play injury) advances its stoppage token so prior windows never leak. Follow-on changes meet the 0.24 need floor and use the capped follow-on roll, a batch earns one added-time credit per stoppage, and ordinary changes leave one change in reserve before 4800 s for later injuries and keeper cover. Commentary narrates the batch, the manager toast shows one grouped `DOUBLE CHANGE` / `TRIPLE CHANGE` card with every change and one shared counter, and the dugout keeps truthful `SUBS x/5` and `WINDOWS y/3` counts.
 
 ## Proof
+
+### Screenshots
+
+![Double change manager toast on desktop](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2121-multi-sub-double-desktop.png)
+
+![Dugout counters and manager calls after the double change](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2121-multi-sub-dugout-desktop.png)
+
+![Triple change manager toast on phone](https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2121-multi-sub-triple-phone.png)
+
 ### Logs
+
 ```text
-gd-tools test tests/test_managers.gd tests/test_injury_replacement.gd tests/test_match_laws.gd
-[OK] All 145 test(s) passed. (13.96s)
+gd-tools test --timeout 240 $(python3 tools/ci/select_impacted_tests.py --base origin/main)
+[OK] All 1125 test(s) passed. (38.86s)
 
-gd-tools test --timeout 240 \
-  tests/test_engine_rules.gd tests/test_goal_highlights.gd tests/test_hud_chrome.gd \
-  tests/test_injury_replacement.gd tests/test_lineup_constraints.gd tests/test_managers.gd \
-  tests/test_match_ai_choices.gd tests/test_match_engine_fuzz.gd tests/test_match_floor.gd \
-  tests/test_match_laws.gd tests/test_match_mode.gd tests/test_match_movement_fuzz.gd \
-  tests/test_match_phase_constraints.gd tests/test_match_report_constraints.gd \
-  tests/test_match_shape_constraints.gd tests/test_tactics.gd
-[OK] All 952 test(s) passed. (227.12s)
+gd-tools test tests/test_shots_catalogue.gd
+[OK] All 4 test(s) passed.
 
-python tools/constraints/check.py --domain substitutions --check --plants --print-summary
-13 predicates, 13 with tiers, 0 deferred, 26 plants, 1 controls, 15 alloy maps
+python3 tools/constraints/check.py --domain substitutions --check --plants --print-summary \
+  --oracle scripts/sim/match_engine/substitutions_constraints.gd \
+  --alloy tools/formal/substitutions/model.als
+14 predicates, 14 with tiers, 0 deferred, 34 plants, 1 controls, 23 alloy maps
 
-python tools/constraints/check.py --all --check --strict
-35 registries, 373 facts, 0 pending
+python3 tools/formal/alloy_check.py --model tools/formal/substitutions/model.als \
+  --broken-from data/substitutions_plants.json
+alloy: model.als clean and satisfiable; 23 broken variant(s) caught
 
-python tools/lint/lint_docs_words.py
+python3 tools/constraints/check.py --all --check --strict
+35 registries, 375 facts, 0 pending
+
+gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
+Patch coverage gate: PASS (98% vs 80% required)
+
+python3 tools/lint/lint_docs_words.py
 All 40 docs ≤ 500 words.
-python tools/lint/lint_no_comments.py
-All 1022 in-scope .gd files are comment-free.
-python tools/lint/lint_pr_size.py --base origin/main --estimate
-PR size: 10 files (max 64), 224 churn (max 2880), 16 suites (max 38)
-python tools/lint/lint_arch.py --require-rules-tests
-arch-lint OK
-python tools/lint/lint_dupes.py --base origin/main
-no duplicate scripts among 4 changed file(s)
+python3 tools/lint/lint_no_comments.py
+All 1025 in-scope .gd files are comment-free.
+python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+python3 tools/lint/lint_dupes.py --base origin/main
+no duplicate scripts among 12 changed file(s)
+python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 35 files (max 64), 1222 churn (max 2880), 21 suites (max 38)
 ```
 
-New unit coverage in `tests/test_managers.gd`:
-- `test_a_second_change_shares_the_final_window` — second change at the same stoppage on the final window keeps `windows_used` unchanged, while a new stoppage is refused.
-- `test_a_manager_batches_changes_at_one_stoppage` — one stoppage call makes a double change in one window, leaves the late reserve, logs both changes with the same window number and does not double-count the dugout board.
-- `test_a_manager_batches_changes_at_half_time` — a double change at the interval spends no window and keeps the reserve.
-- `test_the_stoppage_gap_runs_between_stoppages_not_changes` — the 200 s floor blocks a fresh stoppage but not a second change in the same stoppage.
-- `test_ordinary_changes_keep_one_reserve_before_4800`, `test_the_late_reserve_lifts_at_4800`, `test_a_bench_keeper_may_use_the_late_reserve` — reserve holds ordinary changes, lifts at 80 minutes, and injury/keeper paths may use it.
+### New coverage
+
+- `tests/test_managers.gd`: final-window sharing, double/triple batches with batch metadata and one window, half-time and final-window batches, need floor, 200 s stopping gap, reserve before and after 4800 s, injury/keeper reserve use, single added-time credit, goal and open-play red-card token advances, and yellow cards not advancing the token.
+- `tests/test_commentary.gd`: double/triple headline, team fallback and follow-on lines, plus renderer batch fields.
+- `tests/test_hud_chrome.gd`: grouped `DOUBLE CHANGE` / `TRIPLE CHANGE` card rows and single counter, interval and extra-time break notes, metadata-less same-stoppage grouping, separate changes, and injury non-grouping.
+- `tests/test_lineup_constraints.gd` and `tests/test_conditions_constraints.gd`: 14 substitutions predicates, batch scope, and the new plant corpus.
+- Alloy model and broken variants for `C-SUB-03`, `C-SUB-12` and `C-SUB-14`.
 
 ## Notes
-Code, registry prose mirrors and design record are in PR #2125 and the wiki. No screenshots: this is a simulation-only rules change with no screen or layout difference.
+
+Code, registry/prose mirrors, plants, Alloy model, commentary, HUD manager card and the screen-capture scenario are in PR #2125. Wiki rules, AI, UX, constraints, design record and changelog are updated. The three screenshots come from `godot --path . --resolution 1600x900 --script res://tools/shots/run.gd -- --theme=multi_sub_change_shots`; CI ux-vlm captures for `match-hud` and `match-hud-hidden` are attached in the PR body.
