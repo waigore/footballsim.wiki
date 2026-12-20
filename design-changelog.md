@@ -1,3 +1,8 @@
+## DR-20261220-03 — AI managers batch substitutions in one stoppage and hold a late reserve
+- **Change:** a side that already holds a stoppage's window can make another change there even on its final window, the AI manager can make several changes in one stoppage and at breaks, the 200 s tired-legs floor applies between stoppages rather than inside a batch, and ordinary changes leave one change in reserve before 4800 s for injuries and keeper cover.
+- **Impact:** Wiki: Substitutions, Substitutions constraints, Design Records, Design Changelog, Evidence; code: `match_engine_bench.gd`, `match_manager_subs.gd`, `substitutions_constraints.gd`, tests; issue #2121.
+- **Record:** [DR-20261220-03](dr-20261220-03)
+
 ## DR-20261220-02 — Turkey is the twelfth licensed nation, with a 1. Lig play-off ladder and a January Super Kupa
 - **Change:** Turkey ships Süper Lig (`TSL`: 18 clubs, 34 matchdays, three down), 1. Lig (`TL1`: 20 clubs, 38 matchdays, 1st–2nd up, 3rd–7th through a single-leg quarters, two-leg semi and neutral Atatürk final ladder, closed floor), the 54-club Türkiye Kupası (round 1 16 stubs, round 2 20 1. Lig, round of 32 18 Süper Lig, neutral Atatürk final) and the four-team January Süper Kupa; TFF Art. 9 head-to-head, a Turkish-player floor with 14/10 and 8/6 foreign/senior-foreign caps, a 1. Lig six-foreigner matchday cap, the Season 1 cup exemption and rank-10 UEFA places replace the `TUR` stubs.
 - **Impact:** Wiki: Season, Domestic cups and supercups, UEFA club competitions, Registration and associations, Season geometry constraints, Simulation rules, Home, Design Records, Design Changelog, Evidence; code lands on the data, sim and UX sub-issues; issue #1878, wiki issue #1879.

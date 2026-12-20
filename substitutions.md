@@ -12,7 +12,7 @@ In-match replacements chosen by each club's AI manager under IFAB limits. Parent
 | When | At a stoppage (any dead ball), at half-time, or when an injury forces one |
 | Named bench | The match's own cap from the competition rules (nine in the FA Cup, twelve where the regulations allow it); only those players may come on. It holds eligible, available non-starters only: a side starting with seven to ten fit bodies names an empty bench, and no ineligible, injured or suspended body ever sits on it or comes on |
 | Limit | The match's own changes per side (`subs_left`, `sub_limit`): **5** unless the competition says otherwise |
-| Windows | The match's own stoppages per side (`window_limit`): **3** unless the competition says otherwise; two changes at the same stoppage share one window |
+| Windows | The match's own stoppages per side (`window_limit`): **3** unless the competition says otherwise; changes at the same stoppage share one window, and a side on its final stoppage may still make another change while that stoppage already holds the window |
 | Half-time | A free window: changes at the interval do not consume one |
 | Extra-time breaks | Both breaks after 90 and after the first extra period are free: changes there spend no stoppage |
 | Who off | The outfielder with the highest need: `1 − stamina`, plus 0.22 when he is a defender and the side is chasing (losing past 65 minutes), plus 0.06 when booked. A side whose best need is at or below 0.10 makes no tired-legs change. Never a body already brought on (`id ≥ 200`) |
@@ -58,10 +58,12 @@ Either way he takes no further part: the match report never lists a card, goal o
 ## Timing
 
 - There is **no fixed-minute schedule**; the old home 62/71/80 and away 58/68/78 lists are retired.
-- **Tired-legs floors.** No ordinary fatigue change before 2700 s of clock (half-time) or within 200 s of the side's last substitution. Half-time and the extra-time breaks skip both floors.
+- **Tired-legs floors.** No ordinary fatigue change before 2700 s of clock (half-time) or at a new stoppage within 200 s of the side's last substitution stoppage. Later changes inside the same batch share that stoppage's window and skip the 200 s floor; half-time and the extra-time breaks skip both floors.
+- **Batched changes.** At a stoppage, half-time or the extra-time break the manager may make any number of changes from zero up to the changes left. Each pick takes the current highest-need outfielder and the normal like-for-like bench choice; the roll is repeated for each change and stops on a miss or an empty pool.
+- **Late reserve.** Before 4800 s (80 minutes) of normal time, ordinary changes leave one change in reserve for a later injury or keeper cover. Injury replacements and emergency keeper changes may still use that last change; the reserve lifts from 4800 s.
 - **Trigger roll.** Probability is `(0.02 + need × 0.12) × (0.60 + sub_style × 0.80) + urgency`, capped at 0.85. Need adds 0.25 at a break and 0.18 when losing; conceding adds urgency 0.05 and a red adds 0.08.
 - Injury replacements ignore the tired-legs floors and may fire in the first half.
-- A typical match sees two or three changes per side, spread across the second half.
+- A typical match sees two or three changes per side, spread across the second half, with the occasional double change at one stoppage ([DR-20261220-03](dr-20261220-03)).
 
 ## Out of scope
 
