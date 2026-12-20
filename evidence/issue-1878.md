@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1878
 - Sub-issues: [#1879](https://github.com/waigore/footballsim/issues/1879), [#1880](https://github.com/waigore/footballsim/issues/1880), [#1881](https://github.com/waigore/footballsim/issues/1881), [#1882](https://github.com/waigore/footballsim/issues/1882)
-- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124) (all merged)
+- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124), [#2127](https://github.com/waigore/footballsim/pull/2127) (all merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux)
 
 ## Expected
@@ -98,15 +98,16 @@ $ gd-tools test tests/test_conditions_constraints.gd tests/test_market_constrain
 78 passed, 0 failed
 ```
 
-### Live bench guard and lineup predicate C-LINEUP-12 (#2124)
+### Live substitution guard and lineup predicate C-LINEUP-12 (#2124, #2127)
 
 - **Live substitution guard:** `MatchBenchRules` carries the Turkish matchday
   cap and foreign-player map per club for 1. Lig league fixtures and Season 1
-  Türkiye Kupası fixtures of 1. Lig clubs; the engine's named-bench filter trims
-  excess capped foreigners at every live substitution, keeping the strongest
-  and applying the seven-player relaxation only when the cap would leave fewer
-  than seven eligible fit players. Süper Lig fixtures carry no cap and Season 2
-  cup fixtures none.
+  Türkiye Kupası fixtures of 1. Lig clubs; the engine checks the on-pitch
+  foreign count at every live substitution, counting the leaving player out, so
+  a foreign-for-foreign swap stays legal while a seventh foreigner cannot come
+  on. The cap relaxes only when enforcing it would leave fewer than seven
+  eligible fit players, and only by the smallest amount needed. Süper Lig
+  fixtures carry no on-pitch cap and Season 2 cup fixtures none.
 - **Predicate:** `C-LINEUP-12` is in the lineup registry, prose mirror and
   ownership map (citing `C-ELIG-01`, `C-ELIG-17`, `C-AVAIL-02`); the lineup
   oracle checks the picked XI against the cap and relaxation and recomputes the
@@ -149,6 +150,7 @@ coverage 170/188 lines (90%).
 | Live UEFA TUR access through TSL and TK | #2106 |
 | TL1 six-on-pitch matchday sheet cap and relaxation | #2107 |
 | TL1 live bench guard and lineup predicate C-LINEUP-12 | #2124 |
+| Align the TL1 substitution guard to the on-pitch rule | #2127 |
 | e2e all-leagues leg budget with the twelfth nation | #1937 |
 
 ## Notes

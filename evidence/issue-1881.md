@@ -51,6 +51,10 @@ with the Season 1 `TK` exemption; and live UEFA rank-10 access after season one.
   substitution, keeping the strongest and applying the relaxation only when
   needed; `C-LINEUP-12` joins the lineup registry, mirror, ownership map and
   oracle.
+- **#2127** — follow-up aligning the guard with the on-pitch rule: the engine
+  checks the on-pitch foreign count at the substitution pick (counting the
+  leaving player out) with the seven-player relaxation, so foreign-for-foreign
+  swaps stay legal; the `C-LINEUP-12` prose matches the on-pitch wording.
 
 ### Checks run
 
