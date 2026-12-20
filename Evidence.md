@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2081 Refactor: Match engine duel/keeper doors and retire attr_envelope.gd | ready for review (merged #2123) | [evidence/issue-2081](evidence/issue-2081) |
 | #2114 CI tier 2: gate failed on main | ready for review (merged #2122, #2126) | [evidence/issue-2114](evidence/issue-2114) |
 | #2121 Feature: AI managers make multiple substitutions per stoppage window | ready for review (merged #2125) | [evidence/issue-2121](evidence/issue-2121) |
 | #2082 Refactor: LeagueSeason six-layer inheritance chain and fixture widening | in progress (PRs #2118, #2119, #2120 open) | [evidence/issue-2082](evidence/issue-2082) |
