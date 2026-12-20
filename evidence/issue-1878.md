@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1878
 - Sub-issues: [#1879](https://github.com/waigore/footballsim/issues/1879), [#1880](https://github.com/waigore/footballsim/issues/1880), [#1881](https://github.com/waigore/footballsim/issues/1881), [#1882](https://github.com/waigore/footballsim/issues/1882)
-- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107) (all merged)
+- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124) (all merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux)
 
 ## Expected
@@ -98,6 +98,41 @@ $ gd-tools test tests/test_conditions_constraints.gd tests/test_market_constrain
 78 passed, 0 failed
 ```
 
+### Live bench guard and lineup predicate C-LINEUP-12 (#2124)
+
+- **Live substitution guard:** `MatchBenchRules` carries the Turkish matchday
+  cap and foreign-player map per club for 1. Lig league fixtures and Season 1
+  Türkiye Kupası fixtures of 1. Lig clubs; the engine's named-bench filter trims
+  excess capped foreigners at every live substitution, keeping the strongest
+  and applying the seven-player relaxation only when the cap would leave fewer
+  than seven eligible fit players. Süper Lig fixtures carry no cap and Season 2
+  cup fixtures none.
+- **Predicate:** `C-LINEUP-12` is in the lineup registry, prose mirror and
+  ownership map (citing `C-ELIG-01`, `C-ELIG-17`, `C-AVAIL-02`); the lineup
+  oracle checks the picked XI against the cap and relaxation and recomputes the
+  Season 1 cup exemption and Season 2 tier A-list boundary through
+  `TurkeyLineupLaw`.
+
+```text
+$ gd-tools test tests/test_turkey_registration.gd
+14 passed, 0 failed
+```
+
+```text
+$ python3 tools/constraints/check.py --domain lineup --check --plants \
+    --oracle scripts/sim/league/lineup_constraints.gd \
+    --alloy tools/formal/lineup/model.als --print-summary
+12 predicates, 12 with tiers, 0 deferred, 12 plants, 1 controls, 10 alloy maps
+```
+
+```text
+$ python3 tools/constraints/check.py --all --check
+35 registries, 374 facts, 0 pending
+```
+
+The impacted set (20 suites, 997 tests) passed locally with coverage: patch
+coverage 170/188 lines (90%).
+
 ### Merged PR themes so far
 
 | Theme | PRs |
@@ -113,11 +148,12 @@ $ gd-tools test tests/test_conditions_constraints.gd tests/test_market_constrain
 | Season 1 TK exemption and Season 2 tier A-list in TK | #2103 |
 | Live UEFA TUR access through TSL and TK | #2106 |
 | TL1 six-on-pitch matchday sheet cap and relaxation | #2107 |
+| TL1 live bench guard and lineup predicate C-LINEUP-12 | #2124 |
 | e2e all-leagues leg budget with the twelfth nation | #1937 |
 
 ## Notes
 
-Status: in progress. Still open on the container: the live engine substitution
-guard for the `TL1` cap and the lineup formal predicate on #1881, and the UX
-sub-issue #1882. The wiki sub-issue #1879 is done: DR-20261220-02 and the rules
-pages are written.
+Status: in progress. Still open on the container: the UX sub-issue #1882. The
+sim sub-issue #1881's live bench guard and `C-LINEUP-12` merged in #2124; the
+wiki sub-issue #1879 is done: DR-20261220-02 and the rules pages are written
+(the Lineup constraints page carries `C-LINEUP-12`).

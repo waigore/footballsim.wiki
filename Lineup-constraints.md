@@ -45,6 +45,7 @@ Tiers name the proof that owns the predicate:
 | C-LINEUP-09 | The preferred shape survives matchday selection unless the best alternative clears the stubbornness bar, and equality keeps the preferred. | A, B, C |
 | C-LINEUP-10 | The chosen shape and XI are a pure function of the profile and the day's pool: the same squad gives the same shape and the same eleven. | A, B, C |
 | C-LINEUP-11 | The shape the briefing shows, the shape the head-up display shows and the shape the engine fields are one value per fixture. | A, B |
+| C-LINEUP-12 | Turkey's matchday foreign law holds: a 1. Lig league sheet (starting eleven plus named bench) and a Season 1 Türkiye Kupası sheet for a 1. Lig club hold at most six foreigners, relaxing only when enforcing the cap would leave fewer than seven eligible fit players and only by the smallest amount needed; the Süper Lig has no matchday foreign cap and the cup has none from Season 2. In Season 1 the cup keeps contracted seniors who are domestic-unlisted or over the foreign or senior-foreign cap eligible while pending and other ineligible rows and cup-tied players stay barred; from Season 2 each club reads its own tier's A-list in the cup. | A |
 
 ## The defect this domain fixes
 
@@ -75,6 +76,12 @@ substitution and after every stand-in promotion that every active player holds
 a unique shirt with his own slot as base and the keeper in shirt `1`. It is
 check only and off until a test turns it on, so a release build never aborts a
 match.
+
+`C-LINEUP-12` reads `TurkeyLineupLaw` on its own: it counts Turkey's foreigners
+from the club's player rows, allows a 1. Lig sheet six foreigners beyond the
+seven-player relaxation, and recomputes the Season 1 cup exemption and the
+Season 2 tier A-list from the registration table. The engine filters the named
+bench through the same six-foreigner cap at every live substitution.
 
 ## Tier B: the seeded corpus
 
@@ -140,7 +147,7 @@ runs on CI tier 2 against a pinned Alloy 6.2.0 jar, never during gameplay.
 - Checker: `python tools/check_lineup_constraints.py --check --print-summary`,
   `--plants`, `--alloy tools/formal/lineup/model.als`, `--oracle
   scripts/sim/league/lineup_constraints.gd`.
-- Domain id `lineup`; family token `LINEUP`. Owns the eleven `C-LINEUP-*`; cites
+- Domain id `lineup`; family token `LINEUP`. Owns the twelve `C-LINEUP-*`; cites
   `C-ELIG-*` and `C-AVAIL-*`. Citations resolve against
   `data/constraint_ownership.json` ([Constraint ownership](constraints-registry)).
 - Do not carry IDs in `.gd` comments; the comment ban forbids it. The registry is
