@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/1898
 - Parent: https://github.com/waigore/footballsim/issues/1897
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261221-02
-- In-repo docs PR: https://github.com/waigore/footballsim/pull/2210 (merged, #1900 sim)
+- In-repo docs PRs: https://github.com/waigore/footballsim/pull/2210 and https://github.com/waigore/footballsim/pull/2217 (merged)
 - Platform(s) exercised: none — documentation only
 
 ## Expected
@@ -91,7 +91,10 @@ What those pages now say:
 `DR-20261221-02`; `docs/deferred.md` names Austria among the sixteen shipped
 nations and records that the Regionalliga is cup stubs and Austria has no Super
 Cup. Those lines landed merged with PR #2210
-(https://github.com/waigore/footballsim/pull/2210).
+(https://github.com/waigore/footballsim/pull/2210). Follow-up PR #2217
+(https://github.com/waigore/footballsim/pull/2217) adds Austria (`AUT`) to the
+live pyramids row under Already live in `docs/deferred.md` and updates the
+`docs/requirements.md` non-goals to the sixteen shipped pyramids.
 
 ### Design record link
 

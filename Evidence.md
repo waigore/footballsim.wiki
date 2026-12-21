@@ -12,7 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2181 Debug bridge HTTP JSON API | in progress (merged #2200; mobile forwarding not yet exercised on hardware) | [evidence/issue-2181](evidence/issue-2181) |
 | #2180 Debug capture sub-mode and incident store | ready for review (merged #2191) | [evidence/issue-2180](evidence/issue-2180) |
 | #1903 Wiki: Polish Ekstraklasa / I liga, Puchar Polski, Superpuchar, H2H, UEFA rank 15 | ready for review (wiki pushed; merged #2162) | [evidence/issue-1903](evidence/issue-1903) |
-| #1898 Wiki: Austrian Bundesliga / 2. Liga, ÖFB-Cup, UECL play-off, H2H, UEFA rank 13 | ready for review (wiki pushed; docs merged #2210) | [evidence/issue-1898](evidence/issue-1898) |
+| #1898 Wiki: Austrian Bundesliga / 2. Liga, ÖFB-Cup, UECL play-off, H2H, UEFA rank 13 | ready for review (wiki pushed; docs merged #2210, #2217) | [evidence/issue-1898](evidence/issue-1898) |
 | #2084 Refactor: Migrate domain-fixture test suites off LeagueSeason | ready for review (merged #2158, #2159, #2160, #2161, #2164, #2165–#2171) | [evidence/issue-2084](evidence/issue-2084) |
 | #2085 Refactor: Migrate remaining suites onto LeagueSeason chain layers | ready for review (merged #2172, #2174, #2175, #2182) | [evidence/issue-2085](evidence/issue-2085) |
 | #2080 Refactor: Match engine narrow doors and dead-code sweep | ready for review | [evidence/issue-2080](evidence/issue-2080) |
