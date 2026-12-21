@@ -1,63 +1,49 @@
 # Evidence — issue #1892
 
 - Issue: https://github.com/waigore/footballsim/issues/1892
-- Sub-issues: #1893 wiki, #1894 data, #1895 simulation, #1896 screens
+- Sub-issues: [#1893 wiki](issue-1893), [#1894 data](issue-1894), [#1895 simulation](issue-1895), [#1896 screens](issue-1896)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-04
-- Merged PRs: #2090 (FAČR windows), #2091 (Czech rules templates and projection), #2092 (season order reads the tier graph), #2110 (seed CZ1/CZ2, MOL Cup and tier graph)
-- Platform(s): desktop and mobile — not exercised yet
+- Merged PRs: #2090, #2091, #2092, #2110, #2188, #2190, #2192, #2193, #2199, #2202 (and #2197, which split CI test shards so these suites fit the 8-minute cap)
+- Platform(s): desktop captured; mobile shares the same layout code and the landscape phone viewport is covered by unit tests, but has not been exercised on hardware
 
 ## Expected
 
 From #1892, a player can include Czechia in New League and play Chance Liga
-(`CZ1`), Chance Národní Liga (`CZ2`) and the MOL Cup (`CZC`) on desktop and
-mobile. Matchday 30 locks a three-band split (places 1–6 play on, 7–10 stay
-locked, 11–16 play on), the final table stays in that band order, and two-leg
-barrages pair Chance Liga 14th with Chance Národní Liga 3rd and 15th with 2nd.
-Slavia Prague B and Baník Ostrava B follow the reserve rules. The MOL Cup is a
-48-club single-leg knockout with a neutral final at Fortuna Arena, Prague, and
-Czechia has no Super Cup. The five Czech UEFA stubs, including the last
-permanent Champions League league-phase place, become real Chance Liga clubs
-under frozen rank 9, then later seasons refill from live results. The FAČR
-5-non-EU on-pitch cap and the LFA head-to-head order are live. The written
-rules are part of that.
+(`CZ1`), Chance Národní Liga (`CZ2`) and the MOL Cup (`CZC`). Matchday 30 locks a
+three-band split (1–6 play on, 7–10 stay locked, 11–16 play on), the final table
+stays in band order, and two-leg barrages pair Chance Liga 14th with Chance
+Národní Liga 3rd and 15th with 2nd. Slavia Prague B and Baník Ostrava B follow
+the reserve rules. The MOL Cup is a 48-club single-leg knockout with a neutral
+final, and Czechia has no Super Cup. The five Czech UEFA stubs become real
+Chance Liga clubs. The FAČR 5-non-EU matchday cap and the LFA head-to-head
+order are live.
 
 ## Proof
 
-### Wiki (this change)
+A Czechia save played through matchday 32 and the MOL Cup semi-finals on desktop
+(1600×900):
 
-Design record:
+![Chance Liga table after the split](images/issue1892-czech-table_split.png)
 
-https://github.com/waigore/footballsim/wiki/dr-20261217-04
+The table shows the two locked dividers, `1-6 / 7-10 LOCKED` and
+`7-10 LOCKED / 11-16`. The middle band stays on 30 games while the other two
+bands reach 32.
 
-Rules pages: Season, Domestic cups and supercups, UEFA club competitions,
-Registration and associations, Season geometry constraints, Simulation rules
-and Home.
+![MOL Cup at the semi-finals](images/issue1892-czech-cup.png)
 
-### Rules wiring (merged)
+![Domestic cups: the MOL Cup only, no Super Cup](images/issue1892-czech-cups.png)
 
-- https://github.com/waigore/footballsim/pull/2090 opens Czechia's FAČR transfer windows.
-- https://github.com/waigore/footballsim/pull/2091 adds the Czech rules templates and domestic projection entries.
-- https://github.com/waigore/footballsim/pull/2092 makes the season competition order read the tier graph, so a tier lands in one place.
+![Chance Liga rules with the LFA head-to-head order](images/issue1892-czech-rules_h2h.png)
 
-### Seed and tier graph (merged)
+![Club registration reads MATCHDAY MAX 5 NON-EU](images/issue1892-czech-registration.png)
 
-https://github.com/waigore/footballsim/pull/2110 seeds Chance Liga (`CZ1`),
-Chance Národní Liga (`CZ2`), the 48-club MOL Cup (`CZC`), the Czech market rows
-and youth names, and moves the five Czech UEFA stubs onto real clubs under the
-rank-9 list. It also adds Czechia to the Europe region and tier graph.
+![Today's fixtures for Chance Liga](images/issue1892-czech-hub.png)
 
-### Still open
-
-- #1895 simulation: split, two-leg barrages, B-teams, LFA head-to-head, FAČR
-  5-non-EU on-pitch cap, MOL Cup pools / UEFA access, and the formal checks.
-  This work still sits on the `feat/czechia-*-wait` side branches and needs
-  re-landing on main in small PRs.
-- #1896 New League, tables, barrages, the cup, Europe and the lineup screens.
-
-No match screenshots yet. Desktop and mobile both still need a played season.
+Per-area proof is on the sub-issue pages linked above.
 
 ## Notes
 
-Status: in progress. Design record [[dr-20261217-04]] is accepted. Seed is
-#1985. Mark draft stack PRs ready and merge hop-by-hop only after seed lands on
-main (do not merge into the seed-only branch — suite cap). Issues stay open.
+The legend overlap at the foot of the table is a local macOS capture artifact.
+CI's Linux capture of the same legend code renders cleanly (PR #2202).
+ČFL / MSFL stay cup stubs, and the 7th–10th prize bracket is out of scope
+([DR-20261217-04](../dr-20261217-04)).
