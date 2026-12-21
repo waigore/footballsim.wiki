@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1901
 - Container: https://github.com/waigore/footballsim/issues/1897
-- PRs: https://github.com/waigore/footballsim/pull/2211 (merged); follow-up fix PR pending
+- PRs: https://github.com/waigore/footballsim/pull/2211 (merged); https://github.com/waigore/footballsim/pull/2226
 - Platform(s) exercised: desktop xvfb capture harness (1600x900) plus headless suites; the layouts are the shared container/anchor UI, so mobile uses the same scenes. Mobile hardware was not exercised.
 
 ## Expected
@@ -14,7 +14,7 @@ Austria appears on every nation, league, cup and Europe surface its peers use; t
 - League table: the 12-club divider reads the league's own `split_after` — "TOP SIX / BOTTOM SIX" after the Austrian MD 22 lock; the legend carries `UCL`, `UECL`, `ECL PLAY-OFF` and `RELEGATION`.
 - 2. Liga table: the reserve sides carry the `FILIAL` suffix (Rapid Wien II, Sturm Graz II, Austria Wien II, FC Liefering).
 - Rules what-if: the ECL play-off chip now follows the league's own `europe_playoff_places` instead of hard-coding the Eredivisie, so the Bundesliga offers `ECL PLAY-OFF · FOCUS WINS`; the tie-break row reads the Austrian chain.
-- Cups: the dual cache shows only the ÖFB-Cup (no Super Cup entry), and its 64-club bracket runs round one through the final at Wörthersee Stadion.
+- Cups: the cups hub shows only the ÖFB-Cup (no Super Cup entry), and its 64-club bracket runs round one through the final at Wörthersee Stadion.
 - Season podium: the completed Bundesliga podium prints the `CONFERENCE LEAGUE PLAY-OFF` line ("Wolfsberger AC won the Conference League play-off").
 - Transfer Hub: the AUT row reads `OPEN · CLOSES 2026-09-03` in the summer window and `OPEN · CLOSES 2027-02-08` in the winter window; the window table lists 2026-06-23 → 2026-09-03 and 2027-01-03 → 2027-02-08.
 - League picker narrow labels `AUT` / `AUT2` / `OFC`; encyclopedia names `BUNDESLIGA AUT`, `2. LIGA`, `ÖFB-CUP`.
@@ -62,4 +62,4 @@ PODIUM status=complete mode=podium bracket=Wolfsberger AC line=Wolfsberger AC wo
 ## Notes
 
 - PR #2211 delivered the Austrian labels, split divider and podium play-off line.
-- The follow-up fix closes the remaining Rules what-if gap and adds the reproducible Austrian capture scenario (`austria_shots`) used for every screenshot above.
+- PR #2226 closes the remaining Rules what-if gap and adds the reproducible Austrian capture scenario (`austria_shots`) used for every screenshot above.
