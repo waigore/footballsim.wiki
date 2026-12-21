@@ -74,6 +74,20 @@ What those pages now say:
   incentive, head-to-head away goals, fair-play ranking, a decider match and
   women's leagues.
 
+### Follow-up revision
+
+The review found two documentation gaps, now fixed on the wiki:
+
+- The Champions League, Europa League and Conference League qualifying tables
+  on the UEFA page now follow the 2026/27 seed shape. Rank 15's five places
+  match everywhere: the champion enters the Champions League second qualifying
+  round (champions path), the runner-up enters the second qualifying round
+  (league path), the Puchar Polski winner enters the Europa League third
+  qualifying main path, and 3rd–4th enter the Conference League second
+  qualifying main path.
+- The Poland design record now says the Puchar Polski round one is 32 ties
+  (64 clubs), matching the domestic cups page.
+
 ### In-repo docs
 
 `docs/deferred.md` names Poland's Ekstraklasa / I liga pyramid and cups as

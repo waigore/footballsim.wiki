@@ -278,20 +278,21 @@ into the competition below rather than going out. A club holds at most one
 **live** entry — a non-`drop:` membership — so a club that drops in keeps its
 original entry and adds a `drop:` row below; that invariant is `C-GEOM-02` in
 [Season geometry constraints](season-geometry-constraints). The three tables
-below are the 2026/27 shape.
+below are the 2026/27 seed shape. Association numbers are the entrant order over
+the 54 participating associations: Russia is excluded, so its gap is closed.
 
 ### Champions League
 
 | Round | Enters here | Arrives from | Leaves to |
 |-------|-------------|--------------|-----------|
-| First qualifying round | 26 champions, associations 30–55 | — | 12 losers → UECL Q2 champions path, 2 → UECL Q3 |
-| Second qualifying round (champions path) | 10 champions, associations 20–29 | 13 Q1 winners | 12 losers → UEL Q3 champions path |
-| Second qualifying round (league path) | 8 runners-up and 2 third-placed, associations 7–15 | — | 2 losers → UEL Q3 main path |
-| Third qualifying round (champions path) | 2 champions, associations 18–19 | 11 Q2 champions-path winners | 6 losers → UEL play-off round |
-| Third qualifying round (league path) | 4 clubs, associations 5–6 | 4 Q2 league-path winners | 4 losers → UEL league phase |
-| Play-off round (champions path) | 6 champions, associations 11–17 | 7 Q3 champions-path winners | 5 losers → UEL league phase |
-| Play-off round (league path) | 2 clubs, associations 4–5 | 2 Q3 league-path winners | 2 losers → UEL league phase |
-| League phase | 29 clubs by place, champions and title holders | 3 play-off winners (2 champions path, 1 league path) | 25th–36th out |
+| First qualifying round | 28 champions, associations 24–25, 28–42 and 44–54 | — | 12 losers → UECL Q2 champions path, 2 → UECL Q3 champions path |
+| Second qualifying round (champions path) | 10 champions, associations 15–22 and 26–27 | 14 Q1 winners | 12 losers → UEL Q3 champions path |
+| Second qualifying round (league path) | 4 league places, associations 10 and 13–15 | — | 2 losers → UEL Q3 main path |
+| Third qualifying round (champions path) | — | 12 Q2 champions-path winners | 6 losers → UEL play-off round |
+| Third qualifying round (league path) | 6 league places, associations 5–6, 8–9 and 11–12 | 2 Q2 league-path winners | 4 losers → UEL league phase |
+| Play-off round (champions path) | 4 champions, associations 11–14 | 6 Q3 champions-path winners | 5 losers → UEL league phase |
+| Play-off round (league path) | — | 4 Q3 league-path winners | 2 losers → UEL league phase |
+| League phase | 29 direct places (league places labelled for the title holders and European Performance Spots) | 5 champions-path and 2 league-path play-off winners | 25th–36th out |
 
 A qualifying tie is two legs, the better-ranked club hosting the second, with
 extra time and then penalties when the aggregate is level.
@@ -300,22 +301,25 @@ extra time and then penalties when the aggregate is level.
 
 | Round | Enters here | Arrives from | Leaves to |
 |-------|-------------|--------------|-----------|
-| First qualifying round | 12 cup winners, associations 21–33 | — | 12 losers → UECL Q2 main path |
-| Second qualifying round | 5 cup winners, associations 16–20; 6 third-placed, associations 7–12; 1 fourth-placed, association 6 | 6 Q1 winners | 9 losers → UECL Q3 main path |
-| Third qualifying round (champions path) | — | 12 UCL Q2 champions-path losers | 6 losers → UECL play-off round |
-| Third qualifying round (main path) | 3 cup winners, associations 13–15 | 9 Q2 winners; 2 UCL Q2 league-path losers | 7 losers → UECL play-off round |
+| First qualifying round | 12 cup winners, associations 21–32 | — | 6 losers → UECL Q2 main path |
+| Second qualifying round | 5 cup winners, associations 16–20; 7 league places, associations 6–12 | 6 Q1 winners | 9 losers → UECL Q3 main path |
+| Third qualifying round (champions path) | — | 12 UCL Q2 champions-path losers | 6 losers → UECL play-off round (champions path) |
+| Third qualifying round (main path) | 3 cup winners, associations 13–15 | 9 Q2 winners; 2 UCL Q2 league-path losers | 7 losers → UECL play-off round (main path) |
 | Play-off round | 5 cup winners, associations 8–12 | 13 Q3 winners; 6 UCL Q3 champions-path losers | 12 losers → UECL league phase |
-| League phase | 36 clubs by place and cup | 12 play-off winners | 25th–36th out |
+| League phase | 13 direct places by place and cup | 12 play-off winners; 4 UCL Q3 league-path losers; 5 UCL champions-path play-off losers; 2 UCL league-path play-off losers | 25th–36th out |
 
 ### Conference League
 
 | Round | Enters here | Arrives from | Leaves to |
 |-------|-------------|--------------|-----------|
-| First qualifying round | 12 cup winners, associations 34–50 | — | losers out |
-| Second qualifying round | 3 per association, associations 34–50, plus the rest of the list | 12 UEL Q1 losers; 12 UCL Q1 losers | losers out |
-| Third qualifying round | — | UEL Q2 losers; UCL Q1 losers with a bye | losers out |
-| Play-off round | — | UEL Q3 losers; UCL Q2 champions-path losers | losers out |
-| League phase | 36 clubs by place and cup | 12 play-off winners; 9 UEL play-off losers; 9 UCL play-off round losers | 25th–36th out |
+| First qualifying round | 52 league places: one each, associations 29–32; two each, associations 33–42 and 50–54; three each, associations 44–49 | — | 26 losers out |
+| Second qualifying round (champions path) | — | 12 UCL Q1 losers | 6 winners → Q3 champions path; 6 losers out |
+| Second qualifying round (main path) | 54 clubs: the rank-6 play-off winner; one league place each, associations 7–12 and 29–42; two each, associations 13–28; Liechtenstein's cup winner, association 43 | 26 Q1 winners; 6 UEL Q1 losers | 43 losers out |
+| Third qualifying round (champions path) | — | 6 Q2 champions-path winners; 2 UCL Q1 losers | 4 winners → play-off champions path; 4 losers out |
+| Third qualifying round (main path) | — | 43 Q2 main-path winners; 9 UEL Q2 losers | 26 winners → play-off main path; 26 losers out |
+| Play-off round (champions path) | — | 4 Q3 champions-path winners; 6 UEL Q3 champions-path losers | 5 winners → league phase; 5 losers out |
+| Play-off round (main path) | The rank-1 cup winner and four league places, associations 2–5 | 26 Q3 main-path winners; 7 UEL Q3 main-path losers | 19 winners → league phase; 19 losers out |
+| League phase | — | 12 UEL play-off losers; 5 champions-path and 19 main-path play-off winners | 25th–36th out |
 
 The Conference League is the floor: nothing drops out of it into another
 competition, and a club that loses there is out of Europe.
