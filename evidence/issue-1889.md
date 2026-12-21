@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1889
 - Parent: https://github.com/waigore/footballsim/issues/1886
-- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099), [#2105](https://github.com/waigore/footballsim/pull/2105) (merged); review-fix PR [#2228](https://github.com/waigore/footballsim/pull/2228) (merged)
+- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099), [#2105](https://github.com/waigore/footballsim/pull/2105) (merged); review-fix PRs [#2228](https://github.com/waigore/footballsim/pull/2228) and [#2234](https://github.com/waigore/footballsim/pull/2234) (both merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS)
 
 ## Expected
@@ -112,6 +112,33 @@ PR #2228 required checks passed (tests with the 80% patch coverage gate,
 static-lints, constraints-lint, build, e2e-smoke, ux-vlm, ai-bench-report) and
 the squash commit merged into `main` on 21 Dec 2026.
 
+### Final review fix (merged via [#2234](https://github.com/waigore/footballsim/pull/2234))
+
+- Greek Cup semi-final seeding used each club's archived position inside its
+  old division plus the club's *current* division tier. A club promoted from
+  Super League 2 kept its top-two finish and out-seeded established Super
+  League 1 sides, so it hosted the second leg. A relegated side could fall
+  behind returning Super League 2 clubs.
+- `_greek_seed_ranks` now walks the archived tables with one running cursor
+  across the tier chain, the same way the live-table fallback already does,
+  so top-tier finishes always rank ahead of second-tier finishes. The unused
+  tier multiplier is gone.
+
+```text
+$ gd-tools test tests/test_league_cups.gd
+[OK] All 29 test(s) passed.   # includes the new cross-tier semi-final case
+
+$ gd-tools test tests/test_portugal_cups.gd tests/test_portugal_pyramid.gd
+[OK] All 35 test(s) passed.
+
+$ gd-tools test tests/test_greece_pyramid.gd tests/test_cup_season.gd
+[OK] All 14 test(s) passed.
+```
+
+PR #2234 required checks passed (tests with the 80% patch coverage gate,
+static-lints, constraints-lint, build, e2e-smoke, ux-vlm, ai-bench-report) and
+the squash commit merged into `main` on 21 Dec 2026.
+
 ### Merged PR themes (earlier stack)
 
 | Theme | PRs |
@@ -173,8 +200,10 @@ Europa League play-off slot; H2H stays inside post-split bands with the
 regular-season finish step; non-EU repair, U23 birth-date admission, and the
 bench / live-substitution five-non-EU cap. The review fixes add the Greek
 Cup play-off cascade from third, keep dropped reserve B sides out of the Greek
-Cup, and seed the Greek Cup semi-final second leg to the higher finish. All
-issue tasks are finished; ready for verification. Formal coverage: season geometry
+Cup, and seed the Greek Cup semi-final second leg to the higher finish. The
+final review fix ranks archived finishes with one cursor across Super League 1
+and Super League 2, so a promoted club no longer out-seeds an established
+top-tier club. All issue tasks are finished; ready for verification. Formal coverage: season geometry
 (C-GEOM-04/05/10/12), market (C-PERMIT-03 Greek caps), UEFA access (C-UEFA-09/10
 over every active association, Greece included) and the new lineup predicate
 C-LINEUP-13 ([Lineup constraints](../Lineup-constraints)). Ready for review.
