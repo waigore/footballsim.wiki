@@ -1,7 +1,7 @@
 # Evidence — issue #2180
 
 - Issue: https://github.com/waigore/footballsim/issues/2180
-- PRs: https://github.com/waigore/footballsim/pull/2191 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/2191 (merged), https://github.com/waigore/footballsim/pull/2200 (merged, bridge)
 - Part of: [issue #2177](evidence/issue-2177) · Design: [DR-20261221-03](dr-20261221-03)
 - Platform(s) exercised: macOS desktop 1600×900 (windowed drive); touch pill and soft keyboard covered by unit tests.
 
@@ -44,6 +44,14 @@ League wizard and wiki team page (wiki opened from the match HUD):
 
 ![Wiki capture](images/issue-2180-wiki.png)
 
+Settings, pre-match and the full-time result:
+
+![Settings capture](images/issue-2180-settings.png)
+
+![Pre-match capture](images/issue-2180-prematch.png)
+
+![Result capture](images/issue-2180-result.png)
+
 During a live goal highlight replay (REPLAY tag at the top):
 
 ![Replay capture](images/issue-2180-replay.png)
@@ -57,6 +65,9 @@ rect=[500,250,600,400]  files: incident.json full.png crop.png match_trace.json
 affected_pitch: players=18 ball referee  affected_ui=4  trace: actions=54 frames=150
 first player: {"id":2,"name":"L. Yoro","pos":[49.0,41.89],"state":"shape","run_kind":"receive"}
 
+cap_settings DBG-YRBSP screen=shell:settings affected_ui=37 crop=true
+cap_prematch DBG-KKCXC screen=prematch       affected_ui=35 crop=true
+cap_result   DBG-EJYNY screen=match (full time 2-1) crop=true
 cap_league DBG-GQMC3 screen=league:wizard affected_ui=127
 cap_wiki   DBG-QDZBN screen=wiki          affected_ui=107
 cap_replay DBG-Q2DN3 screen=match pitch=true actions=39 frames=160

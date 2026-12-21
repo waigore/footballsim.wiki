@@ -6,10 +6,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2177 In-game debug mode: capture, incidents, live match trace, bridge | in progress (merged #2183, #2184, #2185, #2191; #2200 open) | [evidence/issue-2177](evidence/issue-2177) |
+| #2177 In-game debug mode: capture, incidents, live match trace, bridge | in progress (merged #2183, #2184, #2185, #2191, #2200; mobile hands-on pending) | [evidence/issue-2177](evidence/issue-2177) |
 | #2178 Debug mode switch, host and badge | ready for review (merged #2183) | [evidence/issue-2178](evidence/issue-2178) |
 | #2179 Debug session breadcrumbs | ready for review (merged #2184) | [evidence/issue-2179](evidence/issue-2179) |
-| #2181 Debug bridge HTTP JSON API | in progress (PR #2200 open; mobile forwarding not yet exercised on hardware) | [evidence/issue-2181](evidence/issue-2181) |
+| #2181 Debug bridge HTTP JSON API | in progress (merged #2200; mobile forwarding not yet exercised on hardware) | [evidence/issue-2181](evidence/issue-2181) |
 | #2180 Debug capture sub-mode and incident store | ready for review (merged #2191) | [evidence/issue-2180](evidence/issue-2180) |
 | #1903 Wiki: Polish Ekstraklasa / I liga, Puchar Polski, Superpuchar, H2H, UEFA rank 15 | ready for review (wiki pushed; merged #2162) | [evidence/issue-1903](evidence/issue-1903) |
 | #2084 Refactor: Migrate domain-fixture test suites off LeagueSeason | ready for review (merged #2158, #2159, #2160, #2161, #2164, #2165–#2171) | [evidence/issue-2084](evidence/issue-2084) |

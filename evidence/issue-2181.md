@@ -1,7 +1,7 @@
 # Evidence — issue #2181
 
 - Issue: https://github.com/waigore/footballsim/issues/2181
-- PRs: https://github.com/waigore/footballsim/pull/2200
+- PRs: https://github.com/waigore/footballsim/pull/2200 (merged)
 - Part of: [issue #2177](evidence/issue-2177) · Design: [DR-20261221-03](dr-20261221-03)
 - Platform(s) exercised: macOS desktop (real debug game + loopback tests). Android / iOS forwarding not exercised on hardware in this run (no device attached).
 
