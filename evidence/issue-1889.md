@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1889
 - Parent: https://github.com/waigore/footballsim/issues/1886
-- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099), [#2105](https://github.com/waigore/footballsim/pull/2105) (merged)
+- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099), [#2105](https://github.com/waigore/footballsim/pull/2105) (merged); review-fix PR [#2228](https://github.com/waigore/footballsim/pull/2228)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS)
 
 ## Expected
@@ -30,7 +30,8 @@ season one. Formal geometry, market and lineup checks stay green.
   read GFC/GSC); cup pools and Cup/league screens use `LeagueCupActive.ids`;
   the Greek cup pool skips reserve sides. Third-place
   and lower-tier Greek Cup winners keep the Europa League play-off slot;
-  1st/2nd-place winners pass it down from fourth.
+  1st/2nd-place winners pass it down from third, and a second-placed cup
+  winner keeps the slot when only one Champions League place exists.
 - **Head-to-head ([#2097](https://github.com/waigore/footballsim/pull/2097)):**
   locked split bands stay band-locked under H2H; Greek order is points,
   head-to-head points, head-to-head goal difference, regular-season finish
@@ -67,6 +68,44 @@ $ python3 tools/constraints/domain_season_geometry.py --check --plants \
 
 $ python3 tools/constraints/run_constraints_lint.py
 All 35 domains and the cross-domain pass passed.
+```
+
+### Review fixes ([#2228](https://github.com/waigore/footballsim/pull/2228))
+
+- `GreekEurope.cup_slot` now cascades the Greek Cup UEL play-off slot from
+  third place when the champion or runner-up wins the cup, and lets a
+  second-placed cup winner keep the slot when only one Champions League place
+  exists instead of hard-coding a top-two exclusion.
+- `ReserveFloor._to_cup_stub` no longer inserts a dropped reserve B side into
+  the Greek Cup membership table on settle.
+- `LeagueCupDraw` seeds the Greek Cup semi-final ties so the higher seed
+  (tier, then finished-table order, with the live table fallback) hosts the
+  second leg.
+
+```text
+$ gd-tools test tests/test_greece_europe.gd tests/test_league_cups.gd \
+    tests/test_scotland_pyramid.gd
+54 passed, 0 failed
+
+$ gd-tools test tests/test_austria_reserves.gd tests/test_czech_barrage.gd \
+    tests/test_greece_europe.gd tests/test_league_cups.gd \
+    tests/test_portugal_cups.gd tests/test_portugal_pyramid.gd \
+    tests/test_scotland_pyramid.gd
+impacted suites green (5, 7, 10, 28, 12, 23 and Scotland all passed)
+
+$ python3 tools/constraints/domain_season_geometry.py --check --plants \
+    --alloy tools/formal/season_geometry/model.als \
+    --oracle scripts/sim/league/geometry_constraints.gd --print-summary
+14 predicates, 14 with tiers, 0 deferred, 13 plants, 1 controls, 6 alloy maps
+
+$ python3 tools/constraints/run_constraints_lint.py
+All 36 domains and the cross-domain pass passed.
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_sql_loops.py && python3 tools/lint/lint_query_ceilings.py
+lint_sql_loops OK; Query ceiling guard OK.
 ```
 
 ### Merged PR themes (earlier stack)
@@ -128,7 +167,9 @@ skip, parent-relegation drop and closed-floor refill; Greece in
 `COUNTRY_LEAGUES`/`LEAGUE_TIER`; third-place and lower-tier cup winners keep the
 Europa League play-off slot; H2H stays inside post-split bands with the
 regular-season finish step; non-EU repair, U23 birth-date admission, and the
-bench / live-substitution five-non-EU cap. Formal coverage: season geometry
+bench / live-substitution five-non-EU cap. The review fixes add the Greek
+Cup play-off cascade from third, keep dropped reserve B sides out of the Greek
+Cup, and seed the Greek Cup semi-final second leg to the higher finish. Formal coverage: season geometry
 (C-GEOM-04/05/10/12), market (C-PERMIT-03 Greek caps), UEFA access (C-UEFA-09/10
 over every active association, Greece included) and the new lineup predicate
 C-LINEUP-13 ([Lineup constraints](../Lineup-constraints)). Ready for review.
