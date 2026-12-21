@@ -1,7 +1,7 @@
 # Evidence — issue #2085
 
 - Issue: https://github.com/waigore/footballsim/issues/2085
-- PRs: https://github.com/waigore/footballsim/pull/2172 (merged), https://github.com/waigore/footballsim/pull/2174 (merged), https://github.com/waigore/footballsim/pull/2175 (merged), https://github.com/waigore/footballsim/pull/2182 (open — auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/2172 (merged), https://github.com/waigore/footballsim/pull/2174 (merged), https://github.com/waigore/footballsim/pull/2175 (merged), https://github.com/waigore/footballsim/pull/2182 (merged)
 - Platform(s) exercised: headless test runner on Linux (test-only change plus CI allowlist and wiki; no gameplay or UI behaviour)
 
 ## Expected
@@ -72,4 +72,4 @@ estimate: under cap — OK to open one PR for this diff
 
 ## Notes
 
-Once #2182 merges, all issue tasks are done: the `league_season.gd` hub pin is retired with 10 residual direct suites (≤13), every `LeagueSeason` chain layer is at or below 13, `--check-complete` and `dep_graph.py` both measure exactly four foundation hubs, and `DR-20261210-05` records the achieved ceiling. Ready for verification.
+All issue tasks are done: the `league_season.gd` hub pin is retired with 10 residual direct suites (≤13), every `LeagueSeason` chain layer is at or below 13, `--check-complete` and `dep_graph.py` both measure exactly four foundation hubs, and `DR-20261210-05` records the achieved ceiling. All four PRs merged; ready for verification.
