@@ -64,7 +64,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1898 Wiki: Austrian Bundesliga / 2. Liga, ÖFB-Cup, UECL play-off, H2H, UEFA rank-13 | closed after review (wiki pushed; merged #2210, #2217) | [evidence/issue-1898](evidence/issue-1898) |
 | #1899 Data: Seed Austrian ABL/AL2, OFC, market rules, migrate AUT UEFA stubs | ready for review (merged #2196, #2210) | [evidence/issue-1899](evidence/issue-1899) |
 | #1900 Sim: Austrian pyramid, 6/6 split, UECL play-off, B-teams, ÖFB-Cup, H2H, UEFA AUT | ready for review (merged #2206, #2209, #2210) | [evidence/issue-1900](evidence/issue-1900) |
-| #1901 UX: Austria on nation, league, UECL play-off, cup and Europe surfaces | ready for review (merged #2211) | [evidence/issue-1901](evidence/issue-1901) |
+| #1901 UX: Austria on nation, league, UECL play-off, cup and Europe surfaces | in progress (merged #2211; follow-up fix pending) | [evidence/issue-1901](evidence/issue-1901) |
 | #1892 Czech leagues through Chance Národní Liga + MOL Cup + UEFA (container; #1893 wiki, #1894 data, #1895 sim, #1896 UX) | ready for review (merged #2090, #2091, #2092, #2110, #2188, #2190, #2192, #2193, #2199, #2202; mobile hardware not exercised) | [evidence/issue-1892](evidence/issue-1892) |
 | #1893 Wiki: Czechia nation, MOL Cup, FAČR, LFA H2H, UEFA rank 9 | ready for review (wiki pushed; merged #2199, #2212) | [evidence/issue-1893](evidence/issue-1893) |
 | #1894 Data: Czech CZ1/CZ2/CZC seed, B-teams, UEFA stubs, market rows | ready for review (merged #2110, #2090, #2192, #2193) | [evidence/issue-1894](evidence/issue-1894) |
