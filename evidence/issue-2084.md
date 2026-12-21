@@ -2,11 +2,17 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2084
 - PRs:
-  - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites
+  - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites (merged)
   - https://github.com/waigore/footballsim/pull/2159 — batch 2: domestic pyramid suites (merged)
   - https://github.com/waigore/footballsim/pull/2160 — batch 3: domestic cup suites (merged)
   - https://github.com/waigore/footballsim/pull/2161 — batch 4: UEFA and Europe suites (merged)
-  - https://github.com/waigore/footballsim/pull/2164 — batch 5: transfer-market suites
+  - https://github.com/waigore/footballsim/pull/2164 — batch 5: transfer-market suites (merged)
+  - https://github.com/waigore/footballsim/pull/2165 — rollover fixture season helpers (merged)
+  - https://github.com/waigore/footballsim/pull/2166 — rollover season suites onto TestRolloverFixtures (merged)
+  - https://github.com/waigore/footballsim/pull/2167 — projection and South America suites onto TestRolloverFixtures (merged)
+  - https://github.com/waigore/footballsim/pull/2169 — drop leaf LeagueSeason types from rollover sibling suites (merged)
+  - https://github.com/waigore/footballsim/pull/2170 — remaining pristine fixture suites off LeagueSeason (merged)
+  - https://github.com/waigore/footballsim/pull/2171 — tail suites: turkey cup/UX/pyramid/registration and league rules (merged)
 - Platform(s) exercised: Linux headless (tests only; desktop and mobile share the same code)
 
 ## Expected
@@ -187,7 +193,45 @@ and chain layers stay at one direct suite. `league_season.gd` direct suites
 dropped from 94 to 83 and `market_fixture.gd` rose from 9 to 13, at the <=13
 cap.
 
+### Final tail suites (turkey and league rules)
+
+```text
+$ python3 - <<'EOF' (direct suite counts from dep_graph)
+scripts/sim/league/league_season.gd: 60   (was 119; target <=60)
+tests/support/pristine_seasons.gd: 13
+tests/support/cup_mint.gd: 9
+tests/support/uefa_mint.gd: 5
+tests/support/market_fixture.gd: 13
+tests/support/friendlies_fixture.gd: 5
+tests/support/rollover_fixtures.gd: 12
+scripts/sim/league/league_season_core.gd: 2
+scripts/sim/league/league_season_report.gd: 2
+
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (866 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests --base-ref origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1039 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 6 files (max 64), 84 churn (max 2880), 6 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ gd-tools test --parallel 4 --timeout 600 <6 impacted suites>
+79 total / 79 passed / 0 failed (211.27s)
+```
+
+The six leftover suites (turkey cup pools, turkey cup UX, turkey UX, turkey
+registration, turkey pyramid, and league rules) no longer name `LeagueSeason`
+directly. The market-sandbox suites use inferred season locals, the pyramid
+suite uses `LeagueSeasonReport.create`, and the season-order check reads
+`LeagueSeasonCore.COMPETITION_ORDER`. `league_season.gd` direct suites dropped
+from 66 to 60, meeting the issue target with every fixture at or below 13.
+
 ## Notes
-- Batches 2–4 of 5 for #2084 are merged; batches 1 and 5 are open in #2158 and #2164.
+- All five batches and every follow-up PR for #2084 are merged.
 - Behaviour-neutral test wiring only; no simulation or production code changed.
-- PRs #2158, #2159, #2160, #2161, and #2164 opened with squash auto-merge armed; #2159, #2160, and #2161 merged; issue stays `todo` until every batch merges.
+- Acceptance: named suites free of `LeagueSeason`; fixtures ≤13; `league_season.gd` 60 direct suites (≤60); no new hub entries; `lint_arch.py`, `--check-complete`, and tier-1 CI green.
