@@ -38,12 +38,30 @@ saved 30 s trace.
 
 ![Match key](images/issue-2180-match-key.png)
 
+League wizard and wiki team page (wiki opened from the match HUD):
+
+![League capture](images/issue-2180-league.png)
+
+![Wiki capture](images/issue-2180-wiki.png)
+
+During a live goal highlight replay (REPLAY tag at the top):
+
+![Replay capture](images/issue-2180-replay.png)
+
+![Replay key](images/issue-2180-replay-key.png)
+
 ### Logs
 ```text
 incident DBG-AT8DB  screen=match  tag=bug  comment="Midfield shape looks too flat"
 rect=[500,250,600,400]  files: incident.json full.png crop.png match_trace.json
 affected_pitch: players=18 ball referee  affected_ui=4  trace: actions=54 frames=150
 first player: {"id":2,"name":"L. Yoro","pos":[49.0,41.89],"state":"shape","run_kind":"receive"}
+
+cap_league DBG-GQMC3 screen=league:wizard affected_ui=127
+cap_wiki   DBG-QDZBN screen=wiki          affected_ui=107
+cap_replay DBG-Q2DN3 screen=match pitch=true actions=39 frames=160
+  replay={"active":true,"source":"live_highlight","display_clock":"38:16","t":0.38,"length":7.47,"live_head_clock":2304.78}
+  match_trace.json since_clock=2266.93 until_clock=2298.93   (display clock 2296.93 −30 s / +2 s, not the live head)
 ```
 
 Tests: `tests/test_debug_capture.gd` (frame crop, key format and collisions,

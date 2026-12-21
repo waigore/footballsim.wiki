@@ -41,6 +41,13 @@ Sample timeline lines from a match incident:
 
 ![Match incident key with trace](images/issue-2180-match-key.png)
 
+Capture during a live highlight replay anchors the trace window on the
+displayed replay clock (38:16 → `since_clock` 2266.93, `until_clock` 2298.93),
+not the live head 1.5 s+ ahead (2304.78). Screens exercised: menu, league
+wizard, wiki, live match and live replay ([evidence/issue-2180](evidence/issue-2180)).
+
+![Replay capture](images/issue-2180-replay.png)
+
 ### Wiki
 [DR-20261221-03](dr-20261221-03), Design Records, Design Changelog,
 [Match](match) (Debug trace), [UX](ux) (Debug mode),
