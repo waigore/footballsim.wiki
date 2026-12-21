@@ -3,6 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/2084
 - PRs:
   - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites
+  - https://github.com/waigore/footballsim/pull/2159 — batch 2: domestic pyramid suites
 - Platform(s) exercised: Linux headless (tests only; desktop and mobile share the same code)
 
 ## Expected
@@ -43,7 +44,42 @@ $ gd-tools test --parallel 4 --timeout 240 <15 impacted suites>
 
 Every migrated suite no longer references `LeagueSeason` directly. The 12 named batch-1 suites now use `TestFriendliesFixture` and `TestRolloverFixtures`; the rollover fixture gained `create`, `open_slug`, and `clear_active` helpers. `league_season.gd` direct suites dropped from 119 to 107, `rollover_fixtures.gd` rose from 6 to 11, and the chain layers each stay at one direct suite.
 
+### Batch 2 — domestic pyramid suites
+
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (866 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 12 files (max 64), 538 churn (max 2880), 13 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ python3 - <<'EOF' (direct suite counts from dep_graph)
+scripts/sim/league/league_season.gd: 108  (was 119)
+tests/support/pristine_seasons.gd: 13     (was 5; target <=13)
+scripts/sim/league/league_season_core.gd: 1
+scripts/sim/league/league_season_report.gd: 1
+EOF
+
+$ grep -rn "\bLeagueSeason\b" <the 11 migrated pyramid suites>
+NO LEAF REFS
+
+$ gd-tools test --parallel 4 --timeout 280 <13 impacted suites>
+216 passed; 2 heavy suites timed out at the 280s process cap under parallel CPU contention
+(english_pyramid 22/22 and german_relegation 14/14 passed individually)
+```
+
+`TestPristineSeasons` gained `create`, `create_and_open`, `open_slug`,
+`competition_order`, `is_active`, and `set_active` helpers. The eleven named
+domestic pyramid suites now create, reopen, and activate seasons through the
+fixture; every migrated suite is free of direct `LeagueSeason` references.
+`league_season.gd` direct suites dropped from 119 to 108 and
+`pristine_seasons.gd` rose from 5 to 13, at the <=13 cap.
+
 ## Notes
-- Batch 1 of 5 for #2084; remaining batches (domestic pyramids, cups, UEFA, transfer market) are next.
+- Batches 1 and 2 of 5 for #2084 are open; remaining batches (cups, UEFA, transfer market) are next.
 - Behaviour-neutral test wiring only; no simulation or production code changed.
-- PR #2158 opened with squash auto-merge armed; issue stays `todo` until every batch merges.
+- PRs #2158 and #2159 opened with squash auto-merge armed; issue stays `todo` until every batch merges.
