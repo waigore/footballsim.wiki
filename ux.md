@@ -425,6 +425,16 @@ league season sheets use the same contract. Evaluation bar:
 ## Platform notes
 ```
 
+## Debug mode (debug builds only)
+
+Debug builds show a small `DEBUG :8765` badge at the bottom-right that never
+takes taps. F1 on desktop, or the draggable DBG pill on touch, freezes the
+screen for an incident capture: drag a box, tag it Bug or Enhancement, add a
+comment, and copy the `DBG-XXXXX` key. Esc, Cancel or the phone's back key
+leaves without saving. This chrome is not a catalogue screen and release builds
+never show it ([DR-20261221-03](dr-20261221-03); `docs/debug-mode.md` in the
+game repo).
+
 ## Same-change rule
 
 Player-facing screen or flow changes update the matching UX page with the code. Ambiguity → Design Record, then clarify this tree.

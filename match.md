@@ -156,6 +156,16 @@ Every reading above is written by the engine; `xt_gain` is withdrawn because no
 rule defined a threat surface for it. What each reading means and the numbers
 behind it: [DR-20261125-01](dr-20261125-01).
 
+## Debug trace (debug builds only)
+
+Debug builds can record every simulated action (passes, claims, dribbles,
+tackles, shots, saves, runs, press switches, keeper dives, restarts and every
+match event) and 10 Hz ball, referee and player positions while a match plays.
+Recording never changes the match: the same seed gives the same result with it
+on or off ([Match trace constraints](match-trace-constraints),
+[DR-20261221-03](dr-20261221-03)). How to turn it on and read it:
+`docs/debug-mode.md` in the game repo.
+
 ## Pitch constants
 
 L=105, W=68, GOAL_W=7.32, GOAL_H=2.44, GOAL_D=2.1, BOX_D=16.5, PEN_D=11, center (52.5, 34).
