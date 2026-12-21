@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1903
 - Parent: https://github.com/waigore/footballsim/issues/1902
-- Docs PR: https://github.com/waigore/footballsim/pull/2162
+- Docs PR: https://github.com/waigore/footballsim/pull/2162 (merged)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261221-01
 - Platform(s) exercised: none — documentation only
 
@@ -78,7 +78,7 @@ What those pages now say:
 
 `docs/deferred.md` names Poland's Ekstraklasa / I liga pyramid and cups as
 documented ahead of the seed, pointing at `DR-20261221-01` and #1902
-(https://github.com/waigore/footballsim/pull/2162). The seed still holds the
+(https://github.com/waigore/footballsim/pull/2162, merged). The seed still holds the
 fourteen nations that have landed; `docs/data.md` will name Poland as shipped
 when the data issue lands (#1904).
 
@@ -88,4 +88,4 @@ The parent container is still open. Data (#1904), simulation (#1905) and
 screens (#1906) are separate issues. Formal checks stay on the simulation
 issue. Container: https://github.com/waigore/footballsim/issues/1902
 
-Status: in progress — waiting for docs PR #2162 to merge.
+Status: ready for review.
