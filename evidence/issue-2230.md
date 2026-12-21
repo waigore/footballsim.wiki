@@ -1,7 +1,7 @@
 # Evidence — issue #2230
 
 - Issue: https://github.com/waigore/footballsim/issues/2230
-- PRs: https://github.com/waigore/footballsim/pull/2231 (auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/2231 (merged)
 - Design Record: [DR-20261209-03](dr-20261209-03)
 - Platform(s) exercised: Linux headless lint and static PR checks only (tooling JSON store; no runtime code changed)
 
@@ -44,4 +44,6 @@ trims merged in #2229; the diff changes only the four listed ceilings.
 
 Only shrink-only ceiling reductions were applied; no Design Record is needed
 for a reduction, and DR-20261209-03 is cited in the PR body as the issue asks.
-All issue tasks are covered by PR #2231.
+All issue tasks are covered by PR #2231, which merged into main
+(2026-12-21T22:53:07Z) with all required checks green; main now reads 10, 20,
+502, and 225 for the four surfaces.
