@@ -3,8 +3,8 @@
 - Issue: https://github.com/waigore/footballsim/issues/2084
 - PRs:
   - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites
-  - https://github.com/waigore/footballsim/pull/2159 — batch 2: domestic pyramid suites
-  - https://github.com/waigore/footballsim/pull/2160 — batch 3: domestic cup suites
+  - https://github.com/waigore/footballsim/pull/2159 — batch 2: domestic pyramid suites (merged)
+  - https://github.com/waigore/footballsim/pull/2160 — batch 3: domestic cup suites (merged)
 - Platform(s) exercised: Linux headless (tests only; desktop and mobile share the same code)
 
 ## Expected
@@ -115,6 +115,6 @@ fixture; every migrated suite is free of direct `LeagueSeason` references.
 rose from 1 to 9, under the <=13 cap.
 
 ## Notes
-- Batches 1, 2, and 3 of 5 for #2084 are open; remaining batches (UEFA, transfer market) are next.
+- Batches 2 and 3 of 5 for #2084 are merged; batch 1 is open in #2158 and remaining batches (UEFA, transfer market) are next.
 - Behaviour-neutral test wiring only; no simulation or production code changed.
-- PRs #2158, #2159, and #2160 opened with squash auto-merge armed; issue stays `todo` until every batch merges.
+- PRs #2158, #2159, and #2160 opened with squash auto-merge armed; #2159 and #2160 merged; issue stays `todo` until every batch merges.
