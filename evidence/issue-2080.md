@@ -1,7 +1,7 @@
 # Evidence — issue #2080
 
 - Issue: https://github.com/waigore/footballsim/issues/2080
-- PRs: https://github.com/waigore/footballsim/pull/2140 (merged), https://github.com/waigore/footballsim/pull/2147 (merged), https://github.com/waigore/footballsim/pull/2186 (merged), https://github.com/waigore/footballsim/pull/2208 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2140 (merged), https://github.com/waigore/footballsim/pull/2147 (merged), https://github.com/waigore/footballsim/pull/2186 (merged), https://github.com/waigore/footballsim/pull/2208 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 on a local Linux worktree; shared match-engine geometry only, so desktop and mobile behaviour is unchanged.
 
 ## Expected
@@ -100,6 +100,6 @@ $ grep -nE "TestMatchEnvelope|TestKnockoutEnvelope|MatchEngine" \
 - This pass covers the pitch-geometry narrow door and dead-code sweep in #2080: `MatchPitchSheet` now owns the in-flight ball reach/intercept and defensive-line queries with explicit inputs, and `tests/test_pitch_geometry.gd` tests them directly alongside `PitchQueries`. PR #2140 is merged.
 - PR #2147 moves restart taker selection, penalty arrangement, and kickoff/throw-in/goal-kick/corner/free-kick/penalty math onto `MatchRestartSheet`; `MatchEngine` delegates to it and `test_match_restart_kicks` drives the sheet directly. It is merged.
 - PR #2186 moves named-bench assembly and injury outcome resolution onto `MatchBenchSheet`; `test_lineup_constraints` and `test_league_rules` drive it directly. It is merged.
-- PR #2208 (open) moves the extra-time decision, shootout order and resolution, and decider snapshot state onto `MatchDeciderSheet`; `MatchEngine` and watched settlement delegate to it, `test_knockout_constraints` drives it directly, the neutral home-edge check moves to `test_engine_rules`, and `tests/support/knockout_envelope.gd` is deleted.
-- All #2080 code slices are delivered; the issue stays `todo` until PR #2208 merges.
+- PR #2208 (merged) moves the extra-time decision, shootout order and resolution, and decider snapshot state onto `MatchDeciderSheet`; `MatchEngine` and watched settlement delegate to it, `test_knockout_constraints` drives it directly, the neutral home-edge check moves to `test_engine_rules`, and `tests/support/knockout_envelope.gd` is deleted.
+- All #2080 code slices are delivered and merged on main. PR #2208 landed as `37259fe2` and `tests/support/knockout_envelope.gd` is gone from `origin/main`.
 - Formal verification is N/A for this behaviour-neutral extraction.
