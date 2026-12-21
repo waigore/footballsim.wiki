@@ -1,7 +1,7 @@
 # Evidence — issue #2080
 
 - Issue: https://github.com/waigore/footballsim/issues/2080
-- PRs: https://github.com/waigore/footballsim/pull/2140 (merged), https://github.com/waigore/footballsim/pull/2147 (merged), https://github.com/waigore/footballsim/pull/2186 (merged), https://github.com/waigore/footballsim/pull/2208 (merged), https://github.com/waigore/footballsim/pull/2214
+- PRs: https://github.com/waigore/footballsim/pull/2140 (merged), https://github.com/waigore/footballsim/pull/2147 (merged), https://github.com/waigore/footballsim/pull/2186 (merged), https://github.com/waigore/footballsim/pull/2208 (merged), https://github.com/waigore/footballsim/pull/2214 (merged)
 - Platform(s) exercised: headless Godot 4.7.2 on a local Linux worktree; shared match-engine geometry only, so desktop and mobile behaviour is unchanged.
 
 ## Expected
@@ -166,5 +166,5 @@ estimate: under cap — OK to open one PR for this diff
 - PR #2208 (merged) moves the extra-time decision, shootout order and resolution, and decider snapshot state onto `MatchDeciderSheet`; `MatchEngine` and watched settlement delegate to it, `test_knockout_constraints` drives it directly, the neutral home-edge check moves to `test_engine_rules`, and `tests/support/knockout_envelope.gd` is deleted.
 - All #2080 code slices are delivered and merged on main. PR #2208 landed as `37259fe2` and `tests/support/knockout_envelope.gd` is gone from `origin/main`.
 - PR #2186 proof logs are recorded above (bench and injury narrow door, merged).
-- PR #2214 (revision) delegates live `PitchQueries` ball path, reach/intercept, and defensive-line queries to `MatchPitchSheet`, moves the sheet to `scripts/sim/shared/` so `match -> shared` is a declared sim package edge, and adds a `PitchQueries.defensive_line` wrapper test.
+- PR #2214 (merged as `31451a51`) delegates live `PitchQueries` ball path, reach/intercept, and defensive-line queries to `MatchPitchSheet`, moves the sheet to `scripts/sim/shared/` so `match -> shared` is a declared sim package edge, and adds a `PitchQueries.defensive_line` wrapper test. All required CI checks passed.
 - Formal verification is N/A for this behaviour-neutral extraction.
