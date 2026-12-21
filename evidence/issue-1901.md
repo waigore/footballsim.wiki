@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1901
 - Container: https://github.com/waigore/footballsim/issues/1897
-- PRs: https://github.com/waigore/footballsim/pull/2211 (merged); https://github.com/waigore/footballsim/pull/2226
+- PRs: https://github.com/waigore/footballsim/pull/2211 (merged); https://github.com/waigore/footballsim/pull/2226 (merged)
 - Platform(s) exercised: desktop xvfb capture harness (1600x900) plus headless suites; the layouts are the shared container/anchor UI, so mobile uses the same scenes. Mobile hardware was not exercised.
 
 ## Expected
