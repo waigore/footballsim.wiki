@@ -10,11 +10,12 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Fifteen associations ship with a playable league: England (FA), Spain (RFEF),
+Sixteen associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
-Norway (NFF), Brazil (CBF) and Argentina (AFA). Norway is the seventeenth
-licensed nation. Czechia is the fourteenth. Greece is the thirteenth. Turkey is
+Poland (PZPN), Norway (NFF), Brazil (CBF) and Argentina (AFA). Norway is the
+seventeenth licensed nation and Poland the sixteenth. Czechia is the fourteenth.
+Greece is the thirteenth. Turkey is
 the twelfth ([DR-20261220-02](dr-20261220-02)). An
 association owns its windows, its non-EU cap and its list parameters.
 Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
@@ -64,6 +65,7 @@ generated from the defaults and labelled `generated`.
 | Turkey (TFF) | 30 June – 12 September 2026 | 2 January – 6 February 2027 |
 | Greece (EPO) | 1 July – 11 September 2026 | 2 January – 5 February 2027 |
 | Czechia (FAČR) | 21 June – 8 September 2026 | 15 January – 15 February 2027 |
+| Poland (PZPN) | 1 July – 9 September 2026 | 18 January – 27 February 2027 |
 | Norway (NFF) | 30 January – 31 March 2026 | 24 July – 31 August 2026 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
@@ -108,7 +110,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Poland none on the list or on the pitch; Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
 | Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
@@ -138,6 +140,13 @@ seven selectable players, so the seven-player floor never fires because of the
 cap. An injury-forced replacement still obeys the cap: the club plays short
 rather than fielding a sixth non-EU player, and the lineup cue names the reason.
 Windows run 21 June–8 September and 15 January–15 February. Later seasons use
+the same month-days and are labelled `generated`.
+
+**Poland (PZPN).** EU and EEA players are exempt. Poland is already on the EU
+nationality list, and there is no labour-permit floor. The domestic A-list is
+the standard 25, with no hard foreign or non-EU cap on the squad list or on the
+pitch. The *Młodzieżowiec* under-22 Polish-minutes scheme is left out of v1.
+Windows run 1 July–9 September and 18 January–27 February; later seasons use
 the same month-days and are labelled `generated`.
 
 **Norway (NFF).** There is no non-EU cap and no labour-permit floor. The
@@ -267,7 +276,7 @@ use the same month-days and are labelled `generated`.
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France, Greece, Czechia, Turkey, Norway) runs no permit test. The bar
+  France, Greece, Czechia, Poland, Turkey, Norway) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

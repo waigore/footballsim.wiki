@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261221-01](dr-20261221-01) | Poland is the sixteenth licensed nation, with I liga play-offs and an August Superpuchar | accepted | god-mode-season |
 | [DR-20261220-05](dr-20261220-05) | A held ball ends the duel exchange without the backstop | accepted | rules-fidelity |
 | [DR-20261220-04](dr-20261220-04) | Match calibration brings passes, tackles, fouls and scoring back into band | accepted | rules-fidelity |
 | [DR-20261220-03](dr-20261220-03) | AI managers batch substitutions in one stoppage and hold a late reserve | accepted | rules-fidelity |

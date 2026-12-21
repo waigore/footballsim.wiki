@@ -8,6 +8,7 @@ France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga a
 Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scotland's Scottish Cup and
 Scottish League Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
 Cup; Turkey's Türkiye Kupası and Süper Kupa; Czechia's MOL Cup (no Super Cup); Norway's NM Cupen (no Super Cup);
+Poland's Puchar Polski and Superpuchar Polski;
 Brazil's Copa do Brasil and Supercopa Rei; and
 Argentina's Copa Argentina and Supercopa Argentina.
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
@@ -56,6 +57,8 @@ their reserved dates ahead of friendly minting.
 | Greece | Greek Super Cup (`GSC`) | 2 | one August match, neutral venue | no place |
 | Czechia | MOL Cup (`CZC`) | 48 | R1–SF single leg, neutral final | UEL play-off round |
 | Norway | NM Cupen (`NMC`) | 64 | R1–SF single leg, neutral final | UEL play-off round |
+| Poland | Puchar Polski (`PP`) | 64 | R1–SF single leg, neutral final | UEL Q3 main path |
+| Poland | Superpuchar Polski (`SPP`) | 2 | one August match at the champion's ground, straight to penalties | no place |
 | Brazil | Copa do Brasil (`CDB`) | 92 | R1–R2 single-leg, R3–final two legs | LIB group stage |
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
@@ -100,6 +103,7 @@ them (§Season two and later).
 | Greek Football Cup | Round 1: 23 lower-tier `GRE-*` stubs + 13 eligible Super League 2 clubs (36 clubs, 18 ties; the three B teams are left out); round of 32: those 18 winners + the 14 Super League 1 clubs (32 clubs, 16 ties). The field is always 50. Later seasons keep 18 first-round ties; the stub / Super League 2 mix can move. A save that runs Super League 1 only still draws the seeded Super League 2 clubs |
 | MOL Cup | Round 1: 18 lower-tier `CZE-*` stubs + 14 eligible Chance Národní Liga clubs (32 clubs, 16 ties; Slavia Prague B and Baník Ostrava B are left out; the lower tier hosts). Round of 32: those 16 winners + the 16 Chance Liga clubs. Then the round of 16, quarter-finals and semi-finals, all single leg. The final is one neutral match at Fortuna Arena (Eden), Prague. Czechia ships no Super Cup (discontinued in 2015). A save that runs Chance Liga only still draws the seeded Chance Národní Liga clubs |
 | NM Cupen | All 64 clubs enter round 1 (32 ties): the 16 Eliteserien clubs + the 16 OBOS-ligaen clubs + 32 PostNord-ligaen `NOR-*` stubs. Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at Ullevaal Stadion, Oslo. Extra time, then penalties. Norway ships no Super Cup (*Mesterfinalen* inactive since 2018). A save that runs Eliteserien only still draws the seeded OBOS-ligaen clubs |
+| Puchar Polski | All 64 clubs enter round 1 (32 ties): the 18 Ekstraklasa clubs + the 18 I liga clubs + 28 II/III liga `POL-*` stubs. Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at PGE Narodowy, Warsaw. Extra time, then penalties. A save that runs Ekstraklasa only still draws the seeded I liga clubs |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
 
@@ -129,7 +133,8 @@ seed, not a roll-forward:
 | Belgian Super Cup | Pro League champion **Club Brugge** v Croky Cup winner **Union Saint-Gilloise**, at the Jan Breydelstadion |
 | Greek Super Cup | Super League 1 champion **AEK Athens** v Greek Football Cup winner **OFI Crete**, at the Olympic Stadium (OAKA), Athens |
 | Süper Kupa | Süper Lig 1st **Galatasaray**, 2nd **Fenerbahçe**, Türkiye Kupası winner **Trabzonspor** and runner-up **Beşiktaş**; semi-finals Galatasaray v Beşiktaş and Trabzonspor v Fenerbahçe |
-| UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter**, KNVB Beker winner **Go Ahead Eagles**, NM Cupen winner **Lillestrøm** |
+| Superpuchar Polski | Ekstraklasa champion **Lech Poznań** v Puchar Polski winner **Jagiellonia Białystok**, at the champion's ground |
+| UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter**, KNVB Beker winner **Go Ahead Eagles**, NM Cupen winner **Lillestrøm**, Puchar Polski winner **Jagiellonia Białystok** |
 
 A cup winner already qualified for a higher European competition passes its
 place down the league table — the same cascade the published 2026/27 access list
@@ -170,6 +175,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Greek Football Cup | `lower` hosting: the lower-tier club hosts (same division → the first club drawn). Seed is tier, then the finished table. The semi-final puts leg one at the lower seed and leg two at the higher seed. The final is neutral at the Olympic Stadium (OAKA), Athens |
 | MOL Cup | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at Fortuna Arena (Eden), Prague. Extra time, then penalties. No Super Cup |
 | NM Cupen | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at Ullevaal Stadion, Oslo. Extra time, then penalties. No Super Cup |
+| Puchar Polski | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at PGE Narodowy, Warsaw. Extra time, then penalties. No reserve sides |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -205,10 +211,11 @@ Greek Super Cup at the Olympic Stadium (OAKA), Athens; the Türkiye Kupası fina
 and the Süper Kupa final at the Atatürk Olympic Stadium (the Süper Kupa
 semi-finals at Konya Büyükşehir Stadium and Gaziantep Stadium); the MOL Cup final at
 Fortuna Arena (Eden), Prague. Czechia has no Super Cup. The NM Cupen final
-is at Ullevaal Stadion, Oslo.
-The Johan Cruijff Schaal and the Belgian Super Cup are **not** neutral: they are
-played at the champion's ground, so the rollover writes the venue from the host
-club rather than freezing one. A neutral tie's venue is stored on
+is at Ullevaal Stadion, Oslo. The Puchar Polski final is at PGE Narodowy,
+Warsaw.
+The Johan Cruijff Schaal, the Belgian Super Cup and the Polish Superpuchar
+Polski are **not** neutral: they are played at the champion's ground, so the
+rollover writes the venue from the host club rather than freezing one. A neutral tie's venue is stored on
 the tie and its fixtures, the Poisson draw and the watched engine both drop the
 home edge (`C-KO-07`), and the pre-match, bracket and match chrome show both
 clubs as neutral sides at that ground rather than the home club's stadium. The
@@ -259,6 +266,8 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Süper Kupa every round | extra time, then penalties | — |
 | MOL Cup every round | extra time, then penalties | — |
 | NM Cupen every round | extra time, then penalties | — |
+| Puchar Polski every round | extra time, then penalties | — |
+| Superpuchar Polski | penalties, no extra time | — |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout
@@ -272,7 +281,8 @@ on a weekday rule. The shipped dates fall on cup nights — Tuesday and Wednesda
 with the final in its own weekend slot — but the date, not the weekday, is what
 the save uses. The supercups open their season — the Community Shield and
 DFL-Supercup in August, the Supercopa and Supercoppa in January, the Johan
-Cruijff Schaal in early August at the champion's ground, and the Greek Super Cup
+Cruijff Schaal in early August at the champion's ground, the Polish Superpuchar
+Polski in August at the champion's ground, and the Greek Super Cup
 in August at the Olympic Stadium, clear of the pre-season friendlies; Turkey's
 Süper Kupa is a four-team January tournament, with its semi-finals on 13 January
 and its final on 17 January.
@@ -331,6 +341,7 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - Türkiye Kupası winner → Europa League play-off round
 - Greek Football Cup winner → Europa League play-off round
 - NM Cupen winner → Europa League play-off round
+- Puchar Polski winner → Europa League third qualifying main path
 - Copa do Brasil winner → Libertadores group stage
 - Copa Argentina winner → Libertadores group stage
 
@@ -373,6 +384,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | Türkiye Kupası | Round 1: the 16 lower-tier `TUR-*` stubs; round 2: those 8 winners + the 20 1. Lig clubs; round of 32: those 14 winners + the 18 Süper Lig clubs. The field stays 54 |
 | Greek Football Cup | 14 Super League 1 clubs plus 36 clubs from below Super League 1, cut from the finished Super League 2 table and the Gamma Ethniki stub pool. B teams are always left out. Round 1 stays 18 ties. The season-one mix (23 stubs + 13 eligible Super League 2 clubs) can move |
 | NM Cupen | All 64 in round 1 (32 ties): the 16 Eliteserien clubs + the 16 OBOS-ligaen clubs cut from the finished table + 32 PostNord-ligaen stubs. No reserve sides. The field stays 64 |
+| Puchar Polski | All 64 in round 1 (32 ties): the 18 Ekstraklasa clubs + the 18 I liga clubs cut from the finished table + 28 II/III liga stubs. No reserve sides. The field stays 64 |
 | Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |
 | Copa Argentina | Round 1: both Argentine leagues beside the 19 lower-tier stubs, cut from the finished table order |
 
@@ -391,6 +403,7 @@ The supercups open with last season's results:
 | Belgian Super Cup | previous Pro League champion v previous Croky Cup winner, at the champion's ground; on a **double** the opponent is the **Croky Cup runner-up** (the named Belgian exception to the league-runner-up law) |
 | Greek Super Cup | previous Super League 1 champion v previous Greek Football Cup winner, at the Olympic Stadium (OAKA), Athens; on a **double** the opponent is the **Greek Football Cup runner-up** (the same exception as Belgium, not the league runner-up) |
 | Süper Kupa | previous Süper Lig 1st and 2nd, previous Türkiye Kupası winner and runner-up; slots fill in order 1→4, pairing Slot 1 v Slot 4 and Slot 3 v Slot 2; a duplicate or empty slot cascades to the next unused Süper Lig club (one not already in another slot); semi-finals and final at neutral venues |
+| Superpuchar Polski | previous Ekstraklasa champion v previous Puchar Polski winner, at the champion's ground, straight to penalties after 90 minutes; on a **double** the opponent is the **Ekstraklasa runner-up** |
 | Supercopa Rei | previous Série A champion v previous Copa do Brasil winner |
 | Supercopa Argentina | previous Primera División champion v previous Copa Argentina winner |
 

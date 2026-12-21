@@ -74,9 +74,9 @@ allocation.
 
 ## Entrants
 
-Only the thirteen shipped associations enter real clubs: England, Spain,
+Only the fourteen shipped associations enter real clubs: England, Spain,
 Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey,
-Greece, Czechia and Norway. Every other association that appears in the 2026/27
+Greece, Czechia, Poland and Norway. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
@@ -92,7 +92,8 @@ which takes the real count to 69 and the stubs to 168, and retires the last
 permanent direct Champions League league-phase stub. Norway's five stubs become
 real Eliteserien clubs, which takes the real count to 74 and the stubs to 163.
 Turkey's five stubs become real Süper Lig clubs, which takes the real count to
-79 and the stubs to 158. Every entrant is a club the
+79 and the stubs to 158. Poland's five stubs become real Ekstraklasa clubs,
+which takes the real count to 84 and the stubs to 153. Every entrant is a club the
 encyclopedia can open: a foreign club the shipped countries never play still has
 a name, a country and eleven starters.
 
@@ -216,6 +217,23 @@ same rank-10 shape from the live table and cup. From season three the shape can
 move with the live coefficients.
 
 
+**Poland (frozen rank 15, #1902)** fills its five places from Ekstraklasa and
+the Puchar Polski. Season one keeps the frozen 2026/27 entrants and replaces
+the five Polish UEFA stubs (`POL-LP1` Lech Poznań, `POL-GZ1` Górnik Zabrze,
+`POL-JBY1` Jagiellonia Białystok, `POL-RCS1` Raków Częstochowa, `POL-GK1` GKS
+Katowice) with the real Ekstraklasa clubs in those same slots. The shape is:
+1st into the Champions League second qualifying round (champions path), 2nd
+into the Champions League second qualifying round (league path), the Puchar
+Polski winner into the Europa League third qualifying main path, 3rd into the
+Conference League second qualifying main path slot 0, and 4th into the
+Conference League second qualifying main path slot 1. Its cup slot reads the
+Puchar Polski per association. The four `POL-POLR*` stubs stay as Poland's
+rank-movement reserve pool (`C-UEFA-08`) and are not replaced by real
+lower-tier clubs. No `playoff` slot. Season two refills this same rank-15 shape
+from the live table and cup. From season three the shape can move with the live
+coefficients.
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -227,7 +245,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia and Norway | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Poland and Norway | That season's final league places and its cup winners, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |

@@ -1,3 +1,8 @@
+## DR-20261221-01 — Poland is the sixteenth licensed nation, with I liga play-offs and an August Superpuchar
+- **Change:** Poland ships Ekstraklasa (`EKS`: 18 clubs, 34 matchdays, three down) and I liga (`PL1`: 18 clubs, 34 matchdays, 1st–2nd up, 3rd–6th through single-leg semi-finals and a higher-seed final, closed floor) beside the 64-club all-in-round-1 Puchar Polski (`PP`, neutral PGE Narodowy final) and the August straight-to-penalties Superpuchar Polski (`SPP`, at the champion's ground); PZPN head-to-head tiebreaks, EU/EEA 25-man lists with no foreign cap, PZPN windows and rank-15 UEFA places replace the `POL` stubs.
+- **Impact:** Wiki: Season, Domestic cups and supercups, UEFA club competitions, Registration and associations, Simulation rules, Design Records, Design Changelog, Evidence; code lands on the data, sim and UX sub-issues; issue #1902, wiki issue #1903.
+- **Record:** [DR-20261221-01](dr-20261221-01)
+
 ## DR-20261220-05 — A held ball ends the duel exchange without the backstop
 - **Change:** the duel tracker now stamps the last touch clock, and a held ball with no opposing touch for 1.2 s ends the exchange without touching the ball or starting a restart, so settled challenges no longer reach the 3.5 s ceiling and turn into phantom backstop fouls or forced clearances.
 - **Impact:** Wiki: Open play, Match contact constraints, Design Records, Design Changelog, Evidence; code: `MatchContact.duel_touch` and the duel tick in `match_engine_ball.gd`, contact tests, duel-survey timing in the contact harness; issue #2078.

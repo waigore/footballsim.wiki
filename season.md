@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — thirty-one leagues across thirteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish and Greek pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
+| Shipped game | `data/pl_seed.sqlite` — thirty-three leagues across fourteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek and Czech pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -424,6 +424,36 @@ Until then the table falls back to overall goal difference, then goals for, then
 forfeit losses. A tie of three or more clubs is sorted once, not by breaking the
 group apart and sorting again. There is no decider match.
 
+**Poland is a named exception.** Ekstraklasa and I liga sort by points, then
+head-to-head points, then head-to-head goal difference, then head-to-head goals
+scored, then overall goal difference, then overall goals scored, then club name.
+Head-to-head counts every meeting that season and is used only once every pair
+in the tied group has played both legs. Until then the table falls back to
+overall goal difference, then goals scored. A tie of three or more clubs is
+sorted once, not by breaking the group apart and sorting again. There is no
+away-goals edge, no fair-play ranking and no decider match.
+
+### Head-to-head tiebreaks
+
+A competition that names a head-to-head chain on its rules row uses one shared
+mini-table before its overall steps. The mini-table scores the tied clubs' own
+league meetings that season with the competition's win and draw points.
+
+- **Both-legs gate.** The mini-table is read only once every pair in the tied
+  group has played both legs. Until then the table falls back to the overall
+  steps its chain names — overall goal difference, then goals scored, then any
+  later step.
+- **One pass.** A tie of three or more clubs is sorted once in a single pass;
+  the group is never broken apart and sorted again.
+- **Cost.** One batch query reads the meetings when a points tie needs the
+  mini-table, and none is read when no tie exists.
+- **No extras.** Away goals, fair-play ranking and a decider match are not part
+  of the mini-table in v1.
+
+The chain is per-competition data, not code: Turkey and Poland run the
+head-to-head-first chains above, while the house chain remains the default for
+every other league.
+
 The other leagues written up here keep the European chain.
 
 This row is the top-flight template: the Premier League and La Liga ship these
@@ -457,8 +487,9 @@ Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
 Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
 Belgian pair (Belgian Pro League over Challenger Pro League, #1383), the
 Scottish pair (Scottish Premiership over Scottish Championship, #1485), the
-Greek pair (Super League 1 over Super League 2, #1886) and the
-Czech pair (Chance Liga over Chance Národní Liga, #1892), plus the Norwegian
+Greek pair (Super League 1 over Super League 2, #1886), the
+Czech pair (Chance Liga over Chance Národní Liga, #1892) and the Polish pair
+(Ekstraklasa over I liga, #1902), plus the Norwegian
 pair (Eliteserien over OBOS-ligaen, #1907) on its March–November calendar year.
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
@@ -478,6 +509,7 @@ next to another.
 | Turkey | Süper Lig (18) · 1. Lig (20) |
 | Greece | Super League 1 (14) · Super League 2 (16; PAOK B, Olympiacos B and Asteras Tripolis B are reserves) |
 | Czechia | Chance Liga (16) · Chance Národní Liga (16; Slavia Prague B and Baník Ostrava B are reserves) |
+| Poland | Ekstraklasa (18) · I liga (18; no reserve sides) |
 | Norway | Eliteserien (16) · OBOS-ligaen (16; no reserve sides; March–November calendar year) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
@@ -996,6 +1028,43 @@ is the Czech head-to-head chain above. ČFL and MSFL are not playable leagues.
 The real 7th–10th prize bracket, fair-play and random-draw tiebreakers, and a
 Czech Super Cup are out of scope ([DR-20261217-04](dr-20261217-04)).
 
+### Polish place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| Ekstraklasa (`EKS`) | — | — | 16th–18th → I liga |
+| I liga (`PL1`) | 1st–2nd | 3rd–6th (single-leg semi-finals + final, one place) | none: 16th–18th read `RELEGATED` only |
+
+Ekstraklasa is an **18-club, 34-matchday** double round-robin with no split
+(306 fixtures). Season one's clubs are the 2026/27 eighteen: Cracovia, GKS
+Katowice, Górnik Zabrze, Jagiellonia Białystok, Korona Kielce, Lech Poznań,
+Legia Warsaw, Motor Lublin, Piast Gliwice, Pogoń Szczecin, Radomiak Radom,
+Raków Częstochowa, Śląsk Wrocław, Widzew Łódź, Wieczysta Kraków, Wisła
+Kraków, Wisła Płock and Zagłębie Lubin. 16th–18th go down directly to I liga.
+
+I liga is an **18-club, 34-matchday** double round-robin with no split (306
+fixtures). 1st and 2nd go up automatically. 3rd–6th enter the promotion
+play-offs for the third promotion place; the play-offs are skipped on an
+Ekstraklasa-only save. The bottom three read `RELEGATED` only, because II liga
+and III liga are cup stubs, and there are no reserve sides in either league.
+
+**The I liga play-offs (`polish_playoff`).** Single-leg semi-finals: `3rd` hosts
+`6th` and `4th` hosts `5th`, extra time then penalties. The Final is also a
+single leg, hosted by the higher regular-season seed among the two semi-final
+winners; extra time then penalties, and only the winner is promoted. Every tie
+is drawn from the season seed and writes a synthetic report once settled.
+
+Ekstraklasa ships **2 / 1 / 2** Europe at frozen rank 15: 1st to the Champions
+League second qualifying round (champions path), 2nd to the Champions League
+second qualifying round (league path), the Puchar Polski winner to the Europa
+League third qualifying main path, and 3rd–4th to the Conference League second
+qualifying main path. No `playoff` slot.
+
+**A known simplification.** The game keeps the house yellow-card table. The
+table order is the PZPN head-to-head chain above. II liga and III liga are not
+playable leagues, and the *Młodzieżowiec* under-22 Polish-minutes scheme and
+women's leagues are out of scope ([DR-20261221-01](dr-20261221-01)).
+
 ### Norwegian place bands (2026/27)
 
 | Competition | Automatic up | Play-off / final | Automatic down |
@@ -1132,6 +1201,7 @@ automatic promotion places:
 | `segunda_fed_permanence` (Segunda Federación) | the four worst 13th-placed clubs into two-leg ties, two-leg final, no penalties: a level tie after extra time goes to the higher regular-season place; two more relegations |
 | `belgium_playoff` (Challenger Pro League) | two-leg semi-finals 2nd v 5th and 3rd v 4th of the eligible order, then a two-leg final; the higher regular-season place hosts the second leg; a level aggregate goes to extra time, then penalties; only the final winner is promoted |
 | `norway_step_ladder` (OBOS-ligaen) | one-leg step-ladder 5v6 at the 5th, then the winner at the 4th, then the winner at the 3rd, extra time then penalties; the round 3 winner meets Eliteserien's 14th in a two-leg final, the step-ladder winner hosting the first leg; aggregate, then extra time, then penalties, no away goals; the final is not played on an Eliteserien-only save |
+| `polish_playoff` (I liga) | single-leg semi-finals 3rd v 6th and 4th v 5th at the higher place, then a single-leg final hosted by the higher regular-season seed among the two winners; extra time then penalties; only the final winner is promoted |
 
 - The better-placed club hosts a one-leg match and the second leg of a tie.
 - A level tie goes to extra time (half an hour at a third of the fixture's own
@@ -1460,7 +1530,10 @@ only, and the Greek Cup ships as a knockout rather than a league phase
 only, the 7th–10th prize bracket is not played, and there is no Czech Super Cup
 ([DR-20261217-04](dr-20261217-04)). Norway's PostNord-ligaen stays cup stubs
 only, the OBOS-ligaen 14th-place barrage is not played, and there is no
-Norwegian Super Cup ([DR-20261219-01](dr-20261219-01)).
+Norwegian Super Cup ([DR-20261219-01](dr-20261219-01)). Poland's II liga and III
+liga stay cup stubs only, the *Młodzieżowiec* under-22 incentive is not run,
+and there is no Polish head-to-head away-goals edge, fair-play ranking or
+decider match ([DR-20261221-01](dr-20261221-01)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the
