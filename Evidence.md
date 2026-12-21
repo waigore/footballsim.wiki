@@ -73,7 +73,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1886 Greek leagues through Super League 2 + domestic cups + UEFA (container; #1887–#1890) | ready for review | [evidence/issue-1886](evidence/issue-1886) |
 | #1887 Wiki: Greek Super League 1 / 2, cups, non-EU rules, head-to-head, UEFA rank 12 | ready for review (wiki + merged #1944, #2051) | [evidence/issue-1887](evidence/issue-1887) |
 | #1888 Data: Seed Greek GSL/GSL2, GFC/GSC, market rules, migrate GRE UEFA stubs | ready for review | [evidence/issue-1888](evidence/issue-1888) |
-| #1889 Sim: Greek pyramid, 3-way split, B-teams, GFC/GSC, H2H, non-EU, UEFA GRE | in progress (fix PR #2228) | [evidence/issue-1889](evidence/issue-1889) |
+| #1889 Sim: Greek pyramid, 3-way split, B-teams, GFC/GSC, H2H, non-EU, UEFA GRE | ready for review (merged #2228) | [evidence/issue-1889](evidence/issue-1889) |
 | #1890 UX: Greece on nation, league, cup, Super Cup, Europe, registration surfaces | ready for review | [evidence/issue-1890](evidence/issue-1890) |
 | #1969 CI tier 2: gate failed on main | ready for review (merged #2028) | [evidence/issue-1969](evidence/issue-1969) |
 | #2045 CI tier 2: gate failed on main | ready for review (merged #2048, #2049; tier-2 green) | [evidence/issue-2045](evidence/issue-2045) |
