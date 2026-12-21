@@ -69,6 +69,30 @@ finish or a parent drop reads `RELEGATED` (the parent drop adds
 ships no Super Cup, and the rank-9 cup slot is the `C-GEOM-08` per-association
 reading. Those rows change when the sim issue lands the proof.
 
+**Austria (agreed on #1897, proof on the sim issue).** The Austrian Bundesliga
+uses the same per-band reading of `C-GEOM-12`, and the shared rewrite takes a
+**legs-per-pair** value per league: after matchday 22 the table locks into two
+disjoint bands of 6 and 6, and each band plays a double round-robin inside
+itself (two legs per pair, 10 matchdays, 30 fixtures per band, 60 after the
+split), where Czechia's bands play one leg per pair. Every point carries; the
+final order stays band-locked (1–6 above 7–12). The Austrian Conference League
+play-off extends `C-GEOM-08`: the `playoff` slot is filled from the play-off
+winner for the Netherlands **and** Austria, the ÖFB-Cup winner never enters the
+play-off, the bye falls to the best Championship Group club from 4th down that
+is not the cup winner, the next Championship Group club meets the best
+Qualification Group club in a one-leg semi-final hosted by the Qualification
+Group club, the bye club hosts the first leg of the two-leg final, and every
+cup-winner finish (1st–12th, a 2. Liga club or a stub) hands over a valid
+second Conference League place. The four 2. Liga reserve sides (FC Liefering,
+Rapid Wien II, Sturm Graz II, Austria Wien II) extend `C-GEOM-03`, `C-GEOM-04`
+and `C-GEOM-10`: no promotion, a bottom-three finish or a parent drop reads
+`RELEGATED` (the parent drop adds `SENIOR ENTERED THE TIER`), the floor is
+closed, and the division refills to 16 from senior Regionalliga stubs. The
+ÖFB-Cup's 64-club all-in-round-1 field (reserves left out) is a `C-GEOM-05`
+pool, its lower hosting through the semi-finals is `C-GEOM-06`, Austria ships
+no Supercup, and the rank-13 cup slot is the `C-GEOM-08` per-association
+reading. Those rows change when the sim issue lands the proof.
+
 **Norway (agreed on #1907, proof on the sim issue).** Eliteserien and
 OBOS-ligaen are 16-club, 30-matchday leagues with no split, so they do not extend
 `C-GEOM-12`. OBOS-ligaen's 3rd–6th single-leg step-ladder and the two-leg final

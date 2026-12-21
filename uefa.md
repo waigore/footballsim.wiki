@@ -74,9 +74,9 @@ allocation.
 
 ## Entrants
 
-Only the fourteen shipped associations enter real clubs: England, Spain,
+Only the fifteen shipped associations enter real clubs: England, Spain,
 Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey,
-Greece, Czechia, Poland and Norway. Every other association that appears in the 2026/27
+Greece, Czechia, Austria, Poland and Norway. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
@@ -93,7 +93,10 @@ permanent direct Champions League league-phase stub. Norway's five stubs become
 real Eliteserien clubs, which takes the real count to 74 and the stubs to 163.
 Turkey's five stubs become real Süper Lig clubs, which takes the real count to
 79 and the stubs to 158. Poland's five stubs become real Ekstraklasa clubs,
-which takes the real count to 84 and the stubs to 153. Every entrant is a club the
+which takes the real count to 84 and the stubs to 153. Austria's five stubs
+(`AUT-LAS1` LASK, `AUT-SG1` Sturm Graz, `AUT-RBS1` Red Bull Salzburg, `AUT-AW1`
+Austria Wien, `AUT-RW1` Rapid Wien) become real Austrian Bundesliga clubs,
+which takes the real count to 89 and the stubs to 148. Every entrant is a club the
 encyclopedia can open: a foreign club the shipped countries never play still has
 a name, a country and eleven starters.
 
@@ -105,9 +108,10 @@ winner** into the Conference League second qualifying round. No league place
 fills that last slot, so the access row names a `playoff` entry. Its cup fallback
 is also Dutch, not the generic cursor: a KNVB winner already in the UCL places
 hands the UEL place to the **5th**, who leaves the play-off, so the field reads
-6–9. The `playoff` slot is **scoped to the Netherlands**: if another association
-drops to rank 6 under the live coefficients it fills its Conference League slot
-from its own league table (5th), never from a Dutch play-off winner. The
+6–9. The `playoff` slot is **scoped to the Netherlands and Austria**: each
+reads only its own play-off winner. If another association drops to rank 6
+under the live coefficients it fills its Conference League slot from its own
+league table (5th), never from a Dutch or Austrian play-off winner. The
 `playoff` slot, that fallback and the per-association cup are `C-GEOM-08` in
 [Season geometry constraints](season-geometry-constraints).
 
@@ -186,6 +190,24 @@ the live table and cup. From season three the shape can move with the live
 coefficients.
 
 
+**Austria (frozen rank 13, #1897)** fills its five places from the Austrian
+Bundesliga, the ÖFB-Cup and the Austrian Conference League play-off. Season one
+keeps the frozen 2026/27 entrants and replaces the five Austrian UEFA stubs
+with the real Bundesliga clubs in those same slots: LASK, Sturm Graz, Red Bull
+Salzburg, Austria Wien and Rapid Wien. The shape is: 1st into the Champions
+League play-off (champions path), 2nd into the Champions League second
+qualifying round (league path), the ÖFB-Cup winner into the Europa League third
+qualifying main path, 3rd into the Conference League second qualifying main
+path (slot 0), and the **play-off winner** into the Conference League second
+qualifying main path (slot 1). That last slot is a `playoff` slot, like the
+Netherlands', so the rank-13 access row binds the cup slot to the ÖFB-Cup and
+the second Conference League slot to the play-off. The play-off field and its
+cases are in [Season](season) §Austrian place bands. Its cup slot reads the
+ÖFB-Cup per association. Season two refills this same shape from the live
+table, cup and play-off. From season three the shape can move with the live
+coefficients.
+
+
 **Norway (frozen rank 11, #1907)** fills its five places from Eliteserien and
 the NM Cupen. Season one keeps the frozen 2026/27 entrants and replaces the five
 Norwegian UEFA stubs (`NOR-VIK1` Viking, `NOR-BG1` Bodø/Glimt, `NOR-LIL1`
@@ -245,7 +267,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Poland and Norway | That season's final league places and its cup winners, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Austria, Poland and Norway | That season's final league places, its cup winners and (for the Netherlands and Austria) its play-off winner, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |

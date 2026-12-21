@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — thirty-three leagues across fourteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek and Czech pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
+| Shipped game | `data/pl_seed.sqlite` — thirty-five leagues across fifteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech and Austrian pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -406,6 +406,18 @@ pair in the tied group has played both ways. Until then the table falls back to
 overall goal difference, then goals for. There is no regular-season-finish step
 and no extra decider match.
 
+**Austria is a named exception.** The Austrian Bundesliga and 2. Liga sort by
+points, then head-to-head points, then head-to-head goal difference, then
+head-to-head goals scored, then overall goal difference, then overall goals
+scored, then total wins, then away wins, then away goals scored, then club name.
+Head-to-head counts every meeting that season. In the split bands that is all
+four meetings per pair (two before the split, two after), so a tie after the
+split is settled on the whole season's head-to-head, as the real league carries
+its regular-season duels into the split tables unchanged. The mini-table is used
+only once every pair in the tied group has played both ways. Until then the
+table falls back to overall goal difference, then goals scored, then wins. A tie
+of three or more clubs is sorted once. There is no extra decider match.
+
 **Norway is a named exception.** Eliteserien and OBOS-ligaen sort by points,
 then **overall goal difference**, then **overall goals for**, then head-to-head
 points, then head-to-head goal difference, then head-to-head goals for, then
@@ -488,7 +500,8 @@ Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
 Belgian pair (Belgian Pro League over Challenger Pro League, #1383), the
 Scottish pair (Scottish Premiership over Scottish Championship, #1485), the
 Greek pair (Super League 1 over Super League 2, #1886), the
-Czech pair (Chance Liga over Chance Národní Liga, #1892) and the Polish pair
+Czech pair (Chance Liga over Chance Národní Liga, #1892), the Austrian pair
+(Austrian Bundesliga over 2. Liga, #1897) and the Polish pair
 (Ekstraklasa over I liga, #1902), plus the Norwegian
 pair (Eliteserien over OBOS-ligaen, #1907) on its March–November calendar year.
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
@@ -509,6 +522,7 @@ next to another.
 | Turkey | Süper Lig (18) · 1. Lig (20) |
 | Greece | Super League 1 (14) · Super League 2 (16; PAOK B, Olympiacos B and Asteras Tripolis B are reserves) |
 | Czechia | Chance Liga (16) · Chance Národní Liga (16; Slavia Prague B and Baník Ostrava B are reserves) |
+| Austria | Austrian Bundesliga (12) · 2. Liga (16; FC Liefering, Rapid Wien II, Sturm Graz II and Austria Wien II are reserves) |
 | Poland | Ekstraklasa (18) · I liga (18; no reserve sides) |
 | Norway | Eliteserien (16) · OBOS-ligaen (16; no reserve sides; March–November calendar year) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
@@ -1028,6 +1042,111 @@ is the Czech head-to-head chain above. ČFL and MSFL are not playable leagues.
 The real 7th–10th prize bracket, fair-play and random-draw tiebreakers, and a
 Czech Super Cup are out of scope ([DR-20261217-04](dr-20261217-04)).
 
+### Austrian place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| Austrian Bundesliga (`ABL`) | — | the Austrian Conference League play-off (Europe only) | 12th → 2. Liga |
+| 2. Liga (`AL2`) | 1st eligible | — | none: 14th–16th read `RELEGATED` only |
+
+The Austrian Bundesliga is a **12-club** league. Matchdays 1–22 are a double
+round-robin (132 fixtures). When every one of those fixtures has been played,
+the table **locks into two halves of six** (`abl_split_lock`). From 2026/27
+every regular-season point carries over in full: the old rule that halved the
+points at the split is abolished. Season one's clubs are the 2026/27 twelve:
+Austria Lustenau, Austria Wien, Grazer AK, LASK, Rheindorf Altach, Rapid Wien,
+Red Bull Salzburg, SV Ried, TSV Hartberg, Sturm Graz, Wolfsberger AC and WSG
+Tirol.
+
+| Band | Clubs | Extra matchdays | Points carried in |
+|------|------:|----------------:|-------------------|
+| 1–6 Championship Group | 6 | 10 (matchdays 23–32) | every regular-season point |
+| 7–12 Qualification Group | 6 | 10 (matchdays 23–32) | every regular-season point |
+
+Each band is a double round-robin: every pair meets twice more, once at each
+ground. That is 60 extra fixtures, 192 in the whole season. The Championship
+Group decides the champion and the direct European places. After the lock,
+places 1–6 always sit above 7–12, even when a Qualification Group club has more
+points. 12th, the bottom of the Qualification Group, goes straight down. Real
+mode uses the 2026/27 calendar; generated mode builds the same shape. A new
+season clears the lock.
+
+**The Austrian Conference League play-off.** After matchday 32 and the ÖFB-Cup
+final, a short bracket decides Austria's last Conference League place. It keeps
+the real Bundesliga law — one club gets a bye to the final, a one-leg
+semi-final, a two-leg final — but starts one Championship Group place lower than
+the real league, because the game's rank-13 shape already sends 3rd straight
+into the Conference League.
+
+- The ÖFB-Cup winner takes the Europa League place and never plays in the
+  play-off, whatever its finish or tier.
+- **Final bye:** the best-placed Championship Group club from 4th down that is
+  not the cup winner.
+- **Semi-final (one leg):** the next Championship Group club against the
+  best-placed Qualification Group club (7th, or 8th when 7th won the cup). The
+  Qualification Group club hosts. Level after 90 minutes: extra time, then
+  penalties.
+- **Final (two legs):** the bye club hosts the first leg and the semi-final
+  winner the second. Aggregate, then extra time, then penalties; no away goals.
+
+| ÖFB-Cup winner finished | Semi-final (Qualification Group club hosts) | Final bye |
+|-------------------------|---------------------------------------------|-----------|
+| 1st–3rd | 5th v 7th | 4th |
+| 4th | 6th v 7th | 5th |
+| 5th | 6th v 7th | 4th |
+| 6th | 5th v 7th | 4th |
+| 7th | 5th v 8th | 4th |
+| 8th–12th, a 2. Liga club or a stub | 5th v 7th | 4th |
+
+The play-off field always reads this table. When the cup winner already holds a
+direct place (1st–3rd), the cup's Europa League place passes down the table by
+the usual cascade, and a play-off winner that already holds a place passes the
+Conference League slot down the table in the same way; both are named on the
+entrants reading. With UEFA off the play-off is not played and the band still
+paints with a named reason, as in the Netherlands.
+
+2. Liga is **one** 16-club division, 30 matchdays, double round-robin (240
+fixtures), and no split. The first **eligible** club goes up. A reserve in the
+promotion place passes it down the eligible order. 14th–16th read `RELEGATED`
+only, because the Regionalliga is cup stubs. The next season always opens with
+16 clubs. Senior Regionalliga `AUT-*` stubs fill the gaps:
+
+`refill = seniors lost (the promoted club + bottom-three seniors) + reserve exits − seniors gained (the Bundesliga's 12th)`
+
+A reserve exit is a reserve that finished in the bottom three, or one sent out
+because its senior came down. In a plain season that is 1 + 3 − 1 = 3 new
+stubs. The same Regionalliga stubs also fill the ÖFB-Cup's first round.
+
+**Reserve sides.** FC Liefering (the reserve of Red Bull Salzburg), Rapid Wien
+II, Sturm Graz II and Austria Wien II (Young Violets) play in 2. Liga with
+`reserve_of` pointing at their seniors. A reserve never takes the promotion
+place, and it does not enter the ÖFB-Cup. If it finishes 14th–16th it reads
+`RELEGATED` and leaves the floor. If its senior is relegated into 2. Liga, the
+reserve leaves the playable pyramid and reads
+`RELEGATED · SENIOR ENTERED THE TIER`.
+
+**Europe.** At frozen rank 13, 1st goes to the Champions League play-off
+(champions path), 2nd to the Champions League second qualifying round (league
+path), the ÖFB-Cup winner to the Europa League third qualifying main path, 3rd
+to the Conference League second qualifying main path, and the play-off winner
+to the second Conference League second qualifying main path place. The five
+Austrian stubs become real Bundesliga clubs. Season one keeps the frozen
+entrants; season two refills the same shape from the live table, cup and
+play-off; from season three the shape can move with the live coefficients. The
+full list is [UEFA club competitions](uefa).
+
+**Registration.** EU and EEA players are exempt, and Austria has no
+labour-permit floor. The domestic list is the standard 25, with no non-EU cap
+on the list or on the pitch. Windows run 23 June–3 September and
+3 January–8 February. The detail is
+[Registration and associations](registration).
+
+**A known simplification.** The house yellow-card table stays. The table order
+is the Austrian head-to-head chain above. The Regionalliga is not a playable
+league. The voluntary *Österreichertopf* TV-money bonus, the pre-2026/27 points
+halving (and its half-point tiebreak), an Austrian Supercup and women's leagues
+are out of scope ([DR-20261221-02](dr-20261221-02)).
+
 ### Polish place bands (2026/27)
 
 | Competition | Automatic up | Play-off | Automatic down |
@@ -1528,7 +1647,10 @@ cups, Primera B and Federal A stay out of scope
 only, and the Greek Cup ships as a knockout rather than a league phase
 ([DR-20261217-03](dr-20261217-03)). Czechia's ČFL and MSFL stay cup stubs
 only, the 7th–10th prize bracket is not played, and there is no Czech Super Cup
-([DR-20261217-04](dr-20261217-04)). Norway's PostNord-ligaen stays cup stubs
+([DR-20261217-04](dr-20261217-04)). Austria's Regionalliga stays cup stubs
+only, the voluntary *Österreichertopf* bonus is not run, the old points halving
+is not played, and there is no Austrian Supercup
+([DR-20261221-02](dr-20261221-02)). Norway's PostNord-ligaen stays cup stubs
 only, the OBOS-ligaen 14th-place barrage is not played, and there is no
 Norwegian Super Cup ([DR-20261219-01](dr-20261219-01)). Poland's II liga and III
 liga stay cup stubs only, the *Młodzieżowiec* under-22 incentive is not run,
