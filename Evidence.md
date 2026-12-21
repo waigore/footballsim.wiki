@@ -56,9 +56,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1882 UX: Turkey on every nation, league, cup, Super Cup, Europe and registration surface | ready for review (merged #2128, #2130, #2133, #2136, #2143) | [evidence/issue-1882](evidence/issue-1882) |
 | #1878 Turkish leagues through 1. Lig + domestic cups + UEFA (container; #1879 wiki, #1880 data, #1881 sim, #1882 UX) | ready for review (sim #1881 and wiki #1879 done; UX #1882 merged #2128, #2130, #2133, #2136) | [evidence/issue-1878](evidence/issue-1878) |
 | #1892 Czech leagues through Chance Národní Liga + MOL Cup + UEFA (container; #1893 wiki, #1894 data, #1895 sim, #1896 UX) | ready for review (merged #2090, #2091, #2092, #2110, #2188, #2190, #2192, #2193, #2199, #2202; mobile hardware not exercised) | [evidence/issue-1892](evidence/issue-1892) |
-| #1893 Wiki: Czechia nation, MOL Cup, FAČR, LFA H2H, UEFA rank 9 | ready for review (wiki pushed; merged #2199) | [evidence/issue-1893](evidence/issue-1893) |
+| #1893 Wiki: Czechia nation, MOL Cup, FAČR, LFA H2H, UEFA rank 9 | ready for review (wiki pushed; merged #2199, #2212) | [evidence/issue-1893](evidence/issue-1893) |
 | #1894 Data: Czech CZ1/CZ2/CZC seed, B-teams, UEFA stubs, market rows | ready for review (merged #2110, #2090, #2192, #2193) | [evidence/issue-1894](evidence/issue-1894) |
-| #1895 Sim: Czech split, barrages, B-teams, MOL Cup, H2H, 5-non-EU, UEFA CZE | ready for review (merged #2188, #2190, #2192, #2193) | [evidence/issue-1895](evidence/issue-1895) |
+| #1895 Sim: Czech split, barrages, B-teams, MOL Cup, H2H, 5-non-EU, UEFA CZE | ready for review (merged #2188, #2190, #2192, #2193; cap aligned in #2212) | [evidence/issue-1895](evidence/issue-1895) |
 | #1896 UX: Czech table bands, cup, labels, matchday cap cue | ready for review (merged #2199, #2202) | [evidence/issue-1896](evidence/issue-1896) |
 | #1886 Greek leagues through Super League 2 + domestic cups + UEFA (container; #1887–#1890) | ready for review | [evidence/issue-1886](evidence/issue-1886) |
 | #1887 Wiki: Greek Super League 1 / 2, cups, non-EU rules, head-to-head, UEFA rank 12 | ready for review (wiki + merged #1944, #2051) | [evidence/issue-1887](evidence/issue-1887) |

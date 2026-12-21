@@ -23,14 +23,14 @@ formal checks are green.
 | B-team drop with senior, `SENIOR ENTERED THE TIER`, closed floor of two into the MOL Cup pool | `ReserveFloor.CZECH` (#2190) | `test_czech_barrage.gd` |
 | MOL Cup 48-club stagger, single legs, neutral final, no Super Cup | `LeagueCupPoolGreece.CZECHIA` (#2193) | `test_czech_cups.gd` |
 | UEFA: Chance Liga places + MOL Cup to the UEL play-off, live refill | `LeagueEuropePicks` / `LeagueEuropeEntries` (#2193) | `test_czech_cups.gd` |
-| 5-non-EU sheet on the XI, bench and subs; relaxes only to keep seven | `LineupSheetCap` (#2192) | `test_czech_lineup.gd` |
+| 5-non-EU on-pitch cap on the XI and live subs; relaxes only to keep seven | `LineupSheetCap` (#2192, aligned in #2212) | `test_czech_lineup.gd` |
 
 Formal verification (`data/*_constraints.json`, oracle tests):
 
 - `C-GEOM-12`: the 6/4/6 one-leg split; `test_the_oracle_flags_a_missing_lock`.
 - `C-GEOM-04`: the barrage swap balances; `test_the_pyramid_swaps_equal_sizes_and_balances`.
 - `C-GEOM-05`: the 48-club MOL Cup field; `test_the_cup_geometry_holds_for_the_mol_cup`.
-- `C-LINEUP-13`: the Czech sheet; `test_the_sheet_predicate_flags_a_sixth_non_eu_czech_starter`.
+- `C-LINEUP-13`: the Czech on-pitch cap; `test_a_czech_live_sub_keeps_five_non_eu_on_the_pitch`.
 
 Lint and graph checks passed on every PR. The played season and its screenshots
 are on [#1892](issue-1892).
