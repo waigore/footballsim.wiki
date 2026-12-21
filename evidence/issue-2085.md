@@ -1,7 +1,7 @@
 # Evidence — issue #2085
 
 - Issue: https://github.com/waigore/footballsim/issues/2085
-- PRs: https://github.com/waigore/footballsim/pull/2172 (merged), https://github.com/waigore/footballsim/pull/2174 (open, auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/2172 (merged), https://github.com/waigore/footballsim/pull/2174 (merged)
 - Platform(s) exercised: headless test runner on Linux (test-only change; no gameplay or UI behaviour)
 
 ## Expected
