@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1889
 - Parent: https://github.com/waigore/footballsim/issues/1886
-- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099), [#2105](https://github.com/waigore/footballsim/pull/2105) (open)
+- PRs: [#1950](https://github.com/waigore/footballsim/pull/1950), [#2002](https://github.com/waigore/footballsim/pull/2002), [#2004](https://github.com/waigore/footballsim/pull/2004), [#2007](https://github.com/waigore/footballsim/pull/2007), [#2013](https://github.com/waigore/footballsim/pull/2013), [#2011](https://github.com/waigore/footballsim/pull/2011), [#2024](https://github.com/waigore/footballsim/pull/2024), [#2010](https://github.com/waigore/footballsim/pull/2010), [#2027](https://github.com/waigore/footballsim/pull/2027), [#2003](https://github.com/waigore/footballsim/pull/2003) (all merged); gap-fix PRs [#2098](https://github.com/waigore/footballsim/pull/2098), [#2099](https://github.com/waigore/footballsim/pull/2099), [#2105](https://github.com/waigore/footballsim/pull/2105) (merged)
 - Platform(s) exercised: headless gd-tools + constraints lint (macOS)
 
 ## Expected
@@ -80,8 +80,56 @@ All 35 domains and the cross-domain pass passed.
 | Cup and Super Cup pools | #2011 |
 | EPO non-EU registration + matchday sheet | #2010, #2027 |
 
+## Gap-fix PRs (all merged)
+
+| PR | Content |
+|----|---------|
+| [#2097](https://github.com/waigore/footballsim/pull/2097) | seed calendar, ESPN identities and Big-4 ratings, band-locked H2H, Greek formal splits |
+| [#2098](https://github.com/waigore/footballsim/pull/2098) | Super League 1/2 swap, B-team skip/drop/refill, Greek cup routing, Europa League play-off slot |
+| [#2099](https://github.com/waigore/footballsim/pull/2099) | non-EU repair, U23 birth-date admission, bench and live-sub five-non-EU cap |
+| [#2105](https://github.com/waigore/footballsim/pull/2105) | Greek cup and tier maps, cup screens on `LeagueCupActive.ids` |
+| [#2109](https://github.com/waigore/footballsim/pull/2109) | H2H stays inside post-split bands, RULES tiebreak captions, geometry registry scopes |
+| [#2112](https://github.com/waigore/footballsim/pull/2112) | non-EU list repair keeps keeper floors |
+| [#2187](https://github.com/waigore/footballsim/pull/2187) | lineup predicate `C-LINEUP-13` for the five-non-EU matchday sheet |
+
+## Re-verified on main (21 Dec 2026)
+
+All gap-fix PRs are merged. Checks re-run on current `main` (after the
+LeagueSeason layer refactors), macOS headless:
+
+```text
+$ gd-tools test tests/test_greece_calendar.gd tests/test_greece_europe.gd \
+    tests/test_greece_non_eu.gd tests/test_greece_pyramid.gd \
+    tests/test_greece_registration_ui.gd tests/test_greece_ux_labels.gd \
+    tests/test_season_geometry_constraints.gd tests/test_league_cups.gd
+[OK] All 82 test(s) passed.
+
+$ gd-tools test tests/test_greece_non_eu.gd tests/test_greece_registration_ui.gd \
+    tests/test_lineup_constraints.gd tests/test_turkey_registration.gd   # with #2187
+[OK] All 71 test(s) passed.
+
+$ python3 tools/constraints/domain_season_geometry.py --check --plants \
+    --alloy tools/formal/season_geometry/model.als \
+    --oracle scripts/sim/league/geometry_constraints.gd --print-summary
+13 predicates, 13 with tiers, 0 deferred, 12 plants, 1 controls, 6 alloy maps
+
+$ python3 tools/constraints/run_constraints_lint.py
+All 35 domains and the cross-domain pass passed.
+
+$ python3 tools/seed/pl_snapshot.py verify
+seed: 68 competitions, 1813 clubs, 35474 players ... GSL,GSL2,GFC,GSC ...
+verify: OK
+```
+
 ## Notes
 
-Gap-fix PRs #2098, #2099 and #2105 are open; this page will be marked ready once they
-merge. Screens and labels are on #1890.
+Every review gap is closed on `main`: Super League 1/2 swap, B-team promotion
+skip, parent-relegation drop and closed-floor refill; Greece in
+`COUNTRY_LEAGUES`/`LEAGUE_TIER`; third-place and lower-tier cup winners keep the
+Europa League play-off slot; H2H stays inside post-split bands with the
+regular-season finish step; non-EU repair, U23 birth-date admission, and the
+bench / live-substitution five-non-EU cap. Formal coverage: season geometry
+(C-GEOM-04/05/10/12), market (C-PERMIT-03 Greek caps), UEFA access (C-UEFA-09/10
+over every active association, Greece included) and the new lineup predicate
+C-LINEUP-13 ([Lineup constraints](../Lineup-constraints)). Ready for review.
 Container evidence: https://github.com/waigore/footballsim/wiki/evidence/issue-1886

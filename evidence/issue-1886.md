@@ -22,13 +22,13 @@ Formal geometry / market / lineup checks stay green. Seed data carries a real
 | Slice | Page | Status |
 |-------|------|--------|
 | Wiki | [evidence/issue-1887](issue-1887) | ready for review |
-| Data | [evidence/issue-1888](issue-1888) | gap fixes open (#2097) |
-| Simulation + formal | [evidence/issue-1889](issue-1889) | gap fixes open (#2098, #2099, #2105) |
-| Screens | [evidence/issue-1890](issue-1890) | gap fix open (#2105) |
+| Data | [evidence/issue-1888](issue-1888) | ready for review |
+| Simulation + formal | [evidence/issue-1889](issue-1889) | ready for review |
+| Screens | [evidence/issue-1890](issue-1890) | ready for review |
 
 Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-03
 
-### Gap-fix PRs (open)
+### Gap-fix PRs (merged)
 
 | Slice | PR | Content |
 |-------|----|---------|
@@ -113,8 +113,50 @@ UX: [#2014](https://github.com/waigore/footballsim/pull/2014),
 [#2023](https://github.com/waigore/footballsim/pull/2023),
 [#2022](https://github.com/waigore/footballsim/pull/2022)
 
+Further gap fixes (merged): [#2108](https://github.com/waigore/footballsim/pull/2108), [#2109](https://github.com/waigore/footballsim/pull/2109), [#2112](https://github.com/waigore/footballsim/pull/2112), [#2113](https://github.com/waigore/footballsim/pull/2113), [#2187](https://github.com/waigore/footballsim/pull/2187).
+
+## Re-verified on main (21 Dec 2026)
+
+All gap-fix PRs are merged. Checks re-run on current `main` (after the
+LeagueSeason layer refactors), macOS headless:
+
+```text
+$ gd-tools test tests/test_greece_calendar.gd tests/test_greece_europe.gd \
+    tests/test_greece_non_eu.gd tests/test_greece_pyramid.gd \
+    tests/test_greece_registration_ui.gd tests/test_greece_ux_labels.gd \
+    tests/test_season_geometry_constraints.gd tests/test_league_cups.gd
+[OK] All 82 test(s) passed.
+
+$ gd-tools test tests/test_greece_non_eu.gd tests/test_greece_registration_ui.gd \
+    tests/test_lineup_constraints.gd tests/test_turkey_registration.gd   # with #2187
+[OK] All 71 test(s) passed.
+
+$ python3 tools/constraints/domain_season_geometry.py --check --plants \
+    --alloy tools/formal/season_geometry/model.als \
+    --oracle scripts/sim/league/geometry_constraints.gd --print-summary
+13 predicates, 13 with tiers, 0 deferred, 12 plants, 1 controls, 6 alloy maps
+
+$ python3 tools/constraints/run_constraints_lint.py
+All 35 domains and the cross-domain pass passed.
+
+$ python3 tools/seed/pl_snapshot.py verify
+seed: 68 competitions, 1813 clubs, 35474 players ... GSL,GSL2,GFC,GSC ...
+verify: OK
+```
+
+### Seed spot checks (`data/pl_seed.sqlite`)
+
+```text
+GSL matchday 1   2026-08-22    GSL matchday 26  2027-03-20  (7 fixtures each)
+GSL clubs 14, GSL2 clubs 16
+GSL2 reserves: PAOK B -> GRE-PAOK1, Olympiacos B -> GRE-OLY2,
+               Asteras Tripolis B -> GRE-AST1
+fc_sheet-matched players: AEK 21, PAOK 20, Olympiacos 18, Panathinaikos 17
+non-Greek players present at every Super League 1 club (8-21 per club)
+GRE-AA1 / GRE-OLY1 / GRE-OFI1 / GRE-PAO1 / GRE-PAN1 UEFA stubs: none left
+```
+
 ## Notes
 
-Status: container returned to `todo` after verification; gap fixes are in open
-PRs #2097, #2098 and #2099. Container can be marked ready only after they merge
-and verification passes.
+All four sub-issues' review gaps are closed on `main` and every gap-fix PR is
+merged. #1887 (wiki) is verified and closed. Ready for review.

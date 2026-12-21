@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1888
 - Parent: https://github.com/waigore/footballsim/issues/1886
-- PRs: [#1945](https://github.com/waigore/footballsim/pull/1945) (merged), [#2097](https://github.com/waigore/footballsim/pull/2097) (gap-fix PR)
+- PRs: [#1945](https://github.com/waigore/footballsim/pull/1945) (merged), [#2097](https://github.com/waigore/footballsim/pull/2097) (merged)
 - Platform(s) exercised: headless seed verify + gd-tools + constraints (macOS)
 
 ## Expected
@@ -57,7 +57,59 @@ $ python3 tools/constraints/domain_season_geometry.py --check --plants \
 [#1945](https://github.com/waigore/footballsim/pull/1945) — seed Greek
 GSL/GSL2, GFC/GSC and UEFA GRE access.
 
+## Gap-fix PRs (all merged)
+
+| PR | Content |
+|----|---------|
+| [#2097](https://github.com/waigore/footballsim/pull/2097) | seed calendar, ESPN identities and Big-4 ratings, band-locked H2H, Greek formal splits |
+| [#2109](https://github.com/waigore/footballsim/pull/2109) | H2H stays inside post-split bands, RULES tiebreak captions, geometry registry scopes |
+| [#2113](https://github.com/waigore/footballsim/pull/2113) | generated Super League 1 regular season ends in March |
+
+## Re-verified on main (21 Dec 2026)
+
+All gap-fix PRs are merged. Checks re-run on current `main` (after the
+LeagueSeason layer refactors), macOS headless:
+
+```text
+$ gd-tools test tests/test_greece_calendar.gd tests/test_greece_europe.gd \
+    tests/test_greece_non_eu.gd tests/test_greece_pyramid.gd \
+    tests/test_greece_registration_ui.gd tests/test_greece_ux_labels.gd \
+    tests/test_season_geometry_constraints.gd tests/test_league_cups.gd
+[OK] All 82 test(s) passed.
+
+$ gd-tools test tests/test_greece_non_eu.gd tests/test_greece_registration_ui.gd \
+    tests/test_lineup_constraints.gd tests/test_turkey_registration.gd   # with #2187
+[OK] All 71 test(s) passed.
+
+$ python3 tools/constraints/domain_season_geometry.py --check --plants \
+    --alloy tools/formal/season_geometry/model.als \
+    --oracle scripts/sim/league/geometry_constraints.gd --print-summary
+13 predicates, 13 with tiers, 0 deferred, 12 plants, 1 controls, 6 alloy maps
+
+$ python3 tools/constraints/run_constraints_lint.py
+All 35 domains and the cross-domain pass passed.
+
+$ python3 tools/seed/pl_snapshot.py verify
+seed: 68 competitions, 1813 clubs, 35474 players ... GSL,GSL2,GFC,GSC ...
+verify: OK
+```
+
+### Seed spot checks (`data/pl_seed.sqlite`)
+
+```text
+GSL matchday 1   2026-08-22    GSL matchday 26  2027-03-20  (7 fixtures each)
+GSL clubs 14, GSL2 clubs 16
+GSL2 reserves: PAOK B -> GRE-PAOK1, Olympiacos B -> GRE-OLY2,
+               Asteras Tripolis B -> GRE-AST1
+fc_sheet-matched players: AEK 21, PAOK 20, Olympiacos 18, Panathinaikos 17
+non-Greek players present at every Super League 1 club (8-21 per club)
+GRE-AA1 / GRE-OLY1 / GRE-OFI1 / GRE-PAO1 / GRE-PAN1 UEFA stubs: none left
+```
+
 ## Notes
 
-Gap-fix PR #2097 is open; this page will be marked ready once it merges.
+All three review gaps are closed: the regular season ends 20 March 2027 so the
+ten post-split rounds fit; Big-4 cards come from `data/fc_sheet.csv` and non-EU
+players are seeded; reserve-side and 50-club Greek Cup field checks are in the
+season-geometry registry (C-GEOM-04/05/10/12). Ready for review.
 Container evidence: https://github.com/waigore/footballsim/wiki/evidence/issue-1886
