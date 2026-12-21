@@ -16,6 +16,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2084 Refactor: Migrate domain-fixture test suites off LeagueSeason | ready for review (merged #2158, #2159, #2160, #2161, #2164, #2165–#2171) | [evidence/issue-2084](evidence/issue-2084) |
 | #2085 Refactor: Migrate remaining suites onto LeagueSeason chain layers | ready for review (merged #2172, #2174, #2175, #2182) | [evidence/issue-2085](evidence/issue-2085) |
 | #2080 Refactor: Match engine narrow doors and dead-code sweep | ready for review | [evidence/issue-2080](evidence/issue-2080) |
+| #2083 Refactor: Match engine narrow doors and folds: dugout, marking, contact, pass volume, stamina, and clip wait | ready for review (merged #2218, #2220, #2221, #2222, #2224) | [evidence/issue-2083](evidence/issue-2083) |
 | #2132 chore(perf): ratchet query ceilings | ready for review (merged #2135) | [evidence/issue-2132](evidence/issue-2132) |
 | #2081 Refactor: Match engine duel/keeper doors and retire attr_envelope.gd | ready for review (merged #2123) | [evidence/issue-2081](evidence/issue-2081) |
 | #2114 CI tier 2: gate failed on main | ready for review (merged #2122, #2126) | [evidence/issue-2114](evidence/issue-2114) |
