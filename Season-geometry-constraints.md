@@ -54,7 +54,7 @@ stubs so the league holds 16. The Greek Football Cup's 50-club field is a
 the `C-GEOM-08` per-association reading. Those rows change when the sim issue
 lands the proof.
 
-**Czechia (agreed on #1892, proof on the sim issue).** Chance Liga uses the same
+**Czechia (proved on #1895).** Chance Liga uses the same
 per-band reading of `C-GEOM-12`: after matchday 30 the table locks into three
 disjoint bands of 6, 4 and 6; the championship and relegation bands each play
 five single-round-robin matchdays inside the band (top three host three, bottom
@@ -67,7 +67,9 @@ finish or a parent drop reads `RELEGATED` (the parent drop adds
 `SENIOR ENTERED THE TIER`), and the division refills to 16. The MOL Cup's
 48-club field is a `C-GEOM-05` pool, its lower hosting is `C-GEOM-06`, Czechia
 ships no Super Cup, and the rank-9 cup slot is the `C-GEOM-08` per-association
-reading. Those rows change when the sim issue lands the proof.
+reading. `C-GEOM-12` proves the 6/4/6 one-leg split from `cz1_split_lock`,
+`C-GEOM-05` checks the 48-club MOL Cup field, and the barrage and reserve rows
+run on the live season settle.
 
 **Austria (agreed on #1897, proof on the sim issue).** The Austrian Bundesliga
 uses the same per-band reading of `C-GEOM-12`, and the shared rewrite takes a

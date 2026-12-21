@@ -136,8 +136,8 @@ month-days and are labelled `generated`.
 nationality list, and there is no labour-permit floor. The domestic A-list is
 the standard 25, with no extra non-EU cap on the list. A matchday in Chance
 Liga, Chance Národní Liga or the MOL Cup may have at most 5 non-EU players on
-the pitch at once. The limit is checked on the starting eleven and at every
-live substitution. It gives way only when enforcing it would leave fewer than
+the pitch at once. The limit is checked on the starting eleven, and the named bench and every
+live substitution read the same five-player allowance (`C-LINEUP-13`). It gives way only when enforcing it would leave fewer than
 seven selectable players, so the seven-player floor never fires because of the
 cap. An injury-forced replacement still obeys the cap: the club plays short
 rather than fielding a sixth non-EU player, and the lineup cue names the reason.
