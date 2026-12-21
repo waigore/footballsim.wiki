@@ -1,7 +1,7 @@
 # Evidence — issue #2177
 
 - Issue: https://github.com/waigore/footballsim/issues/2177
-- PRs: https://github.com/waigore/footballsim/pull/2183, https://github.com/waigore/footballsim/pull/2184, https://github.com/waigore/footballsim/pull/2185 (merged); https://github.com/waigore/footballsim/pull/2191 (capture); bridge PR for #2181
+- PRs: https://github.com/waigore/footballsim/pull/2183, https://github.com/waigore/footballsim/pull/2184, https://github.com/waigore/footballsim/pull/2185 (merged); https://github.com/waigore/footballsim/pull/2191 (merged); https://github.com/waigore/footballsim/pull/2200 (bridge)
 - Sub-issues: [#2178](evidence/issue-2178), [#2179](evidence/issue-2179), [#2180](evidence/issue-2180), [#2181](evidence/issue-2181)
 - Design: [DR-20261221-03](dr-20261221-03) · Constraints: [Match trace constraints](match-trace-constraints)
 - Platform(s) exercised: macOS desktop (windowed + headless); mobile through the debug export presets.

@@ -1,7 +1,7 @@
 # Evidence — issue #2180
 
 - Issue: https://github.com/waigore/footballsim/issues/2180
-- PRs: https://github.com/waigore/footballsim/pull/2191
+- PRs: https://github.com/waigore/footballsim/pull/2191 (merged)
 - Part of: [issue #2177](evidence/issue-2177) · Design: [DR-20261221-03](dr-20261221-03)
 - Platform(s) exercised: macOS desktop 1600×900 (windowed drive); touch pill and soft keyboard covered by unit tests.
 

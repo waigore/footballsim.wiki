@@ -36,4 +36,4 @@ taps; only the `* Debug` export presets carry `debug_mode`.
 
 ## Notes
 The badge shows `DEBUG (bridge off)` when the port is taken; this is covered
-by `test_a_busy_port_turns_the_bridge_off_without_crashing` (PR for #2181).
+by `test_a_busy_port_turns_the_bridge_off_without_crashing` (#2200).

@@ -31,4 +31,4 @@ bit-identical (same seed, same result).
 
 ## Notes
 The ring caps at 500 and drops oldest first; `/breadcrumbs?limit=N` returns
-the newest N in time order (bridge PR for #2181).
+the newest N in time order (#2200).
