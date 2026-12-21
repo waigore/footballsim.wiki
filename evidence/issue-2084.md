@@ -4,6 +4,7 @@
 - PRs:
   - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites
   - https://github.com/waigore/footballsim/pull/2159 — batch 2: domestic pyramid suites
+  - https://github.com/waigore/footballsim/pull/2160 — batch 3: domestic cup suites
 - Platform(s) exercised: Linux headless (tests only; desktop and mobile share the same code)
 
 ## Expected
@@ -79,7 +80,41 @@ fixture; every migrated suite is free of direct `LeagueSeason` references.
 `league_season.gd` direct suites dropped from 119 to 108 and
 `pristine_seasons.gd` rose from 5 to 13, at the <=13 cap.
 
+### Batch 3 — domestic cup suites
+
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (866 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 10 files (max 64), 158 churn (max 2880), 9 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ python3 - <<'EOF' (direct suite counts from dep_graph)
+scripts/sim/league/league_season.gd: 110  (was 119)
+tests/support/cup_mint.gd: 9              (was 1; target <=13)
+scripts/sim/league/league_season_core.gd: 1
+scripts/sim/league/league_season_report.gd: 1
+scripts/sim/league/league_season_boot.gd: 9
+EOF
+
+$ grep -rn "\bLeagueSeason\b" <the 9 migrated cup suites>
+NO LEAF REFS
+
+$ gd-tools test --parallel 4 --timeout 600 <9 impacted suites>
+113 total / 113 passed / 0 failed (205.83s)
+```
+
+`TestCupMint` gained `create`, `open`, and `active` helpers. The nine named
+domestic cup suites now create, reopen, and read the active season through the
+fixture; every migrated suite is free of direct `LeagueSeason` references.
+`league_season.gd` direct suites dropped from 119 to 110 and `cup_mint.gd`
+rose from 1 to 9, under the <=13 cap.
+
 ## Notes
-- Batches 1 and 2 of 5 for #2084 are open; remaining batches (cups, UEFA, transfer market) are next.
+- Batches 1, 2, and 3 of 5 for #2084 are open; remaining batches (UEFA, transfer market) are next.
 - Behaviour-neutral test wiring only; no simulation or production code changed.
-- PRs #2158 and #2159 opened with squash auto-merge armed; issue stays `todo` until every batch merges.
+- PRs #2158, #2159, and #2160 opened with squash auto-merge armed; issue stays `todo` until every batch merges.
