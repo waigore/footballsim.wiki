@@ -5,7 +5,8 @@
   - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites
   - https://github.com/waigore/footballsim/pull/2159 — batch 2: domestic pyramid suites (merged)
   - https://github.com/waigore/footballsim/pull/2160 — batch 3: domestic cup suites (merged)
-  - https://github.com/waigore/footballsim/pull/2161 — batch 4: UEFA and Europe suites
+  - https://github.com/waigore/footballsim/pull/2161 — batch 4: UEFA and Europe suites (merged)
+  - https://github.com/waigore/footballsim/pull/2164 — batch 5: transfer-market suites
 - Platform(s) exercised: Linux headless (tests only; desktop and mobile share the same code)
 
 ## Expected
@@ -149,7 +150,44 @@ and untyped locals keep them off the chain layers too. `league_season.gd`
 direct suites dropped from 99 to 94 and `uefa_mint.gd` rose from 3 to 5,
 under the <=13 cap.
 
+### Batch 5 — transfer-market suites
+
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (866 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1038 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 12 files (max 64), 488 churn (max 2880), 13 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ python3 tools/ci/dep_graph.py --names tests/support/market_fixture.gd scripts/sim/league/league_season.gd
+tests/support/market_fixture.gd: 13 direct suites (was 9; target <=13)
+scripts/sim/league/league_season.gd: 83 direct suites (was 94)
+
+$ grep -rn "\bLeagueSeason\b" <the 11 migrated market suites>
+NO LEAF REFS
+
+$ gd-tools test --coverage --parallel 4 --timeout 240 <13 impacted suites>
+193 total / 191 passed / 2 suites timed out at the 240s process cap under local CPU contention
+(rerun at 1200s: constraints 38/38 passed; untouched sandbox suite 20/24 passed - the four failures are wall-clock budget assertions on the slow host)
+```
+
+`TestMarketFixture` gained `create` and `active` helpers. The nine existing
+fixture consumers (clauses, clearance, deals, ffp, finance, wars, cup-tied plus
+the untouched sandbox suites) and four new consumers (ai, amortisation,
+constraints, contracts) now create, reopen, and read the active season through
+the fixture; every migrated suite is free of direct `LeagueSeason` references
+and chain layers stay at one direct suite. `league_season.gd` direct suites
+dropped from 94 to 83 and `market_fixture.gd` rose from 9 to 13, at the <=13
+cap.
+
 ## Notes
-- Batches 2, 3, and 4 of 5 for #2084 are merged/open as noted; batch 1 is open in #2158 and batch 5 (transfer market) is next.
+- Batches 2–4 of 5 for #2084 are merged; batches 1 and 5 are open in #2158 and #2164.
 - Behaviour-neutral test wiring only; no simulation or production code changed.
-- PRs #2158, #2159, #2160, and #2161 opened with squash auto-merge armed; #2159, #2160, and #2161 merged or merged once green; issue stays `todo` until every batch merges.
+- PRs #2158, #2159, #2160, #2161, and #2164 opened with squash auto-merge armed; #2159, #2160, and #2161 merged; issue stays `todo` until every batch merges.

@@ -7,7 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #1903 Wiki: Polish Ekstraklasa / I liga, Puchar Polski, Superpuchar, H2H, UEFA rank 15 | ready for review (wiki pushed; merged #2162) | [evidence/issue-1903](evidence/issue-1903) |
-| #2084 Refactor: Migrate domain-fixture test suites off LeagueSeason | in progress (merged #2159, #2160; PRs #2158, #2161 open) | [evidence/issue-2084](evidence/issue-2084) |
+| #2084 Refactor: Migrate domain-fixture test suites off LeagueSeason | in progress (merged #2159, #2160, #2161; PRs #2158, #2164 open) | [evidence/issue-2084](evidence/issue-2084) |
 | #2080 Refactor: Match engine narrow doors and dead-code sweep | in progress (PR #2140 merged; PR #2147 open) | [evidence/issue-2080](evidence/issue-2080) |
 | #2132 chore(perf): ratchet query ceilings | ready for review (merged #2135) | [evidence/issue-2132](evidence/issue-2132) |
 | #2081 Refactor: Match engine duel/keeper doors and retire attr_envelope.gd | ready for review (merged #2123) | [evidence/issue-2081](evidence/issue-2081) |
