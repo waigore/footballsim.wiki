@@ -22,12 +22,12 @@ $ gh pr view 2118 --json state,mergedAt
 MERGED 2026-12-20T23:57:11Z
 
 $ gh pr list --state merged --search "2082" 
-#2149 MERGED 2026-12-21T02:34:30Z  refactor(league): widen season boot onto the chain core
+#2149 MERGED 2026-12-21T02:34:07Z  refactor(league): widen season boot onto the chain core
 #2150 MERGED 2026-12-21T01:42:59Z  refactor(league): widen season mint fixture onto the chain core
-#2151 MERGED 2026-12-21T02:12:45Z  refactor(league): widen market fixture onto the chain core
-#2152 MERGED 2026-12-21T02:01:40Z  refactor(league): widen friendlies fixture onto the chain core
-#2154 MERGED 2026-12-21T01:56:25Z  refactor(league): widen cup and UEFA fixtures onto the chain core
-#2155 MERGED 2026-12-21T02:20:40Z  refactor(league): widen pristine seasons fixture onto the chain core
+#2151 MERGED 2026-12-21T02:12:18Z  refactor(league): widen market fixture onto the chain core
+#2152 MERGED 2026-12-21T02:01:05Z  refactor(league): widen friendlies fixture onto the chain core
+#2154 MERGED 2026-12-21T01:54:56Z  refactor(league): widen cup and UEFA fixtures onto the chain core
+#2155 MERGED 2026-12-21T02:19:42Z  refactor(league): widen pristine seasons fixture onto the chain core
 #2156 MERGED 2026-12-21T02:45:03Z  refactor(league): widen rollover fixtures onto the chain core
 
 $ git log --oneline -8 origin/main
