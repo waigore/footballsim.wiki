@@ -5,6 +5,7 @@
   - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites
   - https://github.com/waigore/footballsim/pull/2159 — batch 2: domestic pyramid suites (merged)
   - https://github.com/waigore/footballsim/pull/2160 — batch 3: domestic cup suites (merged)
+  - https://github.com/waigore/footballsim/pull/2161 — batch 4: UEFA and Europe suites
 - Platform(s) exercised: Linux headless (tests only; desktop and mobile share the same code)
 
 ## Expected
@@ -114,7 +115,41 @@ fixture; every migrated suite is free of direct `LeagueSeason` references.
 `league_season.gd` direct suites dropped from 119 to 110 and `cup_mint.gd`
 rose from 1 to 9, under the <=13 cap.
 
+### Batch 4 — UEFA and Europe suites
+
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (866 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1038 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 6 files (max 64), 102 churn (max 2880), 5 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ python3 tools/ci/dep_graph.py --names tests/support/uefa_mint.gd scripts/sim/league/league_season.gd
+tests/support/uefa_mint.gd: 5 direct suites (was 3; target <=13)
+scripts/sim/league/league_season.gd: 94 direct suites (was 99)
+
+$ grep -rn "\bLeagueSeason\b" <the 5 migrated UEFA suites>
+NO LEAF REFS
+
+$ gd-tools test <the 5 impacted suites>
+56 total / 56 passed / 0 failed (126.10s)
+```
+
+`TestUefaMint` gained `create`, `open`, and `active` helpers. The five UEFA
+and Europe suites now create, reopen, and read the active season through the
+fixture; every migrated suite is free of direct `LeagueSeason` references,
+and untyped locals keep them off the chain layers too. `league_season.gd`
+direct suites dropped from 99 to 94 and `uefa_mint.gd` rose from 3 to 5,
+under the <=13 cap.
+
 ## Notes
-- Batches 2 and 3 of 5 for #2084 are merged; batch 1 is open in #2158 and remaining batches (UEFA, transfer market) are next.
+- Batches 2, 3, and 4 of 5 for #2084 are merged/open as noted; batch 1 is open in #2158 and batch 5 (transfer market) is next.
 - Behaviour-neutral test wiring only; no simulation or production code changed.
-- PRs #2158, #2159, and #2160 opened with squash auto-merge armed; #2159 and #2160 merged; issue stays `todo` until every batch merges.
+- PRs #2158, #2159, #2160, and #2161 opened with squash auto-merge armed; #2159, #2160, and #2161 merged or merged once green; issue stays `todo` until every batch merges.
