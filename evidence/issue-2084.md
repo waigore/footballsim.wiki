@@ -1,0 +1,49 @@
+# Evidence — issue #2084
+
+- Issue: https://github.com/waigore/footballsim/issues/2084
+- PRs:
+  - https://github.com/waigore/footballsim/pull/2158 — batch 1: friendlies, rollover, projection, South America suites
+- Platform(s) exercised: Linux headless (tests only; desktop and mobile share the same code)
+
+## Expected
+Domain test suites stop naming the leaf `LeagueSeason` directly and route season creation, typing, and reopening through the existing domain test fixtures, while every fixture stays at or below 13 direct suites and `league_season.gd` direct suites move down from its current count.
+
+## Proof
+### Logs
+```text
+$ python3 tools/ci/select_impacted_tests.py --check-complete
+graph impact complete (866 .gd files, 5 hubs)
+
+$ python3 tools/lint/lint_arch.py --require-rules-tests --base-ref origin/main
+arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
+
+$ python3 tools/lint/lint_no_comments.py
+All 1038 in-scope .gd files are comment-free.
+
+$ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 13 files (max 64), 284 churn (max 2880), 15 suites (max 38)
+estimate: under cap — OK to open one PR for this diff
+
+$ python3 - <<'EOF' (direct suite counts from dep_graph)
+scripts/sim/league/league_season.gd: 107  (was 119)
+tests/support/rollover_fixtures.gd: 11    (was 6; target <=13)
+tests/support/friendlies_fixture.gd: 5    (unchanged)
+scripts/sim/league/league_season_core.gd: 1
+scripts/sim/league/league_season_report.gd: 1
+scripts/sim/league/league_season_boot.gd: 6
+EOF
+
+$ grep -rn "\bLeagueSeason\b" <the 12 migrated suites>
+NO LEAF REFS
+
+$ gd-tools test --parallel 4 --timeout 240 <15 impacted suites>
+75 total / 70 passed / 5 timed out at the 240s process cap under shared-machine CPU contention
+(five heavy rollover suites rerun with --timeout 900: 72 passed / 0 failed)
+```
+
+Every migrated suite no longer references `LeagueSeason` directly. The 12 named batch-1 suites now use `TestFriendliesFixture` and `TestRolloverFixtures`; the rollover fixture gained `create`, `open_slug`, and `clear_active` helpers. `league_season.gd` direct suites dropped from 119 to 107, `rollover_fixtures.gd` rose from 6 to 11, and the chain layers each stay at one direct suite.
+
+## Notes
+- Batch 1 of 5 for #2084; remaining batches (domestic pyramids, cups, UEFA, transfer market) are next.
+- Behaviour-neutral test wiring only; no simulation or production code changed.
+- PR #2158 opened with squash auto-merge armed; issue stays `todo` until every batch merges.
