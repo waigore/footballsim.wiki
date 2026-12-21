@@ -60,7 +60,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #1882 UX: Turkey on every nation, league, cup, Super Cup, Europe and registration surface | ready for review (merged #2128, #2130, #2133, #2136, #2143) | [evidence/issue-1882](evidence/issue-1882) |
 | #1878 Turkish leagues through 1. Lig + domestic cups + UEFA (container; #1879 wiki, #1880 data, #1881 sim, #1882 UX) | ready for review (sim #1881 and wiki #1879 done; UX #1882 merged #2128, #2130, #2133, #2136) | [evidence/issue-1878](evidence/issue-1878) |
 | #1897 Austrian leagues through 2. Liga + ÖFB-Cup + UEFA (container; #1898 wiki, #1899 data, #1900 sim, #1901 UX) | ready for review (merged #2196, #2206, #2209, #2210, #2211; mobile hardware not exercised) | [evidence/issue-1897](evidence/issue-1897) |
-| #1898 Wiki: Austrian Bundesliga / 2. Liga, ÖFB-Cup, UECL play-off, H2H, UEFA rank-13 | ready for review (wiki pushed; merged #2210) | [evidence/issue-1898](evidence/issue-1898) |
+| #1898 Wiki: Austrian Bundesliga / 2. Liga, ÖFB-Cup, UECL play-off, H2H, UEFA rank-13 | closed after review (wiki pushed; merged #2210, #2217) | [evidence/issue-1898](evidence/issue-1898) |
 | #1899 Data: Seed Austrian ABL/AL2, OFC, market rules, migrate AUT UEFA stubs | ready for review (merged #2196, #2210) | [evidence/issue-1899](evidence/issue-1899) |
 | #1900 Sim: Austrian pyramid, 6/6 split, UECL play-off, B-teams, ÖFB-Cup, H2H, UEFA AUT | ready for review (merged #2206, #2209, #2210) | [evidence/issue-1900](evidence/issue-1900) |
 | #1901 UX: Austria on nation, league, UECL play-off, cup and Europe surfaces | ready for review (merged #2211) | [evidence/issue-1901](evidence/issue-1901) |
