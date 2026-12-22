@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1878
 - Sub-issues: [#1879](https://github.com/waigore/footballsim/issues/1879), [#1880](https://github.com/waigore/footballsim/issues/1880), [#1881](https://github.com/waigore/footballsim/issues/1881), [#1882](https://github.com/waigore/footballsim/issues/1882)
-- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124), [#2127](https://github.com/waigore/footballsim/pull/2127), [#2128](https://github.com/waigore/footballsim/pull/2128), [#2130](https://github.com/waigore/footballsim/pull/2130), [#2133](https://github.com/waigore/footballsim/pull/2133), [#2136](https://github.com/waigore/footballsim/pull/2136) (all merged)
-- Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux)
+- PRs: [#1891](https://github.com/waigore/footballsim/pull/1891), [#1937](https://github.com/waigore/footballsim/pull/1937), [#1938](https://github.com/waigore/footballsim/pull/1938), [#1939](https://github.com/waigore/footballsim/pull/1939), [#1941](https://github.com/waigore/footballsim/pull/1941), [#1942](https://github.com/waigore/footballsim/pull/1942), [#2001](https://github.com/waigore/footballsim/pull/2001), [#2006](https://github.com/waigore/footballsim/pull/2006), [#2073](https://github.com/waigore/footballsim/pull/2073), [#2100](https://github.com/waigore/footballsim/pull/2100), [#2101](https://github.com/waigore/footballsim/pull/2101), [#2103](https://github.com/waigore/footballsim/pull/2103), [#2106](https://github.com/waigore/footballsim/pull/2106), [#2107](https://github.com/waigore/footballsim/pull/2107), [#2124](https://github.com/waigore/footballsim/pull/2124), [#2127](https://github.com/waigore/footballsim/pull/2127), [#2128](https://github.com/waigore/footballsim/pull/2128), [#2130](https://github.com/waigore/footballsim/pull/2130), [#2133](https://github.com/waigore/footballsim/pull/2133), [#2136](https://github.com/waigore/footballsim/pull/2136), [#2139](https://github.com/waigore/footballsim/pull/2139), [#2143](https://github.com/waigore/footballsim/pull/2143), [#2244](https://github.com/waigore/footballsim/pull/2244) (all merged)
+- Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux), desktop 1600×900 and phone 914×411 xvfb captures (Linux; re-shot 22 Dec 2026)
 
 ## Expected
 
@@ -134,7 +134,55 @@ $ python3 tools/constraints/check.py --all --check
 The impacted set (20 suites, 997 tests) passed locally with coverage: patch
 coverage 170/188 lines (90%).
 
+
+### Review gap fixes (#2139, #2143, #2244)
+
+- **Season 2+ Super Kupa semi-finals:** the draw reads the live field's slot
+  order ahead of the Season 1 pinned pairings, so the same four clubs qualifying
+  in a new order play Slot 1 v Slot 4 and Slot 3 v Slot 2 instead of replaying
+  the old match-ups (#2139).
+- **Turkish floor signings:** a Turkish signing is admitted while a club sits
+  below its 14/18 domestic floor so the list can build back up; foreign signings
+  stay blocked below the floor (#2139).
+- **28-slot list cues:** Squad List views and player repair prompts read the
+  competition ceiling (28 for `TSL`/`TL1`) and skip the homegrown floor where it
+  does not apply; academy promotion copy and the registration summary follow the
+  same rule, and the homegrown row is hidden when the floor is zero (#2143,
+  #2244).
+
+```text
+$ gd-tools test tests/test_league_cups.gd tests/test_turkey_registration.gd tests/test_turkey_ux.gd
+all passed
+
+$ python3 tools/lint/lint_no_comments.py
+All 1114 in-scope .gd files are comment-free.
+```
+
+### Screenshots — desktop 1600×900 and phone 914×411
+
+Captures were made from a generated `TSL` + `TL1` season with `TK`/`TSK` cups
+and UEFA on, dated 23 July 2026 with the Europa League second qualifying round
+drawn. The full table lives on [evidence/issue-1882](issue-1882).
+
+| Surface | Desktop | Phone |
+|---------|---------|-------|
+| New League wizard (Turkey, TSL/TL1) | ![desktop](images/issue-1882-wizard-1600.png) | ![phone](images/issue-1882-wizard-phone.png) |
+| Süper Lig table | ![desktop](images/issue-1882-table-tsl-1600.png) | ![phone](images/issue-1882-table-tsl-phone.png) |
+| 1. Lig table | ![desktop](images/issue-1882-table-tl1-1600.png) | ![phone](images/issue-1882-table-tl1-phone.png) |
+| Süper Lig Rules | ![desktop](images/issue-1882-rules-tsl-1600.png) | ![phone](images/issue-1882-rules-tsl-phone.png) |
+| 1. Lig Rules | ![desktop](images/issue-1882-rules-tl1-1600.png) | ![phone](images/issue-1882-rules-tl1-phone.png) |
+| Türkiye Kupası bracket | ![desktop](images/issue-1882-kupa-bracket-1600.png) | ![phone](images/issue-1882-kupa-bracket-phone.png) |
+| Süper Kupa sheet (neutral venues) | ![desktop](images/issue-1882-super-kupa-1600.png) | ![phone](images/issue-1882-super-kupa-phone.png) |
+| Europe hub (live Turkish clubs) | ![desktop](images/issue-1882-europe-1600.png) | ![phone](images/issue-1882-europe-phone.png) |
+| Europe — Europa League Q2 ties | ![desktop](images/issue-1882-europe-stage-1600.png) | ![phone](images/issue-1882-europe-stage-phone.png) |
+| Transfer Hub (Turkey TFF window row) | ![desktop](images/issue-1882-transfers-1600.png) | ![phone](images/issue-1882-transfers-phone.png) |
+| Club SQUAD LIST — Süper Lig (16 / 28, no HOMEGROWN row) | ![desktop](images/issue-1882-squad-list-1600.png) | ![phone](images/issue-1882-squad-list-phone.png) |
+| Club SQUAD LIST — 1. Lig (16 / 28, no HOMEGROWN row) | ![desktop](images/issue-1882-squad-list-tl1-1600.png) | ![phone](images/issue-1882-squad-list-tl1-phone.png) |
+| Club REGISTRATION — Süper Lig (14 (10+4), floor, Season 1 cup exemption) | ![desktop](images/issue-1882-registration-1600.png) | ![phone](images/issue-1882-registration-phone.png) |
+| Club REGISTRATION — 1. Lig (8 (6+2), floor, matchday 6-on-pitch cap, Season 1 cup exemption) | ![desktop](images/issue-1882-registration-tl1-1600.png) | ![phone](images/issue-1882-registration-tl1-phone.png) |
+
 ### Merged PR themes so far
+
 
 | Theme | PRs |
 |-------|-----|
@@ -155,11 +203,15 @@ coverage 170/188 lines (90%).
 | Super Kupa neutral venues on the bracket and cup page | #2130 |
 | Turkey cup pool rebuild and Super Kupa FIELD line | #2133 |
 | Super Kupa second semi-final venue at match time | #2136 |
+| Live Super Kupa slot order and Turkish floor signings | #2139 |
+| 28-slot squad-list ceiling and homegrown floor skip | #2143, #2244 |
 | e2e all-leagues leg budget with the twelfth nation | #1937 |
 
 ## Notes
 
 Status: ready for review. All sub-issues are done: wiki #1879 (closed),
-sim #1881 (evidence/issue-1881), data #1880 seeded in #1891, and UX #1882
-(evidence/issue-1882) merged in #2128, #2130, #2133 and #2136. Keep the
-container open for the review agent.
+data #1880 (evidence/issue-1880), sim #1881 (evidence/issue-1881) and UX #1882
+(evidence/issue-1882). The three review gaps are closed: live Super Kupa slot
+order and Turkish floor signings (#2139), the 28-slot squad list and
+homegrown-floor skip (#2143, #2244), and desktop/phone captures above. Ready
+for the review agent.
