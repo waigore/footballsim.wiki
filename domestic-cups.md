@@ -71,6 +71,8 @@ their reserved dates ahead of friendly minting.
 | Ecuador | Copa Ecuador (`CEC`) | 32 | single-leg rounds, lower-tier hosts, neutral final | LIB group stage |
 | Chile | Copa Chile (`CCH`) | 32 | single-leg rounds, lower-tier hosts, neutral final | LIB group stage |
 | Australia | Australia Cup (`AUC`) | 32 | 5 single-leg rounds (R32–SF lower-tier hosts, neutral AAMI Park final) | ACL Two group stage (display) |
+| Japan | Emperor's Cup (`EMPC`) | 88 | 7 single-leg rounds, lower-tier hosts, New Year's Day final at MUFG Stadium | ACL Two group stage (display) |
+| Japan | Levain Cup (`LEVC`) | 60 | three-round 1st Round (four byes), two-leg QF and SF, single-match final at MUFG Stadium | no place |
 
 A country's cups are active when its **cups tick** is on in New League — the
 `CUPS` box beside that nation's floor select, default on — and its nation's
@@ -120,6 +122,8 @@ them (§Season two and later).
 | Copa Ecuador | Round 1 (all 32): 16 Serie A + 10 Serie B + 6 Segunda Categoría `ECU-*` stubs |
 | Copa Chile | Round 1 (all 32): 16 Primera División + 16 Primera B |
 | Australia Cup | Round of 32 (all 32 clubs enter): the 10 Australian A-League Men clubs + 1 Australian Championship winner slot stub + 21 state-federation `AUS-*` stubs. **New Zealand clubs (Wellington Phoenix, Auckland FC) are excluded.** Open single-pot draw each round; lower-league club hosts an A-League Men club through the semi-finals (same tier → first drawn); extra time then penalties; neutral Final at **AAMI Park, Melbourne** (10 Oct). Dates (2026/27): R32 22 Jul, R16 11 Aug, QF 20 Aug, SF 15 Sep, Final 10 Oct (+1 year per season). No Australian Super Cup. Season 2+ retains the same 10 + 22 pool ([DR-20261222-03](dr-20261222-03)) |
+| Emperor's Cup | Round 1: 48 `JPN-*` stubs (47 prefectural winners and 1 amateur seed, standing in for J3 and regional football; 24 ties). Round 2: those 24 winners + the 20 J1 and 20 J2 clubs (64 clubs, 32 ties). Then round 3, the round of 16, quarter-finals and semi-finals, all single matches. The lower-tier club hosts through the semi-finals (same division → the first club drawn). Extra time, then penalties. The final is one neutral match at MUFG Stadium (Japan National Stadium), Tokyo, on New Year's Day. Season one dates: R1 19 Aug, R2 26 Aug, R3 7 Oct, R16 9 Dec, QF 23 Dec, SF 27 Dec 2026, Final 1 Jan 2027. A save that runs J1 only still draws the seeded J2 clubs ([DR-20261222-07](dr-20261222-07)) |
+| Levain Cup | All 20 J1 + 20 J2 clubs + 20 J3 `JPN-*` stubs (60 clubs). **1st Round**, three single-match rounds: round 1 has 56 clubs (28 ties) while four clubs get a bye; round 2 adds the four bye clubs to the 28 winners (32 clubs, 16 ties); round 3 has 16 clubs (8 ties). The lower-division club hosts; same division → the club that finished lower last season hosts. A level 1st Round match plays extra time, then penalties. **Byes:** while the game has no Asian club competitions, the four byes go to the previous season's J1 1st–4th (season one: Kashima Antlers, Vissel Kobe, FC Machida Zelvia and Kashiwa Reysol, the four highest-ranked real 2026/27 Asian entrants). Once Asian competitions are live, the byes go to the Japanese clubs entered in them, best previous J1 finish first, topped up from the previous J1 table; there are always exactly four. **Prime Round:** the 8 survivors play two-leg quarter-finals and semi-finals (aggregate score, no away goals, extra time then penalties after the second leg) and a single-match final at MUFG Stadium, Tokyo (extra time, then penalties). Season one dates: R1 2 Sep, R2 29 Sep, R3 28 Oct, QF 11 and 15 Nov 2026, SF 24 and 28 Mar 2027, Final 8 May 2027. A J1-only save still draws the seeded J2 clubs ([DR-20261222-07](dr-20261222-07)) |
 
 A **stub** is a club record with a name, an association, colours and a playable
 rating band, and no licensed squad: the engine synthesises its eleven from that
@@ -318,6 +322,13 @@ European rollover pairs the cup winner with the most recently completed
 Eliteserien table ([Season §Calendar-year leagues (Norway)](season),
 [DR-20261219-01](dr-20261219-01)).
 
+Japan's cups run on the August–May cycle with its league. The Emperor's Cup
+plays its round of 16, quarter-finals and semi-finals in December and its final
+on 1 January, inside J1's winter break; the Levain Cup pauses between its
+November quarter-finals and its March semi-finals and holds its final on 8 May
+([Season §Japan on the August–May cycle](season),
+[DR-20261222-07](dr-20261222-07)).
+
 A cup date is fixed. When a cup tie shares a date with a league fixture, the
 **league** fixture yields: it is postponed to the next free midweek in its
 league's window, and the cup tie stays on its round date. The bracket and draw
@@ -370,6 +381,11 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - Copa do Brasil winner → Libertadores group stage
 - Copa Argentina winner → Libertadores group stage
 - Copa Colombia, Copa AUF Uruguay, Copa Ecuador and Copa Chile winners → Libertadores group stage
+
+Japan's Emperor's Cup winner is **painted** for the ACL Two group stage on the
+J1 table; there are no Asian club competitions yet, so it earns nothing
+continental. A winner already in J1's top four passes that place to J1 5th, and
+the Levain Cup carries no Asian place ([Season](season) §Japanese place bands).
 
 The South American cups fill CONMEBOL's group-stage slots the same way
 ([CONMEBOL club competitions](conmebol)); a South American cup

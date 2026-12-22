@@ -231,6 +231,24 @@ separate from both Europe and South America ([DR-20261222-03](dr-20261222-03)):
   COMPLETE` and rolling strictly `ALM`, `AUC` and the 12 `ALM` clubs without
   mutating European or South American competitions.
 
+### Japan on the August–May cycle
+
+J1 League (`J1L`), J2 League (`J2L`), the Emperor's Cup (`EMPC`) and the Levain
+Cup (`LEVC`) do not get a cycle of their own: they run on the same
+**August–May** cycle as Europe and roll over with it in June
+([DR-20261222-07](dr-20261222-07)).
+
+- **Season Start:** Japan groups with the `JUL 2026` epoch and counts with the
+  European tiers for the default start. Under a `JAN 2026` start Japan kicks
+  off forward in August 2026.
+- **Winter break:** no J1 or J2 matchday falls inside the break. Season one: J1
+  plays until 19 December 2026 and restarts on 13 February 2027; J2 plays until
+  13 December 2026 and restarts on 20 February 2027. Cup dates still stand in
+  the break (the Emperor's Cup final is on 1 January). Later seasons keep the
+  same month-days.
+- **Late finish:** J1's last matchday is 6 June 2027 and the J2 play-off final
+  is 5 June 2027, so Japan's season ends with the June rollover, not before it.
+
 ## Teams of Interest
 
 A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
@@ -1411,6 +1429,65 @@ down. A save running only one tier swaps nothing. Primera A opens on 25 January
   **Wellington Phoenix and Auckland FC are never eligible for AFC places** (they
   remain eligible for Premiers, Finals Series and Champions).
 
+### Japanese place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| J1 League (`J1L`) | — | — | 16th–18th → J2 League |
+| J2 League (`J2L`) | 1st–2nd | 3rd–6th (single-match semi-finals + final, one place, higher seed goes through on a draw) | none: 18th–20th read `RELEGATED` only |
+
+J1 League is a **20-club, 38-matchday** double round-robin with no split (380
+fixtures). Season one runs from 7 August 2026 to 6 June 2027 with a winter
+break after 19 December (back on 13 February). Season one's clubs are the
+2026/27 twenty: Avispa Fukuoka, Cerezo Osaka, Fagiano Okayama, FC Machida
+Zelvia, FC Tokyo, Gamba Osaka, JEF United Chiba, Kashima Antlers, Kashiwa
+Reysol, Kawasaki Frontale, Kyoto Sanga, Mito HollyHock, Nagoya Grampus,
+Sanfrecce Hiroshima, Shimizu S-Pulse, Tokyo Verdy, Urawa Red Diamonds,
+V-Varen Nagasaki, Vissel Kobe and Yokohama F. Marinos. 16th–18th go down
+directly to J2 ([DR-20261222-07](dr-20261222-07)).
+
+J2 League is a **20-club, 38-matchday** double round-robin with no split (380
+fixtures), from 8 August 2026 to 23 May 2027 with a winter break after 13
+December (back on 20 February). Season one's clubs are Albirex Niigata,
+Blaublitz Akita, Kataller Toyama, Hokkaido Consadole Sapporo, Fujieda MYFC, FC Imabari,
+Iwaki FC, Júbilo Iwata, Montedio Yamagata, Oita Trinita, RB Omiya Ardija,
+Sagan Tosu, Shonan Bellmare, Tegevajaro Miyazaki, Tochigi City, Tokushima
+Vortis, Vanraure Hachinohe, Vegalta Sendai, Ventforet Kofu and Yokohama FC.
+1st and 2nd go up automatically and 3rd–6th play for the third place. The
+bottom three read `RELEGATED` only, because J3 is cup stubs. Neither league
+carries reserve sides.
+
+- **Table order (J1 and J2):**
+  1. Points
+  2. Goal difference
+  3. Goals scored
+  4. Head-to-head among the tied clubs: points, then goal difference, then
+     goals scored
+  5. Fewest disciplinary points
+  6. A seeded drawing of lots (`save_seed | season_index | "J1L_LOTS"` or
+     `"J2L_LOTS" | club_id`)
+  - **Disciplinary points** (league matches only): yellow card 1; sending-off
+    for a second yellow 3 in total (replacing the two yellows); straight red 3;
+    yellow then straight red 4.
+- **The J1 Promotion Play-offs (`japan_playoff`).** Single-match semi-finals:
+  3rd hosts 6th and 4th hosts 5th. The final is one match hosted by the
+  higher-placed of the two winners. Every match is 90 minutes only: **if it is
+  level after 90 minutes, the club that finished higher in J2 goes through** —
+  no extra time and no penalties. Only the winner is promoted. Season one dates:
+  semi-finals 30 May 2027, final 5 June 2027 (later seasons keep the
+  month-days). The play-offs are skipped on a J1-only save. Club licensing is
+  out of scope, so every 3rd–6th club is eligible.
+- **Asian places (display only).** There are no Asian club competitions in the
+  game yet, so these bands are painted on the J1 table and earn nothing:
+  - J1 1st–3rd → **ACL Elite league stage (`ACLE`)**
+  - J1 4th → **ACL Elite preliminary stage (`ACLE PS`)**; a club that loses
+    there drops to ACL Two, so the band reads `ACLE PS / ACL2`
+  - Emperor's Cup winner → **ACL Two group stage (`ACL2`)**. A cup winner
+    already in J1's top four passes this place to J1 5th; a stub winner keeps
+    it. With the Emperor's Cup off, J1 5th takes it.
+- **A known simplification.** J3 is not a playable league, the Japanese Super
+  Cup and the early-2026 bridge tournament are left out, and club-licence
+  refusals never change who goes up or down.
 
 ### The play-offs
 

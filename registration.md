@@ -10,11 +10,12 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Eighteen associations ship with a playable league: England (FA), Spain (RFEF),
+Nineteen associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
-Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF), Argentina (AFA) and
-Australia (FA). Australia is the eighteenth licensed nation
+Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF), Argentina (AFA),
+Australia (FA) and Japan (JFA). Japan joins with
+[DR-20261222-07](dr-20261222-07). Australia is the eighteenth licensed nation
 ([DR-20261222-03](dr-20261222-03)). Norway is the seventeenth licensed nation and Poland the sixteenth. Austria is
 the fifteenth ([DR-20261221-02](dr-20261221-02)). Czechia is the fourteenth.
 Greece is the thirteenth. Turkey is
@@ -73,6 +74,7 @@ generated from the defaults and labelled `generated`.
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Australia (FA) | 24 June – 15 September 2026 | 12 January – 8 February 2027 |
+| Japan (JFA) | 29 June – 16 September 2026 | 1 February – 3 March 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
 
 Brazil's and Argentina's windows are **calendar-year aware**: their leagues run
@@ -314,6 +316,35 @@ stay outside `player_registration`) ([DR-20261222-03](dr-20261222-03)):
 - **Persistent breach sanction:** Any club still `provisional` over `salary_cap`
   at season settle books a **−6 pt** next-season points penalty (reusing the FFP
   penalty flow and `CLEAR PENDING` god door).
+
+### Japanese foreign-player rules (`J1L`, `J2L`)
+
+Japan caps foreign players **on the matchday squad, not on the list**
+([DR-20261222-07](dr-20261222-07)):
+
+| Rule | Limit |
+|------|-------|
+| Foreign players on the list | **unlimited** (no non-EU cap, no labour-permit floor) |
+| Foreign players in a J1 matchday squad | **at most 5** |
+| Foreign players in a J2 matchday squad | **at most 4** |
+| J.League Partner Nations | Thailand (`THA`), Vietnam (`VIE`), Myanmar (`MYA`), Cambodia (`CAM`), Singapore (`SIN`), Indonesia (`IDN`), Malaysia (`MAS`) and Qatar (`QAT`) — **not counted as foreign** |
+
+- **Who is foreign.** A player is foreign at a Japanese club when his
+  nationality is not Japanese and not one of the eight Partner Nations.
+- **The matchday squad** is the starting eleven plus the named bench. The cap
+  is checked when the squad is picked, so a substitute is already inside it.
+  If keeping the cap would leave a club with fewer than seven fit players, the
+  cap gives way by the smallest amount needed.
+- **Cups.** In the Emperor's Cup and the Levain Cup each club keeps its own
+  league's cap (5 for a J1 club, 4 for a J2 club). Stubs field a synthesised
+  eleven and have no cap.
+- **No list repair for foreigners.** Because the list is not capped, a foreign
+  signing is never left unregistered for being foreign; the domestic list is
+  otherwise the standard 25 with the under-21 exemption, and there is no
+  homegrown floor in v1.
+- **Windows** run 29 June – 16 September and 1 February – 3 March; later
+  seasons use the same month-days and are labelled `generated`. Free agents may
+  join at any time.
 
 ## Two layers: the list and the permit
 

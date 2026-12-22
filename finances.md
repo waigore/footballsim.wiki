@@ -291,3 +291,28 @@ cancel out, and neither line carries a deal. Retainers are capital, so they sit
 outside the FFP measure. A computer-made affiliation whose parent cannot afford
 the fee ends at that rollover instead of paying ([Feeder network
 constraints](feeder-network-constraints): `C-FEED-02`).
+
+## Japanese prize pools, windows and query ceilings (DR-20261222-07)
+
+- **Prize pools** (in `data/market_rules.json` §`prize`, stored in pounds like
+  every other amount; there is no yen display in v1):
+
+  | Competition | Pool |
+  |-------------|-----:|
+  | J1 League (`J1L`) | £20,000,000 |
+  | J2 League (`J2L`) | £4,000,000 |
+  | Emperor's Cup (`EMPC`) | £2,000,000 |
+  | Levain Cup (`LEVC`) | £1,500,000 |
+
+  The leagues pay by the normal place curve at the rollover; the cups pay a
+  round pot and a champion share like every other domestic cup. The J1
+  Promotion Play-offs pay no prize. Asian places are display only, so they pay
+  nothing.
+- **Transfer windows (Japan):** 29 June – 16 September 2026 and 1 February –
+  3 March 2027 (same month-days in generated seasons); free agents any time.
+- **Query-ceiling allowance:** adding Japan may raise the measured cold-open
+  query count of the catalogue-wide surfaces (`wiki:cup`, `league:cup`,
+  `league:bracket`, `league:cup_draw`, `league:cups`, `league:rules`,
+  `league:setup`, `league:wizard`, `wiki:league`, `wiki:team`) by **at most
+  +30**, only where actually measured. The tier-2 sweep then ratchets each
+  surface back to measured + 2, and every surface at 0 must stay at 0.
