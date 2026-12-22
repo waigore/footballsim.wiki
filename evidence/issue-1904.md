@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1904
 - Container: https://github.com/waigore/footballsim/issues/1902
-- PRs: https://github.com/waigore/footballsim/pull/2238 (merged), https://github.com/waigore/footballsim/pull/2241 (champion-hosted `SPP` rule, db_version 69)
+- PRs: https://github.com/waigore/footballsim/pull/2238 (merged), https://github.com/waigore/footballsim/pull/2246 (merged; champion-hosted `SPP` rule, db_version 69)
 - Platform(s) exercised: headless Godot 4.7 on Linux; the seed is shared by desktop and mobile builds.
 
 ## Expected
@@ -31,7 +31,7 @@ PP final: one leg with extra time, neutral at PGE Narodowy; winner -> UEL Q3MP
 - `data/market_rules.json`: `EKS` 2.0 / £18 / £19M, `PL1` 1.05 / £9 / £3M, `PP` £2.5M, `SPP` £800K.
 - `data/market_windows.json`: `POL` (`PZPN`) 2026-07-01..09-09 and 2027-01-18..02-27, with matching rolling defaults.
 - `data/youth_names.json`, `data/league_regions.json` and `data/league_setup_plants.json` have Poland rows.
-- The champion's ground: #2241 adds the `"champion"` cup host rule and sets the `SPP` final to it (season one keeps the Lech Poznań prior).
+- The champion's ground: #2246 adds the `"champion"` cup host rule and sets the `SPP` final to it (season one keeps the Lech Poznań prior).
 
 ### Tests
 

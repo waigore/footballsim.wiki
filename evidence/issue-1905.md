@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/1905
 - Container: https://github.com/waigore/footballsim/issues/1902
-- PRs: https://github.com/waigore/footballsim/pull/2241
+- PRs: https://github.com/waigore/footballsim/pull/2245 (merged; Europe picks, job and youth names), https://github.com/waigore/footballsim/pull/2247 (merged; I liga play-offs, PZPN H2H, C-GEOM-15), https://github.com/waigore/footballsim/pull/2246 (merged; Puchar Polski pools, champion-hosted Superpuchar). The first combined PR, https://github.com/waigore/footballsim/pull/2241, was closed and split in three to fit the CI shard budget.
 - Platform(s) exercised: headless Godot 4.7 on Linux, plus the xvfb capture harness; the sim is shared by desktop and mobile.
 
 ## Expected
