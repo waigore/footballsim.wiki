@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/1882
 - Parent: https://github.com/waigore/footballsim/issues/1878
 - PRs: [#2128](https://github.com/waigore/footballsim/pull/2128), [#2130](https://github.com/waigore/footballsim/pull/2130), [#2133](https://github.com/waigore/footballsim/pull/2133), [#2136](https://github.com/waigore/footballsim/pull/2136) (merged), [#2143](https://github.com/waigore/footballsim/pull/2143) (merged)
-- Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux), desktop 1600×900 and phone 914×411 xvfb captures, ux-vlm encyclopedia capture
+- Platform(s) exercised: headless gd-tools + constraints lint (macOS), CI tier 1 (Linux), desktop 1600×900 and phone 914×411 xvfb captures (Linux; re-shot 22 Dec 2026), ux-vlm encyclopedia capture
 
 ## Expected
 
@@ -50,7 +50,16 @@ the HOMEGROWN row for Turkey; `registrable`, projection, list submission and
 academy promotion follow the same cap.
 
 Screenshots were captured from a generated `TSL` + `TL1` season with the
-`TK`/`TSK` cups and UEFA on, at 1600×900 desktop and 914×411 phone poses.
+`TK`/`TSK` cups and UEFA on, at 1600×900 desktop and 914×411 phone poses. The
+surfaces flagged in review were re-shot on 22 Dec 2026 on the same kind of
+save, dated 23 July 2026 with the Europa League second qualifying round drawn:
+the Transfer Hub shows Turkey's TFF window row (`TURKEY · OPEN · CLOSES
+2026-09-12`); the Europe screens show the live Europa League Q2 tie Vojvodina
+vs Beşiktaş (both the hub's Tonight list and the qualifying board); and the
+club pages open cleanly with no overlay, showing `SLOTS 16 / 28` for both
+clubs, the foreign quotas `0 / 14 (10+4)` (Süper Lig) and `0 / 8 (6+2)` (1.
+Lig), the 1. Lig `MATCHDAY · MAX 6 FOREIGNERS ON PITCH` row, and the `SEASON 1
+CUP EXEMPTION` note, with the HOMEGROWN row absent from SQUAD LIST.
 
 | Surface | Desktop | Phone |
 |---------|---------|-------|
@@ -61,10 +70,13 @@ Screenshots were captured from a generated `TSL` + `TL1` season with the
 | 1. Lig Rules | ![desktop](images/issue-1882-rules-tl1-1600.png) | ![phone](images/issue-1882-rules-tl1-phone.png) |
 | Türkiye Kupası bracket | ![desktop](images/issue-1882-kupa-bracket-1600.png) | ![phone](images/issue-1882-kupa-bracket-phone.png) |
 | Süper Kupa sheet (neutral venues) | ![desktop](images/issue-1882-super-kupa-1600.png) | ![phone](images/issue-1882-super-kupa-phone.png) |
-| Europe hub | ![desktop](images/issue-1882-europe-1600.png) | ![phone](images/issue-1882-europe-phone.png) |
-| Transfer Hub | ![desktop](images/issue-1882-transfers-1600.png) | ![phone](images/issue-1882-transfers-phone.png) |
-| Club SQUAD LIST (28-slot ceiling, no HOMEGROWN row) | ![desktop](images/issue-1882-squad-list-1600.png) | ![phone](images/issue-1882-squad-list-phone.png) |
-| Club REGISTRATION caps | ![desktop](images/issue-1882-registration-1600.png) | ![phone](images/issue-1882-registration-phone.png) |
+| Europe hub (Tonight includes Vojvodina vs Beşiktaş) | ![desktop](images/issue-1882-europe-1600.png) | ![phone](images/issue-1882-europe-phone.png) |
+| Europe — Europa League Q2 ties | ![desktop](images/issue-1882-europe-stage-1600.png) | ![phone](images/issue-1882-europe-stage-phone.png) |
+| Transfer Hub (Turkey TFF window row) | ![desktop](images/issue-1882-transfers-1600.png) | ![phone](images/issue-1882-transfers-phone.png) |
+| Club SQUAD LIST — Süper Lig (Alanyaspor, 16 / 28, no HOMEGROWN row) | ![desktop](images/issue-1882-squad-list-1600.png) | ![phone](images/issue-1882-squad-list-phone.png) |
+| Club SQUAD LIST — 1. Lig (Adana Demirspor, 16 / 28, no HOMEGROWN row) | ![desktop](images/issue-1882-squad-list-tl1-1600.png) | ![phone](images/issue-1882-squad-list-tl1-phone.png) |
+| Club REGISTRATION — Süper Lig (foreign 14 (10+4), domestic floor, Season 1 cup exemption) | ![desktop](images/issue-1882-registration-1600.png) | ![phone](images/issue-1882-registration-phone.png) |
+| Club REGISTRATION — 1. Lig (foreign 8 (6+2), domestic floor, matchday 6-on-pitch cap, Season 1 cup exemption) | ![desktop](images/issue-1882-registration-tl1-1600.png) | ![phone](images/issue-1882-registration-tl1-phone.png) |
 
 ### Super Kupa venues (PRs #2130, #2136)
 
