@@ -15,7 +15,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2180 Debug capture sub-mode and incident store | ready for review (merged #2191) | [evidence/issue-2180](evidence/issue-2180) |
 | #1904 Data: Polish EKS/PL1, PP/SPP, market rules and UEFA POL access | in progress (merged #2238; champion-hosted SPP in #2241) | [evidence/issue-1904](evidence/issue-1904) |
 | #1905 Sim: Polish I liga play-offs, Puchar Polski pools, champion-hosted Superpuchar, PZPN H2H, C-GEOM-15 | in progress (#2241) | [evidence/issue-1905](evidence/issue-1905) |
-| #1906 UX: Poland on every nation, league, cup, Europe and Transfer Hub surface | in progress (UX PR after #2241) | [evidence/issue-1906](evidence/issue-1906) |
+| #1906 UX: Poland on every nation, league, cup, Europe and Transfer Hub surface | in progress (PR #2250) | [evidence/issue-1906](evidence/issue-1906) |
 | #1903 Wiki: Polish Ekstraklasa / I liga, Puchar Polski, Superpuchar, H2H, UEFA rank 15 | ready for review (wiki pushed; merged #2162) | [evidence/issue-1903](evidence/issue-1903) |
 | #1898 Wiki: Austrian Bundesliga / 2. Liga, ÖFB-Cup, UECL play-off, H2H, UEFA rank 13 | ready for review (wiki pushed; docs merged #2210, #2217) | [evidence/issue-1898](evidence/issue-1898) |
 | #2084 Refactor: Migrate domain-fixture test suites off LeagueSeason | ready for review (merged #2158, #2159, #2160, #2161, #2164, #2165–#2171) | [evidence/issue-2084](evidence/issue-2084) |
