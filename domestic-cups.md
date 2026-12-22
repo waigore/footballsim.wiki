@@ -9,12 +9,14 @@ Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scot
 Scottish League Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
 Cup; Turkey's Türkiye Kupası and Süper Kupa; Czechia's MOL Cup (no Super Cup); Austria's ÖFB-Cup (no Supercup); Norway's NM Cupen (no Super Cup);
 Poland's Puchar Polski and Superpuchar Polski;
-Brazil's Copa do Brasil and Supercopa Rei; and
-Argentina's Copa Argentina and Supercopa Argentina.
+Brazil's Copa do Brasil and Supercopa Rei;
+Argentina's Copa Argentina and Supercopa Argentina; and the Copa Colombia,
+Copa AUF Uruguay, Copa Ecuador and Copa Chile (no super cups).
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
 [DR-20261128-17](dr-20261128-17); the South American pair add
-[DR-20261204-01](dr-20261204-01).
+[DR-20261204-01](dr-20261204-01), and Colombia, Uruguay, Ecuador and Chile
+[DR-20261222-05](dr-20261222-05).
 
 The domestic league pages stay the mechanics source of truth for their own
 leagues. This page covers only the cups, and its tie rules are the ones the
@@ -64,6 +66,10 @@ their reserved dates ahead of friendly minting.
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
 | Argentina | Supercopa Argentina (`SCA`) | 2 | one match, neutral venue | no place |
+| Colombia | Copa Colombia (`CCO`) | 36 | R1 single leg, R32–SF two legs, single-leg final | LIB group stage |
+| Uruguay | Copa AUF Uruguay (`CAU`) | 32 | single-leg rounds, lower-tier hosts; SF and final at the Estadio Centenario | LIB group stage |
+| Ecuador | Copa Ecuador (`CEC`) | 32 | single-leg rounds, lower-tier hosts, neutral final | LIB group stage |
+| Chile | Copa Chile (`CCH`) | 32 | single-leg rounds, lower-tier hosts, neutral final | LIB group stage |
 | Australia | Australia Cup (`AUC`) | 32 | 5 single-leg rounds (R32–SF lower-tier hosts, neutral AAMI Park final) | ACL Two group stage (display) |
 
 A country's cups are active when its **cups tick** is on in New League — the
@@ -109,6 +115,10 @@ them (§Season two and later).
 | Puchar Polski | All 64 clubs enter round 1 (32 ties): the 18 Ekstraklasa clubs + the 18 I liga clubs + 28 II/III liga `POL-*` stubs. Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at PGE Narodowy, Warsaw. Extra time, then penalties. A save that runs Ekstraklasa only still draws the seeded I liga clubs |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
+| Copa Colombia | Round 1: the bottom 8 Primera B clubs (4 ties); round of 32: the 4 winners + 20 Primera A + the other 8 Primera B clubs |
+| Copa AUF Uruguay | Round 1 (all 32): 16 Primera + 14 Segunda + 2 interior `URU-*` stubs |
+| Copa Ecuador | Round 1 (all 32): 16 Serie A + 10 Serie B + 6 Segunda Categoría `ECU-*` stubs |
+| Copa Chile | Round 1 (all 32): 16 Primera División + 16 Primera B |
 | Australia Cup | Round of 32 (all 32 clubs enter): the 10 Australian A-League Men clubs + 1 Australian Championship winner slot stub + 21 state-federation `AUS-*` stubs. **New Zealand clubs (Wellington Phoenix, Auckland FC) are excluded.** Open single-pot draw each round; lower-league club hosts an A-League Men club through the semi-finals (same tier → first drawn); extra time then penalties; neutral Final at **AAMI Park, Melbourne** (10 Oct). Dates (2026/27): R32 22 Jul, R16 11 Aug, QF 20 Aug, SF 15 Sep, Final 10 Oct (+1 year per season). No Australian Super Cup. Season 2+ retains the same 10 + 22 pool ([DR-20261222-03](dr-20261222-03)) |
 
 A **stub** is a club record with a name, an association, colours and a playable
@@ -168,6 +178,8 @@ half-run draw, and `SKIP` cannot change the outcome.
 | KNVB Beker | Open single-leg knockout; the lower-division club hosts every round; the final is neutral |
 | Copa do Brasil | Open draw; the higher-division club hosts R1–R2 (single leg), two legs from R3; the final is neutral |
 | Copa Argentina | Six single-leg rounds, every round at a **neutral venue**; open draw |
+| Copa Colombia | Open draw; one-leg round 1, two legs from the round of 32 to the semi-finals, one-match final |
+| Copa AUF Uruguay · Copa Ecuador · Copa Chile | Open draw; `lower` hosting (same division → the first club drawn) until the neutral final (Uruguay: semi-finals too) |
 | Coupe de France | Open draw; the first club drawn hosts unless the second is **two divisions lower** (`lower_two`), then the lower club hosts; the final is neutral |
 | Taça de Portugal | `lower` hosting: the lower-division club hosts a single leg (same division → the first club drawn); the semi-final puts leg one at the lower club; the final is neutral at the Estádio Nacional |
 | Taça da Liga | Quarter-finals are single legs seeded by prior-season place (1 v 8, 2 v 7, 3 v 6, 4 v 5), hosted by the higher place; semi-finals and final are at the Estádio Municipal de Braga |
@@ -209,7 +221,9 @@ Iduna Park; the Coppa Italia final at the Stadio Olimpico; the Supercoppa
 Italiana at the Stadio Diego Armando Maradona; the KNVB Beker final at De Kuip;
 the Copa do Brasil final at the Maracanã; the Copa Argentina rounds at the
 matches' named neutral grounds; the Supercopa Rei at the Estádio Nacional de
-Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas; the Coupe de
+Brasília; the Supercopa Argentina at the Estadio Malvinas Argentinas; the Copa AUF Uruguay
+semi-finals and final at the Estadio Centenario; the Copa Ecuador final at the
+Estadio Olímpico Atahualpa; the Copa Chile final at the Estadio Nacional; the Coupe de
 France final and the Trophée des Champions at the Stade de France; the Croky Cup
 final at the Koning Boudewijnstadion; the Greek Football Cup final and the
 Greek Super Cup at the Olympic Stadium (OAKA), Athens; the Türkiye Kupası final
@@ -254,6 +268,9 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Supercopa Rei | penalties, no extra time | — |
 | Copa Argentina every round | penalties, no extra time | — |
 | Supercopa Argentina | penalties, no extra time | — |
+| Copa Colombia R1, final | penalties, no extra time | — |
+| Copa Colombia R32–SF | — | penalties, no extra time |
+| Copa AUF Uruguay · Copa Ecuador · Copa Chile | penalties, no extra time | — |
 | Coupe de France R8–SF | penalties, no extra time | — |
 | Coupe de France final | extra time, then penalties | — |
 | Trophée des Champions | penalties, no extra time | — |
@@ -352,9 +369,10 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - ÖFB-Cup winner → Europa League third qualifying main path
 - Copa do Brasil winner → Libertadores group stage
 - Copa Argentina winner → Libertadores group stage
+- Copa Colombia, Copa AUF Uruguay, Copa Ecuador and Copa Chile winners → Libertadores group stage
 
 The South American cups fill CONMEBOL's group-stage slots the same way
-([CONMEBOL club competitions](conmebol)); a Copa do Brasil or Copa Argentina
+([CONMEBOL club competitions](conmebol)); a South American cup
 winner already placed in the Libertadores passes the place down its domestic
 table.
 
@@ -400,6 +418,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | ÖFB-Cup | All 64 in round 1 (32 ties): the 12 Austrian Bundesliga clubs + the 12 eligible 2. Liga clubs cut from the finished table + 40 Regionalliga stubs. The four reserve sides are always left out. The field stays 64 |
 | Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |
 | Copa Argentina | Round 1: both Argentine leagues beside the 19 lower-tier stubs, cut from the finished table order |
+| Copa Colombia · Copa AUF Uruguay · Copa Ecuador · Copa Chile | Seeded pools kept: a direct swap only moves clubs between the two tiers, so the field's clubs stay the same (Copa Colombia keeps its seeded round-one / round-of-32 split) |
 
 Every stub keeps its cup and its slot, so a followed underdog is the same club
 in every season. Within a tier the finished table decides the order; a country

@@ -1,0 +1,37 @@
+# Evidence — issue #2254
+
+- Issue: https://github.com/waigore/footballsim/issues/2254
+- PR: https://github.com/waigore/footballsim/pull/2280
+- Design Record: [DR-20261222-05](dr-20261222-05)
+- Platform(s) exercised: Desktop (macOS, headless Godot 4.7.2)
+
+## Expected
+Colombia, Uruguay, Ecuador and Chile ship as playable two-tier calendar-year nations (Primera A/B, Primera/Segunda, LigaPro Serie A/B, Primera División/Primera B) with direct two-up / two-down swaps, a domestic cup each (Copa Colombia, Copa AUF Uruguay, Copa Ecuador, Copa Chile) whose winner enters the Libertadores group stage, market rows and matchday foreign caps, and real seeded clubs in place of their CONMEBOL stubs. Bolivia, Paraguay, Peru and Venezuela stay stub associations (36 stubs).
+
+## Proof
+### Logs
+```text
+python3 tools/seed/seed.py pl-snapshot verify
+seed: 90 competitions, 2090 clubs, 41191 players, starters 22990, db_version: 71
+verify: OK
+
+python3 tools/constraints/check.py --all --check
+36 registries, 383 facts, 0 pending
+
+python3 tools/constraints/check.py --domain season-geometry --check --print-summary
+15 predicates, 15 with tiers, 0 deferred, 0 plants, 0 controls, 0 alloy maps
+
+python3 tools/constraints/check.py --domain conmebol-access --check --print-summary
+9 predicates, 9 with tiers, 0 deferred, 0 plants, 0 controls, 0 alloy maps
+
+gd-tools test tests/test_south_america_seed.gd tests/test_south_america_season.gd
+[OK] All 9 test(s) passed.
+
+godot --headless --path . --script res://tools/e2e/all_leagues.gd
+all-leagues e2e passed (54.6 s)
+```
+
+## Notes
+- Wiki pages updated: `dr-20261222-05.md`, `design-records.md`, `design-changelog.md`, `season.md`, `domestic-cups.md`, `conmebol.md`, `Season-geometry-constraints.md`, `conmebol-access-constraints.md`, `Evidence.md`.
+- Formal verification: `C-GEOM-01/04/05` and `C-CONM-01/06/08` extended in the registries and their prose mirrors; no new predicate.
+- Known limitation: Copa Colombia keeps its seeded round-one / round-of-32 split across seasons.

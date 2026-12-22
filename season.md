@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — thirty-seven leagues across sixteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian and Norwegian pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)) |
+| Shipped game | `data/pl_seed.sqlite` — thirty-seven leagues across sixteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian and Norwegian pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -522,7 +522,9 @@ Greek pair (Super League 1 over Super League 2, #1886), the
 Czech pair (Chance Liga over Chance Národní Liga, #1892), the Austrian pair
 (Austrian Bundesliga over 2. Liga, #1897) and the Polish pair
 (Ekstraklasa over I liga, #1902), plus the Norwegian
-pair (Eliteserien over OBOS-ligaen, #1907) on its March–November calendar year.
+pair (Eliteserien over OBOS-ligaen, #1907) on its March–November calendar year,
+and the Colombian, Uruguayan, Ecuadorian and Chilean pairs on the South
+American calendar year ([DR-20261222-05](dr-20261222-05)).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -546,6 +548,10 @@ next to another.
 | Norway | Eliteserien (16) · OBOS-ligaen (16; no reserve sides; March–November calendar year) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
+| Colombia | Categoría Primera A (20) · Categoría Primera B (16) |
+| Uruguay | Primera División (16) · Segunda División (14) |
+| Ecuador | LigaPro Serie A (16) · LigaPro Serie B (10) |
+| Chile | Primera División (16) · Primera B (16) |
 
 A save never starts a lower tier without the tiers above it: the New League
 wizard cascades the choice ([UX — League season](ux/league-season)), and naming
@@ -1321,6 +1327,27 @@ A save running both Argentine tiers swaps 2 up / 2 down. A save running only one
 marks the deepest tier's bottom `RELEGATED`, exactly as the National League and
 La Liga 2 do.
 
+### Colombian, Uruguayan, Ecuadorian and Chilean place bands (2026)
+
+| Competition | Clubs | Automatic up | Automatic down |
+|-------------|------:|-------------:|----------------|
+| Categoría Primera A (`CPA`) | 20 | — | bottom 2 → Primera B |
+| Categoría Primera B (`CPB`) | 16 | 1–2 | none (closed floor) |
+| Primera División, Uruguay (`URU1`) | 16 | — | bottom 2 → Segunda |
+| Segunda División, Uruguay (`URU2`) | 14 | 1–2 | none (closed floor) |
+| LigaPro Serie A (`ECU1`) | 16 | — | bottom 2 → Serie B |
+| LigaPro Serie B (`ECU2`) | 10 | 1–2 | none (closed floor) |
+| Primera División, Chile (`CHI1`) | 16 | — | bottom 2 → Primera B |
+| Primera B, Chile (`CHI2`) | 16 | 1–2 | none (closed floor) |
+
+Each league is one straight double round robin on the house table order, from
+late January or February to late November or early December. The real
+Apertura/Clausura tournaments, title play-offs and relegation averages are
+simplified away. A save running both tiers of a nation swaps two up and two
+down. A save running only one tier swaps nothing. Primera A opens on 25 January
+2026; the others open between 1 February and 28 March
+([DR-20261222-05](dr-20261222-05)).
+
 ### Australian place bands (2026/27)
 
 | Competition | Clubs | Promotion / Relegation | Finals Series |
@@ -1725,7 +1752,9 @@ is the four tiers, their ladders, the permanence play-out and the floor. Below
 Brazil and Argentina, Brazil's state championships,
 the Copa do Nordeste and Copa Verde, Série C and D, and Argentina's provincial
 cups, Primera B and Federal A stay out of scope
-([DR-20261204-01](dr-20261204-01)). Greece's Gamma Ethniki stays cup stubs
+([DR-20261204-01](dr-20261204-01)). Paraguay, Peru, Bolivia and Venezuela stay
+CONMEBOL stubs, and the lower divisions below the four new South American pairs
+stay cup stubs only ([DR-20261222-05](dr-20261222-05)). Greece's Gamma Ethniki stays cup stubs
 only, and the Greek Cup ships as a knockout rather than a league phase
 ([DR-20261217-03](dr-20261217-03)). Czechia's ČFL and MSFL stay cup stubs
 only, the 7th–10th prize bracket is not played, and there is no Czech Super Cup

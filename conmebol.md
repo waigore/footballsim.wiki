@@ -101,9 +101,10 @@ Fixed CONMEBOL association slots, frozen at 2026:
   runtime.
 - **Frozen ranking.** Pots and qualifying seeding read the frozen 2026 CONMEBOL
   club ranking shipped in the seed. The ranking does not roll during a save.
-- **Stubs.** The eight CONMEBOL associations that ship no playable league carry
-  **72 authored stubs** — nine per association: 4 Libertadores, 4 Sudamericana and
-  1 title-holder reserve. A stub is a club record with a name, an association,
+- **Stubs.** Six associations ship playable leagues (Brazil, Argentina, Colombia,
+  Uruguay, Ecuador, Chile — [DR-20261222-05](dr-20261222-05)). The four that do not
+  (`BOL`, `PAR`, `PER`, `VEN`) carry **36 authored stubs** — nine per association:
+  4 Libertadores, 4 Sudamericana and 1 title-holder reserve. A stub is a club record with a name, an association,
   colours and a playable rating band, exactly as a UEFA or cup stub is; it draws,
   plays, can be followed and watched, and can win. It is not licensed data.
 
@@ -166,7 +167,7 @@ is [Fixtures constraints](Fixtures-constraints).
 - Code: `LeagueContinental` facade over `LeagueUefa*` and new `LeagueConmebol*`;
   `LeagueGroupStage` (8×4 double round-robin); `LeaguePrizeSettle`, `SquadList`.
 - Data: `data/pl_snapshot.json` and `data/pl_seed.sqlite` carry the fields,
-  ranking and 72 stubs; `confederation` is a rules key.
+  ranking and 36 stubs; `confederation` is a rules key.
 - Controlled by `save_meta["conmebol"]` (`"on"`/`"off"`), fully independent of
   `save_meta["uefa"]`.
 
@@ -183,6 +184,6 @@ membership. `CONMEBOL OFF` reads from the save, and carried slots say `CARRIED O
 
 ## Multi-nation regeneration and prize money (DR-20261222-02)
 
-After season one, `LeagueConmebolEntries` and `CompetitionProjectionConmebol` rebuild Libertadores (`GS`, `F2`, `F1`), Sudamericana (`GS`, `F1`), and Recopa (`F`) across all ten CONMEBOL associations. Active top flights fill their slots from finished league tables and domestic cup winners (`CDB`, `CAR`, extensible via cup rules), with Libertadores and Sudamericana title holders receiving an extra Libertadores group-stage berth without displacing a domestic entrant. Inactive associations retain their authored stub pools.
+After season one, `LeagueConmebolEntries` and `CompetitionProjectionConmebol` rebuild Libertadores (`GS`, `F2`, `F1`), Sudamericana (`GS`, `F1`), and Recopa (`F`) across all ten CONMEBOL associations. Active top flights fill their slots from finished league tables and domestic cup winners (`CDB`, `CAR`, `CCO`, `CAU`, `CEC`, `CCH`), with Libertadores and Sudamericana title holders receiving an extra Libertadores group-stage berth without displacing a domestic entrant. Inactive associations retain their authored stub pools.
 
 Each completed round settles dedicated CONMEBOL prize money (`LIB`, `SUD`, `REC`) from `data/market_rules.json` — group-stage participation, group-stage match-win bonuses, knockout round pots, and champion bonuses — paid exactly once per club per season (`C-CONM-09`).
