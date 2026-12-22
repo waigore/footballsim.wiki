@@ -7,6 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #2236 Android debug mode: touch capture & adb forward debug bridge verification | ready for review (merged #2264; debug APK #2266) | [evidence/issue-2236](evidence/issue-2236) |
+| #2259 Data: seed A-League Men, the Australia Cup and Australian market rules | ready for review (merged #2295, #2298) | [evidence/issue-2259](evidence/issue-2259) |
 | #2258 Wiki: A-League Men, Finals Series, Australia Cup, Australian cycle, visa and salary-cap rules | ready for review (wiki pushed; DR-20261222-03) | [evidence/issue-2258](evidence/issue-2258) |
 | #2255 Club feeder links, multi-club networks and pipeline management | in progress (PR #2297) | [evidence/issue-2255](evidence/issue-2255) |
 | #2254 Colombia, Uruguay, Ecuador and Chile pyramids and cups | in progress (PR #2280) | [evidence/issue-2254](evidence/issue-2254) |
