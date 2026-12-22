@@ -471,6 +471,41 @@ regions, then the calendar and the clock choices.
 
 See [DR-20261203-10](dr-20261203-10) and [DR-20261126-18](dr-20261126-18).
 
+## Place custom clubs
+
+Shown after `CREATE SEASON` only when valid custom clubs exist
+([Custom clubs](custom-clubs), [DR-20261222-04](dr-20261222-04)).
+
+```text
+[ BACK ]  PLACE CUSTOM CLUBS        1 SWAP · OPTIONAL  [ SKIP ] [ CREATE SEASON (1) ]
+ACTIVE SWAPS
+[ REDWOOD ATHLETIC → REPLACES ARSENAL (PL)  × ]
+YOUR CUSTOM CLUBS · TAP TO SELECT   | [ SEARCH CLUBS            ]
+| Harbour Rovers        [SELECTED]  | [ • PL ]
+| Redwood Athletic                  | ACTIVE LEAGUE CLUBS
+|   PLACED → ARSENAL (PL)           | AFC Bournemouth          [ SWAP ]
+                                    | Redwood Athletic         [ UNDO × ]
+                                    |   WAS ARSENAL
+```
+
+- The header sub-line reads `OPTIONAL · SKIP TO KEEP EVERY CLUB` until a swap
+  exists, then `n SWAP(S) · OPTIONAL`.
+- Under 960 units the panes become `CUSTOM CLUBS (n)` / `LEAGUE CLUBS` tabs
+  beneath the swaps strip; selecting a club jumps to the league tab, and `SWAP`
+  with nothing selected jumps back with `Select a custom club first, then tap the
+  club it replaces.`
+- Chips and door labels use the reading size (13), not the 9-unit badge size.
+- `Esc`/`BACK` clears a search first, then returns to the wizard.
+
+## Load League block and Hub drift notice
+
+- A save whose custom club file is missing or invalid stays on Load League with
+  a red banner above the list: `! Cannot open "<save>":`, then the club line,
+  then the file path on its own line.
+- A save whose custom club file was edited opens normally; the Hub shows a
+  two-line `i` notice under the filter chips with `DISMISS  ×` on the right.
+  Dismissing hides it for this save.
+
 ## Flow
 
 1. **New league** → name it, set a floor per nation under Europe and tick the

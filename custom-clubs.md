@@ -166,10 +166,54 @@ A nine-step editor. A new club starts complete and valid (including a generated
 - **Leaving:** with unsaved edits, `BACK` asks `DISCARD CHANGES?` once; cancel
   keeps the edits.
 
+## Placing clubs in a new league
+
+`CREATE SEASON` on New League opens **Place custom clubs** when at least one
+valid custom club exists and the save has leagues. Otherwise the season is
+created straight away.
+
+- **Slots:** a custom club takes over one club in the save's active domestic
+  leagues (never a stub). The slot keeps its id, league, country and tier, so
+  fixtures, tables, cups, continental places and history carry on under the new
+  name. Each custom club and each slot is used at most once.
+- **One-tap swap:** tap a custom club to select it, then `SWAP` on a league club.
+  The `ACTIVE SWAPS` strip lists each pair (`NAME → REPLACES CLUB (LEAGUE)  ×`);
+  tapping a pair, or `UNDO  ×` on its row, removes it.
+- **Right pane:** a club search plus one chip per active league. A swapped row
+  shows the custom club with `WAS <old name>`.
+- **Layout:** 960 units and wider shows both panes side by side; narrower shows
+  `CUSTOM CLUBS (n)` / `LEAGUE CLUBS` tabs. Doors are at least 44 units tall on
+  touch.
+- **Doors:** `CREATE SEASON (n)` (`CREATE (n)` on narrow phones) creates with
+  the swaps; `SKIP` clears them and creates; `BACK` returns to the wizard and
+  keeps them. Swaps whose league or custom club is no longer included are dropped
+  with a notice.
+- **The rewrite:** before the season starts, the slot's identity, colours,
+  stadium, formations, style and manager become the custom club's. The old
+  club's players and their stats are removed and the custom squad joins. The
+  custom manager takes the seat. Finances and academy come from stature (see
+  [Stature](#stature)). The save records each slot, club id, name, fingerprint
+  and version.
+
+## Loading a save that uses custom clubs
+
+Opening a save checks every custom club it uses, once, before anything loads.
+
+- **Blocked:** if a file is missing, unreadable, invalid, has a different id or
+  is from a newer version, Load League stays open with a red banner such as
+  `! Cannot open "My League": custom club "Redwood Athletic" is missing
+  (user://custom_clubs/<id>.json)`. The save is not touched.
+- **Edited:** if the file changed since the save started, the save opens and the
+  Hub shows `i  Custom club "NAME" was edited since this save started. This save
+  keeps its copy.` with `DISMISS  ×`. The save keeps its own copy of the club.
+
 ## Invariants
 
-[C-SETUP-06](League-setup-constraints) covers valid club files and
-[C-SETUP-07](League-setup-constraints) covers stature defaults and overrides.
+[C-SETUP-06](League-setup-constraints) covers valid club files,
+[C-SETUP-07](League-setup-constraints) stature defaults and overrides,
+[C-SETUP-08](League-setup-constraints) placement,
+[C-SETUP-09](League-setup-constraints) removing the replaced club's players and
+manager, and [C-SETUP-10](League-setup-constraints) the load checks.
 
 ## For agents
 
@@ -178,5 +222,10 @@ A nine-step editor. A new club starts complete and valid (including a generated
   `CustomClubDefaults` (`scripts/sim/custom_clubs/`); list screen
   `CustomClubsScreen` / `CustomClubsFlow`, editor `CustomClubWizard` /
   `CustomClubWizardFlow` / `CustomClubSteps` (`scripts/ui/`).
+- Placement: `CustomClubPlacement`, `CustomClubRewrite`, `CustomClubStaff`
+  (`scripts/sim/custom_clubs/`), `CustomClubLoadCheck` (`scripts/data/`), the
+  New League step `LeaguePlaceSheet` / `LeaguePlaceView` / `LeaguePlaceDoors`.
+- E2E: `tools/e2e/custom_clubs_e2e.gd` (tier 2), `ui-playtest-e2e` screens
+  `custom-clubs`, `custom-club-editor`, `league-placement`.
 - Example file: `data/custom_club_example.json`.
 - Issues: #2267 (container), #2268, #2269, #2270, #2271.
