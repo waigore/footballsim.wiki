@@ -1,7 +1,7 @@
 # Evidence — issue #2236
 
 - Issue: https://github.com/waigore/footballsim/issues/2236
-- PRs: https://github.com/waigore/footballsim/pull/2264 (code) · debug APK build https://github.com/waigore/footballsim/pull/2266 (not merged)
+- PRs: https://github.com/waigore/footballsim/pull/2264 (merged) · debug APK build https://github.com/waigore/footballsim/pull/2266 (not merged)
 - Debug APK: [android-debug 2026-12-22 696c99146aa0](https://github.com/waigore/footballsim/releases/tag/android-debug/2026-12-22/696c99146aa0284ba361032fa669ce379595bc66) (`footballsim-696c99146aa0-debug.apk`, sha256 `1f5411bfdd05…`)
 - Platform(s) exercised: Android 16 / API 36.1 arm64 emulator (`Medium_Phone_API_36.1`, 2400×1080 @ 420 dpi), loopback bridge over `adb forward tcp:8765 tcp:8765`
 - Part of: [#2177](evidence/issue-2177) (debug mode container) · [#2181](evidence/issue-2181) (bridge forwarding now exercised on Android)
