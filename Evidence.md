@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2322 chore(perf): ratchet query ceilings | in progress (PR #2325) | [evidence/issue-2322](evidence/issue-2322) |
 | #2272 Fixture Picker league strip chips overflow viewport horizontally | ready for review (merged #2317) | [evidence/issue-2272](evidence/issue-2272) |
 | #2273 League News body fails to scroll and has overlapping controls | ready for review (merged #2320) | [evidence/issue-2273](evidence/issue-2273) |
 | #2286 Wiki: South Korea K League 1/2 split, GF-first tiebreaker, playoffs, Korea Cup and foreign rules | ready for review (wiki pushed; DR-20261222-08) | [evidence/issue-2286](evidence/issue-2286) |
