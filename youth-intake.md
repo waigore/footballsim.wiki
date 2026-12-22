@@ -69,3 +69,11 @@ becomes a free agent; and the news feed names each promotion.
 ## South American name pools and potential profiles (DR-20261222-02)
 
 All ten CONMEBOL nations ship dedicated first/last name pools in `data/youth_names.json` and nationality mappings in `YouthIntake`. South American academy intakes also apply nation youth-potential ceiling profiles in `DevelopmentSeed` (80–92 for Brazil and Argentina, 78–90 for Uruguay/Colombia/Ecuador/Chile, 76–88 for Paraguay/Peru/Bolivia/Venezuela) so South American academies reliably produce high-potential teenagers.
+
+## Custom clubs (DR-20261222-04)
+
+A [custom club](custom-clubs) brings its own academy grades (facilities,
+coaching, mentoring, each 1–5). Stature fills them in by default (Minnow 1 up to
+Giant 5) and any grade the player sets wins. They are written before the new
+save's academy is seeded, so the Season 0 cohort and development curves use them
+straight away.

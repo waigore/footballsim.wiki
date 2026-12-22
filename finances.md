@@ -269,3 +269,14 @@ Copa Libertadores, Copa Sudamericana, and Recopa Sudamericana pay dedicated priz
 - **A$3.0m hard cap + 1 marquee:** Enforced at the registration layer ([Registration and associations](registration)) separately from `club_finance.wage_budget` (`C-WAGE-01`). All other salary-cap concessions are removed. Seeded `ALM` clubs open compliant at or under `£1,500,000` net of 1 marquee. Over-cap signings land unregistered (`salary_cap`) rather than refused as deals; persistent breaches at season settle book a **−6 pt** next-season penalty.
 - **Champions bonus:** Regular-season league prize money pays by final regular-season rank at settle; the Grand Final winner earns an additional Champions bonus (20% of the league pool) when `FINALS_GF` settles.
 - **Transfer windows (Football Australia):** `24 June – 15 September 2026` and `12 January – 8 February 2027` (same month-days in generated seasons); free agents any time.
+
+## Custom club finances (DR-20261222-04)
+
+A [custom club](custom-clubs) placed in a save starts from the same formulas as
+seeded clubs, worked out for the league it joins: revenue base is the normal
+revenue for its stadium size times its stature's revenue scale (Minnow 0.65×,
+Modest 0.85×, Established 1.00×, Contender 1.15×, Giant 1.35×). Wage budget,
+opening cash and reputation follow from that revenue base by the normal rules.
+Any finance override the player filled in replaces its figure exactly, and
+opening contracts share out the club's final wage budget. From the first
+rollover the club is treated like any other club.

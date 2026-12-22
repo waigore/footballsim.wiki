@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261222-04](dr-20261222-04) | Custom clubs: profile files, stature defaults, a squad generator and New League placement | accepted | god-mode-season + architecture + presentation |
 | [DR-20261222-03](dr-20261222-03) | Australia is the eighteenth licensed nation, with a closed A-League Men, live Finals Series, Australia Cup and A$3.0m salary cap | accepted | god-mode-season + rules-fidelity |
 | [DR-20261222-02](dr-20261222-02) | CONMEBOL foundations: dynamic access, prize money, calendar windows, and youth talent | accepted | rules-fidelity + architecture |
 | [DR-20261222-01](dr-20261222-01) | Tier-2 headless UI playtesting robot (`ui-playtest-e2e`) drives desktop and phone layouts with fail-closed catalogue coverage | accepted | architecture + presentation + playtest tooling |

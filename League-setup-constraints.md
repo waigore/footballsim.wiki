@@ -5,32 +5,34 @@ Season-setup's named invariants. The machine view is
 same name, so both move in the same change.
 
 The New League wizard chooses one **floor** per nation: the lowest league
-simulated, which includes every league above it. Region grouping, the floor map
-and the create payload are all derived from data, so a mistake there is a data
-error, not a drawing error. Setup has no settle or rollover commit, so these
-predicates are proved by the registry lint and the unit proofs in the wizard
-suites rather than a runtime oracle hook.
+simulated, which includes every league above it. Region grouping, the floor
+map and the create payload are all derived from data, so a mistake there is a
+data error, not a drawing error. Setup has no settle or rollover commit, so
+these predicates are proved by the registry lint and the unit proofs in the
+wizard suites rather than a runtime oracle hook.
 
-A floor means exactly `LeagueTiers.close_up` of that league: the chosen tier and
-every tier above it, in published order. Cups follow the nation, never a single
-competition, so a nation whose floor is `NOT IN THIS SAVE` runs no cups even
-while its old choice is remembered.
+A floor means exactly `LeagueTiers.close_up` of that league: the chosen tier
+and every tier above it, in published order. Cups follow the nation, never a
+single competition, so a nation whose floor is `NOT IN THIS SAVE` runs no cups
+even while its old choice is remembered.
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
 | C-SETUP-01 | Every seeded country appears in exactly one region, and no country is listed twice. | A |
 | C-SETUP-02 | A create payload's competitions equal the close-up of the chosen floors, so a floor means that league and every league above it. | A |
 | C-SETUP-03 | Cups run only for a nation whose floor is set, and a create payload carries at least one competition. | A |
-| C-SETUP-04 | The Season Start default equals `south_america` if and only if active South American domestic tiers strictly outnumber active European domestic tiers; it equals `europe` on a tie or when Europe has more, and an explicit player override is always honoured and persisted, including in a single-continent save. | A, B |
+| C-SETUP-04 | The Season Start default equals south_america if and only if active South American domestic tiers strictly outnumber active European tiers; europe on a tie or when Europe has more; an explicit override is always honoured. | A, B |
 | C-SETUP-05 | Every region's continental toggle is live if and only if at least one nation in that region has a floor set, and it adds only that region's continental competitions. | A, B |
+| C-SETUP-06 | Every valid custom club file has a unique UUID v4 id matching its file name, the custom club format and a supported version, 18 to 35 players with at least 2 goalkeepers, unique shirt numbers 1 to 99, canonical roles, ages 16 to 42, heights 160 to 210 cm and sub-stats 1 to 99. | A, B |
+| C-SETUP-07 | Stature default finances sit inside the target competition's revenue formula at the smallest and largest seeded capacity, academy defaults are 1 to 5 and never drop as stature rises, and finance overrides are applied last, verbatim. | A, B |
 
 ## Checker
 
 ```bash
-python tools/check_league_setup_constraints.py --check --print-summary
-python tools/check_league_setup_constraints.py --plants --print-summary
-python tools/check_league_setup_constraints.py --prove --print-summary
-python tools/check_league_setup_constraints.py --oracle scripts/sim/league/league_setup_constraints.gd
+python tools/constraints/domain_league_setup.py --check --print-summary
+python tools/constraints/domain_league_setup.py --plants --print-summary
+python tools/constraints/domain_league_setup.py --prove --print-summary
+python tools/constraints/domain_league_setup.py --oracle scripts/sim/league/league_setup_constraints.gd
 ```
 
 `--prove` runs the three predicates over the shipped `data/league_regions.json`
@@ -38,14 +40,21 @@ and every plant override, so a plant that should be caught must be caught and
 the clean seed must stay green. The GDScript oracle carries the same rules for
 the editor and the wizard; the wizard suites prove the payload rule.
 
-Decision: [DR-20261203-10](dr-20261203-10).
+Decisions: [DR-20261203-10](dr-20261203-10); custom clubs
+(C-SETUP-06, C-SETUP-07) [DR-20261222-04](dr-20261222-04), see [Custom clubs](custom-clubs).
 
 ## For agents
 
 - Registry: `data/league_setup_constraints.json`; mirror: this page.
-- Tier A: `LeagueSetupConstraints.scan("league_setup", payload)`.
-- Tier B: `tests/test_league_setup.gd` (round-trip every chain) and the wizard
-  suites.
+- Tier A: `LeagueSetupConstraints.scan("league_setup", payload)`; custom club
+  files use `scan("custom_club", {"custom_clubs": [{file, doc}]})`.
+- Tier B: `tests/test_league_floors.gd` (round-trip every chain), the wizard
+  suites, and the seeded file mutations in `tests/test_custom_club_store.gd`.
+- `--prove` also patches `data/custom_club_example.json` with each custom club
+  plant; every patch must break C-SETUP-06 and the unknown-key control must not.
+- C-SETUP-07: `scan("custom_club", {"stature_cases": [...]})`; `--prove` checks
+  `data/custom_club_statures.json` against the seeded capacity range, and
+  `tests/test_custom_club_stature.gd` fuzzes stature, capacity and overrides.
 - Tier C: none. An Alloy partition model may be added later with a plant
   carrying `alloy.broken` in the same change.
 - Do not carry IDs in `.gd` comments; the registry is the machine view.
