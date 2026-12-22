@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2275 League screens have undersized touch targets on phone viewports | ready for review (merged #2331) | [evidence/issue-2275](evidence/issue-2275) |
 | #2282 Data: Seed Japan J1/J2 League, J3/cup stubs, youth names and market rules | ready for review (merged #2326, #2324) | [evidence/issue-2282](evidence/issue-2282) |
 | #2322 chore(perf): ratchet query ceilings | ready for review (merged #2325) | [evidence/issue-2322](evidence/issue-2322) |
 | #2272 Fixture Picker league strip chips overflow viewport horizontally | ready for review (merged #2317) | [evidence/issue-2272](evidence/issue-2272) |
