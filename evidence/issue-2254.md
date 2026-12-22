@@ -1,7 +1,7 @@
 # Evidence — issue #2254
 
 - Issue: https://github.com/waigore/footballsim/issues/2254
-- PR: https://github.com/waigore/footballsim/pull/2280
+- PRs: https://github.com/waigore/footballsim/pull/2280 (merged), https://github.com/waigore/footballsim/pull/2327 (merged)
 - Design Record: [DR-20261222-05](dr-20261222-05)
 - Platform(s) exercised: Desktop (macOS, headless Godot 4.7.2)
 
@@ -27,6 +27,13 @@ python3 tools/constraints/check.py --domain conmebol-access --check --print-summ
 gd-tools test tests/test_south_america_seed.gd tests/test_south_america_season.gd
 [OK] All 9 test(s) passed.
 
+# PR #2327 (cup draws, cup fields kept across swaps)
+gd-tools test tests/test_south_america_season.gd --timeout 1500
+status: passed (8 tests: Tier A oracles, Tier B seeded swap and CONMEBOL fuzz, one full rollover)
+
+python3 tools/constraints/check.py --all --check
+36 registries, 391 facts, 0 pending
+
 godot --headless --path . --script res://tools/e2e/all_leagues.gd
 all-leagues e2e passed (54.6 s)
 ```
@@ -34,4 +41,9 @@ all-leagues e2e passed (54.6 s)
 ## Notes
 - Wiki pages updated: `dr-20261222-05.md`, `design-records.md`, `design-changelog.md`, `season.md`, `domestic-cups.md`, `conmebol.md`, `Season-geometry-constraints.md`, `conmebol-access-constraints.md`, `Evidence.md`.
 - Formal verification: `C-GEOM-01/04/05` and `C-CONM-01/06/08` extended in the registries and their prose mirrors; no new predicate.
+- Direct swaps (`LeagueDirectSwap`) now keep a moved club's cup and super-cup rows, so seeded cup fields stay whole across seasons (Copa AUF Uruguay had dropped from 32 to 28).
 - Known limitation: Copa Colombia keeps its seeded round-one / round-of-32 split across seasons.
+
+### Merged
+- #2280 merged 2026-12-22T14:00Z (`a8799b51`): leagues, seed (`db_version` 71), CONMEBOL entrants, market rows.
+- #2327 merged 2026-12-22T20:13Z (`285c8d02`): cup draws for Copa Colombia, Copa AUF Uruguay, Copa Ecuador and Copa Chile; direct swaps keep cup fields whole.
