@@ -241,11 +241,11 @@ Cup (`LEVC`) do not get a cycle of their own: they run on the same
 - **Season Start:** Japan groups with the `JUL 2026` epoch and counts with the
   European tiers for the default start. Under a `JAN 2026` start Japan kicks
   off forward in August 2026.
-- **Winter break:** no J1 or J2 matchday falls inside the break. Season one: J1
-  plays until 19 December 2026 and restarts on 13 February 2027; J2 plays until
-  13 December 2026 and restarts on 20 February 2027. Cup dates still stand in
-  the break (the Emperor's Cup final is on 1 January). Later seasons keep the
-  same month-days.
+- **Winter break:** no J1 or J2 matchday and no Emperor's Cup or Levain Cup
+  tie falls inside the break. Season one: J1 plays until 19 December 2026 and
+  restarts on 13 February 2027; J2 plays until 13 December 2026 and restarts on
+  20 February 2027. The Emperor's Cup final is in early December, before the
+  break. Later seasons keep the same month-days.
 - **Late finish:** J1's last matchday is 6 June 2027 and the J2 play-off final
   is 5 June 2027, so Japan's season ends with the June rollover, not before it.
 
@@ -1456,7 +1456,7 @@ down. A save running only one tier swaps nothing. Primera A opens on 25 January
 
 | Competition | Automatic up | Play-off | Automatic down |
 |-------------|-------------:|----------|----------------|
-| J1 League (`J1L`) | — | — | 16th–18th → J2 League |
+| J1 League (`J1L`) | — | — | 18th–20th → J2 League |
 | J2 League (`J2L`) | 1st–2nd | 3rd–6th (single-match semi-finals + final, one place, higher seed goes through on a draw) | none: 18th–20th read `RELEGATED` only |
 
 J1 League is a **20-club, 38-matchday** double round-robin with no split (380
@@ -1466,7 +1466,7 @@ break after 19 December (back on 13 February). Season one's clubs are the
 Zelvia, FC Tokyo, Gamba Osaka, JEF United Chiba, Kashima Antlers, Kashiwa
 Reysol, Kawasaki Frontale, Kyoto Sanga, Mito HollyHock, Nagoya Grampus,
 Sanfrecce Hiroshima, Shimizu S-Pulse, Tokyo Verdy, Urawa Red Diamonds,
-V-Varen Nagasaki, Vissel Kobe and Yokohama F. Marinos. 16th–18th go down
+V-Varen Nagasaki, Vissel Kobe and Yokohama F. Marinos. 18th–20th go down
 directly to J2 ([DR-20261222-07](dr-20261222-07)).
 
 J2 League is a **20-club, 38-matchday** double round-robin with no split (380
