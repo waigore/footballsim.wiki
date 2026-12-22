@@ -249,6 +249,29 @@ Cup (`LEVC`) do not get a cycle of their own: they run on the same
 - **Late finish:** J1's last matchday is 6 June 2027 and the J2 play-off final
   is 5 June 2027, so Japan's season ends with the June rollover, not before it.
 
+### Korean calendar-year cycle (South Korea)
+
+K League 1 (`KL1`), K League 2 (`KL2`) and the Korea Cup (`KORC`) run on their
+own **calendar-year** cycle (`KOREA`, labelled `2026` → `2027`), separate from
+the August–May, Australian and Norwegian cycles
+([DR-20261222-08](dr-20261222-08)).
+
+- **Calendar:** league matchdays run from late February or early March to late
+  November (season one: 28 February to 22 November 2026). The K League 1
+  split comes after matchday 33 in October. The Korea Cup runs March to
+  November inside the same year. The K League 2 play-off ladder is played on
+  25 and 28 November and the two cross-tier play-offs on 2 and 5 December.
+  Later seasons keep the same month-days.
+- **Season Start:** South Korea groups with the `JAN 2026` epoch and counts
+  with the calendar-year (South American) side for the default start, so a
+  Korea-only save opens the 2026 season. Under a `JUL 2026` start Korea kicks
+  off forward with a one-line note (`SOUTH KOREA KICKS OFF MAR 2027`).
+- **December rollover:** once the last cross-tier play-off settles, the cycle
+  presents `SOUTH KOREA SEASON COMPLETE` and its NEW SEASON door rolls only
+  `KL1`, `KL2`, `KORC` and their 26 clubs. It never touches an August–May,
+  Australian or Norwegian season in progress, and none of those rollovers
+  touches it.
+
 ## Teams of Interest
 
 A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
@@ -1488,6 +1511,80 @@ carries reserve sides.
 - **A known simplification.** J3 is not a playable league, the Japanese Super
   Cup and the early-2026 bridge tournament are left out, and club-licence
   refusals never change who goes up or down.
+
+### South Korean place bands (2026)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| K League 1 (`KL1`) | — | 11th v `KL2` 2nd; 10th v the `KL2` ladder winner (both two legs) | 12th → K League 2 |
+| K League 2 (`KL2`) | 1st | 2nd into a cross-tier play-off; 3rd–5th single-match ladder, its winner into the other | none (closed floor) |
+
+K League 1 is a **12-club, 38-matchday 33+5 split**
+([DR-20261222-08](dr-20261222-08)). Matchdays 1–33 are a triple round-robin
+(198 fixtures; every pair meets three times, and every club plays 16H/17A or
+17H/16A). When every pre-split fixture has played, the top six (**Final A**)
+and bottom six (**Final B**) **lock**, and matchdays 34–38 are a five-round
+circle inside each half. The home side of a post-split pair is the club that
+hosted only once before the split. Points and goals carry over intact.
+Final A always ranks 1st–6th and Final B 7th–12th, so 7th can have more
+points than 6th and still stay below it. This reuses the Scottish split lock
+(§Scottish place bands). Season one's clubs are the 2026 twelve: Bucheon FC
+1995, Daejeon Hana Citizen, FC Anyang, FC Seoul, Gangwon FC, Gimcheon Sangmu,
+Gwangju FC, Incheon United, Jeju SK, Jeonbuk Hyundai Motors, Pohang Steelers
+and Ulsan HD.
+
+K League 2 is a **14-club, 39-matchday triple round-robin** (273 fixtures; every
+club plays 19H/20A or 20H/19A). Season one's clubs are the 2026 K League 2
+field without its three 2026 newcomers (Gimhae FC 2008, Yongin FC and Paju
+Frontier, which become cup stubs): Ansan Greeners, Busan IPark, Cheonan City,
+Chungbuk Cheongju, Chungnam Asan, Daegu FC, Gimpo FC, Gyeongnam FC, Hwaseong
+FC, Jeonnam Dragons, Seongnam FC, Seoul E-Land, Suwon FC and Suwon Samsung
+Bluewings. The floor is **closed**: K3 and K4 are cup stubs, so no K League 2
+club goes down and nobody reads `RELEGATED`.
+
+- **Table order (K League 1 and K League 2) — goals scored first:**
+  1. Points
+  2. **Goals scored**
+  3. Goal difference
+  4. Wins
+  5. Head-to-head among the tied clubs: points, then goals scored, then goal
+     difference
+  6. A seeded drawing of lots (`save_seed | season_index | "KL1_LOTS"` or
+     `"KL2_LOTS" | club_id`)
+  - The Rules screen says so in one line: "Level on points? Goals scored
+    decides before goal difference."
+- **Gimcheon Sangmu** is an ordinary club: it can go down, come up and hold an
+  Asian place like anyone else.
+- **The K League 2 ladder (`korea_playoff`).** Round 1: 4th hosts 5th. Round 2:
+  3rd hosts the round 1 winner. Single matches of 90 minutes: **if level, the
+  higher-placed club goes through** — no extra time, no penalties.
+- **The two cross-tier play-offs.**
+
+  | Tie | K League 1 club | K League 2 club |
+  |-----|-----------------|-----------------|
+  | A | 11th | 2nd |
+  | B | 10th | K League 2 ladder winner |
+
+  Each is two legs: the K League 2 club hosts the first leg (2 December), the
+  K League 1 club the second (5 December). No away goals; a level aggregate
+  plays extra time, then penalties. If the K League 2 club wins it goes up and
+  the K League 1 club goes down; otherwise both stay. Both leagues therefore
+  stay at 12 and 14. In both ties **each club may name at most 4 foreign
+  players**, the K League 2 limit ([Registration and associations](registration)).
+  A save that runs K League 1 only marks 12th `RELEGATED` and plays no
+  play-offs.
+- **Asian places (display only).** There are no Asian club competitions in the
+  game yet, so these bands are painted on the K League 1 table and earn
+  nothing:
+  - K League 1 1st–2nd → **ACL Elite league stage (`ACLE`)**
+  - K League 1 3rd → **ACL Elite preliminary stage (`ACLE PS`)**
+  - Korea Cup winner → **ACL Two group stage (`ACL2`)**. A cup winner already
+    in K League 1's top three passes this place to 4th; a stub winner keeps it.
+    With the Korea Cup off, 4th takes it.
+- **A known simplification.** The one-off growth of K League 1 to 14 clubs
+  (2027) and of K League 2 to 17 (2026) is left out, as are Gimcheon Sangmu's
+  military and relocation rules, playable K3 and K4, the under-22 matchday
+  rules and a Korean Super Cup.
 
 ### The play-offs
 

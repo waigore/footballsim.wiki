@@ -316,3 +316,29 @@ constraints](feeder-network-constraints): `C-FEED-02`).
   `league:setup`, `league:wizard`, `wiki:league`, `wiki:team`) by **at most
   +30**, only where actually measured. The tier-2 sweep then ratchets each
   surface back to measured + 2, and every surface at 0 must stay at 0.
+
+## South Korean prize pools, windows and query ceilings (DR-20261222-08)
+
+- **Prize pools** (in `data/market_rules.json` §`prize`, stored in pounds; there
+  is no won display in v1):
+
+  | Competition | Pool |
+  |-------------|-----:|
+  | K League 1 (`KL1`) | £8,000,000 |
+  | K League 2 (`KL2`) | £1,500,000 |
+  | Korea Cup (`KORC`) | £800,000 |
+
+  The leagues pay by the normal place curve at the December rollover, reading
+  the final K League 1 order (Final A 1st–6th, Final B 7th–12th). The Korea Cup
+  pays a round pot and a champion share like every other domestic cup. The
+  play-offs pay no prize, and the display-only Asian places pay nothing.
+- **Transfer windows (South Korea):** 1 January – 26 March and 20 June – 20
+  July, inside one calendar year (same month-days every year); free agents any
+  time.
+- **Query-ceiling allowance:** adding South Korea may raise the measured
+  cold-open query count of the catalogue-wide surfaces (`wiki:cup`,
+  `league:cup`, `league:bracket`, `league:cup_draw`, `league:cups`,
+  `league:rules`, `league:setup`, `league:wizard`, `wiki:league`, `wiki:team`)
+  by **at most +30**, only where actually measured. The tier-2 sweep then
+  ratchets each surface back to measured + 2, and every surface at 0 must stay
+  at 0.

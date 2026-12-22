@@ -10,12 +10,13 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Nineteen associations ship with a playable league: England (FA), Spain (RFEF),
+Twenty associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
 Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF), Argentina (AFA),
-Australia (FA) and Japan (JFA). Japan joins with
-[DR-20261222-07](dr-20261222-07). Australia is the eighteenth licensed nation
+Australia (FA), Japan (JFA) and South Korea (KFA). Japan joins with
+[DR-20261222-07](dr-20261222-07) and South Korea with
+[DR-20261222-08](dr-20261222-08). Australia is the eighteenth licensed nation
 ([DR-20261222-03](dr-20261222-03)). Norway is the seventeenth licensed nation and Poland the sixteenth. Austria is
 the fifteenth ([DR-20261221-02](dr-20261221-02)). Czechia is the fourteenth.
 Greece is the thirteenth. Turkey is
@@ -75,16 +76,18 @@ generated from the defaults and labelled `generated`.
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Australia (FA) | 24 June – 15 September 2026 | 12 January – 8 February 2027 |
 | Japan (JFA) | 29 June – 16 September 2026 | 1 February – 3 March 2027 |
+| South Korea (KFA) | 1 January – 26 March 2026 | 20 June – 20 July 2026 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
 
 Brazil's and Argentina's windows are **calendar-year aware**: their leagues run
 January/February–December, so a calendar-year window may open and close inside one
 year rather than straddling the June boundary the split-year associations use. The
 window engine reads the association's rule (`BRA`, `ARG`) rather than assuming
-July–May ([DR-20261204-01](dr-20261204-01)). Norway is calendar-year aligned too:
-its two windows both fall inside the same year — pre-season 30 January–31 March
-and mid-season 24 July–31 August — so its cells read the first and second window
-of the year rather than a summer/winter split.
+July–May ([DR-20261204-01](dr-20261204-01)). Norway and South Korea are calendar-year aligned too:
+each has two windows inside the same year — Norway's pre-season 30 January–31
+March and mid-season 24 July–31 August, South Korea's 1 January–26 March and
+20 June–20 July — so their cells read the first and second window of the year
+rather than a summer/winter split.
 
 - Window state is **derived from the date and the rules**. There is no window
   state table; each deal stores the `window_id` it was signed in — the season and
@@ -345,6 +348,37 @@ Japan caps foreign players **on the matchday squad, not on the list**
 - **Windows** run 29 June – 16 September and 1 February – 3 March; later
   seasons use the same month-days and are labelled `generated`. Free agents may
   join at any time.
+
+### South Korean foreign-player rules (`KL1`, `KL2`)
+
+South Korea follows the 2026 K League rules: foreign players are capped **on
+the matchday squad, not on the list**, and goalkeepers may be foreign
+([DR-20261222-08](dr-20261222-08)):
+
+| Rule | Limit |
+|------|-------|
+| Foreign players on the list | **unlimited** (no non-EU cap, no labour-permit floor, no Asian or ASEAN slot) |
+| Foreign goalkeepers | **allowed**, like any other position |
+| Foreign players in a K League 1 matchday squad | **at most 5** |
+| Foreign players in a K League 2 matchday squad | **at most 4** |
+| Cross-tier play-offs (K League 1 v K League 2) | **at most 4 for both clubs** (K League 2 rules apply) |
+
+- **Who is foreign.** A player is foreign at a Korean club when his nationality
+  is not Korean. There are no partner-nation exemptions.
+- **The matchday squad** is the starting eleven plus the named bench. The cap
+  is checked when the squad is picked, so a substitute is already inside it.
+  If keeping the cap would leave a club with fewer than seven fit players, the
+  cap gives way by the smallest amount needed.
+- **The Korea Cup.** Each club keeps its own league's cap (5 for a K League 1
+  club, 4 for a K League 2 club). Stubs field a synthesised eleven and have no
+  cap.
+- **No list repair for foreigners.** Because the list is not capped, a foreign
+  signing is never left unregistered for being foreign; the domestic list is
+  otherwise the standard 25 with the under-21 exemption, and there is no
+  homegrown floor in v1.
+- **Windows** run 1 January – 26 March and 20 June – 20 July, both inside the
+  same calendar year; later years use the same month-days and are labelled
+  `generated`. Free agents may join at any time.
 
 ## Two layers: the list and the permit
 

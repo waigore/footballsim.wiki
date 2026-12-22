@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2286 Wiki: South Korea K League 1/2 split, GF-first tiebreaker, playoffs, Korea Cup and foreign rules | ready for review (wiki pushed; DR-20261222-08) | [evidence/issue-2286](evidence/issue-2286) |
 | #2281 Wiki: Japan J1/J2 League, Emperor's Cup, Levain Cup and foreign-player rules | ready for review (wiki pushed; DR-20261222-07) | [evidence/issue-2281](evidence/issue-2281) |
 | #2267 Custom clubs (container; covers #2268–#2271) | ready for review (all sub-issues resolved) | [evidence/issue-2267](evidence/issue-2267) |
 | #2271 Custom clubs: New League placement, save rewrite, load checks, tier-2 E2E | ready for review (merged #2310, #2302, #2312) | [evidence/issue-2271](evidence/issue-2271) |
