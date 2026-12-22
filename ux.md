@@ -9,7 +9,8 @@ the state bus, and the canvas allowlist — is [DR-20261128-37](dr-20261128-37).
 
 ## Visual QA
 
-CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics). Keep that page and `tools/ux_vlm/` YAML in sync.
+- **Static VLM grading:** CI grades desktop screenshots against [UX — Visual rubrics](ux-visual-rubrics). Keep that page and `tools/ux_vlm/` YAML in sync.
+- **Interactive UI playtesting robot (`ui-playtest-e2e`, Tier 2):** `tools/e2e/ui_playtest.gd` drives `scenes/main.tscn` via real `scene._input(event)` events across desktop (`1600x900`, seed `1400`), phone landscape (`913x411`, `1401`), and phone portrait (`411x914`, `1402`), checking occluded/dead doors, scroll surfaces, clipped controls/text, overlaps, phone 44-unit tap targets, and flow stalls. Fails closed on unmapped or stale `tools/ux_vlm/screens.yaml` ids (`tools/e2e/ui_robot/coverage.yaml`) and new/stale `known_findings.json` rows ([DR-20261222-01](dr-20261222-01)). Local replay: `godot --headless --path . --script res://tools/e2e/ui_playtest.gd`.
 
 ## Screen map
 

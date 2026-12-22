@@ -13,6 +13,7 @@ In-repo mirror: `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/screens.yaml`. Age
 - **Script ownership:** each UI script maps to the screen(s) whose screenshot actually displays it. Dedicated sheet, view and card scripts never ride an unrelated sibling screen; shared board and chrome helpers stay listed on every screen that draws with them.
 - **Live capture:** CI grades Godot/xvfb PNGs (`shots/ux_vlm/<id>.png`), not frozen baselines. Baselines are reference only.
 - PR gate: live capture of affected screens (cap = catalogue size, ≤30); Evidence URL SHA-256 must match the capture; VLM grades the live PNG. Tier-2: full live catalogue.
+- **Interactive Tier-2 companion (`ui-playtest-e2e`):** `tools/e2e/ui_playtest.gd` complements static desktop VLM grading by driving desktop (`1600x900`), phone landscape (`913x411`), and phone portrait (`411x914`) through real `scene._input(event)` events and reconciling every `screens.yaml` id against visited screens or `tools/e2e/ui_robot/coverage.yaml` ([DR-20261222-01](dr-20261222-01)).
 
 ## Criteria
 
