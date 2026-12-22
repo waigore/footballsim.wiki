@@ -118,6 +118,54 @@ Possession Control, Low Block, Wing Overloads and Set-Piece Specialist. Each one
 sets mentality, levers, trait, the five personality values and a matching set of
 style values. Every field can still be edited.
 
+## Custom clubs screen
+
+- **Entry:** the main menu's `CUSTOM CLUBS` door (key `C`), between `LOAD LEAGUE`
+  and `SETTINGS`.
+- **Top bar:** `BACK` (or `Esc`) returns to the menu; `+ NEW CLUB` (or `N`) opens
+  the editor on a complete, valid new club.
+- **Cards:** each valid club shows its crest, name, stature, average overall and
+  squad size, with `EDIT`, `DUPLICATE` and `DELETE`.
+- **Empty state:** "No custom clubs yet." with `+ CREATE YOUR FIRST CLUB`.
+- **Unreadable files:** listed in their own block under the cards with the file
+  name, the first error and a `DELETE`; they never hide valid clubs.
+- **Delete:** always asks once. When league saves use the club, the confirm names
+  up to three of them (and how many more) and warns they will no longer load.
+- The list scrolls by wheel, drag or arrow keys. Every door is at least 44 units
+  tall on every screen size.
+
+## Creator and editor
+
+A nine-step editor. A new club starts complete and valid (including a generated
+24-player squad), so `SAVE CLUB` works straight away.
+
+| Step | What the player sets |
+|------|----------------------|
+| 1 Identity | Name, short name, abbreviation, nickname, city, nation |
+| 2 Colours | Primary, shorts and keeper colours; badge pattern; an auto switch for dark/light/text colours (off shows three more pickers) |
+| 3 Stadium | Name and capacity (400–120,000) |
+| 4 Stature | Five levels with Premier League preview figures in the player's currency, labelled as a preview that scales to the placed league; optional overrides for cash, revenue, wage budget and reputation; `REGENERATE SQUAD` |
+| 5 Style | Formation, second formation, style presets and eight style sliders |
+| 6 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait |
+| 7 Academy | Facilities, coaching, mentoring (1–5) |
+| 8 Squad | Strength, seed and `SHUFFLE SEED`, `GENERATE 24`, `+ ADD PLAYER`, and a player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
+| 9 Review | Summary, a per-step checklist and `SAVE CLUB` |
+
+- **Top bar:** `BACK`, the club title with `STEP n/9`, and `SAVE CLUB` (enabled
+  only while the whole club passes the file rules).
+- **Step rail:** jumps to any step; a step with problems shows `!`. `PREV STEP` /
+  `NEXT STEP` (or the arrow keys) move one step.
+- **Errors:** each step lists its own problems at the top in red.
+- **Preview:** wide windows (960 units and up) show the crest, home kit and keeper
+  kit beside the form; narrow windows show them above the form on steps 1–2.
+- **Text:** tap a field and type (the soft keyboard opens on touch); `Enter`,
+  `Esc` or a second tap finishes. Number fields only accept digits; an empty
+  override means "use the preview".
+- **Squad safety:** changing stature never touches the squad; only
+  `REGENERATE SQUAD` or `GENERATE 24` replace it.
+- **Leaving:** with unsaved edits, `BACK` asks `DISCARD CHANGES?` once; cancel
+  keeps the edits.
+
 ## Invariants
 
 [C-SETUP-06](League-setup-constraints) covers valid club files and
@@ -127,6 +175,8 @@ style values. Every field can still be edited.
 
 - Code: `CustomClubSchema`, `CustomClubPlayers`, `CustomClubStore`
   (`scripts/data/`); `CustomClubStature`, `CustomClubSquad`, `CustomClubPresets`,
-  `CustomClubDefaults` (`scripts/sim/custom_clubs/`).
+  `CustomClubDefaults` (`scripts/sim/custom_clubs/`); list screen
+  `CustomClubsScreen` / `CustomClubsFlow`, editor `CustomClubWizard` /
+  `CustomClubWizardFlow` / `CustomClubSteps` (`scripts/ui/`).
 - Example file: `data/custom_club_example.json`.
 - Issues: #2267 (container), #2268, #2269, #2270, #2271.

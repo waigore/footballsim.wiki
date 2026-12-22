@@ -17,6 +17,7 @@ the state bus, and the canvas allowlist — is [DR-20261128-37](dr-20261128-37).
 | Screen | Page | Purpose |
 |--------|------|---------|
 | Main menu | [ux/main-menu](ux/main-menu) | Cold-start entry: Start Sim, Resume, Settings, Quit |
+| Custom clubs | [custom-clubs](custom-clubs#custom-clubs-screen) | List, create, edit, duplicate and delete custom clubs; nine-step editor |
 | Settings | [ux/settings](ux/settings) | Menu music volume, the match HUD show/hide switch and the match view (Highlights / Goals only / Full Match), persisted in `user://` |
 | Fixture picker | (documented on the match page) | Choose the two clubs and kick off; doors to the encyclopedia |
 | Match viewer | [ux/match-screen](ux/match-screen) | Watch the simulated match as a broadcast |
