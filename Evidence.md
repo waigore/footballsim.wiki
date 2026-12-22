@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2258 Wiki: A-League Men, Finals Series, Australia Cup, Australian cycle, visa and salary-cap rules | ready for review (wiki pushed; DR-20261222-03) | [evidence/issue-2258](evidence/issue-2258) |
 | #2253 CONMEBOL foundations: dynamic access, prize money, calendar windows, and youth talent | in progress (PR #2263) | [evidence/issue-2253](evidence/issue-2253) |
 | #2239 Automated UI playtesting robot in tier-2 CI | ready for review (merged #2262) | [evidence/issue-2239](evidence/issue-2239) |
 | #2077 Finish hub retirement endgame: unwind match_engine proxies and retire league_season (container; covers #2080–#2085) | ready for review (all six sub-issues resolved; 4 foundation hubs) | [evidence/issue-2077](evidence/issue-2077) |

@@ -64,6 +64,7 @@ their reserved dates ahead of friendly minting.
 | Brazil | Supercopa Rei (`SCB`) | 2 | one match, neutral venue | no place |
 | Argentina | Copa Argentina (`CAR`) | 64 | 6 single-leg neutral-venue rounds | LIB group stage |
 | Argentina | Supercopa Argentina (`SCA`) | 2 | one match, neutral venue | no place |
+| Australia | Australia Cup (`AUC`) | 32 | 5 single-leg rounds (R32–SF lower-tier hosts, neutral AAMI Park final) | ACL Two group stage (display) |
 
 A country's cups are active when its **cups tick** is on in New League — the
 `CUPS` box beside that nation's floor select, default on — and its nation's
@@ -108,6 +109,7 @@ them (§Season two and later).
 | Puchar Polski | All 64 clubs enter round 1 (32 ties): the 18 Ekstraklasa clubs + the 18 I liga clubs + 28 II/III liga `POL-*` stubs. Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at PGE Narodowy, Warsaw. Extra time, then penalties. A save that runs Ekstraklasa only still draws the seeded I liga clubs |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
+| Australia Cup | Round of 32 (all 32 clubs enter): the 10 Australian A-League Men clubs + 1 Australian Championship winner slot stub + 21 state-federation `AUS-*` stubs. **New Zealand clubs (Wellington Phoenix, Auckland FC) are excluded.** Open single-pot draw each round; lower-league club hosts an A-League Men club through the semi-finals (same tier → first drawn); extra time then penalties; neutral Final at **AAMI Park, Melbourne** (10 Oct). Dates (2026/27): R32 22 Jul, R16 11 Aug, QF 20 Aug, SF 15 Sep, Final 10 Oct (+1 year per season). No Australian Super Cup. Season 2+ retains the same 10 + 22 pool ([DR-20261222-03](dr-20261222-03)) |
 
 A **stub** is a club record with a name, an association, colours and a playable
 rating band, and no licensed squad: the engine synthesises its eleven from that

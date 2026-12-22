@@ -6,7 +6,7 @@ market is a row, and nothing moves by a side effect. The screens live in
 recorded in [DR-20261128-24](dr-20261128-24) and
 [DR-20261128-29](dr-20261128-29).
 
-## One pound, three displays
+## One pound, four displays
 
 Money is stored in **one base unit: the pound**, as integer amounts. There is no
 per-club or per-association currency and no live exchange rate.
@@ -14,8 +14,8 @@ per-club or per-association currency and no live exchange rate.
 | Setting | Value |
 |---------|-------|
 | Stored unit | GBP, integer |
-| Display | a global app-wide setting: GBP (default), EUR, USD |
-| Fixed rates | `1 GBP = EUR 1.17 = USD 1.27`, from `data/market_rules.json` |
+| Display | a global app-wide setting: GBP (default), EUR, USD, AUD |
+| Fixed rates | `1 GBP = EUR 1.17 = USD 1.27 = AUD 2.00`, from `data/market_rules.json` |
 | Where the setting lives | `Prefs` — `user://prefs.cfg`, section `ui`, key `currency` |
 
 - Display converts at render: one decimal of millions at or above 1m, whole
@@ -262,3 +262,10 @@ no money at all.
 ## CONMEBOL prize money (DR-20261222-02)
 
 Copa Libertadores, Copa Sudamericana, and Recopa Sudamericana pay dedicated prize money from `data/market_rules.json` (`prize.conmebol`): group-stage participation per club, group-stage win bonuses per match, knockout round pots split among participants, and a champion bonus on completion of the final. Each payout is idempotent per club, counterparty tag, and season (`C-CONM-09`).
+
+## Australian salary cap, AUD display and windows (DR-20261222-03)
+
+- **Fixed AUD conversion:** `1 GBP = AUD 2.00` in `data/market_rules.json` (`A$3,000,000 = £1,500,000` exact integer pounds, zero rounding drift). `AUD` (`A$`) joins `GBP / EUR / USD` on the club FINANCES currency bar while stored ledger amounts stay in GBP. The `ALM` salary-cap line always renders the statutory `A$3.0M` ceiling and A$ headroom regardless of global display currency.
+- **A$3.0m hard cap + 1 marquee:** Enforced at the registration layer ([Registration and associations](registration)) separately from `club_finance.wage_budget` (`C-WAGE-01`). All other salary-cap concessions are removed. Seeded `ALM` clubs open compliant at or under `£1,500,000` net of 1 marquee. Over-cap signings land unregistered (`salary_cap`) rather than refused as deals; persistent breaches at season settle book a **−6 pt** next-season penalty.
+- **Champions bonus:** Regular-season league prize money pays by final regular-season rank at settle; the Grand Final winner earns an additional Champions bonus (20% of the league pool) when `FINALS_GF` settles.
+- **Transfer windows (Football Australia):** `24 June – 15 September 2026` and `12 January – 8 February 2027` (same month-days in generated seasons); free agents any time.

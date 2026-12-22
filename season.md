@@ -212,6 +212,25 @@ the NM Cupen runs two, because the cup stays on the August–May cycle
   pending, that cycle presents its own podium and its NEW SEASON door rolls only
   Eliteserien and OBOS-ligaen ([Multi-season](multi-season)).
 
+### Australian cycle (Australia)
+
+A-League Men (`ALM`) and the Australia Cup (`AUC`) run on their own independent
+**July–June** split-year cycle (`AUSTRALIA`, labelled `2026/27` → `2027/28`),
+separate from both Europe and South America ([DR-20261222-03](dr-20261222-03)):
+
+- **Calendar:** Australia Cup opens in mid-July (R32 22 July) and finishes on
+  10 October; A-League Men regular season runs 16 October to late April; the
+  live top-six Finals Series runs across May to the Grand Final on 5–6 June.
+- **Season Start:** Australia groups with the `JUL 2026` epoch so Season 1 opens
+  immediately before the Australia Cup R32 (22 July 2026) and A-League Men
+  (16 October 2026). Under a `JAN 2026` start, Australia kicks off forward in
+  July 2026 (or October 2026 if cups are off) with a one-line kickoff note
+  (`AUSTRALIA KICKS OFF JUL 2026`).
+- **Mid-June rollover:** Rollover fires right after the early-June Grand Final
+  settles (before the 24 June transfer window), presenting `AUSTRALIA SEASON
+  COMPLETE` and rolling strictly `ALM`, `AUC` and the 12 `ALM` clubs without
+  mutating European or South American competitions.
+
 ## Teams of Interest
 
 A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
@@ -1301,6 +1320,69 @@ Membership sends exactly **two up** (`APN`) and **two down** (`APD`).
 A save running both Argentine tiers swaps 2 up / 2 down. A save running only one
 marks the deepest tier's bottom `RELEGATED`, exactly as the National League and
 La Liga 2 do.
+
+### Australian place bands (2026/27)
+
+| Competition | Clubs | Promotion / Relegation | Finals Series |
+|-------------|------:|------------------------|---------------|
+| A-League Men (`ALM`) | 12 | **Closed league** (no promotion, relegation, floor drop, or play-out) | Top 6 (1st–2nd SF bye; 3rd–6th EF) |
+
+- **12 clubs (`closed: true`):** 10 Australian clubs plus New Zealand's
+  Wellington Phoenix and Auckland FC. Western United's participation was
+  terminated on 10 August 2026 and is not seeded ([DR-20261222-03](dr-20261222-03)).
+- **26-match regular season:** Season 1 (`real` mode) uses the 2026/27 ESPN
+  `aus.1` schedule (156 matches across 28 matchweeks, 16 October 2026 – late
+  April 2027). Generated seasons (Season 2+) play a 22-round double round-robin
+  plus 4 rounds from a fresh deterministic Berger rotation seeded from
+  `(save_seed + season_index * 7919 + 409)` so every club plays **4 distinct
+  opponents** a third time (never 4×) with an exact 2 home + 2 away split
+  (**13 home, 13 away** total).
+- **12-step ladder tiebreak order:**
+  1. Points (desc)
+  2. Overall goal difference (desc)
+  3. Overall goals scored (desc)
+  4. Overall wins (desc)
+  5. Head-to-head points among tied clubs (desc)
+  6. Head-to-head goal difference among tied clubs (desc)
+  7. Fewest Fair Play points (asc)
+  8. Away goal difference (desc)
+  9. Away goals per away match (desc; exact integer cross-multiplication `a_gf * b_played > b_gf * a_played`, `0` played = `0`)
+  10. Home goal difference (desc)
+  11. Home goals per home match (desc; same exact integer cross-multiplication)
+  12. Deterministic seeded drawing of lots (`save_seed | season_index | "ALM_LOTS" | club_id`)
+  - H2H (steps 5–6) activates once every pair in the tied group has played at
+    least twice (all 2 or 3 regular-season meetings count); otherwise sorting
+    skips straight to step 7.
+  - **Fair Play scoring** (played regular-season `ALM` fixtures only, `stage == ''`):
+    direct yellow card = **1 pt**; second-yellow dismissal = **3 pts** total
+    (replacing the two yellows); straight red card = **4 pts**.
+- **Live May–June Finals Series & dual honours:** Regular-season 1st place wins
+  the **Premiers** Plate. The top six enter three live, calendar-scheduled
+  knockout rounds (watchable via `WATCH`/`AUTO` and Teams of Interest; excluded
+  from `league_table` and regular-season tiebreaks):
+  - **Elimination Finals (`FINALS_EF`, single leg, mid-May):** 3rd hosts 6th;
+    4th hosts 5th.
+  - **Semi-Finals (`FINALS_SF`, two legs, late May):** 1st vs lowest-ranked EF
+    winner; 2nd vs highest-ranked EF winner; higher regular-season seed hosts
+    Leg 2; **no away goals**; extra time (2×15) then penalties after Leg 2 if
+    aggregate is level.
+  - **Grand Final (`FINALS_GF`, single leg, 5–6 June):** higher regular-season
+    placed finalist hosts; extra time then penalties. Winner is crowned
+    **Champions** and earns a 20% Champions bonus on top of the regular-season
+    league prize pool.
+  - **Finals cards:** Regular-season yellow accumulation resets entering the
+    Finals Series; unserved regular-season bans still carry in. A straight red
+    or second yellow in Finals bans 1 Finals match (unserved bans carry to next
+    season's `ALM` opener).
+- **Asian places (display only):** Highest eligible Australian club on the `ALM`
+  regular-season ladder → **ACL Elite league stage (`ACLE`)**; next eligible →
+  **ACL Elite play-off (`ACLE PO`)**; Australia Cup winner → **ACL Two group
+  stage (`ACL2`)**. If an eligible Australian `ALM` club wins the Australia Cup
+  and is already 1st- or 2nd-eligible (or if `AUC` is turned off), `ACL2` passes
+  down to the 3rd-highest eligible Australian club on the ladder. If a
+  lower-league stub wins `AUC`, that stub holds `ACL2` directly (no pass-down).
+  **Wellington Phoenix and Auckland FC are never eligible for AFC places** (they
+  remain eligible for Premiers, Finals Series and Champions).
 
 
 ### The play-offs

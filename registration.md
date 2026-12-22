@@ -10,11 +10,12 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Seventeen associations ship with a playable league: England (FA), Spain (RFEF),
+Eighteen associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
-Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF) and Argentina (AFA).
-Norway is the seventeenth licensed nation and Poland the sixteenth. Austria is
+Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF), Argentina (AFA) and
+Australia (FA). Australia is the eighteenth licensed nation
+([DR-20261222-03](dr-20261222-03)). Norway is the seventeenth licensed nation and Poland the sixteenth. Austria is
 the fifteenth ([DR-20261221-02](dr-20261221-02)). Czechia is the fourteenth.
 Greece is the thirteenth. Turkey is
 the twelfth ([DR-20261220-02](dr-20261220-02)). An
@@ -71,6 +72,7 @@ generated from the defaults and labelled `generated`.
 | Norway (NFF) | 30 January – 31 March 2026 | 24 July – 31 August 2026 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
+| Australia (FA) | 24 June – 15 September 2026 | 12 January – 8 February 2027 |
 | Generated season | 10 June – 1 September | 1 January – 2 February |
 
 Brazil's and Argentina's windows are **calendar-year aware**: their leagues run
@@ -277,6 +279,41 @@ use the same month-days and are labelled `generated`.
   List A rule, mirroring UEFA ([CONMEBOL club competitions](conmebol)). A stub
   entrant's playable eleven is registered automatically, and force never skips a
   list.
+
+### Australian squad list, visa and salary-cap rules (`ALM`)
+
+A-League Men clubs run a distinct registration regime with no European homegrown
+floor, no labour permit floor, and no U21 overflow above 23 (academy players
+stay outside `player_registration`) ([DR-20261222-03](dr-20261222-03)):
+
+| Rule | Limit |
+|------|-------|
+| Senior roster | **18–23** registered players (`list_full` >23; `SHORT` with `roster_min` <18) |
+| Goalkeepers | **≥2** registered goalkeepers (`keeper_min`) |
+| Foreign ("visa") players | **≤5** registered foreign players (`visa_cap`), of whom **≤2** under age 20 at submission (`visa_u20_cap`, frozen at submission) |
+| Salary cap | **A$3.0m (`£1,500,000`)** hard cap + **1 marquee player** outside the cap (no other concessions) |
+
+- **Per-club-country foreign definition:**
+  - **Australian clubs:** foreign = nationality association ≠ `AUS` (**New Zealanders count as foreign**).
+  - **New Zealand clubs (Wellington Phoenix, Auckland FC):** foreign = nationality association ∉ `{AUS, NZL}` (both Australians and New Zealanders are local).
+- **Registration-layer cap & marquee:** The A$3.0m hard cap is enforced at the
+  registration layer rather than refusing a transfer deal: an over-cap signing
+  signs under contract and lands **unregistered** (`ineligible`, reason
+  `salary_cap`). The **highest-paid registered player** (tie: highest OVR,
+  lowest `player_id`) is automatically designated as the 1 marquee outside the
+  cap; god may override via a confirm-once `SET MARQUEE` door on any registered
+  player (reverts to auto if that player leaves or is unlisted).
+- **Auto-repair priority at window close / submission:**
+  1. Cure `visa_u20_cap` (shed U20 foreign: lowest OVR → oldest → highest wage)
+  2. Cure `visa_cap` (shed foreign: lowest OVR → oldest → highest wage)
+  3. Cure `salary_cap` (shed non-marquee registered players: **highest annual wage first, then lowest OVR**)
+  4. Cure `list_full` (>23: lowest OVR → oldest → highest wage)
+  Never sheds below ≥2 GK or ≥11 playable; avoids shedding below 18 unless
+  required by a hard visa/salary cap. Unlisted players relist highest OVR first
+  at the next submission when caps admit them.
+- **Persistent breach sanction:** Any club still `provisional` over `salary_cap`
+  at season settle books a **−6 pt** next-season points penalty (reusing the FFP
+  penalty flow and `CLEAR PENDING` god door).
 
 ## Two layers: the list and the permit
 
