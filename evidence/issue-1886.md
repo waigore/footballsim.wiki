@@ -159,4 +159,6 @@ GRE-AA1 / GRE-OLY1 / GRE-OFI1 / GRE-PAO1 / GRE-PAN1 UEFA stubs: none left
 ## Notes
 
 All four sub-issues' review gaps are closed on `main` and every gap-fix PR is
-merged. #1887 (wiki) is verified and closed. Ready for review.
+merged. #1887, #1888, #1889 and #1890 are verified and closed. The final
+simulation gaps landed via [#2228](https://github.com/waigore/footballsim/pull/2228)
+and [#2234](https://github.com/waigore/footballsim/pull/2234). Ready for review.
