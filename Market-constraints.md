@@ -239,6 +239,11 @@ runs during gameplay or on the PR merge gate.
 - The ledger, the measure, the `KIND` to FFP assignment and amortisation:
   [Finances](finances).
 - The decision that names the set: [DR-20261129-04](dr-20261129-04).
+- Club links: the `affiliation` retainer is a cash kind under `C-MONEY-01`, but
+  it carries no deal, so its parity is checked per pair and season by
+  `C-FEED-02`, which cites `C-MONEY-04`. Linked loan ceilings are `C-FEED-04`
+  ([Feeder network constraints](feeder-network-constraints),
+  [DR-20261222-06](dr-20261222-06)).
 
 ## For agents
 

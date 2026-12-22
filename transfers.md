@@ -245,7 +245,7 @@ loanee holds `player.club_id`, and the return restores both.
 | Wage split | the two ledger shares sum exactly to the weekly wage; the parent pays the remainder |
 | Fee | optional |
 | Buy term | **obligation**, **option** or **none**, each at a pre-agreed buy fee |
-| Caps | 6 in, 6 out, 2 from any one club per season (tunable) |
+| Caps | 6 in, 6 out, 2 from any one club per season (tunable); a [club link](feeder-structures) may raise the pair cap to its own ceiling (at most 4) |
 | Obligation triggers | `appearances_n`, `club_promoted`, `league_position`, `season_end` |
 
 **Three buy terms** ([DR-20261130-08](dr-20261130-08)):
@@ -405,6 +405,24 @@ While a war is open, god holds two:
 - Squad-list parameters, homegrown, association-trained, the nationality table
   and permits are on
   [Registration and associations](registration).
+
+## First option
+
+A [club link](feeder-structures) with **first option** on (affiliations by
+default) gives the parent club first refusal on the feeder's players
+([DR-20261222-06](dr-20261222-06)).
+
+- When a war opens, or another club joins one, for a player at that feeder,
+  the parent bids the current leading fee on the buyer's terms, provided it has
+  the cash. This happens once per war.
+- Before the war resolves, the parent raises its bid to the current lead again
+  if it can pay.
+- When the seller ranks bids, a parent bid level with the best rival bid comes
+  first. A lower parent bid gets no help.
+- The war log records a `first_option` event, and Interest News shows the
+  parent's bid with the FIRST OPTION reason.
+- The parent never matches its own bid, and the option does nothing when the
+  parent is itself the buyer.
 
 ## What the market does not do
 

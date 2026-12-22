@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261222-06](dr-20261222-06) | Club feeder links: multi-club groups, affiliations and scouting pacts with retainers, first option and linked loans | accepted | god-mode-season + rules-fidelity + architecture |
 | [DR-20261222-05](dr-20261222-05) | Colombia, Uruguay, Ecuador and Chile join as playable two-tier nations with domestic cups | accepted | god-mode-season + rules-fidelity |
 | [DR-20261222-04](dr-20261222-04) | Custom clubs: profile files, stature defaults, a squad generator and New League placement | accepted | god-mode-season + architecture + presentation |
 | [DR-20261222-03](dr-20261222-03) | Australia is the eighteenth licensed nation, with a closed A-League Men, live Finals Series, Australia Cup and A$3.0m salary cap | accepted | god-mode-season + rules-fidelity |

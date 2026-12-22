@@ -134,7 +134,7 @@ shipped seed itself is never rewritten. Until the ledger owns
 |--------|---------|
 | `season_index` | which season the line belongs to |
 | `date` | the market day |
-| `kind` | `gate`, `commercial`, `prize`, `fee`, `wage`, `agent`, `solidarity`, `training`, `ffp` |
+| `kind` | `gate`, `commercial`, `prize`, `fee`, `wage`, `agent`, `solidarity`, `training`, `ffp`, `affiliation` |
 | `amount` | signed, in pounds |
 | `counterparty` | the other club, association or the league |
 | `player`, `deal` | the subject, where the line has one |
@@ -164,7 +164,7 @@ A domestic rolling **three-year** test. A club's measure is
 - Each `club_ledger.kind` is total and single-valued against the measure:
   `gate`, `commercial` and `prize` are revenue; `wage` is a cost; `agent` (which
   also carries the signing bonus today) is a cost; `fee`, `sell_on`,
-  `solidarity`, `training` and `ffp` are capital and sit outside the measure;
+  `solidarity`, `training`, `ffp` and `affiliation` are capital and sit outside the measure;
   `amortisation` is a cost. The assignment is the rules decision recorded in
   [DR-20261129-04](dr-20261129-04), not a code shortcut.
 - **The commit test costs the deal the way it posts**: the annual amortisation
@@ -280,3 +280,14 @@ opening cash and reputation follow from that revenue base by the normal rules.
 Any finance override the player filled in replaces its figure exactly, and
 opening contracts share out the club's final wage budget. From the first
 rollover the club is treated like any other club.
+
+## Affiliation retainers (DR-20261222-06)
+
+An active strategic affiliation ([Feeder structures](feeder-structures)) pays
+its annual fee at each season rollover: one `affiliation` line on the parent
+(minus the fee, counterparty the feeder) and one on the feeder (plus the fee,
+counterparty the parent). The pair posts at most once per season, the two lines
+cancel out, and neither line carries a deal. Retainers are capital, so they sit
+outside the FFP measure. A computer-made affiliation whose parent cannot afford
+the fee ends at that rollover instead of paying ([Feeder network
+constraints](feeder-network-constraints): `C-FEED-02`).

@@ -56,7 +56,8 @@ Domains: [Availability constraints](availability-constraints),
 [League setup constraints](league-setup-constraints),
 [Season advance constraints](season-advance-constraints),
 [UEFA access constraints](uefa-access-constraints),
-[CONMEBOL access constraints](conmebol-access-constraints), and
+[CONMEBOL access constraints](conmebol-access-constraints),
+[Feeder network constraints](feeder-network-constraints), and
 [Pulse constraints](pulse-constraints),
 [Match narrative constraints](match-narrative-constraints), and
 [Match trace constraints](match-trace-constraints).
