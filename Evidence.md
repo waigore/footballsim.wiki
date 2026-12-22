@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2219 CI tier 2: gate failed on main | ready for review (merged #2229, #2231, #2232) | [evidence/issue-2219](evidence/issue-2219) |
 | #2177 In-game debug mode: capture, incidents, live match trace, bridge | in progress (merged #2183, #2184, #2185, #2191, #2200; mobile hands-on pending) | [evidence/issue-2177](evidence/issue-2177) |
 | #2178 Debug mode switch, host and badge | ready for review (merged #2183) | [evidence/issue-2178](evidence/issue-2178) |
 | #2179 Debug session breadcrumbs | ready for review (merged #2184) | [evidence/issue-2179](evidence/issue-2179) |
