@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/footballsim/issues/1892
 - Sub-issues: [#1893 wiki](issue-1893), [#1894 data](issue-1894), [#1895 simulation](issue-1895), [#1896 screens](issue-1896)
 - Design record: https://github.com/waigore/footballsim/wiki/dr-20261217-04
-- Merged PRs: #2090, #2091, #2092, #2110, #2188, #2190, #2192, #2193, #2199, #2202 (and #2197, which split CI test shards so these suites fit the 8-minute cap)
+- Merged PRs: #2090, #2091, #2092, #2110, #2188, #2190, #2192, #2193, #2199, #2202, #2212 (and #2197, which split CI test shards so these suites fit the 8-minute cap)
 - Platform(s): desktop captured; mobile shares the same layout code and the landscape phone viewport is covered by unit tests, but has not been exercised on hardware
 
 ## Expected
@@ -45,5 +45,9 @@ Per-area proof is on the sub-issue pages linked above.
 
 The legend overlap at the foot of the table is a local macOS capture artifact.
 CI's Linux capture of the same legend code renders cleanly (PR #2202).
+PR #2212 reconciled the FAČR cap to the agreed on-pitch rule: a Czech club's
+starting eleven and every live substitution keep at most five non-EU players
+on the pitch, with the named bench uncapped, matching the wiki, design record
+and `C-LINEUP-13`. The four Czech suites (32 tests) pass on `main`.
 ČFL / MSFL stay cup stubs, and the 7th–10th prize bracket is out of scope
 ([DR-20261217-04](../dr-20261217-04)).
