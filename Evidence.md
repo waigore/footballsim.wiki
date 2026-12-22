@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2077 Finish hub retirement endgame: unwind match_engine proxies and retire league_season (container; covers #2080–#2085) | ready for review (all six sub-issues resolved; 4 foundation hubs) | [evidence/issue-2077](evidence/issue-2077) |
 | #2219 CI tier 2: gate failed on main | ready for review (merged #2229, #2231, #2232) | [evidence/issue-2219](evidence/issue-2219) |
 | #2177 In-game debug mode: capture, incidents, live match trace, bridge | in progress (merged #2183, #2184, #2185, #2191, #2200; mobile hands-on pending) | [evidence/issue-2177](evidence/issue-2177) |
 | #2178 Debug mode switch, host and badge | ready for review (merged #2183) | [evidence/issue-2178](evidence/issue-2178) |
