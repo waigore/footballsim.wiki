@@ -380,6 +380,33 @@ the matchday squad, not on the list**, and goalkeepers may be foreign
   same calendar year; later years use the same month-days and are labelled
   `generated`. Free agents may join at any time.
 
+### South American foreign-player rules (`CPA`, `CPB`, `URU1`, `URU2`, `ECU1`, `ECU2`, `CHI1`, `CHI2`)
+
+Colombia, Uruguay, Ecuador and Chile cap foreign players **on the matchday
+squad, not on the list** ([DR-20261222-05](dr-20261222-05)):
+
+| Rule | Limit |
+|------|-------|
+| Foreign players on the list | **unlimited** (no non-EU cap) |
+| Foreign players in a Colombia matchday squad | **at most 4** (`CPA`, `CPB`, `CCO`) |
+| Foreign players in a Uruguay, Ecuador or Chile matchday squad | **at most 6** (`URU1`, `URU2`, `CAU`, `ECU1`, `ECU2`, `CEC`, `CHI1`, `CHI2`, `CCH`) |
+| Uruguay Mercosur exemption | Argentina, Brazil, Paraguay and Bolivia are **not counted as foreign** at Uruguayan clubs |
+
+- **Who is foreign.** A player is foreign at a Colombian, Uruguayan, Ecuadorian
+  or Chilean club when his nationality is not that club's association. Uruguay
+  adds one exemption: the Mercosur group (`ARG`, `BRA`, `PAR`, `URU`, `BOL`)
+  does not count as foreign, so a Colombian at a Uruguayan club is foreign while
+  an Argentine is not. The other three associations have no treaty exemption.
+- **The matchday squad** is the starting eleven plus the named bench. The cap
+  is checked when the squad is picked, so a substitute is already inside it.
+  If keeping the cap would leave a club with fewer than seven fit players, the
+  cap gives way by the smallest amount needed.
+- **Cups.** A Colombian club keeps the 4-player cap in the Copa Colombia; a
+  Uruguayan, Ecuadorian or Chilean club keeps the 6-player cap in its domestic
+  cup (Copa AUF Uruguay, Copa Ecuador or Copa Chile).
+- **No list repair for foreigners.** Because the list is not capped, a foreign
+  signing is never left unregistered for being foreign.
+
 ## Two layers: the list and the permit
 
 | Layer | What it checks | On failure |
