@@ -1,7 +1,7 @@
 # Evidence — issue #2322
 
 - Issue: https://github.com/waigore/footballsim/issues/2322
-- PRs: https://github.com/waigore/footballsim/pull/2325 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2325 (merged)
 - Platform(s) exercised: Linux headless Python tooling; no Godot UI change
 
 ## Expected
@@ -28,4 +28,7 @@ estimate: under cap — OK to open one PR for this diff
 ```
 
 ## Notes
-The PR cites DR-20261209-03 in its body. Implemented from the issue's bullet list; the PR is open pending CI.
+The PR cites DR-20261209-03 in its body. Implemented from the issue's bullet list; tier-1 checks all passed.
+
+### Merged
+- https://github.com/waigore/footballsim/pull/2325 (squash-merged 2026-12-22, `d4bd12f2`)
