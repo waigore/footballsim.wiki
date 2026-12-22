@@ -69,8 +69,17 @@ A link to a club that is not in the save's database is skipped.
 | Edit | Changes kind, group, fee, sell-on, first option, wage share or ceiling; marks the link `god` | the link is not active, or the change breaks a rule above |
 | End | Sets the link `ended` with today's date | the link is not active |
 
-The Club Page NETWORK section lists a club's links with these actions. The
-Market hub PIPELINES section lists every network.
+### Surfaces
+
+- **Club Page NETWORK**:
+  - A ROLE / CLUB / KIND / TERMS table. The role is PARENT, FEEDER, SISTER (multi-club) or PARTNER (pact).
+  - Per-link doors: FIRST OPTION toggles; LOANS cycles the ceiling from default through 1, 2… up to the market ceiling, then back to default; END ends the link.
+  - To forge, pick a club **as parent**. Every other club page then offers AFFILIATE TO / PACT WITH / SISTER OF that club, or CANCEL. A refusal prints its reason.
+  - PIPELINE FLOW lists signed moves with linked partners over the last three seasons, with fee and sell-on (loans read LOAN).
+- **Market hub PIPELINES**:
+  - Networks are grouped by `group_name`, or by the parent when the group is blank. The hub is the parent with the most links. Rows are paged and open the hub club.
+  - The season's top four cross-border corridors show deal count and fees.
+- **FIRST OPTION**: the parent's matching bid carries a FIRST OPTION note in the war view and its timeline, and Interest News reads "FIRST OPTION — *parent* matched the lead".
 
 ## Invariants
 
@@ -81,5 +90,7 @@ formed), `C-FEED-02` (retainers conserve cash, once per season) and `C-FEED-04`
 ## For agents
 
 - Code: `ClubLinks` (read, validate, forge, edit, end), `ClubLinkSeed`,
-  `ClubLinkSeason` (renew, form, pay), `ClubLinkWars` (first option).
+  `ClubLinkSeason` (renew, form, pay), `ClubLinkWars` (first option),
+  `ClubLinkFlows` (networks, corridors, pipeline moves).
+- UI: `WikiTeamNetwork`, `WikiLinkDoors` (`link:` doors), `LeagueTransferSheet._pipelines`.
 - Data: `data/club_links.json`, `data/market_rules.json` §`feeder`.
