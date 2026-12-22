@@ -31,6 +31,7 @@
 ## DR-20261222-02 — CONMEBOL foundations: dynamic access, prize money, calendar windows, and youth talent
 - **Change:** rebuilt CONMEBOL entry regeneration and projection across all ten associations (active domestic tables, domestic cup winners, title-holder bonus berths, and stub retention for inactive nations), added idempotent `LIB`/`SUD`/`REC` prize tables (`C-CONM-09`), moved South American transfer windows to `01-05`–`03-31` and `07-01`–`09-02`, added all ten CONMEBOL youth name pools and 80–92 potential ceiling profiles, backfilled 171 missing Brazil/Argentina seed ages (`db_version` 70), and made hemisphere cycle metadata data-driven.
 - **Impact:** Wiki: CONMEBOL club competitions, CONMEBOL access constraints, Transfers, Finances, Youth intake, Design Records, Design Changelog, Evidence; code: `LeagueConmebolEntries`, `CompetitionProjectionConmebol`, `LeagueConmebolState`, `LeaguePrizeSettle`, `MarketPrize`, `SeasonHemisphere`, `SeasonStart`, `YouthIntake`, `DevelopmentSeed`, `ConmebolAccessConstraints`, data & seed files; issue #2253.
+- **Revised 2026-12-22 (PR #2318):** title holders are seated first in their bonus group-stage berth, so the group stage keeps 28 direct entrants. Inactive associations now rebuild from the frozen ranking, and the Alloy model and broken variants are repaired.
 - **Record:** [DR-20261222-02](dr-20261222-02)
 
 ## DR-20261222-01 — Tier-2 headless UI playtesting robot (`ui-playtest-e2e`)

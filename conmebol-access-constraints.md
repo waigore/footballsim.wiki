@@ -5,7 +5,7 @@ and Copa Sudamericana, in what numbers, from which round, and how the group draw
 is built. This page is the prose source of truth; the machine view is
 `data/conmebol_access_constraints.json`, and the repo mirrors this page at
 `data/conmebol_access_constraints.md`, so both move in the same change. The
-checker `python tools/check_conmebol_access_constraints.py --check
+checker `python tools/constraints/check.py --domain conmebol_access --check
 --print-summary` fails when an ID is on one side and not the other, when an ID
 repeats, when an entry has neither tiers nor a deferral, or when a tier is not
 A, B or C.
@@ -27,7 +27,7 @@ Tiers name the proof that owns the predicate:
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
-| C-CONM-01 | Each association's base places equal the frozen 2026 statute (BRA 7 LIB + 6 SUD, ARG 6 LIB + 6 SUD, the other eight 4 LIB + 4 SUD each), rebuilt dynamically from active domestic tables and cup winners (retaining authored stubs for inactive associations), and a title holder from an association grants an extra Libertadores berth without taking a domestic league place. Brazil, Argentina, Colombia, Uruguay, Ecuador and Chile enter real seeded clubs; Bolivia, Paraguay, Peru and Venezuela enter authored stubs ([DR-20261222-05](dr-20261222-05)). | A, B, C |
+| C-CONM-01 | Each association's base places equal the frozen 2026 statute (BRA 7 LIB + 6 SUD, ARG 6 LIB + 6 SUD, the other eight 4 LIB + 4 SUD each), rebuilt dynamically from active domestic tables and cup winners (inactive associations rebuild their authored order from the frozen ranking), and each Libertadores or Sudamericana title holder is seated first in an extra Libertadores group-stage berth for its association, so it never takes a domestic place and the group stage keeps 28 direct entrants. Brazil, Argentina, Colombia, Uruguay, Ecuador and Chile enter real seeded clubs; Bolivia, Paraguay, Peru and Venezuela enter authored stubs ([DR-20261222-05](dr-20261222-05)). | A, B, C |
 | C-CONM-02 | Libertadores composes to exact stage fields: F1 = 6, F2 = 16, F3 = 8, Group Stage = 32 (28 direct + 4 F3 winners in 8 groups of 4), R16 = 16, and every qualifying and knockout round is even. | A, B, C |
 | C-CONM-03 | Sudamericana composes to exact stage fields: F1 = 32 (4 per non-BRA/ARG nation, intra-country pairs), Group Stage = 32 (16 F1 winners + 6 BRA + 6 ARG + 4 LIB F3 losers in 8 groups of 4), KOPO = 16, R16 = 16. | A, B, C |
 | C-CONM-04 | The group draw honours pot seeding (Libertadores title holder is Pot 1, Seed 1) and same-association group protection — no two clubs of one association in a group, except a Libertadores Stage 3 qualifier in Pot 4. | A, B |
@@ -40,10 +40,11 @@ Tiers name the proof that owns the predicate:
 ## Checker
 
 ```bash
-python tools/check_conmebol_access_constraints.py --check --print-summary
-python tools/check_conmebol_access_constraints.py --plants --print-summary
-python tools/check_conmebol_access_constraints.py --alloy tools/formal/conmebol_access/model.als
-python tools/check_conmebol_access_constraints.py --oracle scripts/sim/league/conmebol_access_constraints.gd
+python tools/constraints/check.py --domain conmebol_access --check --print-summary
+python tools/constraints/check.py --domain conmebol_access --plants --print-summary
+python tools/constraints/check.py --domain conmebol_access --alloy tools/formal/conmebol_access/model.als
+python tools/formal/alloy_check.py --model tools/formal/conmebol_access/model.als \
+  --broken-from data/conmebol_access_plants.json
 ```
 
 Each plant in `data/conmebol_access_plants.json` injects a violation and names the
@@ -54,7 +55,7 @@ Decision: [DR-20261204-01](dr-20261204-01).
 ## For agents
 
 - Registry: `data/conmebol_access_constraints.json`; mirror: this page.
-- Domain id `conmebol-access`; family token `CONM`; owns `C-CONM-01..07`.
+- Domain id `conmebol-access`; family token `CONM`; owns `C-CONM-01..09`.
 - One live entry per club per confederation is `C-GEOM-02` (owner
   `season-geometry`), cited here with the `drop:` exception.
 - Do not carry IDs in `.gd` comments; the registry is the machine view.
