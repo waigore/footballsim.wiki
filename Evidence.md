@@ -6,8 +6,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2267 Custom clubs (container; covers #2268–#2271) | in progress (#2268, #2269, #2270 resolved; #2271 PRs open) | [evidence/issue-2267](evidence/issue-2267) |
-| #2271 Custom clubs: New League placement, save rewrite, load checks, tier-2 E2E | in progress (PR #2302) | [evidence/issue-2271](evidence/issue-2271) |
+| #2267 Custom clubs (container; covers #2268–#2271) | ready for review (all sub-issues resolved) | [evidence/issue-2267](evidence/issue-2267) |
+| #2271 Custom clubs: New League placement, save rewrite, load checks, tier-2 E2E | ready for review (merged #2310, #2302, #2312) | [evidence/issue-2271](evidence/issue-2271) |
 | #2270 Custom clubs: main menu door, list screen and 9-step editor | ready for review (merged #2296, #2306) | [evidence/issue-2270](evidence/issue-2270) |
 | #2269 Custom clubs: squad generator and stature defaults | ready for review (merged #2278) | [evidence/issue-2269](evidence/issue-2269) |
 | #2268 Custom clubs: JSON file format, user-profile store and validation | ready for review (merged #2277) | [evidence/issue-2268](evidence/issue-2268) |
