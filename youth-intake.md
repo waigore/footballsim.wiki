@@ -65,3 +65,7 @@ becomes a free agent; and the news feed names each promotion.
   graduation), `scripts/sim/development/` (the curve and potential), the name
   data in `data/youth_names.json`.
 - Rules and code by #1358; the theme is #1356.
+
+## South American name pools and potential profiles (DR-20261222-02)
+
+All ten CONMEBOL nations ship dedicated first/last name pools in `data/youth_names.json` and nationality mappings in `YouthIntake`. South American academy intakes also apply nation youth-potential ceiling profiles in `DevelopmentSeed` (80–92 for Brazil and Argentina, 78–90 for Uruguay/Colombia/Ecuador/Chile, 76–88 for Paraguay/Peru/Bolivia/Venezuela) so South American academies reliably produce high-potential teenagers.

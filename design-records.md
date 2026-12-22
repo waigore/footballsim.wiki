@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261222-02](dr-20261222-02) | CONMEBOL foundations: dynamic access, prize money, calendar windows, and youth talent | accepted | rules-fidelity + architecture |
 | [DR-20261222-01](dr-20261222-01) | Tier-2 headless UI playtesting robot (`ui-playtest-e2e`) drives desktop and phone layouts with fail-closed catalogue coverage | accepted | architecture + presentation + playtest tooling |
 | [DR-20261221-03](dr-20261221-03) | Debug builds can freeze any screen, file a keyed incident and serve it with a live match trace over a local bridge | accepted | architecture + playtest tooling |
 | [DR-20261221-02](dr-20261221-02) | Austria is the fifteenth licensed nation, with a full-points 6/6 split and a UECL play-off | accepted | god-mode-season |

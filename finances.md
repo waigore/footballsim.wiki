@@ -258,3 +258,7 @@ no money at all.
   at the next table start. Isolated run:
   `godot --headless --path . --script res://tools/market_sim.gd -- ffp --inject deduction`
   ([DR-20261128-41](dr-20261128-41)).
+
+## CONMEBOL prize money (DR-20261222-02)
+
+Copa Libertadores, Copa Sudamericana, and Recopa Sudamericana pay dedicated prize money from `data/market_rules.json` (`prize.conmebol`): group-stage participation per club, group-stage win bonuses per match, knockout round pots split among participants, and a champion bonus on completion of the final. Each payout is idempotent per club, counterparty tag, and season (`C-CONM-09`).

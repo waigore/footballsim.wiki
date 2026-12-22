@@ -464,3 +464,7 @@ While a war is open, god holds two:
   without lifting a live embargo; and MARKET NEWS writes one club-only line per
   state change (`ffp_embargo`, `ffp_lift`, `ffp_book`, `ffp_clear`) opening the
   club page ([Finances](finances), [DR-20261201-02](dr-20261201-02)).
+
+## South American calendar-year windows (DR-20261222-02)
+
+All ten CONMEBOL associations (`BRA`, `ARG`, `BOL`, `CHI`, `COL`, `ECU`, `PAR`, `PER`, `URU`, `VEN`) use a calendar-year rhythm: primary pre-season window (`01-05` to `03-31`) and mid-season window (`07-01` to `09-02`).

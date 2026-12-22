@@ -27,13 +27,15 @@ Tiers name the proof that owns the predicate:
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
-| C-CONM-01 | Each association's base places equal the frozen 2026 statute (BRA 7 LIB + 6 SUD, ARG 6 LIB + 6 SUD, the other eight 4 LIB + 4 SUD each), and a title holder from an association grants an extra Libertadores berth without taking a domestic league place. | A, B, C |
+| C-CONM-01 | Each association's base places equal the frozen 2026 statute (BRA 7 LIB + 6 SUD, ARG 6 LIB + 6 SUD, the other eight 4 LIB + 4 SUD each), rebuilt dynamically from active domestic tables and cup winners (retaining authored stubs for inactive associations), and a title holder from an association grants an extra Libertadores berth without taking a domestic league place. | A, B, C |
 | C-CONM-02 | Libertadores composes to exact stage fields: F1 = 6, F2 = 16, F3 = 8, Group Stage = 32 (28 direct + 4 F3 winners in 8 groups of 4), R16 = 16, and every qualifying and knockout round is even. | A, B, C |
 | C-CONM-03 | Sudamericana composes to exact stage fields: F1 = 32 (4 per non-BRA/ARG nation, intra-country pairs), Group Stage = 32 (16 F1 winners + 6 BRA + 6 ARG + 4 LIB F3 losers in 8 groups of 4), KOPO = 16, R16 = 16. | A, B, C |
 | C-CONM-04 | The group draw honours pot seeding (Libertadores title holder is Pot 1, Seed 1) and same-association group protection — no two clubs of one association in a group, except a Libertadores Stage 3 qualifier in Pot 4. | A, B |
 | C-CONM-05 | Recopa Sudamericana pairs exactly the previous Libertadores champion against the previous Sudamericana champion — two distinct clubs, the Libertadores champion hosting leg 2. | A, C |
 | C-CONM-06 | No active CONMEBOL association exceeds its seeded stub reserve, and no club is minted at runtime. | A, C |
 | C-CONM-07 | Determinism: the same save seed and season index reproduce identical draws, groups and knockout brackets on reload. | A, B |
+| C-CONM-08 | Projecting CONMEBOL with final standings and empty overrides matches `LeagueConmebolEntries.regenerate` identically across all ten associations, cup winners, title holders, and active/inactive subsets, and is strictly read-only. | A |
+| C-CONM-09 | CONMEBOL prize payouts for Libertadores, Sudamericana, and Recopa match published `market_rules.json` tables and pay exactly once per club per round, group-stage win, and champion bonus per season. | A, B, C |
 
 ## Checker
 

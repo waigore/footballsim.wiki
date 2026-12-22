@@ -180,3 +180,9 @@ the field the rollover would install — the BSA and APD tables in finishing ord
 carried-over entrants that fill the rest, and the Recopa pair — without writing the
 membership. `CONMEBOL OFF` reads from the save, and carried slots say `CARRIED OVER`.
 `C-CONM-08` checks the projection against `LeagueConmebolEntries.regenerate`.
+
+## Multi-nation regeneration and prize money (DR-20261222-02)
+
+After season one, `LeagueConmebolEntries` and `CompetitionProjectionConmebol` rebuild Libertadores (`GS`, `F2`, `F1`), Sudamericana (`GS`, `F1`), and Recopa (`F`) across all ten CONMEBOL associations. Active top flights fill their slots from finished league tables and domestic cup winners (`CDB`, `CAR`, extensible via cup rules), with Libertadores and Sudamericana title holders receiving an extra Libertadores group-stage berth without displacing a domestic entrant. Inactive associations retain their authored stub pools.
+
+Each completed round settles dedicated CONMEBOL prize money (`LIB`, `SUD`, `REC`) from `data/market_rules.json` — group-stage participation, group-stage match-win bonuses, knockout round pots, and champion bonuses — paid exactly once per club per season (`C-CONM-09`).
