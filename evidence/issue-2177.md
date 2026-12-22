@@ -55,4 +55,4 @@ wizard, wiki, live match and live replay ([evidence/issue-2180](evidence/issue-2
 [Constraints registry](Constraints-registry).
 
 ## Notes
-Release builds create nothing. Debug how-to: `docs/debug-mode.md` in the game repo.
+Release builds create nothing. Debug how-to: `docs/debug-mode.md` in the game repo. All four sub-issues (#2178, #2179, #2180, #2181) are closed. Hands-on Android and iOS device + bridge verification are tracked separately in #2236 and #2237.
