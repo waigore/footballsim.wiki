@@ -205,13 +205,15 @@ drawn. The full table lives on [evidence/issue-1882](issue-1882).
 | Super Kupa second semi-final venue at match time | #2136 |
 | Live Super Kupa slot order and Turkish floor signings | #2139 |
 | 28-slot squad-list ceiling and homegrown floor skip | #2143, #2244 |
+| Super Kupa slot cascade skips clubs holding later slots | #2251 |
 | e2e all-leagues leg budget with the twelfth nation | #1937 |
 
 ## Notes
 
 Status: ready for review. All sub-issues are done: wiki #1879 (closed),
 data #1880 (evidence/issue-1880), sim #1881 (evidence/issue-1881) and UX #1882
-(evidence/issue-1882). The three review gaps are closed: live Super Kupa slot
+(evidence/issue-1882). All review gaps are closed: live Super Kupa slot
 order and Turkish floor signings (#2139), the 28-slot squad list and
-homegrown-floor skip (#2143, #2244), and desktop/phone captures above. Ready
-for the review agent.
+homegrown-floor skip (#2143, #2244), Super Kupa slot cascade skipping clubs
+already holding later slots (#2251, verified by `test_league_cups.gd` 30/30),
+and desktop/phone captures above. Ready for the review agent.
