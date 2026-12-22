@@ -39,6 +39,27 @@ lint_query_ceilings self-test OK.
 python3 tools/lint/lint_query_ceilings.py --base-ref origin/main
 Query ceiling guard OK.
 ```
+### Green tier-2 run on main
+
+Run https://github.com/waigore/footballsim/actions/runs/50981306147 on `main` (`916eed66`) passed every tier-2 job, including the full suite, coverage gate, census, movement-final, fuzz, alloy, query ceilings/ratchet and TOI e2e.
+
+| Job | Result | Window |
+|-----|--------|--------|
+| tests-full shard 1/4 | success | 05:29:22 → 05:44:50 (~15.5 min) |
+| tests-full shard 2/4 | success | 05:29:12 → 05:41:08 (~12 min) |
+| tests-full shard 3/4 | success | 05:29:01 → 05:41:32 (~12.5 min) |
+| tests-full shard 4/4 | success | 05:29:25 → 05:45:41 (~16.3 min) |
+| coverage-gate | success | 05:45:47 → 05:46:06 |
+
+```text
+Merge shard coverage and enforce 90%
+│ Lines    │ 84353 │ 76554 │ 90.8% │
+│ Branches │ 32095 │ 28864 │ 89.9% │
+90.8% line coverage (threshold: 90%)
+```
+
+All shards finished inside the 20-minute limit, so the merged 90% coverage gate ran and passed.
+
 
 ## Notes
 
