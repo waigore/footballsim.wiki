@@ -1,7 +1,7 @@
 # Evidence — issue #2308
 
 - Issue: https://github.com/waigore/footballsim/issues/2308
-- PRs: https://github.com/waigore/footballsim/pull/2332 (merged `27570f88`), https://github.com/waigore/footballsim/pull/2334 (merged `26feb465`), https://github.com/waigore/footballsim/pull/2344 (merged `24565654`), https://github.com/waigore/footballsim/pull/2347 (merged `b5f75139`)
+- PRs: https://github.com/waigore/footballsim/pull/2321 (merged `78ae343f`), https://github.com/waigore/footballsim/pull/2332 (merged `27570f88`), https://github.com/waigore/footballsim/pull/2334 (merged `26feb465`), https://github.com/waigore/footballsim/pull/2344 (merged `24565654`), https://github.com/waigore/footballsim/pull/2347 (merged `b5f75139`)
 - Platform(s) exercised: Linux CI (GitHub Actions, Godot 4.7.2); local headless Godot 4.7.2
 
 ## Expected
@@ -14,6 +14,9 @@ Tier-2 gate green on main: clear the full-suite, coverage-gate and UX VLM failur
 
 | Run / job | Failure | Fix |
 |-----------|---------|-----|
+| 51096882971 · sql-loops | SQL in loops in `league_conmebol_entries.gd` (cup winners, stub carry) and `market_australia.gd` `comply` | One `select_in` per pass, stubs fetched once (#2321) |
+| 51096882971 · query-ceilings | Competition rules view ran 362 queries (CONMEBOL plan built 3x, per-club loads) | Plan once, prefetch `clubs_by_ids` (107 queries) (#2321) |
+| 51096882971 · tests-full shards 2/4, 3/4 | 20-min shard timeout hid later failures | Six tier-2 shards (~10 min each) (#2321) |
 | 51171438630 · tests-full shard 1/6 | `test_market_sandbox` expected 15 open windows; the seed opens 26 | Count the seeded associations (#2332) |
 | 51171438630 · tests-full shard 2/6 | `test_wiki_screen` competition strip labels collided after the South American leagues | Distinct South American display and compact labels (#2332) |
 | 51171438630 · tests-full shard 3/6 | `test_pl_stats` expected 39 competitions; the seed carries 50 | Updated the seed counts (#2332) |
