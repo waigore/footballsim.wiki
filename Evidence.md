@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2289 UX: South Korea across wizard, split table, playoffs, Korea Cup, matchday caps and transfer hub | in progress (merged #2382, #2384; PR #2385 open) | [evidence/issue-2289](evidence/issue-2289) |
+| #2289 UX: South Korea across wizard, split table, playoffs, Korea Cup, matchday caps and transfer hub | ready for review (merged #2382, #2384, #2385) | [evidence/issue-2289](evidence/issue-2289) |
 | #2366 Data: Seed Swedish ASV/SUP, SVC, market rules, and migrate SWE UEFA stubs | in progress (PR #2383 open) | [evidence/issue-2366](evidence/issue-2366) |
 | #2368 Wiki: Swedish Allsvenskan / Superettan, play-off, Svenska Cupen, calendar rollover, UEFA rank-20 | ready for review (wiki pushed; DR-20261223-03) | [evidence/issue-2368](evidence/issue-2368) |
 | #2291 Wiki: AFC Champions League Elite, ACL Two, East/West access, prizes and multi-cycle qualification | ready for review (wiki pushed; DR-20261223-02) | [evidence/issue-2291](evidence/issue-2291) |
