@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2397 Match-movement scoring smoke fails on main after the Swedish seed re-matched Ipswich and Man City cards | in progress (PR #2408 open) | [evidence/issue-2397](evidence/issue-2397) |
+| #2397 Match-movement scoring smoke fails on main after the Swedish seed re-matched Ipswich and Man City cards | ready for review (merged #2408) | [evidence/issue-2397](evidence/issue-2397) |
 | #2279 Japan: J1/J2 League, Emperor's Cup and Levain Cup (container; covers #2281–#2284) | ready for review (all four sub-issues done) | [evidence/issue-2279](evidence/issue-2279) |
 | #2285 South Korea: K League 1/2 and Korea Cup (container; covers #2286–#2289) | ready for review (all four sub-issues resolved) | [evidence/issue-2285](evidence/issue-2285) |
 | #2284 UX: Japan across wizard, tables, playoffs, domestic cups, matchday caps and transfer hub | ready for review (merged #2377, #2378, #2379, #2386, #2387) | [evidence/issue-2284](evidence/issue-2284) |

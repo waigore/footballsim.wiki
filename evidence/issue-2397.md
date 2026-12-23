@@ -1,7 +1,7 @@
 # Evidence — issue #2397
 
 - Issue: https://github.com/waigore/footballsim/issues/2397
-- PRs: https://github.com/waigore/footballsim/pull/2408 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2408 (merged `b6193d21`)
 - Platform(s) exercised: Linux desktop, Godot 4.7.2, headless sim suite and census.
 
 ## Expected
@@ -81,10 +81,46 @@ Run artifacts:
 [OK] All 281 test(s) passed.
 ```
 
+### Tier-2 census dispatch (`n = 32` per anchor)
+
+All eight shard jobs and the assert job passed (run https://github.com/waigore/footballsim/actions/runs/51403156258):
+
+```text
+CENSUS mci_ips n=32  goals 2.16-0.62 (λ 3.01-0.64)  var 1.43-0.50 (band 64%/76%, gap 53%/22%)  xG 2.79-0.64 (gap 23%/2%, band 24%/47%)  slowest 125198 ms
+CENSUS mci_mci n=32  goals 1.50-1.69 (λ 1.51-1.30)  var 1.48-1.51 (band 67%/68%, gap 2%/16%)  xG 1.80-1.59 (gap 16%/6%, band 27%/33%)  slowest 125443 ms
+CENSUS-POOLED n=128  goals 1.49  xG 1.70  gap 12.4% (band 20.1%)  high-xG blanks 10% of 50
+```
+
+### Official scoring smoke on merged main
+
+`godot --headless --path . --script res://tools/sim/scoring_smoke.gd` on merged
+`main` (exit 0):
+
+```json
+{"goals_per_game":4.33333333333333,"goals_xg_gap":0.217562755776145,"goals_xg_ok":true,"goals_xg_tol":0.382562541210932,"mci_ips_ok":true,"mci_mci_ok":true,"poisson_goals_gap":0.309794038237441,"poisson_goals_ok":true,"poisson_goals_side":2.16666666666667,"poisson_goals_tol":0.53991715904129,"poisson_lambda_side":1.65420409882328,"shots_per_game":40.3333333333333,"smoke_matches":6,"xg_per_game":3.55902257421714}
+```
+
+The combined smoke + movement-window aggregate scored through the official gate
+(`python tools/ci/check_ai_bench_report.py --base origin/main --metrics <combined>`):
+
+```text
+match_movement band-pass: PASS
+  score   : 0.500354
+  in_band : 7 / 7
+  width   : 39.1 m
+  block   : 33.4 m
+  runs/10m: 16.9
+  goals   : 4.33 per match (Poisson smoke, lambda/side 1.65 )
+  xg      : 3.56 per match
+  mci_ips: goals 3.33 - 1.0 vs lambda 3.07 - 0.66 | gaps 0.08 / 0.75 , 0.52 / 1.49
+  mci_mci: goals 1.67 - 2.67 vs lambda 1.55 - 1.33 | gaps 0.07 / 1.01 , 1.0 / 1.08
+Movement stays inside its frozen bands and hard gates.
+```
+
 ### CI
 
-- `ai-bench-report` on PR #2408: pending — https://github.com/waigore/footballsim/actions/runs/51403117344
-- Tier-2 census dispatch (`n=32`): pending — https://github.com/waigore/footballsim/actions/runs/51403156258
+- PR #2408 required checks: all passed (`tests`, `e2e-smoke`, `build`, `static-lints`, `constraints-lint`, `ux-vlm`, `automerge`) — https://github.com/waigore/footballsim/actions/runs/51403117344
+- `ai-bench-report` on PR #2408 no-opped because the path filter does not list `scripts/sim/match_engine/pricing_sheet/**`. A live local `check_ai_bench_report.py --base origin/main` exceeded the evaluator's 900 s per-script smoke timeout on this shared host (each match took ~8.7 min here vs CI census slowest 125 s/match), not a metric failure; the official smoke output and the `--metrics` aggregate above both pass, and the tier-2 census on GitHub runners is green.
 
 ## Notes
 

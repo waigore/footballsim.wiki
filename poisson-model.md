@@ -264,5 +264,7 @@ on either anchor.
 
 On 23 Dec 2026 the finishing level was restored to `XG_SCALE` 0.50 after the Swedish seed
 refresh (#2383) re-matched Ipswich and Man City cards and pushed the Poisson scoring smoke
-under λ; the calibration had drifted to 0.36 in #1207. No scoring band, census tolerance or
-movement band changed (#2397, PR #2408).
+under λ; the calibration had drifted to 0.36 in #1207. The 23 Dec census at n = 32 passes both
+anchors (MCI v IPS 2.16–0.62 goals against 2.79–0.64 xG; MCI v MCI 1.50–1.69 against 1.80–1.59;
+pooled 1.49 goals against 1.70 xG, gap 12.4% inside the 20.1% band). No scoring band, census
+tolerance or movement band changed (#2397, PR #2408).
