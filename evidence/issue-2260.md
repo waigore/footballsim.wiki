@@ -1,7 +1,7 @@
 # Evidence — issue #2260
 
 - Issue: https://github.com/waigore/footballsim/issues/2260 (container https://github.com/waigore/footballsim/issues/2257)
-- PRs: https://github.com/waigore/footballsim/pull/2351 (formal follow-up, open) · merged sim slices: #2295, #2300, #2304, #2307, #2309, #2311, #2313, #2314, #2328, #2334, #2347
+- PRs: https://github.com/waigore/footballsim/pull/2351 (formal follow-up, merged 2026-12-23, squash `64c1668f`) · merged sim slices: #2295, #2300, #2304, #2307, #2309, #2311, #2313, #2314, #2328, #2334, #2347
 - Platform(s) exercised: Linux headless Godot 4.7.2; CI tier-1 constraints/tests and tier-2 gates
 
 ## Expected
@@ -46,4 +46,4 @@ The wiki pages `Season geometry constraints` and `Market constraints` now match 
 
 ## Notes
 
-The A-League simulation slices were merged through the PRs above. The formal follow-up PR #2351 adds `C-GEOM-21` (renumbered clear of Japan's `C-GEOM-19`/`C-GEOM-20`) and the Tier B fuzz tails, refreshes the family counts, and must merge before #2260 flips to `resolved`.
+The A-League simulation slices were merged through the PRs above. The formal follow-up PR #2351 adds `C-GEOM-21` (renumbered clear of Japan's `C-GEOM-19`/`C-GEOM-20`) and the Tier B fuzz tails and refreshes the family counts. All issue tasks finished (code and wiki follow-ups); ready for verification.

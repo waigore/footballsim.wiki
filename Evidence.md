@@ -7,7 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #2308 CI tier 2: gate failed on main | ready for review (merged #2321, #2332, #2334, #2344, #2347; tier-2 green on main) | [evidence/issue-2308](evidence/issue-2308) |
-| #2260 Sim: Closed league, Australian cycle, Finals Series, Australia Cup and visa/salary-cap rules | in progress (PR #2351; merged #2295, #2300, #2304, #2307, #2309, #2311, #2313, #2314, #2328, #2334, #2347) | [evidence/issue-2260](evidence/issue-2260) |
+| #2260 Sim: Closed league, Australian cycle, Finals Series, Australia Cup and visa/salary-cap rules | ready for review (merged #2295, #2300, #2304, #2307, #2309, #2311, #2313, #2314, #2328, #2334, #2347, #2351) | [evidence/issue-2260](evidence/issue-2260) |
 | #2287 Data: Seed South Korea K League 1/2, K3/K4 cup stubs, youth names and market rules | ready for review (merged #2335, #2341) | [evidence/issue-2287](evidence/issue-2287) |
 | #2275 League screens have undersized touch targets on phone viewports | ready for review (merged #2331) | [evidence/issue-2275](evidence/issue-2275) |
 | #2282 Data: Seed Japan J1/J2 League, J3/cup stubs, youth names and market rules | ready for review (merged #2326, #2324) | [evidence/issue-2282](evidence/issue-2282) |
