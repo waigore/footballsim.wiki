@@ -1,9 +1,35 @@
 # Evidence — issue #2282
 
 - Issue: https://github.com/waigore/footballsim/issues/2282 (container https://github.com/waigore/footballsim/issues/2279)
-- PRs: https://github.com/waigore/footballsim/pull/2326 (J1/J2 rules templates, Japan name-pool key) · https://github.com/waigore/footballsim/pull/2324 (seed, cups, market rules, tier chain, region, `docs/data.md`)
+- PRs: https://github.com/waigore/footballsim/pull/2326 (J1/J2 rules templates, Japan name-pool key) · https://github.com/waigore/footballsim/pull/2324 (seed, cups, market rules, tier chain, region, `docs/data.md`) · https://github.com/waigore/footballsim/pull/2363 (revision 2: cup fields and rounds, merged)
+- Status: ready for review (merged #2363)
 - Rules: [DR-20261222-07](dr-20261222-07) (wiki step #2281)
 - Platform(s) exercised: desktop (Linux headless Godot 4.7 + Python seed tools); the seed is shared by every platform
+
+## Revision 2 — cups match the revised wiki (#2363)
+
+The first seed followed a rejected draft of #2281. [Domestic cups](domestic-cups) (DR-20261222-07) now says the Emperor's Cup has 64 clubs, all entering round 1, with a final in early December. It also says the Levain Cup quarter-finals and semi-finals are single matches. #2363 changes only the seed data. The Sim step already reads the Emperor's Cup entry round from the cup's rules (#2348).
+
+| Wiki rule | Seed after #2363 |
+|-----------|------------------|
+| Emperor's Cup: 64 clubs (20 J1 + 20 J2 + 20 J3 stubs + 4 prefectural stubs), all in round 1 | `EMPC` `entrants {"R1": 64}`; members R1 = 64 (24 `JPN-*` stubs + 40 J clubs); 24 surplus stubs removed |
+| Six single-match rounds: R1 19 Aug, R2 26 Aug, R16 7 Oct, QF 21 Oct, SF 18 Nov, final 9 Dec 2026 at MUFG Stadium | Rounds R1 (32 ties), R2 (16), R16 (8), QF (4), SF (2), F (1) on those dates; `season_end` 2026-12-09, before the winter break |
+| Levain Cup: single-leg QF and SF; R3 28 Oct, QF 11 Nov, SF 24 Mar, final 8 May | `LEVC` QF and SF `legs: 1` with no second leg; R3 2026-10-28 |
+| Season-one Levain byes: Kashima Antlers, Vissel Kobe, FC Machida Zelvia, Kashiwa Reysol | `LEVC` R2 members are those four J1 clubs |
+
+```text
+$ python3 tools/seed/seed.py pl-snapshot cups --bump-version
+EMPC: 64 entrants {'R1': 64}
+LEVC: 60 entrants {'R1': 56, 'R2': 4}
+$ python3 tools/seed/seed.py pl-snapshot build && python3 tools/seed/seed.py pl-snapshot verify
+seed: 99 competitions, 2250 clubs, 44419 players, db_version 75
+verify: OK
+```
+
+- Snapshot diff against main: only the `EMPC`/`LEVC` rules and members changed, plus the 24 dropped stubs; league clubs are unchanged (1034).
+- Tests: `test_japan_cups`, `test_japan_seed`, `test_japan_geometry`, `test_japan_pyramid`, `test_japan_market`: 22/22 passed locally; CI tier 1 green on #2363.
+
+The sections below record the first seed (#2324) and are kept for history.
 
 ## Expected
 
