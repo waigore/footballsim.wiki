@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2261 — UX for the A-League Men: wizard region, finals table, RULES ladder, Finals sheet, Premiers and Champions, Australia Cup, registration readout and transfer windows.
 - Container: [#2257](https://github.com/waigore/footballsim/issues/2257) ([evidence/issue-2257](evidence/issue-2257)).
-- PRs (merged): #2314 (salary cap), #2330 (finals table bands), #2334 (Australia Cup restored to the cup map), #2349 (podium, Asian places, Finals sheet, neutral cup final), #2350 (encyclopedia visa, roster, cap and marquee readout), #2351 (Asian place geometry proofs), #2362 (`australia_shots` theme), #2369 (FINALS door beside RULES on the table), #2371 (Premiers and Champions on league and club pages), #2376 (winter window and honours stills).
+- PRs (merged): #2314 (salary cap), #2330 (finals table bands), #2334 (Australia Cup restored to the cup map), #2349 (podium, Asian places, Finals sheet, neutral cup final), #2350 (encyclopedia visa, roster, cap and marquee readout), #2351 (Asian place geometry proofs), #2362 (`australia_shots` theme), #2369 (FINALS door beside RULES on the table), #2371 (Premiers and Champions on league and club pages), #2376 (winter window and honours stills). Review fixes: #2386 (RULES tie-break order wraps; podium starts below the header bar).
 - Platform(s) exercised: desktop 1600×900 and phone layout (touch mode) for the table and podium.
 
 ## Expected
@@ -11,14 +11,14 @@ An Australia save shows the A-League Men under the Asia-Oceania wizard region; t
 
 ## Proof
 
-Stills from `tools/shots/run.gd -- --theme=australia_shots` (seed 2257), main plus #2369 and #2376.
+Stills from `tools/shots/run.gd -- --theme=australia_shots` (seed 2257), main plus #2369 and #2376. The RULES and both podium stills were retaken on the #2386 branch after review found the tie-break order cut off and the podium top hidden under the header bar.
 
 | Surface | Still |
 |---|---|
 | Wizard: Australia under Asia-Oceania | ![](images/ux-issue2261-australia-wizard.png) |
 | Hub | ![](images/ux-issue2261-australia-hub.png) |
 | Table: SF BYE / FINALS bands, no relegation | ![](images/ux-issue2261-australia-table.png) |
-| RULES: tie-break ladder and Asian destinations | ![](images/ux-issue2261-australia-rules.png) |
+| RULES: the full twelve-step tie-break order (wraps onto two lines) and Asian destinations | ![](images/ux-issue2261-australia-rules-pr2386.png) |
 | Australia Cup bracket | ![](images/ux-issue2261-australia-cups.png) |
 | Australia Cup final at a neutral venue (AAMI Park) | ![](images/ux-issue2261-australia-cup-final.png) |
 | Transfer Hub, summer window (24 Jun – 15 Sep) | ![](images/ux-issue2261-australia-transfers.png) |
@@ -26,8 +26,8 @@ Stills from `tools/shots/run.gd -- --theme=australia_shots` (seed 2257), main pl
 | Table with the FINALS door | ![](images/ux-issue2261-australia-table-finals-door.png) |
 | Finals Series sheet (Grand Final WSW 2–0 Brisbane Roar) | ![](images/ux-issue2261-australia-finals-sheet.png) |
 | Phone table | ![](images/ux-issue2261-australia-phone-table.png) |
-| Podium: Premiers Wellington Phoenix, Champions Western Sydney Wanderers, Asian places | ![](images/ux-issue2261-australia-podium.png) |
-| Phone podium | ![](images/ux-issue2261-australia-phone-podium.png) |
+| Podium: A-LEAGUE MEN heading, CHAMPIONS · GRAND FINAL label, Premiers Wellington Phoenix, Champions Western Sydney Wanderers, Asian places | ![](images/ux-issue2261-australia-podium-pr2386.png) |
+| Phone podium | ![](images/ux-issue2261-australia-phone-podium-pr2386.png) |
 | League page: PREMIERS AND CHAMPIONS | ![](images/ux-issue2261-australia-wiki-league.png) |
 | Champions' club page: HONOURS | ![](images/ux-issue2261-australia-wiki-club-honours.png) |
 | Club page: REGISTRATION (visa 4/5, under-20 0/2, roster min 18, cap £1.5M, marquee) | ![](images/ux-issue2261-australia-wiki-team.png) |
