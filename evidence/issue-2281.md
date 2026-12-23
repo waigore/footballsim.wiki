@@ -74,3 +74,26 @@ early-December final before the winter break (not 88 clubs with a New Year's Day
 final inside the break), the Levain Cup quarter-finals and semi-finals are
 single-leg (not two-leg), and Emperor's Cup and Levain Cup ties are uncapped
 (not keeping each club's league cap).
+
+## Revision 2 (wiki commit `23f6d99`)
+
+The reviewer flagged two problems on [Domestic cups and supercups](../domestic-cups):
+the Emperor's Cup semi-finals and the Levain Cup quarter-finals were both on
+11 November 2026, which clashes because the two cups share the same 60 clubs;
+and the calendar paragraph put the Emperor's Cup quarter-finals in November
+while the round-dates table says 21 October.
+
+What changed:
+
+- Emperor's Cup semi-finals moved from 11 November to **18 November 2026**
+  (a Wednesday). The Levain Cup quarter-finals stay on 11 November.
+- The calendar paragraph now reads: round of 16 and quarter-finals in October,
+  semi-finals on 18 November, final in early December; Levain Cup
+  quarter-finals on 11 November, then a pause until the March semi-finals.
+
+All twelve season-one round dates of the two cups are now on different days,
+and each cup's rounds run in order (Emperor's Cup: 19 Aug, 26 Aug, 7 Oct,
+21 Oct, 18 Nov, 9 Dec; Levain Cup: 2 Sep, 29 Sep, 28 Oct, 11 Nov, 24 Mar,
+8 May). Season, Registration, Finances and DR-20261222-07 give no round dates
+beyond the early-December final, so they needed no change. J1/J2 rules are
+unchanged.
