@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2353 CI tier 2: gate failed on main | ready for review (merged #2354) | [evidence/issue-2353](evidence/issue-2353) |
 | #2274 Pre-match, shell, and encyclopedia screens have overlapping elements and undersized phone touch targets | ready for review (merged #2338) | [evidence/issue-2274](evidence/issue-2274) |
 | #2308 CI tier 2: gate failed on main | ready for review (merged #2321, #2332, #2334, #2344, #2347; tier-2 green on main) | [evidence/issue-2308](evidence/issue-2308) |
 | #2260 Sim: Closed league, Australian cycle, Finals Series, Australia Cup and visa/salary-cap rules | ready for review (merged #2295, #2300, #2304, #2307, #2309, #2311, #2313, #2314, #2328, #2334, #2347, #2351) | [evidence/issue-2260](evidence/issue-2260) |
