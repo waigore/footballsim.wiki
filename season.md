@@ -1615,9 +1615,10 @@ club goes down and nobody reads `RELEGATED`.
   3. Goal difference
   4. Wins
   5. Head-to-head among the tied clubs: points, then goals scored, then goal
-     difference
-  6. A seeded drawing of lots (`save_seed | season_index | "KL1_LOTS"` or
-     `"KL2_LOTS" | club_id`)
+     difference — used only once every pair in the tied group has met the same
+     number of times at home and away (split games count); until then the later
+     step decides
+  6. Club name (alphabetical; no drawing of lots)
   - The Rules screen says so in one line: "Level on points? Goals scored
     decides before goal difference."
 - **Gimcheon Sangmu** is an ordinary club: it can go down, come up and hold an
