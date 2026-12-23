@@ -249,13 +249,14 @@ runs during gameplay or on the PR merge gate.
   `C-FEED-02`, which cites `C-MONEY-04`. Linked loan ceilings are `C-FEED-04`
   ([Feeder network constraints](feeder-network-constraints),
   [DR-20261222-06](dr-20261222-06)).
-- Buy-and-loan-back ([DR-20261223-04](dr-20261223-04)): while a return loan is
-  active the player sits at the seller, not the buyer. `C-DEAL-04`,
-  `C-REG-01`, `C-FORCE-03` and `C-AMORT-03` accept the buyer when it is the
-  active loan's parent, and the loan itself is checked whole by `C-FEED-03`.
-  A loan-back carries its sale id in `trigger_value`, not `deal_id`, so the
-  loan-commit checks never mistake it for a loan deal. Sell-on cascades are
-  `C-FEED-05`, which cites `C-MONEY-04`.
+- Loaned-out players ([DR-20261223-04](dr-20261223-04)): while a loan is
+  active the player sits at the loanee, not his parent club. `C-DEAL-04`,
+  `C-REG-01` and `C-AMORT-03` read such a player's home club as the active
+  loan's parent (a loan already being converted into a transfer does not
+  count), and `C-FORCE-03` accepts a parent registration closed by the loan.
+  A buy-and-loan-back is recorded in its own `deal_loan_back` table and
+  checked whole by `C-FEED-03`. Sell-on cascades are `C-FEED-05`, which cites
+  `C-MONEY-04`.
 
 ## For agents
 

@@ -60,10 +60,10 @@ one table.
   Portugal, Belgium, the Netherlands, Italy and France after 5 years. A
   granted passport is used for every non-EU check from then on, so a
   Brazilian with a Portuguese passport frees a non-EU slot. The player page
-  RESIDENCY strip shows the clock ("0.7 / 2.0 YRS · ESP · IBERO-AMERICAN FAST
-  TRACK", a progress bar and the expected date), then "EU-EXEMPT · *nat*
-  PASSPORT SINCE *date*". Thresholds are in `data/market_rules.json`
-  §`pipeline.residency`.
+  contract block shows each clock as an EU RESIDENCY row ("0.7 / 2.0 YRS ·
+  ESP") with a progress bar and the expected month ("NEXT MILESTONE:
+  EU-EXEMPT (~2027-07)"), then "EU-EXEMPT · *NATIONALITY* PASSPORT SINCE
+  *date*". Thresholds are in `data/market_rules.json` §`pipeline.residency`.
 
 ## Windows
 

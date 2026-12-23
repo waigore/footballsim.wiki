@@ -52,22 +52,28 @@ and position:
 ### Prospects and development loans (DR-20261223-04)
 
 - **Prospect track.** On about a quarter of its attempts (seeded per club and
-  day), a European club looks for prospects instead of an upgrade: players
-  aged 21 or under whose potential is at least 3 above its median rating.
-  A linked feeder's players score highest (+2), then a transfer corridor
-  (+1): Brazil → Portugal, Spain, England, France, Italy, Netherlands,
-  Belgium; Argentina, Uruguay, Colombia, Ecuador, Chile → Spain, Italy,
-  Portugal, Belgium, Netherlands, England, Austria. Extra potential and seeded
-  noise break ties. No fit falls back to the normal shortlist. A young South
-  American bought this way may be loaned straight back to his club
+  day), a top-flight European club, or a club in a bridge league (Portugal,
+  Belgium, the Netherlands, Austria, Spain's second tier), looks for prospects
+  instead of an upgrade: senior players aged 21 or under whose potential is at
+  least 3 above its median rating. Each candidate scores his potential above
+  that median times a weight: 3 for a multi-club or affiliation feeder, 2 for
+  a scouting-pact feeder, 1.5 for a transfer corridor and 1 otherwise, plus a
+  little seeded noise. The corridors are Brazil → Portugal, Spain, England,
+  France, Italy, Netherlands, Belgium; Argentina, Uruguay, Colombia, Ecuador,
+  Chile → Spain, Italy, Portugal, Belgium, Netherlands, England, Austria. The
+  best 50 go through the normal pick, and no fit falls back to the normal
+  shortlist. A young South American bought this way may be loaned straight
+  back to his club
   ([Transfers](transfers#south-america--europe-pipelines-dr-20261223-04)).
-- **Development loans.** On the 1st and 15th of each month, 12% of European
-  clubs in an open window try to loan out one surplus player: a signing who
-  cannot be registered first, otherwise the youngest player aged 21 or under
-  rated more than 4 below the club median. They try linked feeders first,
-  then three seeded clubs from the bridge leagues (Portugal, Belgium,
-  Netherlands, Austria, Spain's second tier), on the normal loan rules and the
-  link's wage share (50% otherwise).
+- **Development loans.** On each day some window is open, about 1% of
+  European clubs (seeded per club and day) try to loan out one player: the
+  lowest-rated player aged 21 or under rated more than 4 below the club
+  median, otherwise, when the club is over its non-EU cap, its lowest-rated
+  non-EU player. The first stop is a linked feeder whose link allows loans;
+  otherwise a seeded club from a bridge league in another country whose
+  median rating is at most 2 above the player's. The loan runs 300 days on
+  the normal loan rules (window, caps, terms), and the parent pays the link's
+  wage share (50% otherwise).
 
 ### Australian clubs: salary cap, marquee and visa slots
 

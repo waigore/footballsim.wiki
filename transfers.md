@@ -411,18 +411,20 @@ While a war is open, god holds two:
 - **Default sell-on.** A player aged 22 or under bought from the buyer's
   linked feeder carries the link's sell-on rate. An unlinked South America →
   Europe sale carries a seeded 10%, 15% or 20%. Other sales carry none.
-- **Buy-and-loan-back.** When a European club buys a South American aged 20 or
-  under who is under 18 or rated below the buyer's median, the sale and a
-  return loan to the seller commit together, or not at all. The buyer pays the
-  whole wage. The loan ends on 15 December, or on the 18th birthday for an
-  under-18, and at least 28 days after signing. It is the one loan that is
-  not cut short at the season end. The player stays registered at the seller
-  until it ends.
+- **Buy-and-loan-back.** When a European club buys a South American aged 17 to
+  20 who is under 18 or rated below the buyer's median, the sale and a return
+  loan to the seller commit together, or not at all: if the loan is refused
+  (for example by a loan cap), the whole sale rolls back. The buyer keeps the
+  only contract and pays the whole wage. The loan ends at the selling league's
+  season end (early to mid December in South America), or on the 18th
+  birthday for an under-18 if that is later, never less than 28 or more than
+  330 days after signing. It is the one loan that is not cut short at the
+  season end. The player is registered at the seller until it ends.
 - **FORCE BUY + LOAN BACK.** On a live permanent deal, god can force the sale
   and loan the player straight back to the seller. It follows the force column
   above, so it still needs an open window.
-- **Deal sheet.** A loan-back deal shows "LOANED BACK TO *club* UNTIL *date*",
-  then "LOAN-BACK AT *club* ENDED *date*".
+- **Deal sheet.** A loan-back deal shows "LOANED BACK TO *club* UNTIL *date*"
+  under its verdict, then "LOAN-BACK TO *club* ENDED · NOW WITH THE BUYER".
 - Development loans and the prospect track are on [Market AI](market-ai);
   the residency clock is on [Registration](registration).
 
