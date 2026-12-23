@@ -14,6 +14,10 @@ list counts.
 
 ## Proof
 
+### Screenshots
+
+![New League wizard desktop](images/issue-2366-new-league.png)
+
 ### Logs
 
 ```text
