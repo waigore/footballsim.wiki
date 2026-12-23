@@ -9,7 +9,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2285 South Korea: K League 1/2 and Korea Cup (container; covers #2286–#2289) | ready for review (all four sub-issues resolved) | [evidence/issue-2285](evidence/issue-2285) |
 | #2284 UX: Japan across wizard, tables, playoffs, domestic cups, matchday caps and transfer hub | in progress (merged #2377, #2378, #2379; review fixes in PR #2387 open) | [evidence/issue-2284](evidence/issue-2284) |
 | #2289 UX: South Korea across wizard, split table, playoffs, Korea Cup, matchday caps and transfer hub | ready for review (merged #2382, #2384, #2385) | [evidence/issue-2289](evidence/issue-2289) |
-| #2366 Data: Seed Swedish ASV/SUP, SVC, market rules, and migrate SWE UEFA stubs | in progress (PR #2383 open) | [evidence/issue-2366](evidence/issue-2366) |
+| #2366 Data: Seed Swedish ASV/SUP, SVC, market rules, and migrate SWE UEFA stubs | ready for review (merged #2383) | [evidence/issue-2366](evidence/issue-2366) |
 | #2368 Wiki: Swedish Allsvenskan / Superettan, play-off, Svenska Cupen, calendar rollover, UEFA rank-20 | ready for review (wiki pushed; DR-20261223-03) | [evidence/issue-2368](evidence/issue-2368) |
 | #2291 Wiki: AFC Champions League Elite, ACL Two, East/West access, prizes and multi-cycle qualification | ready for review (wiki pushed; DR-20261223-02) | [evidence/issue-2291](evidence/issue-2291) |
 | #2288 Sim: South Korea K League 1/2 split, GF-first standings, pro/rel playoffs, Korea Cup and calendar cycle | ready for review (merged #2352, #2355, #2372, #2373, #2375, #2380) | [evidence/issue-2288](evidence/issue-2288) |
