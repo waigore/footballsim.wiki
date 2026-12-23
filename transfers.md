@@ -412,14 +412,16 @@ While a war is open, god holds two:
   linked feeder carries the link's sell-on rate. An unlinked South America →
   Europe sale carries a seeded 10%, 15% or 20%. Other sales carry none.
 - **Buy-and-loan-back.** When a European club buys a South American aged 17 to
-  20 who is under 18 or rated below the buyer's median, the sale and a return
+  20 who is under 18 or rated below the median of the buyer's senior squad, the
+  sale and a return
   loan to the seller commit together, or not at all: if the loan is refused
   (for example by a loan cap), the whole sale rolls back. The buyer keeps the
   only contract and pays the whole wage. The loan ends at the selling league's
   season end (early to mid December in South America), or on the 18th
   birthday for an under-18 if that is later, never less than 28 or more than
   330 days after signing. It is the one loan that is not cut short at the
-  season end. The player is registered at the seller until it ends.
+  season end. The player is registered at the seller until it ends. A sale won
+  in a transfer war gets the same check when the war settles.
 - **FORCE BUY + LOAN BACK.** On a live permanent deal, god can force the sale
   and loan the player straight back to the seller. It follows the force column
   above, so it still needs an open window.
