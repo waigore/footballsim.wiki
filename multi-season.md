@@ -38,7 +38,7 @@ never by a setting a player toggles mid-season:
 |------|----------|
 | **Single-continent** (Europe only, or South America only) | The existing single-save path, unchanged. When no active competition has a fixture pending, the season settles and rolls over once. |
 | **Two-continent** (Europe **and** South America both active) | **Per-hemisphere rollover.** The two hemispheres keep their own `season_index` and `season_label` on one monotonic `current_date`; each settles and rolls over when *its own* competitions finish, while the other hemisphere keeps playing. |
-| **Calendar-year cycle** (Norway's Eliteserien and OBOS-ligaen active beside August–May competitions) | **Per-cycle rollover.** The calendar-year pair settles and rolls in December; the NM Cupen and the other European competitions roll in June. Each cycle is scoped to its own competitions and clubs, and `current_date` never moves backward. |
+| **Calendar-year cycle** (Norway's Eliteserien and OBOS-ligaen, or Sweden's Allsvenskan and Superettan, active beside August–May competitions) | **Per-cycle rollover.** Each calendar-year pair settles and rolls in December on its own cycle; the NM Cupen, Svenska Cupen and the other European competitions roll in June. Each cycle is scoped to its own competitions and clubs, and `current_date` never moves backward. |
 
 The distinction is deliberate. Europe runs July/August–May and South America
 January/February–November/December, so a single clock cannot wait for the later
@@ -72,6 +72,17 @@ and the May NM Cupen winner
 [DR-20261219-01](dr-20261219-01)). Each cycle runs the declared steps scoped to
 its own competitions and clubs, so a December rollover mutates nothing in an
 August–May season in progress.
+
+**Sweden shares the calendar-year path.** Allsvenskan and Superettan belong to
+their own cycle, `sweden` (April–November, labelled by the year), and run
+through the same calendar-year path as Norway: the cycle key, season label and
+cross-cycle UEFA lookup are read per nation rather than from Norway-only
+constants. The `sweden` cycle settles after the November play-off and rolls in
+December, scoped to `ASV`, `SUP` and their clubs; it never moves Norway's cycle
+or an August–May season, and neither of those moves it. Svenska Cupen stays on
+the August–May cycle. When the European cycle rolls in June, Sweden's places
+read the most recently completed Allsvenskan archive table and the May Svenska
+Cupen winner ([DR-20261223-03](dr-20261223-03)).
 
 **AFC competitions across cycles.** ACL Elite and ACL Two belong to the
 August–May cycle and roll over with it in June, but their next field is not
@@ -154,7 +165,8 @@ COMPLETE`) and its continue/rollover door rolls **only that hemisphere** over,
 leaving the other hemisphere's season live and its clock forward
 ([UX — League season](ux/league-season)). A save with a calendar-year cycle
 works the same way: the December door titles the finishing cycle
-(`NORWAY SEASON COMPLETE`) and rolls only Eliteserien and OBOS-ligaen.
+(`NORWAY SEASON COMPLETE`) and rolls only Eliteserien and OBOS-ligaen; Sweden's
+reads `SWEDEN SEASON COMPLETE` and rolls only Allsvenskan and Superettan.
 
 ## New saves only
 

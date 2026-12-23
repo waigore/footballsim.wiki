@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — fifty-four leagues across twenty-five nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian and Danish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)) |
+| Shipped game | `data/pl_seed.sqlite` — fifty-six leagues across twenty-six nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish and Swedish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -211,6 +211,33 @@ the NM Cupen runs two, because the cup stays on the August–May cycle
   the August–May competitions: when the calendar-year pair has no fixture
   pending, that cycle presents its own podium and its NEW SEASON door rolls only
   Eliteserien and OBOS-ligaen ([Multi-season](multi-season)).
+
+### Swedish calendar-year cycle (Sweden)
+
+Allsvenskan (`ASV`) and Superettan (`SUP`) play an **April–November calendar
+year** on their own cycle (`sweden`, labelled `2026` → `2027`), while Svenska
+Cupen (`SVC`) keeps the August–May European calendar
+([DR-20261223-03](dr-20261223-03)). Sweden and Norway share **one
+calendar-year path**: the cycle key and the season label are looked up per
+nation, not from Norway-only constants, so a later calendar-year nation adds a
+row rather than a special case. Each nation still keeps its own cycle and its
+own December rollover.
+
+- **Same rules as Norway.** The season label is the year, the clock only moves
+  forward, a cup tie keeps its date and the league fixture yields, and a
+  finishing cycle presents its own podium (§Calendar-year leagues (Norway)).
+- **December rollover.** Once matchday 30 and the November play-off settle, the
+  cycle presents `SWEDEN SEASON COMPLETE`, and its NEW SEASON door rolls only
+  `ASV`, `SUP` and their 32 clubs. It never touches an August–May season in
+  progress (Svenska Cupen included), Norway's cycle, or the South American and
+  Asian cycles, and none of those rollovers touches Sweden (`C-ROLL-01`,
+  `C-ROLL-02`).
+- **June European handoff.** When the August–May cycle rolls in June, Sweden's
+  four places read the most recently completed `ASV` archive table and the
+  Svenska Cupen winner crowned the previous May; the Rules & qualification
+  projection performs the same lookup, so `C-UEFA-10` holds club for club. With
+  no completed `ASV` season archived yet, Sweden's places carry over last
+  season's entrants ([UEFA club competitions](uefa)).
 
 ### Australian cycle (Australia)
 
@@ -528,6 +555,15 @@ played league match (pre-split and post-split combined), not an
 away-goals-per-match rate. There is no head-to-head mini-table and no decider
 match: the real deciding play-off for exact ties is omitted in v1.
 
+**Sweden is a named exception.** Allsvenskan and Superettan sort by points, then
+overall goal difference, then overall goals scored, then head-to-head points,
+then head-to-head goal difference, then head-to-head goals scored, then club
+name. As in Norway the overall steps come first: the head-to-head mini-table
+counts every meeting that season and is read only when points, goal difference
+and goals scored are all level, so the table reads at most one batch query and
+none when the tie is already broken. The real deciding play-off match for exact
+ties is omitted in v1.
+
 ### Head-to-head tiebreaks
 
 A competition that names a head-to-head chain on its rules row uses one shared
@@ -587,7 +623,8 @@ Czech pair (Chance Liga over Chance Národní Liga, #1892), the Austrian pair
 (Austrian Bundesliga over 2. Liga, #1897) and the Polish pair
 (Ekstraklasa over I liga, #1902), plus the Norwegian
 pair (Eliteserien over OBOS-ligaen, #1907) on its March–November calendar year,
-and the Colombian, Uruguayan, Ecuadorian and Chilean pairs on the South
+the Swedish pair (Allsvenskan over Superettan, #2364) on its April–November
+calendar year, and the Colombian, Uruguayan, Ecuadorian and Chilean pairs on the South
 American calendar year ([DR-20261222-05](dr-20261222-05)).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
@@ -610,6 +647,7 @@ next to another.
 | Austria | Austrian Bundesliga (12) · 2. Liga (16; FC Liefering, Rapid Wien II, Sturm Graz II and Austria Wien II are reserves) |
 | Poland | Ekstraklasa (18) · I liga (18; no reserve sides) |
 | Norway | Eliteserien (16) · OBOS-ligaen (16; no reserve sides; March–November calendar year) |
+| Sweden | Allsvenskan (16) · Superettan (16; no reserve sides; April–November calendar year) |
 | Brazil | Brasileirão Série A · Série B (20 each) |
 | Argentina | Primera División (30) · Primera Nacional (36) |
 | Colombia | Categoría Primera A (20) · Categoría Primera B (16) |
@@ -1737,6 +1775,82 @@ real 104-club cup size and regional pre-qualifying are not played, the deciding
 play-off match for exact league ties is omitted, and there is no Danish Super
 Cup or women's Kvindeligaen ([DR-20261223-01](dr-20261223-01)).
 
+### Swedish place bands (2026)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| Allsvenskan (`ASV`) | — | 14th into the two-leg play-off final | 15th–16th → Superettan (linked tier inactive: `RELEGATED · LINKED TIER INACTIVE`) |
+| Superettan (`SUP`) | 1st–2nd | 3rd v 4th two-leg Stage 1; its winner into the final | none: 15th–16th read `RELEGATED` only (closed floor) |
+
+Allsvenskan is a **16-club** league on its real **April–November calendar
+year**: 30 matchdays, a double round-robin (240 fixtures), no split, and a
+named bench of 9 (5 substitutions in 3 stoppages). Season one's clubs are the
+2026 sixteen: AIK, BK Häcken, Degerfors IF, Djurgårdens IF, IF Elfsborg, GAIS,
+IFK Göteborg, Halmstads BK, Hammarby IF, Kalmar FF, Malmö FF, Mjällby AIF,
+Örgryte IS, IK Sirius, Västerås SK and IF Brommapojkarna. 15th and 16th go
+straight down. 14th enters the play-off final. On an `ASV`-only save 15th and
+16th keep their membership and read `RELEGATED · LINKED TIER INACTIVE` on the
+Rules screen. Real mode imports the 2026 calendar; generated mode builds the
+same shape. A new season clears the tables and opens the next calendar year
+(§Swedish calendar-year cycle (Sweden)).
+
+Superettan is **one** 16-club division on the same shape, calendar and bench.
+1st and 2nd are promoted automatically. 15th and 16th read `RELEGATED` only —
+the **closed floor**, because Ettan is cup stubs with no membership change or
+refill. There are no reserve B-teams. Season one's clubs are the 2026 sixteen:
+Falkenbergs FF, GIF Sundsvall, Helsingborgs IF, IFK Norrköping, IFK Värnamo, IK
+Brage, IK Oddevold, Landskrona BoIS, Ljungskile SK, Nordic United FC, Norrby IF,
+Sandvikens IF, Varbergs BoIS, Örebro SK, Östers IF and Östersunds FK.
+
+**The two-stage play-off (`sweden_playoff`).** Played after matchday 30 of both
+leagues, before the December rollover:
+
+| Stage | Tie | Leg 1 host | Leg 2 host |
+|-------|-----|------------|------------|
+| 1 (preliminary) | `SUP` 3rd v `SUP` 4th | 4th | 3rd |
+| 2 (final) | Stage 1 winner v `ASV` 14th | the Superettan side | the Allsvenskan side |
+
+Each tie is decided on aggregate with no away goals; a level aggregate plays
+extra time in leg 2, then penalties. The final's winner plays in Allsvenskan
+next season, so the swap is conditional — two up and two down when the
+Allsvenskan club wins, three up and three down when the Superettan side wins —
+and both leagues stay at 16. On an `ASV`-only save there is no Superettan
+entrant, so neither stage is played and `ASV` 14th stays up. Play-off state is
+written as each leg settles and survives save and load.
+
+**Europe.** At frozen rank 20, 1st goes to the Champions League second
+qualifying round (champions path), the Svenska Cupen winner to the Europa
+League second qualifying round, and 2nd and 3rd to the Conference League
+second qualifying main path. The four Swedish stubs (Mjällby AIF, Hammarby IF,
+GAIS and IFK Göteborg) become real Allsvenskan clubs in those same slots. A cup
+winner already placed passes the place down the table by the standard cascade:
+
+| `SVC` winner finished | `UCL Q2CH` | `UEL Q2` | `UECL Q2MP` |
+|---|---|---|---|
+| 1st | 1st | 2nd (cascade) | 3rd, 4th |
+| 2nd | 1st | 2nd (`SVC`) | 3rd, 4th |
+| 3rd | 1st | 3rd (`SVC`) | 2nd, 4th |
+| 4th–16th, `SUP` or stub | 1st | cup winner (`SVC`) | 2nd, 3rd |
+| `SVC` off (cups disabled) | 1st | 2nd (fallback) | 3rd, 4th |
+
+From season two the June rollover reads the most recently completed
+calendar-year Allsvenskan table and the May Svenska Cupen winner. The full list
+is [UEFA club competitions](uefa).
+
+**Registration.** The domestic list is the standard EU/EEA 25 with no foreign or
+non-EU cap and no labour-permit floor. The SvFF *hemmafostrade* rule applies to
+the **matchday squad** instead: at least half homegrown (a strict majority when
+odd) and at most 9 non-homegrown players named. Windows run 29 January–25 March
+and 7 July–31 August. The detail is
+[Registration and associations](registration).
+
+**A known simplification.** The house yellow-card table stays. The table order
+is the SvFF chain above. Ettan and below are cup stubs only, the Ettan v
+Superettan 13th/14th play-off is not played, the deciding play-off match for
+exact league ties is omitted, Svenska Cupen's winter group stage is deferred,
+and there is no Swedish Super Cup or women's Damallsvenskan
+([DR-20261223-03](dr-20261223-03)).
+
 ### The play-offs
 
 A bracket is named by `playoff_format` and drawn from the places right under the
@@ -1754,6 +1868,7 @@ automatic promotion places:
 | `segunda_fed_permanence` (Segunda Federación) | the four worst 13th-placed clubs into two-leg ties, two-leg final, no penalties: a level tie after extra time goes to the higher regular-season place; two more relegations |
 | `belgium_playoff` (Challenger Pro League) | two-leg semi-finals 2nd v 5th and 3rd v 4th of the eligible order, then a two-leg final; the higher regular-season place hosts the second leg; a level aggregate goes to extra time, then penalties; only the final winner is promoted |
 | `norway_step_ladder` (OBOS-ligaen) | one-leg step-ladder 5v6 at the 5th, then the winner at the 4th, then the winner at the 3rd, extra time then penalties; the round 3 winner meets Eliteserien's 14th in a two-leg final, the step-ladder winner hosting the first leg; aggregate, then extra time, then penalties, no away goals; the final is not played on an Eliteserien-only save |
+| `sweden_playoff` (Superettan) | two-leg Stage 1 between 3rd and 4th, 4th hosting the first leg; its winner meets Allsvenskan's 14th in a two-leg final, the Superettan side hosting the first leg; aggregate, then extra time, then penalties, no away goals; not played on an Allsvenskan-only save |
 | `polish_playoff` (I liga) | single-leg semi-finals 3rd v 6th and 4th v 5th at the higher place, then a single-leg final hosted by the higher regular-season seed among the two winners; extra time then penalties; only the final winner is promoted |
 
 - The better-placed club hosts a one-leg match and the second leg of a tie.
@@ -2095,7 +2210,10 @@ decider match ([DR-20261221-01](dr-20261221-01)). Denmark's 2nd Division and
 below stay cup stubs only, the real 104-club DBU Pokalen size and regional
 pre-qualifying are not played, the Superliga deciding play-off for exact ties is
 omitted, and there is no Danish Super Cup
-([DR-20261223-01](dr-20261223-01)).
+([DR-20261223-01](dr-20261223-01)). Sweden's Ettan and below stay cup stubs
+only, the Ettan v Superettan 13th/14th play-off and Svenska Cupen's winter group
+stage are not played, the deciding play-off for exact ties is omitted, and there
+is no Swedish Super Cup ([DR-20261223-03](dr-20261223-03)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the

@@ -364,6 +364,27 @@ constraints](feeder-network-constraints): `C-FEED-02`).
 - **Transfer windows (Denmark):** 15 June – 2 September 2026 and 2 January –
   2 February 2027 (same month-days in generated seasons); free agents any time.
 
+## Swedish prize pools, market knobs and windows (DR-20261223-03)
+
+- **Prize pools** (in `data/market_rules.json` §`prize`, stored in pounds like
+  every other amount; there is no krona display in v1):
+
+  | Competition | Pool |
+  |-------------|-----:|
+  | Allsvenskan (`ASV`) | £16,000,000 |
+  | Superettan (`SUP`) | £2,500,000 |
+  | Svenska Cupen (`SVC`) | £2,000,000 |
+
+  The leagues pay by the normal place curve at their December rollover. Svenska
+  Cupen pays a round pot and a champion share like every other domestic cup, at
+  the June rollover of its August–May cycle. The two-stage play-off pays no
+  prize.
+- **Market knobs:** `ASV` multiplier 1.8 with an £18 ticket price and a £16M
+  pool; `SUP` 0.95 with £9 and £2.5M; `SVC` £2M; FFP default.
+- **Transfer windows (Sweden):** 29 January – 25 March and 7 July – 31 August
+  2026, both inside one calendar year (same month-days in generated years);
+  free agents any time.
+
 ## AFC prize money (DR-20261223-02)
 
 ACL Elite and ACL Two pay the 2026/27 AFC amounts from `data/market_rules.json`

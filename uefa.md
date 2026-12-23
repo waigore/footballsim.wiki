@@ -74,9 +74,9 @@ allocation.
 
 ## Entrants
 
-Only the sixteen shipped associations enter real clubs: England, Spain,
+Only the seventeen shipped associations enter real clubs: England, Spain,
 Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey,
-Greece, Czechia, Austria, Poland, Norway and Denmark. Every other association that appears in the 2026/27
+Greece, Czechia, Austria, Poland, Norway, Denmark and Sweden. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
@@ -98,7 +98,9 @@ which takes the real count to 84 and the stubs to 153. Austria's five stubs
 Austria Wien, `AUT-RW1` Rapid Wien) become real Austrian Bundesliga clubs,
 which takes the real count to 89 and the stubs to 148. Denmark's four stubs
 (AGF, Midtjylland, Nordsjælland and Copenhagen) become real 3F Superliga clubs,
-which takes the real count to 93 and the stubs to 144. Every entrant is a club the
+which takes the real count to 93 and the stubs to 144. Sweden's four stubs
+(Mjällby AIF, Hammarby IF, GAIS and IFK Göteborg) become real Allsvenskan
+clubs, which takes the real count to 97 and the stubs to 140. Every entrant is a club the
 encyclopedia can open: a foreign club the shipped countries never play still has
 a name, a country and eleven starters.
 
@@ -280,6 +282,26 @@ CONTINENTAL SLOT AT THIS RANK` or `not played — UEFA OFF` and every Conference
 League berth fills from the league table.
 
 
+**Sweden (frozen rank 20, #2364)** fills its four places from Allsvenskan and
+Svenska Cupen. Season one keeps the frozen 2026/27 entrants and replaces the
+four Swedish UEFA stubs with the real Allsvenskan clubs in those same slots:
+Mjällby AIF in the Champions League second qualifying round (champions path),
+Hammarby IF in the Europa League second qualifying round (the cup slot), and
+GAIS and IFK Göteborg in the Conference League second qualifying main path.
+The shape is: 1st into `UCL Q2CH`, the Svenska Cupen winner into `UEL Q2`, and
+2nd and 3rd into `UECL Q2MP`; a cup winner already placed passes the place down
+the table by the standard cascade ([Season](season) §Swedish place bands). Its
+cup slot reads Svenska Cupen per association. No `playoff` slot. Sweden is the
+second **calendar-year** association and shares Norway's path: the June
+rollover reads the most recently completed Allsvenskan archive table together
+with the Svenska Cupen winner crowned the previous May (the November 2026 table
+and the May 2027 final feed 2027/28), and the Rules & qualification projection
+performs the same lookup, so `C-UEFA-10` holds club for club. If no completed
+Allsvenskan season is archived yet, Sweden's places carry over last season's
+entrants, labelled `CARRIED OVER`. From season three the shape can move with
+the live coefficients ([DR-20261223-03](dr-20261223-03)).
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -291,7 +313,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Austria, Poland, Norway and Denmark | That season's final league places, its cup winners and (for the Netherlands, Austria and Denmark) its play-off winner, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Austria, Poland, Norway, Denmark and Sweden | That season's final league places, its cup winners and (for the Netherlands, Austria and Denmark) its play-off winner, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |
@@ -303,8 +325,9 @@ membership at the rollover ([Multi-season](multi-season)):
   Cup winner, and its Conference League slot is the League Cup winner.
 - **A calendar-year association reads its most recently completed season.**
   Norway's June rollover takes the latest completed Eliteserien archive table
-  and the NM Cupen winner crowned the previous May, so a league that finished
-  the previous November still fills the coming season's places.
+  and the NM Cupen winner crowned the previous May, and Sweden's the latest
+  completed Allsvenskan table and the May Svenska Cupen winner, so a league that
+  finished the previous November still fills the coming season's places.
 - **A club is entered once.** The place it takes is consumed, so a cup winner who
   finished in a higher competition's places passes the cup place down.
 - **Title holders enter the league phase.** The previous Champions League and

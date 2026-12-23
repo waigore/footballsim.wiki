@@ -118,6 +118,24 @@ calendar-year cycle cites `C-ROLL-01`/`C-ROLL-02` for its scoped December
 rollover rather than restating them here. Those rows change when the sim issue
 lands the proof.
 
+**Sweden (agreed on #2364, proof on the sim issue #2365).** Allsvenskan and
+Superettan are 16-club, 30-matchday leagues with no split, so they extend
+`C-GEOM-01` (16 and 16) and not `C-GEOM-12`. The direct two-up / two-down swap
+and the two-stage `sweden_playoff` extend `C-GEOM-04` (every branch swaps equal
+sizes: 2 up / 2 down when Allsvenskan's 14th wins the final, 3 up / 3 down when
+the Superettan side wins), and the Superettan bottom two reading `RELEGATED` on
+a closed floor extends `C-GEOM-03` (Ettan is cup stubs only). The play-off's own
+shape — Superettan 3rd v 4th over two legs with 4th hosting first, its winner v
+Allsvenskan 14th over two legs with the Superettan side hosting first, skipped
+when Superettan is inactive — takes the next free `C-GEOM` predicate. Svenska
+Cupen's 64-club all-in-round-1 field with no Super Cup is a `C-GEOM-05` pool, its
+lower hosting through the semi-finals and neutral Strawberry Arena final are
+`C-GEOM-06`, and the rank-20 cup slot is the `C-GEOM-08` per-association
+reading. The `sweden` calendar-year cycle cites `C-ROLL-01`/`C-ROLL-02` for its
+scoped December rollover and `C-UEFA-10` for cross-cycle projection parity
+([DR-20261223-03](dr-20261223-03)). Those rows change when the sim issue lands
+the proof.
+
 **Turkey (agreed on #1878, proof on the sim issue).** The 1. Lig play-off ladder
 is `C-GEOM-13`: a 20-club, 38-matchday league promotes 1st and 2nd automatically
 and settles the third promotion between 3rd and the 4th–7th single-leg quarters,

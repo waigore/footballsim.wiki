@@ -10,12 +10,13 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Twenty-five associations ship with a playable league: England (FA), Spain (RFEF),
+Twenty-six associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
 Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF), Argentina (AFA),
 Colombia (FCF), Uruguay (AUF), Ecuador (FEF), Chile (FFCh), Australia (FA),
-Japan (JFA), South Korea (KFA) and Denmark (DBU). Denmark joins with
+Japan (JFA), South Korea (KFA), Denmark (DBU) and Sweden (SvFF). Sweden joins
+with [DR-20261223-03](dr-20261223-03). Denmark joins with
 [DR-20261223-01](dr-20261223-01). Japan joins with
 [DR-20261222-07](dr-20261222-07) and South Korea with
 [DR-20261222-08](dr-20261222-08). Colombia, Uruguay, Ecuador and Chile join with
@@ -76,6 +77,7 @@ generated from the defaults and labelled `generated`.
 | Denmark (DBU) | 15 June – 2 September 2026 | 2 January – 2 February 2027 |
 | Poland (PZPN) | 1 July – 9 September 2026 | 18 January – 27 February 2027 |
 | Norway (NFF) | 30 January – 31 March 2026 | 24 July – 31 August 2026 |
+| Sweden (SvFF) | 29 January – 25 March 2026 | 7 July – 31 August 2026 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Argentina (AFA) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
 | Australia (FA) | 24 June – 15 September 2026 | 12 January – 8 February 2027 |
@@ -87,9 +89,10 @@ Brazil's and Argentina's windows are **calendar-year aware**: their leagues run
 January/February–December, so a calendar-year window may open and close inside one
 year rather than straddling the June boundary the split-year associations use. The
 window engine reads the association's rule (`BRA`, `ARG`) rather than assuming
-July–May ([DR-20261204-01](dr-20261204-01)). Norway and South Korea are calendar-year aligned too:
+July–May ([DR-20261204-01](dr-20261204-01)). Norway, Sweden and South Korea are calendar-year aligned too:
 each has two windows inside the same year — Norway's pre-season 30 January–31
-March and mid-season 24 July–31 August, South Korea's 1 January–26 March and
+March and mid-season 24 July–31 August, Sweden's 29 January–25 March and
+7 July–31 August, South Korea's 1 January–26 March and
 20 June–20 July — so their cells read the first and second window of the year
 rather than a summer/winter split.
 
@@ -125,6 +128,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
 | Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Poland none on the list or on the pitch; Austria none (the standard EU/EEA 25-man list, no non-EU cap and no labour-permit floor); Denmark none (the standard EU/EEA 25-man list, no foreign or non-EU cap and no labour-permit floor); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
 | Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
+| Homegrown matchday rule | Sweden: at least half the matchday squad homegrown (a strict majority when odd) and at most 9 non-homegrown named; the list itself is uncapped |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
 **Greece (EPO).** EU and EEA players are exempt. Greece is already on the EU
@@ -190,6 +194,16 @@ non-locally-trained players while keeping two goalkeepers and the local floors.
 Windows run 30 January–31 March and 24 July–31 August; later seasons use the
 same month-days and are labelled `generated`. PostNord-ligaen is cup stubs only,
 so a bottom-two finish reads `RELEGATED` with nowhere to go.
+
+**Sweden (SvFF).** EU and EEA players are exempt. Sweden is already on the EU
+nationality list, and there is no labour-permit floor. The domestic A-list is
+the standard 25, with no foreign or non-EU cap on the list. The SvFF
+*hemmafostrade* rule applies to the matchday squad instead (§Swedish homegrown
+matchday rule). Windows run 29 January–25 March and 7 July–31 August, both
+inside one calendar year; later years use the same month-days (01-29 to 03-25
+and 07-07 to 08-31) and are labelled `generated`. Ettan is cup stubs only, so a
+Superettan bottom-two finish reads `RELEGATED` with nowhere to go
+([DR-20261223-03](dr-20261223-03)).
 
 **Turkey (TFF).** Any non-Turkish nationality is foreign — EU and EEA players
 are not exempt — and there is no labour-permit floor. The domestic A-list holds
@@ -360,6 +374,34 @@ Japan caps foreign players **on the matchday squad, not on the list**
   seasons use the same month-days and are labelled `generated`. Free agents may
   join at any time.
 
+### Swedish homegrown matchday rule (`ASV`, `SUP`, `SVC`)
+
+Sweden caps **non-homegrown players on the matchday squad, not on the list**
+([DR-20261223-03](dr-20261223-03)):
+
+| Rule | Limit |
+|------|-------|
+| Foreign or non-EU players on the list | **unlimited** (standard EU/EEA 25, no labour-permit floor) |
+| Homegrown share of the matchday squad | **at least half**; a **strict majority** when the squad is odd |
+| Non-homegrown players named on the matchday squad | **at most 9** (11 starters + up to 9 substitutes = 20) |
+
+- **Who is homegrown (*hemmafostrad*).** A player who is association-trained
+  for Sweden or club-trained at his Swedish club, read the same way the other
+  quotas read them; no career history is invented to manufacture the count.
+- **The matchday squad** is the starting eleven plus the named bench (9 in
+  `ASV` and `SUP`). Both limits are checked when the squad is picked, so a
+  substitute is already inside them, and the AI picks a compliant squad. With a
+  full 20, the 9-player cap binds first; with a short squad the half rule can
+  bind first (18 named → at most 9 non-homegrown, 17 → at most 8).
+- **Gives way last.** If keeping the rule would leave a club with fewer than
+  seven fit players, it gives way by the smallest amount needed, and the lineup
+  cue names the reason.
+- **Where it applies.** Allsvenskan and Superettan matches, and Svenska Cupen
+  matches for Swedish league clubs. Stubs field a synthesised eleven with no
+  rule. UEFA matches use the UEFA list rules.
+- **No list repair.** Because the list is not capped by this rule, a signing is
+  never left unregistered for being non-homegrown.
+
 ### South Korean foreign-player rules (`KL1`, `KL2`)
 
 South Korea follows the 2026 K League rules: foreign players are capped **on
@@ -428,7 +470,7 @@ squad, not on the list** ([DR-20261222-05](dr-20261222-05)):
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France, Greece, Czechia, Austria, Denmark, Poland, Turkey, Norway) runs no permit test. The bar
+  France, Greece, Czechia, Austria, Denmark, Sweden, Poland, Turkey, Norway) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

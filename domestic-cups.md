@@ -8,7 +8,7 @@ France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga a
 Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scotland's Scottish Cup and
 Scottish League Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
 Cup; Turkey's Türkiye Kupası and Süper Kupa; Czechia's MOL Cup (no Super Cup); Austria's ÖFB-Cup (no Supercup); Norway's NM Cupen (no Super Cup);
-Denmark's DBU Pokalen (no Danish Super Cup); Poland's Puchar Polski and Superpuchar Polski;
+Denmark's DBU Pokalen (no Danish Super Cup); Sweden's Svenska Cupen (no Swedish Super Cup); Poland's Puchar Polski and Superpuchar Polski;
 Brazil's Copa do Brasil and Supercopa Rei;
 Argentina's Copa Argentina and Supercopa Argentina; and the Copa Colombia,
 Copa AUF Uruguay, Copa Ecuador and Copa Chile (no super cups).
@@ -16,8 +16,9 @@ Each is a competition in the save, with its own entrants, rounds, draws, fixture
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
 [DR-20261128-17](dr-20261128-17); the South American pair add
 [DR-20261204-01](dr-20261204-01), Colombia, Uruguay, Ecuador and Chile
-[DR-20261222-05](dr-20261222-05), and Denmark the DBU Pokalen
-[DR-20261223-01](dr-20261223-01).
+[DR-20261222-05](dr-20261222-05), Denmark the DBU Pokalen
+[DR-20261223-01](dr-20261223-01), and Sweden Svenska Cupen
+[DR-20261223-03](dr-20261223-03).
 
 The domestic league pages stay the mechanics source of truth for their own
 leagues. This page covers only the cups, and its tie rules are the ones the
@@ -76,6 +77,7 @@ their reserved dates ahead of friendly minting.
 | Japan | Levain Cup (`LEVC`) | 60 | three-round 1st Round (four byes), single-leg QF and SF, single-match final at MUFG Stadium | no place |
 | South Korea | Korea Cup (`KORC`) | 62 | 7 single-leg rounds, lower-tier hosts, November final at Seoul World Cup Stadium | ACL Two group stage ([AFC](afc)) |
 | Denmark | DBU Pokalen (`DBP`) | 58 | staggered R1 (52) → R2 (32) → R16 (16) single leg, two-legged QF and SF, neutral Parken final | UEL Q2 |
+| Sweden | Svenska Cupen (`SVC`) | 64 | R1–SF single leg (all enter round 1), lower-tier hosts, neutral Strawberry Arena final | UEL Q2 |
 
 A country's cups are active when its **cups tick** is on in New League — the
 `CUPS` box beside that nation's floor select, default on — and its nation's
@@ -117,6 +119,7 @@ them (§Season two and later).
 | MOL Cup | Round 1: 18 lower-tier `CZE-*` stubs + 14 eligible Chance Národní Liga clubs (32 clubs, 16 ties; Slavia Prague B and Baník Ostrava B are left out; the lower tier hosts). Round of 32: those 16 winners + the 16 Chance Liga clubs. Then the round of 16, quarter-finals and semi-finals, all single leg. The final is one neutral match at Fortuna Arena (Eden), Prague. Czechia ships no Super Cup (discontinued in 2015). A save that runs Chance Liga only still draws the seeded Chance Národní Liga clubs |
 | ÖFB-Cup | All 64 clubs enter round 1 (32 ties): the 12 Austrian Bundesliga clubs + the 12 eligible 2. Liga clubs + 40 Regionalliga `AUT-*` stubs (FC Liefering, Rapid Wien II, Sturm Graz II and Austria Wien II are left out). Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at Wörthersee Stadion, Klagenfurt. Extra time, then penalties. Austria ships no Supercup (discontinued in 2004). A save that runs the Austrian Bundesliga only still draws the seeded 2. Liga clubs |
 | NM Cupen | All 64 clubs enter round 1 (32 ties): the 16 Eliteserien clubs + the 16 OBOS-ligaen clubs + 32 PostNord-ligaen `NOR-*` stubs. Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at Ullevaal Stadion, Oslo. Extra time, then penalties. Norway ships no Super Cup (*Mesterfinalen* inactive since 2018). A save that runs Eliteserien only still draws the seeded OBOS-ligaen clubs |
+| Svenska Cupen | All 64 clubs enter round 1 (32 ties): the 16 Allsvenskan clubs + the 16 Superettan clubs + 32 Ettan `SWE-*` stubs. Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn); a club's tier is its league membership on the day of the draw, so a club promoted in the December rollover hosts as an Allsvenskan club from then on. The final is one neutral match at Strawberry Arena, Solna, in May. Extra time, then penalties. The real February–March 8×4 group stage is deferred, and Sweden ships no Super Cup (*Svenska Supercupen* discontinued after 2015). A save that runs Allsvenskan only still draws the seeded Superettan clubs ([DR-20261223-03](dr-20261223-03)) |
 | Puchar Polski | All 64 clubs enter round 1 (32 ties): the 18 Ekstraklasa clubs + the 18 I liga clubs + 28 II/III liga `POL-*` stubs. Then the round of 32, round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at PGE Narodowy, Warsaw. Extra time, then penalties. A save that runs Ekstraklasa only still draws the seeded I liga clubs |
 | Copa do Brasil | Round 1: 20 Série A + 20 Série B + 52 lower-tier `BRA-*` stubs (the real 92-club field); the 12 top/Libertadores clubs enter at round 3 |
 | Copa Argentina | Round 1: 30 Primera División + 15 Primera Nacional + 19 lower-tier `ARG-*` stubs (the real 64-club field) |
@@ -157,7 +160,7 @@ seed, not a roll-forward:
 | Greek Super Cup | Super League 1 champion **AEK Athens** v Greek Football Cup winner **OFI Crete**, at the Olympic Stadium (OAKA), Athens |
 | Süper Kupa | Süper Lig 1st **Galatasaray**, 2nd **Fenerbahçe**, Türkiye Kupası winner **Trabzonspor** and runner-up **Beşiktaş**; semi-finals Galatasaray v Beşiktaş and Trabzonspor v Fenerbahçe |
 | Superpuchar Polski | Ekstraklasa champion **Lech Poznań** v Puchar Polski winner **Jagiellonia Białystok**, at the champion's ground |
-| UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter**, KNVB Beker winner **Go Ahead Eagles**, NM Cupen winner **Lillestrøm**, Puchar Polski winner **Jagiellonia Białystok**, ÖFB-Cup slot **Red Bull Salzburg** |
+| UEFA cup slots | FA Cup and Carabao winners **Manchester City**, Copa winner **Real Sociedad**, DFB-Pokal winner **Bayern Munich**, Coppa Italia winner **Inter**, KNVB Beker winner **Go Ahead Eagles**, NM Cupen winner **Lillestrøm**, Puchar Polski winner **Jagiellonia Białystok**, ÖFB-Cup slot **Red Bull Salzburg**, Svenska Cupen slot **Hammarby IF** |
 
 A cup winner already qualified for a higher European competition passes its
 place down the league table — the same cascade the published 2026/27 access list
@@ -202,6 +205,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | ÖFB-Cup | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at Wörthersee Stadion, Klagenfurt. Extra time, then penalties. No Supercup |
 | NM Cupen | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at Ullevaal Stadion, Oslo. Extra time, then penalties. No Super Cup |
 | Puchar Polski | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at PGE Narodowy, Warsaw. Extra time, then penalties. No reserve sides |
+| Svenska Cupen | `lower` hosting through the semi-finals (same division → the first club drawn, tier read on the draw day). The final is neutral at Strawberry Arena, Solna. Extra time, then penalties. No Swedish Super Cup |
 | DBU Pokalen | `lower` hosting through the round of 16 (same division → the first club drawn). The two-legged quarter-finals and semi-finals put leg one at the first club drawn (`draw`). The final is neutral at Parken, Copenhagen. Extra time, then penalties. No Danish Super Cup |
 
 "Region" is the club's own north/south band from the seed. Proximity is
@@ -243,6 +247,7 @@ Fortuna Arena (Eden), Prague. Czechia has no Super Cup. The ÖFB-Cup final is
 at Wörthersee Stadion, Klagenfurt; Austria has no Supercup. The NM Cupen final
 is at Ullevaal Stadion, Oslo. The Puchar Polski final is at PGE Narodowy,
 Warsaw. The DBU Pokalen final is at Parken, Copenhagen; Denmark has no Super
+Cup. The Svenska Cupen final is at Strawberry Arena, Solna; Sweden has no Super
 Cup.
 The Johan Cruijff Schaal, the Belgian Super Cup and the Polish Superpuchar
 Polski are **not** neutral: they are played at the champion's ground, so the
@@ -303,6 +308,7 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | NM Cupen every round | extra time, then penalties | — |
 | Puchar Polski every round | extra time, then penalties | — |
 | Superpuchar Polski | penalties, no extra time | — |
+| Svenska Cupen every round | extra time, then penalties | — |
 | DBU Pokalen R1–R16 and final | extra time, then penalties | — |
 | DBU Pokalen QF and SF | — | extra time, then penalties |
 
@@ -351,6 +357,14 @@ two-legged quarter-finals and semi-finals, and ends with the neutral final at
 Parken, Copenhagen, on Ascension Day (6 May 2027 in season one)
 ([Season §Danish place bands](season), [DR-20261223-01](dr-20261223-01)).
 
+Sweden splits its calendar like Norway: Allsvenskan and Superettan play
+April–November on the `sweden` cycle, while Svenska Cupen keeps the August–May
+cycle, opening with round 1 in August and ending with the May final at
+Strawberry Arena. Its rounds cross the leagues' December rollover, and the June
+European rollover pairs the cup winner with the most recently completed
+Allsvenskan table ([Season §Swedish calendar-year cycle (Sweden)](season),
+[DR-20261223-03](dr-20261223-03)).
+
 A cup date is fixed. When a cup tie shares a date with a league fixture, the
 **league** fixture yields: it is postponed to the next free midweek in its
 league's window, and the cup tie stays on its round date. The bracket and draw
@@ -398,6 +412,7 @@ The domestic cups fill the cup slots of the frozen 2026/27 UEFA access list
 - Türkiye Kupası winner → Europa League play-off round
 - Greek Football Cup winner → Europa League play-off round
 - NM Cupen winner → Europa League play-off round
+- Svenska Cupen winner → Europa League second qualifying round
 - Puchar Polski winner → Europa League third qualifying main path
 - ÖFB-Cup winner → Europa League third qualifying main path
 - Copa do Brasil winner → Libertadores group stage
@@ -462,6 +477,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | Greek Football Cup | 14 Super League 1 clubs plus 36 clubs from below Super League 1, cut from the finished Super League 2 table and the Gamma Ethniki stub pool. B teams are always left out. Round 1 stays 18 ties. The season-one mix (23 stubs + 13 eligible Super League 2 clubs) can move |
 | NM Cupen | All 64 in round 1 (32 ties): the 16 Eliteserien clubs + the 16 OBOS-ligaen clubs cut from the finished table + 32 PostNord-ligaen stubs. No reserve sides. The field stays 64 |
 | Puchar Polski | All 64 in round 1 (32 ties): the 18 Ekstraklasa clubs + the 18 I liga clubs cut from the finished table + 28 II/III liga stubs. No reserve sides. The field stays 64 |
+| Svenska Cupen | All 64 in round 1 (32 ties): the 16 Allsvenskan and 16 Superettan clubs as they stand at the June rollover (after the December swap and play-off) + 32 Ettan stubs. No reserve sides. The field stays 64 |
 | ÖFB-Cup | All 64 in round 1 (32 ties): the 12 Austrian Bundesliga clubs + the 12 eligible 2. Liga clubs cut from the finished table + 40 Regionalliga stubs. The four reserve sides are always left out. The field stays 64 |
 | Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |
 | Copa Argentina | Round 1: both Argentine leagues beside the 19 lower-tier stubs, cut from the finished table order |
