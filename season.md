@@ -272,6 +272,22 @@ the August–May, Australian and Norwegian cycles
   Australian or Norwegian season in progress, and none of those rollovers
   touches it.
 
+### AFC competitions across the Asia-Oceania cycles
+
+ACL Elite (`ACLE`) and ACL Two (`ACL2`) run August to May on the August–May
+cycle and roll over with it in June; on a save with no other August–May
+competition they form that cycle alone
+([AFC Continental Competitions](afc), [DR-20261223-02](dr-20261223-02)).
+
+- **The AFC draw (1 August)** builds the new field from each association's most
+  recently archived season: Japan (rolled in June) and Australia (rolled on
+  15 June) feed the **upcoming** autumn; South Korea (rolled the previous
+  December) feeds the **following** autumn relative to its own season.
+- Season one plays the frozen real 2026/27 field from 11 August 2026 under
+  either Season Start epoch.
+- A Korean, Japanese or Australian rollover in the middle of an AFC campaign
+  never removes a club's AFC entry; it plays on until its AFC season ends.
+
 ## Teams of Interest
 
 A save keeps a **shortlist of followed clubs** (`league_interest`, a set of club
@@ -1449,10 +1465,12 @@ down. A save running only one tier swaps nothing. Primera A opens on 25 January
     Finals Series; unserved regular-season bans still carry in. A straight red
     or second yellow in Finals bans 1 Finals match (unserved bans carry to next
     season's `ALM` opener).
-- **Asian places (display only):** Highest eligible Australian club on the `ALM`
-  regular-season ladder → **ACL Elite league stage (`ACLE`)**; next eligible →
-  **ACL Elite play-off (`ACLE PO`)**; Australia Cup winner → **ACL Two group
-  stage (`ACL2`)**. If an eligible Australian `ALM` club wins the Australia Cup
+- **Asian places (live, [AFC Continental Competitions](afc),
+  [DR-20261223-02](dr-20261223-02)):** Highest eligible Australian club on the
+  `ALM` regular-season ladder → **ACL Elite league stage (`ACLE`)**; next
+  eligible → **ACL Elite preliminary stage (`ACLE PS`**, formerly painted
+  `ACLE PO`**)**; Australia Cup winner → **ACL Two group stage (`ACL2`)**. The
+  2026/27 ladder feeds the AFC 2027/28 field, drawn on 1 August 2027. If an eligible Australian `ALM` club wins the Australia Cup
   and is already 1st- or 2nd-eligible (or if `AUC` is turned off), `ACL2` passes
   down to the 3rd-highest eligible Australian club on the ladder. If a
   lower-league stub wins `AUC`, that stub holds `ACL2` directly (no pass-down).
@@ -1507,14 +1525,18 @@ carries reserve sides.
   semi-finals 30 May 2027, final 5 June 2027 (later seasons keep the
   month-days). The play-offs are skipped on a J1-only save. Club licensing is
   out of scope, so every 3rd–6th club is eligible.
-- **Asian places (display only).** There are no Asian club competitions in the
-  game yet, so these bands are painted on the J1 table and earn nothing:
-  - J1 1st–3rd → **ACL Elite league stage (`ACLE`)**
-  - J1 4th → **ACL Elite preliminary stage (`ACLE PS`)**; a club that loses
+- **Asian places (live, [AFC Continental Competitions](afc),
+  [DR-20261223-02](dr-20261223-02)).** The J1 table paints the places the
+  fixed 2026/27 AFC table gives Japan; the finished 2026/27 J1 feeds the AFC
+  2027/28 field, drawn on 1 August 2027:
+  - J1 1st–4th → **ACL Elite league stage (`ACLE`)**
+  - J1 5th → **ACL Elite preliminary stage (`ACLE PS`)**; a club that loses
     there drops to ACL Two, so the band reads `ACLE PS / ACL2`
   - Emperor's Cup winner → **ACL Two group stage (`ACL2`)**. A cup winner
-    already in J1's top four passes this place to J1 5th; a stub winner keeps
-    it. With the Emperor's Cup off, J1 5th takes it.
+    already in J1's top five passes this place to J1 6th; a stub winner keeps
+    it. With the Emperor's Cup off, J1 6th takes it.
+  - This replaces the display-only 1st–3rd / 4th / cup bands of
+    [DR-20261222-07](dr-20261222-07).
 - **A known simplification.** J3 is not a playable league, the Japanese Super
   Cup and the early-2026 bridge tournament are left out, and club-licence
   refusals never change who goes up or down.
@@ -1580,14 +1602,18 @@ club goes down and nobody reads `RELEGATED`.
   players**, the K League 2 limit ([Registration and associations](registration)).
   A save that runs K League 1 only marks 12th `RELEGATED` and plays no
   play-offs.
-- **Asian places (display only).** There are no Asian club competitions in the
-  game yet, so these bands are painted on the K League 1 table and earn
-  nothing:
-  - K League 1 1st–2nd → **ACL Elite league stage (`ACLE`)**
-  - K League 1 3rd → **ACL Elite preliminary stage (`ACLE PS`)**
+- **Asian places (live, [AFC Continental Competitions](afc),
+  [DR-20261223-02](dr-20261223-02)).** The K League 1 table paints the places
+  the fixed 2026/27 AFC table gives Korea. A calendar-year season feeds the
+  **following** autumn: the 2026 table feeds the AFC 2027/28 field, drawn on
+  1 August 2027, because the 2026/27 AFC season started in August 2026.
+  - K League 1 1st–3rd → **ACL Elite league stage (`ACLE`)**
+  - K League 1 4th → **ACL Elite preliminary stage (`ACLE PS`)**
   - Korea Cup winner → **ACL Two group stage (`ACL2`)**. A cup winner already
-    in K League 1's top three passes this place to 4th; a stub winner keeps it.
-    With the Korea Cup off, 4th takes it.
+    in K League 1's top four passes this place to 5th; a stub winner keeps it.
+    With the Korea Cup off, 5th takes it.
+  - This replaces the display-only 1st–2nd / 3rd / cup bands of
+    [DR-20261222-08](dr-20261222-08).
 - **A known simplification.** The one-off growth of K League 1 to 14 clubs
   (2027) and of K League 2 to 17 (2026) is left out, as are Gimcheon Sangmu's
   military and relocation rules, playable K3 and K4, the under-22 matchday
@@ -2150,3 +2176,8 @@ zone above as a `COHABITATION DROP`. A post-season tie projects its **bracket en
 (`PROMOTION PLAY-OFF · SEMI-FINALS`, `RELEGATION BARRAGE`, `PLAY-OUT`), never a simulated
 winner, and a points gap, period title or Promedio law stays live and is named in one line.
 `C-GEOM-11` checks the projection against the season's actual movers.
+
+The A-League Men, J1 League and K League 1 tables project their **live AFC places** the same
+way, from the same ordering and pass-down the 1 August AFC draw uses (New Zealand clubs
+skipped), and name the AFC season they feed (`FEEDS AFC 2027/28`)
+([AFC Continental Competitions](afc)).

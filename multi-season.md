@@ -73,6 +73,18 @@ and the May NM Cupen winner
 its own competitions and clubs, so a December rollover mutates nothing in an
 August–May season in progress.
 
+**AFC competitions across cycles.** ACL Elite and ACL Two belong to the
+August–May cycle and roll over with it in June, but their next field is not
+built at that rollover: it is built at the **AFC draw on 1 August**, after the
+Japanese (June) and Australian (15 June) rollovers. At the draw each
+association reads its **most recently archived** season, so Japan and Australia
+feed the upcoming autumn and South Korea's December-rolled calendar year feeds
+the following autumn (the 2026 K League 1 feeds AFC 2027/28). A cycle that has
+not archived a newer season by then contributes from its previous archive, and
+an active nation with none re-enters its season-one clubs. A rollover of a
+club's own league during an AFC campaign never removes its AFC entry
+([AFC Continental Competitions](afc), [DR-20261223-02](dr-20261223-02)).
+
 Every clock move routes through `LeagueClock.move(season, from, to)`, which calls
 `SeasonAvailability.month_tick()` and `MarketTick.advance()`. Those ticks walk
 each skipped day, so no move can skip a window
@@ -163,7 +175,9 @@ new-save prompt; nothing is backfilled or migrated
   ([Player development](player-development)).
 - No mid-season seed refresh of a live save.
 - No mid-season shape rewrite: the UEFA access list rolls only at the rollover,
-  under the two-season base lag and the one-season EPS/title-holder lag.
+  under the two-season base lag and the one-season EPS/title-holder lag. The
+  CONMEBOL and AFC access tables never roll: they stay frozen at 2026 and
+  2026/27.
 
 ## For agents
 

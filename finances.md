@@ -306,8 +306,8 @@ constraints](feeder-network-constraints): `C-FEED-02`).
 
   The leagues pay by the normal place curve at the rollover; the cups pay a
   round pot and a champion share like every other domestic cup. The J1
-  Promotion Play-offs pay no prize. Asian places are display only, so they pay
-  nothing.
+  Promotion Play-offs pay no prize. Asian places are live and pay AFC prize
+  money (§AFC prize money).
 - **Transfer windows (Japan):** 29 June – 16 September 2026 and 1 February –
   3 March 2027 (same month-days in generated seasons); free agents any time.
 - **Query-ceiling allowance:** adding Japan may raise the measured cold-open
@@ -331,7 +331,8 @@ constraints](feeder-network-constraints): `C-FEED-02`).
   The leagues pay by the normal place curve at the December rollover, reading
   the final K League 1 order (Final A 1st–6th, Final B 7th–12th). The Korea Cup
   pays a round pot and a champion share like every other domestic cup. The
-  play-offs pay no prize, and the display-only Asian places pay nothing.
+  play-offs pay no prize; Asian places are live and pay AFC prize money
+  (§AFC prize money).
 - **Transfer windows (South Korea):** 1 January – 26 March and 20 June – 20
   July, inside one calendar year (same month-days every year); free agents any
   time.
@@ -362,3 +363,41 @@ constraints](feeder-network-constraints): `C-FEED-02`).
   pool; `DSL2` 0.9 with £8 and £2M; `DBP` £1.5M; FFP default.
 - **Transfer windows (Denmark):** 15 June – 2 September 2026 and 2 January –
   2 February 2027 (same month-days in generated seasons); free agents any time.
+
+## AFC prize money (DR-20261223-02)
+
+ACL Elite and ACL Two pay the 2026/27 AFC amounts from `data/market_rules.json`
+(`prize.afc`). Each US-dollar figure converts once at the fixed
+`1 GBP = USD 1.27`, rounded half-up to whole pounds, and is stored in pounds
+like every other amount ([AFC Continental Competitions](afc)).
+
+| Payment (when it is paid) | ACL Elite (`ACLE`) | ACL Two (`ACL2`) |
+|---------------------------|-------------------:|-----------------:|
+| Preliminary travel subsidy (away club, each preliminary match) | $50,000 → £39,370 | $50,000 → £39,370 |
+| Participation (each league-stage / group-stage club) | $800,000 → £629,921 | $300,000 → £236,220 |
+| Win bonus (each league-stage / group-stage win after 90 minutes) | $100,000 → £78,740 | $50,000 → £39,370 |
+| Reaching the Round of 16 | $200,000 → £157,480 | $80,000 → £62,992 |
+| Reaching the quarter-finals | $400,000 → £314,961 | $160,000 → £125,984 |
+| Reaching the semi-finals | $600,000 → £472,441 | $240,000 → £188,976 |
+| Runner-up | $4,000,000 → £3,149,606 | $1,000,000 → £787,402 |
+| Champion | $10,000,000 → £7,874,016 | $2,500,000 → £1,968,504 |
+
+- **Draws pay nothing.** The AFC pays a bonus for wins only.
+- **Each payment is made once** per club, per payment and per season, as the
+  match or round that earns it settles, so replaying a settle never pays twice.
+  The champion and runner-up are paid on top of every earlier payment. The
+  AFC's 5% Dream Asia Foundation retention is left out.
+- A champion that wins every league-stage match earns £629,921 + 8 × £78,740 +
+  £157,480 + £314,961 + £472,441 + £7,874,016 = **£10,078,739** from ACL Elite.
+- Asian prize money is club revenue like UEFA and CONMEBOL prize money, so it
+  counts toward FFP. Australian clubs see the amounts in A$ when the AUD display
+  is on; nothing stored changes.
+- **Query-ceiling allowance:** adding the AFC competitions may raise the
+  measured cold-open query count of the catalogue-wide surfaces (`wiki:cup`,
+  `league:cup`, `league:bracket`, `league:cup_draw`, `league:cups`,
+  `league:rules`, `league:setup`, `league:wizard`, `wiki:league`, `wiki:team`)
+  and of the surfaces that paint live Asian bands or AFC fixtures
+  (`league:hub`, `league:table`, `league:podium`, `league:calendar`) by **at
+  most +30**, only where actually measured. New AFC hub surfaces start at
+  measured + 2. The tier-2 sweep then ratchets each surface back to measured + 2,
+  and every surface at 0 must stay at 0.
