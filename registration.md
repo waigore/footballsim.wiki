@@ -10,13 +10,16 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Twenty associations ship with a playable league: England (FA), Spain (RFEF),
+Twenty-five associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
 Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF), Argentina (AFA),
-Australia (FA), Japan (JFA) and South Korea (KFA). Japan joins with
+Colombia (FCF), Uruguay (AUF), Ecuador (FEF), Chile (FFCh), Australia (FA),
+Japan (JFA), South Korea (KFA) and Denmark (DBU). Denmark joins with
+[DR-20261223-01](dr-20261223-01). Japan joins with
 [DR-20261222-07](dr-20261222-07) and South Korea with
-[DR-20261222-08](dr-20261222-08). Australia is the eighteenth licensed nation
+[DR-20261222-08](dr-20261222-08). Colombia, Uruguay, Ecuador and Chile join with
+[DR-20261222-05](dr-20261222-05). Australia is the eighteenth licensed nation
 ([DR-20261222-03](dr-20261222-03)). Norway is the seventeenth licensed nation and Poland the sixteenth. Austria is
 the fifteenth ([DR-20261221-02](dr-20261221-02)). Czechia is the fourteenth.
 Greece is the thirteenth. Turkey is
@@ -70,6 +73,7 @@ generated from the defaults and labelled `generated`.
 | Greece (EPO) | 1 July – 11 September 2026 | 2 January – 5 February 2027 |
 | Czechia (FAČR) | 21 June – 8 September 2026 | 15 January – 15 February 2027 |
 | Austria (ÖFB) | 23 June – 3 September 2026 | 3 January – 8 February 2027 |
+| Denmark (DBU) | 15 June – 2 September 2026 | 2 January – 2 February 2027 |
 | Poland (PZPN) | 1 July – 9 September 2026 | 18 January – 27 February 2027 |
 | Norway (NFF) | 30 January – 31 March 2026 | 24 July – 31 August 2026 |
 | Brazil (CBF) | 1 July – 1 September 2026 | 1 January – 2 February 2027 |
@@ -119,7 +123,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Poland none on the list or on the pitch; Austria none (the standard EU/EEA 25-man list, no non-EU cap and no labour-permit floor); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Poland none on the list or on the pitch; Austria none (the standard EU/EEA 25-man list, no non-EU cap and no labour-permit floor); Denmark none (the standard EU/EEA 25-man list, no foreign or non-EU cap and no labour-permit floor); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
 | Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
 
@@ -160,6 +164,13 @@ voluntary *Österreichertopf* — a TV-money bonus for clubs that field enough
 Austrian-eligible players — is left out of v1. Windows run 23 June–3 September
 and 3 January–8 February; later seasons use the same month-days (06-23 to 09-03
 and 01-03 to 02-08) and are labelled `generated`.
+
+**Denmark (DBU).** EU and EEA players are exempt. Denmark is already on the EU
+nationality list, and there is no labour-permit floor. The domestic A-list is
+the standard 25, with no foreign or non-EU cap on the squad list or on the
+pitch. Windows run 15 June–2 September and 2 January–2 February; later seasons
+use the same month-days (06-15 to 09-02 and 01-02 to 02-02) and are labelled
+`generated`.
 
 **Poland (PZPN).** EU and EEA players are exempt. Poland is already on the EU
 nationality list, and there is no labour-permit floor. The domestic A-list is
@@ -417,7 +428,7 @@ squad, not on the list** ([DR-20261222-05](dr-20261222-05)):
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France, Greece, Czechia, Austria, Poland, Turkey, Norway) runs no permit test. The bar
+  France, Greece, Czechia, Austria, Denmark, Poland, Turkey, Norway) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

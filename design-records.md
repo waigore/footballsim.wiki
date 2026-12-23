@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261223-01](dr-20261223-01) | Denmark joins with the 3F Superliga and Betinia Liga 6/6 splits, a dynamic European play-off, the trimmed DBU Pokalen and live UEFA rank-16 access | accepted | god-mode-season + rules-fidelity |
 | [DR-20261222-08](dr-20261222-08) | South Korea joins with a K League 1 33+5 split, a goals-scored-first table, two cross-tier play-offs, the Korea Cup and 2026 foreign-player rules | accepted | god-mode-season + rules-fidelity |
 | [DR-20261222-07](dr-20261222-07) | Japan joins with J1 and J2 League, higher-seed J2 play-offs, the Emperor's Cup, the Levain Cup and Partner Nation foreign caps | accepted | god-mode-season + rules-fidelity |
 | [DR-20261222-06](dr-20261222-06) | Club feeder links: multi-club groups, affiliations and scouting pacts with retainers, first option and linked loans | accepted | god-mode-season + rules-fidelity + architecture |

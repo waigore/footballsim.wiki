@@ -8,15 +8,16 @@ France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga a
 Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scotland's Scottish Cup and
 Scottish League Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
 Cup; Turkey's Türkiye Kupası and Süper Kupa; Czechia's MOL Cup (no Super Cup); Austria's ÖFB-Cup (no Supercup); Norway's NM Cupen (no Super Cup);
-Poland's Puchar Polski and Superpuchar Polski;
+Denmark's DBU Pokalen (no Danish Super Cup); Poland's Puchar Polski and Superpuchar Polski;
 Brazil's Copa do Brasil and Supercopa Rei;
 Argentina's Copa Argentina and Supercopa Argentina; and the Copa Colombia,
 Copa AUF Uruguay, Copa Ecuador and Copa Chile (no super cups).
 Each is a competition in the save, with its own entrants, rounds, draws, fixtures
 and winner. The screens live in [UX — Cups](ux/cups) and the data model in
 [DR-20261128-17](dr-20261128-17); the South American pair add
-[DR-20261204-01](dr-20261204-01), and Colombia, Uruguay, Ecuador and Chile
-[DR-20261222-05](dr-20261222-05).
+[DR-20261204-01](dr-20261204-01), Colombia, Uruguay, Ecuador and Chile
+[DR-20261222-05](dr-20261222-05), and Denmark the DBU Pokalen
+[DR-20261223-01](dr-20261223-01).
 
 The domestic league pages stay the mechanics source of truth for their own
 leagues. This page covers only the cups, and its tie rules are the ones the
@@ -74,6 +75,7 @@ their reserved dates ahead of friendly minting.
 | Japan | Emperor's Cup (`EMPC`) | 64 | 6 single-leg rounds (all enter round 1), lower-tier hosts, early-December final at MUFG Stadium | ACL Two group stage (display) |
 | Japan | Levain Cup (`LEVC`) | 60 | three-round 1st Round (four byes), single-leg QF and SF, single-match final at MUFG Stadium | no place |
 | South Korea | Korea Cup (`KORC`) | 62 | 7 single-leg rounds, lower-tier hosts, November final at Seoul World Cup Stadium | ACL Two group stage (display) |
+| Denmark | DBU Pokalen (`DBP`) | 58 | staggered R1 (52) → R2 (32) → R16 (16) single leg, two-legged QF and SF, neutral Parken final | UEL Q2 |
 
 A country's cups are active when its **cups tick** is on in New League — the
 `CUPS` box beside that nation's floor select, default on — and its nation's
@@ -126,6 +128,7 @@ them (§Season two and later).
 | Emperor's Cup | Round 1: all 64 clubs enter — 20 J1 + 20 J2 + 20 J3 `JPN-*` stubs + 4 prefectural `JPN-*` stubs (32 ties). Then round 2 (32 clubs, 16 ties), the round of 16 (16 clubs, 8 ties), quarter-finals (8 clubs, 4 ties) and semi-finals (4 clubs, 2 ties), all single matches. The lower-tier club hosts through the semi-finals (same division → the first club drawn). Extra time, then penalties. The final is one neutral match at MUFG Stadium (Japan National Stadium), Tokyo, in early December before the winter break. Season one dates: R1 19 Aug, R2 26 Aug, R16 7 Oct, QF 21 Oct, SF 18 Nov and Final 9 Dec 2026 (later seasons keep the same month-days). A save that runs J1 only still draws the seeded J2 clubs ([DR-20261222-07](dr-20261222-07)) |
 | Levain Cup | All 20 J1 + 20 J2 clubs + 20 J3 `JPN-*` stubs (60 clubs). **1st Round**, three single-match rounds: round 1 has 56 clubs (28 ties) while four clubs get a bye; round 2 adds the four bye clubs to the 28 winners (32 clubs, 16 ties); round 3 has 16 clubs (8 ties). The lower-division club hosts; same division → the club that finished lower last season hosts. A level 1st Round match plays extra time, then penalties. **Byes:** while the game has no Asian club competitions, the four byes go to the previous season's J1 1st–4th (season one: Kashima Antlers, Vissel Kobe, FC Machida Zelvia and Kashiwa Reysol, the four highest-ranked real 2026/27 Asian entrants). Once Asian competitions are live, the byes go to the Japanese clubs entered in them, best previous J1 finish first, topped up from the previous J1 table; there are always exactly four. **Prime Round:** the 8 survivors play single-leg quarter-finals and semi-finals (extra time, then penalties in each round) and a single-match final at MUFG Stadium, Tokyo (extra time, then penalties). Season one dates: R1 2 Sep, R2 29 Sep, R3 28 Oct, QF 11 Nov 2026, SF 24 Mar 2027, Final 8 May 2027. A J1-only save still draws the seeded J2 clubs ([DR-20261222-07](dr-20261222-07)) |
 | Korea Cup | Round 1: 36 K3/K4 `KOR-*` stubs (18 ties; Gimhae FC 2008, Yongin FC and Paju Frontier are among them). Round 2: those 18 winners + the 14 K League 2 clubs (32 clubs, 16 ties). Round 3: those 16 winners + the 8 K League 1 clubs that finished 5th–12th last season (24 clubs, 12 ties). Round of 16: those 12 winners + last season's K League 1 1st–4th (season one reads the seeded previous-season order). Then the quarter-finals and semi-finals. Every round is a single match; the lower-tier club hosts through the semi-finals (same division → the first club drawn). Extra time, then penalties. The final is one neutral match at Seoul World Cup Stadium. Each club keeps its own league's foreign limit. Dates, inside one calendar year: R1 7 Mar, R2 25 Mar, R3 15 Apr, R16 13 May, QF 1 Jul, SF 19 Aug, Final 21 Nov (same month-days each year). No Korean Super Cup. A save that runs K League 1 only still draws the seeded K League 2 clubs ([DR-20261222-08](dr-20261222-08)) |
+| DBU Pokalen | Round 1 (26 single-leg ties, 52 clubs): prior-season `DSL` 7th–12th (6) + all 12 `DSL2` clubs + 34 lower-league `DEN-*` stubs. Round 2 (16 single-leg ties, 32 clubs): those 26 winners + prior-season `DSL` 1st–6th (6; promoted clubs are ranked 11th–12th so they enter Round 1). **Cup-holder swap:** if last season's `DBP` winner is in the 58-club pool and did not finish in prior-season `DSL` 1st–6th (whether `DSL` 7th–12th, relegated to `DSL2`, promoted to `DSL`, staying in `DSL2`, or a `DEN-*` stub), the holder enters Round 2 and prior-season `DSL` 6th moves down to Round 1; the field stays exactly `52 + 6 = 58` in every case, and no swap occurs if `DBP` was off or had no recorded winner last season. Then the round of 16 (8 single-leg ties), two-legged quarter-finals (4 ties) and two-legged semi-finals (2 ties), and a single-leg final. **Round 2 separation:** no two current-season `DSL` clubs may draw each other in Round 2; the deterministic draw partitions the 32 clubs into current `DSL` clubs and non-`DSL` clubs, shuffles each list with the round seed, pairs `dsl[i]` with `other[i]`, then pairs remaining `other` clubs consecutively. R1, R2 and R16 are `lower` hosting (same division → the first club drawn) with extra time then penalties; QF and SF are `draw` hosting (first club drawn hosts leg 1, second club hosts leg 2) on aggregate with no away goals, then extra time and penalties after leg 2; the final is neutral at **Parken, Copenhagen** on Ascension Day (6 May 2027 in season one). No Danish Super Cup. A save that runs `DSL` only still draws prior-season `DSL` 7th–12th + 12 seeded `DSL2` clubs + 34 `DEN-*` stubs in Round 1 and prior-season `DSL` 1st–6th in Round 2, with the same holder swap ([DR-20261223-01](dr-20261223-01)) |
 
 A **stub** is a club record with a name, an association, colours and a playable
 rating band, and no licensed squad: the engine synthesises its eleven from that
@@ -199,6 +202,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | ÖFB-Cup | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at Wörthersee Stadion, Klagenfurt. Extra time, then penalties. No Supercup |
 | NM Cupen | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at Ullevaal Stadion, Oslo. Extra time, then penalties. No Super Cup |
 | Puchar Polski | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at PGE Narodowy, Warsaw. Extra time, then penalties. No reserve sides |
+| DBU Pokalen | `lower` hosting through the round of 16 (same division → the first club drawn). The two-legged quarter-finals and semi-finals put leg one at the first club drawn (`draw`). The final is neutral at Parken, Copenhagen. Extra time, then penalties. No Danish Super Cup |
 
 "Region" is the club's own north/south band from the seed. Proximity is
 approximated by that band, not by geography: the game does not store coordinates.
@@ -238,7 +242,8 @@ semi-finals at Konya Büyükşehir Stadium and Gaziantep Stadium); the MOL Cup f
 Fortuna Arena (Eden), Prague. Czechia has no Super Cup. The ÖFB-Cup final is
 at Wörthersee Stadion, Klagenfurt; Austria has no Supercup. The NM Cupen final
 is at Ullevaal Stadion, Oslo. The Puchar Polski final is at PGE Narodowy,
-Warsaw.
+Warsaw. The DBU Pokalen final is at Parken, Copenhagen; Denmark has no Super
+Cup.
 The Johan Cruijff Schaal, the Belgian Super Cup and the Polish Superpuchar
 Polski are **not** neutral: they are played at the champion's ground, so the
 rollover writes the venue from the host club rather than freezing one. A neutral tie's venue is stored on
@@ -298,6 +303,8 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | NM Cupen every round | extra time, then penalties | — |
 | Puchar Polski every round | extra time, then penalties | — |
 | Superpuchar Polski | penalties, no extra time | — |
+| DBU Pokalen R1–R16 and final | extra time, then penalties | — |
+| DBU Pokalen QF and SF | — | extra time, then penalties |
 
 There are **no replays** and **no away goals**. A two-leg tie is level only when
 the aggregate is level; extra time is played in the second leg, and the shootout
@@ -337,6 +344,12 @@ South Korea's Korea Cup stays inside its league's calendar year: it starts
 in early March and ends with a November final, before the December play-offs
 and rollover ([Season §Korean calendar-year cycle (South Korea)](season),
 [DR-20261222-08](dr-20261222-08)).
+
+Denmark's DBU Pokalen runs inside the 3F Superliga season (24 July – 30 May).
+It opens in summer and runs through Rounds 1, 2 and the round of 16, the
+two-legged quarter-finals and semi-finals, and ends with the neutral final at
+Parken, Copenhagen, on Ascension Day (6 May 2027 in season one)
+([Season §Danish place bands](season), [DR-20261223-01](dr-20261223-01)).
 
 A cup date is fixed. When a cup tie shares a date with a league fixture, the
 **league** fixture yields: it is postponed to the next free midweek in its
@@ -407,14 +420,19 @@ table.
 A winner already placed in the Champions League or Europa League through its
 league passes the place down that league's table, exactly as the access list's
 own notes do. The cascade is shown on the entrants reading, naming the club that
-took the place and why. **The Netherlands and Austria are the two named
-exceptions**, each with a domestic play-off that fills a Conference League
+took the place and why. **The Netherlands, Austria and Denmark are the three
+named exceptions**, each with a domestic play-off that fills a Conference League
 `playoff` slot. In the Netherlands, when the KNVB winner is already in the UCL
 places (1–4), the Europa League league-phase slot goes to the **5th**, who
 leaves the European play-off, and the field becomes 6–9 rather than 6–8 plus a
 ninth. In Austria the ÖFB-Cup winner never plays in the Conference League
 play-off, and the play-off field moves with the cup winner's finish
-([Season](season) §Austrian place bands). The slot and those fallbacks are
+([Season](season) §Austrian place bands). In Denmark the DBU Pokalen winner
+never plays in the Conference League play-off: the host is the highest
+Championship-round club not already in Europe, the guest is 7th normally or 8th
+when 7th won the cup, and when all six Championship-round clubs are already in
+Europe the Qualification-round club takes the berth by walkover
+([Season](season) §Danish place bands). The slot and those fallbacks are
 `C-GEOM-08` in
 [Season geometry constraints](season-geometry-constraints). When the UEFA feature
 is off, the cup winner is still crowned and still appears on the podium; it
@@ -447,6 +465,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | Copa do Brasil | Round 1: 20 Série B plus the 52 lower-tier stubs, cut from the finished table order; round 3: the 20 Série A clubs |
 | Copa Argentina | Round 1: both Argentine leagues beside the 19 lower-tier stubs, cut from the finished table order |
 | Copa Colombia · Copa AUF Uruguay · Copa Ecuador · Copa Chile | Seeded pools kept: a direct swap only moves clubs between the two tiers, so the field's clubs stay the same (Copa Colombia keeps its seeded round-one / round-of-32 split) |
+| DBU Pokalen | Round 1 (26 single-leg ties): prior-season `DSL` 7th–12th + the 12 `DSL2` clubs cut from the finished table + 34 `DEN-*` stubs; round 2 (16 single-leg ties): those 26 winners + prior-season `DSL` 1st–6th. The cup-holder swap keeps last season's winner in round 2 when it did not finish in prior-season `DSL` 1st–6th, moving 6th to round 1; the field stays `52 + 6 = 58`. Round 2 keeps no two current-season `DSL` clubs together. A `DSL`-only save still draws the seeded `DSL2` clubs |
 
 Every stub keeps its cup and its slot, so a followed underdog is the same club
 in every season. Within a tier the finished table decides the order; a country

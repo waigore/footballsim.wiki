@@ -342,3 +342,23 @@ constraints](feeder-network-constraints): `C-FEED-02`).
   by **at most +30**, only where actually measured. The tier-2 sweep then
   ratchets each surface back to measured + 2, and every surface at 0 must stay
   at 0.
+
+## Danish prize pools, market knobs and windows (DR-20261223-01)
+
+- **Prize pools** (in `data/market_rules.json` §`prize`, stored in pounds like
+  every other amount; there is no krone display in v1):
+
+  | Competition | Pool |
+  |-------------|-----:|
+  | 3F Superliga (`DSL`) | £16,000,000 |
+  | Betinia Liga (`DSL2`) | £2,000,000 |
+  | DBU Pokalen (`DBP`) | £1,500,000 |
+
+  The leagues pay by the normal place curve at the rollover, reading the
+  band-locked final order (1–6 above 7–12). The DBU Pokalen pays a round pot and
+  a champion share like every other domestic cup. The European play-off pays no
+  prize; Danish European places are real UEFA entries.
+- **Market knobs:** `DSL` multiplier 1.8 with a £17 ticket price and a £16M
+  pool; `DSL2` 0.9 with £8 and £2M; `DBP` £1.5M; FFP default.
+- **Transfer windows (Denmark):** 15 June – 2 September 2026 and 2 January –
+  2 February 2027 (same month-days in generated seasons); free agents any time.

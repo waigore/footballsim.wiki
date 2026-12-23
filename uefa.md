@@ -74,9 +74,9 @@ allocation.
 
 ## Entrants
 
-Only the fifteen shipped associations enter real clubs: England, Spain,
+Only the sixteen shipped associations enter real clubs: England, Spain,
 Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey,
-Greece, Czechia, Austria, Poland and Norway. Every other association that appears in the 2026/27
+Greece, Czechia, Austria, Poland, Norway and Denmark. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
@@ -96,7 +96,9 @@ Turkey's five stubs become real Süper Lig clubs, which takes the real count to
 which takes the real count to 84 and the stubs to 153. Austria's five stubs
 (`AUT-LAS1` LASK, `AUT-SG1` Sturm Graz, `AUT-RBS1` Red Bull Salzburg, `AUT-AW1`
 Austria Wien, `AUT-RW1` Rapid Wien) become real Austrian Bundesliga clubs,
-which takes the real count to 89 and the stubs to 148. Every entrant is a club the
+which takes the real count to 89 and the stubs to 148. Denmark's four stubs
+(AGF, Midtjylland, Nordsjælland and Copenhagen) become real 3F Superliga clubs,
+which takes the real count to 93 and the stubs to 144. Every entrant is a club the
 encyclopedia can open: a foreign club the shipped countries never play still has
 a name, a country and eleven starters.
 
@@ -108,11 +110,13 @@ winner** into the Conference League second qualifying round. No league place
 fills that last slot, so the access row names a `playoff` entry. Its cup fallback
 is also Dutch, not the generic cursor: a KNVB winner already in the UCL places
 hands the UEL place to the **5th**, who leaves the play-off, so the field reads
-6–9. The `playoff` slot is **scoped to the Netherlands and Austria**: each
+6–9. The `playoff` slot is **scoped to the Netherlands, Austria and Denmark**: each
 reads only its own play-off winner. If another association drops to rank 6
 under the live coefficients it fills its Conference League slot from its own
-league table (5th), never from a Dutch or Austrian play-off winner. The
-`playoff` slot, that fallback and the per-association cup are `C-GEOM-08` in
+league table (5th), never from a Dutch, Austrian or Danish play-off winner.
+Denmark's hook runs at frozen rank 16 and at live ranks 13 and 6, the ranks
+whose bundles carry a `playoff` slot. The `playoff` slot, that fallback and the
+per-association cup are `C-GEOM-08` in
 [Season geometry constraints](season-geometry-constraints).
 
 **France (frozen rank 5)** fills its own seven places from Ligue 1 and the Coupe
@@ -256,6 +260,26 @@ from the live table and cup. From season three the shape can move with the live
 coefficients.
 
 
+**Denmark (frozen rank 16, #2356)** fills its four places from the 3F Superliga,
+the DBU Pokalen and the Danish European play-off. Season one keeps the frozen
+2026/27 entrants and replaces the four Danish UEFA stubs (AGF, Midtjylland,
+Nordsjælland and Copenhagen) with the real Superliga clubs in those same slots.
+The shape is: 1st into the Champions League second qualifying round (champions
+path), the DBU Pokalen winner into the Europa League second qualifying round,
+2nd into the Conference League second qualifying main path (slot 0), and the
+**play-off winner** into the Conference League second qualifying main path (slot
+1). That last slot is a `playoff` slot, so the rank-16 access row binds the cup
+slot to the DBU Pokalen and the second Conference League slot to the play-off.
+The play-off field and every cup-winner finish are in
+[Season](season) §Danish place bands. Its cup slot reads the DBU Pokalen per
+association. Season two refills this same shape from the live table, cup and
+play-off. From season three the shape can move with the live coefficients. When
+Denmark's live `season + 1` access row has no `playoff` slot (for example a move
+to rank 15 or 17), or UEFA is off, the play-off records `not played — NO
+CONTINENTAL SLOT AT THIS RANK` or `not played — UEFA OFF` and every Conference
+League berth fills from the league table.
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -267,7 +291,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Austria, Poland and Norway | That season's final league places, its cup winners and (for the Netherlands and Austria) its play-off winner, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Austria, Poland, Norway and Denmark | That season's final league places, its cup winners and (for the Netherlands, Austria and Denmark) its play-off winner, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |

@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — thirty-seven leagues across sixteen nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian and Norwegian pyramids, plus the Brazilian and Argentine pairs), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)) |
+| Shipped game | `data/pl_seed.sqlite` — fifty-four leagues across twenty-five nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian and Danish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)) |
 | Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -504,6 +504,13 @@ in the tied group has played both legs. Until then the table falls back to
 overall goal difference, then goals scored. A tie of three or more clubs is
 sorted once, not by breaking the group apart and sorting again. There is no
 away-goals edge, no fair-play ranking and no decider match.
+
+**Denmark is a named exception.** The 3F Superliga and Betinia Liga sort by
+points, then goal difference, then goals scored, then **total away goals
+scored**, then club name. The away-goals step is the raw total across every
+played league match (pre-split and post-split combined), not an
+away-goals-per-match rate. There is no head-to-head mini-table and no decider
+match: the real deciding play-off for exact ties is omitted in v1.
 
 ### Head-to-head tiebreaks
 
@@ -1586,6 +1593,124 @@ club goes down and nobody reads `RELEGATED`.
   military and relocation rules, playable K3 and K4, the under-22 matchday
   rules and a Korean Super Cup.
 
+### Danish place bands (2026/27)
+
+| Competition | Automatic up | Play-off | Automatic down |
+|-------------|-------------:|----------|----------------|
+| 3F Superliga (`DSL`) | — | European play-off (single leg; dynamic host and guest) | 11th–12th → Betinia Liga (linked tier inactive: `RELEGATED · LINKED TIER INACTIVE`) |
+| Betinia Liga (`DSL2`) | 1st–2nd | — | none: 11th–12th read `RELEGATED` only (closed floor) |
+
+The 3F Superliga is a **12-club** league ([DR-20261223-01](dr-20261223-01)).
+Matchdays 1–22 are a double round-robin (132 fixtures). When every one of those
+fixtures has been played, the table **locks into two halves of six**
+(`dsl_split_lock`) — Championship (1–6) and Qualification (7–12) — and every
+point, goal difference, goals scored and away goals scored carries over in
+full. Each half plays a double round-robin for 10 more matchdays (23–32): 60
+more fixtures, 192 in all. After the lock, places 1–6 always sit above 7–12,
+even when a Qualification Group club has more points. 11th and 12th relegate
+directly to `DSL2` with no relegation play-off; on a `DSL`-only save they keep
+membership and read `RELEGATED · LINKED TIER INACTIVE` on the Rules screen. Real
+mode uses the 2026/27 calendar from **24 July 2026 to 30 May 2027**, with a
+winter break after matchday 17 (early December); generated mode builds the same
+shape. A new season clears the lock. Season one's clubs are the 2026/27 twelve:
+AC Horsens, AGF, Brøndby, Copenhagen, Lyngby, Midtjylland, Nordsjælland, OB,
+Randers, Silkeborg, Sønderjyske and Viborg.
+
+| Band | Clubs | Extra matchdays | Points carried in |
+|------|------:|----------------:|-------------------|
+| 1–6 Championship | 6 | 10 (matchdays 23–32) | every regular-season point |
+| 7–12 Qualification | 6 | 10 (matchdays 23–32) | every regular-season point |
+
+Betinia Liga is a **12-club** league on the same shape: 22-matchday double
+round-robin, a split after matchday 22 (`dsl2_split_lock`) into Promotion (1–6)
+and Relegation (7–12) halves of six, then a 10-matchday double round-robin in
+each half with every point and goal carried over (192 fixtures in all). The
+final order is band-locked (1–6 always above 7–12). 1st and 2nd promote directly
+to `DSL`. 11th and 12th read `RELEGATED` only — the **closed floor**, because
+the 2nd Division is cup stubs with no membership change or refill. There are no
+play-offs and no reserve B-teams. Season one's clubs are the 2026/27 twelve:
+AaB, AB, Aarhus Fremad, Esbjerg fB, FC Fredericia, HB Køge, Hillerød, Hobro,
+Hvidovre, Kolding, Vejle and Vendsyssel.
+
+**Split dividers are per competition.** A split lock looks up by
+`competition_id`, so `ABL`, `DSL` and `DSL2` never collide. Before the lock:
+`CHAMPIONSHIP / QUALIFICATION SPLIT AFTER MD 22` on `DSL` and `PROMOTION /
+RELEGATION SPLIT AFTER MD 22` on `DSL2`. After the lock: `CHAMPIONSHIP (1–6) /
+QUALIFICATION (7–12)` and `PROMOTION (1–6) / RELEGATION (7–12)`.
+
+**The Danish European play-off (`europe_playoff_den`).** Settled at season end
+after `DSL` matchday 32 and the DBU Pokalen final, whenever `uefa == "on"` and
+Denmark's live `season + 1` UEFA access binding carries a `playoff` slot (frozen
+rank 16, or live ranks 13 and 6 — the same hook as the Netherlands and Austria).
+
+- If `uefa == "off"`, record as skipped: `not played — UEFA OFF`.
+- If Denmark moves in season 3+ to a live rank whose bundle carries no `playoff`
+  slot (such as rank 15 or 17), record as skipped: `not played — NO CONTINENTAL
+  SLOT AT THIS RANK`, and fill every Conference League berth straight from the
+  league table.
+- If another association without a domestic European play-off moves into rank
+  16, it fills that slot from its own league table.
+- **Pairing rule (every rank, every cup outcome):**
+  1. Resolve Denmark's non-play-off European slots from the live `season + 1`
+     access binding in `UCL → UEL → UECL` order (using the live DBU Pokalen
+     winner for the cup slot, or the league cascade if the cup is off or its
+     winner already holds a higher place) to build the set `taken`.
+  2. **Host:** the highest-placed Championship-round club (1st–6th) not in
+     `taken`.
+  3. **Guest:** the highest-placed Qualification-round club (7th–12th) not in
+     `taken` — **7th normally, or 8th if 7th won the DBU Pokalen**, so the cup
+     winner is never double-entered.
+  4. **Format:** a single leg at the host's ground, extra time then penalties.
+     The winner takes the `UECL Q2MP` `playoff` berth.
+  5. **Walkover:** if all six Championship-round clubs are already in `taken`,
+     the Qualification-round entrant takes the `UECL Q2MP` berth with no match
+     played (`walkover: true`, `skipped: false`, `winner_club_id = guest`, text
+     `<Club> took the Conference League play-off by walkover`).
+
+At frozen rank 16 (`UCL Q2CH = 1st`, `UEL Q2 = DBP`, `UECL Q2MP = 2nd + play-off
+winner`):
+
+| `DBP` winner finished | `UCL Q2CH` | `UEL Q2` | `UECL Q2MP #0` | Play-off (single leg, host first) |
+|---|---|---|---|---|
+| 1st | 1st | 2nd (cascade) | 3rd | **4th vs 7th** |
+| 2nd | 1st | 2nd (`DBP`) | 3rd | **4th vs 7th** |
+| 3rd | 1st | 3rd (`DBP`) | 2nd | **4th vs 7th** |
+| 4th, 5th or 6th | 1st | cup winner (`DBP`) | 2nd | **3rd vs 7th** |
+| 7th | 1st | 7th (`DBP`) | 2nd | **3rd vs 8th** |
+| 8th–12th, `DSL2` or stub | 1st | cup winner (`DBP`) | 2nd | **3rd vs 7th** |
+| `DBP` off (cups disabled) | 1st | 2nd (fallback) | 3rd | **4th vs 7th** |
+
+**Non-contiguous Superliga table bands.** Paint `1st` (`UCL`), `2nd` (`UECL`),
+**`3rd` and `7th`** (`ECL PLAY-OFF`, shifting dynamically to `4th` if `DBP` is
+off or won by 1st–3rd, and to `8th` if won by 7th), and `11th–12th` (`REL`), so
+4th–6th are never mislabelled as play-off places. Play-off results display in
+the End-of-Season Podium and the Rules what-if sheet; there is no separate
+orphan screen.
+
+**Europe.** At frozen rank 16, 1st goes to the Champions League second
+qualifying round (champions path), the DBU Pokalen winner to the Europa League
+second qualifying round, 2nd to the Conference League second qualifying main
+path, and the play-off winner to the second Conference League second qualifying
+main path place (a `playoff` slot). The four `DEN` UEFA stubs (AGF, Midtjylland,
+Nordsjælland, Copenhagen) become real Superliga clubs, which keeps the access
+list's entrant counts unchanged. Season one keeps the frozen 2026/27 entrants;
+season two refills from the live table, cup and play-off; from season three the
+shape can move with the live coefficients. The full list is
+[UEFA club competitions](uefa).
+
+**Registration.** EU and EEA players are exempt, and Denmark has no
+labour-permit floor. The domestic list is the standard 25, with no foreign or
+non-EU cap on the list or on the pitch. Transfer windows run 15 June–2 September
+and 2 January–2 February. The detail is
+[Registration and associations](registration).
+
+**A known simplification.** The house yellow-card table stays. The table order
+is the Danish chain above (points, goal difference, goals scored, total away
+goals scored, club name). The 2nd Division and below are cup stubs only, the
+real 104-club cup size and regional pre-qualifying are not played, the deciding
+play-off match for exact league ties is omitted, and there is no Danish Super
+Cup or women's Kvindeligaen ([DR-20261223-01](dr-20261223-01)).
+
 ### The play-offs
 
 A bracket is named by `playoff_format` and drawn from the places right under the
@@ -1940,7 +2065,11 @@ only, the OBOS-ligaen 14th-place barrage is not played, and there is no
 Norwegian Super Cup ([DR-20261219-01](dr-20261219-01)). Poland's II liga and III
 liga stay cup stubs only, the *Młodzieżowiec* under-22 incentive is not run,
 and there is no Polish head-to-head away-goals edge, fair-play ranking or
-decider match ([DR-20261221-01](dr-20261221-01)).
+decider match ([DR-20261221-01](dr-20261221-01)). Denmark's 2nd Division and
+below stay cup stubs only, the real 104-club DBU Pokalen size and regional
+pre-qualifying are not played, the Superliga deciding play-off for exact ties is
+omitted, and there is no Danish Super Cup
+([DR-20261223-01](dr-20261223-01)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the

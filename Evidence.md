@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2357 Wiki: Danish Superliga / Betinia Liga splits, European play-off, DBU Pokalen and UEFA rank-16 | ready for review (wiki pushed; DR-20261223-01) | [evidence/issue-2357](evidence/issue-2357) |
 | #2353 CI tier 2: gate failed on main | ready for review (merged #2354) | [evidence/issue-2353](evidence/issue-2353) |
 | #2274 Pre-match, shell, and encyclopedia screens have overlapping elements and undersized phone touch targets | ready for review (merged #2338) | [evidence/issue-2274](evidence/issue-2274) |
 | #2308 CI tier 2: gate failed on main | ready for review (merged #2321, #2332, #2334, #2344, #2347; tier-2 green on main) | [evidence/issue-2308](evidence/issue-2308) |
