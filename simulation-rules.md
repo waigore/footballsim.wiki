@@ -32,7 +32,7 @@ Mechanics and outcomes source of truth (P2). Undocumented house rules ≠ done.
 | Player development | [Player development](player-development) | playable — monthly per-stat curves, club grades, academy staging, promotion and graduation ([DR-20261208-07](dr-20261208-07)) |
 | Youth intake | [Youth intake](youth-intake) | specified — academy intake, promotion, retirement ([DR-20261208-07](dr-20261208-07)) |
 | Custom clubs | [Custom clubs](custom-clubs) | in progress — file format, store, stature defaults and squad generator; list/editor screens and New League placement follow ([DR-20261222-04](dr-20261222-04)) |
-| Feeder structures | [Feeder structures](feeder-structures) | in progress — club links, seeded networks, retainers, first option, linked loans, god forge/edit/end, Club Page NETWORK and Market hub PIPELINES ([DR-20261222-06](dr-20261222-06)); prospect scouting, development loans, buy-and-loan-back, default sell-on and residency passports ([DR-20261223-04](dr-20261223-04)) |
+| Feeder structures | [Feeder structures](feeder-structures) | playable — club links, seeded networks, retainers, first option, linked loans, god forge/edit/end, Club Page NETWORK and Market hub PIPELINES ([DR-20261222-06](dr-20261222-06)); prospect scouting, development loans, buy-and-loan-back, default sell-on and residency passports ([DR-20261223-04](dr-20261223-04)) |
 
 ## Conventions
 
