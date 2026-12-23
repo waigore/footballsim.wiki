@@ -49,6 +49,26 @@ and position:
 - The **seller** accepts on fee, its own group depth and the player's OVR rank.
   The **player** consents on wage and the buying club's reputation.
 
+### Prospects and development loans (DR-20261223-04)
+
+- **Prospect track.** On about a quarter of its attempts (seeded per club and
+  day), a European club looks for prospects instead of an upgrade: players
+  aged 21 or under whose potential is at least 3 above its median rating.
+  A linked feeder's players score highest (+2), then a transfer corridor
+  (+1): Brazil → Portugal, Spain, England, France, Italy, Netherlands,
+  Belgium; Argentina, Uruguay, Colombia, Ecuador, Chile → Spain, Italy,
+  Portugal, Belgium, Netherlands, England, Austria. Extra potential and seeded
+  noise break ties. No fit falls back to the normal shortlist. A young South
+  American bought this way may be loaned straight back to his club
+  ([Transfers](transfers#south-america--europe-pipelines-dr-20261223-04)).
+- **Development loans.** On the 1st and 15th of each month, 12% of European
+  clubs in an open window try to loan out one surplus player: a signing who
+  cannot be registered first, otherwise the youngest player aged 21 or under
+  rated more than 4 below the club median. They try linked feeders first,
+  then three seeded clubs from the bridge leagues (Portugal, Belgium,
+  Netherlands, Austria, Spain's second tier), on the normal loan rules and the
+  link's wage share (50% otherwise).
+
 ### Australian clubs: salary cap, marquee and visa slots
 
 An A-League Men club shortlists inside the Australian registration rules

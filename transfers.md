@@ -304,7 +304,7 @@ option):
 | Term | Rule |
 |------|------|
 | Release clause | a fee at or above the clause signs **without seller consent**, when the buyer can register and the window is open; god may still force consent |
-| Sell-on | a share of the next permanent sale goes to the former club; the buyer pays gross and the seller distributes |
+| Sell-on | a share of the next permanent sale goes to the former club; the buyer pays gross and the seller distributes. Young upward sales carry one by default ([pipelines](#south-america--europe-pipelines-dr-20261223-04)), and a club never pays a sell-on to the club buying from it |
 | Agent fee | a ledger cost on the deal |
 | Signing bonus | a contract cost, paid on `signed` |
 | Solidarity | 5% of the fee spread over `player_history` spells aged 12–23 |
@@ -405,6 +405,26 @@ While a war is open, god holds two:
 - Squad-list parameters, homegrown, association-trained, the nationality table
   and permits are on
   [Registration and associations](registration).
+
+## South America → Europe pipelines (DR-20261223-04)
+
+- **Default sell-on.** A player aged 22 or under bought from the buyer's
+  linked feeder carries the link's sell-on rate. An unlinked South America →
+  Europe sale carries a seeded 10%, 15% or 20%. Other sales carry none.
+- **Buy-and-loan-back.** When a European club buys a South American aged 20 or
+  under who is under 18 or rated below the buyer's median, the sale and a
+  return loan to the seller commit together, or not at all. The buyer pays the
+  whole wage. The loan ends on 15 December, or on the 18th birthday for an
+  under-18, and at least 28 days after signing. It is the one loan that is
+  not cut short at the season end. The player stays registered at the seller
+  until it ends.
+- **FORCE BUY + LOAN BACK.** On a live permanent deal, god can force the sale
+  and loan the player straight back to the seller. It follows the force column
+  above, so it still needs an open window.
+- **Deal sheet.** A loan-back deal shows "LOANED BACK TO *club* UNTIL *date*",
+  then "LOAN-BACK AT *club* ENDED *date*".
+- Development loans and the prospect track are on [Market AI](market-ai);
+  the residency clock is on [Registration](registration).
 
 ## First option
 

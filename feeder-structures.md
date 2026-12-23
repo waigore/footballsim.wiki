@@ -60,6 +60,12 @@ A link to a club that is not in the save's database is skipped.
 - **Friendlies:** when the pre-season one-off pairing chooses an opponent, a
   linked club is preferred after the cross-nation preference
   ([Friendlies](friendlies)).
+- **Pipelines** ([DR-20261223-04](dr-20261223-04)): a link puts its feeder's
+  prospects at the top of the parent's prospect search, sets the sell-on on a
+  young player bought from the feeder, and makes the feeder the first stop
+  for the parent's development loans ([Market AI](market-ai)). A young South
+  American bought from a feeder may be loaned straight back
+  ([Transfers](transfers#south-america--europe-pipelines-dr-20261223-04)).
 
 ## God actions
 
@@ -84,8 +90,10 @@ A link to a club that is not in the save's database is skipped.
 ## Invariants
 
 [Feeder network constraints](feeder-network-constraints): `C-FEED-01` (well
-formed), `C-FEED-02` (retainers conserve cash, once per season) and `C-FEED-04`
-(linked loans inside their ceilings).
+formed), `C-FEED-02` (retainers conserve cash, once per season), `C-FEED-03`
+(buy-and-loan-back commits whole), `C-FEED-04` (linked loans inside their
+ceilings), `C-FEED-05` (sell-on cascades pay the original feeder) and
+`C-FEED-06` (residency passports flip only on the clock).
 
 ## For agents
 
@@ -93,4 +101,5 @@ formed), `C-FEED-02` (retainers conserve cash, once per season) and `C-FEED-04`
   `ClubLinkSeason` (renew, form, pay), `ClubLinkWars` (first option),
   `ClubLinkFlows` (networks, corridors, pipeline moves).
 - UI: `WikiTeamNetwork`, `WikiLinkDoors` (`link:` doors), `LeagueTransferSheet._pipelines`.
-- Data: `data/club_links.json`, `data/market_rules.json` §`feeder`.
+- Pipelines: `MarketPipeline`, `MarketProspects`, `MarketLoanBack`, `MarketAiLoans`, `MarketResidency`, `FeederPipelineChecks`.
+- Data: `data/club_links.json`, `data/market_rules.json` §`feeder` and §`pipeline`.

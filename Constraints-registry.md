@@ -66,6 +66,12 @@ The league-setup domain is settle-free: setup has no commit to dispatch from, so
 its predicates are proved by the registry lint (`--check`, `--plants`, `--prove`)
 and the wizard suites instead of an oracle hook.
 
+The feeder-network domain owns club-link and pipeline invariants
+`C-FEED-01..06` ([Feeder network constraints](feeder-network-constraints)):
+well-formed links, balanced retainers, whole buy-and-loan-back commits, linked
+loan ceilings, sell-on cascades and the residency clock. It cites
+`C-MONEY-04` (owner `market`) and runs in the rollover oracle.
+
 The storyline domain owns matchday storyline scoring invariants
 `C-STORY-01..12` ([Storyline constraints](storyline-constraints)) and cites none of
 the season facts.
