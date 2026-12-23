@@ -43,6 +43,7 @@ actual 102, expected 99 (the shipped seed carries every competition)
 - #2409 updates the drawer competition count for the seeded pair and Svenska Cupen (99 → 102), reuses the starred set and loaded club links to bring `league:transfers` under its ceiling and ratchet it 20 → 17, and restores movement after the seed rebuild.
 - #2408 restores finishing calibration (`MatchPricingSheet.XG_SCALE` 0.36 → 0.50, documented DR-20261126-08 level), which the #2409 branch keeps.
 - Green tier-2 run: https://github.com/waigore/footballsim/actions/runs/51405116655 dispatched on `fix/ci-tier2-suite-cost-20261223` (`ef83b49a`); its tree (`4b9982fc…`) is identical to merged `main` `225aee6a`. Every job succeeded: tests-full shards 1-6, coverage-gate, census, movement-final, ux-vlm-catalogue, fuzz, shape-fuzz, match-clock-fuzz, added-time-fuzz, alloy (all domains), sql-loops, query-ceilings, query-ratchet, toi-august-e2e, custom-clubs-e2e and ui-playtest-e2e.
+- Green tier-2 run on `main` itself: https://github.com/waigore/footballsim/actions/runs/51427249442 (workflow_dispatch at `225aee6a`): all jobs succeeded, and `coverage-gate` merged 963 files by path with `│ Lines 92046 │ 83798 │ 91.0% │`, `│ Branches 35281 │ 31800 │ 90.1% │` (threshold 90%).
 
 Key logs from the green run:
 
