@@ -261,3 +261,8 @@ the engine's means would sit high until it was retuned toward the new model.
 the walk-in leak it had been absorbing, and [DR-20261126-08](dr-20261126-08) refitted the
 level with the fixture's openness. Run the dispatch census (`n = 96`) before claiming a level
 on either anchor.
+
+On 23 Dec 2026 the finishing level was restored to `XG_SCALE` 0.50 after the Swedish seed
+refresh (#2383) re-matched Ipswich and Man City cards and pushed the Poisson scoring smoke
+under λ; the calibration had drifted to 0.36 in #1207. No scoring band, census tolerance or
+movement band changed (#2397, PR #2408).
