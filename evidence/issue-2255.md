@@ -1,7 +1,7 @@
 # Evidence — issue #2255
 
 - Issue: https://github.com/waigore/footballsim/issues/2255
-- PRs: https://github.com/waigore/footballsim/pull/2297 (simulation + UI); UI reviewed in https://github.com/waigore/footballsim/pull/2299 (merged into the #2297 branch)
+- PRs: https://github.com/waigore/footballsim/pull/2297 (simulation, merged `7ddaa4f2`), https://github.com/waigore/footballsim/pull/2391 (Club Page NETWORK, Market hub PIPELINES and FIRST OPTION badge, merged `5eb6c555`), https://github.com/waigore/footballsim/pull/2390 (club-link rollover and the feeder-network oracle each season, merged `1c3b8c5e`)
 - Design Record: [DR-20261222-06](dr-20261222-06)
 - Platform(s) exercised: Desktop (macOS, headless Godot 4.7.2)
 
@@ -20,6 +20,13 @@ These are real captures from a fresh five-league season (PL, LL, LP1, BSA, APD),
 | After AFFILIATE TO SLB: Santos lists Benfica as PARENT (god link, £1.2M/yr default retainer) | ![](images/issue-2255-forged.png) |
 | Market hub PIPELINES lane: City Football Group (7 clubs), Red Bull hubbed on Leipzig, Brighton, Benfica…, paged | ![](images/issue-2255-transfers_pipelines.png) |
 | Arsenal opens a war for Flamengo's Alex Sandro; Benfica's first option matches £30.0M: the bid carries FIRST OPTION and the timeline shows FIRST OPTION · Benfica | ![](images/issue-2255-war_first_option.png) |
+
+### CI captures from the merged UI PR (#2391 at `b71ba111`)
+
+| Surface | Image |
+|---------|-------|
+| Encyclopedia club page with the NETWORK section | ![](images/ux-pr2391-b71ba111-encyclopedia.png) |
+| Market hub with the PIPELINES lane | ![](images/ux-pr2391-b71ba111-league-transfers.png) |
 
 ### Logs
 ```text
@@ -52,5 +59,6 @@ impacted suites for the UI diff: 545/545 passed
 ```
 
 ## Notes
+- Rollover (#2390): each season rollover now renews and forms links and posts retainers (`ClubLinkSeason.rollover`, also on a Europe-only rollover of a mixed save), and the rollover oracle runs the `feeder-network` domain, pinned by `test_the_rollover_runs_the_feeder_oracle` in `tests/test_rollover_constraints.gd` (28/28 passed).
 - Wiki pages updated: `dr-20261222-06.md`, `feeder-structures.md` (new), `feeder-network-constraints.md` (new), `transfers.md` (First option, loan caps), `finances.md` (affiliation kind and retainers), `Market-constraints.md`, `Constraints-registry.md`, `simulation-rules.md`, `design-records.md`, `design-changelog.md`, `Evidence.md`.
 - Formal verification: `C-FEED-01`, `C-FEED-02` (cites `C-MONEY-04`) and `C-FEED-04`, with a Tier A oracle after rollover, a Tier B seeded fuzz, and Tier C Alloy for 01 and 02 in the tier-2 matrix.
