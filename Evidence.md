@@ -6,6 +6,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2257 Australia: A-League Men, Finals Series, Australia Cup and Asian places (container; covers #2258–#2261) | ready for review (all sub-issues resolved) | [evidence/issue-2257](evidence/issue-2257) |
+| #2261 UX: A-League Men wizard, finals table, Finals sheet, Premiers and Champions, Australia Cup, registration and windows | ready for review (merged #2330, #2349, #2350, #2362, #2369, #2371, #2376) | [evidence/issue-2261](evidence/issue-2261) |
 | #2358 Data: Seed Danish DSL/DSL2, DBP, market rules, and migrate DEN UEFA stubs | in progress (PR #2374 open) | [evidence/issue-2358](evidence/issue-2358) |
 | #2283 Sim: Japan J1/J2 League, higher-seed J2 playoffs, domestic cups and Partner Nation matchday caps | ready for review (merged #2337, #2340, #2342, #2343, #2346, #2348) | [evidence/issue-2283](evidence/issue-2283) |
 | #2357 Wiki: Danish Superliga / Betinia Liga splits, European play-off, DBU Pokalen and UEFA rank-16 | ready for review (wiki pushed; DR-20261223-01) | [evidence/issue-2357](evidence/issue-2357) |
