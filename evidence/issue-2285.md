@@ -30,7 +30,7 @@ Rules, play-offs, cups, squad, encyclopedia and Transfer Hub surfaces.
 All four sub-issues carry their own proof pages above, including the ux-vlm
 screen catalogue and 22 Korea stills on #2289.
 
-### Review revision — PR #2412
+### Review revision — PRs #2421 and #2427
 
 The first verification pass found three gaps between the issue, the wiki rules
 and main. All three are fixed:
@@ -47,7 +47,7 @@ and main. All three are fixed:
    six K3/K4 stubs and the 14 K League 2 + 12 K League 1 clubs, five single-leg
    rounds.
 
-- PR: https://github.com/waigore/footballsim/pull/2412
+- PRs: https://github.com/waigore/footballsim/pull/2421 (cup cap) and https://github.com/waigore/footballsim/pull/2427 (head-to-head, club-name tiebreak, 32-club cup)
 - Wiki rules updated: Season, Domestic cups and supercups, Registration and
   associations, Market constraints, Season geometry constraints, DR-20261222-08,
   Design Changelog.
@@ -80,7 +80,7 @@ broken variants caught (including `elig_kleague_cup_cap` and the revised
 fuzz cover the split lock, goals-scored-first ladder, head-to-head and club-name
 tiebreaks, cross-tier play-offs, 32-club Korea Cup pool and the 5 / 4 cup caps.
 
-### Narrow Korea suites (PR #2412)
+### Narrow Korea suites
 
 ```text
 $ gd-tools test --parallel 4 --timeout 300 tests/test_korea_seed.gd \
@@ -92,7 +92,7 @@ Total 38 · Passed 38 · Failed 0 · Skipped 0 · 169.89s
 [OK] All 38 test(s) passed.
 ```
 
-Impacted tier-1 suites (58 suites) ran clean on the same branch before the PR.
+Impacted tier-1 suites ran clean before the change was split into the two PRs so each stays inside the 8-minute shard budget.
 
 ## Notes
 
@@ -102,5 +102,5 @@ Impacted tier-1 suites (58 suites) ran clean on the same branch before the PR.
   checks are in place.
 - Wiki follow-up pages updated on #2286: Season, Domestic cups and supercups,
   Registration and associations, Finances, Design Records, Design Changelog.
-- The #2285 review gaps are fixed in PR #2412 and the wiki rules now match the
-  issue and main.
+- The #2285 review gaps are fixed in PRs #2421 and #2427 and the wiki rules now
+  match the issue and main.
