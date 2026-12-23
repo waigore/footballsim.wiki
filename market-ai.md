@@ -49,6 +49,26 @@ and position:
 - The **seller** accepts on fee, its own group depth and the player's OVR rank.
   The **player** consents on wage and the buying club's reputation.
 
+### Australian clubs: salary cap, marquee and visa slots
+
+An A-League Men club shortlists inside the Australian registration rules
+([Registration and associations](registration), [DR-20261222-03](dr-20261222-03)):
+
+- **Visa slots.** A candidate who would take the club past 5 foreign ("visa")
+  players, or past 2 foreign players under 20, is skipped. Once the visa slots
+  are full the club only shortlists local players — Australians for an
+  Australian club, Australians or New Zealanders for a New Zealand club.
+- **Salary cap.** A candidate whose wage would push the registered wage bill
+  past the **A$3.0m** (£1,500,000) cap, net of the one marquee, is skipped, as
+  is one who would take the list past 23.
+- **Marquee-grade only above the cap.** A candidate who would become the club's
+  highest earner — and so take the marquee slot outside the cap — is shortlisted
+  only when his overall is at least the club's second-best overall, so above-cap
+  money goes to real upgrades.
+- Players another club has marked available are still tried first. The checks
+  use the same registration tally the window close uses, so the AI never signs a
+  player it would then have to unlist.
+
 ## Activity
 
 | Rule | Value |

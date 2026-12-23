@@ -18,4 +18,6 @@ A player can start an Australia save, watch a closed A-League Men season run acr
 
 ## Proof
 
-All four sub-issues carry their own proof pages above. The Australia test suites pass on main @ db9ed179 (40/40), and the season geometry constraints include the Asian place checks (C-GEOM-21) from #2351.
+All four sub-issues carry their own proof pages above.
+
+Wiki follow-up (after first review): [Multi-season](multi-season) now covers the independent Australian cycle and the June `AUSTRALIA SEASON COMPLETE` podium; [Market AI](market-ai) covers the Australian salary-cap, marquee and visa shortlist rules; [Simulation rules](simulation-rules) lists A-League Men and the Australia Cup. The Australia test suites pass on main @ db9ed179 (40/40), and the season geometry constraints include the Asian place checks (C-GEOM-21) from #2351.
