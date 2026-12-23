@@ -6,8 +6,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2279 Japan: J1/J2 League, Emperor's Cup and Levain Cup (container; covers #2281–#2284) | ready for review (all four sub-issues done) | [evidence/issue-2279](evidence/issue-2279) |
 | #2285 South Korea: K League 1/2 and Korea Cup (container; covers #2286–#2289) | ready for review (all four sub-issues resolved) | [evidence/issue-2285](evidence/issue-2285) |
-| #2284 UX: Japan across wizard, tables, playoffs, domestic cups, matchday caps and transfer hub | in progress (merged #2377, #2378, #2379; review fixes in PR #2387 open) | [evidence/issue-2284](evidence/issue-2284) |
+| #2284 UX: Japan across wizard, tables, playoffs, domestic cups, matchday caps and transfer hub | ready for review (merged #2377, #2378, #2379, #2386, #2387) | [evidence/issue-2284](evidence/issue-2284) |
 | #2289 UX: South Korea across wizard, split table, playoffs, Korea Cup, matchday caps and transfer hub | ready for review (merged #2382, #2384, #2385) | [evidence/issue-2289](evidence/issue-2289) |
 | #2366 Data: Seed Swedish ASV/SUP, SVC, market rules, and migrate SWE UEFA stubs | ready for review (merged #2383) | [evidence/issue-2366](evidence/issue-2366) |
 | #2368 Wiki: Swedish Allsvenskan / Superettan, play-off, Svenska Cupen, calendar rollover, UEFA rank-20 | ready for review (wiki pushed; DR-20261223-03) | [evidence/issue-2368](evidence/issue-2368) |
