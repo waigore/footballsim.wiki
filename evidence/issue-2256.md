@@ -1,7 +1,7 @@
 # Evidence — issue #2256
 
 - Issue: https://github.com/waigore/footballsim/issues/2256
-- PRs: https://github.com/waigore/footballsim/pull/2392 (default sell-on, residency passports, and the stacked slices below; into main), https://github.com/waigore/footballsim/pull/2399 (prospect scouting track, `91e7f4dd`), https://github.com/waigore/footballsim/pull/2400 (AI development loans, `ab4a1006`), https://github.com/waigore/footballsim/pull/2401 (atomic buy-and-loan-back with C-FEED-03, `2eda8002`), https://github.com/waigore/footballsim/pull/2402 (deal-sheet loan-back line, FORCE BUY + LOAN BACK door, residency strip, `2381bac4`), https://github.com/waigore/footballsim/pull/2403 (a loan-back is not cut at the season end, `507e8504`)
+- PRs: https://github.com/waigore/footballsim/pull/2392 (default sell-on, residency passports, and the stacked slices below; squash-merged into main as `d5d0207b`), https://github.com/waigore/footballsim/pull/2399 (prospect scouting track, `91e7f4dd`), https://github.com/waigore/footballsim/pull/2400 (AI development loans, `ab4a1006`), https://github.com/waigore/footballsim/pull/2401 (atomic buy-and-loan-back with C-FEED-03, `2eda8002`), https://github.com/waigore/footballsim/pull/2402 (deal-sheet loan-back line, FORCE BUY + LOAN BACK door, residency strip, `2381bac4`), https://github.com/waigore/footballsim/pull/2403 (a loan-back is not cut at the season end, `507e8504`)
 - Design Record: [DR-20261223-04](dr-20261223-04)
 - Platform(s) exercised: Desktop (macOS, Godot 4.7.2; headless for sim runs)
 
