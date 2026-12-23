@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2283 Sim: Japan J1/J2 League, higher-seed J2 playoffs, domestic cups and Partner Nation matchday caps | ready for review (merged #2337, #2340, #2342, #2343, #2346, #2348) | [evidence/issue-2283](evidence/issue-2283) |
 | #2357 Wiki: Danish Superliga / Betinia Liga splits, European play-off, DBU Pokalen and UEFA rank-16 | ready for review (wiki pushed; DR-20261223-01) | [evidence/issue-2357](evidence/issue-2357) |
 | #2353 CI tier 2: gate failed on main | ready for review (merged #2354) | [evidence/issue-2353](evidence/issue-2353) |
 | #2274 Pre-match, shell, and encyclopedia screens have overlapping elements and undersized phone touch targets | ready for review (merged #2338) | [evidence/issue-2274](evidence/issue-2274) |
