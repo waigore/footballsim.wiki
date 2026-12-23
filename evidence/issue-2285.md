@@ -47,7 +47,7 @@ and main. All three are fixed:
    six K3/K4 stubs and the 14 K League 2 + 12 K League 1 clubs, five single-leg
    rounds.
 
-- PRs: https://github.com/waigore/footballsim/pull/2421 (cup cap) and https://github.com/waigore/footballsim/pull/2427 (head-to-head, club-name tiebreak, 32-club cup)
+- PRs (merged): https://github.com/waigore/footballsim/pull/2421 (cup cap) and https://github.com/waigore/footballsim/pull/2427 (head-to-head, club-name tiebreak, 32-club cup)
 - Wiki rules updated: Season, Domestic cups and supercups, Registration and
   associations, Market constraints, Season geometry constraints, DR-20261222-08,
   Design Changelog.
@@ -57,7 +57,7 @@ and main. All three are fixed:
 ### Seed facts (SQLite)
 
 ```text
-seed data/pl_seed.sqlite: 102 competitions, 2280 clubs, 45072 players, db_version 77
+seed data/pl_seed.sqlite: 104 competitions, 2333 clubs, 46122 players, db_version 78
 verify: OK
 KL1 clubs 12, fixtures 198 (33 pre-split rounds), 2026-02-28..2026-11-22
 KL2 clubs 14, fixtures 273 (39 rounds), 2026-02-28..2026-11-22
@@ -102,5 +102,5 @@ Impacted tier-1 suites ran clean before the change was split into the two PRs so
   checks are in place.
 - Wiki follow-up pages updated on #2286: Season, Domestic cups and supercups,
   Registration and associations, Finances, Design Records, Design Changelog.
-- The #2285 review gaps are fixed in PRs #2421 and #2427 and the wiki rules now
-  match the issue and main.
+- The #2285 review gaps are fixed in merged PRs #2421 and #2427 and the wiki
+  rules now match the issue and main.
