@@ -39,6 +39,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2236 Android debug mode: touch capture & adb forward debug bridge verification | ready for review (merged #2264; debug APK #2266) | [evidence/issue-2236](evidence/issue-2236) |
 | #2259 Data: seed A-League Men, the Australia Cup and Australian market rules | ready for review (merged #2295, #2298) | [evidence/issue-2259](evidence/issue-2259) |
 | #2258 Wiki: A-League Men, Finals Series, Australia Cup, Australian cycle, visa and salary-cap rules | ready for review (wiki pushed; DR-20261222-03) | [evidence/issue-2258](evidence/issue-2258) |
+| #2256 Prospect scouting AI, development loans, buy-and-loan-back, and residency bridges | in progress (#2392 open; stacked #2399–#2403 merged into it) | [evidence/issue-2256](evidence/issue-2256) |
 | #2255 Club feeder links, multi-club networks and pipeline management | resolved (PRs #2297, #2391, #2390) | [evidence/issue-2255](evidence/issue-2255) |
 | #2254 Colombia, Uruguay, Ecuador and Chile pyramids and cups | ready for review (merged #2280, #2327, #2334) | [evidence/issue-2254](evidence/issue-2254) |
 | #2253 CONMEBOL foundations: dynamic access, prize money, calendar windows, and youth talent | ready for review (merged #2263, #2318) | [evidence/issue-2253](evidence/issue-2253) |
