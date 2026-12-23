@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2261 — UX for the A-League Men: wizard region, finals table, RULES ladder, Finals sheet, Premiers and Champions, Australia Cup, registration readout and transfer windows.
 - Container: [#2257](https://github.com/waigore/footballsim/issues/2257) ([evidence/issue-2257](evidence/issue-2257)).
-- PRs (merged): #2314 (salary cap), #2330 (finals table bands), #2334 (Australia Cup restored to the cup map), #2349 (podium, Asian places, Finals sheet, neutral cup final), #2350 (encyclopedia visa, roster, cap and marquee readout), #2351 (Asian place geometry proofs), #2362 (`australia_shots` theme), #2369 (FINALS door beside RULES on the table), #2371 (Premiers and Champions on league and club pages), #2376 (winter window and honours stills). Review fixes: #2386 (RULES tie-break order wraps; podium starts below the header bar).
+- PRs (merged): #2314 (salary cap), #2330 (finals table bands), #2334 (Australia Cup restored to the cup map), #2349 (podium, Asian places, Finals sheet, neutral cup final), #2350 (encyclopedia visa, roster, cap and marquee readout), #2351 (Asian place geometry proofs), #2362 (`australia_shots` theme), #2369 (FINALS door beside RULES on the table), #2371 (Premiers and Champions on league and club pages), #2376 (winter window and honours stills). Review fixes: #2386 (RULES tie-break order wraps; podium starts below the header bar), #2393 (registration panel reads at least two goalkeepers and shows the salary cap and headroom in A$).
 - Platform(s) exercised: desktop 1600×900 and phone layout (touch mode) for the table and podium.
 
 ## Expected
@@ -11,7 +11,7 @@ An Australia save shows the A-League Men under the Asia-Oceania wizard region; t
 
 ## Proof
 
-Stills from `tools/shots/run.gd -- --theme=australia_shots` (seed 2257), main plus #2369 and #2376. The RULES and both podium stills were retaken on the #2386 branch after review found the tie-break order cut off and the podium top hidden under the header bar.
+Stills from `tools/shots/run.gd -- --theme=australia_shots` (seed 2257), main plus #2369 and #2376. The RULES and both podium stills were retaken on the #2386 branch after review found the tie-break order cut off and the podium top hidden under the header bar. The club REGISTRATION still was retaken on the #2393 branch (global currency left at GBP) after review found `ONE GOALKEEPER` and a GBP cap.
 
 | Surface | Still |
 |---|---|
@@ -30,7 +30,7 @@ Stills from `tools/shots/run.gd -- --theme=australia_shots` (seed 2257), main pl
 | Phone podium | ![](images/ux-issue2261-australia-phone-podium-pr2386.png) |
 | League page: PREMIERS AND CHAMPIONS | ![](images/ux-issue2261-australia-wiki-league.png) |
 | Champions' club page: HONOURS | ![](images/ux-issue2261-australia-wiki-club-honours.png) |
-| Club page: REGISTRATION (visa 4/5, under-20 0/2, roster min 18, cap £1.5M, marquee) | ![](images/ux-issue2261-australia-wiki-team.png) |
+| Club page: REGISTRATION (roster min 18 · at least 2 goalkeepers, visa 4/5, under-20 0/2, cap A$2.9M / A$3.0M, headroom A$77K, marquee) | ![](images/ux-issue2261-australia-wiki-team-pr2393.png) |
 | Marquee player page: CONTRACT | ![](images/ux-issue2261-australia-wiki-player.png) |
 
 ### Tests (main @ db9ed179)

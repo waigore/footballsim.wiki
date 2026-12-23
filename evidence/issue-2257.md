@@ -8,7 +8,7 @@
 | #2258 | Wiki rules: A-League Men, Finals Series, Australia Cup, cycle, visa and salary cap | wiki (DR-20261222-03) | [evidence/issue-2258](evidence/issue-2258) |
 | #2259 | Data: A-League Men seed, Australia Cup, market rules | #2295, #2298 | [evidence/issue-2259](evidence/issue-2259) |
 | #2260 | Sim: closed league, cycle, Finals Series, Australia Cup, visa and salary cap | #2295, #2300, #2304, #2307, #2309, #2311, #2313, #2314, #2328, #2334, #2347, #2351 | [evidence/issue-2260](evidence/issue-2260) |
-| #2261 | UX: wizard, finals table, RULES, Finals sheet, Premiers and Champions, cup, registration, windows | #2330, #2349, #2350, #2362, #2369, #2371, #2376 | [evidence/issue-2261](evidence/issue-2261) |
+| #2261 | UX: wizard, finals table, RULES, Finals sheet, Premiers and Champions, cup, registration, windows | #2314, #2330, #2334, #2349, #2350, #2351, #2362, #2369, #2371, #2376, #2386, #2393 | [evidence/issue-2261](evidence/issue-2261) |
 
 - Platform(s) exercised: desktop 1600×900 and phone layout.
 
