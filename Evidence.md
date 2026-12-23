@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2366 Data: Seed Swedish ASV/SUP, SVC, market rules, and migrate SWE UEFA stubs | in progress (PR #2383 open) | [evidence/issue-2366](evidence/issue-2366) |
 | #2368 Wiki: Swedish Allsvenskan / Superettan, play-off, Svenska Cupen, calendar rollover, UEFA rank-20 | ready for review (wiki pushed; DR-20261223-03) | [evidence/issue-2368](evidence/issue-2368) |
 | #2291 Wiki: AFC Champions League Elite, ACL Two, East/West access, prizes and multi-cycle qualification | ready for review (wiki pushed; DR-20261223-02) | [evidence/issue-2291](evidence/issue-2291) |
 | #2288 Sim: South Korea K League 1/2 split, GF-first standings, pro/rel playoffs, Korea Cup and calendar cycle | ready for review (merged #2352, #2355, #2372, #2373, #2375, #2380) | [evidence/issue-2288](evidence/issue-2288) |
