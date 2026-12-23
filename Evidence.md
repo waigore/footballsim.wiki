@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2284 UX: Japan across wizard, tables, playoffs, domestic cups, matchday caps and transfer hub | in progress (merged #2377, #2378, #2379; review fixes in PR #2387 open) | [evidence/issue-2284](evidence/issue-2284) |
 | #2289 UX: South Korea across wizard, split table, playoffs, Korea Cup, matchday caps and transfer hub | ready for review (merged #2382, #2384, #2385) | [evidence/issue-2289](evidence/issue-2289) |
 | #2366 Data: Seed Swedish ASV/SUP, SVC, market rules, and migrate SWE UEFA stubs | in progress (PR #2383 open) | [evidence/issue-2366](evidence/issue-2366) |
 | #2368 Wiki: Swedish Allsvenskan / Superettan, play-off, Svenska Cupen, calendar rollover, UEFA rank-20 | ready for review (wiki pushed; DR-20261223-03) | [evidence/issue-2368](evidence/issue-2368) |

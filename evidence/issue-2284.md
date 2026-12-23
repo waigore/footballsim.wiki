@@ -1,7 +1,8 @@
 # Evidence — issue #2284
 
 - Issue: https://github.com/waigore/footballsim/issues/2284 (container https://github.com/waigore/footballsim/issues/2279)
-- PRs (squash; split three ways to keep tier-1 under the shard budget):
+- PRs (squash; split three ways to keep tier-1 under the shard budget, plus one review-fix PR):
+  - https://github.com/waigore/footballsim/pull/2387 — review fixes: tiebreak wrap, podium below the header and above the footer, Japan transfer stills
   - https://github.com/waigore/footballsim/pull/2377 — J1 podium Asian places, J2 play-off ties, winter-break / no-ET rules notes, Levain Cup byes, `japan_shots` scenario
   - https://github.com/waigore/footballsim/pull/2378 — J1 Asian table bands (ACLE / ACLE PS) and JPN picker codes
   - https://github.com/waigore/footballsim/pull/2379 — encyclopedia foreign cap + Partner Nations badge, pre-match foreign-cap notice
@@ -53,6 +54,28 @@ matchday caps and the transfer hub, using the sim from #2283 without new rules.
 ![podium](images/issue-2284-podium.png)
 ![podium play-off](images/issue-2284-podium_playoff.png)
 ![podium phone](images/issue-2284-phone_podium.png)
+
+## Revision 2 — review gaps
+
+The first review found three gaps. All three are fixed in https://github.com/waigore/footballsim/pull/2387.
+
+| Gap from review | Fix | Proof |
+|-----------------|-----|-------|
+| J1 and J2 RULES cut the tiebreak line at `FEWEST FAIR PLAY POINTS › SEE` | The tiebreak order now wraps at each step, so `SEEDED LOTS` shows on a second line | `r2-rules_j1`, `r2-rules_j2`, `tests/test_league_rules_ui.gd` |
+| Season Complete podium hid the J1 heading, `CHAMPIONS` and points under the header (desktop and phone) | The podium now starts below the header. This was a bug on every podium, including Korea | `r2-podium`, `r2-phone_podium`, `tests/test_ui_podium_body.gd` |
+| Phone podium rows ran behind TABLE / MAIN MENU / NEW SEASON | The podium scroll window now stops above the footer buttons | `r2-phone_podium_end` |
+| Transfer stills stopped at Italy | Both stills scroll to the Japan row: summer is open and closes 16 Sep 2026; winter is open and closes 3 Mar 2027 | `r2-transfers_08`, `r2-transfers_02` |
+| The Evidence index left out #2284 | Added to the index | [Evidence](../Evidence) |
+
+Captured with `tools/shots/run.gd --theme=japan_shots` (seed 2279) at 1600×900 under xvfb.
+
+![J1 rules, tiebreak wrapped](images/issue-2284-r2-rules_j1.png)
+![J2 rules, tiebreak wrapped](images/issue-2284-r2-rules_j2.png)
+![podium, J1 heading visible](images/issue-2284-r2-podium.png)
+![phone podium, top](images/issue-2284-r2-phone_podium.png)
+![phone podium, end above the footer](images/issue-2284-r2-phone_podium_end.png)
+![transfers August, Japan open](images/issue-2284-r2-transfers_08.png)
+![transfers February, Japan open](images/issue-2284-r2-transfers_02.png)
 
 ## Known, not in scope
 
