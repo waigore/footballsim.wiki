@@ -1,13 +1,13 @@
 # Evidence — issue #2416
 
 - Issue: https://github.com/waigore/footballsim/issues/2416 — custom competition setups, part 2: competition-rules-driven pyramid, swap, split, promedio, zone and cup registries (container #2414).
-- PRs (merged unless marked):
+- PRs (merged):
   - [#2436](https://github.com/waigore/footballsim/pull/2436) — `LeaguePyramidLinks` registry (shipped chains plus each league's `link`), `LeagueRulesStore.declared` / `shipped`.
   - [#2440](https://github.com/waigore/footballsim/pull/2440) — direct swaps derived from tier rules; constraint `C-GEOM-24`.
   - [#2448](https://github.com/waigore/footballsim/pull/2448) — rule-driven mid-season splits (`RulesSplit`, `split_lock_<id>` locks).
   - [#2452](https://github.com/waigore/footballsim/pull/2452) — promedio relegation, zoned and two-half schedules from rules.
   - [#2456](https://github.com/waigore/footballsim/pull/2456) — cup entrant sources (`CupEntrantSources`).
-  - [#2462](https://github.com/waigore/footballsim/pull/2462) — constraints `C-GEOM-25` (rule-driven splits) and `C-GEOM-26` (sourced cups) (open).
+  - [#2462](https://github.com/waigore/footballsim/pull/2462) — constraints `C-GEOM-25` (rule-driven splits) and `C-GEOM-26` (sourced cups).
 - Rules: [Custom competitions](Custom-Competitions#in-a-save), [Multi-season](multi-season), [Season geometry constraints](Season-geometry-constraints); decision [DR-20261224-02](dr-20261224-02).
 - Platform(s) exercised: headless Godot 4.7 (CI and local); data and sim modules only, shared by desktop and mobile, no UI in this sub-issue.
 
@@ -42,3 +42,7 @@ rows, `LeaguePyramidLinks` overlay and cache reset.
 - Left for later: split labels for custom leagues in the league table view;
   promedio history is seed-only (not accumulated at rollover); cup round tiers
   for custom leagues still use the shipped tier lookup.
+
+### Merged
+
+All six PRs merged: https://github.com/waigore/footballsim/pull/2436, https://github.com/waigore/footballsim/pull/2440, https://github.com/waigore/footballsim/pull/2448, https://github.com/waigore/footballsim/pull/2452, https://github.com/waigore/footballsim/pull/2456, https://github.com/waigore/footballsim/pull/2462.
