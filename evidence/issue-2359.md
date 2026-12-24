@@ -1,7 +1,7 @@
 # Evidence — issue #2359
 
 - Issue: https://github.com/waigore/footballsim/issues/2359 (container https://github.com/waigore/footballsim/issues/2356)
-- PRs: https://github.com/waigore/footballsim/pull/2486 (open, squash auto-merge armed)
+- PRs (all merged): [#2495](https://github.com/waigore/footballsim/pull/2495) splits, [#2500](https://github.com/waigore/footballsim/pull/2500) DBU Pokalen pool/draw/legs, [#2502](https://github.com/waigore/footballsim/pull/2502) `C-GEOM-27`, [#2504](https://github.com/waigore/footballsim/pull/2504) entries map, [#2506](https://github.com/waigore/footballsim/pull/2506) play-off/picks, [#2507](https://github.com/waigore/footballsim/pull/2507) settle hook, [#2509](https://github.com/waigore/footballsim/pull/2509) jobs/academy, [#2510](https://github.com/waigore/footballsim/pull/2510) pool top league
 - Rules: [DR-20261223-01](dr-20261223-01); wiki work on #2357
 - Platform(s) exercised: Linux headless Godot 4.7 (CI), macOS Godot 4.7 local, Python constraint tools
 
@@ -18,7 +18,7 @@ UEFA rank-16 places from season two.
 
 ```text
 $ gd-tools test tests/test_denmark_split.gd tests/test_denmark_europe.gd tests/test_denmark_cups.gd
-[OK] 28 passed
+[OK] 30 passed (11 split, 9 Europe, 10 cup)
 
 $ gd-tools test tests/test_season_geometry_constraints.gd tests/test_austria_europe.gd \
     tests/test_austria_split.gd tests/test_uefa_live_access.gd tests/test_competition_projection.gd \
@@ -29,7 +29,7 @@ $ gd-tools test tests/test_season_geometry_constraints.gd tests/test_austria_eur
 Covered behaviour:
 
 - `DSL` and `DSL2` MD 22 6/6 splits install 60 post-split fixtures over 10 matchdays, keep
-  every point, pin bands on points crossing, and use `dsl_split_lock` / `dsl2_split_lock`;
+  every point, pin bands on points crossing, and use `split_lock_dsl` / `split_lock_dsl2`;
   reopen recovers from the lock, archive clear drops both, and the split oracle catches a
   missing lock and a cross-band fixture.
 - `DanishEuropePlayoff` pairing across every cup-winner finish at frozen rank 16 (1st–3rd
@@ -51,7 +51,7 @@ Covered behaviour:
 $ python3 tools/constraints/check.py --domain season_geometry --check --plants --print-summary
 27 predicates, 27 with tiers, 0 deferred, 28 plants, 1 controls, 18 alloy maps
 $ python3 tools/constraints/check.py --all --check
-38 registries, 420 facts, 0 pending
+38 registries, 424 facts, 0 pending
 ```
 
 - `C-GEOM-08`: the `playoff` slot now names the Netherlands, Austria and Denmark; the

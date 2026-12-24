@@ -1,7 +1,7 @@
 # Evidence — issue #2360
 
 - Issue: https://github.com/waigore/footballsim/issues/2360 (container https://github.com/waigore/footballsim/issues/2356)
-- PRs: https://github.com/waigore/footballsim/pulls?q=is%3Apr+2360 (opened after Sim #2486)
+- PRs (all merged): [#2511](https://github.com/waigore/footballsim/pull/2511) labels and rules-sheet chips/notes, [#2513](https://github.com/waigore/footballsim/pull/2513) projection and dynamic bands, [#2514](https://github.com/waigore/footballsim/pull/2514) table bands, legend and split dividers
 - Rules: [DR-20261223-01](dr-20261223-01); wiki work on #2357
 - Platform(s) exercised: desktop 1600×900, phone 390×844/411×914 design space; macOS Godot 4.7 local captures and Linux headless Godot 4.7 CI
 
@@ -60,13 +60,12 @@ Danish floor picker.
 
 | screen | evidence URL |
 |---|---|
-| league-hub | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360-league-hub.png |
-| league-rules | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360-league-rules.png |
-| league-table | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360-league-table.png |
-| encyclopedia | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360-encyclopedia.png |
+| league-hub | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360a-league-hub.png |
+| league-rules | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360a-league-rules.png |
+| league-table | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360c-league-table.png |
+| encyclopedia | https://raw.githubusercontent.com/wiki/waigore/footballsim/evidence/images/issue-2360a-encyclopedia.png |
 
-The live captures come from `--theme=ux_catalogue_shots --screens=league-hub,league-rules,league-table,encyclopedia`
-and their SHA-256 matches `shots/ux_vlm/<screen>.png` attached to the UX PR.
+The live captures come from `--theme=ux_catalogue_shots` (the affected screens above) and their SHA-256 matches the `shots/ux_vlm/<screen>.png` captures uploaded by CI.
 
 ## Notes
 
