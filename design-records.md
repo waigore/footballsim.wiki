@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261224-03](dr-20261224-03) | Readable wiki development charts and sim-generated career-stage example curves | accepted | presentation + rules-fidelity |
 | [DR-20261224-02](dr-20261224-02) | Installed competitions run from their rules: a pyramid link registry, rule-derived swaps, splits, promedio, zones and cup entrant sources | accepted | god-mode-season + architecture |
 | [DR-20261224-01](dr-20261224-01) | Custom competitions: versioned profile files, pyramid links, entrant sources and templates | accepted | god-mode-season + architecture |
 | [DR-20261223-04](dr-20261223-04) | South America → Europe pipelines: prospect scouting, development loans, buy-and-loan-back, default sell-on and a residency clock | accepted | god-mode-season + rules-fidelity |

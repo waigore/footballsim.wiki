@@ -15,7 +15,7 @@
 | Competition chip | The competition the club plays in, at the top of the page; tap to walk to its hub ([DR-20261126-01](dr-20261126-01)) |
 | Header | Club accent bar, `ABBR · NICKNAME`, club name, stadium · city · manager; a manager chip under the competition chip opens his page. The chip reads the current seat: the seated manager's name, or `VACANT · CARETAKER <name>` linking to the caretaker while the club searches, or a club with no seat falls back to its seeded manager ([DR-20261127-09](dr-20261127-09), [DR-20261203-06](dr-20261203-06)); while a league season is open, a `FOLLOW` door (`FOLLOWING`, gold, on the shortlist) beside `‹ BACK`. The door is absent with no save loaded |
 | Season block | Position, points, played, W/D/L, goals for/against, capacity, formation — the open season's row (`SEASON · IN PLAY`) while a save is bound, otherwise the snapshot's (`SEASON · … SNAPSHOT`) |
-| Position race | `POSITION · n FIXTURE DAYS` and a chart of the club's place after every day the competition has played ([DR-20261128-10](dr-20261128-10)). `BEST n` and `WORST n` sit on the block's first line, the division's `1` and club count beside the plot, and the current place in gold after a gold dot at the line's end. The line takes the club's accent colour and draws a dot per played day; a compact body's chart is 78 units against the desktop's 96 |
+| Position race | `POSITION · n FIXTURE DAYS` and a chart of the club's place after every day the competition has played ([DR-20261224-03](dr-20261224-03), [DR-20261128-10](dr-20261128-10)). The header band carries `BEST n` top-left, a gold `● NOW` legend and `WORST n` top-right; `POS` sits above the `1` and club-count y ticks; the bottom band reads `DAY 1`, centred `FIXTURE DAYS` and `NOW`. The current place sits in gold after a gold dot at the line's end; the line takes the club's accent colour and draws a dot per played day. The chart is 116 units on desktop and 96 on a compact phone, and every caption is at least 10 units |
 | Tactical profile | Eight style bars (possession … aggression) from the club's snapshot style |
 | Squad | Shirt number, name, position, overall — every row opens the player. In the shared `FULL` attribute reading ([DR-20261128-20](dr-20261128-20)) the table gains `PAC SHO PAS DRI DEF PHY` after `OVR`, with the `SIMPLIFIED` / `FULL` door under the section head. While a league season is open and somebody is out, the table gains a `STATUS` column: `INJ` or `BAN`; a `BAN` names the competition that serves it (`BAN · CHAMPIONSHIP`), then the day he is back (`BACK 5/SEP/2026`, the league's date form — [UX](ux#date-display)), `BACK AFTER SEASON` when a later season serves it, or `LAPSES AT SEASON END` when it has nowhere to be served. Fit players keep the cell empty; a squad with nobody out keeps the four-column table |
 | Academy | `ACADEMY · n YOUTH` directly below `SQUAD` for a non-stub club: `FACILITIES`, `COACHING` and `MENTORING` each `n / 5`, then a youth table sorted by potential (`PLAYER`, `ROLE`, `AGE`, `OVR`, `POT`, `PHASE`, `ACTION`) whose rows open the player and carry a touch-safe `PROMOTE` button in the last cell (`LIST FULL` / `TOO YOUNG` when blocked). A club with no youth reads `NO ACADEMY PLAYERS — NEXT INTAKE AT SEASON ROLLOVER`. Omitted for a stub club ([Player development](player-development), [DR-20261208-07](dr-20261208-07)) |
@@ -51,7 +51,7 @@
 
 ## Platform notes
 
-- Bars scale with the body width; labels stay at 9 units so the numbers remain
-  the visual anchor on a phone.
+- Bars scale with the body width; chart labels stay at the 10-unit reading
+  floor so captions remain legible on a phone.
 - The header uses the club's own colour lightened for the eyebrow, keeping
   contrast on dark kits.
