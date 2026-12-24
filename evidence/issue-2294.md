@@ -8,7 +8,7 @@
   - https://github.com/waigore/footballsim/pull/2457 — persist live table bands with the league rules
   - https://github.com/waigore/footballsim/pull/2465 — keep league rules and active bands when syncing
   - https://github.com/waigore/footballsim/pull/2463 — split the league UI suite under the per-suite timeout
-  - https://github.com/waigore/footballsim/pull/2469 — podium reads all confederation honours; AFC hub and stage QUALIFICATION open ACL Elite / ACL Two rules
+  - https://github.com/waigore/footballsim/pull/2469 — podium reads all confederation honours; AFC hub and stage QUALIFICATION open ACL Elite / ACL Two rules (merged)
 - Platform(s) exercised: desktop 1600×900 and phone 411×914 layouts; Godot 4.7; ux-vlm visual catalogue; gd-tools UI tests
 
 ## Expected
