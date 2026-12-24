@@ -8,9 +8,9 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 |-------|--------|------|
 | #2470 Watch-confirm sheet hides title, option labels and door labels | in progress (PR #2485) | [evidence/issue-2470](evidence/issue-2470) |
 | #2476 League saves are pure simulation: snapshot tables and provenance stripped, sim-only encyclopedia and valuation | in progress ([PR #2480](https://github.com/waigore/footballsim/pull/2480)) | [evidence/issue-2476](evidence/issue-2476) |
-| #2472 Wiki development curve readability and career-stage examples (container; covers #2473, #2474) | ready for review (PR #2479) | [evidence/issue-2472](evidence/issue-2472) |
-| #2473 Connected dashed projection + chart legend and axis captions on wiki charts | ready for review (PR #2479) | [evidence/issue-2473](evidence/issue-2473) |
-| #2474 Archetype career-stage example curves on wiki DEVELOPMENT page + `C-DEV-08` | ready for review (PR #2479) | [evidence/issue-2474](evidence/issue-2474) |
+| #2472 Wiki development curve readability and career-stage examples (container; covers #2473, #2474) | ready for review (merged #2479) | [evidence/issue-2472](evidence/issue-2472) |
+| #2473 Connected dashed projection + chart legend and axis captions on wiki charts | ready for review (merged #2479) | [evidence/issue-2473](evidence/issue-2473) |
+| #2474 Archetype career-stage example curves on wiki DEVELOPMENT page + `C-DEV-08` | ready for review (merged #2479) | [evidence/issue-2474](evidence/issue-2474) |
 | #2290 AFC Club Competitions: ACL Elite and ACL Two (container; covers #2291–#2294) | ready for review (all four sub-issues done) | [evidence/issue-2290](evidence/issue-2290) |
 | #2294 UX: AFC toggle, East/West league and group tables, knockout finals, AFC Night and live qualification bands | ready for review (merged #2434, #2444, #2447, #2457, #2463, #2465; #2469 honours and AFC rules) | [evidence/issue-2294](evidence/issue-2294) |
 | #2293 Sim: AFC Champions League Elite and Two, East/West stages, dynamic multi-cycle regeneration and prizes | ready for review (merged #2428, #2429, #2438, #2443, #2444, #2445, #2446, #2457, #2465) | [evidence/issue-2293](evidence/issue-2293) |

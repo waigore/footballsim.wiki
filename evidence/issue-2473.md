@@ -1,7 +1,7 @@
 # Evidence — issue #2473
 
 - Issue: https://github.com/waigore/footballsim/issues/2473 (sub-issue of #2472)
-- PR: https://github.com/waigore/footballsim/pull/2479
+- PR: https://github.com/waigore/footballsim/pull/2479 (merged)
 - Platform(s) exercised: desktop 1600×900, compact touch 410×492; Godot 4.7.2
 
 ## Expected

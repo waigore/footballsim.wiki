@@ -1,7 +1,7 @@
 # Evidence — issue #2472
 
 - Issue: https://github.com/waigore/footballsim/issues/2472 (container; covers #2473 and #2474)
-- PR: https://github.com/waigore/footballsim/pull/2479 (squash auto-merge armed)
+- PR: https://github.com/waigore/footballsim/pull/2479 (merged) (merged)
 - Platform(s) exercised: desktop 1600×900, compact touch 410×492 design space; Godot 4.7.2; generated season seed 2472; gd-tools headless tests + real-game shot harness
 
 ## Expected
