@@ -36,6 +36,7 @@ Tiers name the proof that owns the predicate:
 | C-CONM-07 | Determinism: the same save seed and season index reproduce identical draws, groups and knockout brackets on reload. | A, B |
 | C-CONM-08 | Projecting CONMEBOL with final standings and empty overrides matches `LeagueConmebolEntries.regenerate` identically across all ten associations, cup winners, title holders, and active/inactive subsets, and is strictly read-only. Six associations are playable (BRA, ARG, COL, URU, ECU, CHI). | A |
 | C-CONM-09 | CONMEBOL prize payouts for Libertadores, Sudamericana, and Recopa match published `market_rules.json` tables and pay exactly once per club per round, group-stage win, and champion bonus per season. | A, B, C |
+| C-CONM-10 | Live play advances every drawn CONMEBOL round: no round is drawn before its predecessor is complete, every completed round decides all its ties, and the following round is drawn (or the final names a champion). | A |
 
 ## Checker
 
@@ -55,7 +56,7 @@ Decision: [DR-20261204-01](dr-20261204-01).
 ## For agents
 
 - Registry: `data/conmebol_access_constraints.json`; mirror: this page.
-- Domain id `conmebol-access`; family token `CONM`; owns `C-CONM-01..09`.
+- Domain id `conmebol-access`; family token `CONM`; owns `C-CONM-01..10`.
 - One live entry per club per confederation is `C-GEOM-02` (owner
   `season-geometry`), cited here with the `drop:` exception.
 - Do not carry IDs in `.gd` comments; the registry is the machine view.
