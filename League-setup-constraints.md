@@ -28,6 +28,7 @@ even while its old choice is remembered.
 | C-SETUP-08 | Custom club placement keeps every competition's club count, places each custom club and replaces each slot at most once, and only replaces non-stub clubs in the save's active domestic leagues. | A, B |
 | C-SETUP-09 | After the placement rewrite no player of a replaced club, nor any of their season, career or sim stats, remains in the save, and each replaced slot is seated and contracted only to its custom manager. | A, B |
 | C-SETUP-10 | Every save_meta custom_clubs entry resolves to a readable, schema-valid file with a matching id and supported version before load succeeds; a missing or invalid file blocks the load with an error naming the club, and fingerprint drift only raises a notice without changing the save. | A, B |
+| C-SETUP-11 | Every custom competition file has a unique UUID v4 id matching its file name, the custom competition format and a supported version, a known kind, identity, link mode and parent (a bottom shipped tier or an acyclic saved custom league), zero promotion places with no league above and zero relegation, playoff and playout places with no league below, continental places only when it replaces a shipped tier, a participant list matching the league size with each club listed once and only shipped clubs claimed, and cup rounds that pair every club down to a single final. | A, B |
 
 ## Checker
 
@@ -44,7 +45,9 @@ the clean seed must stay green. The GDScript oracle carries the same rules for
 the editor and the wizard; the wizard suites prove the payload rule.
 
 Decisions: [DR-20261203-10](dr-20261203-10); custom clubs
-(C-SETUP-06 to C-SETUP-10) [DR-20261222-04](dr-20261222-04), see [Custom clubs](custom-clubs).
+(C-SETUP-06 to C-SETUP-10) [DR-20261222-04](dr-20261222-04), see [Custom clubs](custom-clubs);
+custom competitions (C-SETUP-11) [DR-20261224-01](dr-20261224-01), see
+[Custom competitions](Custom-Competitions).
 
 ## For agents
 
