@@ -36,9 +36,9 @@ Tiers name the proof that owns the predicate:
 | C-AFC-06 | Regeneration fills every association's places without duplicates: no club holds two entries across ACL Elite and ACL Two (a `drop:` row from the ACL Elite preliminary stage is the only exception), every entrant is a seeded club of an AFC association, each association enters exactly its access-list total save the title-holder borrow (the holder's association may gain one place, the lowest-ranked lender in its zone may lose one), the ACL Elite holder holds a league-stage seat and the ACL Two holder an ACL Elite seat, and every inactive association re-enters exactly its authored clubs. | A, B, C |
 | C-AFC-07 | Asian prize payouts for ACL Elite and ACL Two come from the published `market_rules.json` `afc` tables and settle idempotently: every ledger prize row is positive and pays once per club, per payment, per season, however often a round is settled. | A, B, C |
 
-C-AFC-06 carries a deferral note: Tier B fuzzes the live state and drawn
-fields today; driving `LeagueAfcEntries.plan` / `regenerate` across seeds lands
-with the entries work of #2293.
+Tier B drives `LeagueAfcEntries.plan` across seeded ladders, cup winners and
+title holders, and Tier A audits the field again after the 1 August
+regeneration.
 
 ## Named checks
 
@@ -51,6 +51,8 @@ with the entries work of #2293.
 | B | `test_seeded_entrant_moves_hold_or_break` | 24 seeded legal swaps stay clean; duplicate, New Zealand and unauthored moves trip C-AFC-05 / 06 |
 | B | `test_holder_borrow_moves_one_place` | the title-holder borrow passes; an unheld borrow or unseated holder trips C-AFC-06 |
 | B | `test_prizes_settle_idempotently` | seeded re-settles pay nothing twice (C-AFC-07) |
+| B | `test_seeded_plans_keep_regeneration_laws` | 24 seeded J1 / K League 1 / A-League ladders, cups (New Zealand included) and holders: every `LeagueAfcEntries.plan` keeps C-AFC-01, 02, 05, 06 |
+| A | `test_regenerated_season_audits_clean` | close, 1 August regeneration and redraw: the audit stays clean and the holder is seated |
 | C | `C_AFC_01`..`C_AFC_07` in `model.als` | clean and satisfiable |
 | C | broken `elite_field_short`, `drop_left_out`, `zone_leak`, `same_zone_final`, `nz_takes_place`, `duplicate_entrant`, `inactive_reshuffled`, `double_settle` | each yields a counterexample |
 
