@@ -211,8 +211,8 @@ referenced saved custom clubs are recorded too.
 
 [League setup constraints](League-setup-constraints) `C-SETUP-11` checks every
 custom competition file against these rules, including the pyramid edges and
-unique ids across files; `C-SETUP-12` proves the installed dynamic pyramid,
-claims and club-count conservation, and `C-SETUP-13` proves the load check
+unique ids across files; `C-SETUP-13` proves the installed dynamic pyramid,
+claims and club-count conservation, and `C-SETUP-14` proves the load check
 (clean, drift notice, named block, no mutation). In a save, [Season geometry
 constraints](Season-geometry-constraints) prove the pyramid registry
 (`C-GEOM-24`), rule-driven splits (`C-GEOM-25`) and sourced cup pools
