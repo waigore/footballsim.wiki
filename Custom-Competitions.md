@@ -178,11 +178,42 @@ Once a save installs a custom competition, the season reads everything from its
 | Zones and halves | `zones` of 2 or more, with each club's zone in the save, plays a zoned schedule with interzonal rounds; `annual_matchdays` plays two halves instead |
 | Cups | A cup with `entrant_sources` is active when cups are on, its country is not switched off, and any league a source names is active (a cup naming no league is always active). Its pool is rebuilt each season from the sources, round by round, and no club is entered twice: a `cup_winner` slot passes to the fallback league's next club when the winner or the ranked club is already in |
 
+### Installing a competition in a new save
+
+Selected competitions install during season creation, before custom-club
+placement and the market, contract, finance and job seeding. Each gets an
+internal `custom:<uuid>` competition id so user codes can never collide with
+shipped ones; season screens show the user's code and name.
+
+| Case | Rule |
+|------|------|
+| Participants | Saved custom clubs are read from the profile store, existing in-game clubs keep or claim their membership, and inline generated clubs are created with their squad, manager, academy, colours and finances computed for the competition's stature and scale |
+| Claims | An `attach_below` or `replace_tier` club with `claim: true` moves into the custom league; a claim is refused when the club's shipped league is still active in the save. A standalone league (or a club without `claim`) keeps its shipped membership and also plays the custom league, with a schedule-congestion warning |
+| Tier replacement | A `replace_tier` league takes the shipped tier's active slot. Its clubs not retained as participants are excised from the active world while archives survive, seeded feeder links to them are dropped, and cup entrant slots are refilled from each cup's sources (the replacement league's order before stubs) |
+| Count coupling | On a boundary between a custom league and its neighbour, the lower tier's `promotion_places` and the upper tier's `relegation_places` are both clamped to the smaller value; the applied pair is reported in the wizard review and New League warning |
+| Use once | A saved custom club used as a competition participant cannot also be placed into a league slot with Place Custom Clubs, and vice versa |
+
+### Load checks
+
+Save metadata (`custom_competitions`) records each installed competition's
+id, internal id, name, code, kind, version, club list and SHA-256 fingerprint;
+referenced saved custom clubs are recorded too.
+
+- A clean reload opens the save unchanged.
+- Editing a referenced competition file raises a dismissible drift notice; the
+  save keeps its own installed copy.
+- Deleting or corrupting a referenced competition file blocks opening the save
+  with an error naming the competition and file path; the save is not changed.
+- The save catalog lists the saves referencing a competition so deleting a file
+  can warn which saves it affects.
+
 ## Constraints
 
 [League setup constraints](League-setup-constraints) `C-SETUP-11` checks every
 custom competition file against these rules, including the pyramid edges and
-unique ids across files. In a save, [Season geometry
+unique ids across files; `C-SETUP-12` proves the installed dynamic pyramid,
+claims and club-count conservation, and `C-SETUP-13` proves the load check
+(clean, drift notice, named block, no mutation). In a save, [Season geometry
 constraints](Season-geometry-constraints) prove the pyramid registry
 (`C-GEOM-24`), rule-driven splits (`C-GEOM-25`) and sourced cup pools
 (`C-GEOM-26`).
