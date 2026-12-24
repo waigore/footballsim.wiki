@@ -35,8 +35,8 @@ Total: 602  Passed: 602  Failed: 0  Skipped: 0  Duration: 412.58s
 [OK] All 602 test(s) passed.
 
 $ gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
-TOTAL: 254 changed lines, 244 covered, 10 uncovered (96%)
-Patch coverage gate: PASS (96% vs 80% required)
+TOTAL: 234 changed lines, 226 covered, 8 uncovered (97%)
+Patch coverage gate: PASS (97% vs 80% required)
 
 $ python3 tools/lint/lint_arch.py
 arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
