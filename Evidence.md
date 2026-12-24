@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2418 Custom competitions: Main Menu door and list screen | in progress (PR #2451 open) | [evidence/issue-2418](evidence/issue-2418) |
 | #2415 Custom competition setups: format, validation, templates and store | ready for review (merged #2435, #2437) | [evidence/issue-2415](evidence/issue-2415) |
 | #2424 Data: Seed SPFL League One (SL1) & League Two (SL2), market rows and trimmed SCUP stubs | ready for review (#2433, #2441 merged) | [evidence/issue-2424](evidence/issue-2424) |
 | #2406 CI tier 2: gate failed on main | ready for review (merged #2409, #2408; tier-2 green on matching tree) | [evidence/issue-2406](evidence/issue-2406) |
