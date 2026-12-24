@@ -1,7 +1,7 @@
 # Evidence — issue #2450
 
 - Issue: https://github.com/waigore/footballsim/issues/2450 — Live AFC table bands are not restored when a save is reloaded.
-- PR: https://github.com/waigore/footballsim/pull/2457 — persist the synced `afc` band with the `league_rules` row and read it back on reload.
+- PR (merged): [#2457](https://github.com/waigore/footballsim/pull/2457) — persist the synced `afc` band with the `league_rules` row and read it back on reload.
 - Platform(s) exercised: Linux, Godot 4.7.2 headless (save/load logic shared by desktop and mobile).
 
 ## Expected
@@ -22,6 +22,7 @@ before saving, without waiting for the next draw or day tick.
 | `python3 tools/lint/lint_arch.py` | green (RUB-P3-01…05, RUB-P1-01/05/08) |
 | `python3 tools/lint/lint_no_comments.py` | green: all 1299 in-scope .gd files comment-free |
 | `python3 tools/lint/lint_pr_size.py --base origin/main --estimate` | 4 files / 45 churn / 9 suites — under cap |
+| CI on PR #2457 | green at merge (commit `2f833104`): static-lints, constraints-lint, tests-plan, build, ai-bench-report, ux-vlm, e2e-smoke, tests shard 1/1, tests |
 
 Log:
 
