@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2419 — seven-step Custom Competition builder (container #2414).
 - PR (merged, squash `ba330567`): [#2458](https://github.com/waigore/footballsim/pull/2458) — seven-step builder, shell wiring, ux-vlm screen `custom-competition-editor`.
-- Revision: fixes the narrow phone header and clipped stepper/cycle buttons; refreshes the Pro/Rel screenshots (missing values now show `0`) and adds 400×820 coverage.
+- Revision ([#2466](https://github.com/waigore/footballsim/pull/2466)): fixes the narrow phone header and clipped stepper/cycle buttons; refreshes the Pro/Rel screenshots (missing values now show `0`) and adds 400×820 coverage.
 - Rules: [Custom competitions](Custom-Competitions) — see "Building a competition in the game".
 - Platform(s) exercised: Godot 4.7 desktop capture at 1600×900 and portrait phone captures at 411×914 and 400×820 (touch), plus headless tests at 1600×900 and phone sizes.
 

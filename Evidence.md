@@ -12,7 +12,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2292 Data: Seed AFC competitions, East/West clubs and stubs, and AFC prize tables | ready for review (merged #2413) | [evidence/issue-2292](evidence/issue-2292) |
 | #2455 CI tier 2: gate failed on main | ready for review (merged #2461; tier-2 green on main) | [evidence/issue-2455](evidence/issue-2455) |
 | #2416 Custom competition setups: rules-driven pyramid, swap, split, promedio, zone and cup registries | ready for review (merged #2436, #2440, #2448, #2452, #2456, #2462) | [evidence/issue-2416](evidence/issue-2416) |
-| #2419 Custom competitions: seven-step competition builder | ready for review (merged #2458) | [evidence/issue-2419](evidence/issue-2419) |
+| #2419 Custom competitions: seven-step competition builder | ready for review (merged #2458; revision #2466) | [evidence/issue-2419](evidence/issue-2419) |
 | #2450 Live AFC table bands are not restored when a save is reloaded | ready for review (merged #2457, #2465) | [evidence/issue-2450](evidence/issue-2450) |
 | #2431 CONMEBOL competitions never advance past the first round in live play | ready for review (merged #2454) | [evidence/issue-2431](evidence/issue-2431) |
 | #2418 Custom competitions: Main Menu door and list screen | ready for review (merged #2451) | [evidence/issue-2418](evidence/issue-2418) |
