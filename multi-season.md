@@ -29,6 +29,15 @@ an archive row set:
 through `linked_end`. It owns the play-offs, the pyramid swap and relegation.
 Building the summary is a **pure read** — it mutates no row.
 
+The pyramid the settle walks is a registry: the shipped chains plus each
+installed custom league's `link` (standalone, attached below a bottom tier or
+another custom league, or replacing a tier). Which adjacent tiers swap directly
+is read from their rules, not a list of ids: a direct swap needs a lower tier
+with no `playoff_format` (or `argentina_apn`) and an upper tier with no
+relegation play-off. Mid-season splits, promedio relegation, zoned schedules
+and cup entrants follow the same rules-first reading; see [Custom
+competitions](Custom-Competitions#in-a-save) ([DR-20261224-02](dr-20261224-02)).
+
 ## One cycle or more
 
 The rollover takes one of three paths, and which one is decided by the save,

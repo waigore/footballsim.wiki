@@ -8,8 +8,8 @@ replace a real tier. Decision: [DR-20261224-01](dr-20261224-01). Custom clubs
 used as participants are described in [Custom clubs](custom-clubs).
 
 This page covers the file format, validation, templates and storage (issue
-#2415). Using custom competitions in a new save follows in the later sub-issues
-of #2414.
+#2415) and how an installed competition runs inside a save (issue #2416).
+Choosing custom competitions in the New League flow follows in #2417.
 
 ## Where competitions are stored
 
@@ -142,8 +142,26 @@ cup winner may be entered twice.
 - Generated clubs come from a stature, a seed and a nation, and use the custom
   club squad generator. The same inputs always give the same club and ids.
 
-## Constraint
+## In a save
+
+Once a save installs a custom competition, the season reads everything from its
+`rules`; no game code names it. Shipped competitions behave exactly as before
+([DR-20261224-02](dr-20261224-02)).
+
+| Area | Rule |
+|------|------|
+| Pyramid | The pyramid is the shipped chains plus each installed league's `link`. `standalone` opens a chain of its own; `attach_below` hangs under the parent's bottom tier (custom leagues can chain under each other); `replace_tier` takes the real tier's slot. Tier, promotion and relegation reads and `tier_range` cup sources all use this registry |
+| Direct swaps | Two adjacent tiers swap clubs directly when the lower tier has no `playoff_format` (or `argentina_apn`) and the upper tier has no `relegation_playoff_places`; otherwise the play-off ladder or relegation tie settles them |
+| Splits | A league with `split_after` first plays only the pre-split rounds. When they are complete, its table locks into `split_bands` (or equal `split_size` bands; half the league by default). Each band plays a round-robin inside itself, twice when the remaining matchdays leave room for home and away, once otherwise. `split_points: "halved"` starts each band on regular-season points halved, rounded up. The final order stays band-locked |
+| Promedio | With `promedio_years` above 0, relegation takes the bottom of the annual table, then the bottom of the promedio (average points over the window, including any `promedio_prior` history), then fills up from the annual floor to `relegation_places` (at least 2) |
+| Zones and halves | `zones` of 2 or more, with each club's zone in the save, plays a zoned schedule with interzonal rounds; `annual_matchdays` plays two halves instead |
+| Cups | A cup with `entrant_sources` is active when cups are on, its country is not switched off, and any league a source names is active (a cup naming no league is always active). Its pool is rebuilt each season from the sources, round by round, and no club is entered twice: a `cup_winner` slot passes to the fallback league's next club when the winner or the ranked club is already in |
+
+## Constraints
 
 [League setup constraints](League-setup-constraints) `C-SETUP-11` checks every
 custom competition file against these rules, including the pyramid edges and
-unique ids across files.
+unique ids across files. In a save, [Season geometry
+constraints](Season-geometry-constraints) prove the pyramid registry
+(`C-GEOM-24`), rule-driven splits (`C-GEOM-25`) and sourced cup pools
+(`C-GEOM-26`).

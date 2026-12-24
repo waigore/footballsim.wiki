@@ -50,6 +50,9 @@ Tiers name the proof that owns the predicate:
 | C-GEOM-21 | The A-League Men's projected Asian places are a valid geometry: only an Australian club holds an AFC band, so a New Zealand club never does whatever its ladder place, and the league holds at most two AFC Champions League Elite places (league stage, then play-off) and one AFC Champions League Two place. | A, B, C |
 | C-GEOM-22 | The K League promotion-relegation play-off is a valid geometry: where a tier carries `korea_playoff`, it declares 14 clubs with one automatic promotion, four play-off places and no relegation, and K League 1 declares 12 clubs with one direct relegation and two relegation play-off places; its ladder law is single-leg ties (4th hosts 5th, then 3rd hosts that winner) with no extra time or penalties and the higher place through when level; its cross-tier law is two-leg ties (K League 1 11th v K League 2 2nd, K League 1 10th v the ladder winner) opened at the K League 2 club, with no away goals, extra time on the second leg, then penalties, and a foreign cap of four; a built bracket holds exactly those ties, the aggregate is the sum of its legs, every tie is won by the side ahead or by the shoot-out, and the clubs it promotes and relegates are the cross-tier winners and the K League 1 clubs they beat. | A, B, C |
 | C-GEOM-23 | The Korea Cup pool is a valid geometry: where `KORC` is seeded, the round of 32 holds every K League 1 club and every K League 2 club once plus six K3/K4 stub slots; no other round is pre-seeded, the field is 32 clubs, and South Korea ships no super cup. | A, B, C |
+| C-GEOM-24 | Pyramid links are a valid geometry: the pyramid registry (the shipped chains plus each league competition's `link` rules object) seats every competition in at most one chain and never leaves a chain empty; every declared link resolves (a `standalone` link opens a fresh chain, an `attach_below` link hangs under its parent's bottom tier, a `replace_tier` link takes a shipped tier's slot, and no link sits in a cycle); and every adjacent active pair has exactly one settle path: a direct swap (the lower tier has no play-off format or `argentina_apn` and the upper tier has no relegation play-off), a play-off ladder, or the Bundesliga relegation tie. | A, B, C |
+| C-GEOM-25 | Rule-driven splits are a valid geometry: every active league whose rules declare `split_after` and that no shipped split module owns locks its table into the bands its rules declare (`split_bands`, or equal `split_size` bands) once the pre-split rounds are complete; the bands partition the league with each club in exactly one band at its declared size; every post-split fixture pairs two clubs of the same band; and the post-split field holds each band's round-robin once, or twice when the rules leave room for a home-and-away round. | A, B, C |
+| C-GEOM-26 | Sourced cups are a valid geometry: every active cup whose rules carry `entrant_sources` seats, in each source's round, every club of each league an `all_of_league` or `tier_range` source names; and every entrant of the cup is explained by a source in its round (a club of a named league, a `top_n_of_league` club of its league, an `explicit_clubs` club, a stub of the `stub_pool` nation), save at most one unexplained club per `cup_winner` slot. | A, B, C |
 
 **Greece (agreed on #1886, proof on the sim issue).** Super League 1 generalizes
 `C-GEOM-12`: after matchday 26 the table locks into three disjoint bands of 4,
@@ -171,6 +174,14 @@ ranked before goal difference inside each band. `C-GEOM-22` proves the K League
 League 2 club, no away goals, extra time then penalties), and `C-GEOM-23` the
 single-round 32-club Korea Cup pool. The calendar-year cycle cites `C-ROLL-01` for
 its scoped December rollover ([DR-20261222-08](dr-20261222-08)).
+
+**Custom competitions (proved on #2416).** `C-GEOM-24` proves the pyramid
+registry that custom leagues extend: one chain per competition, every link
+resolved without a cycle, and one settle path per adjacent pair. `C-GEOM-25`
+proves the splits a custom league declares in its rules, and `C-GEOM-26` that
+every entrant of a sourced cup is explained by one of its sources. Shipped
+splits and cup pools stay on `C-GEOM-12` and `C-GEOM-05`
+([DR-20261224-02](dr-20261224-02)).
 
 ## The silent drift this domain fixes
 

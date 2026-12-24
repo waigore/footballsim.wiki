@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2416 Custom competition setups: rules-driven pyramid, swap, split, promedio, zone and cup registries | in progress (PR #2462 open) | [evidence/issue-2416](evidence/issue-2416) |
 | #2419 Custom competitions: seven-step competition builder | in progress (PR #2458 open) | [evidence/issue-2419](evidence/issue-2419) |
 | #2450 Live AFC table bands are not restored when a save is reloaded | ready for review (merged #2457) | [evidence/issue-2450](evidence/issue-2450) |
 | #2431 CONMEBOL competitions never advance past the first round in live play | ready for review (merged #2454) | [evidence/issue-2431](evidence/issue-2431) |
