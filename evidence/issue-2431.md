@@ -1,7 +1,7 @@
 # Evidence — issue #2431
 
 - Issue: https://github.com/waigore/footballsim/issues/2431 — CONMEBOL competitions never advance past the first round in live play.
-- PR: [#2454](https://github.com/waigore/footballsim/pull/2454) — CONMEBOL live-play hand-off, group-stage table path, knockout draws and the live oracle.
+- PR (merged): [#2454](https://github.com/waigore/footballsim/pull/2454) — CONMEBOL live-play hand-off, group-stage table path, knockout draws and the live oracle.
 - Rules: [CONMEBOL club competitions](conmebol) · [CONMEBOL access constraints](conmebol-access-constraints).
 - Platform(s) exercised: Linux, Godot 4.7.2 headless (simulation logic shared by desktop and mobile).
 
@@ -42,7 +42,7 @@ drawn each time, and all three competitions end with a champion.
 | `python3 tools/constraints/check.py --all --check` | 38 registries, 416 facts, 0 pending |
 | `python3 tools/lint/lint_arch.py --require-rules-tests` | green |
 | `gd-tools coverage diff --patch --base origin/main --patch-fail-under 80` | 83% patch coverage (gate 80%) |
-| CI on PR #2454 | pending at page creation |
+| CI on PR #2454 | green at merge: static-lints, constraints-lint, tests-plan, build, ai-bench-report, ux-vlm, tests shard 1/2, tests shard 2/2, e2e-smoke, tests |
 
 ## Notes
 
@@ -53,3 +53,5 @@ drawn each time, and all three competitions end with a champion.
 - The day-advance path simulates group fixtures and both group and knockout ties;
   the watch path records the watched return leg and group fixtures through the same
   CONMEBOL handlers.
+- The suite's single-fixture helper uses `LeagueSeasonWatch.settle_as_auto`, keeping
+  `LeagueSeasonSim` at 15 direct test consumers (the tier-1 per-file cap).
