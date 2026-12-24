@@ -11,6 +11,27 @@ This page covers the file format, validation, templates and storage (issue
 #2415) and how an installed competition runs inside a save (issue #2416).
 Choosing custom competitions in the New League flow follows in #2417.
 
+## Building a competition in the game
+
+Main Menu → `CUSTOM COMPETITIONS` → `NEW` or `EDIT` opens a builder with seven
+steps (issue #2419):
+
+| Step | What it sets |
+|------|--------------|
+| 1 Basics | Name, short name, code, accent, kind, country, and an optional template |
+| 2 Link | Standalone, attach below a bottom tier (real or custom) or replace a tier, with a live pyramid preview; cups pick their country and entrant leagues |
+| 3 Format | League shape and calendar; cup group stage, rounds and entrant sources; supercup size (2 or 4) |
+| 4 Carryover | What a league carries into the next season |
+| 5 Pro/Rel | Places up and down, play-offs, and whether they match the neighbouring league |
+| 6 Clubs | Saved custom clubs, existing clubs (claimed or not) and generated clubs |
+| 7 Review | Summary, checklist and warnings |
+
+- Cups and supercups skip Carryover and Pro/Rel, and a closed league skips Pro/Rel.
+- A step with errors is marked on the step bar, and `SAVE COMPETITION` stays off until every error is fixed.
+- Pro/Rel counts that do not match the neighbouring league are allowed, but each season only the smaller count of clubs swaps.
+- Leaving with unsaved changes asks first.
+- Wide screens show a live structure pane beside the form; phones show a one-line summary instead.
+
 ## Where competitions are stored
 
 - One file per competition: `user://custom_competitions/<competition id>.json`.

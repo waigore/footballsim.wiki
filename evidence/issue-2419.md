@@ -1,8 +1,8 @@
 # Evidence — issue #2419
 
 - Issue: https://github.com/waigore/footballsim/issues/2419 — seven-step Custom Competition builder (container #2414).
-- PR: [#2458](https://github.com/waigore/footballsim/pull/2458) — seven-step builder, shell wiring, ux-vlm screen `custom-competition-editor`.
-- Rules: [Custom competitions](Custom-Competitions).
+- PR (merged, squash `ba330567`): [#2458](https://github.com/waigore/footballsim/pull/2458) — seven-step builder, shell wiring, ux-vlm screen `custom-competition-editor`.
+- Rules: [Custom competitions](Custom-Competitions) — see "Building a competition in the game".
 - Platform(s) exercised: Godot 4.7 desktop capture at 1600×900 and portrait phone capture at 411×914 (touch), plus headless tests at 1600×900 and phone sizes.
 
 ## Expected
@@ -41,7 +41,7 @@ Capture theme: `competition_editor_shots` (`tools/shots/scenarios/match.gd`).
 | `tests/test_ui_custom_competition_wizard.gd` | blank league, step skipping by kind and closed shape, templates for all three kinds, every archetype, format controls, link and coupling, custom-to-custom link plus carryover, cup round builder and per-round sources, supercup of 2 or 4, mixed participants, cup participants, dirty discard, phone layout |
 | `tests/test_ui_custom_competitions.gd` | `NEW` opens the builder; Esc asks, resumes and discards; `EDIT` only when an editor is set |
 | Local impacted suites and patch coverage | 9 suites, **200 tests passed**, patch coverage **93%** (gate 80%); league UI suites 72 passed |
-| CI | see PR #2458 checks |
+| CI | `static-lints`, `constraints-lint`, `tests` (both shards), `build`, `e2e-smoke`, `ai-bench-report`, `ux-vlm` (7 screens incl. `custom-competition-editor`) all green |
 
 ## Notes
 
