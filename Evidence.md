@@ -7,11 +7,11 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #2290 AFC Club Competitions: ACL Elite and ACL Two (container; covers #2291–#2294) | ready for review (all four sub-issues done) | [evidence/issue-2290](evidence/issue-2290) |
-| #2294 UX: AFC toggle, East/West league and group tables, knockout finals, AFC Night and live qualification bands | ready for review (merged #2434, #2444, #2447, #2457, #2463, #2465, #2469 honours and AFC rules) | [evidence/issue-2294](evidence/issue-2294) |
+| #2294 UX: AFC toggle, East/West league and group tables, knockout finals, AFC Night and live qualification bands | ready for review (merged #2434, #2444, #2447, #2457, #2463, #2465; #2469 honours and AFC rules) | [evidence/issue-2294](evidence/issue-2294) |
 | #2293 Sim: AFC Champions League Elite and Two, East/West stages, dynamic multi-cycle regeneration and prizes | ready for review (merged #2428, #2429, #2438, #2443, #2444, #2445, #2446, #2457, #2465) | [evidence/issue-2293](evidence/issue-2293) |
 | #2292 Data: Seed AFC competitions, East/West clubs and stubs, and AFC prize tables | ready for review (merged #2413) | [evidence/issue-2292](evidence/issue-2292) |
 | #2455 CI tier 2: gate failed on main | ready for review (merged #2461; tier-2 green on main) | [evidence/issue-2455](evidence/issue-2455) |
-| #2416 Custom competition setups: rules-driven pyramid, swap, split, promedio, zone and cup registries | ready for review (merged #2436, #2440, #2448, #2452, #2456, #2462) | [evidence/issue-2416](evidence/issue-2416) |
+| #2416 Custom competition setups: rules-driven pyramid, swap, split, promedio, zone and cup registries | ready for review (merged #2436, #2440, #2448, #2452, #2456, #2462, #2467, #2468, #2475) | [evidence/issue-2416](evidence/issue-2416) |
 | #2419 Custom competitions: seven-step competition builder | ready for review (merged #2458; revision #2466) | [evidence/issue-2419](evidence/issue-2419) |
 | #2450 Live AFC table bands are not restored when a save is reloaded | ready for review (merged #2457, #2465) | [evidence/issue-2450](evidence/issue-2450) |
 | #2431 CONMEBOL competitions never advance past the first round in live play | ready for review (merged #2454) | [evidence/issue-2431](evidence/issue-2431) |
