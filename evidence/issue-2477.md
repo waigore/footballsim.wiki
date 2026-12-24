@@ -1,7 +1,7 @@
 # Evidence — issue #2477
 
 - Issue: https://github.com/waigore/footballsim/issues/2477
-- PRs: https://github.com/waigore/footballsim/pull/2501
+- PRs: https://github.com/waigore/footballsim/pull/2501 (merged)
 - Platform(s) exercised: macOS headless Godot 4.7.2 (shared deterministic sim core; no UI or save-schema changes)
 
 ## Expected

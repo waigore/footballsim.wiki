@@ -287,7 +287,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | 2026-11-25 | League loop + one watched fixture to full time; league chrome at 1600x900 and 3024x1648 | #123, #124, #125, #126 | [evidence/ux-playtest-20261125](evidence/ux-playtest-20261125) |
 
 ## Issue pages
-| #2477 Match: natural pass cadence, pressure release and 1000-1400 pass envelope | in progress (PR #2501) | [evidence/issue-2477](evidence/issue-2477) |
+| #2477 Match: natural pass cadence, pressure release and 1000-1400 pass envelope | ready for review (merged #2501) | [evidence/issue-2477](evidence/issue-2477) |
 | #2484 Move display currency selector from club pages to Settings | in progress (PR #2496) | [evidence/issue-2484](evidence/issue-2484) |
 | #2230 chore(perf): ratchet query ceilings | ready for review (merged #2231) | [evidence/issue-2230](evidence/issue-2230) |
 | #1010 Dutch Eredivisie + Eerste Divisie pyramid, cups and UEFA (container; covers #1011–#1014) | resolved (merged #1065, UX #1062) | [evidence/issue-1010](evidence/issue-1010) |
