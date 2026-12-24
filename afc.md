@@ -348,11 +348,12 @@ South Korea and Australia.
 
 ## Constraints
 
-The `afc-access` predicates (entrant counts, zone separation, East v West
-Finals, no New Zealand entrant, regeneration without duplicates, idempotent
-prizes) land with the Sim sub-issue of #2290, modelled on
-[CONMEBOL access constraints](conmebol-access-constraints). No club on two dates
-is [Fixtures constraints](Fixtures-constraints).
+The `afc-access` predicates `C-AFC-01..07` (entrant counts, zone separation,
+East v West Finals, no New Zealand entrant, regeneration without duplicates,
+idempotent prizes) live on [AFC access constraints](afc-access-constraints),
+modelled on [CONMEBOL access constraints](conmebol-access-constraints). The
+oracle audits the field after every AFC draw. No club on two dates is
+[Fixtures constraints](Fixtures-constraints).
 
 ## For agents
 
