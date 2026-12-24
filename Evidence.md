@@ -6,6 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2419 Custom competitions: seven-step competition builder | in progress (PR #2458 open) | [evidence/issue-2419](evidence/issue-2419) |
 | #2450 Live AFC table bands are not restored when a save is reloaded | in progress (PR #2457 open) | [evidence/issue-2450](evidence/issue-2450) |
 | #2431 CONMEBOL competitions never advance past the first round in live play | ready for review (merged #2454) | [evidence/issue-2431](evidence/issue-2431) |
 | #2418 Custom competitions: Main Menu door and list screen | ready for review (merged #2451) | [evidence/issue-2418](evidence/issue-2418) |
