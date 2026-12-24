@@ -29,13 +29,14 @@ $ gd-tools test --coverage --parallel 4 --timeout 240 \
     tests/test_league_surface_search.gd tests/test_multi_league.gd \
     tests/test_ui_floor_controls.gd tests/test_ui_league_drawer.gd \
     tests/test_ui_league_watch_confirm.gd tests/test_ui_start_board.gd \
-    tests/test_ui_state.gd
-Total: 522  Passed: 522  Failed: 0  Skipped: 0  Duration: 369.00s
-[OK] All 522 test(s) passed.
+    tests/test_ui_state.gd tests/test_ui_theme.gd \
+    tests/test_europe_stage_board.gd tests/test_ui_table_board.gd
+Total: 602  Passed: 602  Failed: 0  Skipped: 0  Duration: 412.58s
+[OK] All 602 test(s) passed.
 
 $ gd-tools coverage diff --patch --base origin/main --patch-fail-under 80
-TOTAL: 230 changed lines, 222 covered, 8 uncovered (97%)
-Patch coverage gate: PASS (97% vs 80% required)
+TOTAL: 254 changed lines, 244 covered, 10 uncovered (96%)
+Patch coverage gate: PASS (96% vs 80% required)
 
 $ python3 tools/lint/lint_arch.py
 arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
@@ -67,4 +68,4 @@ Phone 411×914 design space (2× capture) — wrapped watch-wins warning, sheet 
 
 ## Notes
 
-Formal verification is N/A per the issue (pure UI/UX layout, copy, resize and input behavior; no simulation invariants changed). The captures come from the real `scenes/main.tscn` with a generated season (seed 2470): the first desktop/phone pair follows Manchester United only and opens `STOP WATCHING?` from its League Hub `WATCH` chip; the warning pair follows both Ipswich Town and Manchester United, ticks `ALL FOR IPS`, and shows the watch-wins warning before confirming.
+Formal verification is N/A per the issue (pure UI/UX layout, copy, resize and input behavior; no simulation invariants changed). The captures come from the real `scenes/main.tscn` with a generated season (seed 2470): the first desktop/phone pair follows Manchester United only and opens `STOP WATCHING?` from its League Hub `WATCH` chip; the warning pair follows both Ipswich Town and Manchester United, ticks `ALL FOR IPS`, and shows the watch-wins warning before confirming. The shared `TickButton` change makes `ux-vlm` audit every catalogue screen, so the CI live captures for all 37 screens are stored beside this page as `images/issue-2470-<screen-id>.png` (for example [league-hub](images/issue-2470-league-hub.png)); two pre-existing short-row label overflows (`ChromeRhythm.row_baseline` and `EuropeStagePillView`) were fixed so that audit is clean.
