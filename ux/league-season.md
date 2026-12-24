@@ -662,7 +662,11 @@ YOUR CUSTOM CLUBS · TAP TO SELECT   | [ SEARCH CLUBS            ]
   and whatever bottom doors it owns (the table keeps its reading doors; the hub
   has none, so its body reaches the window's edge); the header, `BACK` and those
   doors stay fixed. Drag, wheel, trackpad pan and the scroll keys all move it
-  ([ux](ux) scroll contract).
+  ([ux](ux) scroll contract). An overflowing sheet ends 24 design units past its
+  last real item (the podium extent starts after its 6-unit top padding; the
+  desktop cup bracket ends at the last column's right edge and last tie's bottom
+  edge); a fitting sheet adds nothing and does not scroll
+  ([DR-20261224-07](dr-20261224-07)).
 - On a narrow sheet the zone legend moves up beside the title, because the bottom
   bar belongs to the three reading doors.
 - The `▶ PLAY` chip is 44×26 design units beside its goal, and the number keys

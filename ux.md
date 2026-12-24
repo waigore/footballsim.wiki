@@ -399,8 +399,15 @@ and a list never squeezes, clips or silently drops content to fit one window.
   starting a scroll on a row cannot open it.
 - Hit tests move with the content: a tap after a scroll hits the row drawn under
   the pointer, and a row scrolled under the header or past the bar hits nothing.
-- Reaching the end is the last row, and the scrollbar thumb ends where the
-  content ends.
+- Reaching the end of an overflowing body shows the last real item with exactly
+  24 design units of clear air below it (or right of it on a sideways axis),
+  measured from that item's outer edge and above any fixed bottom bar or footer.
+  Content that fits on an axis, including an exact fit, adds no trailing air and
+  does not scroll on that axis. Resize recomputes the scroll extent and clamps
+  the scroll position at once. A scrollbar thumb and any `MORE BELOW` cue track
+  that padded end. Fixed headers, chip/tab/step strips, popup dropdown lists and
+  the live match HUD are outside this rule; phone and desktop share it
+  ([DR-20261224-07](dr-20261224-07)).
 
 The encyclopedia ([ux/league-dashboard](ux/league-dashboard),
 [ux/team-dashboard](ux/team-dashboard)) follows this through its body; the

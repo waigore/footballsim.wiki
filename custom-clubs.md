@@ -133,6 +133,7 @@ style values. Every field can still be edited.
   up to three of them (and how many more) and warns they will no longer load.
 - The list scrolls by wheel, drag or arrow keys. Every door is at least 44 units
   tall on every screen size.
+- An overflowing list ends 24 design units past its last card (or unreadable-file row), and an overflowing editor form ends 24 design units past its last row; a fitting list or form adds nothing and does not scroll ([DR-20261224-07](dr-20261224-07)).
 
 ## Creator and editor
 

@@ -26,6 +26,7 @@
 - Wheel / trackpad pan / drag / `W`–`S` / arrows / `PgUp`–`PgDn` / `Home`–`End` scroll; the list is never paginated.
 - No hover-only control: every row and crumb is a tap, the footer prints the
   keys, and the body scrolls on touch.
+- An overflowing body leaves 24 design units of clear air past its last item (or past the right edge of the last column when it pans sideways); a fitting body adds nothing and does not scroll, and the scrollbar thumb tracks the padded end ([DR-20261224-07](dr-20261224-07)).
 
 ## States
 
