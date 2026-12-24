@@ -7,7 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #2415 Custom competition setups: format, validation, templates and store | ready for review (merged #2435, #2437) | [evidence/issue-2415](evidence/issue-2415) |
-| #2424 Data: Seed SPFL League One (SL1) & League Two (SL2), market rows and trimmed SCUP stubs | in progress (PR #2433 open) | [evidence/issue-2424](evidence/issue-2424) |
+| #2424 Data: Seed SPFL League One (SL1) & League Two (SL2), market rows and trimmed SCUP stubs | ready for review (#2433, #2441 merged) | [evidence/issue-2424](evidence/issue-2424) |
 | #2406 CI tier 2: gate failed on main | ready for review (merged #2409, #2408; tier-2 green on matching tree) | [evidence/issue-2406](evidence/issue-2406) |
 | #2397 Match-movement scoring smoke fails on main after the Swedish seed re-matched Ipswich and Man City cards | ready for review (merged #2408) | [evidence/issue-2397](evidence/issue-2397) |
 | #2405 ai-bench-report Poisson scoring smoke fails on main since the Swedish seed rebuild | ready for review (merged #2408; same root cause as #2397) | [evidence/issue-2405](evidence/issue-2405) |

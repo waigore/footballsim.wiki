@@ -1,7 +1,7 @@
 # Evidence — issue #2424
 
 - Issue: https://github.com/waigore/footballsim/issues/2424
-- PRs: https://github.com/waigore/footballsim/pull/2433 (in progress)
+- PRs: https://github.com/waigore/footballsim/pull/2433 (merged), https://github.com/waigore/footballsim/pull/2441 (merged)
 - Platform(s) exercised: Linux headless seed build, verification and Godot test suites; desktop and mobile share the rebuilt seed
 
 ## Expected
@@ -38,18 +38,25 @@ SCUP stubs: 10, all tier 5
 $ gd-tools test tests/test_scotland_seed.gd
 [OK] All 6 test(s) passed.
 
-$ python3 tools/lint/lint_market_rows.py
-market rows: OK (106 seeded competitions)
+$ gd-tools test tests/test_scotland_cup_refill.gd
+[OK] All 1 test(s) passed.
+SCUP R1 tier mix: SCUP 10 + SCH 10 + SL1 10 + SL2 10
+SLC  R1 tier mix: SL1 5 + SCH 10 + SPL 7
 
 $ python3 tools/constraints/check.py --domain season_geometry --check --print-summary
 23 predicates, 23 with tiers, 0 deferred, 0 plants, 0 controls
+C-GEOM-05 cup fields include SCUP 52 and SLC 27
+
+$ python3 tools/lint/lint_market_rows.py
+market rows: OK (106 seeded competitions)
 
 $ python3 tools/lint/lint_docs_words.py
 docs/data.md 500 ok
 
 $ python3 tools/lint/lint_pr_size.py --base origin/main --estimate
-PR size: 24 files (max 64), 483 churn (max 2880), 63 suites (max 80)
-estimate: under cap — OK to open one PR for this diff
+PR #2433 (seed): 21 files (max 64), 640 churn (max 2880), 35 suites (max 80)
+PR #2441 (cups): 5 files (max 64), 35 churn (max 2880), 31 suites (max 80)
+estimate: under cap — split into two PRs for the 8-minute shard budget
 ```
 
 ## Notes
@@ -57,5 +64,9 @@ estimate: under cap — OK to open one PR for this diff
 - `SL1` and `SL2` ship curated identities from `tools/seed/scotland_seed.py`
   with synthesised squads and generated 36-matchday quadruple round-robin
   fixtures; ESPN has no 2026/27 `sco.3` / `sco.4` field for this window.
+- The work landed in two PRs to stay inside the tier-1 8-minute shard budget:
+  #2433 carries the seed, rules template, pyramid and projection wiring;
+  #2441 carries the Scottish cup runtime maps, refill pools and the
+  `C-GEOM-05` cup-field oracle (SCUP 52, SLC 27).
 - The Wiki pages and Design Record are tracked on #2423 / #2422. The full
   lower play-off bracket, schedule handling and `C-GEOM-24` remain on #2425.
