@@ -353,9 +353,14 @@ supercup, and every UEFA club competition, with one set of rules:
 - On the hub the chip reads `WATCH` or `AUTO` and is always the switch; the
   followed club's name stays **gold** where the season lists clubs — the hub's
   fixture rows and both table readings, whichever league they belong to. Turning
-  Watch off on a followed tie raises a confirm: `THIS MATCH ONLY`, `ALL FOR`
-  each followed side, or `CANCEL`. Turning Watch on for one fixture leaves the
-  club preference as it was.
+  Watch off on a followed tie raises the `STOP WATCHING?` confirm
+  ([DR-20261224-05](dr-20261224-05)) with `THIS MATCH ONLY` (ticked by default)
+  and `ALL FOR <ABBR>` for each followed side (home then away), plus `CONFIRM`
+  and `CANCEL`. When both sides are followed and only one side is ticked, the
+  body warns `<HOME_ABBR> v <AWAY_ABBR> — <OTHER_ABBR> still prefers Watch, so
+  this match stays Watch.` because the watch-wins rule above keeps the fixture on
+  Watch until the other side also prefers Auto. Turning Watch on for one fixture
+  leaves the club preference as it was.
 - The Teams of Interest sheet carries a per-club `WATCH ALL` control beside
   `ALERTS` and `REMOVE`; it restores the club preference to Watch and re-arms
   every unplayed tie.

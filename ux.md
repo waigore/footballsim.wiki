@@ -150,6 +150,7 @@ thumb's room.
 | Fixture picker | `KICK OFF`, `RANDOM`, `MENU`, `LEAGUE` | 44–50 | 44–50 |
 | League hub | fixture row, its `AUTO` / `WATCH` door | 26, 22 | 48, 44 |
 | League hub | `SUGGEST WATCHES` | 20 | 44 |
+| Watch confirm | choice rows, `CONFIRM` / `CANCEL` doors | 44 | 44 |
 | League sheets | `BACK`, the header primary | 32 | 44 |
 | League table | its reading doors (`COMPACT`, `FULL`, `FORM`) | 38 | 44 |
 | Pre-match briefing | `BACK`, `SKIP`, `KICK OFF` / `CONTINUE` | 32 | 44 |
@@ -160,6 +161,13 @@ thumb's room.
 | Teams of Interest | a result or shortlist row, its `REMOVE` and `WATCH ALL` | 34, 26 | 48, 44 |
 | New League | a league or fixtures toggle | 40 | 44 |
 
+- Watch confirm (`STOP WATCHING?`): the choice rows (`THIS MATCH ONLY`,
+  `ALL FOR <ABBR>`) and the `CONFIRM` (danger) / `CANCEL` (plain) doors are 44
+  design units tall on desktop and phone. Desktop reads
+  `↑/↓ MOVE · ENTER SELECT · ESC CANCEL` and lets pointer hover highlight a row
+  or door without moving keyboard focus; touch reads
+  `TAP A CHOICE, THEN CONFIRM` and stays tap-only. `←`/`→`/`A`/`D` move between
+  `CONFIRM` and `CANCEL` while focus is on the door row ([DR-20261224-05](dr-20261224-05)).
 - Raising a row **re-centres its ink**; it never grows the type. A caption keeps
   its size and its lane, and the row's own band carries the extra air.
 - The picker **re-flows** its header on touch: the wordmark, the clubs ledger,

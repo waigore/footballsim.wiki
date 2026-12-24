@@ -517,10 +517,15 @@ YOUR CUSTOM CLUBS · TAP TO SELECT   | [ SEARCH CLUBS            ]
    clearing existing choices ([DR-20261217-02](dr-20261217-02)). A club on the **Teams of Interest**
    shortlist has its games on `WATCH` by default — league, cup and UEFA alike —
    and its name is gold wherever the season lists clubs. Turning Watch off on a
-   followed tie opens a confirm: `THIS MATCH ONLY`, `ALL FOR` each followed side
-   (both sides appear when both clubs are followed), or `CANCEL`. Turning Watch
-   on for one fixture skips the confirm and leaves the club preference as it
-   was. When a cup or UEFA round draws, its new ties install with interest
+   followed tie opens the `STOP WATCHING?` sheet ([DR-20261224-05](dr-20261224-05)):
+   its body reads `<HOME_ABBR> v <AWAY_ABBR> — choose how far this goes.`, or
+   `<HOME_ABBR> v <AWAY_ABBR> — <OTHER_ABBR> still prefers Watch, so this match
+   stays Watch.` when both sides are followed, only one `ALL FOR <ABBR>` row is
+   ticked and the other side still prefers Watch; the single-line choice rows are
+   `THIS MATCH ONLY` (ticked by default) and `ALL FOR <ABBR>` for each followed
+   side, home then away; the doors are `CONFIRM` (danger) and `CANCEL` (plain).
+   Turning Watch on for one fixture skips the confirm and leaves the club
+   preference as it was. When a cup or UEFA round draws, its new ties install with interest
    already re-synced, so a followed club's new tie takes its club default and,
    when on Watch, holds the clock. **Hold** a club's name — press and hold on
    touch, click and hold with a mouse — for its card (`FOLLOW <ABBR>` /
@@ -586,7 +591,7 @@ YOUR CUSTOM CLUBS · TAP TO SELECT   | [ SEARCH CLUBS            ]
 | Leave a watched match | `M`/`MENU` (or the hub's own door) → the season, while the rest of the match finishes and saves | Tap MENU |
 | Open a club's team page | Click a club row on the hub table or the full table | Tap the row |
 | Follow / unfollow a club | Hold a club's name (`FOLLOW` / `STOP FOLLOWING` on its card), or the team page's header door, while a season is open | Press and hold the name; tap the card's door, or the header door |
-| Turn a followed fixture to Auto | Click its `WATCH` chip, then choose `THIS MATCH ONLY`, `ALL FOR <ABBR>` for each followed side, or `CANCEL` in the confirm; `Enter` picks the focused choice and `Esc` cancels | Tap the `WATCH` chip, tap the choices (one or both sides), then `CONFIRM`; `CANCEL` leaves it on Watch |
+| Turn a followed fixture to Auto | Click its `WATCH` chip, then choose `THIS MATCH ONLY`, `ALL FOR <ABBR>` for each followed side, or `CONFIRM` / `CANCEL` in the `STOP WATCHING?` sheet; `↑`/`↓`/`W`/`S`/`Tab` cycle the choices and doors, `←`/`→`/`A`/`D` move between `CONFIRM` and `CANCEL` on the door row, `Space`/`Enter` picks the focused choice or door, and `Esc`/`Backspace` cancels. The hint reads `↑/↓ MOVE · ENTER SELECT · ESC CANCEL` | Tap the `WATCH` chip, tap the choices (one or both sides), then `CONFIRM`; `CANCEL` leaves it on Watch. The hint reads `TAP A CHOICE, THEN CONFIRM`; tapping the scrim does nothing |
 | Restore a club's Watch | Click `WATCH ALL` on the club's Teams of Interest row | Tap `WATCH ALL` |
 | Turn a followed fixture back to Watch | Click its `AUTO` chip; no confirm, and the club preference stays as it was | Tap the `AUTO` chip |
 | Star / unstar a player | Hold a player's name (`STAR PLAYER` / `REMOVE STAR` on its card), or tap the Player Wiki header star, while a season is open; the shortlist's `SEARCH PLAYERS` and `REMOVE` do the same | Press and hold the name; tap the card's door, the header star, or the sheet's `REMOVE` |
@@ -637,12 +642,13 @@ YOUR CUSTOM CLUBS · TAP TO SELECT   | [ SEARCH CLUBS            ]
   `BACK` / header primary, the Stats chips and month stepper, the calendar's day
   cells and month doors, the Teams of Interest and Players of Interest rows and
   their `REMOVE`/`WATCH ALL`/pager doors, the Player Wiki's compact 44×44 star
-  toggle, and
+  toggle, the Watch-confirm choice rows and `CONFIRM` / `CANCEL` doors (44 design
+  units on both desktop and phone), and
   the New League toggles and the table's three reading doors are laid at **44**
   design units or more; a desktop keeps its
   dense pitch ([DR-20261126-05](dr-20261126-05),
   [DR-20261128-02](dr-20261128-02), [DR-20261128-03](dr-20261128-03),
-  [UX](ux#tap-targets)).
+  [DR-20261224-05](dr-20261224-05), [UX](ux#tap-targets)).
 - The hub drops the table column on a short viewport, so the fixture list gets
   the width; the drawer door stays in the header, clear of the rows.
 - A result block splits its row into two equal event columns at every width,
