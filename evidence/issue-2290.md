@@ -8,7 +8,7 @@
 | #2291 | Wiki: AFC rules page, Design Record DR-20261223-02, prize tables and multi-cycle qualification | wiki | [evidence/issue-2291](evidence/issue-2291) |
 | #2292 | Data: seed ACLE/ACL2, East/West clubs and stubs, league regions toggle, AFC prize tables | #2413 | [evidence/issue-2292](evidence/issue-2292) |
 | #2293 | Sim: formats, zone-separated stages, cross-zone Finals, dynamic regeneration, NZ filter, prizes, live bands, Levain byes, formal verification | #2428, #2429, #2438, #2443, #2444, #2445, #2446, #2457, #2465 | [evidence/issue-2293](evidence/issue-2293) |
-| #2294 | UX: wizard toggle, AFC hub and stage tables/brackets, AFC Night cards, live bands, honours and ledger | #2434, #2444, #2447, #2457, #2463, #2465 | [evidence/issue-2294](evidence/issue-2294) |
+| #2294 | UX: wizard toggle, AFC hub and stage tables/brackets, AFC Night cards, live bands, honours and ledger | #2434, #2444, #2447, #2457, #2463, #2465, #2469 | [evidence/issue-2294](evidence/issue-2294) |
 
 - Platform(s) exercised: desktop 1600×900, phone 390×844/411×914, headless simulation and formal harness; Godot 4.7.
 

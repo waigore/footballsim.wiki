@@ -8,6 +8,7 @@
   - https://github.com/waigore/footballsim/pull/2457 — persist live table bands with the league rules
   - https://github.com/waigore/footballsim/pull/2465 — keep league rules and active bands when syncing
   - https://github.com/waigore/footballsim/pull/2463 — split the league UI suite under the per-suite timeout
+  - https://github.com/waigore/footballsim/pull/2469 — podium reads all confederation honours; AFC hub and stage QUALIFICATION open ACL Elite / ACL Two rules
 - Platform(s) exercised: desktop 1600×900 and phone 411×914 layouts; Godot 4.7; ux-vlm visual catalogue; gd-tools UI tests
 
 ## Expected
@@ -44,6 +45,32 @@ $ gd-tools test tests/test_afc_hub_ui.gd
 Total: 6  Passed: 6  Failed: 0  Skipped: 0  Duration: 4.06s
 [OK] All 6 test(s) passed.
 ```
+
+## Revision — honours and qualification rules
+
+The verification pass left two user-facing gaps, fixed in #2469:
+
+| Gap | Fix | Proof |
+|-----|-----|-------|
+| Continental Honours read European honours only, so ACL Elite and ACL Two champions never appeared | `LeagueSeasonState.build` and `LeagueSeasonSummary` now use `LeagueContinental.honours(save)` | `tests/test_afc_hub_ui.gd` (`test_the_continental_honours_podium_lists_both_afc_winners`) |
+| The AFC hub QUALIFICATION chip opened the wrong competition; the AFC stage chip opened an empty rules screen | `LeagueRulesDoors` resolves the first active AFC competition on `MODE_AFC`/`MODE_AFC_STAGE`; `CompetitionProjectionRules` and `CompetitionProjection` describe and project ACLE/ACL2 (rounds, zone notes, 36 and 31 entrants) | `tests/test_afc_hub_ui.gd` (`test_the_qualification_door_opens_the_afc_rules`, `test_the_afc_rules_screen_builds_its_rounds_and_field`); `tests/test_afc_projection.gd` (`test_the_afc_rules_describe_and_project_the_field`, `test_the_afc_rules_stay_valid_when_the_competitions_are_off`) |
+
+```text
+$ gd-tools test tests/test_afc_hub_ui.gd tests/test_league_rules_ui.gd tests/test_afc_projection.gd
+Total: 32  Passed: 32  Failed: 0  Skipped: 0
+
+$ gd-tools test --parallel 4 tests/test_afc_hub_ui.gd tests/test_afc_projection.gd \
+    tests/test_australia_season.gd tests/test_belgium_pyramid.gd \
+    tests/test_competition_projection.gd tests/test_competition_projection_rollover.gd \
+    tests/test_cup_season.gd tests/test_czech_barrage.gd tests/test_japan_market.gd \
+    tests/test_japan_ux.gd tests/test_korea_market.gd tests/test_korea_podium_ux.gd \
+    tests/test_league_rules_ui.gd tests/test_league_season.gd tests/test_market_prize.gd \
+    tests/test_norway_ux.gd tests/test_portugal_pyramid.gd tests/test_scotland_pyramid.gd \
+    tests/test_season_rollover.gd tests/test_turkey_ux.gd
+Total: 224  Passed: 224  Failed: 0  Skipped: 0
+```
+
+![Competition rules screen](images/ux-pr2469-8824655b-league-rules.png)
 
 ## Screens
 
