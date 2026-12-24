@@ -1,7 +1,7 @@
 # Evidence — issue #2470
 
 - Issue: https://github.com/waigore/footballsim/issues/2470
-- PR: https://github.com/waigore/footballsim/pull/2485
+- PR: https://github.com/waigore/footballsim/pull/2485 (merged)
 - Platform(s) exercised: desktop 1600×900 and phone 411×914 design space (2× capture), Godot 4.7.2; generated season seed 2470; real game scene via `scenes/main.tscn`; gd-tools headless test suite
 
 ## Expected
