@@ -37,11 +37,13 @@ a club being selected first ([DR-20261128-28](dr-20261128-28)).
 | `FORCE` | Deal inspector | Signs the deal skipping consent, cash and FFP; still refuses a closed window, and still signs a full-list player `ineligible` |
 | `BLOCK` | Deal inspector | Kills the deal and vetoes that player to that buyer for the rest of the window |
 | `REWRITE` | Deal inspector | Re-runs the whole validator pipeline; it can fail |
-| Currency | Settings | Switches the display between GBP, EUR and USD; no stored amount moves |
+| Currency | Settings | Switches the display between GBP, EUR, USD and AUD; no stored amount moves |
 | Follow a club | A club name | The long-press Teams of Interest card, unchanged. A **player** name does not raise it — the shortlist follows clubs only ([UX §Holding a club name](ux#holding-a-club-name)) |
 
 - God enters fees, wages and clauses **in the selected currency**; the value
   converts once to pounds.
+- The display currency is chosen in `Main menu → Settings`; the club FINANCES
+  block carries no currency switch ([DR-20261224-06](dr-20261224-06)).
 - Force, block and rewrite are never hover-only, and every one confirms its
   outcome in a sheet rather than a toast.
 

@@ -1,3 +1,8 @@
+## DR-20261224-06 — Display currency is switched in Settings, not on the club page
+- **Change:** the display currency moves off every club page's FINANCES block into a fourth `CURRENCY` row in `Main menu → Settings`, generated from `data/market_rules.json` in default-first order (`£ GBP`, `€ EUR`, `$ USD`, `A$ AUD`), writing only `ui/currency`; stored pounds and rules stay unchanged.
+- **Impact:** Wiki: Finances, UX — Settings, UX, UX — Transfer hub, Design Records, Design Changelog, evidence/issue-2484; code: `market_currency.gd`, `prefs.gd`, `wiki_team_finance.gd`, `wiki_doors.gd`, `wiki_screen_sync.gd`, `shell_ui_state.gd`, `app_shell*.gd`, `settings_*.gd`, tests; issue #2484.
+- **Record:** [DR-20261224-06](dr-20261224-06)
+
 ## DR-20261224-05 — Watch-confirm sheet names its title, choices, door roles and watch-wins warning
 - **Change:** Turning Watch off on a followed fixture shows `STOP WATCHING?`, a wrapping body (`<HOME> v <AWAY> — choose how far this goes.`, or the two-followed-sides warning `<HOME> v <AWAY> — <OTHER> still prefers Watch, so this match stays Watch.` when only one side is chosen and the other still prefers Watch), single-line `THIS MATCH ONLY` and `ALL FOR <ABBR>` rows, `CONFIRM` (`DANGER`) and `CANCEL` (`PLAIN`) doors, 44-unit rows and doors, reading-floor type, clamped width, Left/Right door focus, desktop hover and touch tap-only hints.
 - **Impact:** Wiki: UX — League season, UX (Tap targets table), Season, Design Records, Design Changelog, Evidence; code: `LeagueWatchConfirm`, `LeagueWatchConfirmView`, `TickButton`, `LeagueSeasonDoors.followed_sides`, `LeagueScreen`; issue #2470.

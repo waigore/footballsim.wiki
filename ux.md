@@ -18,7 +18,7 @@ the state bus, and the canvas allowlist — is [DR-20261128-37](dr-20261128-37).
 |--------|------|---------|
 | Main menu | [ux/main-menu](ux/main-menu) | Cold-start entry: Start Sim, Resume, Settings, Quit |
 | Custom clubs | [custom-clubs](custom-clubs#custom-clubs-screen) | List, create, edit, duplicate and delete custom clubs; nine-step editor |
-| Settings | [ux/settings](ux/settings) | Menu music volume, the match HUD show/hide switch and the match view (Highlights / Goals only / Full Match), persisted in `user://` |
+| Settings | [ux/settings](ux/settings) | Menu music volume, the match HUD show/hide switch, the match view (Highlights / Goals only / Full Match) and the display currency (GBP / EUR / USD / AUD), persisted in `user://` |
 | Fixture picker | (documented on the match page) | Choose the two clubs and kick off; doors to the encyclopedia |
 | Match viewer | [ux/match-screen](ux/match-screen) | Watch the simulated match as a broadcast |
 | League dashboard | [ux/league-dashboard](ux/league-dashboard) | Table, leaders, clubs, results |
@@ -43,7 +43,7 @@ _(none yet — add `ux/flows/<name>` and link here)_
 |------|------|---------|
 | Cold start → match | this page | menu → Start Sim → fixture picker → KICK OFF → match |
 | Back out | this page | match → `M`/`MENU` → menu; `Esc` → quit confirm; the phone's Back key takes the same steps, one per press |
-| Prefs: music level, match HUD, match view | [ux/settings](ux/settings) | menu → settings → back |
+| Prefs: music level, match HUD, match view, display currency | [ux/settings](ux/settings) | menu → settings → back |
 | Browse the encyclopedia | this page | picker or match → league / club / player → back stack |
 | Play a league season | [ux/league-season](ux/league-season) | menu → New League → wizard → hub → Continue/report → podium |
 | Follow a domestic cup | [ux/cups](ux/cups) | hub → left panel `CUPS` → cup hub → draw / bracket → watch / report → podium |
@@ -55,7 +55,8 @@ _(none yet — add `ux/flows/<name>` and link here)_
 **Cold-start flow.** Launch opens the [main menu](ux/main-menu), not the fixture
 picker. **Start Sim** opens the picker; its **Back** returns to the menu, and
 **KICK OFF** closes the menu shell and stops the menu music. **Settings** is the
-only prefs surface — the menu music level and the match HUD switch; **Quit** and
+only prefs surface — the menu music level, the match HUD switch, the match view
+and the display currency; **Quit** and
 `Esc` always raise a confirm first. From the match, the bar's `MENU` door (or
 `M`) returns to the menu with the match paused and `RESUME MATCH` waiting as the
 gold door under `Enter` ([DR-20261126-19](dr-20261126-19)); `Esc`

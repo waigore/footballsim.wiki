@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261224-06](dr-20261224-06) | Display currency is switched in Settings, not on the club page | accepted | presentation + player-agency |
 | [DR-20261224-05](dr-20261224-05) | Watch-confirm sheet names its title, choices, door roles and watch-wins warning | accepted | presentation + player-agency |
 | [DR-20261224-04](dr-20261224-04) | League saves are pure simulation: snapshot tables and provenance stay out, and sim-only encyclopedia and valuation read one source | accepted | god-mode-season + architecture |
 | [DR-20261224-03](dr-20261224-03) | Readable wiki development charts and sim-generated career-stage example curves | accepted | presentation + rules-fidelity |

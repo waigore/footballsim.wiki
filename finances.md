@@ -4,7 +4,8 @@ Every club holds cash, a reputation and a ledger: every movement of money in the
 market is a row, and nothing moves by a side effect. The screens live in
 [UX — Transfer hub](transfer-hub). Currency display and the FFP measure are
 recorded in [DR-20261128-24](dr-20261128-24) and
-[DR-20261128-29](dr-20261128-29).
+[DR-20261128-29](dr-20261128-29); the Settings currency switch is
+[DR-20261224-06](dr-20261224-06).
 
 ## One pound, four displays
 
@@ -25,12 +26,16 @@ per-club or per-association currency and no live exchange rate.
   currency. The value converts once to base units, rounded half-up, and the deal
   records the entered amount, its currency and the rate.
 - **Rules stay in pounds.** FFP thresholds, wage budgets, valuation bands and
-  prize money are evaluated in pounds, so compliance is identical in all three
+  prize money are evaluated in pounds, so compliance is identical in all four
   settings. The display setting can never make a club compliant.
-- **Where the player switches it** — the club page's FINANCES block carries a
-  GBP / EUR / USD door row beside the ledger tail, with the active code lit.
-  A press re-renders the block and the tail at the new setting; nothing stored
-  moves.
+- **Where the player switches it** — `Main menu → Settings` carries a
+  `CURRENCY` row below `MATCH VIEW`, with one segment per configured code in
+  default-first order: `£ GBP`, `€ EUR`, `$ USD`, `A$ AUD` (generated from
+  `data/market_rules.json`, never a hard-coded list). The active code is gold;
+  clicking or tapping another segment writes only `ui/currency` and re-renders
+  every money surface at the new setting. Nothing stored moves. Club pages no
+  longer carry a currency row in their FINANCES block
+  ([DR-20261224-06](dr-20261224-06)).
 
 ## Club finance
 
@@ -220,8 +225,10 @@ A domestic rolling **three-year** test. A club's measure is
 ## What the player reads
 
 The club's **FINANCES** block shows cash, wage bill, FFP headroom, reputation and
-the ledger tail, with a GBP / EUR / USD switch beneath it, plus **IN ARREARS**
-and the shortfall while the flag is set. While a club is over the line it adds
+the ledger tail, plus **IN ARREARS**
+and the shortfall while the flag is set. The block carries no currency switch;
+the display currency is chosen in `Main menu → Settings`. While a club is over
+the line it adds
 **EMBARGO · HEADROOM <amount>**; after a book and before apply it adds
 **PENDING −<points> · NEXT SEASON** and a **CLEAR PENDING** door (both rows
 appear when both are true, embargo first). The deal inspector
@@ -244,7 +251,7 @@ no money at all.
   stubs under `scripts/sim/market/`, the currency formatter in `scripts/data/`.
 - Rules landed by #439; code by #442 (L3), #449 (L10) and their siblings.
 - Shipped in L3 (#442): the opening envelope, gate and month stubs, the prize
-  and TV curve at rollover, amortisation, the GBP/EUR/USD display and the club
+  and TV curve at rollover, amortisation, the four-currency display and the club
   page's FINANCES block.
 - Shipped in L4 (#597): prize by competition — the league place curve without a
   TV twin line, cup and supercup round pots plus the champion share paid as each
@@ -265,7 +272,7 @@ Copa Libertadores, Copa Sudamericana, and Recopa Sudamericana pay dedicated priz
 
 ## Australian salary cap, AUD display and windows (DR-20261222-03)
 
-- **Fixed AUD conversion:** `1 GBP = AUD 2.00` in `data/market_rules.json` (`A$3,000,000 = £1,500,000` exact integer pounds, zero rounding drift). `AUD` (`A$`) joins `GBP / EUR / USD` on the club FINANCES currency bar while stored ledger amounts stay in GBP. The `ALM` salary-cap line always renders the statutory `A$3.0M` ceiling and A$ headroom regardless of global display currency.
+- **Fixed AUD conversion:** `1 GBP = AUD 2.00` in `data/market_rules.json` (`A$3,000,000 = £1,500,000` exact integer pounds, zero rounding drift). `AUD` (`A$`) joins `GBP / EUR / USD` in the Settings `CURRENCY` row while stored ledger amounts stay in GBP. The `ALM` salary-cap line always renders the statutory `A$3.0M` ceiling and A$ headroom regardless of global display currency.
 - **A$3.0m hard cap + 1 marquee:** Enforced at the registration layer ([Registration and associations](registration)) separately from `club_finance.wage_budget` (`C-WAGE-01`). All other salary-cap concessions are removed. Seeded `ALM` clubs open compliant at or under `£1,500,000` net of 1 marquee. Over-cap signings land unregistered (`salary_cap`) rather than refused as deals; persistent breaches at season settle book a **−6 pt** next-season penalty.
 - **Champions bonus:** Regular-season league prize money pays by final regular-season rank at settle; the Grand Final winner earns an additional Champions bonus (20% of the league pool) when `FINALS_GF` settles.
 - **Transfer windows (Football Australia):** `24 June – 15 September 2026` and `12 January – 8 February 2027` (same month-days in generated seasons); free agents any time.

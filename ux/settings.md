@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Purpose** | Adjust the menu music level, the match HUD's chrome and the match view |
+| **Purpose** | Adjust the menu music level, the match HUD's chrome, the match view and the display currency |
 | **Entry** | Main menu → **Settings** |
 | **Exits** | **Back** / `Esc` → main menu |
 | **Rules** | None — audio and presentation preferences only |
@@ -15,6 +15,7 @@
 | Card, first row | `MENU MUSIC` with the current percentage, a `−` / `+` step pair and a draggable track |
 | Card, second row | `MATCH HUD` with an `ON` / `OFF` switch and the line `ON SHOWS THE BARS · SCORE AND MATCH CARDS STAY`, so the caption and the switch agree on what `ON` means ([DR-20261125-13](dr-20261125-13), [DR-20261126-11](dr-20261126-11)) |
 | Card, third row | `MATCH VIEW` and three segments — `HIGHLIGHTS`, `GOALS ONLY`, `FULL MATCH` — the chosen one in gold with a rule under it ([DR-20261125-20](dr-20261125-20)) |
+| Card, fourth row | `CURRENCY` below `MATCH VIEW`, separated by the same hairline divider, with one segment per configured code in default-first order — `£ GBP`, `€ EUR`, `$ USD`, `A$ AUD` — generated from `data/market_rules.json`; the saved code is gold ([DR-20261224-06](dr-20261224-06)) |
 | Footer hint | `0% MUTES THE MENU MUSIC · CROWD IS UNAFFECTED` under the volume track |
 | Back | Top-left `‹ BACK` door (44 units tall) |
 
@@ -25,6 +26,7 @@
 | Set volume | Click or drag the track; `←`/`A` and `→`/`D` step by 10% | Drag the track, or tap `−` / `+` |
 | Show/hide the match HUD | Click the `MATCH HUD` switch | Tap the switch |
 | Set the match view | Click a `MATCH VIEW` segment, or `1` / `2` / `3` | Tap a segment |
+| Set the display currency | Click a `CURRENCY` segment | Tap a segment |
 | Back | Click `BACK`, or `Esc` | Tap `BACK` |
 
 ## Behaviour
@@ -51,20 +53,33 @@
   match behind the sheet follows at once, the same way the `MATCH HUD` switch
   does. `1` / `2` / `3` pick the same three views while the sheet is open. The key
   line is printed under each caption on desktop metrics and left out on touch.
-- **The rows fit the card.** A wide card keeps `MATCH VIEW` on the segments'
-  line; a narrow (portrait) card stacks the title above them. On a short design
-  space the card starts higher and the rows compress: the volume hint, the
-  track's `0` / `100` end labels and the row dividers drop before any control
-  falls below the 44-unit tap floor.
-- The three preferences share one file, and each save edits only its own key, so
-  changing the volume never resets the HUD choice or the match view, or the other
-  way round.
+- **Display currency.** The four segments are the global display preference:
+  `£ GBP` (default), `€ EUR`, `$ USD` and `A$ AUD`, in the order
+  `MarketCurrency.ordered_codes()` returns (default first, then the
+  `data/market_rules.json` declaration order). The row opens on the saved code
+  and writes only `ui/currency` as soon as a segment is picked; the highlight
+  moves at once and every money figure across club, player, transfer, podium and
+  custom-club screens re-renders in the chosen currency. Stored amounts, deal
+  conversion and every rules check stay in integer pounds; A-League salary-cap
+  lines stay in `AUD`. An unknown code is ignored; a missing, corrupt or unknown
+  stored value falls back to `GBP`. There is no keyboard shortcut — currency is
+  chosen by clicking or tapping its segment.
+- **The rows fit the card.** A wide card keeps `MATCH VIEW` and `CURRENCY` on
+  their segments' lines; a narrow (portrait) card stacks each title above its
+  buttons. On a short design space the card starts higher and the rows compress:
+  the volume hint, the track's `0` / `100` end labels and the row captions drop,
+  and card padding and row gaps tighten, before any control falls below the
+  44-unit tap floor. The card always sits at least 8 units below the `SETTINGS`
+  title and ends at least 12 units above the bottom edge.
+- The four preferences share one file, and each save edits only its own key, so
+  changing the volume, HUD choice, match view or currency never resets the
+  others.
 - The launcher's `--clear-cache` wipes the userdata folder, including this file.
 
 ## Platform notes
 
-- The card, its three rows, the track, the switch and the segments are derived
+- The card, its four rows, the track, the switch and the segments are derived
   from the design viewport, so the phone overlay gets the same layout at 44-unit
   tap targets.
 - No hover-only affordance: the track is draggable, and the step doors, the
-  switch and the view segments are tappable.
+  switch, the view segments and the currency segments are tappable.
