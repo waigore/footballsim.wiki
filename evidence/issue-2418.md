@@ -1,7 +1,7 @@
 # Evidence — issue #2418
 
 - Issue: https://github.com/waigore/footballsim/issues/2418 — Main Menu door and Custom Competitions list screen (container #2414).
-- PR: [#2451](https://github.com/waigore/footballsim/pull/2451) — `CUSTOM COMPETITIONS` menu door (`K`), list screen, save-aware delete and the `custom_competitions` save-meta read.
+- PR (merged, squash `7a9f6162`): [#2451](https://github.com/waigore/footballsim/pull/2451) — `CUSTOM COMPETITIONS` menu door (`K`), list screen, save-aware delete and the `custom_competitions` save-meta read.
 - Rules: [Custom competitions](Custom-Competitions).
 - Platform(s) exercised: Godot 4.7 desktop capture at 1600×900 and phone portrait capture at 411×914 (touch, real phone density), plus headless tests at 1600×900, 913×411, 411×914 and 400×820.
 
@@ -33,6 +33,7 @@ example, attached below the National League). The cup card reads
 | `tests/test_ui_custom_competitions.gd` | menu door and `K`/Esc, empty state, builder hook, card summaries (attach below, replace tier, cup, supercup, dangling link), duplicate, delete naming 3 saves "and 2 more" from planted `custom_competitions` save meta, unreadable files, 44 px phone doors, wheel/drag/key scroll |
 | Local run, 4 suites (`test_ui_custom_competitions`, `test_ui_custom_clubs`, `test_menu_nav`, `test_ui_menu_screen`) | **96 tests passed**; patch coverage **95%** (gate 80%) |
 | Static lints, `select_impacted_tests --check-complete`, `lint_pr_size --estimate` | green |
+| CI on PR #2451 | `static-lints`, `constraints-lint`, `tests` (both shards), `build`, `e2e-smoke`, `ai-bench-report`, `ux-vlm` all green |
 
 ## Notes
 
