@@ -1,7 +1,12 @@
 # Evidence — issue #2476
 
 - Issue: https://github.com/waigore/footballsim/issues/2476
-- PRs: [#2480](https://github.com/waigore/footballsim/pull/2480)
+- PRs (all merged):
+  - [#2480](https://github.com/waigore/footballsim/pull/2480) — repository doors and simulated market valuation
+  - [#2488](https://github.com/waigore/footballsim/pull/2488) — real-fixture loader guard while bound
+  - [#2498](https://github.com/waigore/footballsim/pull/2498) — save isolation, v26→v27 migration, custom-club excision and `C-SETUP-12`
+  - [#2499](https://github.com/waigore/footballsim/pull/2499) — save-context encyclopedia pages and footer
+  - [#2505](https://github.com/waigore/footballsim/pull/2505) — Season 2+ rollover generates schedules
 - Platform(s) exercised: Godot 4.7 desktop capture at 1600×900 and portrait phone capture at 412×914 (touch), plus headless suites at desktop and phone sizes.
 
 ## Expected
@@ -50,5 +55,5 @@ python tools/constraints/domain_league_setup.py --plants --print-summary
 ## Notes
 
 - Wiki follow-up complete: [Season](season), [Market AI](market-ai), [UX — League dashboard](ux/league-dashboard), [UX — Team dashboard](ux/team-dashboard), [UX — Player dashboard](ux/player-dashboard), [League setup constraints](League-setup-constraints); [DR-20261224-04](dr-20261224-04) added, superseding snapshot-in-save notes in [DR-20261125-08](dr-20261125-08), with Design Records index and Design Changelog prepended.
-- Code/tests: `LeagueSaveIsolation` strips the six banned tables and three metadata keys on create and v26 → v27 migration with `VACUUM`; `REAL FIXTURES` installs Season 1 from the seed and rolls to generated Season 2 schedules; bound repository doors and valuation read simulated data only; custom-club excision operates on live sim tables; `docs/data.md` aligned.
+- All PRs merged into `main`. Code/tests: `LeagueSaveIsolation` strips the six banned tables and three metadata keys on create and v26 → v27 migration with `VACUUM`; `REAL FIXTURES` installs Season 1 from the seed and rolls to generated Season 2 schedules; bound repository doors and valuation read simulated data only; custom-club excision operates on live sim tables; `docs/data.md` aligned.
 - Formal verification: `C-SETUP-09` updated; `C-SETUP-12` added in the registry, prose mirror and wiki; named checks and planted-defect proofs in `tests/test_league_rules.gd`, `tests/test_league_save.gd`, `tests/test_season_rollover.gd`, `tests/test_wiki_season.gd`, `tests/test_fixture_calendar.gd`, `tests/test_custom_club_placement.gd`.
