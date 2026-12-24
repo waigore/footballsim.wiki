@@ -14,18 +14,25 @@ mechanics source of truth; the screens live in
 | Owner | Holds |
 |-------|-------|
 | Shipped game | `data/pl_seed.sqlite` — fifty-six leagues across twenty-six nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish and Swedish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)) |
-| Each named save (`user://saves/<slug>.sqlite`) | a full copy of the seed plus `save_meta`, `save_competition`, `league_rules` (one row per active competition), `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` |
+| Each named save (`user://saves/<slug>.sqlite`) | the seed's identity and rules only — `competition`, `club`, `competition_member`, `player`, non-snapshot `metadata` keys — plus the classified starting-prior tables (`club_zone`, `uefa_access_rank`, `conmebol_club_ranking`, `afc_club_order`, `uefa_club_prior`, `uefa_association_prior`, `uefa_rank_prior`, `promedio_prior`), `save_meta`, `save_competition`, `league_rules` (one row per active competition), and every simulated season table: `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` and the archive, contract, market, finance, job and development tables. Never `table_row`, `fixture`, `season_stat`, `career_stat`, `sim_player_stat`, `sim_club_stat`, nor `metadata` keys `snapshot_date`, `source`, `ratings_source` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
 standings at its snapshot date (25 Nov 2026: eleven games in for the Premier
 League, twelve or thirteen for La Liga) and its fixtures
-carry the results already played. Real mode imports the pairings and dates and
-clears those results, so a new save still starts at gameweek one. The club set
-follows the real league — see [DR-20261124-05](dr-20261124-05).
+carry the results already played. Season 1 `REAL FIXTURES` imports the pairings
+and dates from the seed before the save is written and clears those results, so
+a new save still starts at gameweek one; Season 2+ rollovers generate fresh
+schedules from each division's live clubs. The club set follows the real league
+— see [DR-20261124-05](dr-20261124-05).
 
-A save is created from the seed and never reads it again. Regulations are copied
-into the save at creation, so a later seed refresh or rule change cannot rewrite
-a season in progress. Single-match mode keeps using the cached seed.
+`LeagueSaveIsolation` strips the six snapshot and unbound-sandbox tables and the
+three provenance metadata keys on create and on the v26 → v27 migration, then
+`VACUUM`s the file; v26 saves migrate on open, and older saves keep the
+new-save message. A save is created from the seed's identity and rules only and
+never reads the seed again after creation. Regulations are copied into the save
+at creation, so a later seed refresh or rule change cannot rewrite a season in
+progress. Single-match mode and the unbound encyclopedia keep using the cached
+seed ([DR-20261224-04](dr-20261224-04)).
 
 ## Competitions
 
@@ -434,7 +441,7 @@ CI.
 
 | Mode | Build |
 |------|-------|
-| Real | Each active competition imports its own snapshot pairings and dates, results cleared. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). |
+| Real | At Season 1 creation, each active competition reads its shipped snapshot pairings and dates from the seed (before the save file is written) and installs them as unplayed `league_fixture` rows; the `fixture` table is never kept in the save. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). From Season 2, a real-mode save generates fresh schedules (`generated`) from each division's live club list. |
 | Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. A calendar-year competition (Norway's pair) spreads the same double round-robin from March to November. The Championship plays a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
@@ -1924,28 +1931,36 @@ two countries coexist in one save. See [DR-20261126-17](dr-20261126-17).
 
 The club, player and competition pages read the save while it is open: each
 competition's own standings, its played fixtures, its scorer chart and each
-player's own line (apps, goals, assists, cards). The real-world snapshot keeps
-its own sections, labelled `SNAPSHOT`, so a page never shows a season table
-beside snapshot results. The season keeps no per-match shots for an auto
-result, which is synthetic; it does store a competitive appearance rating in
-`player_form` for the Player Wiki ([Players of Interest](#players-of-interest)). See
-[DR-20261125-08](dr-20261125-08); the per-competition hub is
-[DR-20261126-01](dr-20261126-01).
+player's own line (apps, goals, assists, cards). While a save is bound there is
+no `SNAPSHOT`, `REAL DATA`, `THE SNAPSHOT ENDS HERE` or snapshot date chrome:
+the footer reads `SAVE · <D/MMM/YYYY>` from the save clock. Competitions not in
+the save say `NOT SIMULATED IN THIS SAVE` instead of falling back to snapshot
+tables, and empty active blocks carry explicit notes. Without a save open the
+encyclopedia still reads the real-world snapshot with its `SNAPSHOT` labels.
+The season keeps no per-match shots for an auto result, which is synthetic; it
+does store a competitive appearance rating in `player_form` for the Player Wiki
+([Players of Interest](#players-of-interest)). See
+[DR-20261125-08](dr-20261125-08) and [DR-20261224-04](dr-20261224-04); the
+per-competition hub is [DR-20261126-01](dr-20261126-01).
 
 A player page also reads the season **match by match**: under his season line,
-`IN FOOTBALLSIM · MATCH BY MATCH` lists the fixtures he scored, assisted, was
-booked or was hurt in, newest first, with the day, the gameweek, the opponent and
-the score. It is the same `match_event` rows the report and the goal clips read,
-so a game the player watched and one the save auto-settled show the same kinds:
-a watched goal is written with the helper the engine validated, so it carries its
-`1 ASSIST` cell as an auto goal does. The season line stays the total; the log is
-where it came from ([DR-20261127-10](dr-20261127-10),
-[DR-20261128-19](dr-20261128-19)).
+`MATCH BY MATCH` lists the fixtures he scored, assisted, was booked or was hurt
+in, newest first, with the day, the gameweek, the opponent and the score. The
+save player page shows `FORM` (when played), `SEASON · <label>`, `CAREER`,
+`CAREER BY CLUB` / `TRANSFER HISTORY` when non-empty, then `MATCH BY MATCH`,
+and drops the old `IN FOOTBALLSIM · SEASON` duplicate. It is the same
+`match_event` rows the report and the goal clips read, so a game the player
+watched and one the save auto-settled show the same kinds: a watched goal is
+written with the helper the engine validated, so it carries its `1 ASSIST` cell
+as an auto goal does. The season line stays the total; the log is where it came
+from ([DR-20261127-10](dr-20261127-10), [DR-20261128-19](dr-20261128-19)).
 
 A club page also reads the season **ahead**: `RESULTS` are the games already
 played, and `NEXT FIXTURES` are the ones still to come, soonest first, from the
-open season's clock or the snapshot's remaining schedule — an unplayed fixture
-never reads as a `0 – 0` result ([DR-20261125-10](dr-20261125-10)).
+open season's clock — an unplayed fixture never reads as a `0 – 0` result, and
+an inactive competition reads `NOT SIMULATED IN THIS SAVE`. With no save open
+the page reads the snapshot's remaining schedule instead
+([DR-20261125-10](dr-20261125-10)).
 
 A club page also draws the season's **shape**: `POSITION · n FIXTURE DAYS` charts
 the club's place after every day the competition has played, from the open

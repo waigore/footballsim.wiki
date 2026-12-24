@@ -9,7 +9,8 @@ simulated, which includes every league above it. Region grouping, the floor
 map and the create payload are all derived from data, so a mistake there is a
 data error, not a drawing error. Setup has no settle or rollover commit, so
 these predicates are proved by the registry lint and the unit proofs in the
-wizard suites rather than a runtime oracle hook.
+wizard suites; the save-isolation and simulated-valuation rule (`C-SETUP-12`)
+also runs through the `save_isolation` oracle scope.
 
 A floor means exactly `LeagueTiers.close_up` of that league: the chosen tier
 and every tier above it, in published order. Cups follow the nation, never a
@@ -26,9 +27,10 @@ even while its old choice is remembered.
 | C-SETUP-06 | Every valid custom club file has a unique UUID v4 id matching its file name, the custom club format and a supported version, 18 to 35 players with at least 2 goalkeepers, unique shirt numbers 1 to 99, canonical roles, ages 16 to 42, heights 160 to 210 cm and sub-stats 1 to 99. | A, B |
 | C-SETUP-07 | Stature default finances sit inside the target competition's revenue formula at the smallest and largest seeded capacity, academy defaults are 1 to 5 and never drop as stature rises, and finance overrides are applied last, verbatim. | A, B |
 | C-SETUP-08 | Custom club placement keeps every competition's club count, places each custom club and replaces each slot at most once, and only replaces non-stub clubs in the save's active domestic leagues. | A, B |
-| C-SETUP-09 | After the placement rewrite no player of a replaced club, nor any of their season, career or sim stats, remains in the save, and each replaced slot is seated and contracted only to its custom manager. | A, B |
+| C-SETUP-09 | After the placement rewrite no player of a replaced club, nor any of their live simulated stat, archive, history or form rows, remains in the save, and each replaced slot is seated and contracted only to its custom manager. | A, B |
 | C-SETUP-10 | Every save_meta custom_clubs entry resolves to a readable, schema-valid file with a matching id and supported version before load succeeds; a missing or invalid file blocks the load with an error naming the club, and fingerprint drift only raises a notice without changing the save. | A, B |
 | C-SETUP-11 | Every custom competition file has a unique UUID v4 id matching its file name, the custom competition format and a supported version, a known kind, identity, link mode and parent (a bottom shipped tier or an acyclic saved custom league), zero promotion places with no league above and zero relegation, playoff and playout places with no league below, continental places only when it replaces a shipped tier, a participant list matching the league size with each club listed once and only shipped clubs claimed, and cup rounds that pair every club down to a single final. | A, B |
+| C-SETUP-12 | Every created or migrated league save contains none of the real-world snapshot or unbound sandbox tables (season_stat, career_stat, table_row, fixture, sim_player_stat, sim_club_stat) and none of the snapshot provenance metadata keys (snapshot_date, source, ratings_source); in a bound save, market valuation's form multiplier reads only the save's simulated season stats and returns 1.0 when simulated appearances are zero. | A, B |
 
 ## Checker
 
@@ -39,15 +41,17 @@ python tools/constraints/domain_league_setup.py --prove --print-summary
 python tools/constraints/domain_league_setup.py --oracle scripts/sim/league/league_setup_constraints.gd
 ```
 
-`--prove` runs the three predicates over the shipped `data/league_regions.json`
+`--prove` runs the shipped predicates over the shipped `data/league_regions.json`
 and every plant override, so a plant that should be caught must be caught and
 the clean seed must stay green. The GDScript oracle carries the same rules for
-the editor and the wizard; the wizard suites prove the payload rule.
+the editor and the wizard; the wizard suites prove the payload rule and the
+`save_isolation` plants prove the save boundary.
 
 Decisions: [DR-20261203-10](dr-20261203-10); custom clubs
 (C-SETUP-06 to C-SETUP-10) [DR-20261222-04](dr-20261222-04), see [Custom clubs](custom-clubs);
 custom competitions (C-SETUP-11) [DR-20261224-01](dr-20261224-01), see
-[Custom competitions](Custom-Competitions).
+[Custom competitions](Custom-Competitions); save isolation and simulated
+valuation (C-SETUP-12) [DR-20261224-04](dr-20261224-04), see [Season](season).
 
 ## For agents
 
@@ -65,6 +69,12 @@ custom competitions (C-SETUP-11) [DR-20261224-01](dr-20261224-01), see
   {...}, "load_cases": [...]})`; the Python mirror runs them under `--prove`, and
   `tests/test_custom_club_placement.gd` fuzzes 64 placement sets and 24 file
   states over a real created save.
+- C-SETUP-12: `scan("save_isolation", {"save_isolation": {"tables": [...],
+  "meta": [...]}, "valuation_cases": [...]})`; `--prove` runs the snapshot-table,
+  snapshot-metadata, real-world-form and clean-save plants in
+  `data/league_setup_plants.json`, and `tests/test_league_save.gd` plus
+  `tests/test_save_isolation.gd` prove creation, v26 migration, bound doors and
+  valuation form.
 - Tier C: none. An Alloy partition model may be added later with a plant
   carrying `alloy.broken` in the same change.
 - Do not carry IDs in `.gd` comments; the registry is the machine view.

@@ -27,6 +27,12 @@ and position:
   wage × 1.05 — a renewal never cuts a wage.
 - Every band, multiplier and boundary is pinned by a unit test at its edge,
   because the band table is the whole valuation.
+- **Form is the save's own.** The form multiplier reads `matches` with an `apps`
+  fallback and, while a save is bound, uses only the player's simulated season
+  line from `league_player_stat`; zero simulated appearances return neutral
+  `1.0`, so real-world form never moves a simulated value or wage ask. Unbound
+  pages still read the snapshot season
+  ([DR-20261224-04](dr-20261224-04)).
 
 ## Shortlists and needs
 

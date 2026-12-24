@@ -11,13 +11,13 @@
 
 | Region | Contents |
 |--------|----------|
-| Top bar | `‹ BACK`, `✕`, snapshot label | The top bar also carries the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)).
-| Header | `PREMIER LEAGUE · 2026-27`, club count and snapshot date. On a phone the title shares the door row and the competition index becomes the header's own strip, so the body keeps the table ([DR-20261128-06](dr-20261128-06)) |
+| Top bar | `‹ BACK`, `✕`. The top bar also carries the global search field, centred and clear of the doors ([UX §Global search](ux#global-search)). |
+| Header | `PREMIER LEAGUE · 2026-27`, club count, and while a save is bound the state — `<N> CLUBS · IN PLAY`, `COMPLETE` or `NOT IN THIS SAVE` — with no snapshot label or date; with no save open, the snapshot date. On a phone the title shares the door row and the competition index becomes the header's own strip, so the body keeps the table ([DR-20261128-06](dr-20261128-06)) |
 | Crumb trail | Earlier pages; each crumb is a tap target, and a league crumb names its competition |
 | Competition index | A chip per competition the database carries: the league being read is the gold badge (no press), every other one opens its own hub ([DR-20261126-01](dr-20261126-01)). On desktop it is the first block of the body |
-| Body (scrolls) | League table (every club of this competition, each named in full — [DR-20261128-13](dr-20261128-13)), top scorers, club index, latest results, in-sim scorers when matches exist. Every table names its clubs in full; a name wider than its cell is shortened with an ellipsis |
-| Season readings | While a save is open the table, the results (`LATEST RESULTS · SEASON`) and the in-sim scorer chart are the season's own; the real-world top scorers keep `· SNAPSHOT` |
-| Footer | Input hint left, snapshot date right; scrollbar at the body's right edge |
+| Body (scrolls) | League table (every club of this competition, each named in full — [DR-20261128-13](dr-20261128-13)), one top scorers block, club index, latest results. Every table names its clubs in full; a name wider than its cell is shortened with an ellipsis |
+| Season readings | While a save is open the table, `TOP SCORERS`, `LATEST RESULTS` and the subtitle state are the save's own; the duplicate `FOOTBALLSIM · IN-SIM SCORERS` block and all snapshot labels are dropped. An inactive competition reads `NOT SIMULATED IN THIS SAVE` in all three blocks; an active league with no goals reads `NO SCORERS YET · PLAY A GAMEWEEK TO START THE RECORD`. Without a save the snapshot keeps its `· SNAPSHOT` labels ([DR-20261224-03](dr-20261224-03)) |
+| Footer | Input hint left, `SAVE · <D/MMM/YYYY>` (save clock) right while a save is bound, otherwise the snapshot date right; scrollbar at the body's right edge |
 
 ## Actions
 
@@ -34,6 +34,8 @@
 | Empty cache | The sheet refuses to open a page it cannot build; the picker still lists clubs |
 | No in-sim matches | The in-sim section is absent (not an empty table) |
 | No results yet | The results block says `NO RESULTS YET · PLAY A GAMEWEEK TO START THE RECORD` instead of an empty table |
+| No scorers yet | An active competition with no goals says `NO SCORERS YET · PLAY A GAMEWEEK TO START THE RECORD` |
+| Not in this save | An inactive competition's table, top scorers and latest results each say `NOT SIMULATED IN THIS SAVE`; the subtitle says `NOT IN THIS SAVE` |
 | Scrollable | Thin scrollbar appears only when content exceeds the body |
 | Narrow strip | When the competition names will not fit one row of a phone's band, the chips fall back to their short names (`2.BL`, `CHAMP`, `NL`) rather than ellipsizing; the strip never takes more than two rows |
 
