@@ -1,26 +1,33 @@
 # Evidence — issue #2358
 
 - Issue: https://github.com/waigore/footballsim/issues/2358 (container https://github.com/waigore/footballsim/issues/2356)
-- PRs: https://github.com/waigore/footballsim/pull/2374 (open, squash auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/2374 (merged)
 - Rules: [DR-20261223-01](dr-20261223-01); wiki work on #2357
 - Platform(s) exercised: Linux headless Godot 4.7 + Python seed tools; the seed is shared by every platform
 
 ## Expected
 
-Seed 3F Superliga (`DSL`) and Betinia Liga (`DSL2`) with the 22 + 10 6/6 splits, the 58-club DBU Pokalen (`DBP`) over 34 `DEN-*` stubs, Danish market and window rows, and replace the four `DEN` UEFA stubs with real Superliga clubs while keeping the frozen rank-16 access-list counts. All 24 league clubs must have full rated squads.
+Seed 3F Superliga (`DSL`) and Betinia Liga (`DSL2`) with the 22 + 10 6/6 splits, the
+58-club DBU Pokalen (`DBP`) over 34 `DEN-*` stubs, Danish market and window rows, and
+replace the four `DEN` UEFA stubs with real Superliga clubs while keeping the frozen
+rank-16 access-list counts. All 24 league clubs must have full rated squads.
 
 ## Proof
 
 ### Snapshot verify
 
 ```text
-seed data/pl_seed.sqlite: 102 competitions, 2328 clubs, 45907 players, db_version 75
+$ python3 tools/seed/seed.py pl-snapshot verify
+seed: 109 competitions, 2387 clubs, 47178 players, starters 26257,
+      schema_version 3, db_version 80, season_label 2026-27
 verify: OK
 ```
 
 ### Seed facts (SQLite)
 
 ```text
+competitions 109 (58 leagues in 26 nations + 43 cups/supercups + 8 continental)
+clubs 2387, non-stub 1110, players 47178, db_version 80
 DSL clubs 12, fixtures 132 (22 pre-split rounds), 2026-07-24..2027-05-30, home 11 each
 DSL2 clubs 12, fixtures 132 (22 pre-split rounds), 2026-07-24..2027-05-30, home 11 each
 DSL rules: 12 clubs / 32 matchdays / split_after 22 / bands [6, 6] / relegation_places 2
@@ -40,28 +47,26 @@ all 24 clubs: >=18 players, >=2 keepers, every player rated (>0 ovr) with a card
 ### Tests
 
 ```text
-tests/test_denmark_seed.gd, test_league_rules, test_market_windows, test_pl_seed,
-test_pl_stats, test_competition_projection: [OK] 154 passed
-test_uefa_live_access, test_korea_seed, test_japan_seed: [OK] 32 passed
-test_league_sheets, test_league_season, test_league_cup_ui, test_ui_start_board,
-test_ui_table_board, test_competition_projection_rollover: green locally
+tests/test_denmark_seed.gd, test_pl_seed, test_pl_stats, test_english_pyramid,
+test_competition_projection, test_league_rules, test_market_windows, test_league_sheets,
+test_multi_league, test_ui_league_drawer: [OK] 370 passed
+test_pyramid_links.gd: [OK] 8 passed
 ```
 
 ### Formal verification
 
 ```text
 $ python3 tools/lint/lint_market_rows.py
-market rows: OK (102 seeded competitions)
+market rows: OK (109 seeded competitions)
 
 $ python3 tools/constraints/run_constraints_lint.py --workers 4
-All 36 domains and the cross-domain pass passed.
-36 registries, 397 facts, 0 pending
+All 38 domains and the cross-domain pass passed.
 ```
 
-## Notes for Sim (#2359)
+## Notes
 
-- `EuropePlayoffs` / `LeagueEuropePicks.ASSOCIATION_LEAGUE` / `LeagueEuropeEntries.ASSOCIATION_LEAGUE`
-  do not name DEN yet; the seed carries the rank-16 binding and real entrants, while the Danish
-  European play-off field, split locks and cup-pool runners land on the Sim sub-issue.
-- `LeagueCup.COUNTRY_LEAGUES` / `LEAGUE_TIER` and cup-pool rows for Denmark are also left to Sim.
-- Docs updated in the data PR: `docs/data.md`, `docs/deferred.md`, `docs/requirements.md`.
+All follow-ups listed on the data issue land on Sim (#2359) and UX (#2360):
+`DanishSplit`, the dynamic European play-off, the DBU Pokalen pool and round-two
+separation, the live UEFA maps, and the Denmark UI surfaces with evidence on
+[evidence/issue-2359](issue-2359) and [evidence/issue-2360](issue-2360).
+Docs updated in the data PR: `docs/data.md`, `docs/deferred.md`, `docs/requirements.md`.

@@ -36,7 +36,10 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2288 Sim: South Korea K League 1/2 split, GF-first standings, pro/rel playoffs, Korea Cup and calendar cycle | ready for review (merged #2352, #2355, #2372, #2373, #2375, #2380) | [evidence/issue-2288](evidence/issue-2288) |
 | #2257 Australia: A-League Men, Finals Series, Australia Cup and Asian places (container; covers #2258–#2261) | ready for review (all sub-issues resolved) | [evidence/issue-2257](evidence/issue-2257) |
 | #2261 UX: A-League Men wizard, finals table, Finals sheet, Premiers and Champions, Australia Cup, registration and windows | ready for review (merged #2330, #2349, #2350, #2362, #2369, #2371, #2376, #2386, #2393) | [evidence/issue-2261](evidence/issue-2261) |
-| #2358 Data: Seed Danish DSL/DSL2, DBP, market rules, and migrate DEN UEFA stubs | in progress (PR #2374 open) | [evidence/issue-2358](evidence/issue-2358) |
+| #2356 Denmark: Danish leagues through Betinia Liga + DBU Pokalen + UEFA (container; covers #2357–#2360) | in progress (data #2374, sim #2486; ux pending) | [evidence/issue-2356](evidence/issue-2356) |
+| #2360 UX: Denmark on every nation, league, play-off, cup and Europe surface | in progress (PR pending on #2486) | [evidence/issue-2360](evidence/issue-2360) |
+| #2359 Sim: Danish pyramid, 6/6 splits, European play-off, DBU Pokalen, tiebreaks, UEFA DEN access | in progress (PR #2486) | [evidence/issue-2359](evidence/issue-2359) |
+| #2358 Data: Seed Danish DSL/DSL2, DBP, market rules, and migrate DEN UEFA stubs | ready for review (merged #2374) | [evidence/issue-2358](evidence/issue-2358) |
 | #2283 Sim: Japan J1/J2 League, higher-seed J2 playoffs, domestic cups and Partner Nation matchday caps | ready for review (merged #2337, #2340, #2342, #2343, #2346, #2348) | [evidence/issue-2283](evidence/issue-2283) |
 | #2357 Wiki: Danish Superliga / Betinia Liga splits, European play-off, DBU Pokalen and UEFA rank-16 | ready for review (wiki pushed; DR-20261223-01) | [evidence/issue-2357](evidence/issue-2357) |
 | #2353 CI tier 2: gate failed on main | ready for review (merged #2354) | [evidence/issue-2353](evidence/issue-2353) |
