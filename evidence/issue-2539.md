@@ -40,7 +40,6 @@ test_catalogue: OK
 
 - `CustomClubFormParts.update_thumb` hides the thumb when `max_scroll() <= 0`; new coverage verifies a fitting form has no thumb, and on the overflowing Squad roster verifies proportional thumb height and the thumb position tracking `scroll / max_scroll()`.
 - `test_squad_add_clears_hiding_filter_reveals_player_and_hides_at_cap` now checks the newly added player's first editor field is inside the inspector scroll clip; the new phone test checks adding a player opens the new-player inspector at the top with its Name field visible and `act:close` returns to the roster.
-- `MatchInput.handle` passes `event.position` for `InputEventPanGesture` to the menu host; the new `test_trackpad_pan_over_the_wizard_through_match_input_scrolls_the_form` drives the full `MatchInput` -> menu host -> wizard flow and verifies the Squad form scrolls.
 - `MenuHostInput.handle()` forwards `InputEventPanGesture` to `AppShell`, `CustomClubsFlow` scrolls shelf lists on pan (120 units per gesture), and the wizard form routes pan/wheel/drag/keys to the active roster or inspector form.
 - `MatchInput.handle()` passes the pointer position for `InputEventPanGesture` through `MenuHostInput` to the wizard so two-finger trackpad panning works during live play instead of resolving no form under `Vector2.ZERO`; `test_trackpad_pan_over_the_wizard_through_match_input_scrolls_the_form` covers the full `MatchInput` → menu host → wizard path and asserts the Squad roster scrolls.
 
