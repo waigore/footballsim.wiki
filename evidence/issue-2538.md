@@ -36,9 +36,11 @@ Phone 913×411 — slider end labels and wrapped notes:
 
 ![Phone 913×411 Manager step sliders](images/issue-2538-manager-phone-913-sliders.png)
 
-UX VLM live capture for the `custom-club-editor` catalogue screen:
+UX VLM live captures (CI artifact) for the `custom-club-editor` and `custom-competition-editor` catalogue screens:
 
 ![Custom club editor live capture](images/issue-2538-custom-club-editor-1600.png)
+
+![Custom competition editor live capture](images/issue-2538-custom-competition-editor-1600.png)
 
 ### Logs
 
