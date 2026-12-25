@@ -1,7 +1,7 @@
 # Evidence — issue #2576
 
 - Issue: https://github.com/waigore/footballsim/issues/2576
-- PRs: https://github.com/waigore/footballsim/pull/2593 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2593 (merged)
 - Platform(s) exercised: headless macOS, Godot 4.7.2 (`gd-tools test`); the fade path is the shared pitch-canvas drawing and replay codec used by desktop and mobile.
 - Design Record: [DR-20261225-14](dr-20261225-14)
 
@@ -89,4 +89,4 @@ estimate: under cap — OK to open one PR for this diff
 - UX layouts: N/A (no screen, panel, chrome or control changes; only the ball on the existing match pitch canvas).
 - Timing determinism: the transition runs inside the existing base waits and adds no match time and no random draws; same-seed engines produce identical snapshots after the transition ticks.
 - Replay parity: the 0.50 s hidden gap exceeds the 0.45 s live highlight snapshot interval, and three-element frames from earlier clips still load at opacity 1.0.
-- PR #2593 is open; this page will be marked ready for review once it is merged.
+- PR #2593 merged on 2026-12-25; all issue tasks and wiki follow-ups are done. Ready for verification.

@@ -10,7 +10,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2578 Debug captures during a highlight replay save a wrong clock trace | ready for review (merged PR #2610) | [evidence/issue-2578](evidence/issue-2578) |
 | #2538 Club editor: explain manager personality controls | ready for review (merged PR #2554) | [evidence/issue-2538](evidence/issue-2538) |
 | #2577 Reserved bottom band clear on every page + capture banner relocation (container; covers #2579–#2581) | in progress (PR #2597) | [evidence/issue-2577](evidence/issue-2577) |
-| #2576 Fade out-of-play balls out in the run-off and back in on the restart spot | in progress (PR #2593) | [evidence/issue-2576](evidence/issue-2576) |
+| #2576 Fade out-of-play balls out in the run-off and back in on the restart spot | ready for review (merged PR #2593) | [evidence/issue-2576](evidence/issue-2576) |
 | #2568 | ready for review | [evidence/issue-2568](evidence/issue-2568) |
 | #2562 Non-match text inputs, search dropdown, and row labels are not vertically centered | in progress (PR #2591) | [evidence/issue-2562](evidence/issue-2562) |
 | #2553 Compact nation-grouped league picker on Set up teams of interest | in progress (PR #2584) | [evidence/issue-2553](evidence/issue-2553) |
