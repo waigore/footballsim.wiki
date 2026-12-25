@@ -20,7 +20,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2576 Fade out-of-play balls out in the run-off and back in on the restart spot | ready for review (merged PR #2593) | [evidence/issue-2576](evidence/issue-2576) |
 | #2568 | ready for review | [evidence/issue-2568](evidence/issue-2568) |
 | #2562 Non-match text inputs, search dropdown, and row labels are not vertically centered | ready for review (merged PR #2591) | [evidence/issue-2562](evidence/issue-2562) |
-| #2553 Compact nation-grouped league picker on Set up teams of interest | in progress (PR #2584) | [evidence/issue-2553](evidence/issue-2553) |
+| #2553 Compact nation-grouped league picker on Set up teams of interest | ready for review (merged PR #2584) | [evidence/issue-2553](evidence/issue-2553) |
 | #2541 Surface custom club placement on the New League screen | ready for review (PR #2550) | [evidence/issue-2541](evidence/issue-2541) |
 | #2540 Custom club editor Squad step master-detail roster editor, filters, sorting and Player Inspector | ready for review (merged PR #2590) | [evidence/issue-2540](evidence/issue-2540) |
 | #2539 Trackpad pan scrolling, form scrollbars and scroll-to-new-player | ready for review (merged PRs #2583, #2625, #2628) | [evidence/issue-2539](evidence/issue-2539) |
