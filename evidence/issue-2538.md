@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2538
 - PRs: pending
-- Platform(s) exercised: desktop 1600×900 and phone layouts 411×914 and 913×411 (headless Godot 4.7.2, UI wizard suite plus rendered captures)
+- Platform(s) exercised: desktop 1600×900 and phone layouts 411×914 and 913×411 (headless Godot 4.7.2, UI wizard suite plus rendered captures). The Manager step is Step 7 after the Squad step move; it was Step 6 when the issue was written.
 
 ## Expected
 
