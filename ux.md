@@ -70,10 +70,15 @@ on the match raises the same quit confirm.
 any more: a league **Continue** that reaches a **Watch**, and the picker's
 **KICK OFF**, both raise the [pre-match briefing](ux/pre-match) first. Its
 `CONTINUE` / `KICK OFF` starts the sim. On a season Watch, `SKIP` settles that
-fixture through the AUTO path and returns to the hub with the result recorded.
-`BACK` / `Esc` returns to the hub or the picker without starting, and a friendly
-briefing has no `SKIP`. A Continue day with nothing to watch still settles on the
-same press.
+fixture through the AUTO path and `BACK` / `Esc` leaves without starting; both
+land on **Today's Fixtures** for the current date whichever league sheet opened
+the briefing, clearing stale report/roundup state, report filters and page
+history while same-day hub filters stay. A picker briefing returns to the picker
+without starting and a friendly briefing has no `SKIP`. Auto-advance `fixtures`
+and `STOP` pauses from any resume sheet (including the AFC hub) also land on
+Today's Fixtures for the landed date, with `STOPPED AT <date>` after `STOP`
+([DR-20261225-16](dr-20261225-16)). A Continue day with nothing to watch still
+settles on the same press.
 
 **Browse flow.** The sheet is a modal surface: opening it pauses the match (or
 keeps the fixture picker underneath) and closing restores exactly what was

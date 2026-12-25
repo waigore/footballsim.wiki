@@ -119,6 +119,13 @@ The named invariants are [Friendlies constraints](Friendlies-constraints)
 - A Continue plays the fixtures due on the current date in **every active
   competition**. If that date still holds a **Watch**, Continue then hands the
   viewer the next one; once no watch is left the clock moves on.
+- Leaving a season Watch briefing with `SKIP` or `BACK` always lands on
+  **Today's Fixtures** for the current date whichever league sheet opened the
+  briefing: `SKIP` settles only that fixture through AUTO and clears the pending
+  watch, while `BACK` keeps its `WATCH`. The landing clears stale report/roundup
+  state, report filters and league page history so `BACK` is disabled at the hub
+  root, and keeps same-day Today's Fixtures filters (resetting them to `ALL` with
+  `FOLLOWED` off when the clock date moves) ([DR-20261225-16](dr-20261225-16)).
 - No club plays two fixtures on one date. A cup, UEFA or one-off fixture keeps
   its fixed date; a league fixture on that date is **postponed** to the first
   free midweek in its own league's window, then to any free date. It moves
@@ -399,8 +406,9 @@ season rollover with the shortlist and per-club alert settings.
 | Effective Auto advance | `auto_advance == "on"` **and** the shortlist is non-empty. Otherwise Continue is the single-day walk it always was |
 | Entry seek | With Auto advance active, starting a season from Teams of Interest setup, the podium's NEW SEASON rollover, and leaving Player Brief for the hub seek the next ToI stop when the landing day has no followed fixture or unviewed ToI News. A followed fixture day stays put |
 | Continue with Auto advance | Skips non-interest days in a chunked job until a stop: complete season (Podium), unviewed ToI News, an unplayed Watch fixture, or the player's `STOP`. An opted-out followed tie is auto-simmed and does not stop the run |
-| Resume on Continue | Every player Continue is a resume on the sheets that carry the door — league hub, ToI News, report roundup, cups hub, cup hub, cup bracket, Europe hub and CONMEBOL hub (stage, draw and stats sheets carry no Continue door). Same-day Watch fixtures open a watch; opted-out followed ties are settled by the loop. Internal auto steps still stop and wait on watched fixtures ([DR-20261215-03](dr-20261215-03)) |
+| Resume on Continue | Every player Continue is a resume on the sheets that carry the door — league hub, ToI News, report roundup, cups hub, cup hub, cup bracket, Europe hub, CONMEBOL hub and AFC hub (stage, draw and stats sheets carry no Continue door). Same-day Watch fixtures open a watch; opted-out followed ties are settled by the loop. Internal auto steps still stop and wait on watched fixtures ([DR-20261215-03](dr-20261215-03)) |
 | `STOP` | Cooperative: the current day settles cleanly, the clock lands on the next day and preserves every Watch flag, choice marker, the shortlist and the preferences |
+| Landing | A `fixtures` pause that opens no briefing, and a cooperative `STOP`, always land on **Today's Fixtures** for the landed date, whichever resume sheet started Continue (including the AFC hub). The landing clears stale report/roundup state, report filters and page history (so `BACK` is disabled at the hub root) and keeps same-day Today's Fixtures filters, resetting them when the clock date moved; `STOP` keeps `STOPPED AT <date>` and the reason band matches the landed date ([DR-20261225-16](dr-20261225-16)) |
 | Stop reason | Every stop screen carries the right-aligned "You are seeing this" band, grouped by club with flag + Team Wiki links, plus truthful post-`STOP` and manual-visit fallbacks |
 | ToI News | A durable `interest_event` inbox captures followed-club injuries, suspensions, transfer workings and manager/job news. Unviewed events stop Auto advance; leaving the dashboard marks them viewed, so Continue never loops while history stays browsable |
 | Per-club alerts | `league_interest_alerts` stores one transfer-dealings mask per followed club. Defaults: every category on except Rumours |

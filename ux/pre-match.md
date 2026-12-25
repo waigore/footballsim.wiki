@@ -4,10 +4,10 @@
 |-------|-------|
 | **Purpose** | Give a watched match its broadcast context before the sim starts: the expected elevens, who is out, a manager line each and a desk blurb |
 | **Entry** | League **CONTINUE** when the day's next fixture is on **Watch**, or the fixture picker's **KICK OFF** |
-| **Exits** | **CONTINUE** / **KICK OFF** → the match; a season Watch's **SKIP** → the league hub with that fixture settled as AUTO; **BACK** / `Esc` → the league hub or the picker, with the match **not** started |
+| **Exits** | **CONTINUE** / **KICK OFF** → the match; a season Watch's **SKIP** → **Today's Fixtures** for the current date with that fixture settled as AUTO; **BACK** / `Esc` → **Today's Fixtures** (season Watch) or the picker, with the match **not** started |
 | **Rules** | [Season](season), [Injuries](injuries), [Suspensions](suspensions) |
 
-Established by [DR-20261125-14](dr-20261125-14); controls and doors by [DR-20261215-05](dr-20261215-05).
+Established by [DR-20261125-14](dr-20261125-14); controls and doors by [DR-20261215-05](dr-20261215-05); briefing exits and hub landing by [DR-20261225-16](dr-20261225-16).
 
 ## Regions
 
@@ -28,8 +28,8 @@ Established by [DR-20261125-14](dr-20261125-14); controls and doors by [DR-20261
 | Control | Does |
 |---------|------|
 | `KICK OFF` / `CONTINUE`, `Enter`, `Space` | Start the match |
-| `SKIP`, `S` | On a season Watch only: settle this fixture through the AUTO path, record the result and return to the hub. No confirmation, no match viewer and no report |
-| `BACK`, `Esc`, `Backspace` | Leave without starting: the league returns to its hub on the same day and the fixture keeps its `WATCH`; the picker returns with the same two clubs |
+| `SKIP`, `S` | On a season Watch only: settle this fixture through the AUTO path, record the result and return to **Today's Fixtures** for the current date, whichever league sheet opened the briefing. No confirmation, no match viewer and no report |
+| `BACK`, `Esc`, `Backspace` | Leave without starting: a season Watch returns to **Today's Fixtures** for the current date and the fixture keeps its `WATCH`; the picker returns with the same two clubs |
 
 - The XI is **read-only**: the strongest available eleven, minus anyone the
   season has ruled out. There is no editing, no bench list and no swap.
@@ -39,6 +39,13 @@ Established by [DR-20261125-14](dr-20261125-14); controls and doors by [DR-20261
 - `SKIP` settles exactly once. A repeat press, an already-played fixture or a
   cleared watch records nothing again; other Watch fixtures on the same day stay
   pending for their own Continue. The clock never moves.
+- A season Watch briefing's `SKIP` and `BACK` both land on Today's Fixtures for
+  the current date whichever league sheet opened it (hub, Results roundup, match
+  report, ToI News, Calendar, Cups, Europe, CONMEBOL or AFC). The landing clears
+  stale report/roundup state, report filters and league page history so `BACK`
+  is disabled at the hub root, updates the active calendar month, keeps same-day
+  Today's Fixtures competition/`FOLLOWED` filters, and resets those filters to
+  `ALL` with `FOLLOWED` off when the clock date moved ([DR-20261225-16](dr-20261225-16)).
 - A friendly or single-match briefing offers no `SKIP` and `S` does nothing.
 - Nothing on this screen needs hover; every door is a tap target on a phone.
 
