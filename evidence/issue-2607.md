@@ -1,7 +1,7 @@
 # Evidence — issue #2607
 
 - Issue: https://github.com/waigore/footballsim/issues/2607
-- PRs: https://github.com/waigore/footballsim/pull/2614
+- PRs: https://github.com/waigore/footballsim/pull/2614 (merged as `d1820008`)
 - Platform(s) exercised: Linux headless tests and live UX capture at 1600x900; routing and transient-state cleanup only, with desktop and mobile layouts unchanged
 
 ## Expected
