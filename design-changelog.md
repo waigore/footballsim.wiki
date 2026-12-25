@@ -1,4 +1,7 @@
-# Design Changelog
+## DR-20261225-06 — Club editor explains manager personality controls and highlights the active preset
+- **Change:** the custom club editor's Manager step shows always-visible plain-English explanations under every control, slider end labels, a ten-line lever guide marked `✓` / `·`, active preset highlighting with a steady status line (including High Press's kickoff defending note and the custom-mix fallback), and a Patience note and live wait read from `MatchCadence`; Style and Personality presets are documented as independent, and Match AI states the custom Patience cap and defending-lever gate.
+- **Impact:** Wiki: Custom clubs, Match AI, Design Records, Design Changelog, evidence/issue-2538; code: `manager_profile_copy.gd`, `custom_club_steps.gd`, `custom_club_form.gd`, `tools/ux_vlm/screens.yaml`, wizard tests; issue #2538.
+- **Record:** [DR-20261225-06](dr-20261225-06)
 
 ## DR-20261225-05 — New League surfaces custom club placement above the fold
 - **Change:** with at least one valid saved custom club, New League relabels its top-right primary door to `NEXT: PLACE CLUBS` (`NEXT` under 560 design units) and shows a `CUSTOM CLUBS` cue row below `SAVE NAME` with saved/placed counts and a `PLACE CLUBS` / `EDIT SWAPS` button, both opening Place custom clubs; both doors are disabled with zero competitions, and the count is cached on open and refresh rather than read per frame.

@@ -121,9 +121,20 @@ well under 100 ms.
 ## Manager presets
 
 Steady Hand uses the default manager profile. The other presets are High Press,
-Possession Control, Low Block, Wing Overloads and Set-Piece Specialist. Each one
-sets mentality, levers, trait, the five personality values and a matching set of
-style values. Every field can still be edited.
+Possession Control, Low Block, Wing Overloads and Set-Piece Specialist. The six
+named presets power the **Style preset** row on the Style step and the
+**Personality preset** row on the Manager step independently:
+
+- A **Style preset** fills the eight style values and formation on the Style
+  step and never changes the manager.
+- A **Personality preset** fills the manager's mentality, levers, trait, five
+  personality values and any kickoff defending instructions (`press_trigger`,
+  `marking`) on the Manager step and never changes the Style step. Choosing a
+  Personality preset therefore keeps your Style edits.
+
+Every field can still be edited after either preset. The Manager step compares
+the manager block against all six presets and highlights the one that matches.
+Editing any value it sets clears the highlight.
 
 ## Custom clubs screen
 
@@ -155,10 +166,23 @@ A nine-step editor. A new club starts complete and valid (including a generated
 | 4 Stature | Five levels with league-neutral descriptors only: revenue scale, wage budget share, opening cash share, target squad strength and academy defaults, plus the stadium-size scaling note and any legacy-cleared notice. Changing stature keeps an untouched squad in step with the new target strength ([DR-20261225-03](dr-20261225-03), [DR-20261225-04](dr-20261225-04)) |
 | 5 Squad | Read-only target strength and squad summary, compact `Seed` + `SHUFFLE` row, `REGENERATE SQUAD` and `+ ADD PLAYER`, and a pinned-header scrollable player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
 | 6 Style | Formation, second formation, style presets and eight style sliders |
-| 7 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait |
+| 7 Manager (Step 6 before the Squad move) | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait — every control has an always-visible plain-English explanation and slider end labels (Calm ↔ Reactive, Flexible ↔ Stubborn, Safe ↔ Bold, 7 min ↔ Patient, Late ↔ Early) |
 | 8 Academy | Facilities, coaching, mentoring (1–5) |
 | 9 Review | Summary, a per-step checklist and `SAVE CLUB` |
 
+- **Manager step:** the `Personality preset` row is highlighted when the draft
+  matches a preset; lever order and tiny slider differences (up to 0.005) still
+  match. A steady status line below its explanation reads `Active preset:
+  <Label> — <trait>.` (High Press adds that it starts matches with the high
+  press trigger and man marking), or `Custom mix — edited from presets.` when
+  edited away. The `Levers` buttons are followed by a ten-line guide in schema
+  order: enabled levers show `✓` and normal text, disabled levers show `·` and
+  dimmed text, so state never relies on colour alone. The Patience note shows
+  the shortest wait between tactical changes, `7 min` at 0.52 or below rising
+  to `17 min` at 1.00 with the live wait (now X min), all read from
+  `MatchCadence`. Wrapped notes measure their real height and never clip or
+  scroll sideways on narrow phones; slider end labels sit in an 18-unit strip
+  under the full-width track.
 - **Top bar:** `BACK`, the club title with `STEP n/9`, and `SAVE CLUB` (enabled
   only while the whole club passes the file rules).
 - **Step rail:** jumps to any step; a step with problems shows `!`. `PREV STEP` /

@@ -1,0 +1,59 @@
+# Evidence — issue #2538
+
+- Issue: https://github.com/waigore/footballsim/issues/2538
+- PRs: pending
+- Platform(s) exercised: desktop 1600×900 and phone layouts 411×914 and 913×411 (headless Godot 4.7.2, UI wizard suite plus rendered captures)
+
+## Expected
+
+The custom club editor's Manager step shows an always-visible plain-English explanation under every control, a 10-line lever guide with `✓` active and `·` dimmed marks, low/high labels under each slider track, active preset highlighting with a steady status note, no clipping or horizontal scroll on desktop and phone widths, and matching wiki rules.
+
+## Proof
+
+### Screenshots
+
+Desktop 1600×900 — active preset highlighted, status note, preset and mentality explanations, levers and guide:
+
+![Desktop Manager step top](images/issue-2538-manager-desk-top.png)
+
+Desktop 1600×900 — lever guide tail, sliders with end labels, live Patience note and Trait copy:
+
+![Desktop Manager step sliders](images/issue-2538-manager-desk-sliders.png)
+
+Phone 411×914 — active preset highlight and preset status note:
+
+![Phone 411×914 Manager step top](images/issue-2538-manager-phone-411-top.png)
+
+Phone 411×914 — lever guide and slider end labels with wrapped notes, no clipping:
+
+![Phone 411×914 Manager step sliders](images/issue-2538-manager-phone-411-sliders.png)
+
+Phone 913×411 — Manager step header and top controls:
+
+![Phone 913×411 Manager step top](images/issue-2538-manager-phone-913-top.png)
+
+Phone 913×411 — slider end labels and wrapped notes:
+
+![Phone 913×411 Manager step sliders](images/issue-2538-manager-phone-913-sliders.png)
+
+UX VLM live capture for the `custom-club-editor` catalogue screen:
+
+![Custom club editor live capture](images/issue-2538-custom-club-editor-1600.png)
+
+### Logs
+
+```text
+gd-tools test tests/test_ui_custom_club_wizard.gd tests/test_ui_custom_competition_wizard.gd
+30 passed, 0 failed (3.58s)
+python3 tools/lint/lint_arch.py -> arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08)
+python3 tools/lint/lint_no_comments.py -> All 1367 in-scope .gd files are comment-free.
+python3 tools/lint/lint_ui.py -> ui-lint OK
+python3 tools/lint/lint_scroll_pad.py -> clean
+python3 tools/ux_vlm/test_catalogue.py -> test_catalogue: OK
+```
+
+## Notes
+
+- Unit tests cover every lever and personality control copy entry, Patience figures and live wait parity with `MatchCadence.tactics_gap`, preset highlighting (unordered levers, 0.005 float tolerance, clearing edits, High Press kickoff note, Custom mix fallback), and wrapped-note / slider-end layout on 1600×900, 913×411 and 411×914.
+- Wiki follow-ups landed: [Custom clubs](https://github.com/waigore/footballsim/wiki/custom-clubs), [Match AI](https://github.com/waigore/footballsim/wiki/match-ai), [DR-20261225-06](https://github.com/waigore/footballsim/wiki/dr-20261225-04).
+- No simulation rule or save-format change; formal verification is N/A.

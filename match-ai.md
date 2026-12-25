@@ -81,7 +81,7 @@ exactly.
 | Half-time / `et_break` | interval / extra-time break | Leading consolidates; trailing or level pushes |
 | Injury | injury event | Forced change through the same condition-adjusted bench pick; an injured keeper is covered without a window |
 
-- A side may change tactics at most **three** times a match (`TACTICS_CAP`), with at least seven minutes between changes and nothing inside the first fifteen **except** `red_against`. How much longer than seven minutes is the manager's own `patience`: the league's neutral value sits on the floor and a patient hand waits up to about ten ([DR-20261126-23](dr-20261126-23)). Weighted urgency × profile reactivity/stubbornness is calibrated so a normal match lands on **2–3 changes per side** (see [DR-20261122-05](dr-20261122-05)).
+- A side may change tactics at most **three** times a match (`TACTICS_CAP`), with at least seven minutes between changes and nothing inside the first fifteen **except** `red_against`. How much longer than seven minutes is the manager's own `patience`: the league's neutral value sits on the floor and a patient hand waits up to about ten ([DR-20261126-23](dr-20261126-23)). Shipped managers span Patience `0.40–0.66` (7 to about 10 minutes), while custom managers may set Patience up to `1.00` (about 17 minutes). `MatchCadence.tactics_gap` is the single source: at `0.52` or below the wait is 7 minutes (420 s), then it rises linearly to `1024.8 s` (about 17.08 minutes) at `1.00`. Weighted urgency × profile reactivity/stubbornness is calibrated so a normal match lands on **2–3 changes per side** (see [DR-20261122-05](dr-20261122-05)).
 - Decisions are cheap algorithmic rolls with light randomness; nothing runs per tick. Stoppages, goals, **red** cards, injuries and breaks are event hooks. The 120-second poll reads only **clock, score margin and active outfielder average stamina** — never momentum ([DR-20261214-01](dr-20261214-01)). Yellow cards never move the tactics board. A clamped no-op never spends a change.
 - All eight preferred levers (`mentality`, `press`, `line`, `formation`, `width`, `tempo`, `set_piece`, `time_wasting`) amplify matching triggers; time-wasting stays on protecting calls when late and leading.
 - Substitutions are a separate budget ([Substitutions](substitutions)); they never count against the tactics cap. The manager reads the match's own named bench, changes and stoppages, including whatever extra time grants. At a stoppage or break it plans zero to three changes that share one window, with each follow-on rolling on the capped scale above the 0.24 need floor; before 4800 s ordinary changes leave one change for injuries and keeper cover.
@@ -102,13 +102,17 @@ spend the same three-change budget ([Live tactics](tactics)):
 | Fatigue | `standard` | `zonal` |
 | Down to ten (`red_against`) | `standard` | `man` |
 
-A side only moves a lever it lists in its profile; the return to the neutral
-`standard` / `zonal` is always allowed so a manager can unwind an aggressive
-setup. The kickoff board comes from club identity: high-pressing clubs open on
-`high`, high-aggression tight-marking clubs on `man`, and everyone else on
-`standard` / `zonal` unless the club or manager names a preference. The live
-HUD carries both boards and the newest-first call feed in the non-blocking
-**DUGOUT** window ([Live tactics](tactics)).
+Only the two defending levers (`press_trigger` and `marking`) gate the
+aggressive defending values: a side may switch up to `high` press trigger or
+`man` marking only when that lever is listed in its profile, while an unlisted
+defending lever stays away from those aggressive calls. Returning to the
+neutral `standard` / `zonal` board is always allowed (whether or not the lever
+is listed) so a manager can unwind an aggressive setup. The kickoff board comes
+from club identity: high-pressing clubs open on `high`, high-aggression
+tight-marking clubs on `man`, and everyone else on `standard` / `zonal` unless
+the club or manager names a preference. The live HUD carries both boards and
+the newest-first call feed in the non-blocking **DUGOUT** window
+([Live tactics](tactics)).
 
 ## Defending shape
 
