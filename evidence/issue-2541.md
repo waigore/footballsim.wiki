@@ -14,7 +14,7 @@ When at least one valid saved custom club exists, New League immediately shows `
 
 The new and updated tests in the chosen PR cover the accepted desktop and compact layouts, zero versus one or more valid custom clubs, zero versus one or more placements, the empty-competition disabled state, return-count refresh, broken-file exclusion, and the themed StartBoard controls:
 
-- `tests/test_league_place.gd` — `test_new_league_surfaces_custom_clubs_above_competitions`, `test_only_valid_custom_clubs_show_the_cue`, `test_the_cue_action_opens_placement_and_reflects_swaps`
+- `tests/test_league_custom_cue.gd` — `test_new_league_surfaces_custom_clubs_above_competitions`, `test_only_valid_custom_clubs_show_the_cue`, `test_the_cue_action_opens_placement_and_reflects_swaps`
 - `tests/test_league_sheets.gd` — `test_zero_custom_clubs_leave_new_league_unchanged`, `test_saved_custom_clubs_relabel_and_raise_the_cue_row`, `test_compact_new_league_stacks_the_cue_and_says_next`, `test_an_empty_custom_wizard_keeps_both_custom_doors_disabled`
 - `tests/test_ui_start_board.gd` — `test_the_custom_clubs_cue_renders_as_controls`
 
