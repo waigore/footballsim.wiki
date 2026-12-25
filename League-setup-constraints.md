@@ -15,7 +15,11 @@ also runs through the `save_isolation` oracle scope.
 A floor means exactly `LeagueTiers.close_up` of that league: the chosen tier
 and every tier above it, in published order. Cups follow the nation, never a
 single competition, so a nation whose floor is `NOT IN THIS SAVE` runs no cups
-even while its old choice is remembered.
+even while its old choice is remembered. A saved custom competition may extend
+a nation's floor list (attached below a bottom tier) or appear under
+`CUSTOM COMPETITIONS` (standalone, replacement, cup or supercup); selecting one
+still follows C-SETUP-02, C-SETUP-03 and C-SETUP-13, and
+[Custom competitions](Custom-Competitions) describes the flow.
 
 | ID | Meaning | Tiers |
 |----|---------|-------|
@@ -71,6 +75,10 @@ valuation (C-SETUP-12) [DR-20261224-04](dr-20261224-04), see [Season](season).
   {...}, "load_cases": [...]})`; the Python mirror runs them under `--prove`, and
   `tests/test_custom_club_placement.gd` fuzzes 64 placement sets and 24 file
   states over a real created save.
+- C-SETUP-13: New League selection, Place Custom Clubs use-once and rollover
+  conservation are exercised by `tests/test_league_wizard_custom.gd`,
+  `tests/test_league_membership.gd`, `tests/test_league_season.gd` and the
+  tier-2 `tools/e2e/custom_competitions_e2e.gd` drive.
 - C-SETUP-12: `scan("save_isolation", {"save_isolation": {"tables": [...],
   "meta": [...]}, "valuation_cases": [...]})`; `--prove` runs the snapshot-table,
   snapshot-metadata, real-world-form and clean-save plants in

@@ -8,8 +8,9 @@ replace a real tier. Decision: [DR-20261224-01](dr-20261224-01). Custom clubs
 used as participants are described in [Custom clubs](custom-clubs).
 
 This page covers the file format, validation, templates and storage (issue
-#2415) and how an installed competition runs inside a save (issue #2416).
-Choosing custom competitions in the New League flow follows in #2417.
+#2415), how an installed competition runs inside a save (issue #2416), and how
+saved competitions are chosen in New League and reported on Load League and the
+Hub (issue #2420).
 
 ## Building a competition in the game
 
@@ -162,6 +163,33 @@ cup winner may be entered twice.
 - Blank drafts exist for each kind, filled with generated clubs.
 - Generated clubs come from a stature, a seed and a nation, and use the custom
   club squad generator. The same inputs always give the same club and ids.
+
+## Choosing in New League
+
+Saved competitions appear in the New League wizard on desktop and phone:
+
+| Competition | Where it appears | What selecting it does |
+|-------------|------------------|------------------------|
+| Attached below a bottom tier | The country's floor selector, e.g. `SUNDAY PREMIER · 6 LEAGUES` | Cascades the country's full pyramid down into the custom league; chained custom leagues appear in the same chain |
+| Replaces a tier | `CUSTOM COMPETITIONS`, labelled `REPLACE <tier> · <name>` | Toggles the league onto its target tier; a second replacement of the same tier is disabled with `TIER ALREADY REPLACED` |
+| Standalone league, cup or supercup | `CUSTOM COMPETITIONS`, labelled `<name> · <kind>` | Toggles it into the save; cups and supercups also pull in the leagues their entrant sources require |
+
+- Inline warnings are scoped by link kind: an attached or tier-replacing league
+  that claims a club whose shipped league is still active warns
+  `CLAIMS AN ACTIVE CLUB — <club>`; a standalone league sharing existing clubs
+  warns `DUAL MEMBERSHIP — FIXTURES MAY PILE UP`.
+- `PLACE CUSTOM CLUBS` offers custom league slots for swapping clubs, and hides
+  any saved custom club already used as a competition participant with a
+  `N CLUB(S) HIDDEN — ALREADY IN A CUSTOM COMPETITION` note. A custom club is
+  used at most once per save.
+- After `CREATE SEASON`, selected competitions appear across the Hub, Standings,
+  Fixtures, Calendar, Search and Encyclopedia like shipped ones.
+- `LOAD LEAGUE` blocks opening a save whose referenced competition file is
+  missing or invalid with a red banner naming the competition and file path.
+- Editing a referenced competition file after the save started opens the save
+  normally and shows a dismissible Hub drift notice; the save keeps its own
+  installed copy. `DISMISS` clears both custom club and custom competition
+  notices.
 
 ## In a save
 
