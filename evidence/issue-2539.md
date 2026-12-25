@@ -1,7 +1,7 @@
 # Evidence — issue #2539
 
 - Issue: https://github.com/waigore/footballsim/issues/2539
-- PRs: https://github.com/waigore/footballsim/pull/2583 (merged), https://github.com/waigore/footballsim/pull/2625 (scrollbar and add-player reveal tests)
+- PRs: https://github.com/waigore/footballsim/pull/2583 (merged), https://github.com/waigore/footballsim/pull/2625 (merged; scrollbar and add-player reveal tests), https://github.com/waigore/footballsim/pull/2628 (merged; live-play pan path through `MatchInput`)
 - Platform(s) exercised: desktop 1600×900 and phone portrait 411×914, plus headless Godot UI suites on desktop, phone portrait (`411×914`) and phone landscape (`913×411`)
 
 ## Expected
@@ -32,7 +32,7 @@ Phone 411×914 — after tapping `+ ADD PLAYER`, the new-player inspector sub-vi
 
 ```text
 $ gd-tools test tests/test_ui_custom_club_wizard.gd
-Total 47 | Passed 47 | Failed 0 | Skipped 0
+Total 48 | Passed 48 | Failed 0 | Skipped 0
 
 $ python3 tools/ux_vlm/test_catalogue.py
 test_catalogue: OK
@@ -41,6 +41,7 @@ test_catalogue: OK
 - `CustomClubFormParts.update_thumb` hides the thumb when `max_scroll() <= 0`; new coverage verifies a fitting form has no thumb, and on the overflowing Squad roster verifies proportional thumb height and the thumb position tracking `scroll / max_scroll()`.
 - `test_squad_add_clears_hiding_filter_reveals_player_and_hides_at_cap` now checks the newly added player's first editor field is inside the inspector scroll clip; the new phone test checks adding a player opens the new-player inspector at the top with its Name field visible and `act:close` returns to the roster.
 - `MenuHostInput.handle()` forwards `InputEventPanGesture` to `AppShell`, `CustomClubsFlow` scrolls shelf lists on pan (120 units per gesture), and the wizard form routes pan/wheel/drag/keys to the active roster or inspector form.
+- `MatchInput.handle()` passes the pointer position for `InputEventPanGesture` through `MenuHostInput` to the wizard so two-finger trackpad panning works during live play instead of resolving no form under `Vector2.ZERO`; `test_trackpad_pan_over_the_wizard_through_match_input_scrolls_the_form` covers the full `MatchInput` → menu host → wizard path and asserts the Squad roster scrolls.
 
 ## Notes
 
