@@ -23,7 +23,8 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2455 CI tier 2: gate failed on main | ready for review (merged #2461; tier-2 green on main) | [evidence/issue-2455](evidence/issue-2455) |
 | #2416 Custom competition setups: rules-driven pyramid, swap, split, promedio, zone and cup registries | ready for review (merged #2436, #2440, #2448, #2452, #2456, #2462, #2467, #2468, #2475) | [evidence/issue-2416](evidence/issue-2416) |
 | #2417 Custom competition setups: bootstrap, participant install, tier replacement, rollover and load checks | ready for review (merged #2491, #2516) | [evidence/issue-2417](evidence/issue-2417) |
-| #2420 Custom competitions: New League selection, Hub drift notice and end-to-end drive | ready for review (PR #2528) | [evidence/issue-2420](evidence/issue-2420) |
+| #2420 Custom competitions: New League selection, Hub drift notice and end-to-end drive | ready for review (merged #2528) | [evidence/issue-2420](evidence/issue-2420) |
+| #2414 Custom competition setups (container) | ready for review (merged #2528; all six sub-issues done) | [evidence/issue-2414](evidence/issue-2414) |
 | #2419 Custom competitions: seven-step competition builder | ready for review (merged #2458; revision #2466) | [evidence/issue-2419](evidence/issue-2419) |
 | #2450 Live AFC table bands are not restored when a save is reloaded | ready for review (merged #2457, #2465) | [evidence/issue-2450](evidence/issue-2450) |
 | #2431 CONMEBOL competitions never advance past the first round in live play | ready for review (merged #2454) | [evidence/issue-2431](evidence/issue-2431) |

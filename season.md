@@ -42,9 +42,13 @@ it. Picking `CHAMPIONSHIP · 2 LEAGUES` for England runs the Championship and th
 Premier League; `NOT IN THIS SAVE` leaves the nation out. A player names no
 competition directly — the floor's close-up is the set
 ([DR-20261203-10](dr-20261203-10)). The choice is stored in `save_competition`,
-and every season table carries `competition_id`. A save may also run its
-countries' domestic cups and supercups: they share the clock, the fixture table
-and the ledger, and keep their own round and tie state
+and every season table carries `competition_id`. Saved custom competitions join
+the same choice: attached custom leagues extend their country's floor list,
+replacement leagues tick onto their target tier, and standalone leagues, cups
+and supercups sit in the wizard's `CUSTOM COMPETITIONS` section
+([Custom competitions](Custom-Competitions#choosing-in-new-league)). A save may
+also run its countries' domestic cups and supercups: they share the clock, the
+fixture table and the ledger, and keep their own round and tie state
 ([Domestic cups and supercups](domestic-cups)). Every new and rolled season also opens with a save-wide [pre-season friendlies](friendlies) window before matchweek one.
 
 | Rule | Behaviour |

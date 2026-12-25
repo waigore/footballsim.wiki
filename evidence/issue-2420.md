@@ -1,7 +1,7 @@
 # Evidence — issue #2420
 
 - Issue: https://github.com/waigore/footballsim/issues/2420 — Custom competitions: New League selection, Hub drift notice and end-to-end drive (container #2414).
-- PR: [#2528](https://github.com/waigore/footballsim/pull/2528) — New League selection for attached, replacement and standalone custom competitions; Place Custom Clubs compatibility; Hub drift and Load League block notices; standalone rollover fixes; headless tier-2 drive.
+- PR: [#2528](https://github.com/waigore/footballsim/pull/2528) (merged) — New League selection for attached, replacement and standalone custom competitions; Place Custom Clubs compatibility; Hub drift and Load League block notices; standalone rollover fixes; headless tier-2 drive.
 - Rules: [Custom competitions](Custom-Competitions), [League setup constraints](League-setup-constraints), [UX — League season](ux/league-season).
 - Platform(s) exercised: headless Godot 4.7 (CI and local), desktop capture 1600×900 and phone capture 411×914 (touch).
 

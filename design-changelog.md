@@ -44,9 +44,9 @@
 - **Impact:** Wiki: Custom competitions (In a save), Multi-season, Season geometry constraints (`C-GEOM-24`, `C-GEOM-25`, `C-GEOM-26`), Simulation rules, Design Records, Design Changelog, Evidence; code: `LeaguePyramidLinks`, `LeagueDirectSwap`, `RulesSplit`, `ArgentinaRelegation`, `ArgentinaSchedule`, `CupEntrantSources`, `LeagueCupActive`; issue #2416 (container #2414).
 - **Record:** [DR-20261224-02](dr-20261224-02)
 
-## DR-20261224-01 — Custom competitions: versioned profile files, pyramid links, entrant sources and templates
+## DR-20261224-01 — Custom competitions: versioned profile files, pyramid links, entrant sources, templates and New League selection
 - **Change:** player-made leagues, cups and supercups live in versioned JSON files at `user://custom_competitions/<uuid>.json` (atomic writes, unknown keys kept, broken files listed apart, Duplicate with fresh ids, SHA-256 fingerprint); a league is standalone, attached below a real bottom tier or another custom league (no loops), or replaces a real tier; pyramid edges zero the promotion or relegation places that have nowhere to go, only replacement tiers keep continental places, and promotion mismatches only warn; rules reuse the real competition keys with bounds and cup round arithmetic; six entrant source kinds and three participant kinds; any real competition templates to a valid standalone draft.
-- **Impact:** Wiki: Custom competitions (new), League setup constraints (`C-SETUP-11`), Simulation rules, Design Records, Design Changelog, Evidence; code: `CustomCompetitionSchema`, `CustomCompetitionStore`, `CustomCompetitionTemplates`, `CustomCompetitionDefaults`; issue #2415 (container #2414).
+- **Impact:** Wiki: Custom competitions, Season, UX — League season, League setup constraints (`C-SETUP-11`, `C-SETUP-13`, `C-SETUP-14`), Simulation rules, Design Records, Design Changelog, Evidence; code: `CustomCompetitionSchema`, `CustomCompetitionStore`, `CustomCompetitionTemplates`, `CustomCompetitionDefaults`, `LeagueWizardCustom`, `LeagueWizardCustomUi`; issues #2415, #2420 (container #2414).
 - **Record:** [DR-20261224-01](dr-20261224-01)
 
 ## DR-20261223-04 — South America → Europe pipelines: prospect scouting, development loans, buy-and-loan-back, default sell-on and a residency clock
