@@ -1,7 +1,7 @@
 # Evidence — issue #2487
 
 - Issue: https://github.com/waigore/footballsim/issues/2487
-- PRs: pending (this run; updated when opened)
+- PR: https://github.com/waigore/footballsim/pull/2518 (open)
 - Platform(s) exercised: desktop 1600×900 (live Godot/xvfb captures and `--audit-geometry` at 1x and 2x retina); headless UI playtest on desktop 1600×900 and phones 913×411 and 411×914; Godot 4.7.2; gd-tools headless suites.
 
 ## Expected
