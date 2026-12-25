@@ -1,7 +1,7 @@
 # Evidence — issue #2578
 
 - Issue: https://github.com/waigore/footballsim/issues/2578
-- PRs: https://github.com/waigore/footballsim/pull/2610 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2610 (merged)
 - Platform(s) exercised: headless Linux (Godot 4.7.x, `gd-tools test`); debug trace capture and bridge are shared by desktop and mobile.
 
 ## Expected
@@ -23,6 +23,8 @@ Implemented:
 ### Logs
 
 ```text
+$ CI run 51768659880 (PR #2610): all required checks pass (tests + 80% patch gate, static-lints, constraints-lint, build, e2e-smoke, ux-vlm, ai-bench-report)
+
 $ gd-tools test --timeout 240 tests/test_debug_match_trace.gd tests/test_debug_bridge.gd
 Total 18 · Passed 18 · Failed 0 · Skipped 0 · 0.51s
 
@@ -45,4 +47,4 @@ arch-lint OK (RUB-P3-01…05, RUB-P1-01/05/08).
 - Formal verification: N/A (debug tooling only; no simulation rule or invariant changes).
 - UX layouts: N/A (no screen, chrome or layout changes).
 - Local `gd-tools test --coverage` hangs in this environment even on untouched suites; CI runs the coverage gate.
-- PR #2610 is open; this page will be marked ready for review once it is merged.
+CI run 51768659880 on PR #2610 passed static-lints, constraints-lint, build, tests (including the 80% patch coverage gate), e2e-smoke, ux-vlm and ai-bench-report. PR #2610 merged; ready for review.
