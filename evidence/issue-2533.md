@@ -1,7 +1,7 @@
 # Evidence — issue #2533
 
 - Issue: https://github.com/waigore/footballsim/issues/2533
-- PRs: https://github.com/waigore/footballsim/pull/2622 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2622 (merged 2026-12-25)
 - Platform(s) exercised: Linux headless tests at desktop 1600x900 and phone 411x914 / 913x411 / 400x820 design viewports; live captures at 1600x900
 
 ## Expected
@@ -23,23 +23,18 @@ Saving a custom club or competition from the header or Review footer writes the 
 ### Logs
 
 ```text
-gd-tools test tests/test_ui_custom_club_wizard.gd
-37 passed, 0 failed
-
-gd-tools test tests/test_ui_custom_competition_wizard.gd tests/test_ui_custom_clubs.gd tests/test_ui_custom_competitions.gd
-44 passed, 0 failed
-
-gd-tools test tests/test_menu_nav.gd tests/test_ui_menu_screen.gd tests/test_ui_state.gd tests/test_match_input.gd
-140 passed, 0 failed
+gd-tools test tests/test_ui_custom_club_wizard.gd tests/test_ui_custom_competition_wizard.gd tests/test_ui_custom_clubs.gd tests/test_ui_custom_competitions.gd
+98 passed, 0 failed
 
 python tools/lint/lint_arch.py -> arch-lint OK
 python tools/lint/lint_no_comments.py -> 0
 python tools/lint/lint_arch_doors.py -> self-test OK (door branch budget)
 python tools/lint/lint_ui.py -> ui-lint OK (canvas points 180)
+python tools/lint/lint_bottom_band.py -> bottom-band: 26 surfaces, 11 exemptions clean
 python tools/lint/lint_pr_size.py --base origin/main --estimate
-12 files (max 64), 532 churn (max 2880), 12 suites (max 80) — under cap
+12 files (max 64), 523 churn (max 2880), 13 suites (max 80) — under cap
 
-xvfb-run ... godot --path . --resolution 1600x900 --script res://tools/shots/run.gd -- --theme=ux_catalogue_shots --screens=custom-club-editor,custom-competition-editor,custom-clubs,custom-competitions --audit-geometry
+CI on PR #2622 (merged): all checks pass, including ux-vlm
 GEOMETRY_AUDIT OK screens=4 findings=0
 ```
 
@@ -54,4 +49,4 @@ test_review_footer_is_the_primary_save_and_disables_on_errors
 
 ## Notes
 
-Design record [DR-20261225-18](dr-20261225-18), [Custom clubs](custom-clubs), [Custom Competitions](Custom-Competitions), Design Records and Design Changelog updated. Desktop and phone layouts were exercised in the wizard tests; the four live captures pass the geometry audit. No formal verification was required (UI save feedback and navigation only, no simulation rule or invariant).
+Design record [DR-20261225-18](dr-20261225-18), [Custom clubs](custom-clubs), [Custom Competitions](Custom-Competitions), Design Records and Design Changelog updated. Desktop and phone layouts were exercised in the wizard tests; the four live captures (refreshed after the shared bottom band from #2597 merged) pass the geometry audit. No formal verification was required (UI save feedback and navigation only, no simulation rule or invariant).
