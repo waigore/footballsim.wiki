@@ -30,7 +30,7 @@
 
 ## DR-20261225-10 — Manager Date of birth uses an inline Gregorian calendar picker
 - **Change:** Step 7 Manager Date of birth becomes a 44-unit trigger row (`12 Apr 1975 · Age 51`, empty `Not set`, invalid raw text with danger border) that opens an inline Gregorian calendar picker beneath it inside the scrollable form: year bounds 1900–2008 with direct 4-digit entry and clamping, month cycling within the year, Sunday-first real-day grid, automatic month-length/leap-year day clamping, pure integer weekday math, live `YYYY-MM-DD` writes that keep the picker open, and Esc/Enter/DONE/outside-control closing.
-- **Impact:** Wiki: Custom clubs, Design Records, Design Changelog, evidence/issue-2531; code: `gregorian_date.gd`, `custom_club_date_rows.gd`, `custom_club_form.gd`, `custom_club_form_parts.gd`, `custom_club_steps.gd`, `custom_club_draft.gd`, `custom_club_actions.gd`, `custom_club_wizard_flow.gd`, `tools/ux_vlm/screens.yaml`, tests; issue #2531.
+- **Impact:** Wiki: Custom clubs, Design Records, Design Changelog, evidence/issue-2531; code: `gregorian_date.gd`, `custom_club_date_picker.gd`, `custom_club_form.gd`, `custom_club_form_parts.gd`, `custom_club_steps.gd`, `custom_club_draft.gd`, `custom_club_actions.gd`, `custom_club_wizard_flow.gd`, `tools/ux_vlm/screens.yaml`, tests; issue #2531.
 - **Record:** [DR-20261225-10](dr-20261225-10)
 
 ## DR-20261225-09 — Compact nation-grouped league picker on Set up teams of interest
