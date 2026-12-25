@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-18](dr-20261225-18) | Saving a custom club or competition returns to the list with a confirmation banner | accepted | presentation + player-agency |
 | [DR-20261225-17](dr-20261225-17) | Club-colour accented Club, Player, and Manager wiki pages | accepted | presentation + player-agency |
 | [DR-20261225-16](dr-20261225-16) | Watch briefing exits and Auto-advance pauses land on Today's Fixtures | accepted | presentation + player-agency |
 | [DR-20261225-15](dr-20261225-15) | Every screen reserves a 56-unit bottom band above the safe-area inset | accepted | presentation + architecture |

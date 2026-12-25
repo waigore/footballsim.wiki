@@ -162,6 +162,11 @@ Editing any value it sets clears the highlight.
   and `SETTINGS`.
 - **Top bar:** `BACK` (or `Esc`) returns to the menu; `+ NEW CLUB` (or `N`) opens
   the editor on a complete, valid new club.
+- **Saved banner:** after a club saves, the list opens with the saved card
+  refreshed and a green `✓ Saved "<Name>"` banner directly below the top bar, with
+  a 44-unit `×` dismiss door. The non-modal banner never blocks list doors and
+  clears on dismiss or any list action or navigation
+  ([DR-20261225-18](dr-20261225-18)).
 - **Cards:** each valid club shows its crest, name, stature, average overall and
   squad size, with `EDIT`, `DUPLICATE` and `DELETE`.
 - **Empty state:** "No custom clubs yet." with `+ CREATE YOUR FIRST CLUB`.
@@ -188,7 +193,7 @@ A nine-step editor. A new club starts complete and valid (including a generated
 | 6 Style | Formation, second formation, style presets and eight style sliders |
 | 7 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait — every control has an always-visible plain-English explanation and slider end labels (Calm ↔ Reactive, Flexible ↔ Stubborn, Safe ↔ Bold, 7 min ↔ Patient, Late ↔ Early) |
 | 8 Academy | Facilities, Coaching and Mentoring (1–5), each shown as `n · Word` with its one-line meaning, a live `EFFECT AT THESE GRADES` block (growth speed, decline after peak, new youth potential, mentor boost and players with a mentor now), the mentor rule and a `WHAT THESE DON'T CHANGE` note ([DR-20261225-08](dr-20261225-08)) |
-| 9 Review | Summary, a per-step checklist and `SAVE CLUB` |
+| 9 Review | Summary and a per-step checklist; the footer becomes `SAVE CLUB` |
 
 - **Manager step:** the `Personality preset` row is highlighted when the draft
   matches a preset; lever order and tiny slider differences (up to 0.005) still
@@ -211,10 +216,14 @@ A nine-step editor. A new club starts complete and valid (including a generated
   until a save starts and ends in `(est.)`. Long descriptions and effect values
   wrap and grow their row instead of clipping with an ellipsis on narrow phones.
 - **Top bar:** `BACK`, the club title with `STEP n/9`, and `SAVE CLUB` (enabled
-  only while the whole club passes the file rules).
-- **Step rail:** jumps to any step; a step with problems shows `!`. `PREV STEP` /
-  `NEXT STEP` (or the arrow keys) move one step.
-- **Errors:** each step lists its own problems at the top in red; on Step 5 they sit pinned directly below the toolbar.
+  only while the whole club passes the file rules). Saving writes the file and
+  returns to the list with the confirmation banner.
+- **Step rail and footer:** jumps to any step; a step with problems shows `!`.
+  `PREV STEP` / `NEXT STEP` (or the arrow keys) move one step; on Step 9 Review
+  the bottom-right footer button becomes `SAVE CLUB`, enabled while the draft is
+  valid and dimmed/disabled when errors remain, with no duplicate save row in
+  the form ([DR-20261225-18](dr-20261225-18)).
+- **Errors:** each step lists its own problems at the top in red; on Step 5 they sit pinned directly below the toolbar. If writing fails, the editor stays open with edits intact and shows `Could not save: <reason>` in red at the top of the form, scrolled to the top, mirrored in the preview status when visible; editing any field or changing step clears it.
 - **Preview:** wide windows (960 units and up) show the crest, home kit and keeper
   kit beside the form on Steps 1–4 and 6–9, with a centred row of configured
   away kits underneath and at least 12 units between bands; narrow windows show
@@ -342,8 +351,8 @@ A nine-step editor. A new club starts complete and valid (including a generated
   views scroll the whole form. Forms scroll by wheel, two-finger trackpad pan,
   touch drag and arrow/Page keys, show a thin scrollbar thumb on overflow, and
   end 24 units past the last row.
-- **Leaving:** with unsaved edits, `BACK` asks `DISCARD CHANGES?` once; cancel
-  keeps the edits.
+- **Leaving:** with unsaved edits, `BACK` (or `Esc`) asks `DISCARD CHANGES?` once;
+  cancel keeps the edits. An untouched draft returns to the list immediately.
 
 ## Placing clubs in a new league
 

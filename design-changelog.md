@@ -1,3 +1,8 @@
+## DR-20261225-18 — Saving a custom club or competition returns to the list with a confirmation banner
+- **Change:** Successful saves close the editor and open the list with a dismissible `✓ Saved "<Name>"` banner; the Review footer becomes Save, and write failures keep the editor open with a red `Could not save: <reason>` notice.
+- **Impact:** [Custom clubs](custom-clubs), [Custom Competitions](Custom-Competitions), custom club/competition editors and list screens.
+- **Record:** [DR-20261225-18](dr-20261225-18)
+
 ## DR-20261225-17 — Club-colour accented Club, Player, and Manager wiki pages
 - **Change:** Club, Player, and Manager encyclopedia pages derive a deterministic contrast-safe palette (`WikiClubPalette`) from the entity's live current club (`bar` 0.32–0.90, `ink` 0.48–0.85, `secondary` 0.28–0.92, `active` 0.48–0.88 under Godot's `Color.get_luminance()`), painting a 4px top ribbon, hero wash, two-tone swatch, summary KPI card, and club-accented body chrome while keeping League/Cup pages and unattached people neutral and refreshing in place on `data` changes without jumping scroll.
 - **Impact:** Wiki: UX visual rubrics, Design Records, Design Changelog, evidence/issue-2611; code: `wiki_club_palette.gd`, `ui_tokens.gd`, wiki page/header/body/row/sync/host scripts, `tools/ux_vlm/screens.yaml`, `tests/test_wiki_club_palette.gd`; issues #2611, #2612, #2613.
