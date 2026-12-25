@@ -1,7 +1,7 @@
 # Evidence — issue #2359
 
 - Issue: https://github.com/waigore/footballsim/issues/2359 (container https://github.com/waigore/footballsim/issues/2356)
-- PRs (all merged): [#2495](https://github.com/waigore/footballsim/pull/2495) splits, [#2500](https://github.com/waigore/footballsim/pull/2500) DBU Pokalen pool/draw/legs, [#2502](https://github.com/waigore/footballsim/pull/2502) `C-GEOM-27`, [#2504](https://github.com/waigore/footballsim/pull/2504) entries map, [#2506](https://github.com/waigore/footballsim/pull/2506) play-off/picks, [#2507](https://github.com/waigore/footballsim/pull/2507) settle hook, [#2509](https://github.com/waigore/footballsim/pull/2509) jobs/academy, [#2510](https://github.com/waigore/footballsim/pull/2510) pool top league
+- PRs (all merged): [#2495](https://github.com/waigore/footballsim/pull/2495) splits, [#2500](https://github.com/waigore/footballsim/pull/2500) DBU Pokalen pool/draw/legs, [#2502](https://github.com/waigore/footballsim/pull/2502) `C-GEOM-27`, [#2504](https://github.com/waigore/footballsim/pull/2504) entries map, [#2506](https://github.com/waigore/footballsim/pull/2506) play-off/picks, [#2507](https://github.com/waigore/footballsim/pull/2507) settle hook, [#2509](https://github.com/waigore/footballsim/pull/2509) jobs/academy, [#2510](https://github.com/waigore/footballsim/pull/2510) pool top league, [#2516](https://github.com/waigore/footballsim/pull/2516) batched Danish cup geometry SQL
 - Rules: [DR-20261223-01](dr-20261223-01); wiki work on #2357
 - Platform(s) exercised: Linux headless Godot 4.7 (CI), macOS Godot 4.7 local, Python constraint tools
 
@@ -20,10 +20,17 @@ UEFA rank-16 places from season two.
 $ gd-tools test tests/test_denmark_split.gd tests/test_denmark_europe.gd tests/test_denmark_cups.gd
 [OK] 30 passed (11 split, 9 Europe, 10 cup)
 
-$ gd-tools test tests/test_season_geometry_constraints.gd tests/test_austria_europe.gd \
+$ gd-tools test --parallel 4 tests/test_season_geometry_constraints.gd tests/test_austria_europe.gd \
     tests/test_austria_split.gd tests/test_uefa_live_access.gd tests/test_competition_projection.gd \
     tests/test_competition_projection_rollover.gd tests/test_league_cups.gd tests/test_league_rules.gd
-[OK] 186 passed
+[OK] 199 passed
+
+$ python tools/lint/lint_sql_loops.py --self-test && python tools/lint/lint_sql_loops.py
+lint_sql_loops self-test OK.
+lint_sql_loops OK (no sim/data loops query SQLite).
+
+$ python tools/lint/lint_query_ceilings.py
+Query ceiling guard OK.
 ```
 
 Covered behaviour:
@@ -51,7 +58,7 @@ Covered behaviour:
 $ python3 tools/constraints/check.py --domain season_geometry --check --plants --print-summary
 27 predicates, 27 with tiers, 0 deferred, 28 plants, 1 controls, 18 alloy maps
 $ python3 tools/constraints/check.py --all --check
-38 registries, 424 facts, 0 pending
+38 registries, 425 facts, 0 pending
 ```
 
 - `C-GEOM-08`: the `playoff` slot now names the Netherlands, Austria and Denmark; the
@@ -66,6 +73,10 @@ $ python3 tools/constraints/check.py --all --check
   (`tools/formal/season_geometry/model.als` and broken `split_cross_half`).
 
 ## Notes
+
+Re-verified on 2026-12-25 against `main` `9e3d3d07`: the SQL-in-loop failure in
+`GeometryDanishCup` was fixed by #2516 (batched leg counts); the SQL-loop and query-ceiling
+lints pass and the Danish sim, geometry and UEFA suites above are green.
 
 The 5 fixture split, play-off, cup-bracket and Europe UI surfaces are proven on UX
 (#2360) with screenshots under [evidence/issue-2360](issue-2360). Wiki rules and the new
