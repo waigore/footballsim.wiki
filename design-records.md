@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-09](dr-20261225-09) | Compact nation-grouped league picker on Set up teams of interest | accepted | presentation + player-agency |
 | [DR-20261225-08](dr-20261225-08) | Academy grades state their meaning and live effect on both screens | accepted | presentation + rules-fidelity |
 | [DR-20261225-07](dr-20261225-07) | Custom club Nation fields show full name and code | accepted | presentation + player-agency |
 | [DR-20261225-06](dr-20261225-06) | Club editor explains manager personality controls and highlights the active preset | accepted | presentation + player-agency + rules-fidelity |

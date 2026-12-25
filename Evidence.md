@@ -7,6 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PR #2560) | [evidence/issue-2535](evidence/issue-2535) |
 | Issue | Status | Page |
 |-------|--------|------|
+| #2553 Compact nation-grouped league picker on Set up teams of interest | in progress (PR pending) | [evidence/issue-2553](evidence/issue-2553) |
 | #2538 Club editor: explain manager personality controls | in progress (PR pending) | [evidence/issue-2538](evidence/issue-2538) |
 | #2527 Custom club editor shows full nation name and code in Nation fields | ready for review (PR #2561) | [evidence/issue-2527](evidence/issue-2527) |
 | #2541 Surface custom club placement on the New League screen | ready for review (PR #2550) | [evidence/issue-2541](evidence/issue-2541) |
