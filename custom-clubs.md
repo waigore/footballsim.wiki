@@ -220,6 +220,17 @@ A nine-step editor. A new club starts complete and valid (including a generated
   stay unchanged: `identity.nation` and `manager.nation` are 3-letter codes and
   `players[].nationality` is the known nationality name
   ([DR-20261225-07](dr-20261225-07)).
+- **Manager Date of birth:** on Step 7 (Manager) the Date of birth row shows
+  `12 Apr 1975 · Age 51` (or `Not set` / trimmed invalid text) and opens an
+  inline Gregorian calendar picker beneath it. Year steps within `1900`–`2008`
+  (`−10`, `‹`, `›`, `+10`, or direct 4-digit entry clamped on commit), month
+  wraps January ↔ December within the selected year, and the Sunday-first grid
+  shows only real days `1..days_in_month` with automatic month-length and
+  leap-year day clamping; every change writes `manager.date_of_birth` live as
+  `YYYY-MM-DD` and stays open until `DONE`, `Esc`/`Enter`, the trigger, another
+  control or leaving the step. While open, `Left`/`Right` step a day within
+  `1900-01-01..2008-12-31` and `Up`/`Down` scroll the form
+  ([DR-20261225-10](dr-20261225-10)).
 - **Squad follows stature:** a new club starts with an untouched 24-player
   squad. Picking a different stature on Step 4 immediately regenerates an
   untouched squad at the new target strength (`62`, `68`, `74`, `80`, `85`)
