@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261225-04 — Stature is league-neutral and finance overrides belong to a placement slot
+- **Change:** custom club files move to version 2 with no `finance_overrides` (legacy v1 files read cleanly, strip overrides in memory and upgrade on save); Step 4 drops the Premier League preview, pound figures and override inputs in favour of league-neutral descriptors and a stadium-size note; optional finance overrides live on league placement entries and custom competition `custom_club`/`inline_club` slots, applied verbatim after that league's real computed defaults, validated within bounds and rejected on `existing_club` slots.
+- **Impact:** Wiki: Custom clubs, Custom competitions, Finances, League setup constraints (`C-SETUP-06`/`07`/`08`/`11`), Design Records, Design Changelog, evidence/issue-2530; code: `custom_club_schema.gd`, `custom_club_store.gd`, `custom_club_stature.gd`, `custom_club_steps.gd`, `league_place_*.gd`, `custom_competition_*`, `custom_club_rewrite.gd`, `custom_competition_roster.gd`, constraint registry/oracle/plants/proof, tests; issue #2530.
+- **Record:** [DR-20261225-04](dr-20261225-04)
+
 ## DR-20261225-03 — Squad sits after Stature and follows the club's stature
 - **Change:** the custom club editor moves Squad to Step 5 right after Stature, removes the free Strength slider and Step 4 regenerate button, auto-syncs untouched 24-player squads to the chosen stature while preserving customised squads with a clear notice, compacts Seed/actions into 44-unit rows, pins the Step 5 header over a scrollable list with a scrollbar and trackpad pan, and extends `C-SETUP-07` to stature squad-strength monotonicity.
 - **Impact:** Wiki: Custom clubs, League setup constraints, Design Records, Design Changelog, evidence/issue-2529; code: `custom_club_draft.gd`, `custom_club_steps.gd`, `custom_club_actions.gd`, `custom_club_squad_rows.gd`, `custom_club_form.gd`, `custom_club_form_parts.gd`, `custom_club_wizard_flow.gd`, `league_setup_constraints.gd`, `domain_league_setup.py`, `league_setup_plants.json`, `league_setup_constraints.*`, tests; issue #2529.

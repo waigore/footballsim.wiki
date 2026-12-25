@@ -19,18 +19,17 @@ and edited by hand. Decision: [DR-20261222-04](dr-20261222-04).
 - **Duplicate** copies a club with a new club id, new player ids and
   "(copy)" added to the name.
 
-## File format (version 1)
+## File format (version 2)
 
 | Field | Rule |
 |-------|------|
 | `format` | always `footballsim.custom_club` |
-| `version` | `1`. A file with a higher version, or another `format`, is refused with a clear message |
+| `version` | `2`. A file with a higher version, or another `format`, is refused with a clear message. Version 1 files stay readable: their legacy `finance_overrides` are ignored and stripped in memory, the raw file fingerprint is kept for save checks, and the next save writes version 2 |
 | `id` | lowercase UUID v4 matching the file name |
 | `identity` | `name`, `short` (both required), `abbr` (2–4 capital letters), `nickname`, `city`, `nation` (a known 3-letter country code) |
 | `colours` | `primary`, `shorts`, `gk` (hex colours), `pattern` (`solid`, `halves`, `stripes`, `hoops`, `sash`); optional `dark`, `light`, `text`, worked out from `primary` when left out |
 | `stadium` | `name` (required), `capacity` 400–120,000 |
 | `stature` | `minnow`, `modest`, `established`, `contender` or `giant` |
-| `finance_overrides` | optional; `cash`, `revenue_base`, `wage_budget` (whole pounds, or empty) and `reputation` (1–99 or empty) |
 | `tactics` | `formation` and optional `second_formation` from the formation list, plus 8 style values from 0.0 to 1.0: possession, tempo, press, line, width, directness, crossing, aggression |
 | `manager` | `name`, `nation`, `date_of_birth` (`YYYY-MM-DD`), `mentality` (`cautious`, `balanced`, `positive`), `levers`, `trait`, five personality values 0.0–1.0 (`reactive`, `stubborn`, `risk`, `patience`, `sub_style`), optional `press_trigger` (`standard`, `high`) and `marking` (`zonal`, `man`) |
 | `academy` | `facilities`, `coaching`, `mentoring`, each 1–5 |
@@ -83,10 +82,18 @@ worked out for the league the club is placed in:
 3. Opening cash = the normal opening cash for that revenue and league size.
 4. Reputation = the normal starting reputation for that revenue and league size.
 
-Any finance override that is filled in replaces its figure exactly, after the
-sums above. Before a club is placed, the editor previews these figures against
-the Premier League (20 clubs) and says so. From the first rollover onward, the
-club's finances move by the normal season rules.
+Finance overrides belong to the placement, not the club file: optional
+`cash`, `revenue_base`, `wage_budget` (whole pounds 0–1,000,000,000,000) and
+`reputation` (1–99) values live on a league placement or a custom competition's
+`custom_club` / `inline_club` slot. A filled override replaces its figure
+exactly; an empty field uses that league's computed default. Version 2 club
+files reject `finance_overrides`; legacy version 1 values are cleared on read
+with a one-line notice in Step 4, and saving upgrades the file to version 2.
+Before placement, Step 4 shows league-independent descriptors only (revenue
+scale, wage share, opening-cash share, target squad strength and academy
+defaults) plus the stadium-size scaling note and the stadium capacity. From the
+first rollover onward, the club's finances move by the normal season rules.
+Decision: [DR-20261225-04](dr-20261225-04).
 
 ### Academy
 
@@ -145,7 +152,7 @@ A nine-step editor. A new club starts complete and valid (including a generated
 | 1 Identity | Name, short name, abbreviation, nickname, city, nation |
 | 2 Colours | Primary, shorts and keeper colours; badge pattern; an auto switch for dark/light/text colours (off shows three more pickers) |
 | 3 Stadium | Name and capacity (400–120,000) |
-| 4 Stature | Five levels with Premier League preview figures in the player's currency, labelled as a preview that scales to the placed league; optional overrides for cash, revenue, wage budget and reputation. Changing stature keeps an untouched squad in step with the new target strength ([DR-20261225-03](dr-20261225-03)) |
+| 4 Stature | Five levels with league-neutral descriptors only: revenue scale, wage budget share, opening cash share, target squad strength and academy defaults, plus the stadium-size scaling note and any legacy-cleared notice. Changing stature keeps an untouched squad in step with the new target strength ([DR-20261225-03](dr-20261225-03), [DR-20261225-04](dr-20261225-04)) |
 | 5 Squad | Read-only target strength and squad summary, compact `Seed` + `SHUFFLE` row, `REGENERATE SQUAD` and `+ ADD PLAYER`, and a pinned-header scrollable player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
 | 6 Style | Formation, second formation, style presets and eight style sliders |
 | 7 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait |
@@ -167,8 +174,9 @@ A nine-step editor. A new club starts complete and valid (including a generated
   below the strip, and its form is inset 8 units inside the sheet
   ([DR-20261225-02](dr-20261225-02)).
 - **Text:** tap a field and type (the soft keyboard opens on touch); `Enter`,
-  `Esc` or a second tap finishes. Number fields only accept digits; an empty
-  override means "use the preview".
+  `Esc` or a second tap finishes. Number fields only accept digits; in a
+  placement or competition finance row an empty field uses that league's
+  default.
 - **Squad follows stature:** a new club starts with an untouched 24-player
   squad. Picking a different stature on Step 4 immediately regenerates an
   untouched squad at the new target strength (`62`, `68`, `74`, `80`, `85`)
@@ -202,8 +210,16 @@ created straight away.
   fixtures, tables, cups, continental places and history carry on under the new
   name. Each custom club and each slot is used at most once.
 - **One-tap swap:** tap a custom club to select it, then `SWAP` on a league club.
-  The `ACTIVE SWAPS` strip lists each pair (`NAME → REPLACES CLUB (LEAGUE)  ×`);
-  tapping a pair, or `UNDO  ×` on its row, removes it.
+  Each swap row shows the pair, its finance status (`Default finances` or
+  `Custom finances`), a `FINANCES` button and `UNDO  ×`; tapping `UNDO  ×`
+  removes it.
+- **Placement finances:** `FINANCES` expands at most one swap to show that
+  league's real computed defaults next to `Opening cash (£)`, `Revenue base (£)`,
+  `Wage budget (£)` and `Reputation (1-99)`, with `RESET TO DEFAULTS` and `DONE`.
+  Blank fields use the default; invalid whole-pound/1–99 values show an inline
+  red error and keep `CREATE SEASON` disabled. Moving the same club to a
+  different slot starts fresh blank overrides; undo and pruning drop them.
+  `Esc` blurs a focused override before leaving the screen.
 - **Right pane:** a club search plus one chip per active league. A swapped row
   shows the custom club with `WAS <old name>`.
 - **Layout:** 960 units and wider shows both panes side by side; narrower shows
@@ -216,9 +232,9 @@ created straight away.
 - **The rewrite:** before the season starts, the slot's identity, colours,
   stadium, formations, style and manager become the custom club's. The old
   club's players and their stats are removed and the custom squad joins. The
-  custom manager takes the seat. Finances and academy come from stature (see
-  [Stature](#stature)). The save records each slot, club id, name, fingerprint
-  and version.
+  custom manager takes the seat. Finances come from stature plus that placement
+  slot's overrides (see [Stature](#stature)); academy comes from stature. The
+  save records each slot, club id, name, fingerprint and version.
 
 ## Loading a save that uses custom clubs
 

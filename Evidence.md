@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2525 Custom club & competition editor band clearance and CI enforcement | ready for review (PR #2545) | [evidence/issue-2525](evidence/issue-2525) |
+| #2525 Custom club & competition editor band clearance and CI enforcement | ready for review (merged #2545) | [evidence/issue-2525](evidence/issue-2525) |
 | #2481 Competition hub navigation and Friendly Tournament Hub (container; covers #2482, #2483) | ready for review (merged #2520, #2543) | [evidence/issue-2481](evidence/issue-2481) |
 | #2482 Friendly tournament hub for pre-season cups and tours | ready for review (merged #2520, #2543) | [evidence/issue-2482](evidence/issue-2482) |
 | #2483 Open competition hubs from fixture-group headers | ready for review (merged #2520) | [evidence/issue-2483](evidence/issue-2483) |

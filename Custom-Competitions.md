@@ -139,9 +139,9 @@ cup winner may be entered twice.
 
 | Kind | Fields |
 |------|--------|
-| `custom_club` | `custom_club_id`: a saved custom club |
-| `existing_club` | `club_id`: a real club; optional `claim` |
-| `inline_club` | `club`: a whole custom club written inside the file, checked with the custom club rules |
+| `custom_club` | `custom_club_id`: a saved custom club; optional `finance_overrides` |
+| `existing_club` | `club_id`: a real club; optional `claim`; never `finance_overrides` |
+| `inline_club` | `club`: a whole custom club written inside the file, checked with the custom club rules; optional `finance_overrides` |
 
 - Each club appears once. Player ids must be unique across inline clubs.
 - A league lists exactly its number of clubs. A cup or supercup participant must
@@ -150,6 +150,14 @@ cup winner may be entered twice.
   `attach_below` or `replace_tier` league may claim, and never a club whose
   league stays active in the same pyramid. A standalone league includes real
   clubs without claiming them; the game warns that their fixtures may pile up.
+- Optional `finance_overrides` on `custom_club` and `inline_club` slots accept
+  whole pounds 0–1,000,000,000,000 for `cash`, `revenue_base` and `wage_budget`,
+  and 1–99 for `reputation`; blank fields use the competition's computed
+  defaults. On Step 6 · Clubs, expanding such a slot shows those live defaults
+  above the four override fields and `RESET FINANCES TO DEFAULTS`; a collapsed
+  slot with an override reads `· custom finances`. Exporting an inline club
+  writes a clean version 2 custom club file and keeps the slot's overrides
+  ([DR-20261225-04](dr-20261225-04)).
 
 ## Templates and defaults
 
@@ -215,7 +223,7 @@ shipped ones; season screens show the user's code and name.
 
 | Case | Rule |
 |------|------|
-| Participants | Saved custom clubs are read from the profile store, existing in-game clubs keep or claim their membership, and inline generated clubs are created with their squad, manager, academy, colours and finances computed for the competition's stature and scale |
+| Participants | Saved custom clubs are read from the profile store, existing in-game clubs keep or claim their membership, and inline generated clubs are created with their squad, manager, academy, colours and finances computed for the competition's stature and scale; a `custom_club` or `inline_club` slot's own `finance_overrides` are applied verbatim last |
 | Claims | An `attach_below` or `replace_tier` club with `claim: true` moves into the custom league; a claim is refused when the club's shipped league is still active in the save. A standalone league (or a club without `claim`) keeps its shipped membership and also plays the custom league, with a schedule-congestion warning |
 | Tier replacement | A `replace_tier` league takes the shipped tier's active slot. Its clubs not retained as participants are excised from the active world while archives survive, seeded feeder links to them are dropped, and cup entrant slots are refilled from each cup's sources (the replacement league's order before stubs) |
 | Count coupling | On a boundary between a custom league and its neighbour, the lower tier's `promotion_places` and the upper tier's `relegation_places` are both clamped to the smaller value; the applied pair is reported in the wizard review and New League warning |

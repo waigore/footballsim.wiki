@@ -284,9 +284,11 @@ seeded clubs, worked out for the league it joins: revenue base is the normal
 revenue for its stadium size times its stature's revenue scale (Minnow 0.65×,
 Modest 0.85×, Established 1.00×, Contender 1.15×, Giant 1.35×). Wage budget,
 opening cash and reputation follow from that revenue base by the normal rules.
-Any finance override the player filled in replaces its figure exactly, and
-opening contracts share out the club's final wage budget. From the first
-rollover the club is treated like any other club.
+Optional finance overrides are set when placing the club into a league or
+custom competition slot, never on the club file: a filled override replaces its
+figure exactly and an empty one uses the league's computed default. Opening
+contracts share out the club's final wage budget. From the first rollover the
+club is treated like any other club ([DR-20261225-04](dr-20261225-04)).
 
 ## Affiliation retainers (DR-20261222-06)
 
