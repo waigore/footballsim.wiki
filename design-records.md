@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-15](dr-20261225-15) | Every screen reserves a 56-unit bottom band above the safe-area inset | accepted | presentation + architecture |
 | [DR-20261225-14](dr-20261225-14) | Out-of-play ball fades out in the run-off and back in on the restart spot | accepted | presentation + rules-fidelity |
 | [DR-20261225-13](dr-20261225-13) | Inline colour pickers and up to three away kits | accepted | presentation + player-agency + rules-fidelity |
 | [DR-20261225-12](dr-20261225-12) | Non-match text inputs, search dropdown and row labels centre vertically | accepted | presentation |

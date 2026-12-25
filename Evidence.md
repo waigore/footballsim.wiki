@@ -7,6 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PR #2560) | [evidence/issue-2535](evidence/issue-2535) |
 | Issue | Status | Page |
 |-------|--------|------|
+| #2577 Reserved bottom band clear on every page + capture banner relocation (container; covers #2579–#2581) | in progress (PR #2597) | [evidence/issue-2577](evidence/issue-2577) |
 | #2562 Non-match text inputs, search dropdown, and row labels are not vertically centered | in progress (PR #2591) | [evidence/issue-2562](evidence/issue-2562) |
 | #2576 Fade out-of-play balls out in the run-off and back in on the restart spot | in progress (PR #2593) | [evidence/issue-2576](evidence/issue-2576) |
 | #2540 Custom club editor Squad step master-detail roster editor, filters, sorting and Player Inspector | ready for review (PR #2590) | [evidence/issue-2540](evidence/issue-2540) |
