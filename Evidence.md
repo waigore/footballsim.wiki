@@ -22,7 +22,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PR #2560) | [evidence/issue-2535](evidence/issue-2535) |
 | #2532 Colour pickers and up to 3 away kits in the custom club editor | ready for review (merged PR #2608; fix PR #2621) | [evidence/issue-2532](evidence/issue-2532) |
 | #2531 Manager Date of birth uses an inline Gregorian calendar picker | ready for review (merged PR #2606; fix PR #2617) | [evidence/issue-2531](evidence/issue-2531) |
-| #2530 Custom club Stature step shows league-neutral finance descriptors | ready for review (merged PR #2582; fix PR #2616) | [evidence/issue-2530](evidence/issue-2530) |
+| #2530 Custom club Stature step shows league-neutral finance descriptors | ready for review (merged PRs #2582, #2616; fix PR #2623) | [evidence/issue-2530](evidence/issue-2530) |
 | #2529 Move Squad after Stature and follow the club's stature | ready for review (merged PR #2547; fix PR #2620) | [evidence/issue-2529](evidence/issue-2529) |
 | #2527 Custom club editor shows full nation name and code in Nation fields | ready for review (PR #2561) | [evidence/issue-2527](evidence/issue-2527) |
 | #2525 Custom club & competition editor band clearance and CI enforcement | ready for review (merged #2545) | [evidence/issue-2525](evidence/issue-2525) |
