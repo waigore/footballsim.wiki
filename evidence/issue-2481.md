@@ -19,7 +19,7 @@ hub (#2483), with no schema changes and full desktop/mobile parity.
 ![League hub](images/ux-pr2520-league-hub.png)
 ![League calendar](images/ux-pr2520-league-calendar.png)
 ![Match report results](images/ux-pr2520-match-report.png)
-![League cups](images/ux-pr2543-league-cups.png)
+![League cups](images/ux-pr2543-live-league-cups.png)
 ![Friendly knockout hub](images/ux-pr2543-friendlies-knockout.png)
 ![Friendly table hub](images/ux-pr2543-friendlies-table.png)
 
