@@ -37,7 +37,7 @@ $ gd-tools test --parallel 4 --timeout 240 tests/test_friendlies_ui.gd tests/tes
 ┌─────────┬────────┬────────┬─────────┬──────────┐
 │ Total   │ Passed │ Failed │ Skipped │ Duration │
 ├─────────┼────────┼────────┼─────────┼──────────┤
-│   385   │    385 │      0 │       0 │  52.52s  │
+│   385   │    385 │      0 │       0 │  49.81s  │
 └─────────┴────────┴────────┴─────────┴──────────┘
 [OK] All 385 test(s) passed.
 ```
@@ -46,7 +46,7 @@ Patch coverage from the same change set:
 
 ```text
 Patch coverage gate: PASS (100% vs 80% required)
-TOTAL  Changed 96 | Covered 96 | Uncovered 0 | Coverage 96/96 (100%)
+TOTAL  Changed 87 | Covered 87 | Uncovered 0 | Coverage 87/87 (100%)
 ```
 
 Geometry audit on the affected desktop catalogue screens:
@@ -115,3 +115,45 @@ Calendar day numbers and day headings:
 - Wiki follow-up done: [UX](ux) (§Global search and Visual QA), [UX — Visual rubrics](ux-visual-rubrics) (`spacing`), [DR-20261225-12](dr-20261225-12), [Design Records](design-records), and [Design Changelog](design-changelog). The in-repo rubric mirror `tools/ux_vlm/rubrics.yaml` and `tools/ux_vlm/test_catalogue.py` pin the same wording.
 - Formal verification: N/A — pure UI/chrome alignment with no simulation rule or invariant.
 - Calendar day numbers stay in their top band above the mark line (centered with `ChromeRhythm.row_baseline` on that band), so they never overlap the cup/league marks in a day cell; day headings use the full heading band.
+
+### PR #2591 live captures (all affected catalogue screens)
+
+The shared search overlay sits under `ui/`, so the PR gate captures every catalogue screen. Each link below is the live CI capture for this PR:
+
+- [main-menu](images/ux-pr2591-main-menu.png)
+- [settings](images/ux-pr2591-settings.png)
+- [custom-clubs](images/ux-pr2591-custom-clubs.png)
+- [custom-competitions](images/ux-pr2591-custom-competitions.png)
+- [custom-club-editor](images/ux-pr2591-custom-club-editor.png)
+- [custom-competition-editor](images/ux-pr2591-custom-competition-editor.png)
+- [fixture-picker](images/ux-pr2591-fixture-picker.png)
+- [pre-match](images/ux-pr2591-pre-match.png)
+- [match-hud](images/ux-pr2591-match-hud.png)
+- [match-hud-hidden](images/ux-pr2591-match-hud-hidden.png)
+- [league-hub](images/ux-pr2591-league-hub.png)
+- [new-league](images/ux-pr2591-new-league.png)
+- [league-placement](images/ux-pr2591-league-placement.png)
+- [league-setup](images/ux-pr2591-league-setup.png)
+- [load-league](images/ux-pr2591-load-league.png)
+- [match-report](images/ux-pr2591-match-report.png)
+- [league-podium](images/ux-pr2591-league-podium.png)
+- [league-system](images/ux-pr2591-league-system.png)
+- [league-stats](images/ux-pr2591-league-stats.png)
+- [league-interest](images/ux-pr2591-league-interest.png)
+- [league-interest-news](images/ux-pr2591-league-interest-news.png)
+- [league-player-interest](images/ux-pr2591-league-player-interest.png)
+- [league-europe](images/ux-pr2591-league-europe.png)
+- [league-conmebol](images/ux-pr2591-league-conmebol.png)
+- [league-afc](images/ux-pr2591-league-afc.png)
+- [league-afc-stage](images/ux-pr2591-league-afc-stage.png)
+- [league-cups](images/ux-pr2591-league-cups.png)
+- [league-transfers](images/ux-pr2591-league-transfers.png)
+- [league-jobs](images/ux-pr2591-league-jobs.png)
+- [league-jobs-pick](images/ux-pr2591-league-jobs-pick.png)
+- [league-pulse](images/ux-pr2591-league-pulse.png)
+- [league-news](images/ux-pr2591-league-news.png)
+- [league-rules](images/ux-pr2591-league-rules.png)
+- [league-table](images/ux-pr2591-league-table.png)
+- [league-calendar](images/ux-pr2591-league-calendar.png)
+- [encyclopedia](images/ux-pr2591-encyclopedia.png)
+- [quit-confirm](images/ux-pr2591-quit-confirm.png)
