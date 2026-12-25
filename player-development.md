@@ -145,7 +145,7 @@ matching the `GROW` phase badge).
 - **Team Dashboard (live save):** uses each player's seeded `peak_age` from
   `player_development` and current-date age across the club's senior and academy
   players, and shows `<mentored> of <developing> developing players`.
-- **Custom Club Wizard Step 7 (no save seed yet):** falls back to each role's
+- **Custom Club Wizard Academy step (no save seed yet):** falls back to each role's
   mean peak age — `27.0` outfield (`age < 26`) and `29.5` for a goalkeeper
   (`age < 29`) — over the draft squad, and shows
   `<mentored> of <developing> developing players (est.)`.

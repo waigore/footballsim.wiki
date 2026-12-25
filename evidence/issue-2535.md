@@ -5,15 +5,15 @@
 - Platform(s) exercised: desktop (live Godot capture at 1600×900); phone layouts exercised in the headless UI suite at 411×914 and 913×411.
 
 ## Expected
-Custom Club Wizard Step 7 (Academy) and the Team Dashboard Academy block explain the three grades with their words and meanings, show all five live effect rows, show the mentor rule and what these grades do not change, wrap long text without ellipsis, and use the exact sim figures for every Facilities/Coaching/Mentoring combination.
+Custom Club Wizard Academy step (Step 8) and the Team Dashboard Academy block explain the three grades with their words and meanings, show all five live effect rows, show the mentor rule and what these grades do not change, wrap long text without ellipsis, and use the exact sim figures for every Facilities/Coaching/Mentoring combination.
 
 ## Proof
 
 ### Screenshots
 
-**Custom Club Wizard Step 7 (Academy) — desktop (live capture, default 3/3/3 grades)**
+**Custom Club Wizard Academy step (Step 8) — desktop (live capture, default 3/3/3 grades)**
 
-![Custom Club Wizard Step 7 Academy desktop](images/issue-2535-wizard-academy-desktop.png)
+![Custom Club Wizard Academy step desktop](images/issue-2535-wizard-academy-desktop.png)
 
 Shows the three `n · Average` steppers, each one-line meaning, `EFFECT AT THESE GRADES`
 with all five rows (`Average`, `Average`, `+15 to +19 above starting rating (cap 99); 1 in 25 gets +6 more`,
