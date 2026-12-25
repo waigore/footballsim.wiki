@@ -22,7 +22,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2581 Deterministic bottom-band CI check (registry lint + geometry test) | ready for review (merged PR #2597) | [evidence/issue-2581](evidence/issue-2581) |
 | #2580 Shared reserved bottom band and moving pages out of it | ready for review (merged PR #2597) | [evidence/issue-2580](evidence/issue-2580) |
 | #2579 Capture-mode banner: bottom centre and hidden while dragging | ready for review (merged PR #2597) | [evidence/issue-2579](evidence/issue-2579) |
-| #2577 Reserved bottom band clear on every page + capture banner relocation (container; covers #2579–#2581) | in progress (PR #2597) | [evidence/issue-2577](evidence/issue-2577) |
+| #2577 Reserved bottom band clear on every page + capture banner relocation (container; covers #2579–#2581) | ready for review (merged PR #2597) | [evidence/issue-2577](evidence/issue-2577) |
 | #2576 Fade out-of-play balls out in the run-off and back in on the restart spot | ready for review (merged PR #2593) | [evidence/issue-2576](evidence/issue-2576) |
 | #2568 | ready for review | [evidence/issue-2568](evidence/issue-2568) |
 | #2562 Non-match text inputs, search dropdown, and row labels are not vertically centered | ready for review (merged PR #2591) | [evidence/issue-2562](evidence/issue-2562) |

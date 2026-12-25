@@ -1,7 +1,7 @@
 # Evidence — issue #2577
 
 - Issue: https://github.com/waigore/footballsim/issues/2577
-- PR: https://github.com/waigore/footballsim/pull/2597
+- PRs: https://github.com/waigore/footballsim/pull/2597 (merged 2026-12-25, commit `27262ac5`)
 - Platform(s) exercised: headless Godot 4.7.2 test runner; desktop and touch layouts; simulated 24-unit bottom safe-area inset via `DisplayCaps.simulate_safe_margins()`
 
 ## Expected
@@ -106,8 +106,8 @@ The temporary change was reverted and `gd-tools test tests/test_bottom_band.gd` 
 - [x] Capture banner (#2579): bottom centre in band, compact fallback, hide on press/drag/annotate/key, return after rejection/Redraw, pass-through except Cancel, badge coexistence, pre-mount frame grab, docs updated.
 - [x] Deterministic CI check (#2581): registry lint with self-test in `static-lints`, geometry test across four reference viewports with simulated 24-unit inset, deterministic across runs, failure names surface/viewport/element/rect, docs index updated.
 - [x] Wiki follow-ups updated: DR-20261225-15, DR-20261221-03 capture notes, UX visual rubrics, UX page, Design Records index and Design Changelog.
-- [ ] Shots / UX VLM baselines refreshed where layouts moved (requires live render/CI capture; layout code and headless geometry are done).
-- [ ] PR merged (waiting for review/checks; container issue stays `todo` until then).
+- [x] Shots / UX VLM baselines refreshed where layouts moved: the CI `ux-vlm` job passed on PR #2597 against the 36 live captures listed above (`evidence/images/ux-pr2597-*.png`); the band lint and geometry/capture tests also pass on `main` (26 surfaces, 11 exemptions clean; 23/23 tests passed on re-check 2026-12-25).
+- [x] PR merged in #2597 (`27262ac5`); sibling sub-issues #2579, #2580 and #2581 are closed.
 
 ## Notes
 
