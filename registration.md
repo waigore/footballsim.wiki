@@ -10,12 +10,13 @@ layer that can leave a signed player ineligible. The screens live in
 
 ## Associations
 
-Twenty-six associations ship with a playable league: England (FA), Spain (RFEF),
+Twenty-seven associations ship with a playable league: England (FA), Spain (RFEF),
 Germany (DFB), Italy (FIGC), the Netherlands (KNVB), France (FFF), Portugal (FPF),
 Belgium (RBFA), Scotland (SFA), Turkey (TFF), Greece (EPO), Czechia (FAČR),
 Austria (ÖFB), Poland (PZPN), Norway (NFF), Brazil (CBF), Argentina (AFA),
 Colombia (FCF), Uruguay (AUF), Ecuador (FEF), Chile (FFCh), Australia (FA),
-Japan (JFA), South Korea (KFA), Denmark (DBU) and Sweden (SvFF). Sweden joins
+Japan (JFA), South Korea (KFA), Denmark (DBU), Sweden (SvFF) and Switzerland
+(SFV). Switzerland joins with [DR-20261225-21](dr-20261225-21). Sweden joins
 with [DR-20261223-03](dr-20261223-03). Denmark joins with
 [DR-20261223-01](dr-20261223-01). Japan joins with
 [DR-20261222-07](dr-20261222-07) and South Korea with
@@ -38,6 +39,16 @@ maps. The four Serie A U23 sides in Serie C are registered as Italian clubs
 through `club.reserve_of` and are excluded from the Coppa Italia
 ([DR-20261225-19](dr-20261225-19)).
 
+**Switzerland (SFV) covers a two-tier pyramid.** The Swiss Super League (`SSL`)
+and Swiss Challenge League (`SCL`) use the Swiss association: Swiss transfer
+windows, the standard EU/EEA 25-man A-list with 8 homegrown and 4 UEFA
+association-trained players, and **no non-EU cap and no labour-permit floor**
+(the same as Austria, Denmark and Sweden). `data/nationalities.json` sets
+`exempt["SUI"] = ["SUI", "eu_eea"]`, so EU/EEA players at Swiss clubs are not
+counted as non-EU. `JobMint` and `YouthIntake` carry the Swiss country map.
+FC Vaduz is a Liechtenstein (`LIE`) club inside the Swiss pyramid and uses
+Switzerland's windows while there ([DR-20261225-21](dr-20261225-21)).
+
 ## Nationality
 
 One published table (`data/nationalities.json`) holds every nationality the seed
@@ -57,7 +68,8 @@ one table.
   EU/EEA, Switzerland, Samoa/ACP and the EU-Association; England is true
   post-Brexit and exempts only its own and the Common Travel Area, so an EU/EEA
   player now faces the 72-rating permit; Spain adds Samoa and Switzerland; the
-  Netherlands, Italy and Germany exempt the EU/EEA plus Switzerland.
+  Netherlands, Italy and Germany exempt the EU/EEA plus Switzerland; Switzerland
+  exempts its own and the EU/EEA (`exempt["SUI"] = ["SUI", "eu_eea"]`).
 - Non-EU classification is a **European-association** rule: a Brazilian or
   Argentine club runs no non-EU cap and no labour permit, so a Brazilian at a
   Brazilian club is never counted against a cap that does not exist there.
@@ -89,6 +101,7 @@ generated from the defaults and labelled `generated`.
 | Portugal (FPF) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Belgium (RBFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
 | Scotland (SFA) | 10 June – 1 September 2026 | 1 January – 2 February 2027 |
+| Switzerland (SFV) | 1 July – 8 September 2026 | 15 January – 15 February 2027 |
 | Turkey (TFF) | 30 June – 12 September 2026 | 2 January – 6 February 2027 |
 | Greece (EPO) | 1 July – 11 September 2026 | 2 January – 5 February 2027 |
 | Czechia (FAČR) | 21 June – 8 September 2026 | 15 January – 15 February 2027 |
@@ -145,7 +158,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Slots | 25 per list |
 | Homegrown | 8 in a domestic list; 4 association-trained in a UEFA list |
 | U21 exemption | a player under 21 consumes no slot, counted at each submission and frozen until the next |
-| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Poland none on the list or on the pitch; Austria none (the standard EU/EEA 25-man list, no non-EU cap and no labour-permit floor); Denmark none (the standard EU/EEA 25-man list, no foreign or non-EU cap and no labour-permit floor); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
+| Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Poland none on the list or on the pitch; Austria none (the standard EU/EEA 25-man list, no non-EU cap and no labour-permit floor); Denmark none (the standard EU/EEA 25-man list, no foreign or non-EU cap and no labour-permit floor); Switzerland none (the standard EU/EEA 25-man list, no non-EU cap and no labour-permit floor); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
 | Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
 | Homegrown matchday rule | Sweden: at least half the matchday squad homegrown (a strict majority when odd) and at most 9 non-homegrown named; the list itself is uncapped |
 | Italy homegrown | 4 club-trained plus 4 association-trained (tunable; applies to `SA`, `SB`, `SC3` and `SD`) |
@@ -489,7 +502,7 @@ squad, not on the list** ([DR-20261222-05](dr-20261222-05)):
 - **The permit is the association's floor.** The permit is the association's
   published overall-rating floor from the same table — England 72 and the
   Netherlands 68 — and an association with no floor (Spain, Germany, Italy,
-  France, Greece, Czechia, Austria, Denmark, Sweden, Poland, Turkey, Norway) runs no permit test. The bar
+  France, Greece, Czechia, Austria, Denmark, Sweden, Switzerland, Poland, Turkey, Norway) runs no permit test. The bar
   is an **overall rating**, not a points check: a non-EU player at England whose
   rating is under 72 signs `ineligible`, one at or over it is registered. A
   matching association never fails.

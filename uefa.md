@@ -69,14 +69,22 @@ is a reported defect, never something a slice absorbs.
 ## Special associations
 
 Liechtenstein enters one club in the UECL second qualifying round main path at
-every rank and never takes a league place. Russia has no entrant and no rank
-allocation.
+every rank and never takes a league place. That slot is a `CUP_ONLY` place
+(`slot_kind = cup`, detail `LIE`): there is no playable Liechtenstein Cup, so
+every season it selects FC Vaduz with source `LIECHTENSTEIN CUP WINNER`; it
+never uses the carried or stub fallback and never mints a second `LIE` club.
+FC Vaduz is a single club record with association `LIE` inside the Swiss
+pyramid (`SSL`/`SCL`) and is never eligible for a `SUI` UEFA place or the Swiss
+Cup; those cross-border rules are `C-GEOM-28` in
+[Season geometry constraints](season-geometry-constraints). Russia has no
+entrant and no rank allocation.
 
 ## Entrants
 
-Only the seventeen shipped associations enter real clubs: England, Spain,
-Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey,
-Greece, Czechia, Austria, Poland, Norway, Denmark and Sweden. Every other association that appears in the 2026/27
+Only the eighteen shipped European associations enter real clubs: England, Spain,
+Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland,
+Switzerland, Turkey, Greece, Czechia, Austria, Poland, Norway, Denmark and
+Sweden. Every other association that appears in the 2026/27
 list enters a **stub** — a club record with a name, an association, colours and a
 playable rating band, and nothing else. A stub is first class everywhere a player
 meets it: it draws, it plays, it can be followed and watched, and it can win a
@@ -100,7 +108,10 @@ which takes the real count to 89 and the stubs to 148. Denmark's four stubs
 (AGF, Midtjylland, Nordsjælland and Copenhagen) become real 3F Superliga clubs,
 which takes the real count to 93 and the stubs to 144. Sweden's four stubs
 (Mjällby AIF, Hammarby IF, GAIS and IFK Göteborg) become real Allsvenskan
-clubs, which takes the real count to 97 and the stubs to 140. Every entrant is a club the
+clubs, which takes the real count to 97 and the stubs to 140. Switzerland's
+four `SUI` stubs (Thun, St. Gallen, Lugano and Sion) and Liechtenstein's Vaduz
+stub become real seeded clubs (FC Thun, FC St. Gallen 1879, FC Lugano, FC Sion
+and FC Vaduz), which takes the real count to 102 and the stubs to 135. Every entrant is a club the
 encyclopedia can open: a foreign club the shipped countries never play still has
 a name, a country and eleven starters.
 
@@ -302,6 +313,28 @@ entrants, labelled `CARRIED OVER`. From season three the shape can move with
 the live coefficients ([DR-20261223-03](dr-20261223-03)).
 
 
+**Switzerland (frozen rank 17, #2555)** fills its four `SUI` places from the
+Swiss Super League (`SSL`) and the Swiss Cup (`SC`) at season one: 1st into the
+Champions League second qualifying round (champions path), the Swiss Cup winner
+into the Europa League second qualifying round, and 2nd–3rd into the Conference
+League second qualifying main path. Season one replaces the four `SUI` stubs:
+FC Thun (`UCL Q2CH`), FC St. Gallen 1879 (`UEL Q2`, cup holder), FC Lugano and
+FC Sion (`UECL Q2MP`), all real seeded clubs. Its cup slot reads the Swiss Cup
+per association. No `playoff` slot: a live-rank bundle carrying `playoff` fills
+from the eligible `SSL` order (the `playoff` kind stays scoped to `NED`, `AUT`
+and `DEN`). **FC Vaduz never occupies a `SUI` place** — every place pick and
+cascade fallback skips any club whose association is not `SUI`, and a Vaduz
+qualifying finish passes the place down the `SSL` order (named in the table
+notice). Vaduz is never Swiss champion: if it finishes 1st, the champion honour
+and `UCL Q2CH` slot go to the highest-placed `SUI` club. Liechtenstein's own
+`UECL Q2MP` slot still selects FC Vaduz every season. With the Swiss Cup
+inactive, the `SUI` `UEL Q2` slot falls back to the next eligible `SSL` `SUI`
+club, labelled `CASCADE FALLBACK · SSL <N>TH`, still skipping Vaduz. Season two
+keeps the frozen shape, refilling `SUI` places from the completed `SSL` table
+and the `SC` winner; from season three the shape moves with the live
+coefficients ([DR-20261225-21](dr-20261225-21)).
+
+
 **Season one** fills the shipped associations' places from the 2025/26 outcomes
 in the seed. A cup winner already qualified for a higher competition passes the
 place down its league table, and the cascade is named on the entrants reading
@@ -313,7 +346,7 @@ membership at the rollover ([Multi-season](multi-season)):
 
 | Association | Filled from |
 |-------------|-------------|
-| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Turkey, Greece, Czechia, Austria, Poland, Norway, Denmark and Sweden | That season's final league places, its cup winners and (for the Netherlands, Austria and Denmark) its play-off winner, in the published cascade |
+| England, Spain, Germany, Italy, the Netherlands, France, Portugal, Belgium, Scotland, Switzerland, Turkey, Greece, Czechia, Austria, Poland, Norway, Denmark and Sweden | That season's final league places, its cup winners and (for the Netherlands, Austria and Denmark) its play-off winner, in the published cascade |
 | Every other association | Its authored stub clubs in the slots its rank grants; a gained place pulls the next reserve stub |
 | An association whose league is not active | Last season's entrants, labelled **carried over** |
 | A cup that did not run, or a cup winner already in Europe | The next league place, with the fallback named (the Netherlands names the 5th) |

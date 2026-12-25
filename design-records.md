@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-21](dr-20261225-21) | Switzerland joins with the Swiss Super League 33+5 split, Challenge League, two-leg Barrage, 64-club Swiss Cup, FC Vaduz cross-border rules and live UEFA rank-17 access | accepted | rules-fidelity + architecture + presentation + player-agency |
 | [DR-20261225-20](dr-20261225-20) | Scotland becomes a four-tier pyramid with SPFL League One and League Two | accepted | rules-fidelity + architecture + presentation + player-agency |
 | [DR-20261225-19](dr-20261225-19) | Italy becomes a four-tier pyramid with Serie C and Serie D | accepted | rules-fidelity + architecture + presentation + player-agency |
 | [DR-20261225-18](dr-20261225-18) | Saving a custom club or competition returns to the list with a confirmation banner | accepted | presentation + player-agency |

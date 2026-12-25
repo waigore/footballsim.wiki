@@ -6,7 +6,7 @@ Germany's DFB-Pokal and DFL-Supercup; Italy's Coppa Italia and Supercoppa
 Italiana; the Netherlands' KNVB Beker and Johan Cruijff Schaal; France's Coupe de
 France and Trophée des Champions; Portugal's Taça de Portugal, Taça da Liga and
 Supertaça Cândido de Oliveira; Belgium's Croky Cup and Belgian Super Cup; Scotland's Scottish Cup and
-Scottish League Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
+Scottish League Cup (no Super Cup); Switzerland's Swiss Cup (no Super Cup); Greece's Greek Football Cup and Greek Super
 Cup; Turkey's Türkiye Kupası and Süper Kupa; Czechia's MOL Cup (no Super Cup); Austria's ÖFB-Cup (no Supercup); Norway's NM Cupen (no Super Cup);
 Denmark's DBU Pokalen (no Danish Super Cup); Sweden's Svenska Cupen (no Swedish Super Cup); Poland's Puchar Polski and Superpuchar Polski;
 Brazil's Copa do Brasil and Supercopa Rei;
@@ -17,8 +17,9 @@ and winner. The screens live in [UX — Cups](ux/cups) and the data model in
 [DR-20261128-17](dr-20261128-17); the South American pair add
 [DR-20261204-01](dr-20261204-01), Colombia, Uruguay, Ecuador and Chile
 [DR-20261222-05](dr-20261222-05), Denmark the DBU Pokalen
-[DR-20261223-01](dr-20261223-01), and Sweden Svenska Cupen
-[DR-20261223-03](dr-20261223-03).
+[DR-20261223-01](dr-20261223-01), Sweden Svenska Cupen
+[DR-20261223-03](dr-20261223-03), and Switzerland the Swiss Cup
+[DR-20261225-21](dr-20261225-21).
 
 The domestic league pages stay the mechanics source of truth for their own
 leagues. This page covers only the cups, and its tie rules are the ones the
@@ -55,6 +56,7 @@ their reserved dates ahead of friendly minting.
 | Belgium | Belgian Super Cup (`BSC`) | 2 | one match at the champion's ground | no place |
 | Scotland | Scottish Cup (`SCUP`) | 52 | R1–QF single leg, neutral Hampden Park semis and final | UEL Q3 main path |
 | Scotland | Scottish League Cup (`SLC`) | 27 | UEFA-bye knockout, R1 22 + five R16 byes, neutral Hampden Park semis and final | no place |
+| Switzerland | Swiss Cup (`SC`) | 64 | 6 single-leg rounds, neutral Stadion Wankdorf final | UEL second qualifying round |
 | Turkey | Türkiye Kupası (`TK`) | 54 | R1–SF single leg, neutral final | UEL play-off round |
 | Turkey | Süper Kupa (`TSK`) | 4 | January semi-finals and final, neutral venues | no place |
 | Greece | Greek Football Cup (`GFC`) | 50 | R1–QF single leg, two-leg semis, neutral final | UEL play-off round |
@@ -116,6 +118,7 @@ them (§Season two and later).
 | Croky Cup | Early professional round: 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two Pro League clubs the prior sends early (season one: Kortrijk and Lommel); round of 32: the other 16 Pro League clubs join the 16 winners |
 | Scottish Cup | Round 1: 10 Championship + 10 League One + 10 League Two + 10 Highland/Lowland `SCO-*` stubs (40 clubs, 20 ties); round of 32: the 12 Premiership clubs join the 20 winners. A save whose lower tiers are inactive still draws the seeded lower-tier clubs |
 | Scottish League Cup | Round 1: five real League One clubs (the finished table's top five, else the first five by name) + the 10 Championship clubs + the seven non-UEFA Premiership clubs (22 clubs, 11 ties); round of 16: the five UEFA-qualified Premiership clubs join the 11 winners |
+| Swiss Cup | All 64 clubs enter round 1 (32 ties): every `SUI` club holding `SSL`/`SCL` membership (12 `SSL` + 9 `SCL` when FC Vaduz sits in `SCL`; 11 `SSL` + 10 `SCL` when Vaduz sits in `SSL`) + 43 lower-tier `SUI-*` stubs. FC Vaduz (`LIE`) is never an entrant; the field is always 64. The final is one neutral match at Stadion Wankdorf, Bern. Extra time, then penalties. Switzerland ships no Super Cup, and a save that runs `SSL` only still draws the seeded `SCL` clubs ([DR-20261225-21](dr-20261225-21)) |
 | Türkiye Kupası | Round 1: 16 lower-tier `TUR-*` stubs (8 ties); round 2: those 8 winners + the 20 1. Lig clubs (28 clubs, 14 ties); round of 32: those 14 winners + the 18 Süper Lig clubs (32 clubs, 16 ties). Then the round of 16, quarter-finals and semi-finals, all single leg. The lower-tier club hosts through the semi-finals (same division → the first club drawn). The final is one neutral match at the Atatürk Olympic Stadium. Extra time, then penalties. The field stays 54. A save that runs Süper Lig only still draws the seeded 1. Lig clubs |
 | Greek Football Cup | Round 1: 23 lower-tier `GRE-*` stubs + 13 eligible Super League 2 clubs (36 clubs, 18 ties; the three B teams are left out); round of 32: those 18 winners + the 14 Super League 1 clubs (32 clubs, 16 ties). The field is always 50. Later seasons keep 18 first-round ties; the stub / Super League 2 mix can move. A save that runs Super League 1 only still draws the seeded Super League 2 clubs |
 | MOL Cup | Round 1: 18 lower-tier `CZE-*` stubs + 14 eligible Chance Národní Liga clubs (32 clubs, 16 ties; Slavia Prague B and Baník Ostrava B are left out; the lower tier hosts). Round of 32: those 16 winners + the 16 Chance Liga clubs. Then the round of 16, quarter-finals and semi-finals, all single leg. The final is one neutral match at Fortuna Arena (Eden), Prague. Czechia ships no Super Cup (discontinued in 2015). A save that runs Chance Liga only still draws the seeded Chance Národní Liga clubs |
@@ -200,6 +203,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Croky Cup | `lower` hosting through the semi-finals; an open draw; the final is neutral at the Koning Boudewijnstadion |
 | Scottish Cup | Open draw through the quarter-finals; the first club drawn hosts; neutral Hampden Park semi-finals and final; extra time then penalties |
 | Scottish League Cup | Open draw through the quarter-finals; neutral Hampden Park semi-finals and final; extra time then penalties; no UEFA slot |
+| Swiss Cup | `lower` hosting through the semi-finals (same division → the first club drawn, tier read on the draw day); open draw; neutral final at Stadion Wankdorf, Bern; extra time then penalties; no Super Cup |
 | Türkiye Kupası | `lower` hosting through the semi-finals (same division → the first club drawn). The final is neutral at the Atatürk Olympic Stadium. Extra time, then penalties |
 | Süper Kupa | Pinned four-team draw: Slot 1 v Slot 4 and Slot 3 v Slot 2; semi-finals and final at named neutral venues |
 | Greek Football Cup | `lower` hosting: the lower-tier club hosts (same division → the first club drawn). Seed is tier, then the finished table. The semi-final puts leg one at the lower seed and leg two at the higher seed. The final is neutral at the Olympic Stadium (OAKA), Athens |
@@ -250,6 +254,7 @@ at Wörthersee Stadion, Klagenfurt; Austria has no Supercup. The NM Cupen final
 is at Ullevaal Stadion, Oslo. The Puchar Polski final is at PGE Narodowy,
 Warsaw. The DBU Pokalen final is at Parken, Copenhagen; Denmark has no Super
 Cup. The Svenska Cupen final is at Strawberry Arena, Solna; Sweden has no Super
+Cup. The Swiss Cup final is at Stadion Wankdorf, Bern; Switzerland has no Super
 Cup.
 The Johan Cruijff Schaal, the Belgian Super Cup and the Polish Superpuchar
 Polski are **not** neutral: they are played at the champion's ground, so the
@@ -311,6 +316,7 @@ venue-presence and no-edge rules are `C-KO-06` and `C-KO-07` in
 | Puchar Polski every round | extra time, then penalties | — |
 | Superpuchar Polski | penalties, no extra time | — |
 | Svenska Cupen every round | extra time, then penalties | — |
+| Swiss Cup every round | extra time, then penalties | — |
 | DBU Pokalen R1–R16 and final | extra time, then penalties | — |
 | DBU Pokalen QF and SF | — | extra time, then penalties |
 
@@ -477,6 +483,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | Croky Cup | Early round: the 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two clubs promoted from the Challenger the previous season; round of 32: the other 16 Pro League clubs |
 | Scottish Cup | Round 1: 10 Championship + 10 League One + 10 League Two clubs cut from the finished tables + 10 Highland/Lowland stubs; round of 32: the 12 Premiership clubs |
 | Scottish League Cup | Round 1: 5 League One clubs cut from the finished table + 10 Championship + 7 non-UEFA Premiership clubs; round of 16: the 5 UEFA-qualified Premiership clubs |
+| Swiss Cup | All 64 in round 1 (32 ties): every `SUI` club in `SSL`/`SCL` as they stand after the rollover + the 43 `SUI-*` stubs. FC Vaduz (`LIE`) is never an entrant; the field stays 64 whether Vaduz sits in `SSL` or `SCL` ([DR-20261225-21](dr-20261225-21)) |
 | Türkiye Kupası | Round 1: the 16 lower-tier `TUR-*` stubs; round 2: those 8 winners + the 20 1. Lig clubs; round of 32: those 14 winners + the 18 Süper Lig clubs. The field stays 54 |
 | Greek Football Cup | 14 Super League 1 clubs plus 36 clubs from below Super League 1, cut from the finished Super League 2 table and the Gamma Ethniki stub pool. B teams are always left out. Round 1 stays 18 ties. The season-one mix (23 stubs + 13 eligible Super League 2 clubs) can move |
 | NM Cupen | All 64 in round 1 (32 ties): the 16 Eliteserien clubs + the 16 OBOS-ligaen clubs cut from the finished table + 32 PostNord-ligaen stubs. No reserve sides. The field stays 64 |

@@ -11,6 +11,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2638 Cold-open query ceiling ratchet (4 lowered ceilings) | ready for review (merged PR #2639) | [evidence/issue-2638](evidence/issue-2638) |
 | #2629 Cold-open query ceiling ratchet (1 new surface, 3 lowered ceilings) | ready for review (merged PR #2630) | [evidence/issue-2629](evidence/issue-2629) |
 | #2552 Sticky CI tier-2 gate (sql-loops, query-ceilings, movement-final) | ready for review (merged PRs #2619, #2627; tier-2 green on main) | [evidence/issue-2552](evidence/issue-2552) |
+| #2556 Wiki: Swiss Super League / Challenge League, split, Barrage, Swiss Cup, Vaduz & UEFA rank-17 | ready for review (wiki only; DR-20261225-21) | [evidence/issue-2556](evidence/issue-2556) |
 | #2586 Wiki: Italian 4-tier pyramid, Serie C 3×20 / Serie D 9×18, U23 filial rules and Coppa Italia pool | ready for review (wiki only; DR-20261225-19) | [evidence/issue-2586](evidence/issue-2586) |
 | #2534 Custom club editor fixes and polish (container; covers #2525, #2527, #2529, #2530, #2531, #2532, #2539, #2540) | ready for review (all eight sub-issues closed) | [evidence/issue-2534](evidence/issue-2534) |
 | #2533 Custom club & competition editors save and return to the list with a confirmation banner | ready for review (merged PRs #2622, #2636) | [evidence/issue-2533](evidence/issue-2533) |

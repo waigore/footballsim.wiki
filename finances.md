@@ -415,6 +415,32 @@ through Serie D ([Registration and associations](registration)).
 - **Windows (Italy):** 1 July – 1 September 2026 and 2 January – 2 February
   2027 (same month-days in generated seasons); free agents any time.
 
+## Swiss prize pools, market knobs and windows (DR-20261225-21)
+
+Switzerland joins with the **SFV** association and a two-tier pyramid, the
+Swiss Super League (`SSL`, 12 clubs) over the Swiss Challenge League (`SCL`,
+10 clubs), plus the 64-club Swiss Cup (`SC`). Both leagues use the standard
+EU/EEA 25-man A-list with no non-EU cap or permit floor; FC Vaduz (`LIE`) reads
+Switzerland's windows and market rules while in the Swiss pyramid
+([Registration and associations](registration)).
+
+- **Prize pools** (in `data/market_rules.json` §`prize`, stored in pounds):
+
+  | Competition | Pool |
+  |-------------|-----:|
+  | Swiss Super League (`SSL`) | £20,000,000 |
+  | Swiss Challenge League (`SCL`) | £3,000,000 |
+  | Swiss Cup (`SC`) | £2,500,000 |
+
+  The leagues pay by the normal place curve at the rollover, reading the
+  band-locked final order (1–6 above 7–12). The Swiss Cup pays a round pot and
+  a champion share like every other domestic cup. The Barrage pays no prize;
+  Swiss European places are real UEFA entries.
+- **Market knobs:** `SSL` multiplier 2.1 with a £22 ticket price and a £20M
+  pool; `SCL` 1.05 with £10 and £3M; `SC` £2.5M; FFP default.
+- **Transfer windows (Switzerland):** 1 July – 8 September 2026 and 15 January –
+  15 February 2027 (same month-days in generated seasons); free agents any time.
+
 ## AFC prize money (DR-20261223-02)
 
 ACL Elite and ACL Two pay the 2026/27 AFC amounts from `data/market_rules.json`

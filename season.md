@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — sixty leagues across twenty-six nations (1,332 league clubs) in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish and Swedish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)). Italy runs a four-tier pyramid: Serie A, Serie B (20 each), Serie C (3×20, 38 matchdays) and Serie D (9×18, 34 matchdays, closed floor), with 262 Italian clubs, four Serie A U23 sides in Serie C and a live Coppa Italia preliminary pool ([DR-20261225-19](dr-20261225-19)). Scotland runs a four-tier pyramid: Scottish Premiership (12), Championship, League One and League Two (10 each), with the Championship floor open to League One and a four-club SPFL lower play-off ([DR-20261225-20](dr-20261225-20)) |
+| Shipped game | `data/pl_seed.sqlite` — sixty-two leagues across twenty-seven nations (1,354 league clubs) in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish, Swedish and Swiss pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)). Italy runs a four-tier pyramid: Serie A, Serie B (20 each), Serie C (3×20, 38 matchdays) and Serie D (9×18, 34 matchdays, closed floor), with 262 Italian clubs, four Serie A U23 sides in Serie C and a live Coppa Italia preliminary pool ([DR-20261225-19](dr-20261225-19)). Scotland runs a four-tier pyramid: Scottish Premiership (12), Championship, League One and League Two (10 each), with the Championship floor open to League One and a four-club SPFL lower play-off ([DR-20261225-20](dr-20261225-20)). Switzerland joins with the 12-club Swiss Super League (`SSL`, 33+5 full-points split), the 10-club Swiss Challenge League (`SCL`, closed floor) and the 64-club Swiss Cup (`SC`), with a two-leg Barrage and FC Vaduz's cross-border rules ([DR-20261225-21](dr-20261225-21)) |
 | Each named save (`user://saves/<slug>.sqlite`) | the seed's identity and rules only — `competition`, `club`, `competition_member`, `player`, non-snapshot `metadata` keys — plus the classified starting-prior tables (`club_zone`, `uefa_access_rank`, `conmebol_club_ranking`, `afc_club_order`, `uefa_club_prior`, `uefa_association_prior`, `uefa_rank_prior`, `promedio_prior`), `save_meta`, `save_competition`, `league_rules` (one row per active competition), and every simulated season table: `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` and the archive, contract, market, finance, job and development tables. Never `table_row`, `fixture`, `season_stat`, `career_stat`, `sim_player_stat`, `sim_club_stat`, nor `metadata` keys `snapshot_date`, `source`, `ratings_source` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -459,7 +459,7 @@ CI.
 | Mode | Build |
 |------|-------|
 | Real | At Season 1 creation, each active competition reads its shipped snapshot pairings and dates from the seed (before the save file is written) and installs them as unplayed `league_fixture` rows; the `fixture` table is never kept in the save. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). From Season 2, a real-mode save generates fresh schedules (`generated`) from each division's live club list. |
-| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. A calendar-year competition (Norway's pair) spreads the same double round-robin from March to November. The Championship, League One and League Two play a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). |
+| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. A calendar-year competition (Norway's pair) spreads the same double round-robin from March to November. The Championship, League One and League Two play a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). The Swiss Super League plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Swiss place bands). |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
 They are presentation only: a kick-off time never decides a collision, and a
@@ -648,8 +648,10 @@ Czech pair (Chance Liga over Chance Národní Liga, #1892), the Austrian pair
 (Ekstraklasa over I liga, #1902), plus the Norwegian
 pair (Eliteserien over OBOS-ligaen, #1907) on its March–November calendar year,
 the Swedish pair (Allsvenskan over Superettan, #2364) on its April–November
-calendar year, and the Colombian, Uruguayan, Ecuadorian and Chilean pairs on the South
-American calendar year ([DR-20261222-05](dr-20261222-05)).
+calendar year, the Swiss pair (Swiss Super League over Swiss Challenge League,
+#2555; FC Vaduz counts as Liechtenstein and sits in the Challenge League, with a
+closed Swiss Challenge League floor), and the Colombian, Uruguayan, Ecuadorian and Chilean pairs on the South
+American calendar year ([DR-20261222-05](dr-20261222-05), [DR-20261225-21](dr-20261225-21)).
 Each chain is one graph (`LeagueTiers`), and a save may run any **contiguous**
 run of it — the Premier League alone, the English pyramid, or a whole country
 next to another.
@@ -665,6 +667,7 @@ next to another.
 | Portugal | Liga Portugal 1 · Liga Portugal 2 (18 each; Benfica B and Porto B are reserves) |
 | Belgium | Belgian Pro League (18) · Challenger Pro League (16; Club NXT, Jong Genk, Jong KAA Gent and RSCA Futures are U23 sides) |
 | Scotland | Scottish Premiership (12) · Scottish Championship · League One · League Two (10 each) |
+| Switzerland | Swiss Super League (12) · Swiss Challenge League (10, closed floor; FC Vaduz counts as Liechtenstein) |
 | Turkey | Süper Lig (18) · 1. Lig (20) |
 | Greece | Super League 1 (14) · Super League 2 (16; PAOK B, Olympiacos B and Asteras Tripolis B are reserves) |
 | Czechia | Chance Liga (16) · Chance Národní Liga (16; Slavia Prague B and Baník Ostrava B are reserves) |
@@ -1016,6 +1019,25 @@ per-competition yellow-card table (`SPL` MD 19/32/38; `SCH`, `SL1` and `SL2` MD
 implemented. Tier 5 (Highland & Lowland Leagues) stays cup stubs only, and the
 SPFL Pyramid Play-off, Scottish Challenge Cup and Scottish League Cup group
 stage stay out of scope ([DR-20261225-20](dr-20261225-20)).
+
+### Swiss place bands (2026/27)
+
+| Competition | Automatic up | Play-off / Barrage | Automatic down |
+|-------------|-------------:|--------------------|----------------|
+| Swiss Super League (`SSL`) | — | 11th enters the two-leg Barrage against `SCL` 2nd | 12th → Swiss Challenge League (`SCL`) |
+| Swiss Challenge League (`SCL`) | 1st → `SSL` | 2nd enters the two-leg Barrage against `SSL` 11th | closed floor of one: 10th reads `RELEGATED` only |
+
+The chain runs **Swiss Super League (12) → Swiss Challenge League (10)**, and a save may run `SSL` alone or both tiers ([DR-20261225-21](dr-20261225-21)). `SCL`'s bottom is a **closed floor of one**: the Promotion League is cup stubs only, with no reserve B teams. On an `SSL`-only save, 12th reads `RELEGATED · LINKED TIER INACTIVE`, the Barrage is not played and no membership changes. `SSL` shows `UCL` (1st), `UECL` (2nd–3rd, with a Vaduz band passing down and named), `BARRAGE` (11th) and `RELEGATION` (12th); `SCL` shows `PROM` (1st), `BARRAGE` / `BARR` on phone (2nd) and `RELEGATION` (10th).
+
+**The Swiss Super League split.** `SSL` is a **12-club, 38-matchday 33+5 split**. Matchdays 1–33 are a triple round robin (198 fixtures; every pair meets three times, 2H/1A or 1H/2A; every club plays 16H/17A or 17H/16A). When every fixture with `matchday <= 33` has played — from an Auto continue, a watched full time, or a reopened save — the top six **Championship Group** and bottom six **Relegation Group** lock under `ssl_split_lock`; matchdays 34–38 are five rounds (30 fixtures), one round-robin inside each group of six. The home side of a post-split pair is the club that hosted only once in the three pre-split meetings, so every four-meeting pair finishes 2H/2A. **Every point carries in full** (the SFL abolished halving from 2023/24); the final order is band-locked, so 1–6 always finish above 7–12. The lock is idempotent, survives save/reload and clears on rollover; the split rounds run 25 April – 30 May 2027 after a winter break following MD 19. Season one's `SSL` clubs are BSC Young Boys, FC Basel 1893, FC Lausanne-Sport, FC Lugano, FC Luzern, FC Sion, FC St. Gallen 1879, FC Thun, FC Winterthur, FC Zürich, Grasshopper Club Zürich and Servette FC; season one's `SCL` clubs are FC Aarau, AC Bellinzona, Étoile Carouge FC, FC Stade Lausanne-Ouchy, FC Stade Nyonnais, FC Rapperswil-Jona, FC Vaduz (`LIE`), FC Wil 1900, Neuchâtel Xamax FCS and Yverdon Sport FC.
+
+**The Barrage (`swiss_barrage`).** Played after both leagues complete: `SSL` 11th vs `SCL` 2nd over two legs. The `SCL` 2nd hosts leg 1; the `SSL` 11th hosts leg 2. Aggregate score, no away goals; a level aggregate plays extra time, then penalties after leg 2. The winner plays in `SSL` next season. Branch sizes are equal: if `SSL` 11th wins, 1 up / 1 down (`SCL` 1st up, `SSL` 12th down); if `SCL` 2nd wins, 2 up / 2 down (`SCL` 1st and 2nd up, `SSL` 11th and 12th down). The bracket is built at season settle and stored in the settle payload under `playoffs["SCL"]`; a reopened save recovers it and the membership swap applies once. The Barrage is skipped when `SCL` is inactive and never grants or removes a UEFA place, including for the Swiss Cup winner.
+
+**Tiebreaks (`SSL` and `SCL`).** Points → overall goal difference → overall goals scored → head-to-head points → head-to-head goal difference → head-to-head goals scored → greater number of away games in direct encounters → club name (the deterministic house fallback for the SFL committee draw). The head-to-head mini-table counts every league meeting that season, pre-split and post-split combined; there is no both-legs gate. The English Wikipedia summary's "away goals scored" line is not used.
+
+**FC Vaduz and UEFA.** The Super League ships **1 / 0 / 2** Europe at frozen rank 17: 1st to the UCL second qualifying round (champions path), the Swiss Cup winner to the UEL second qualifying round, and 2nd–3rd to the UECL second qualifying main path. FC Vaduz is one club row with association `LIE`: it plays `SSL`/`SCL`, the split and the Barrage normally, is **never in the Swiss Cup**, **never takes a `SUI` UEFA place** (the place passes down to the next eligible `SUI` club in `SSL` order), and is **never Swiss champion** (if it finishes 1st, the table keeps Vaduz first and the champion honour and `UCL Q2CH` slot go to the highest-placed `SUI` club). Liechtenstein's one `UECL Q2MP` place stays a `CUP_ONLY` slot selecting FC Vaduz every season with source `LIECHTENSTEIN CUP WINNER`; no playable Liechtenstein Cup exists and no second `LIE` club is minted. No `playoff` slot; Switzerland plays **no Super Cup**; the Swiss Cup is its only cup. See [UEFA club competitions](uefa).
+
+**A known simplification.** The real Swiss Cup round-one regional draw and the real round-one (no SFL vs SFL) and round-two (no `SSL` vs `SSL`) separation restrictions are deferred; the shared open draw, lower-tier hosting and neutral final apply. The Promotion League and below stay cup stubs only, and the deciding play-off for exact ties is omitted ([DR-20261225-21](dr-20261225-21)).
 
 ### Turkish place bands (2026/27)
 
@@ -1986,6 +2008,14 @@ and the six Serie C play-out ties are stored in the settle payload, so a
 reopened save reads the same answer and never applies a swap twice
 ([DR-20261225-19](dr-20261225-19)).
 
+**Swiss swaps and the Barrage.** When both tiers are active, `SCL` 1st and
+`SSL` 12th swap directly (one each way). When `SCL` 2nd wins the two-leg Barrage
+against `SSL` 11th, 2 up / 2 down follow (`SCL` 1st and 2nd against `SSL` 11th
+and 12th); when `SSL` 11th wins, only the direct swap applies. A link runs only
+when both tiers are active, so an `SSL`-only save keeps its 12 clubs. The
+settled Barrage is stored in `playoffs["SCL"]`, so a reopened save reads the
+same answer and never applies a swap twice ([DR-20261225-21](dr-20261225-21)).
+
 The outcome is stamped in the save (`linked_end`), so a reopened season reads the
 same brackets and never shuffles its clubs twice. The next season is the podium's
 rollover, not a second pass of this one ([Multi-season](multi-season)).
@@ -2276,6 +2306,13 @@ the final, the six play-outs and the nine relegated clubs; Serie D shows each of
 Girone A–I's champion and promotion plus its closed floor of bottom-two
 `RELEGATED` clubs that stay ([DR-20261225-19](dr-20261225-19)).
 
+Swiss podium sections show the `SSL` champion (never FC Vaduz, even when it
+finishes 1st), the `SUI` UEFA qualifiers with any Vaduz pass-down named, the
+two-leg Barrage result, and the relegated club; the `SCL` section shows the
+promoted club, the Barrage outcome and the relegated club; and a
+`LIE · UEFA VIA LIECHTENSTEIN CUP` line carries FC Vaduz's own `UECL Q2MP`
+place ([DR-20261225-21](dr-20261225-21)).
+
 ## Out of scope (v1)
 
 Club-manager career, training, live data, mid-season seed refreshes of an
@@ -2315,6 +2352,11 @@ is no Swedish Super Cup ([DR-20261223-03](dr-20261223-03)). Scotland's tier 5
 Highland and Lowland Leagues stay cup stubs only, the SPFL Pyramid Play-off is
 not played, and the Scottish Challenge Cup and Scottish League Cup group stage
 stay out of scope; the house tiebreak and yellow-card table stay.
+Switzerland's Promotion League and below stay cup stubs only, the Swiss Cup's
+real round-one regional draw and the SFL-vs-SFL round-one and `SSL`-vs-`SSL`
+round-two separation restrictions are deferred, and the deciding play-off for
+exact ties is omitted; Switzerland plays no Super Cup
+([DR-20261225-21](dr-20261225-21)).
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the
@@ -2407,3 +2449,9 @@ passing down the eligible order, the Serie C table shows the `UP` / `PLO` /
 `PLAY-OUT` / `RELEGATION` bands and a U23 sharing its parent's tier reads
 `COHABITATION DROP` with the reason `SENIOR ENTERED THE TIER`
 ([DR-20261225-19](dr-20261225-19)).
+
+Swiss tables project the same way: an `SSL` place held by FC Vaduz (association
+`LIE`) is shown as a pass-down to the next eligible `SUI` club, named in the
+table notice line without hover, and the `SSL` 11th/`SCL` 2nd Barrage entry is
+shown as a bracket entry rather than a simulated winner
+([DR-20261225-21](dr-20261225-21)).

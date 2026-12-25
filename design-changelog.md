@@ -1,3 +1,8 @@
+## DR-20261225-21 — Switzerland joins with the Swiss Super League 33+5 split, Challenge League, two-leg Barrage, 64-club Swiss Cup, FC Vaduz cross-border rules and live UEFA rank-17 access
+- **Change:** Switzerland adds a 12-club Swiss Super League (`SSL`, 33+5 full-points split), a 10-club Swiss Challenge League (`SCL`, closed floor), a two-legged 11th-vs-2nd Barrage, a 64-club Swiss Cup (`SC`, no Super Cup, Wankdorf final), FC Vaduz's cross-border `LIE` rules and live UEFA rank-17 access.
+- **Impact:** Wiki: Season, Domestic cups and supercups, UEFA club competitions, Registration and associations, Finances, Season geometry constraints, Simulation rules, Home, Design Records, Design Changelog, evidence/issue-2556; code: Swiss split/schedule/Barrage, cup pool, UEFA pick pass-down, tiebreak token, seed and shipped counts, UX surfaces, formal predicates land with #2557–#2559.
+- **Record:** [DR-20261225-21](dr-20261225-21)
+
 ## DR-20261225-20 — Scotland becomes a four-tier pyramid with SPFL League One and League Two
 - **Change:** Scotland adds SPFL League One (`SL1`) and League Two (`SL2`, closed floor) with 36-matchday quadruple round-robins, an open Championship floor, the `scottish_lower_playoff` four-club cross-tier bracket, and `SCUP` (52) and `SLC` (27) pools built from real lower-tier clubs.
 - **Impact:** Wiki: Season, Domestic cups and supercups, Season geometry constraints, Simulation rules, Home, Design Records, Design Changelog, evidence/issue-2423; code: deferred list (`docs/deferred.md`); registry and proofs land with #2425.
