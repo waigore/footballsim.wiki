@@ -62,6 +62,11 @@ All 41 docs ≤ 500 words.
 - `tests/test_wiki_development.gd` and `tests/test_ui_wiki_body.gd` check the
   shared helper output, wrapped notes/descriptions and compact stacking.
 
+**PR gate captures (CI live capture, 1600×900)**
+
+- [ux-pr2634-custom-club-editor.png](images/ux-pr2634-custom-club-editor.png)
+- [ux-pr2634-custom-competition-editor.png](images/ux-pr2634-custom-competition-editor.png)
+
 ## Notes
 - Implementation merged in PR #2560 (squash commit `0d25c08c`); the revised draft mentor count landed in PR #2634.
 - Wiki follow-ups done: `custom-clubs` (Step 8 row: grade words, effect block,
