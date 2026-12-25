@@ -52,50 +52,6 @@ Every screen reserves a full-width 56-design-unit bottom band above the device b
 
 ## Proof
 
-### Screenshots
-
-Live desktop UX captures at 1600×900 from the `ux-vlm-shots` artifact of CI run 51756346168 (branch `fix/2577-reserved-bottom-band`, commit `d346f118`):
-
-| Screen | Capture |
-|--------|---------|
-| `custom-club-editor` | ![custom-club-editor](images/ux-2577-custom-club-editor.png) |
-| `custom-clubs` | ![custom-clubs](images/ux-2577-custom-clubs.png) |
-| `custom-competition-editor` | ![custom-competition-editor](images/ux-2577-custom-competition-editor.png) |
-| `custom-competitions` | ![custom-competitions](images/ux-2577-custom-competitions.png) |
-| `encyclopedia` | ![encyclopedia](images/ux-2577-encyclopedia.png) |
-| `fixture-picker` | ![fixture-picker](images/ux-2577-fixture-picker.png) |
-| `league-afc` | ![league-afc](images/ux-2577-league-afc.png) |
-| `league-afc-stage` | ![league-afc-stage](images/ux-2577-league-afc-stage.png) |
-| `league-calendar` | ![league-calendar](images/ux-2577-league-calendar.png) |
-| `league-conmebol` | ![league-conmebol](images/ux-2577-league-conmebol.png) |
-| `league-cups` | ![league-cups](images/ux-2577-league-cups.png) |
-| `league-europe` | ![league-europe](images/ux-2577-league-europe.png) |
-| `league-hub` | ![league-hub](images/ux-2577-league-hub.png) |
-| `league-interest` | ![league-interest](images/ux-2577-league-interest.png) |
-| `league-interest-news` | ![league-interest-news](images/ux-2577-league-interest-news.png) |
-| `league-jobs` | ![league-jobs](images/ux-2577-league-jobs.png) |
-| `league-jobs-pick` | ![league-jobs-pick](images/ux-2577-league-jobs-pick.png) |
-| `league-news` | ![league-news](images/ux-2577-league-news.png) |
-| `league-placement` | ![league-placement](images/ux-2577-league-placement.png) |
-| `league-player-interest` | ![league-player-interest](images/ux-2577-league-player-interest.png) |
-| `league-podium` | ![league-podium](images/ux-2577-league-podium.png) |
-| `league-pulse` | ![league-pulse](images/ux-2577-league-pulse.png) |
-| `league-rules` | ![league-rules](images/ux-2577-league-rules.png) |
-| `league-setup` | ![league-setup](images/ux-2577-league-setup.png) |
-| `league-stats` | ![league-stats](images/ux-2577-league-stats.png) |
-| `league-system` | ![league-system](images/ux-2577-league-system.png) |
-| `league-table` | ![league-table](images/ux-2577-league-table.png) |
-| `league-transfers` | ![league-transfers](images/ux-2577-league-transfers.png) |
-| `load-league` | ![load-league](images/ux-2577-load-league.png) |
-| `main-menu` | ![main-menu](images/ux-2577-main-menu.png) |
-| `match-hud` | ![match-hud](images/ux-2577-match-hud.png) |
-| `match-hud-hidden` | ![match-hud-hidden](images/ux-2577-match-hud-hidden.png) |
-| `match-report` | ![match-report](images/ux-2577-match-report.png) |
-| `new-league` | ![new-league](images/ux-2577-new-league.png) |
-| `pre-match` | ![pre-match](images/ux-2577-pre-match.png) |
-| `quit-confirm` | ![quit-confirm](images/ux-2577-quit-confirm.png) |
-| `settings` | ![settings](images/ux-2577-settings.png) |
-
 ### Logs
 
 #### Band registry lint and self-test
