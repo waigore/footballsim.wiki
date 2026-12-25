@@ -6,7 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2640 CI tier 2: gate failed on main (UI playtest league-table overlaps) | ready for review (merged PR #2642) | [evidence/issue-2640](evidence/issue-2640) |
+| #2640 CI tier 2: gate failed on main | in progress (PR #2643) | [evidence/issue-2640](evidence/issue-2640) |
 | #2638 Cold-open query ceiling ratchet (4 lowered ceilings) | ready for review (merged PR #2639) | [evidence/issue-2638](evidence/issue-2638) |
 | #2629 Cold-open query ceiling ratchet (1 new surface, 3 lowered ceilings) | ready for review (merged PR #2630) | [evidence/issue-2629](evidence/issue-2629) |
 | #2552 Sticky CI tier-2 gate (sql-loops, query-ceilings, movement-final) | ready for review (merged PRs #2619, #2627; tier-2 green on main) | [evidence/issue-2552](evidence/issue-2552) |
