@@ -1,3 +1,8 @@
+## DR-20261225-07 — Custom club Nation fields show full name and code
+- **Change:** every custom club Nation field (Identity, Manager, the Squad inline editor and Review) shows `Full Name (CODE)`, lists countries alphabetically by full name, shows the raw editable value while focused and returns to `Full Name (CODE)` on blur, falls back to `Stateless` or trimmed unknown text, and keeps saving 3-letter codes for club/manager nation and known nationality names for players.
+- **Impact:** Wiki: Custom clubs, Design Records, Design Changelog, evidence/issue-2527; code: `market_nationalities.gd`, `custom_club_steps.gd`, `custom_club_squad_rows.gd`, `custom_club_actions.gd`, wizard tests; issue #2527.
+- **Record:** [DR-20261225-07](dr-20261225-07)
+
 ## DR-20261225-06 — Club editor explains manager personality controls and highlights the active preset
 - **Change:** the custom club editor's Manager step shows always-visible plain-English explanations under every control, slider end labels, a ten-line lever guide marked `✓` / `·`, active preset highlighting with a steady status line (including High Press's kickoff defending note and the custom-mix fallback), and a Patience note and live wait read from `MatchCadence`; Style and Personality presets are documented as independent, and Match AI states the custom Patience cap and defending-lever gate.
 - **Impact:** Wiki: Custom clubs, Match AI, Design Records, Design Changelog, evidence/issue-2538; code: `manager_profile_copy.gd`, `custom_club_steps.gd`, `custom_club_form.gd`, `tools/ux_vlm/screens.yaml`, wizard tests; issue #2538.

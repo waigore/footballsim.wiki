@@ -201,6 +201,16 @@ A nine-step editor. A new club starts complete and valid (including a generated
   `Esc` or a second tap finishes. Number fields only accept digits; in a
   placement or competition finance row an empty field uses that league's
   default.
+- **Nation fields:** every Nation field (Identity, Manager, the Squad inline
+  editor and Review) shows `Full Name (CODE)` — for example
+  `Bosnia and Herzegovina (BIH)` — and the pickers list countries alphabetically
+  by full name. While focused the field shows the raw editable value and cursor;
+  on blur (Enter, Esc, Tab, second tap, changing step or pressing `‹`/`›`) it
+  returns to `Full Name (CODE)`. Blank or `Stateless` shows `Stateless`, and
+  unknown or partial text shows the trimmed text without brackets. Saved files
+  stay unchanged: `identity.nation` and `manager.nation` are 3-letter codes and
+  `players[].nationality` is the known nationality name
+  ([DR-20261225-07](dr-20261225-07)).
 - **Squad follows stature:** a new club starts with an untouched 24-player
   squad. Picking a different stature on Step 4 immediately regenerates an
   untouched squad at the new target strength (`62`, `68`, `74`, `80`, `85`)

@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-07](dr-20261225-07) | Custom club Nation fields show full name and code | accepted | presentation + player-agency |
 | [DR-20261225-06](dr-20261225-06) | Club editor explains manager personality controls and highlights the active preset | accepted | presentation + player-agency + rules-fidelity |
 | [DR-20261225-05](dr-20261225-05) | New League surfaces custom club placement above the fold | accepted | presentation + player-agency |
 | [DR-20261225-04](dr-20261225-04) | Stature is league-neutral and finance overrides belong to a placement slot | accepted | god-mode-season + presentation + architecture |
