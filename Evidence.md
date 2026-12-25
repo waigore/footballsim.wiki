@@ -7,7 +7,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | Issue | Status | Page |
 |-------|--------|------|
 | #2586 Wiki: Italian 4-tier pyramid, Serie C 3×20 / Serie D 9×18, U23 filial rules and Coppa Italia pool | ready for review (wiki only; DR-20261225-19) | [evidence/issue-2586](evidence/issue-2586) |
-| #2534 Custom club editor fixes and polish (container; covers #2525, #2527, #2529, #2530, #2531, #2532, #2539, #2540) | ready for review (all eight sub-issues merged) | [evidence/issue-2534](evidence/issue-2534) |
+| #2534 Custom club editor fixes and polish (container; covers #2525, #2527, #2529, #2530, #2531, #2532, #2539, #2540) | ready for review (all eight sub-issues closed) | [evidence/issue-2534](evidence/issue-2534) |
 | #2533 Custom club & competition editors save and return to the list with a confirmation banner | in progress (PR #2622) | [evidence/issue-2533](evidence/issue-2533) |
 | #2611 Club-colour accented Club, Player, and Manager wiki pages (container; covers #2612–#2613) | in progress (PR #2615) | [evidence/issue-2611](evidence/issue-2611) |
 | #2607 Watch briefing exits and Auto-advance pauses land on Today's Fixtures | ready for review (merged PR #2614) | [evidence/issue-2607](evidence/issue-2607) |

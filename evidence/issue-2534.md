@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2534
 - Platform(s) exercised: desktop 1600×900 and 960×900, phone portrait 411×914, phone landscape 913×411, plus headless Godot UI/sim suites and UI robot routes
-- Status: all eight sub-issues implemented, merged and evidence-backed below
+- Status: all eight sub-issues implemented, merged, evidence-backed and closed
 
 ## Expected
 
