@@ -51,4 +51,4 @@ test_write_failure_shows_red_error_on_the_squad_player_inspector
 
 ## Notes
 
-Design record [DR-20261225-18](dr-20261225-18), [Custom clubs](custom-clubs), [Custom Competitions](Custom-Competitions), Design Records and Design Changelog updated by PR #2622. Follow-up PR #2636 closes the Step 5 player-inspector gap and refreshes the captures to show the changed UI (saved banner, Review footer save button, red write-error notice on desktop and phone). No formal verification was required (UI save feedback and navigation only, no simulation rule or invariant).
+Design record [DR-20261225-18](dr-20261225-18), [Custom clubs](custom-clubs), [Custom Competitions](Custom-Competitions), Design Records and Design Changelog updated by PR #2622. Follow-up PR #2636 closed the Step 5 player-inspector gap and refreshes the captures to show the changed UI (saved banner, Review footer save button, red write-error notice on desktop and phone). No formal verification was required (UI save feedback and navigation only, no simulation rule or invariant).
