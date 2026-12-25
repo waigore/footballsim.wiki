@@ -55,5 +55,5 @@ python3 tools/ux_vlm/test_catalogue.py -> test_catalogue: OK
 ## Notes
 
 - Unit tests cover every lever and personality control copy entry, Patience figures and live wait parity with `MatchCadence.tactics_gap`, preset highlighting (unordered levers, 0.005 float tolerance, clearing edits, High Press kickoff note, Custom mix fallback), and wrapped-note / slider-end layout on 1600×900, 913×411 and 411×914.
-- Wiki follow-ups landed: [Custom clubs](https://github.com/waigore/footballsim/wiki/custom-clubs), [Match AI](https://github.com/waigore/footballsim/wiki/match-ai), [DR-20261225-06](https://github.com/waigore/footballsim/wiki/dr-20261225-04).
+- Wiki follow-ups landed: [Custom clubs](https://github.com/waigore/footballsim/wiki/custom-clubs), [Match AI](https://github.com/waigore/footballsim/wiki/match-ai), [DR-20261225-06](https://github.com/waigore/footballsim/wiki/dr-20261225-06).
 - No simulation rule or save-format change; formal verification is N/A.
