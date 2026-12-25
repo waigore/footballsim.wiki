@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2482
 - Parent: [#2481](evidence/issue-2481)
-- PRs: https://github.com/waigore/footballsim/pull/2520 (merged), https://github.com/waigore/footballsim/pull/2543 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/2520 (merged), https://github.com/waigore/footballsim/pull/2543 (merged), https://github.com/waigore/footballsim/pull/2563 (merged)
 - Platform(s) exercised: headless Godot tests on 1600x900 desktop and 913x411 phone layouts; live Xvfb 1600x900 UX captures on desktop and phone density
 
 ## Expected
@@ -26,7 +26,7 @@ no-cups note and no longer overlaps it:
 Friendly Tournament Hub, knockout format (Audi Cup), desktop — host/venue,
 semi-finals, final, third place, scores and winner banner:
 
-![Knockout hub desktop](images/ux-pr2543-friendlies-knockout.png)
+![Knockout hub desktop](images/ux-pr2563-friendlies-knockout.png)
 
 Friendly Tournament Hub, table format (Emirates Cup), desktop — scoring note,
 standings with column headers (`# CLUB P W D L GF GA GD PTS`), round fixtures,
@@ -36,7 +36,7 @@ results and winner banner:
 
 Phone layouts (touch rows and readable overflow):
 
-![Knockout hub phone](images/ux-pr2543-friendlies-knockout-phone.png)
+![Knockout hub phone](images/ux-pr2563-friendlies-knockout-phone.png)
 ![Table hub phone](images/ux-pr2543-friendlies-table-phone.png)
 
 ### Logs
@@ -67,7 +67,10 @@ The revision covers the three review gaps: the Cups screen Pre-season heading
 clears the no-domestic-cups note when domestic cups are off; table-format
 Friendly Tournament Hubs keep their sticky standings header after the body
 separates pinned items; and the evidence shows the knockout and table hubs on
-desktop and phone.
+desktop and phone. PR #2563 then fixed the knockout hub winner to read the
+final instead of the third-place tie and restored reused round headings, so
+the Audi Cup screenshots now show Tottenham Hotspur as winner and the phone
+view keeps its THIRD PLACE heading.
 
 Wiki updates: Friendlies (pre-season), UX — Cups, UX — League season, and
 DR-20261225-01.
