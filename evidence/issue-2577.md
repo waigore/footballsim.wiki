@@ -16,8 +16,8 @@ Every screen reserves a full-width 56-design-unit bottom band above the device b
 | [settings](images/ux-pr2597-settings.png) | `69d4a7bf503f…` |
 | [custom-clubs](images/ux-pr2597-custom-clubs.png) | `29ba60363444…` |
 | [custom-competitions](images/ux-pr2597-custom-competitions.png) | `2343cbdab386…` |
-| [custom-club-editor](images/ux-pr2597-custom-club-editor.png) | `ddbb5b5d19ba…` |
-| [custom-competition-editor](images/ux-pr2597-custom-competition-editor.png) | `961769ce8c0e…` |
+| [custom-club-editor](images/ux-pr2597-custom-club-editor.png) | `c5df5eef26ec…` |
+| [custom-competition-editor](images/ux-pr2597-custom-competition-editor.png) | `51ea7210e440…` |
 | [fixture-picker](images/ux-pr2597-fixture-picker.png) | `2bcbf7e61127…` |
 | [pre-match](images/ux-pr2597-pre-match.png) | `0a49550f3290…` |
 | [match-hud](images/ux-pr2597-match-hud.png) | `8f1122f82c72…` |
