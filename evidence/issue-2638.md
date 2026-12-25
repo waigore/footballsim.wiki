@@ -1,7 +1,7 @@
 # Evidence — issue #2638
 
 - Issue: https://github.com/waigore/footballsim/issues/2638
-- PRs: https://github.com/waigore/footballsim/pull/2639 (open)
+- PRs: https://github.com/waigore/footballsim/pull/2639 (merged 2026-12-25)
 - Platform(s) exercised: Linux local lint verification + GitHub Actions tier-2 `query-ceilings` artifact
 
 ## Expected
@@ -34,3 +34,5 @@ estimate: under cap — OK to open one PR for this diff
 
 ## Notes
 The tier-2 candidate is copied over `tools/arch/query_ceilings.json` unchanged. Only the four surfaces named on the issue change; every other ceiling is untouched and no ceiling is raised.
+
+PR #2639 merged into `main` on 2026-12-25 (`a06ff457`); all required checks passed (static-lints, constraints-lint, tests, build, e2e-smoke, ai-bench-report, ux-vlm, automerge). All issue tasks are complete and ready for verification.
