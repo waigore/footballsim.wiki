@@ -10,7 +10,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2611 Club-colour accented Club, Player, and Manager wiki pages (container; covers #2612–#2613) | in progress (PR #2615) | [evidence/issue-2611](evidence/issue-2611) |
 | #2607 Watch briefing exits and Auto-advance pauses land on Today's Fixtures | ready for review (merged PR #2614) | [evidence/issue-2607](evidence/issue-2607) |
 | #2578 Debug captures during a highlight replay save a wrong clock trace | ready for review (merged PR #2610) | [evidence/issue-2578](evidence/issue-2578) |
-| #2538 Club editor: explain manager personality controls | ready for review (merged PR #2554) | [evidence/issue-2538](evidence/issue-2538) |
+| #2538 Club editor: explain manager personality controls | ready for review (merged PRs #2554, #2620) | [evidence/issue-2538](evidence/issue-2538) |
 | #2577 Reserved bottom band clear on every page + capture banner relocation (container; covers #2579–#2581) | in progress (PR #2597) | [evidence/issue-2577](evidence/issue-2577) |
 | #2576 Fade out-of-play balls out in the run-off and back in on the restart spot | ready for review (merged PR #2593) | [evidence/issue-2576](evidence/issue-2576) |
 | #2568 | ready for review | [evidence/issue-2568](evidence/issue-2568) |
