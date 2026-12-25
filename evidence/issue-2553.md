@@ -1,7 +1,7 @@
 # Evidence — issue #2553
 
 - Issue: https://github.com/waigore/footballsim/issues/2553
-- PRs: pending
+- PRs: https://github.com/waigore/footballsim/pull/2584
 - Platform(s) exercised: headless Godot 4.7.2 UI tests across desktop (1651×900, 1600×900) and phone (913×411 touch design space), plus rendered captures at 1651×900
 
 ## Expected
