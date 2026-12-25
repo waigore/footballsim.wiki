@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-05](dr-20261225-05) | New League surfaces custom club placement above the fold | accepted | presentation + player-agency |
 | [DR-20261225-04](dr-20261225-04) | Stature is league-neutral and finance overrides belong to a placement slot | accepted | god-mode-season + presentation + architecture |
 | [DR-20261225-03](dr-20261225-03) | Squad sits after Stature and follows the club's stature | accepted | god-mode-season + presentation + architecture |
 | [DR-20261225-02](dr-20261225-02) | Non-match chrome panels clear adjacent bands, with a 12-unit editor rhythm | accepted | presentation + architecture |

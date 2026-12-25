@@ -201,9 +201,29 @@ A nine-step editor. A new club starts complete and valid (including a generated
 
 ## Placing clubs in a new league
 
-`CREATE SEASON` on New League opens **Place custom clubs** when at least one
-valid custom club exists and the save has leagues. Otherwise the season is
-created straight away.
+New League counts valid saved custom clubs when it opens and when it returns from
+**Place custom clubs**; broken files are not counted, and the layout never reads
+the club folder while drawing.
+
+- With at least one valid saved custom club, the top-right primary door reads
+  `NEXT: PLACE CLUBS` on viewports 560 design units wide or more, and `NEXT` on
+  compact viewports under 560 units. It is widened on wider layouts so the label
+  fits without crowding the header, and pressing it opens **Place custom clubs**.
+- A `CUSTOM CLUBS` cue row sits directly below `SAVE NAME` and above
+  `COMPETITIONS`, so it is above the fold without scrolling past the nation
+  list. Before any swaps it reads `CUSTOM CLUBS · N SAVED` with a `PLACE CLUBS`
+  button; after returning with swaps it reads
+  `CUSTOM CLUBS · N SAVED · M PLACED` with an `EDIT SWAPS` button. On compact
+  viewports the `CUSTOM CLUBS` caption sits on the first line and the counts
+  plus button sit on the second line. Both buttons open **Place custom clubs**.
+- With zero competitions selected, both the primary door and the cue button keep
+  their labels but are disabled, with `Pick at least one nation to include.`
+- With zero valid saved custom clubs, including when only broken files exist,
+  New League is unchanged: it shows `CREATE SEASON` and no cue row.
+- **Place custom clubs** keeps its own `CREATE SEASON (n)` / `CREATE (n)`
+  header door: it opens when either New League custom door is pressed and has
+  at least one valid custom club and one active league. Otherwise the season is
+  created straight away.
 
 - **Slots:** a custom club takes over one club in the save's active domestic
   leagues (never a stub). The slot keeps its id, league, country and tier, so

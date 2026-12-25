@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261225-05 — New League surfaces custom club placement above the fold
+- **Change:** with at least one valid saved custom club, New League relabels its top-right primary door to `NEXT: PLACE CLUBS` (`NEXT` under 560 design units) and shows a `CUSTOM CLUBS` cue row below `SAVE NAME` with saved/placed counts and a `PLACE CLUBS` / `EDIT SWAPS` button, both opening Place custom clubs; both doors are disabled with zero competitions, and the count is cached on open and refresh rather than read per frame.
+- **Impact:** Wiki: UX — League season, Custom clubs, Design Records, Design Changelog, evidence/issue-2541; code: `league_start_sheet.gd`, `start_board.gd`, `league_place_doors.gd`, `league_screen_pages.gd`, `league_view_builders.gd`, `league_wizard_actions.gd`, `league_screen.gd`, tests; issue #2541.
+- **Record:** [DR-20261225-05](dr-20261225-05)
+
 ## DR-20261225-04 — Stature is league-neutral and finance overrides belong to a placement slot
 - **Change:** custom club files move to version 2 with no `finance_overrides` (legacy v1 files read cleanly, strip overrides in memory and upgrade on save); Step 4 drops the Premier League preview, pound figures and override inputs in favour of league-neutral descriptors and a stadium-size note; optional finance overrides live on league placement entries and custom competition `custom_club`/`inline_club` slots, applied verbatim after that league's real computed defaults, validated within bounds and rejected on `existing_club` slots.
 - **Impact:** Wiki: Custom clubs, Custom competitions, Finances, League setup constraints (`C-SETUP-06`/`07`/`08`/`11`), Design Records, Design Changelog, evidence/issue-2530; code: `custom_club_schema.gd`, `custom_club_store.gd`, `custom_club_stature.gd`, `custom_club_steps.gd`, `league_place_*.gd`, `custom_competition_*`, `custom_club_rewrite.gd`, `custom_competition_roster.gd`, constraint registry/oracle/plants/proof, tests; issue #2530.
