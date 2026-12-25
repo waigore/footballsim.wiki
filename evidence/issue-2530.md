@@ -1,44 +1,59 @@
 # Evidence — issue #2530
 
 - Issue: https://github.com/waigore/footballsim/issues/2530
-- PR: https://github.com/waigore/footballsim/pull/2582
-- Platform(s) exercised: headless Godot desktop 1600×900 and phone layouts 411×914 / 913×411; store, placement, league-save, wizard and constraint tests
+- PRs: https://github.com/waigore/footballsim/pull/2582 (merged), https://github.com/waigore/footballsim/pull/2616 (fix review findings)
+- Platform(s) exercised: desktop 1600×900 and phone portrait 411×914 (live capture scenario plus headless store, placement, league-save, wizard and constraint tests)
 
 ## Expected
 
-Custom club files move to version 2 with no club-level `finance_overrides` while legacy version 1 files still read, strip overrides in memory and show the cleared notice. Step 4 shows league-neutral stature descriptors instead of Premier League pound figures. Optional finance overrides live on league placement entries and custom-competition `custom_club` / `inline_club` slots, validate their bounds, and are applied verbatim after the target league's computed defaults. `C-SETUP-06/07/08/11` registry, prose mirror, Python proof, plants and tests cover the rules.
+Custom club files move to version 2 with no club-level `finance_overrides` while legacy version 1 files still read, strip overrides in memory and show the cleared notice. Step 4 shows league-neutral stature descriptors instead of Premier League pound figures. Optional finance overrides live on league placement entries and custom-competition `custom_club` / `inline_club` slots, validate their bounds, and are applied verbatim after the target league's computed defaults. Place Custom Clubs computes a custom-league slot's defaults with that custom competition's real participant count. `C-SETUP-06/07/08/11` registry, prose mirror, Python proof, plants and tests cover the rules.
 
 ## Proof
 
 ### Screenshots
 
-CI live UX VLM captures for every affected catalogue screen:
+Custom Club Wizard Step 4 — league-neutral descriptors with no pound figures or Premier League preview:
 
-![custom club editor](images/ux-pr2582-custom-club-editor.png)
+![Step 4 stature descriptors on desktop](images/issue-2530-stature-desktop.png)
 
-![custom competition editor](images/ux-pr2582-custom-competition-editor.png)
+![Step 4 stature descriptors on phone](images/issue-2530-stature-phone.png)
 
-![league placement](images/ux-pr2582-league-placement.png)
+![Step 4 stature descriptors scrolled on phone](images/issue-2530-stature-phone-scrolled.png)
 
-![league setup](images/ux-pr2582-league-setup.png)
+Place Custom Clubs — a six-club custom league slot expands the finance panel, shows `6 CLUBS`, and computes the six-club defaults for the placed custom club:
 
-![league hub](images/ux-pr2582-league-hub.png)
+![Place Custom Clubs custom-league finance panel on desktop](images/issue-2530-placement-finances-desktop.png)
+
+![Place Custom Clubs custom-league finance panel on phone](images/issue-2530-placement-finances-phone.png)
+
+Custom Competition Builder Step 6 Clubs — the expanded `custom_club` slot shows the competition's six-club defaults beside the optional override fields:
+
+![Custom competition Step 6 finance overrides on desktop](images/issue-2530-competition-finances-desktop.png)
+
+![Custom competition Step 6 finance overrides on phone](images/issue-2530-competition-finances-phone.png)
 
 ### Tests and logs
 
 ```text
-gd-tools test tests/test_custom_club_placement.gd   # 12 passed
-gd-tools test tests/test_league_rules.gd --test test_custom_competition_slot_finance_overrides_seed_the_slot  # 1 passed
-python3 tools/constraints/domain_league_setup.py --check --plants --prove --oracle scripts/sim/league/league_setup_constraints.gd
-# 14 predicates, 14 with tiers, 0 deferred, 69 plants, 16 controls, 0 alloy maps; proved 69 plants
+$ gd-tools test tests/test_league_place.gd
+Total 9 | Passed 9 | Failed 0 | Skipped 0
+
+$ gd-tools test tests/test_gregorian_date.gd tests/test_ui_custom_club_wizard.gd tests/test_ui_custom_competition_wizard.gd
+Total 53 | Passed 53 | Failed 0 | Skipped 0
+
+$ python3 tools/constraints/domain_league_setup.py --check --plants --prove --oracle scripts/sim/league/league_setup_constraints.gd
+14 predicates, 14 with tiers, 0 deferred, 79 plants, 19 controls, 0 alloy maps
 ```
 
-- Version 2 validation rejects `finance_overrides` on a club file; v1 files strip them in memory with unchanged raw fingerprint and the Step 4 notice.
+- Version 2 validation rejects `finance_overrides` on a club file; v1 files strip them in memory with unchanged raw fingerprint and the Step 4 cleared-overrides notice.
 - Step 4 shows only revenue scale, wage-budget share, opening-cash share, squad strength, academy defaults and the stadium-size scaling note.
 - Placement entries and custom-competition custom/inline slots carry optional overrides; out-of-range values are refused; existing-club slots reject overrides; installing and placing custom clubs writes the override-seeded finances.
-- League save schema version bumps to 28 with any new club column defaults; `C-SETUP-06/07/08/11` and the Python proof/plants cover the new contract.
+- Place Custom Clubs now passes the saved custom competition library into the club-count context; a six-participant custom league shows `6 CLUBS` and matches `CustomClubStature.computed(stature, seats, ref, 6)` (Harbour Rovers default: cash £3.8M, revenue £3.4M, wage £1.9M, reputation 8).
+- No league-save schema version bump is needed: placement/slot overrides live in the wizard draft and custom competition files, and the additive save columns keep their defaults.
+- `C-SETUP-06/07/08/11` and the Python proof/plants cover the schema, stature envelope and placement-override contract.
 
 ## Notes
 
 - Wiki pages updated: [Custom clubs](custom-clubs), [Custom competitions](Custom-Competitions), [Finances](finances), [League setup constraints](League-setup-constraints), Design Records (`DR-20261225-04`) and Design Changelog.
 - Formal verification: `league_setup` domain extended and proved (`--check`, `--plants`, `--prove`, `--oracle`).
+- Evidence index: [Evidence](Evidence).
