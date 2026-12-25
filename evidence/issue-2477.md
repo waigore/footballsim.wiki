@@ -1,7 +1,7 @@
 # Evidence — issue #2477
 
 - Issue: https://github.com/waigore/footballsim/issues/2477
-- PRs: https://github.com/waigore/footballsim/pull/2501 (merged); https://github.com/waigore/footballsim/pull/2522 (merged; Poisson census recalibration follow-up)
+- PRs: https://github.com/waigore/footballsim/pull/2501 (merged); https://github.com/waigore/footballsim/pull/2522 (merged; Poisson census recalibration follow-up); https://github.com/waigore/footballsim/pull/2633 (merged; tiered pressure release and final recalibration)
 - Platform(s) exercised: macOS headless Godot 4.7.2 and GitHub ubuntu-latest Godot 4.7.2 (shared deterministic sim core; no UI or save-schema changes)
 
 ## Expected
@@ -13,6 +13,54 @@
 - Wiki updated for the envelope, cadence and pressure-release rules.
 
 ## Proof
+### Return-to-todo revision — tiered pressure release (PR #2633)
+The single `1.10` threshold was unreachable by one defender. PR #2633 makes single-defender pressure (`PRESSURE_RELEASE = 0.33`, one defender inside ~4 m) wake the carrier (`SINGLE_HOLD_CAP = 1.35 s`) and lower the pass bar (`PASS_SINGLE_MARGIN = 1.65` against `1.95` free play), while stacked hard pressure (`HARD_PRESSURE_RELEASE = 1.10`) keeps the original `0.35 s` / `0`-bar release. The surrounding calibration is tackle chance `0.073`, shot threshold `1.02`, shot xG weight `6.5`.
+
+#### 40-match pass-volume harness (run [51830436697](https://github.com/waigore/footballsim/actions/runs/51830436697))
+```text
+finished 40 / 40
+min 1141   p10 1195.8   p50 1265.5   p90 1357.1   max 1420   mean 1270.6
+tail 1600+  0 of 40
+p10 in 900..1200: PASS
+p50 in 1000..1400: PASS
+p90 in 1150..1600: PASS
+```
+
+#### Duel survey (6 seeds, same run)
+```text
+seed 101 combined 1277 goals 2-5 fouls  8-11 tackles 19-18 max-duel 3.50s max-xfer 3 recovery 0 PASS
+seed 202 combined 1276 goals 3-3 fouls  7- 4 tackles 28-15 max-duel 3.50s max-xfer 4 recovery 0 PASS
+seed 303 combined 1291 goals 4-2 fouls  7- 6 tackles 21-14 max-duel 3.50s max-xfer 3 recovery 0 PASS
+seed 404 combined 1343 goals 1-2 fouls  4- 5 tackles 26-16 max-duel 3.50s max-xfer 3 recovery 0 PASS
+seed 505 combined 1291 goals 2-2 fouls 10- 5 tackles 21-14 max-duel 3.50s max-xfer 5 recovery 0 PASS
+seed 606 combined 1193 goals 2-2 fouls  5- 9 tackles 19-17 max-duel 3.50s max-xfer 5 recovery 0 PASS
+Sample: worst duel 3.50s (cap 3.50s), mean tackles per side 19.0 (target 12..25),
+mean combined passes 1278 (target 1000..1400), contact-oracle breaches 0, recovery 0.
+```
+
+#### Movement bands + Poisson scoring smoke (same run)
+```text
+windows 8  width_oop_avg 38.85 [28,42]  block_len_avg 33.41 [22,38]
+runs_per_10min 15.0 [4,24]  active_runner_share 0.029 [0.01,0.85]
+run_to_pass 0.154 [0.12,1.0]  offsides_per_game 1.25 [0,8]
+end_stamina_avg 0.968 [0.35,1.0]  coupling_ok 0.893 (>=0.70)  rest_defence_share 1.0
+hard gates: PASS (7 of 7 bands in range)
+Poisson smoke: matches 6  goals_per_game 4.17  xg_per_game 4.86  shots_per_game 39.8
+pooled goals gap 0.259 (tol 0.540)  goals_xg gap 0.142 (tol 0.407)
+mci_ips: home gap 0.193 (tol 0.745), away gap 0.494 (tol 1.494)  PASS
+mci_mci: home gap 0.289 (tol 1.009), away gap 0.750 (tol 1.080)  PASS
+```
+
+#### 32-match Poisson census + scoring smoke seeds (run [51827793656](https://github.com/waigore/footballsim/actions/runs/51827793656))
+```text
+CENSUS mci_ips n=32  goals 2.94-1.06 (λ 3.01-0.64)  var 2.45-0.90 (band 64%/76%,
+  gap 19%/40%)  xG 3.61-0.94 (gap 19%/14%, band 26%/42%)  slowest 124312 ms
+CENSUS mci_mci n=32  goals 2.41-2.03 (λ 1.51-1.30)  var 2.38-2.10 (band 67%/68%,
+  gap 57%/61%)  xG 2.33-1.84 (gap 3%/10%, band 27%/34%)  slowest 125390 ms
+CENSUS-POOLED n=128  goals 2.11  xG 2.18  gap 3.2% (band 20.3%)  high-xG blanks 7% of 59
+Scoring-smoke seeds 7000/7013/7026: all anchor, pooled and goals-xG gates PASS.
+```
+
 ### 40-match pass-volume harness
 Full regulation matches over seeds `20000..20039` with the same fixture rotation as `tools/sim/pass_volume.gd` (run in parallel batches via `PassVolumeCalibration.play`):
 
@@ -87,6 +135,7 @@ impacted tests: 226 passed (test_attributes, test_engine_rules,
 ```
 
 ## Notes
-- Calibration constants: open cadence scale `2.4` (bound `0.15–2.5 s`), one pressure-release threshold `1.10` on the summed `6 m` pressure scale, continuous pressure wake-up after the `0.35 s` control floor, dribble target inset `1.0 m`, tackle chance scale `0.060`, standard shot threshold `1.00`.
-- Wiki follow-up done on the Pass volume constraints page.
-- Census follow-up resolved via #2522; full 32-match census is green on `main`.
+- Final calibration: tiered pressure release (`PRESSURE_RELEASE 0.33` single tier: `1.35 s` cap, `1.65` pass bar; `HARD_PRESSURE_RELEASE 1.10`: `0.35 s` cap, `0` pass bar; free-play pass bar `1.95`), open cadence scale `2.4` (bound `0.15–2.5 s`), dribble target inset `1.0 m`, tackle chance `0.073`, shot threshold `1.02`, shot xG weight `6.5`.
+- Wiki follow-up updated on the Pass volume constraints page (single-defender tier, hard tier, C-PASS-06 mirror).
+- C-PASS-06 covers both pressure tiers; 10 plants and 1 control pass (`python tools/constraints/check.py --domain pass-volume --check/--plants`).
+- Impacted tests: 257 passed (test_attributes, test_engine_rules, test_match_ai_choices, test_match_contact_constraints, test_match_stats, test_pass_volume_constraints).
