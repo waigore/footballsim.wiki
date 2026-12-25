@@ -7,6 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PR #2560) | [evidence/issue-2535](evidence/issue-2535) |
 | Issue | Status | Page |
 |-------|--------|------|
+| #2562 Non-match text inputs, search dropdown, and row labels are not vertically centered | in progress (PR #2591) | [evidence/issue-2562](evidence/issue-2562) |
 | #2540 Custom club editor Squad step master-detail roster editor, filters, sorting and Player Inspector | ready for review (PR #2590) | [evidence/issue-2540](evidence/issue-2540) |
 | #2553 Compact nation-grouped league picker on Set up teams of interest | in progress (PR #2584) | [evidence/issue-2553](evidence/issue-2553) |
 | #2538 Club editor: explain manager personality controls | in progress (PR pending) | [evidence/issue-2538](evidence/issue-2538) |
