@@ -1,7 +1,7 @@
 # Evidence — issue #2535
 
 - Issue: https://github.com/waigore/footballsim/issues/2535
-- PRs: https://github.com/waigore/footballsim/pull/2560
+- PRs: https://github.com/waigore/footballsim/pull/2560, https://github.com/waigore/footballsim/pull/2634
 - Platform(s) exercised: desktop (live Godot capture at 1600×900); phone layouts exercised in the headless UI suite at 411×914 and 913×411.
 
 ## Expected
@@ -17,8 +17,9 @@ Custom Club Wizard Academy step (Step 8) and the Team Dashboard Academy block ex
 
 Shows the three `n · Average` steppers, each one-line meaning, `EFFECT AT THESE GRADES`
 with all five rows (`Average`, `Average`, `+15 to +19 above starting rating (cap 99); 1 in 25 gets +6 more`,
-`Mentored players improve 12% faster`, `0 of 12 developing players (est.)`), the mentor rule note with
-its estimate sentence, and the `WHAT THESE DON'T CHANGE` heading.
+`Mentored players improve 12% faster`, `6 of 12 developing players (est.)`), the mentor rule note with
+its estimate sentence, and the `WHAT THESE DON'T CHANGE` heading. The scrolled
+effect-block capture is on [evidence/issue-2536](issue-2536) (`images/issue-2536-wizard-academy-effects.png`).
 
 **Team Dashboard Academy block — desktop (live capture, Manchester United in a generated PL save)**
 

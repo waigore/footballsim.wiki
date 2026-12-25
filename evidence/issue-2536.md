@@ -1,7 +1,7 @@
 # Evidence — issue #2536
 
 - Issue: https://github.com/waigore/footballsim/issues/2536
-- PRs: https://github.com/waigore/footballsim/pull/2560 (merged 2026-12-25)
+- PRs: https://github.com/waigore/footballsim/pull/2560 (merged 2026-12-25), https://github.com/waigore/footballsim/pull/2634 (mentor-count fix)
 - Platform(s) exercised: desktop (live Godot capture at 1600×900); compact phone layout exercised in the headless UI suite at 411×914 and 913×411.
 
 ## Expected
@@ -18,6 +18,13 @@ The Custom Club Wizard Academy step (Step 8 now; Step 7 when the issue was writt
 Shows `3 · Average` steppers with their one-line meanings, `EFFECT AT THESE GRADES`
 with all five rows including the estimated developing-player count, the mentor rule
 with its estimate sentence, and `WHAT THESE DON'T CHANGE`.
+
+**Custom Club Wizard Academy step — scrolled to the effect block**
+
+![Custom Club Wizard Academy effects](images/issue-2536-wizard-academy-effects.png)
+
+Shows all five effect rows with the corrected mentor count `6 of 12 developing players (est.)`
+for the Redwood Athletic draft squad, plus the mentor rule and what-these-don't-change notes.
 
 The compact phone layout (411×914, touch) is exercised by
 `test_academy_info_rows_wrap_on_a_narrow_phone` in the headless UI suite: long
@@ -56,7 +63,7 @@ All 41 docs ≤ 500 words.
   shared helper output, wrapped notes/descriptions and compact stacking.
 
 ## Notes
-- Implementation merged in PR #2560 (squash commit `0d25c08c`).
+- Implementation merged in PR #2560 (squash commit `0d25c08c`); the revised draft mentor count landed in PR #2634.
 - Wiki follow-ups done: `custom-clubs` (Step 8 row: grade words, effect block,
   mentor count, notes), `player-development` (Club grades: grade words,
   descriptions, formulas, position groups), plus `youth-intake`,

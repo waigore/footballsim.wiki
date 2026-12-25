@@ -25,8 +25,8 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2540 Custom club editor Squad step master-detail roster editor, filters, sorting and Player Inspector | ready for review (merged PR #2590) | [evidence/issue-2540](evidence/issue-2540) |
 | #2539 Trackpad pan scrolling, form scrollbars and scroll-to-new-player | ready for review (merged PRs #2583, #2625, #2628) | [evidence/issue-2539](evidence/issue-2539) |
 | #2537 Team page academy block explains grades and their effect | ready for review (merged PR #2560) | [evidence/issue-2537](evidence/issue-2537) |
-| #2536 Academy grade effect helper + wizard step (grade words, meanings, live effects) | ready for review (merged PR #2560) | [evidence/issue-2536](evidence/issue-2536) |
-| #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PR #2560) | [evidence/issue-2535](evidence/issue-2535) |
+| #2536 Academy grade effect helper + wizard step (grade words, meanings, live effects) | ready for review (merged PRs #2560, #2634) | [evidence/issue-2536](evidence/issue-2536) |
+| #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PRs #2560, #2634) | [evidence/issue-2535](evidence/issue-2535) |
 | #2532 Colour pickers and up to 3 away kits in the custom club editor | ready for review (merged PRs #2608, #2621) | [evidence/issue-2532](evidence/issue-2532) |
 | #2531 Manager Date of birth uses an inline Gregorian calendar picker | ready for review (merged PRs #2606, #2617) | [evidence/issue-2531](evidence/issue-2531) |
 | #2530 Custom club Stature step shows league-neutral finance descriptors | ready for review (merged PRs #2582, #2616, #2623) | [evidence/issue-2530](evidence/issue-2530) |
