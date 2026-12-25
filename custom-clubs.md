@@ -223,7 +223,7 @@ A nine-step editor. A new club starts complete and valid (including a generated
   the bottom-right footer button becomes `SAVE CLUB`, enabled while the draft is
   valid and dimmed/disabled when errors remain, with no duplicate save row in
   the form ([DR-20261225-18](dr-20261225-18)).
-- **Errors:** each step lists its own problems at the top in red; on Step 5 they sit pinned directly below the toolbar. If writing fails, the editor stays open with edits intact and shows `Could not save: <reason>` in red at the top of the form, scrolled to the top, mirrored in the preview status when visible; editing any field or changing step clears it.
+- **Errors:** each step lists its own problems at the top in red; on Step 5 they sit pinned directly below the toolbar. If writing fails, the editor stays open with edits intact and shows `Could not save: <reason>` in red at the top of the form, scrolled to the top, mirrored in the preview status when visible; on Step 5 with a player open, the Player Inspector shows the same pinned notice below its toolbar; editing any field or changing step clears it.
 - **Preview:** wide windows (960 units and up) show the crest, home kit and keeper
   kit beside the form on Steps 1–4 and 6–9, with a centred row of configured
   away kits underneath and at least 12 units between bands; narrow windows show
