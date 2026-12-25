@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2423
 - Parent container: https://github.com/waigore/footballsim/issues/2422
-- PRs: https://github.com/waigore/footballsim/pull/2645 (docs/deferred list; wiki only otherwise)
+- PRs: https://github.com/waigore/footballsim/pull/2645 (merged; docs/deferred list; wiki only otherwise)
 - Platform(s) exercised: wiki and in-repo docs; rules apply to desktop and mobile
 
 ## Expected
@@ -30,7 +30,7 @@ and Design Changelog entry and only Scottish tier 5 left as cup stubs in
 
 `docs/deferred.md` updated so only the Scottish tier-5 (Highland/Lowland) clubs
 remain listed as cup stubs, the pyramid row cites #2422, and the word count
-stays at 500. PR: https://github.com/waigore/footballsim/pull/2645
+stays at 500. Merged PR: https://github.com/waigore/footballsim/pull/2645
 
 ```text
 $ python3 tools/lint/lint_docs_words.py
