@@ -1,3 +1,8 @@
+## DR-20261225-17 — Club-colour accented Club, Player, and Manager wiki pages
+- **Change:** Club, Player, and Manager encyclopedia pages derive a deterministic contrast-safe palette (`WikiClubPalette`) from the entity's live current club (`bar` 0.32–0.90, `ink` 0.48–0.85, `secondary` 0.28–0.92, `active` 0.48–0.88 under Godot's `Color.get_luminance()`), painting a 4px top ribbon, hero wash, two-tone swatch, summary KPI card, and club-accented body chrome while keeping League/Cup pages and unattached people neutral and refreshing in place on `data` changes without jumping scroll.
+- **Impact:** Wiki: UX visual rubrics, Design Records, Design Changelog, evidence/issue-2611; code: `wiki_club_palette.gd`, `ui_tokens.gd`, wiki page/header/body/row/sync/host scripts, `tools/ux_vlm/screens.yaml`, `tests/test_wiki_club_palette.gd`; issues #2611, #2612, #2613.
+- **Record:** [DR-20261225-17](dr-20261225-17)
+
 ## DR-20261225-16 — Watch briefing exits and Auto-advance pauses land on Today's Fixtures
 - **Change:** a season Watch briefing's `SKIP` and `BACK` always land on Today's Fixtures for the current date whichever league sheet opened it, clearing stale report/roundup state, report filters and page history while same-day hub filters stay; Auto-advance `fixtures` and `STOP` pauses from any resume sheet (including the AFC hub) land on Today's Fixtures for the landed date, with `STOPPED AT <date>` after `STOP` and filters reset when the date advances.
 - **Impact:** Wiki: UX — Pre-match, UX — League season, UX, Season, Design Records, Design Changelog, evidence/issue-2607; code: `league_screen_pages.gd`, `league_watch.gd`, `league_season_doors.gd`, `tests/test_pre_match.gd`, `tests/test_league_advance_date.gd`; issue #2607.

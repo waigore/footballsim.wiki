@@ -110,6 +110,15 @@ Rules (enforced by `pr_gate`):
 
 Missing row, hash mismatch, or rubric fail → `ux-vlm` red.
 
+## Club-colour encyclopedia pages
+
+Club, Player, and Manager encyclopedia pages use a contrast-safe palette derived from the entity's live current club (`color`, `shorts`, `color_light`, `color_dark`) using Godot's `Color.get_luminance()`:
+
+- **Luminance clamp ranges:** `bar` `0.32–0.90`, `ink` `0.48–0.85` (clears 4.5:1 against dark panels), `secondary` `0.28–0.92`, `active` `0.48–0.88`.
+- **Header:** 4px top ribbon (`bar`), opaque hero wash (`C_BG` lerped toward `bar` by `0.16`, or `0.08` when `L(primary) > 0.80`), divider (`bar` at 32%), eyebrow (`ink`), two-tone swatch (`bar` + `secondary`: 10x34 desktop, 8x18 compact when >=40px room remains), scrollbar thumb (`bar` at 55%).
+- **Body:** summary-only KPI card (`surface` blend `0.08`, 1px border `bar` at `0.28`, 2px `bar` top edge, big values `ink`), section ticks (`ink`) and rules (`bar` at 22%), bars (`bar`), active doors (`active`), sticky table heads (`ink` labels, `wash` pinned background, `bar` at 30% rule), grid titles (`ink`), chart series (`bar`; `NOW` stays gold). Link chips keep their target club's own accent.
+- **Neutral fallback & live refresh:** League and Cup pages, free agents, and unemployed/retired managers stay neutral (no ribbon, wash, swatch, or KPI card). Open Club, Player, and Manager pages follow live club changes (transfers, loans, recalls, hiring, sacking, caretaking, retirement, custom-club edits) and refresh on `data` state changes without jumping scroll.
+
 ## Related
 
 - [UX home](ux)
