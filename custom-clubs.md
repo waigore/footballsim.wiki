@@ -99,7 +99,9 @@ Decision: [DR-20261225-04](dr-20261225-04).
 
 Stature fills in the three academy grades; any grade the player sets wins.
 Those grades drive the club's first youth intake and development like any other
-club ([Youth intake](youth-intake)).
+club ([Youth intake](youth-intake)). Each grade has a word (`1 Poor`, `2 Basic`,
+`3 Average`, `4 Good`, `5 Elite`) and a live effect: Facilities and Coaching
+set growth speed and decline speed, and Mentoring sets the boost for developing players with a senior mentor. Step 7 (Academy) shows the grade words, each grade's meaning, the live effect block, the mentor rule and what these grades do not change ([DR-20261225-08](dr-20261225-08)).
 
 ## Squad generator
 
@@ -164,10 +166,10 @@ A nine-step editor. A new club starts complete and valid (including a generated
 | 2 Colours | Primary, shorts and keeper colours; badge pattern; an auto switch for dark/light/text colours (off shows three more pickers) |
 | 3 Stadium | Name and capacity (400–120,000) |
 | 4 Stature | Five levels with league-neutral descriptors only: revenue scale, wage budget share, opening cash share, target squad strength and academy defaults, plus the stadium-size scaling note and any legacy-cleared notice. Changing stature keeps an untouched squad in step with the new target strength ([DR-20261225-03](dr-20261225-03), [DR-20261225-04](dr-20261225-04)) |
-| 5 Squad | Read-only target strength and squad summary, compact `Seed` + `SHUFFLE` row, `REGENERATE SQUAD` and `+ ADD PLAYER`, and a pinned-header scrollable player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
-| 6 Style | Formation, second formation, style presets and eight style sliders |
-| 7 Manager (Step 6 before the Squad move) | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait — every control has an always-visible plain-English explanation and slider end labels (Calm ↔ Reactive, Flexible ↔ Stubborn, Safe ↔ Bold, 7 min ↔ Patient, Late ↔ Early) |
-| 8 Academy | Facilities, coaching, mentoring (1–5) |
+| 5 Style | Formation, second formation, style presets and eight style sliders |
+| 6 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait — every control has an always-visible plain-English explanation and slider end labels (Calm ↔ Reactive, Flexible ↔ Stubborn, Safe ↔ Bold, 7 min ↔ Patient, Late ↔ Early) |
+| 7 Academy | Facilities, Coaching and Mentoring (1–5), each shown as `n · Word` with its one-line meaning, a live `EFFECT AT THESE GRADES` block (growth speed, decline after peak, new youth potential, mentor boost and players with a mentor now), the mentor rule and a `WHAT THESE DON'T CHANGE` note ([DR-20261225-08](dr-20261225-08)) |
+| 8 Squad | Read-only target strength and squad summary, compact `Seed` + `SHUFFLE` row, `REGENERATE SQUAD` and `+ ADD PLAYER`, and a pinned-header scrollable player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
 | 9 Review | Summary, a per-step checklist and `SAVE CLUB` |
 
 - **Manager step:** the `Personality preset` row is highlighted when the draft
@@ -183,6 +185,13 @@ A nine-step editor. A new club starts complete and valid (including a generated
   `MatchCadence`. Wrapped notes measure their real height and never clip or
   scroll sideways on narrow phones; slider end labels sit in an 18-unit strip
   under the full-width track.
+- **Academy step (Step 7):** each stepper reads `n · Word` (`1 Poor`, `2 Basic`,
+  `3 Average`, `4 Good`, `5 Elite`) while writing the raw `1..5` grade. Under
+  each stepper is its one-line meaning. `EFFECT AT THESE GRADES` updates on every
+  press and lists Growth speed, Decline after peak, New youth potential, Mentor
+  boost and Players with a mentor now. The mentor count uses mean peak ages
+  until a save starts and ends in `(est.)`. Long descriptions and effect values
+  wrap and grow their row instead of clipping with an ellipsis on narrow phones.
 - **Top bar:** `BACK`, the club title with `STEP n/9`, and `SAVE CLUB` (enabled
   only while the whole club passes the file rules).
 - **Step rail:** jumps to any step; a step with problems shows `!`. `PREV STEP` /

@@ -45,8 +45,11 @@ fraction toward or away from its value along a logistic curve:
   1.
 - **Environment:** `env_up` rises with `facilities + coaching`; `env_down` falls
   as the same grades rise, so a strong club declines more slowly.
-- **Mentoring:** a senior at the club (age 26+, at least 75 overall or 3 above
-  the youth) lifts `mentor` for a developing teammate.
+- **Mentoring:** a different senior teammate at the club (age 26+, at least 75
+  overall or 3 above the player) in the same position group lifts `mentor` for
+  a developing player. Free agents never mentor or receive mentoring, and a
+  player never mentors himself. See [Club grades](#club-grades) for the seven
+  position groups and the exact boost.
 - **Noise:** a per-month, per-family multiplier seeds from the save seed, the
   player id and the month key, so a fixed seed walks the same path twice.
 
@@ -77,6 +80,82 @@ overwritten on reload or rollover:
 | `≥ 83` | 5 |
 
 Each axis takes a `{-1, 0, +1}` jitter from the seed, clamped to `1..5`.
+
+### Grade words and player-facing effects
+
+Every grade is clamped to `1..5` (default `3` when missing) and has one canonical
+word:
+
+| Grade | Word |
+|------:|------|
+| 1 | Poor |
+| 2 | Basic |
+| 3 | Average |
+| 4 | Good |
+| 5 | Elite |
+
+The Custom Club Wizard shows `n · Word` (for example `3 · Average`); the Team
+Dashboard shows `n / 5 · WORD` (for example `4 / 5 · GOOD`). Each grade carries
+one always-visible meaning:
+
+- **Facilities:** "Training ground quality. Adds to Coaching to set how fast
+  every player improves and how slowly they decline."
+- **Coaching:** "Coaching staff quality. Counts equally with Facilities; the two
+  grades are added together."
+- **Mentoring:** "How much a senior mentor speeds up a developing teammate.
+  Only helps players who have a mentor."
+
+Let `F` = Facilities, `C` = Coaching, `M` = Mentoring and `S = F + C`. The
+average baseline is `3 + 3` (`S = 6`). Both screens show the live figures:
+
+| Row | Formula | Reading |
+|-----|---------|---------|
+| Growth speed | `(env_up(F, C) − env_up(3, 3)) × 100% = (S − 6) × 7.5%` | `Average` at `S = 6`, else `<pct>% faster than average` or `<pct>% slower than average` |
+| Decline after peak | `(env_down(F, C) − env_down(3, 3)) × 100% = (6 − S) × 3.75%` | `Average` at `S = 6`, else `<pct>% slower than average` (higher grades) or `<pct>% faster than average` (lower grades) |
+| New youth potential | `room = clamp((S − 2) / 8, 0, 1)`, `low = round(8 + 14 × room)`, `high = low + 4` | `+<low> to +<high> above starting rating (cap 99); 1 in 25 gets +6 more` — `+8 to +12` at `1+1`, `+15 to +19` at `3+3`, `+22 to +26` at `5+5` |
+| Mentor boost | `(mentor(M, true) − MENTOR_BASE) × 100% = 4% × M` | `Mentored players improve <pct>% faster` — `4%`, `8%`, `12%`, `16%`, `20%` |
+| Players with a mentor now | Live save: seeded `peak_age` + current-date age across senior and academy players. Wizard: mean peak ages until a save starts | `<mentored> of <developing> developing players`, with `(est.)` in the wizard; `0 developing players` when none are growing |
+
+Percentages show **up to two decimal places**, trimming trailing zeros and a
+trailing decimal point (`3.75%`, `7.5%`, `11.25%`, `15%`, `30%`).
+
+**Position groups and mentor eligibility.** A mentor is a **different teammate**
+in the same club and the same position group among the seven `MarketValuation.FAMILY`
+groups:
+
+| Group | Roles |
+|-------|-------|
+| GK | GK |
+| FB | RB, LB |
+| CB | RCB, CB, LCB |
+| CM/DM | RDM, LDM, CDM, CM |
+| Wing | RW, LW, RM, LM |
+| CAM | CAM |
+| ST | ST |
+
+The mentor must be aged `26+` with `ovr ≥ 75` or `ovr ≥ player.ovr + 3`. Free
+agents never mentor or receive mentoring. The monthly tick tracks the top two
+senior ratings per `(club_id, family)` so a 26+ player can never count himself as
+his own mentor while the tick stays `O(N)`.
+
+**Developing players.** A player is developing when
+`DevelopmentCurve.band(age, peak_age) == "GROWING"` (`age < peak_age − 1.0`,
+matching the `GROW` phase badge).
+
+- **Team Dashboard (live save):** uses each player's seeded `peak_age` from
+  `player_development` and current-date age across the club's senior and academy
+  players, and shows `<mentored> of <developing> developing players`.
+- **Custom Club Wizard Step 7 (no save seed yet):** falls back to each role's
+  mean peak age — `27.0` outfield (`age < 26`) and `29.5` for a goalkeeper
+  (`age < 29`) — over the draft squad, and shows
+  `<mentored> of <developing> developing players (est.)`.
+- **Zero developing players:** reads `0 developing players`, never
+  `0 of 0 developing players`.
+
+Both screens also show the mentor rule and the note: "Facilities and Coaching
+affect the whole squad, not only youth. How many youth arrive each season and
+how good they start depend on club reputation, not these grades." Decision:
+[DR-20261225-07](dr-20261225-07).
 
 ## The academy
 
@@ -123,8 +202,8 @@ The encyclopedia player page shows a `DEVELOPMENT` section: current and
 potential overall, growth phase, peak age, and a growth curve with a
 `OVERVIEW | BY FAMILY` toggle, plus a `PROMOTE` door for an academy player
 ([UX — Player dashboard](ux/player-dashboard)). The club page gains an `ACADEMY`
-hub below `SQUAD` with the three grades and a youth table carrying a `PROMOTE`
-action. The club page's position race is covered by
+hub below `SQUAD`: the three grades with their words, meanings and live effects,
+the mentor count and notes, and a youth table carrying a `PROMOTE` action. The club page's position race is covered by
 [UX — Team dashboard](ux/team-dashboard).
 
 ### Reading the development curve

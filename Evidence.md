@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 ## Bug resolutions
 
+| #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PR #2560) | [evidence/issue-2535](evidence/issue-2535) |
 | Issue | Status | Page |
 |-------|--------|------|
 | #2538 Club editor: explain manager personality controls | in progress (PR pending) | [evidence/issue-2538](evidence/issue-2538) |

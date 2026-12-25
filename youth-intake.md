@@ -23,7 +23,7 @@ academies are populated on Day 1.
 | Contract | **none** — an academy player carries no senior contract |
 | Registration | **none** — no senior 25 slot, U21 list or permit until promotion |
 | `homegrown_club_id` | the generating club |
-| Potential | above the starting overall, scaled by club facilities and coaching |
+| Potential | above the starting overall, scaled by the sum of club Facilities and Coaching |
 
 - Names come from `data/youth_names.json` by nationality, picked
   deterministically — a fixed seed produces the same names.
@@ -36,6 +36,29 @@ academies are populated on Day 1.
 - **Intake never drops a boy.** Because academy youth claim no senior slot,
   intake cannot overfill the senior list; a club's academy absorbs the whole
   class.
+
+### Potential scaling
+
+Facilities and Coaching have equal weight. Let `F` = Facilities and `C` =
+Coaching (each `1..5`):
+
+- `room = clamp((F + C − 2) / 8, 0, 1)`
+- `low = round(8 + 14 × room)`
+- `high = low + 4`
+
+A new youth's potential starts `+low` to `+high` above his starting overall,
+capped at `99`, with a `1 in 25` chance of `+6` more. At `1+1` that is
+`+8 to +12`; at `3+3`, `+15 to +19`; at `5+5`, `+22 to +26`. How many youth
+arrive in an intake comes from club **reputation**, not these grades.
+
+**CONMEBOL nation floor.** South American youth still keep their nation
+potential profile applied as `max(grade_potential, nation_target)`: `80–92` for
+Brazil and Argentina, `78–90` for Uruguay, Colombia, Ecuador and Chile, and
+`76–88` for Paraguay, Peru, Bolivia and Venezuela.
+
+These figures and grade words are shown to the player in Custom Club Wizard
+Step 7 (Academy) and on the Team Dashboard Academy block
+([Player development](player-development), [DR-20261225-07](dr-20261225-07)).
 
 ## Promotion
 
