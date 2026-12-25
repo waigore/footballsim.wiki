@@ -10,6 +10,16 @@ When at least one valid saved custom club exists, New League immediately shows `
 
 ## Proof
 
+### Screenshots (UX capture at 1600×900)
+
+![New League screen](images/ux-pr2550-new-league.png)
+
+![Place custom clubs screen](images/ux-pr2550-league-placement.png)
+
+![League hub screen](images/ux-pr2550-league-hub.png)
+
+![Load league screen](images/ux-pr2550-load-league.png)
+
 ### Screens and layout tests
 
 The new and updated tests in the chosen PR cover the accepted desktop and compact layouts, zero versus one or more valid custom clubs, zero versus one or more placements, the empty-competition disabled state, return-count refresh, broken-file exclusion, and the themed StartBoard controls:
