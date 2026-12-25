@@ -7,6 +7,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 | Issue | Status | Page |
 |-------|--------|------|
 | #2538 Club editor: explain manager personality controls | in progress (PR pending) | [evidence/issue-2538](evidence/issue-2538) |
+| #2527 Custom club editor shows full nation name and code in Nation fields | ready for review (PR #2561) | [evidence/issue-2527](evidence/issue-2527) |
 | #2541 Surface custom club placement on the New League screen | ready for review (PR #2550) | [evidence/issue-2541](evidence/issue-2541) |
 | #2525 Custom club & competition editor band clearance and CI enforcement | ready for review (merged #2545) | [evidence/issue-2525](evidence/issue-2525) |
 | #2481 Competition hub navigation and Friendly Tournament Hub (container; covers #2482, #2483) | ready for review (merged #2520, #2543) | [evidence/issue-2481](evidence/issue-2481) |
