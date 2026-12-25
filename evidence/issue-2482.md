@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2482
 - Parent: [#2481](evidence/issue-2481)
-- PRs: https://github.com/waigore/footballsim/pull/2520 (merged)
-- Platform(s) exercised: headless Godot tests on 1600x900 desktop and 913x411 phone layouts
+- PRs: https://github.com/waigore/footballsim/pull/2520 (merged), https://github.com/waigore/footballsim/pull/2543 (merged)
+- Platform(s) exercised: headless Godot tests on 1600x900 desktop and 913x411 phone layouts; live Xvfb 1600x900 UX captures on desktop and phone density
 
 ## Expected
 
@@ -18,21 +18,37 @@ screen; desktop and mobile are covered; wiki documents the hub.
 
 ### Screenshots
 
-![League cups](images/ux-pr2520-league-cups.png)
+Cups screen with domestic cups off — the Pre-season heading sits below the
+no-cups note and no longer overlaps it:
+
+![Cups screen with pre-season section](images/ux-pr2543-friendlies-cups.png)
+
+Friendly Tournament Hub, knockout format (Audi Cup), desktop — host/venue,
+semi-finals, final, third place, scores and winner banner:
+
+![Knockout hub desktop](images/ux-pr2543-friendlies-knockout.png)
+
+Friendly Tournament Hub, table format (Emirates Cup), desktop — scoring note,
+standings with column headers (`# CLUB P W D L GF GA GD PTS`), round fixtures,
+results and winner banner:
+
+![Table hub desktop](images/ux-pr2543-friendlies-table.png)
+
+Phone layouts (touch rows and readable overflow):
+
+![Knockout hub phone](images/ux-pr2543-friendlies-knockout-phone.png)
+![Table hub phone](images/ux-pr2543-friendlies-table-phone.png)
 
 ### Logs
 
 ```text
-$ gd-tools test tests/test_league_surface.gd --test test_the_friendly_hub_views_knockout_and_table_tournaments
-1 passed, 0 failed
-
 $ gd-tools test tests/test_league_surface.gd --test test_the_cups_screen_adds_a_separate_preseason_section
 1 passed, 0 failed
 
-$ gd-tools test tests/test_league_surface.gd --test test_a_knockout_hub_shows_ties_and_a_winner_when_complete
+$ gd-tools test tests/test_league_surface.gd --test test_a_table_hub_shows_standings_fixtures_and_a_winner
 1 passed, 0 failed
 
-$ gd-tools test tests/test_league_surface.gd --test test_a_table_hub_shows_standings_fixtures_and_a_winner
+$ gd-tools test tests/test_league_surface.gd --test test_the_friendly_hub_views_knockout_and_table_tournaments
 1 passed, 0 failed
 
 $ gd-tools test tests/test_league_surface.gd
@@ -47,12 +63,11 @@ $ gd-tools test tests/test_league_friendly_cups.gd
 
 ## Notes
 
-The hub view tests cover knockout (`Audi Cup`) and table (`Emirates Cup`,
-`International Champions Cup`) formats, the hosted nation cup line, winner
-banners after forcing every fixture, played-fixture report doors, club name
-zones, phone tie height and standings rows.  The cups-screen test confirms the
-`PRE-SEASON` section appears below domestic cards and disappears when no
-friendly tournaments exist; `test_league_friendly_cups.gd` pins the tournament
-helper and table-shape contracts.
+The revision covers the three review gaps: the Cups screen Pre-season heading
+clears the no-domestic-cups note when domestic cups are off; table-format
+Friendly Tournament Hubs keep their sticky standings header after the body
+separates pinned items; and the evidence shows the knockout and table hubs on
+desktop and phone.
 
-Wiki updates: Friendlies (pre-season), UX — Cups, and DR-20261225-01.
+Wiki updates: Friendlies (pre-season), UX — Cups, UX — League season, and
+DR-20261225-01.

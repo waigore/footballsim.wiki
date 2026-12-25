@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2481
 - Sub-issues: [#2482](evidence/issue-2482), [#2483](evidence/issue-2483)
-- PRs: https://github.com/waigore/footballsim/pull/2520 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/2520 (merged), https://github.com/waigore/footballsim/pull/2543 (merged)
 - Platform(s) exercised: headless Godot tests on 1600x900 desktop and 913x411 phone layouts; live Xvfb 1600x900 UX capture with geometry audit
 
 ## Expected
@@ -19,7 +19,9 @@ hub (#2483), with no schema changes and full desktop/mobile parity.
 ![League hub](images/ux-pr2520-league-hub.png)
 ![League calendar](images/ux-pr2520-league-calendar.png)
 ![Match report results](images/ux-pr2520-match-report.png)
-![League cups](images/ux-pr2520-league-cups.png)
+![League cups](images/ux-pr2543-friendlies-cups.png)
+![Friendly knockout hub](images/ux-pr2543-friendlies-knockout.png)
+![Friendly table hub](images/ux-pr2543-friendlies-table.png)
 
 ### Logs
 
@@ -57,4 +59,5 @@ GEOMETRY_AUDIT OK screens=4 findings=0
 Wiki updates: Friendlies (pre-season), UX — Cups, UX — League season, and
 DR-20261225-01. The two sub-issues cover the friendly tournament hub (#2482) and
 the header router (#2483); their evidence pages hold the detailed acceptance
-lines.
+lines. PR #2543 fixed the review gaps in #2482 (Pre-season spacing on the Cups
+screen and the table-hub standings header).
