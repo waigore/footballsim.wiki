@@ -1,7 +1,7 @@
 # Evidence — issue #2640
 
 - Issue: https://github.com/waigore/footballsim/issues/2640
-- PR: https://github.com/waigore/footballsim/pull/2642 (open; auto-merge armed)
+- PR: https://github.com/waigore/footballsim/pull/2642 (merged 2026-12-25)
 - Platform(s) exercised: headless Godot 4.7.2; Tier-2 UI playtest robot on desktop 1600×900 (seed 1400), phone landscape 913×411 (seed 1401), phone portrait 411×914 (seed 1402)
 
 ## Expected
@@ -51,3 +51,4 @@ $ gd-tools test tests/test_ui_playtest_robot.gd
 - `tools/e2e/ui_robot/route.gd`: `_visible_league_doors` attaches the scroll-body clip to scrolling-body doors (pinned chrome and overlay/search doors unchanged).
 - `tools/e2e/ui_robot/audit.gd`: `check_overlaps` intersects each door with its optional clip before testing overlap.
 - `tests/test_ui_playtest_robot.gd`: regression tests for clipped/unclipped overlaps and league row clipping.
+- PR #2642 checks: build, static-lints, constraints-lint, tests-plan, tests (shard 1/1 + gate), e2e-smoke, ux-vlm, ai-bench-report and automerge all pass.
