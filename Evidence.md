@@ -16,6 +16,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2539 Trackpad pan scrolling, form scrollbars and scroll-to-new-player | ready for review (merged PR #2583) | [evidence/issue-2539](evidence/issue-2539) |
 | #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PR #2560) | [evidence/issue-2535](evidence/issue-2535) |
 | #2529 | kept | [evidence/issue-2529](evidence/issue-2529) |
+| #2531 Manager Date of birth uses an inline Gregorian calendar picker | in progress (PR #2598) | [evidence/issue-2531](evidence/issue-2531) |
 | #2527 Custom club editor shows full nation name and code in Nation fields | ready for review (PR #2561) | [evidence/issue-2527](evidence/issue-2527) |
 | #2525 Custom club & competition editor band clearance and CI enforcement | ready for review (merged #2545) | [evidence/issue-2525](evidence/issue-2525) |
 | #2523 | in progress | [evidence/issue-2523](evidence/issue-2523) |
