@@ -70,6 +70,10 @@ $ gd-tools test --timeout 300 tests/test_ui_custom_competitions.gd
 
 $ xvfb-run -a --server-args="-screen 0 1920x1080x24" godot --path . --resolution 1600x900     --script res://tools/shots/run.gd -- --theme=ux_catalogue_shots     --screens=custom-club-editor,custom-competition-editor,custom-clubs,custom-competitions,league-hub,league-cups,league-podium,encyclopedia --audit-geometry
 GEOMETRY_AUDIT OK screens=8 findings=0
+
+$ godot --headless --path . --script res://tools/e2e/ui_playtest.gd
+UI_ROBOT viewport=phone_landscape seed=1401 visited=31 findings=0 wall=499.7s
+exit 0 (desktop 1600x900 seed 1400, phone landscape 913x411 seed 1401, phone portrait 411x914 seed 1402; the new scroll-end-gap checks reported no findings)
 ```
 
 ### Screenshots

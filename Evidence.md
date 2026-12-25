@@ -6,7 +6,7 @@ Proof of issue resolution (screenshots, logs). Each issue has a child page under
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2487 One 24-unit trailing gap at the end of every scrolling sheet body | in progress | [evidence/issue-2487](evidence/issue-2487) |
+| #2487 One 24-unit trailing gap at the end of every scrolling sheet body | in progress (PR #2518) | [evidence/issue-2487](evidence/issue-2487) |
 | #2470 Watch-confirm sheet hides title, option labels and door labels | ready for review (merged #2485) | [evidence/issue-2470](evidence/issue-2470) |
 | #2476 League saves are pure simulation: snapshot tables and provenance stripped, sim-only encyclopedia and valuation | ready for review (PRs #2480, #2488, #2498, #2499, #2505 merged) | [evidence/issue-2476](evidence/issue-2476) |
 | #2472 Wiki development curve readability and career-stage examples (container; covers #2473, #2474) | ready for review (merged #2479) | [evidence/issue-2472](evidence/issue-2472) |
