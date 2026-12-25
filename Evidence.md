@@ -661,3 +661,4 @@ Create `evidence/issue-N` when resolving a GitHub issue; link from the issue com
 | #1643 Teams of Interest News dashboard | ready for review (merged #1650, #1651) | [evidence/issue-1643](evidence/issue-1643) |
 | #1668 New League wizard: select all / clear per region | ready for review (merged #1679) | [evidence/issue-1668](evidence/issue-1668) |
 | #2523 | in progress | [evidence/issue-2523](evidence/issue-2523) |
+| #2568 | in progress | [evidence/issue-2568](evidence/issue-2568) |
