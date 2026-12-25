@@ -58,7 +58,7 @@ Brazil and Argentina, `78–90` for Uruguay, Colombia, Ecuador and Chile, and
 
 These figures and grade words are shown to the player in Custom Club Wizard
 Step 7 (Academy) and on the Team Dashboard Academy block
-([Player development](player-development), [DR-20261225-07](dr-20261225-07)).
+([Player development](player-development), [DR-20261225-08](dr-20261225-08)).
 
 ## Promotion
 

@@ -155,7 +155,7 @@ matching the `GROW` phase badge).
 Both screens also show the mentor rule and the note: "Facilities and Coaching
 affect the whole squad, not only youth. How many youth arrive each season and
 how good they start depend on club reputation, not these grades." Decision:
-[DR-20261225-07](dr-20261225-07).
+[DR-20261225-08](dr-20261225-08).
 
 ## The academy
 
