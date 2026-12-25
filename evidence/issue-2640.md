@@ -1,8 +1,8 @@
 # Evidence — issue #2640
 
 - Issue: https://github.com/waigore/footballsim/issues/2640
-- PRs: https://github.com/waigore/footballsim/pull/2642 (merged), https://github.com/waigore/footballsim/pull/2643 (open)
-- Platform(s) exercised: headless Godot 4.7.2; UI playtest robot on desktop, phone landscape and phone portrait; full-suite tests `test_wiki_entry` and `test_match_trace_constraints`
+- PRs: https://github.com/waigore/footballsim/pull/2642 (merged), https://github.com/waigore/footballsim/pull/2643 (merged)
+- Platform(s) exercised: headless Godot 4.7.2 on merged `main` `b6733156`; UI playtest robot; suites `test_wiki_entry` and `test_match_trace_constraints`
 
 ## Expected
 
@@ -36,16 +36,21 @@ the player card has no profile door
 
 The seeded match still leaves the pitch, but the first out-of-play tick is 5378, past the old 3600-tick window. The encyclopedia test scaled a square 1600×1600 headless window to height 411, which made a 411×411 design space. After the shared bottom band, that pose has only 70 units of card room, below the 96-unit minimum, so the card and its profile door were hidden.
 
-### After PR #2643 (local)
+### After PR #2643 on merged main
 
 ```text
 $ gd-tools test tests/test_wiki_entry.gd tests/test_match_trace_constraints.gd --timeout 240
-│    12 │     12 │      0 │       0 │   36.71s │
+│    12 │     12 │      0 │       0 │   31.95s │
 [OK] All 12 test(s) passed.
 ```
+
+PR #2643 checks: build, static-lints, constraints-lint, tests-plan, tests (shard 1/1 + gate), e2e-smoke, ux-vlm, ai-bench-report and automerge all passed.
+
+### Tier-2 re-run
+
+Dispatched on `main` after the merge: https://github.com/waigore/footballsim/actions/runs/51858339328
 
 ## Notes
 
 - PR #2642 clipped scrolling league rows before the overlap audit.
 - PR #2643 raises the trace window to 10800 ticks and poses the encyclopedia entry test on a landscape window, with a width-based fallback if the headless window stays square.
-- The issue stays open until PR #2643 merges and the remaining suite failures are shown green.
