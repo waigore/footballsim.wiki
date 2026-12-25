@@ -25,7 +25,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2529 Move Squad after Stature and follow the club's stature | ready for review (merged PR #2547) | [evidence/issue-2529](evidence/issue-2529) |
 | #2527 Custom club editor shows full nation name and code in Nation fields | ready for review (PR #2561) | [evidence/issue-2527](evidence/issue-2527) |
 | #2525 Custom club & competition editor band clearance and CI enforcement | ready for review (merged #2545) | [evidence/issue-2525](evidence/issue-2525) |
-| #2523 | in progress | [evidence/issue-2523](evidence/issue-2523) |
+| #2523 Cold-open query ceiling ratchet (2 new surfaces, 23 lowered ceilings) | ready for review (merged PR #2549) | [evidence/issue-2523](evidence/issue-2523) |
 | #2487 One 24-unit trailing gap at the end of every scrolling sheet body | ready for review (merged #2518) | [evidence/issue-2487](evidence/issue-2487) |
 | #2484 Move display currency selector from club pages to Settings | ready for review (merged #2496) | [evidence/issue-2484](evidence/issue-2484) |
 | #2483 Open competition hubs from fixture-group headers | ready for review (merged #2520) | [evidence/issue-2483](evidence/issue-2483) |

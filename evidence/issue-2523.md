@@ -1,7 +1,7 @@
 # Evidence — issue #2523
 
 - Issue: https://github.com/waigore/footballsim/issues/2523
-- PRs: https://github.com/waigore/footballsim/pull/2549
+- PRs: https://github.com/waigore/footballsim/pull/2549 (merged as `6db23145`)
 - Platform(s) exercised: macOS (local lint verification) + GitHub Actions CI
 
 ## Expected
