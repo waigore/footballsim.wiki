@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261225-02 — Non-match chrome panels clear adjacent bands, with a 12-unit editor rhythm
+- **Change:** every stacked non-match panel or form sheet clears neighbouring chrome bands by at least 8 design units (outer edge to outer edge), keeps content inset inside its own outer frame, and the custom club and custom competition editors use a 12-unit band rhythm with aligned preview panes and margin-safe sheets; the spacing rubric and live geometry audit enforce the panel floor.
+- **Impact:** Wiki: UX — Visual rubrics, UX, Custom clubs, Custom competitions, Design Records, Design Changelog, evidence/issue-2525; code: `custom_club_wizard.gd`, `tools/ux_vlm/rubrics.yaml`, `test_catalogue.py`, `ui_robot/audit.gd`, `shots/scenarios/match.gd`, wizard tests; issue #2525.
+- **Record:** [DR-20261225-02](dr-20261225-02)
+
 ## DR-20261225-01 — Friendly Tournament Hub and clickable competition headers
 - **Change:** every active pre-season friendly tournament gets a read-only Friendly Tournament Hub (knockout ties with scores and shoot-outs, mini-table standings with scoring note and round fixtures, host/venue, winner banner) and a `PRE-SEASON` section on the Cups screen; competition headings on Today's Fixtures, Daily Results and Calendar open the matching in-season hub (league table with the league selected, domestic cup hub, continental stage hub or friendly tournament hub), with trailing `›`, desktop hover highlight and a 44-unit touch row, while one-off `FRIENDLY` headings stay plain and `BACK` restores the prior screen.
 - **Impact:** Wiki: Friendlies (pre-season), UX — Cups, UX — League season, Design Records, Design Changelog; code: `scripts/sim/league/friendlies.gd`, `scripts/ui/league_comp_doors.gd`, `league_friendly_view.gd`, `league_friendly_sheet.gd`, `league_friendly_board.gd`, `league_head_hover.gd`, fixture/calendar/report/cups UI; issue #2481.

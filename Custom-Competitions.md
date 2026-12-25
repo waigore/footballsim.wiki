@@ -30,7 +30,7 @@ steps (issue #2419):
 - A step with errors is marked on the step bar, and `SAVE COMPETITION` stays off until every error is fixed.
 - Pro/Rel counts that do not match the neighbouring league are allowed, but each season only the smaller count of clubs swaps.
 - Leaving with unsaved changes asks first.
-- Wide screens show a live structure pane beside the form; phones show a one-line summary instead.
+- Wide screens show a live structure pane beside the form; phones show a one-line summary instead. The step rail, preview strip or pane, form sheet and footer doors keep 12 design units of clear space between bands, with the sheet aligned to the preview pane on wide screens and inside the outer margin on phones ([DR-20261225-02](dr-20261225-02)).
 
 ## Where competitions are stored
 

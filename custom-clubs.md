@@ -159,6 +159,13 @@ A nine-step editor. A new club starts complete and valid (including a generated
 - **Errors:** each step lists its own problems at the top in red.
 - **Preview:** wide windows (960 units and up) show the crest, home kit and keeper
   kit beside the form; narrow windows show them above the form on steps 1–2.
+- **Layout rhythm:** the step rail, preview strip or pane, form sheet and footer
+  doors keep 12 design units of clear space between bands. On wide screens the
+  form sheet aligns top and bottom with the preview pane and keeps its full
+  680-unit inner form at 1600×900; on narrow screens it stays inside the outer
+  margin with the preview strip 12 units below the rail and the sheet 12 units
+  below the strip, and its form is inset 8 units inside the sheet
+  ([DR-20261225-02](dr-20261225-02)).
 - **Text:** tap a field and type (the soft keyboard opens on touch); `Enter`,
   `Esc` or a second tap finishes. Number fields only accept digits; an empty
   override means "use the preview".
