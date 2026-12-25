@@ -52,6 +52,14 @@ python3 tools/ux_vlm/test_catalogue.py -> test_catalogue: OK
 gd-tools coverage diff --patch --base origin/main --patch-fail-under 80 -> 91% PASS
 ```
 
+UX VLM live captures from CI for the three affected catalogue screens:
+
+![Custom club editor live capture](images/issue-2540-ux-custom-club-editor.png)
+
+![Custom competition editor live capture](images/issue-2540-ux-custom-competition-editor.png)
+
+![Main menu live capture](images/issue-2540-ux-main-menu.png)
+
 ## Notes
 
 - Tests cover toolbar labels (no `Seed` / `SHUFFLE`), `REGENERATE` rolling a fresh whole-number seed different from the previous one while keeping filter/sort, reopened untouched-squad detection, `+ ADD PLAYER` clearing hiding filters and revealing the new row under the active sort, filter counts and empty-filter note, non-mutating sort order/stable ties/position order (`CAM` before `RW`), disabled `REMOVE PLAYER` at 18 with its note, role edits keeping the inspector open, independent wheel/pan/drag/key scrolling, sub-stat scroll preservation, phone back/Esc scroll restoration and soft-keyboard targeting, and 960-width resize transitions.
