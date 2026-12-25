@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2640
 - PRs: https://github.com/waigore/footballsim/pull/2642 (merged), https://github.com/waigore/footballsim/pull/2643 (merged)
-- Platform(s) exercised: headless Godot 4.7.2 on merged `main` `b6733156`; UI playtest robot; suites `test_wiki_entry` and `test_match_trace_constraints`
+- Platform(s) exercised: headless Godot 4.7.2 on merged `main` `b6733156`; UI playtest robot on desktop, phone landscape and phone portrait; suites `test_wiki_entry` and `test_match_trace_constraints`; post-merge tier-2 run on `main`
 
 ## Expected
 
@@ -50,7 +50,14 @@ PR #2643 checks: build, static-lints, constraints-lint, tests-plan, tests (shard
 
 Dispatched on `main` after the merge: https://github.com/waigore/footballsim/actions/runs/51858339328
 
+```text
+Conclusion: success (54 jobs, 0 failed)
+Passed: tests-full shards 1-8, coverage-gate (merged 90%), ui-playtest-e2e,
+ux-vlm-catalogue, census, movement-final, all fuzz, alloy, e2e and query gates
+```
+
 ## Notes
 
 - PR #2642 clipped scrolling league rows before the overlap audit.
 - PR #2643 raises the trace window to 10800 ticks and poses the encyclopedia entry test on a landscape window, with a width-based fallback if the headless window stays square.
+- Both fix PRs are merged; the post-merge tier-2 run passed on `main`, including the 90% coverage gate. Ready for review.
