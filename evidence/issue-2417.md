@@ -1,7 +1,7 @@
 # Evidence — issue #2417
 
 - Issue: https://github.com/waigore/footballsim/issues/2417 — custom competition setups, part 2: save bootstrap, participant install, tier replacement, participant rollover and load checks (container #2414).
-- PRs: [#2491](https://github.com/waigore/footballsim/pull/2491) — install selected custom competitions in new saves, seed participants and fixtures, replace tiers, refill cup slots, and record/check loaded competition copies; [#2516](https://github.com/waigore/footballsim/pull/2516) — batch the install, replacement, cup-refill and Danish cup geometry queries so the sql-loops gate passes.
+- PRs: [#2491](https://github.com/waigore/footballsim/pull/2491) — install selected custom competitions in new saves, seed participants and fixtures, replace tiers, refill cup slots, and record/check loaded competition copies; [#2516](https://github.com/waigore/footballsim/pull/2516) merged — batch the install, replacement, cup-refill and Danish cup geometry queries so the sql-loops gate passes.
 - Rules: [Custom competitions](Custom-Competitions), [League setup constraints](League-setup-constraints).
 - Platform(s) exercised: headless Godot 4.7 (CI and local); sim and data modules shared by desktop and mobile.
 
