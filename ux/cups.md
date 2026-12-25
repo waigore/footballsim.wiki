@@ -21,7 +21,7 @@ difference is named.
 
 | Screen | Contents |
 |--------|----------|
-| Cups hub | The save's domestic cup state at a glance: one card per cup and supercup of each active country, with its stage (`ROUND 1`, `ROUND OF 16`, `SEMI-FINALS`, `FINAL`), the date of its next cup night, and the count of clubs still in it. `TONIGHT` lists the day's cup fixtures with the same `AUTO` / `WATCH` grammar the league hub uses. The pending-draw door appears when a draw has been settled but not yet shown. `BACK` top-left, `CONTINUE` top-right |
+| Cups hub | The save's domestic cup state at a glance: one card per cup and supercup of each active country, with its stage (`ROUND 1`, `ROUND OF 16`, `SEMI-FINALS`, `FINAL`), the date of its next cup night, and the count of clubs still in it. A separate `PRE-SEASON` section underneath lists the active friendly tournaments (Audi Cup, Emirates Cup, International Champions Cup and hosted nation cups), each card showing its name, current stage or winner, next date and club count and opening its Friendly Tournament Hub ([Friendlies (pre-season)](friendlies)). `TONIGHT` lists the day's cup fixtures with the same `AUTO` / `WATCH` grammar the league hub uses. The pending-draw door appears when a draw has been settled but not yet shown. `BACK` top-left, `CONTINUE` top-right |
 | Cup hub | One competition on its own page: the stage rail (every round, played and ahead), the draw door, the next tie with both clubs by full name, and the list of that cup's fixtures. A supercup opens on its single match or its semi-final pair |
 | Bracket | The knockout rounds as a bracket, the first round at the edge through to the final. Each tie carries its legs and scores, the aggregate, and any extra time or shootout. An unplayed tie reads its date; a played one carries a `▶` that opens its report. **Shipped as:** the cup page's round rail — every round with its tie count and how many are played, and the round's fixtures listed below it; the painted tree is ahead. A cup tie takes the same `WATCH` engine the league does ([DR-20261128-22](dr-20261128-22)). The tie, its report and the podium print the same 120-minute score, `PENS a–b` and winner, because the engine owns the kicked decider the player watched ([DR-20261130-02](dr-20261130-02)) |
 | Draw | The ceremony: pots on their own rail, one club revealed at a time with its pot and its new opponent, the fixture list filling in beside it. Every pair row keeps fixed name columns whatever the pot label says: the pot label takes one column sized by the widest pot in that list, the home name takes the home band, the `v` sits on the row's midline and the away name is right-aligned to the far inset ([Results grid](ux/league-season#results-grid), [DR-20261203-11](dr-20261203-11)). `SKIP` settles the whole draw at once and lands on the same cup. A draw already shown reads as a settled list with `RUN AGAIN` absent — a settled draw is not redrawn. **Ahead:** a draw is currently settled before the cup page opens, so the page reads the settled list and the reveal is not yet painted |
@@ -33,6 +33,8 @@ difference is named.
 |------|-----|
 | Left panel `CUPS` | Cups hub |
 | Cups hub → cup card | That cup's hub |
+| Cups hub → `PRE-SEASON` card | Friendly Tournament Hub |
+| Today's Fixtures / Results / Calendar competition heading | That competition's in-season hub (league table, domestic cup hub, continental stage hub or Friendly Tournament Hub); playable fixtures and club names inside the hub open their report or club page |
 | Cup hub → draw door | The draw ceremony for the round waiting to be drawn |
 | Cup hub → stage rail | The bracket, positioned at that round |
 | Cup hub / bracket → tie | The report of a played tie |
@@ -47,7 +49,7 @@ and never leaks into the league pages' history.
 | Surface | Cup reading |
 |---------|-------------|
 | Today's Fixtures | Cup fixtures appear under their own competition heading beside the leagues, on the day they are due |
-| Calendar | A cup day carries the cup's caption, its fixtures in the day's list, and the cup chip beside the existing competition chips; pre-season friendly cups appear here too as `FRIENDLY` / cup names and do not open a domestic cup page in v1 ([Friendlies (pre-season)](friendlies)) |
+| Calendar | A cup day carries the cup's caption, its fixtures in the day's list, and the cup chip beside the existing competition chips; pre-season friendly cups and tournaments appear as `FRIENDLY` / cup names, and their clickable headings open the Friendly Tournament Hub while one-off `FRIENDLY` headings stay plain ([Friendlies (pre-season)](friendlies)) |
 | Teams of interest | A stub club can be followed and removed like any other; its cup fixtures appear on Today's Fixtures with the cup's own caption, and the cups hub, the cup page and the bracket mark an interest-held tie `FOLLOWED` exactly as the league hub does ([DR-20261130-01](dr-20261130-01)) |
 | Results roundup | A cup night's results group under their competition heading and appear in the roundup with the same score line, scorers and report door |
 | Stats | `GOALS` and `ASSISTS` read each competition's own ledger; nothing sums across leagues and cups |

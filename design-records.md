@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-01](dr-20261225-01) | Friendly Tournament Hub and clickable competition headers | accepted | presentation + player-agency |
 | [DR-20261224-07](dr-20261224-07) | Every scrolling non-match page body ends with one 24-unit trailing gap when it overflows | accepted | presentation + architecture |
 | [DR-20261224-06](dr-20261224-06) | Display currency is switched in Settings, not on the club page | accepted | presentation + player-agency |
 | [DR-20261224-05](dr-20261224-05) | Watch-confirm sheet names its title, choices, door roles and watch-wins warning | accepted | presentation + player-agency |

@@ -78,8 +78,39 @@ kind `friendly`, not domestic cups.
 | Availability | Same fit-only rule for body-wide injuries: an injured player is never fielded as a fallback; 7–10 fit bodies kick off short with an empty bench, and fewer than seven forfeits 0–3 or voids 0–0. Competitive suspensions remain unserved and non-blocking ([DR-20261217-01](dr-20261217-01)) |
 | Finish result | Saved on the fixture for reports and highlights |
 
+## Friendly Tournament Hub
+
+Every pre-season friendly tournament has its own read-only hub. A tournament
+competition heading on Today's Fixtures, Daily Results or a Calendar day opens
+it; one-off `FRIENDLY` headings stay plain and do nothing. The hub names the
+tournament, its format and club count, the host club and venue when one applies,
+and paints a gold winner banner once every tie is settled.
+
+- **Knockout cups** (Audi Cup and knockout hosted nation cups) show semi-finals,
+  final and third-place ties with scores and penalty shoot-out outcomes from the
+  saved tie records.
+- **Table cups** (Emirates Cup, International Champions Cup and table hosted
+  nation cups) show live standings, a scoring note (+1 point per goal for the
+  Emirates format; 3/2/1 shoot-out points for the ICC format) and fixtures and
+  results grouped by round.
+- A played tie or fixture opens its match report; a club name opens its club
+  page. `BACK` returns to the previous screen, selected day and scroll. Touch
+  rows meet the 44-unit tap floor, and a narrow phone scrolls long standings or
+  fixture lists sideways.
+
+Active tournaments also appear in a separate `PRE-SEASON` section on the Cups
+screen, below the domestic cup cards. Each card carries the tournament name, its
+stage or winner, next date and club count, and opens the Friendly Tournament Hub.
+Domestic cup cards and counters are unchanged.
+
 ## Watch, Continue and the calendar
 
+- **Competition headings** on Today's Fixtures, Daily Results and a Calendar day
+  open the in-season hub for that competition: a league table with that league's
+  tab selected, the domestic cup hub, the UEFA/CONMEBOL/AFC stage hub, or the
+  Friendly Tournament Hub. Clickable headings carry a trailing `›`, a desktop
+  hover highlight and a touch-sized hit row; one-off `FRIENDLY` headings stay
+  plain. `BACK` restores the previous screen, filters, selected day and scroll.
 - **Continue** settles friendly weeks like cup midweeks on the shared clock.
 - **Watch and Teams of Interest** follow the same rules as league and cup ties:
   a followed club's unplayed friendlies default to Watch, and any friendly can be
