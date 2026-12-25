@@ -1,7 +1,7 @@
 # Evidence — issue #2417
 
 - Issue: https://github.com/waigore/footballsim/issues/2417 — custom competition setups, part 2: save bootstrap, participant install, tier replacement, participant rollover and load checks (container #2414).
-- PR: [#2491](https://github.com/waigore/footballsim/pull/2491) — install selected custom competitions in new saves, seed participants and fixtures, replace tiers, refill cup slots, and record/check loaded competition copies.
+- PRs: [#2491](https://github.com/waigore/footballsim/pull/2491) — install selected custom competitions in new saves, seed participants and fixtures, replace tiers, refill cup slots, and record/check loaded competition copies; [#2516](https://github.com/waigore/footballsim/pull/2516) — batch the install, replacement, cup-refill and Danish cup geometry queries so the sql-loops gate passes.
 - Rules: [Custom competitions](Custom-Competitions), [League setup constraints](League-setup-constraints).
 - Platform(s) exercised: headless Godot 4.7 (CI and local); sim and data modules shared by desktop and mobile.
 
@@ -31,6 +31,7 @@ boundary.
 | Load checks | Editing a referenced competition raises a dismissible notice and keeps the save's name; deleting it blocks opening with the competition named; catalog lists the referencing save |
 | Formal | `C-SETUP-13` and `C-SETUP-14` in registry JSON + md mirror; 60 plants and 12 controls proved in Python; dynamic and load audit cases cover cycles, duplicate links, unbalanced boundaries, double-used clubs, lost clubs, named blocks and no-mutation; seeded fuzz (60 dynamic + 30 load) and runtime audit stay clean |
 | Patch coverage | 81% patch coverage locally and in CI (gate 80%) |
+| SQL loops | `python3 tools/lint/lint_sql_loops.py` and `--self-test` pass after batching install, replacement, excise and Danish cup geometry reads; zoned custom league test checks six zone rows, two zones and generated fixtures |
 | CI | tests shards, constraints-lint, static-lints, build, e2e-smoke, ux-vlm and tests aggregate green on #2491 |
 
 ## Notes
