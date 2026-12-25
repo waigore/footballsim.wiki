@@ -1,7 +1,7 @@
 # Evidence — issue #2533
 
 - Issue: https://github.com/waigore/footballsim/issues/2533
-- PRs: opened from `fix/2533-save-return-banner` (link added when the PR is created)
+- PRs: https://github.com/waigore/footballsim/pull/2622 (open)
 - Platform(s) exercised: Linux headless tests at desktop 1600x900 and phone 411x914 / 913x411 / 400x820 design viewports; live captures at 1600x900
 
 ## Expected

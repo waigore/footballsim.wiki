@@ -6,7 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2533 Custom club & competition editors save and return to the list with a confirmation banner | in progress | [evidence/issue-2533](evidence/issue-2533) |
+| #2533 Custom club & competition editors save and return to the list with a confirmation banner | in progress (PR #2622) | [evidence/issue-2533](evidence/issue-2533) |
 | #2611 Club-colour accented Club, Player, and Manager wiki pages (container; covers #2612–#2613) | in progress (PR #2615) | [evidence/issue-2611](evidence/issue-2611) |
 | #2607 Watch briefing exits and Auto-advance pauses land on Today's Fixtures | ready for review (merged PR #2614) | [evidence/issue-2607](evidence/issue-2607) |
 | #2578 Debug captures during a highlight replay save a wrong clock trace | ready for review (merged PR #2610) | [evidence/issue-2578](evidence/issue-2578) |
