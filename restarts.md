@@ -49,6 +49,20 @@ snaps to the other end, while a throw-in stays on the touchline it crossed. The 
 restart preparation; routine outs do not credit the added-time board
 ([Added time](added-time)).
 
+**Ball placement transition.** After the coast ends, a goal kick, corner or
+throw-in runs one deterministic 1.00 s transition on match time inside the
+start of its existing base wait, with zero random draws
+([DR-20261225-14](dr-20261225-14)): 0.25 s fade-out at the coast end point
+(trail stops appending; camera stays near the exit), 0.50 s hidden retrieval gap
+(ball and shadow not drawn; trail cleared; camera glides to the spot), then
+0.25 s fade-in on the restart spot (trail stays clear until settled). From
+1.00 s the ball sits fully visible on the spot until the kick or throw.
+Kick-offs, free kicks and penalties do not run this transition and are
+immediately visible on their spots. Live play, live highlights and saved replay
+clips match: replay frames carry ball opacity and frame blending never
+interpolates ball position across a hidden frame. Proved by `C-PHASE-40` in
+[Match phase constraints](match-phase-constraints).
+
 **Taker.** A goal kick is taken by the keeper in the keeper slot. A penalty is
 taken by the outfield player with the highest `SHO × 1.4 + OVR` — the same score
 the shootout's first taker uses (`MatchEngine.penalty_taker_score`). The tactics

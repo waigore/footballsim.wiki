@@ -1,3 +1,8 @@
+## DR-20261225-14 — Out-of-play ball fades out in the run-off and back in on the restart spot
+- **Change:** every goal kick, corner and throw-in fades the ball out at its run-off end point, keeps it hidden for 0.50 s and fades it in on the restart spot inside the existing 1.00 s transition, with zero timing or random-draw changes; non-out-of-play restarts stay immediately placed and replays never streak across a hidden frame.
+- **Impact:** Wiki: Open play, Restarts, Match phase constraints, Design Records, Design Changelog, evidence/issue-2576; code: match out sheet, match engine out-of-play/restarts/snapshot/ball, actor layer, match camera, goal highlight/clip build, goal replay, `C-PHASE-40` registry/oracle/plants, tests; issue #2576.
+- **Record:** [DR-20261225-14](dr-20261225-14)
+
 ## DR-20261225-12 — Non-match text inputs, search dropdown and row labels centre vertically
 - **Change:** every single-line label, text input value, placeholder, caret, chip, search result row, empty-state note and non-match row or cell centres vertically in its own band across desktop, touch and scaled displays; the global search bar, dropdown rows and empty-state note use the panel's own coordinates and the shared `ChromeRhythm.row_baseline` rhythm.
 - **Impact:** Wiki: UX, UX — Visual rubrics, Design Records, Design Changelog, evidence/issue-2562; code: search overlay field/row/list, `search_band.gd`, `market_board_chrome.gd`, `start_board.gd`, `cup_draw_board.gd`, `europe_draw_board.gd`, `europe_stage_table_view.gd`, `interest_rows.gd`, `league_calendar_board.gd`, `plan_row_strip.gd`, `tools/ux_vlm/rubrics.yaml`, `tools/ux_vlm/test_catalogue.py`, tests; issue #2562.

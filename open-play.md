@@ -41,6 +41,16 @@ runs through the coast and the restart set-up, and routine outs do not credit
 added time. A carrier may take the ball over the line, and players may step
 slightly into the run-off before returning to the pitch.
 
+From the end of the coast, the ball does not jump to the restart spot: every
+goal kick, corner and throw-in runs the deterministic 1.00 s placement
+transition on match time ([Restarts](restarts), [DR-20261225-14](dr-20261225-14)).
+It fades out at the coast end point over 0.25 s, stays hidden for a 0.50 s
+retrieval gap (ball, shadow and trail cleared), then fades in on the legal
+restart spot over 0.25 s and stays settled until the restart is taken. The
+transition fits inside the existing restart base wait, adds no time and uses no
+random draws; kick-offs, free kicks and penalties stay immediately visible on
+their spot.
+
 ## Carrier actions
 
 Engine APIs used by AI: `pass_ball`, `shoot_ball`, `clear_ball`, headers via aerial contest.

@@ -56,6 +56,7 @@ cites them.
 | C-PHASE-36 | A keeper's feet possession inside his own penalty area is never stripped during the two-second distribution window that opens when he gains the ball there (a goal kick kept or received, a back-pass control, a parry played with the feet, or a catch put down) and ends when he releases it or the window expires, whichever comes first; after the window he is an ordinary carrier and normal tackles apply. | A, B, C |
 | C-PHASE-38 | Every goal-line exit in any half or extra-time period locks to the goal line the ball actually crossed, which is the defending side's own goal line; the locked side and crossing x match that line, the ball never snaps to the opposite end, and any corner or goal kick is placed at that same end. | A, B, C |
 | C-PHASE-39 | On the goal line, a crossing inside the goal mouth and under the bar is allowed only for a branch that is neither miss nor frame; planned goals and miss branches leave without consulting the frame; otherwise a post or bar inside the 0.17 m frame band with the attacking side last touch is credited as woodwork, clears the shot state and rebounds 0.55 m back into play with inward horizontal velocity, while a defending last touch falls through to a goal-line exit; neither frame nor miss ever scores as goal mouth and a planned goal is never denied by the frame. | A, B, C |
+| C-PHASE-40 | Every out-of-play restart (goal kick, corner, throw-in) runs one deterministic 1.00 s ball placement transition on match time with zero random draws: 0.00-0.25 s fade-out at the coast end point from opacity 1 to 0, 0.25-0.75 s hidden, 0.75-1.00 s fade-in at the restart spot from opacity 0 to 1; the ball is never marked or shown on the restart spot before 0.75 s, placement completes by 1.00 s strictly before the restart is executed, and non-out-of-play restarts (kick-off, free kick, penalty) are immediately placed at opacity 1. | A, B |
 | C-PHASE-37 | During the goal phase, from the scoring tick through every tick until the kick-off, the ball stays on the turf (z = 0) inside the conceding goal's net (0 to GOAL_D = 2.1 m past that goal line and within GOAL_W = 7.32 m across mid-width, inset 0.35 m from the back and side netting), rebounding with damping off the back and side netting and never exiting back onto the pitch. | A, B |
 
 Tiers name the proof that owns the predicate:
@@ -173,6 +174,15 @@ and 104.5 m. The oracle checks each live coast, the goal-line verdict and the
 woodwork rebound, and each restart commit; the seeded fuzz drives coasts and
 corrupt restarts in both halves; the model proves the end lock, the crossed-line
 spot and the goal-line verdict over every exit.
+
+`C-PHASE-40` drives the ball from the coast end to the restart spot on match
+time with zero random draws: every goal kick, corner and throw-in fades out at
+the coast end point for 0.25 s, stays hidden for 0.50 s, fades in on the
+restart spot for 0.25 s, and is settled by 1.00 s strictly before the earliest
+1.5 s base wait; it is never shown on the spot before 0.75 s. Kick-offs, free
+kicks and penalties are immediately placed at opacity 1. Live snapshots and
+replay frames carry ball opacity, and replay blending holds the visible
+endpoint's position across a hidden frame ([DR-20261225-14](dr-20261225-14)).
 
 ## The keeper's hands
 
