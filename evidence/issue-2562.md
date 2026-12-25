@@ -46,7 +46,7 @@ Patch coverage from the same change set:
 
 ```text
 Patch coverage gate: PASS (100% vs 80% required)
-TOTAL  Changed 97 | Covered 97 | Uncovered 0 | Coverage 97/97 (100%)
+TOTAL  Changed 96 | Covered 96 | Uncovered 0 | Coverage 96/96 (100%)
 ```
 
 Geometry audit on the affected desktop catalogue screens:
