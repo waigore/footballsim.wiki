@@ -166,7 +166,7 @@ A nine-step editor. A new club starts complete and valid (including a generated
 | 2 Colours | Primary, shorts and keeper colours; badge pattern; an auto switch for dark/light/text colours (off shows three more pickers) |
 | 3 Stadium | Name and capacity (400–120,000) |
 | 4 Stature | Five levels with league-neutral descriptors only: revenue scale, wage budget share, opening cash share, target squad strength and academy defaults, plus the stadium-size scaling note and any legacy-cleared notice. Changing stature keeps an untouched squad in step with the new target strength ([DR-20261225-03](dr-20261225-03), [DR-20261225-04](dr-20261225-04)) |
-| 5 Squad | Read-only target strength and squad summary, compact `Seed` + `SHUFFLE` row, `REGENERATE SQUAD` and `+ ADD PLAYER`, and a pinned-header scrollable player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
+| 5 Squad | Compact toolbar with squad summary, `REGENERATE` and `+ ADD PLAYER` (hidden at 35 players); one row of filter chips (`ALL`, `GK`, `DEF`, `MID`, `FWD`); clickable sort headers (`#`, `PLAYER`, `POS`, `OVR`, `AGE`); a scrollable roster table; and on desktop a right-hand **Squad Overview** (idle) or **Player Inspector** (selected) with `Name`, `Shirt`, `Role`, `Age`, `Nation`, `Height (cm)`, `Target OVR`, `Edit sub-stats`, and `REMOVE PLAYER`; phones swap the sheet to the Player Inspector sub-view with `‹ BACK TO SQUAD` ([DR-20261225-11](dr-20261225-11)) |
 | 6 Style | Formation, second formation, style presets and eight style sliders |
 | 7 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait — every control has an always-visible plain-English explanation and slider end labels (Calm ↔ Reactive, Flexible ↔ Stubborn, Safe ↔ Bold, 7 min ↔ Patient, Late ↔ Early) |
 | 8 Academy | Facilities, Coaching and Mentoring (1–5), each shown as `n · Word` with its one-line meaning, a live `EFFECT AT THESE GRADES` block (growth speed, decline after peak, new youth potential, mentor boost and players with a mentor now), the mentor rule and a `WHAT THESE DON'T CHANGE` note ([DR-20261225-08](dr-20261225-08)) |
@@ -196,22 +196,26 @@ A nine-step editor. A new club starts complete and valid (including a generated
   only while the whole club passes the file rules).
 - **Step rail:** jumps to any step; a step with problems shows `!`. `PREV STEP` /
   `NEXT STEP` (or the arrow keys) move one step.
-- **Errors:** each step lists its own problems at the top in red.
+- **Errors:** each step lists its own problems at the top in red; on Step 5 they sit pinned directly below the toolbar.
 - **Preview:** wide windows (960 units and up) show the crest, home kit and keeper
-  kit beside the form; narrow windows show them above the form on steps 1–2.
+  kit beside the form on Steps 1–4 and 6–9; narrow windows show them above the
+  form on Steps 1–2. On Step 5 the pane hides the crest, kits and captions and
+  holds the Squad Overview or Player Inspector instead.
 - **Layout rhythm:** the step rail, preview strip or pane, form sheet and footer
   doors keep 12 design units of clear space between bands. On wide screens the
   form sheet aligns top and bottom with the preview pane and keeps its full
-  680-unit inner form at 1600×900; on narrow screens it stays inside the outer
-  margin with the preview strip 12 units below the rail and the sheet 12 units
-  below the strip, and its form is inset 8 units inside the sheet
-  ([DR-20261225-02](dr-20261225-02)).
+  680-unit inner form at 1600×900; on Step 5 the pane widens to
+  `clamp((width − 64) × 0.38, 360, 460)`, the sheet is `min(available, 860)`
+  beside a 16-unit gap and the pair is centred inside the 24-unit margins; on
+  narrow screens the sheet stays inside the outer margin with the preview strip
+  12 units below the rail and the sheet 12 units below the strip, and its form
+  is inset 8 units inside the sheet ([DR-20261225-02](dr-20261225-02)).
 - **Text:** tap a field and type (the soft keyboard opens on touch); `Enter`,
   `Esc` or a second tap finishes. Number fields only accept digits; in a
   placement or competition finance row an empty field uses that league's
   default.
-- **Nation fields:** every Nation field (Identity, Manager, the Squad inline
-  editor and Review) shows `Full Name (CODE)` — for example
+- **Nation fields:** every Nation field (Identity, Manager, the Player Inspector
+  and Review) shows `Full Name (CODE)` — for example
   `Bosnia and Herzegovina (BIH)` — and the pickers list countries alphabetically
   by full name. While focused the field shows the raw editable value and cursor;
   on blur (Enter, Esc, Tab, second tap, changing step or pressing `‹`/`›`) it
@@ -239,17 +243,64 @@ A nine-step editor. A new club starts complete and valid (including a generated
   reopened club counts as untouched only when its saved players match the
   deterministic generator output. A customised squad is never overwritten by a
   stature change: Step 4 shows `Custom squad kept — open Step 5 (Squad) to
-  regenerate at <Stature> strength (<target>).` and Step 5 shows a custom-edits
-  notice. `REGENERATE SQUAD` or `SHUFFLE SEED` rebuilds all 24 players at the
-  current stature strength and clears the custom flag. Changing formation on
-  Step 6 does not touch the squad ([DR-20261225-03](dr-20261225-03)).
+  regenerate at <Stature> strength (<target>).` and Step 5 shows
+  `Custom edits active — REGENERATE replaces all 24 players at <Stature>
+  strength (<target>).` `REGENERATE` rebuilds all 24 players at the current
+  stature strength, clears the custom flag and the notice, and rolls a fresh
+  whole-number `squad_seed` in `0..99999` different from the previous seed;
+  `squad_seed` stays in the saved JSON and reopened-club detection still uses
+  it. Changing formation on Step 6 does not touch the squad
+  ([DR-20261225-03](dr-20261225-03)).
+- **Squad toolbar and table:** Step 5 has no `Seed` field or `SHUFFLE` button.
+  The pinned toolbar shows `5 · SQUAD`, the summary
+  `Target <strength> (<Stature>) · <N> players · <K> GK · Avg <OVR> OVR`, and
+  `REGENERATE` and `+ ADD PLAYER` (hidden at 35 players). `+ ADD PLAYER` appends
+  a player at the stature target strength, clears the active filter back to
+  `ALL` when that filter would hide the new player, opens them in the Player
+  Inspector, and scrolls their row into view under the active sort order. Five
+  equal-width 44-unit filter chips read `ALL`, `GK`, `DEF`, `MID`, `FWD` and
+  group roles through `MarketNeeds.group_of` (`ATT` shows as `FWD`); an empty
+  group shows `No <GROUP> players in this squad.` Five clickable 44-unit column
+  headers read `#`, `PLAYER`, `POS`, `OVR`, `AGE` and show `▲` / `▼` on the
+  active sort: default order is saved squad order; first clicks sort `#`,
+  `PLAYER`, `POS`, `AGE` ascending and `OVR` descending, and clicking the active
+  column flips direction. `POS` sorts by position-group order (`GK`, `DEF`,
+  `MID`, `FWD`) then `Formations.CANONICAL_ROLES` order, so `CAM` precedes
+  `RW`. Ties keep original squad index order, and filtering or sorting never
+  mutates `players` or marks the club dirty. Rows are 44 units tall and show
+  `#`, name (ellipsis overrun), role, overall and age with a clear selection
+  highlight.
+- **Player Inspector:** on wide windows (960 units and up) Step 5 replaces the
+  crest/kit pane with a scrollable **Squad Overview** when idle: save status,
+  `24 players (18–35)`, strength `Avg <OVR> / Target <strength>`, position
+  counts (`GK` with `(min 2)`), and `Select a player to inspect or edit.` When a
+  player is selected the pane becomes a scrollable **Player Inspector** with a
+  pinned header `#<shirt> <Name>` and `CLOSE`, then `Name`, `Shirt` (1–99),
+  `Role`, `Age` (16–42), `Nation`, `Height (cm)` (160–210), `Target OVR` (1–99),
+  an `Edit sub-stats` toggle (off by default; reveals all 34 sub-stat steppers
+  1–99) and `REMOVE PLAYER` (disabled with a `Minimum 18 players` note at 18
+  players). Clicking the selected row again also closes it, editing the role
+  keeps the inspector open, selecting a player preserves the roster scroll and
+  resets the inspector scroll to 0, and toggling sub-stats keeps the clamped
+  inspector scroll. Wheel, trackpad pan, drag and keys scroll whichever pane
+  holds the pointer; `button_at`, `all_doors`, hover, sliders and the soft
+  keyboard target both forms.
+- **Mobile Squad:** under 960 units the pane stays hidden. Idle shows the roster
+  table; tapping a player or `+ ADD PLAYER` saves the roster scroll offset and
+  swaps the sheet to the Player Inspector sub-view with a pinned 44-unit top bar
+  holding `‹ BACK TO SQUAD` and `#<shirt> <Name>`, then the same scrollable
+  fields from the top. `‹ BACK TO SQUAD`, the same row toggled off, or `Esc`
+  (with no text field focused) clears selection, resets `Edit sub-stats` and
+  restores the clamped roster scroll. Resizing across 960 keeps `draft.player`
+  as the single source of truth; `CustomCompetitionWizard` keeps its own pane
+  and rows via the `_is_squad_step()` hook
+  ([DR-20261225-11](dr-20261225-11)).
 - **Squad scrolling:** on a form at least 360 units tall the Step 5 heading,
-  summary, `Seed` + `SHUFFLE`, `REGENERATE SQUAD` + `+ ADD PLAYER` and any
-  custom-edits notice stay pinned above the scrollable player list; shorter
-  views scroll the whole form. The list scrolls by wheel, two-finger trackpad
-  pan, touch drag and arrow/Page keys, shows a thin scrollbar thumb whenever it
-  overflows, keeps the current offset while a player editor opens or closes,
-  scrolls a newly added player into view, and ends 24 units past the last row.
+  summary, `REGENERATE` + `+ ADD PLAYER`, errors, custom-edits notice, filter
+  chips and column header stay pinned above the scrollable player rows; shorter
+  views scroll the whole form. Forms scroll by wheel, two-finger trackpad pan,
+  touch drag and arrow/Page keys, show a thin scrollbar thumb on overflow, and
+  end 24 units past the last row.
 - **Leaving:** with unsaved edits, `BACK` asks `DISCARD CHANGES?` once; cancel
   keeps the edits.
 
@@ -336,7 +387,8 @@ manager, and [C-SETUP-10](League-setup-constraints) the load checks.
   (`scripts/data/`); `CustomClubStature`, `CustomClubSquad`, `CustomClubPresets`,
   `CustomClubDefaults` (`scripts/sim/custom_clubs/`); list screen
   `CustomClubsScreen` / `CustomClubsFlow`, editor `CustomClubWizard` /
-  `CustomClubWizardFlow` / `CustomClubSteps` (`scripts/ui/`).
+  `CustomClubWizardFlow` / `CustomClubSteps` / `CustomClubSquadTable` /
+  `CustomClubSquadRow` / `CustomClubPlayerInspector` (`scripts/ui/`).
 - Placement: `CustomClubPlacement`, `CustomClubRewrite`, `CustomClubStaff`
   (`scripts/sim/custom_clubs/`), `CustomClubLoadCheck` (`scripts/data/`), the
   New League step `LeaguePlaceSheet` / `LeaguePlaceView` / `LeaguePlaceDoors`.
