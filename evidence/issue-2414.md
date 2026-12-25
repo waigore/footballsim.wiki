@@ -7,7 +7,7 @@
   - #2417: [#2491](https://github.com/waigore/footballsim/pull/2491), [#2516](https://github.com/waigore/footballsim/pull/2516)
   - #2418: [#2451](https://github.com/waigore/footballsim/pull/2451)
   - #2419: [#2458](https://github.com/waigore/footballsim/pull/2458), [#2466](https://github.com/waigore/footballsim/pull/2466)
-  - #2420: [#2528](https://github.com/waigore/footballsim/pull/2528)
+  - #2420: [#2528](https://github.com/waigore/footballsim/pull/2528), [#2599](https://github.com/waigore/footballsim/pull/2599)
 - Rules: [Custom competitions](Custom-Competitions), [Season](season), [League setup constraints](League-setup-constraints), [Season geometry constraints](Season-geometry-constraints).
 - Platform(s) exercised: headless Godot 4.7 on Linux; shared modules for desktop and phone, with live UI captures at 1600×900 and 411×914.
 

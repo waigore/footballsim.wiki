@@ -28,9 +28,9 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2481 Competition hub navigation and Friendly Tournament Hub (container; covers #2482, #2483) | ready for review (merged #2520, #2543, #2563) | [evidence/issue-2481](evidence/issue-2481) |
 | #2477 Match: natural pass cadence, pressure release and 1000-1400 pass envelope | ready for review (merged #2501, #2522; full census green) | [evidence/issue-2477](evidence/issue-2477) |
 | #2476 League saves are pure simulation: snapshot tables and provenance stripped, sim-only encyclopedia and valuation | ready for review (PRs #2480, #2488, #2498, #2499, #2505 merged) | [evidence/issue-2476](evidence/issue-2476) |
-| #2420 Custom competitions: New League selection, Hub drift notice and end-to-end drive | ready for review (merged #2528) | [evidence/issue-2420](evidence/issue-2420) |
+| #2420 Custom competitions: New League selection, Hub drift notice and end-to-end drive | ready for review (merged #2528, #2599) | [evidence/issue-2420](evidence/issue-2420) |
 | #2417 Custom competition setups: bootstrap, participant install, tier replacement, rollover and load checks | ready for review (merged #2491, #2516) | [evidence/issue-2417](evidence/issue-2417) |
-| #2414 Custom competition setups (container) | ready for review (merged #2528; all six sub-issues done) | [evidence/issue-2414](evidence/issue-2414) |
+| #2414 Custom competition setups (container) | ready for review (merged #2528, #2599; all six sub-issues done) | [evidence/issue-2414](evidence/issue-2414) |
 | #2360 UX: Denmark on every nation, league, play-off, cup and Europe surface | ready for review (merged #2511, #2513, #2514) | [evidence/issue-2360](evidence/issue-2360) |
 | #2359 Sim: Danish pyramid, 6/6 splits, European play-off, DBU Pokalen, tiebreaks, UEFA DEN access | ready for review (merged #2495, #2500, #2502, #2504, #2506, #2507, #2509, #2510) | [evidence/issue-2359](evidence/issue-2359) |
 | #2356 Denmark: Danish leagues through Betinia Liga + DBU Pokalen + UEFA (container; covers #2357–#2360) | ready for review (all sub-issues merged) | [evidence/issue-2356](evidence/issue-2356) |
