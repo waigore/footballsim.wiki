@@ -30,8 +30,9 @@ the five effect rows (`15% faster than average`, `7.5% slower than average`,
 `Mentored players improve 16% faster`, `13 of 17 developing players`), both notes,
 and the existing youth table below.
 
-The two PR-gate catalogue captures from CI are also stored as
-`images/ux-pr2560-custom-club-editor.png` and `images/ux-pr2560-encyclopedia.png`.
+The full 37-screen PR-gate catalogue capture set from CI is also stored under
+`evidence/images/ux-pr2560-<screen-id>.png` (for example
+`images/ux-pr2560-custom-club-editor.png` and `images/ux-pr2560-encyclopedia.png`).
 
 ### Logs
 
