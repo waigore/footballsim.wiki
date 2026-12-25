@@ -27,7 +27,7 @@ and edited by hand. Decision: [DR-20261222-04](dr-20261222-04).
 | `version` | `2`. A file with a higher version, or another `format`, is refused with a clear message. Version 1 files stay readable: their legacy `finance_overrides` are ignored and stripped in memory, the raw file fingerprint is kept for save checks, and the next save writes version 2 |
 | `id` | lowercase UUID v4 matching the file name |
 | `identity` | `name`, `short` (both required), `abbr` (2–4 capital letters), `nickname`, `city`, `nation` (a known 3-letter country code) |
-| `colours` | `primary`, `shorts`, `gk` (hex colours), `pattern` (`solid`, `halves`, `stripes`, `hoops`, `sash`); optional `dark`, `light`, `text`, worked out from `primary` when left out |
+| `colours` | `primary`, `shorts`, `gk` (hex colours), `pattern` (`solid`, `halves`, `stripes`, `hoops`, `sash`); optional `dark`, `light`, `text`, worked out from `primary` when left out; optional `away_kits` list of 0–3 kit objects (`shirt`, `shorts` hex colours; optional `pattern`, defaulting to `solid`) |
 | `stadium` | `name` (required), `capacity` 400–120,000 |
 | `stature` | `minnow`, `modest`, `established`, `contender` or `giant` |
 | `tactics` | `formation` and optional `second_formation` from the formation list, plus 8 style values from 0.0 to 1.0: possession, tempo, press, line, width, directness, crossing, aggression |
@@ -49,6 +49,24 @@ and edited by hand. Decision: [DR-20261222-04](dr-20261222-04).
   role and overall but no sub-stats, the game builds sub-stats that land on that
   overall.
 - Every error names the field, for example `players[3].age: must be 16 to 42`.
+
+### Away kits and match use
+
+`colours.away_kits` is optional. Omitting it or writing `[]` means no custom
+away kits and keeps existing file fingerprints unchanged. Each entry is an
+object with valid hex `shirt` and `shorts` and an optional `pattern` from the
+five badge patterns (default `solid`). Validation rejects a non-list, more than
+three entries, a non-object entry, invalid hex colours or an unknown pattern
+with field-named errors such as `colours.away_kits[1].shirt: must be a hex
+colour like #c8102e`. League saves store the configured list in the
+`club.away_kits` column (migrated to default `'[]'`), and installing or placing
+a custom club writes its list and reads it back as typed colours and patterns.
+
+In matches the home side always wears its primary home kit. An away side with
+configured away kits tries them in priority order **Away 1 → Away 2 → Away 3 →
+Home**, wearing the first shirt that does not clash with the home shirt, then
+falls back to the automatic change-kit ladder. With no configured away kits,
+behaviour is unchanged. Decision: [DR-20261225-13](dr-20261225-13).
 
 ### Edit fingerprint
 
@@ -163,7 +181,7 @@ A nine-step editor. A new club starts complete and valid (including a generated
 | Step | What the player sets |
 |------|----------------------|
 | 1 Identity | Name, short name, abbreviation, nickname, city, nation |
-| 2 Colours | Primary, shorts and keeper colours; badge pattern; an auto switch for dark/light/text colours (off shows three more pickers) |
+| 2 Colours | Primary, shorts and keeper colours through the shared inline colour picker; badge pattern; an auto switch for dark/light/text colours (off shows three more pickers); `AWAY KITS (n/3)` with add, edit, reorder and remove |
 | 3 Stadium | Name and capacity (400–120,000) |
 | 4 Stature | Five levels with league-neutral descriptors only: revenue scale, wage budget share, opening cash share, target squad strength and academy defaults, plus the stadium-size scaling note and any legacy-cleared notice. Changing stature keeps an untouched squad in step with the new target strength ([DR-20261225-03](dr-20261225-03), [DR-20261225-04](dr-20261225-04)) |
 | 5 Squad | Compact toolbar with squad summary, `REGENERATE` and `+ ADD PLAYER` (hidden at 35 players); one row of filter chips (`ALL`, `GK`, `DEF`, `MID`, `FWD`); clickable sort headers (`#`, `PLAYER`, `POS`, `OVR`, `AGE`); a scrollable roster table; and on desktop a right-hand **Squad Overview** (idle) or **Player Inspector** (selected) with `Name`, `Shirt`, `Role`, `Age`, `Nation`, `Height (cm)`, `Target OVR`, `Edit sub-stats`, and `REMOVE PLAYER`; phones swap the sheet to the Player Inspector sub-view with `‹ BACK TO SQUAD` ([DR-20261225-11](dr-20261225-11)) |
@@ -198,8 +216,12 @@ A nine-step editor. A new club starts complete and valid (including a generated
   `NEXT STEP` (or the arrow keys) move one step.
 - **Errors:** each step lists its own problems at the top in red; on Step 5 they sit pinned directly below the toolbar.
 - **Preview:** wide windows (960 units and up) show the crest, home kit and keeper
-  kit beside the form on Steps 1–4 and 6–9; narrow windows show them above the
-  form on Steps 1–2. On Step 5 the pane hides the crest, kits and captions and
+  kit beside the form on Steps 1–4 and 6–9, with a centred row of configured
+  away kits underneath and at least 12 units between bands; narrow windows show
+  them above the form on Steps 1–2. A strip stays 88 units tall on landscape
+  widths (`>= 540`) and on portrait widths with no away kits, and grows to 104
+  units on portrait widths with 1–3 away kits, centring every kit above the
+  centred status text. On Step 5 the pane hides the crest, kits and captions and
   holds the Squad Overview or Player Inspector instead.
 - **Layout rhythm:** the step rail, preview strip or pane, form sheet and footer
   doors keep 12 design units of clear space between bands. On wide screens the
@@ -214,6 +236,25 @@ A nine-step editor. A new club starts complete and valid (including a generated
   `Esc` or a second tap finishes. Number fields only accept digits; in a
   placement or competition finance row an empty field uses that league's
   default.
+- **Colour picker:** tapping a colour row expands one inline picker beneath it.
+  It has a 2D saturation/value square, a hue bar with a 44-unit vertical grab
+  zone, 16 quick swatches (8×2 on wide forms, 4×4 under 440 units wide, each
+  44 units tall), a live swatch, a hex input that uses the soft keyboard on
+  touch and applies valid 6-digit `#rrggbb` live in lowercase, and `DONE`.
+  Incomplete hex never corrupts the last valid colour; `Esc` leaves hex editing
+  then closes the picker. Dragging the square or hue bar stays inside the
+  picker without scrolling the form, updates the markers and live preview
+  continuously, commits on release, and preserves hue while passing through
+  black or white.
+- **Away kits:** `AWAY KITS (n/3)` sits under the colour rows. With none set, a
+  note explains they are optional and played in order with automatic clash
+  fallback. `+ ADD AWAY KIT` adds a smart non-clashing default and expands it;
+  each kit row shows shirt/shorts swatches, slot label, pattern and `▸`/`▾`.
+  An expanded kit offers Shirt, Shorts, Pattern, a non-blocking warning when its
+  shirt clashes with Home, `MOVE UP` on Away 2 and 3, `REMOVE AWAY KIT` and
+  `DONE`. Removing shifts later slots up, and `+ ADD AWAY KIT` hides at three
+  kits. Step 9 Review shows `Away kits` as `None (automatic change kit)` or
+  `N configured` ([DR-20261225-13](dr-20261225-13)).
 - **Nation fields:** every Nation field (Identity, Manager, the Player Inspector
   and Review) shows `Full Name (CODE)` — for example
   `Bosnia and Herzegovina (BIH)` — and the pickers list countries alphabetically

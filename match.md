@@ -124,6 +124,16 @@ extra time plays it first, and a first leg of a two-legged tie plays neither. A
 watched leg takes its decider on the pitch and the engine owns that result; the
 Season draws no decider again for a leg the player played.
 
+## Kits
+
+Home always wears its primary home kit. An away side with configured away kits
+tries **Away 1 → Away 2 → Away 3 → Home** and wears the first shirt that does not
+clash with the home shirt; a kit object carries shirt colour, shorts colour and a
+pattern. If every configured kit and Home clash, the existing automatic
+change-kit ladder applies. Seeded clubs and clubs with no configured away kits
+keep the original behaviour (Home unless it clashes, then the ladder)
+([DR-20261225-13](dr-20261225-13)).
+
 ## Home advantage
 
 Default `home_advantage = 0.05`. Home factor `1+ha`; away `1-0.5*ha` on pass/shot σ. Tackle chance ± ~0.02; stamina drain 0.96 home / 1.02 away.

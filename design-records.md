@@ -4,6 +4,7 @@ Accepted design decisions. IDs: `DR-YYYYMMDD-NN` (UTC). Page slug: `dr-YYYYMMDD-
 
 | ID | Title | Status | Theme |
 |----|-------|--------|-------|
+| [DR-20261225-13](dr-20261225-13) | Inline colour pickers and up to three away kits | accepted | presentation + player-agency + rules-fidelity |
 | [DR-20261225-12](dr-20261225-12) | Non-match text inputs, search dropdown and row labels centre vertically | accepted | presentation |
 | [DR-20261225-11](dr-20261225-11) | Custom club Squad step uses a master–detail roster editor | accepted | presentation + player-agency + architecture |
 | [DR-20261225-10](dr-20261225-10) | Manager Date of birth uses an inline Gregorian calendar picker | accepted | presentation + player-agency |

@@ -32,6 +32,7 @@ steps (issue #2419):
 - Pro/Rel counts that do not match the neighbouring league are allowed, but each season only the smaller count of clubs swaps.
 - Leaving with unsaved changes asks first.
 - Wide screens show a live structure pane beside the form; phones show a one-line summary instead. The step rail, preview strip or pane, form sheet and footer doors keep 12 design units of clear space between bands, with the sheet aligned to the preview pane on wide screens and inside the outer margin on phones ([DR-20261225-02](dr-20261225-02)).
+- Step 1's **Accent** field uses the same shared inline colour picker as the custom club editor: a 2D saturation/value square, a 44-unit hue grab bar, 16 quick swatches (8×2 wide, 4×4 under 440 units), live hex input and `DONE`, updating the live structure pane without closing it ([DR-20261225-13](dr-20261225-13)).
 
 ## Where competitions are stored
 
