@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261225-03 — Squad sits after Stature and follows the club's stature
+- **Change:** the custom club editor moves Squad to Step 5 right after Stature, removes the free Strength slider and Step 4 regenerate button, auto-syncs untouched 24-player squads to the chosen stature while preserving customised squads with a clear notice, compacts Seed/actions into 44-unit rows, pins the Step 5 header over a scrollable list with a scrollbar and trackpad pan, and extends `C-SETUP-07` to stature squad-strength monotonicity.
+- **Impact:** Wiki: Custom clubs, League setup constraints, Design Records, Design Changelog, evidence/issue-2529; code: `custom_club_draft.gd`, `custom_club_steps.gd`, `custom_club_actions.gd`, `custom_club_squad_rows.gd`, `custom_club_form.gd`, `custom_club_form_parts.gd`, `custom_club_wizard_flow.gd`, `league_setup_constraints.gd`, `domain_league_setup.py`, `league_setup_plants.json`, `league_setup_constraints.*`, tests; issue #2529.
+- **Record:** [DR-20261225-03](dr-20261225-03)
+
 ## DR-20261225-02 — Non-match chrome panels clear adjacent bands, with a 12-unit editor rhythm
 - **Change:** every stacked non-match panel or form sheet clears neighbouring chrome bands by at least 8 design units (outer edge to outer edge), keeps content inset inside its own outer frame, and the custom club and custom competition editors use a 12-unit band rhythm with aligned preview panes and margin-safe sheets; the spacing rubric and live geometry audit enforce the panel floor.
 - **Impact:** Wiki: UX — Visual rubrics, UX, Custom clubs, Custom competitions, Design Records, Design Changelog, evidence/issue-2525; code: `custom_club_wizard.gd`, `tools/ux_vlm/rubrics.yaml`, `test_catalogue.py`, `ui_robot/audit.gd`, `shots/scenarios/match.gd`, wizard tests; issue #2525.

@@ -145,11 +145,11 @@ A nine-step editor. A new club starts complete and valid (including a generated
 | 1 Identity | Name, short name, abbreviation, nickname, city, nation |
 | 2 Colours | Primary, shorts and keeper colours; badge pattern; an auto switch for dark/light/text colours (off shows three more pickers) |
 | 3 Stadium | Name and capacity (400–120,000) |
-| 4 Stature | Five levels with Premier League preview figures in the player's currency, labelled as a preview that scales to the placed league; optional overrides for cash, revenue, wage budget and reputation; `REGENERATE SQUAD` |
-| 5 Style | Formation, second formation, style presets and eight style sliders |
-| 6 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait |
-| 7 Academy | Facilities, coaching, mentoring (1–5) |
-| 8 Squad | Strength, seed and `SHUFFLE SEED`, `GENERATE 24`, `+ ADD PLAYER`, and a player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
+| 4 Stature | Five levels with Premier League preview figures in the player's currency, labelled as a preview that scales to the placed league; optional overrides for cash, revenue, wage budget and reputation. Changing stature keeps an untouched squad in step with the new target strength ([DR-20261225-03](dr-20261225-03)) |
+| 5 Squad | Read-only target strength and squad summary, compact `Seed` + `SHUFFLE` row, `REGENERATE SQUAD` and `+ ADD PLAYER`, and a pinned-header scrollable player list. Tapping a player opens an inline editor (name, shirt, role, age, nation, height, target overall, optional sub-stats) with `REMOVE PLAYER` and `DONE` |
+| 6 Style | Formation, second formation, style presets and eight style sliders |
+| 7 Manager | Name, nation, date of birth, personality preset, mentality, levers, five personality sliders, trait |
+| 8 Academy | Facilities, coaching, mentoring (1–5) |
 | 9 Review | Summary, a per-step checklist and `SAVE CLUB` |
 
 - **Top bar:** `BACK`, the club title with `STEP n/9`, and `SAVE CLUB` (enabled
@@ -169,8 +169,25 @@ A nine-step editor. A new club starts complete and valid (including a generated
 - **Text:** tap a field and type (the soft keyboard opens on touch); `Enter`,
   `Esc` or a second tap finishes. Number fields only accept digits; an empty
   override means "use the preview".
-- **Squad safety:** changing stature never touches the squad; only
-  `REGENERATE SQUAD` or `GENERATE 24` replace it.
+- **Squad follows stature:** a new club starts with an untouched 24-player
+  squad. Picking a different stature on Step 4 immediately regenerates an
+  untouched squad at the new target strength (`62`, `68`, `74`, `80`, `85`)
+  using the club's current nation, formation and seed, and leaves Stadium and
+  Academy alone. Any player edit, add or remove marks the squad customised; a
+  reopened club counts as untouched only when its saved players match the
+  deterministic generator output. A customised squad is never overwritten by a
+  stature change: Step 4 shows `Custom squad kept — open Step 5 (Squad) to
+  regenerate at <Stature> strength (<target>).` and Step 5 shows a custom-edits
+  notice. `REGENERATE SQUAD` or `SHUFFLE SEED` rebuilds all 24 players at the
+  current stature strength and clears the custom flag. Changing formation on
+  Step 6 does not touch the squad ([DR-20261225-03](dr-20261225-03)).
+- **Squad scrolling:** on a form at least 360 units tall the Step 5 heading,
+  summary, `Seed` + `SHUFFLE`, `REGENERATE SQUAD` + `+ ADD PLAYER` and any
+  custom-edits notice stay pinned above the scrollable player list; shorter
+  views scroll the whole form. The list scrolls by wheel, two-finger trackpad
+  pan, touch drag and arrow/Page keys, shows a thin scrollbar thumb whenever it
+  overflows, keeps the current offset while a player editor opens or closes,
+  scrolls a newly added player into view, and ends 24 units past the last row.
 - **Leaving:** with unsaved edits, `BACK` asks `DISCARD CHANGES?` once; cancel
   keeps the edits.
 
