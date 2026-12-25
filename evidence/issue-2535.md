@@ -31,8 +31,46 @@ the five effect rows (`15% faster than average`, `7.5% slower than average`,
 and the existing youth table below.
 
 The full 37-screen PR-gate catalogue capture set from CI is also stored under
-`evidence/images/ux-pr2560-<screen-id>.png` (for example
-`images/ux-pr2560-custom-club-editor.png` and `images/ux-pr2560-encyclopedia.png`).
+`evidence/images/ux-pr2560-<screen-id>.png`. Each file is linked here so the
+daily evidence prune keeps it:
+
+- [ux-pr2560-custom-club-editor.png](images/ux-pr2560-custom-club-editor.png)
+- [ux-pr2560-custom-clubs.png](images/ux-pr2560-custom-clubs.png)
+- [ux-pr2560-custom-competition-editor.png](images/ux-pr2560-custom-competition-editor.png)
+- [ux-pr2560-custom-competitions.png](images/ux-pr2560-custom-competitions.png)
+- [ux-pr2560-encyclopedia.png](images/ux-pr2560-encyclopedia.png)
+- [ux-pr2560-fixture-picker.png](images/ux-pr2560-fixture-picker.png)
+- [ux-pr2560-league-afc-stage.png](images/ux-pr2560-league-afc-stage.png)
+- [ux-pr2560-league-afc.png](images/ux-pr2560-league-afc.png)
+- [ux-pr2560-league-calendar.png](images/ux-pr2560-league-calendar.png)
+- [ux-pr2560-league-conmebol.png](images/ux-pr2560-league-conmebol.png)
+- [ux-pr2560-league-cups.png](images/ux-pr2560-league-cups.png)
+- [ux-pr2560-league-europe.png](images/ux-pr2560-league-europe.png)
+- [ux-pr2560-league-hub.png](images/ux-pr2560-league-hub.png)
+- [ux-pr2560-league-interest-news.png](images/ux-pr2560-league-interest-news.png)
+- [ux-pr2560-league-interest.png](images/ux-pr2560-league-interest.png)
+- [ux-pr2560-league-jobs-pick.png](images/ux-pr2560-league-jobs-pick.png)
+- [ux-pr2560-league-jobs.png](images/ux-pr2560-league-jobs.png)
+- [ux-pr2560-league-news.png](images/ux-pr2560-league-news.png)
+- [ux-pr2560-league-placement.png](images/ux-pr2560-league-placement.png)
+- [ux-pr2560-league-player-interest.png](images/ux-pr2560-league-player-interest.png)
+- [ux-pr2560-league-podium.png](images/ux-pr2560-league-podium.png)
+- [ux-pr2560-league-pulse.png](images/ux-pr2560-league-pulse.png)
+- [ux-pr2560-league-rules.png](images/ux-pr2560-league-rules.png)
+- [ux-pr2560-league-setup.png](images/ux-pr2560-league-setup.png)
+- [ux-pr2560-league-stats.png](images/ux-pr2560-league-stats.png)
+- [ux-pr2560-league-system.png](images/ux-pr2560-league-system.png)
+- [ux-pr2560-league-table.png](images/ux-pr2560-league-table.png)
+- [ux-pr2560-league-transfers.png](images/ux-pr2560-league-transfers.png)
+- [ux-pr2560-load-league.png](images/ux-pr2560-load-league.png)
+- [ux-pr2560-main-menu.png](images/ux-pr2560-main-menu.png)
+- [ux-pr2560-match-hud-hidden.png](images/ux-pr2560-match-hud-hidden.png)
+- [ux-pr2560-match-hud.png](images/ux-pr2560-match-hud.png)
+- [ux-pr2560-match-report.png](images/ux-pr2560-match-report.png)
+- [ux-pr2560-new-league.png](images/ux-pr2560-new-league.png)
+- [ux-pr2560-pre-match.png](images/ux-pr2560-pre-match.png)
+- [ux-pr2560-quit-confirm.png](images/ux-pr2560-quit-confirm.png)
+- [ux-pr2560-settings.png](images/ux-pr2560-settings.png)
 
 ### Logs
 
