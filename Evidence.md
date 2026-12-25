@@ -6,7 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2629 Cold-open query ceiling ratchet (1 new surface, 3 lowered ceilings) | in progress (PR #2630) | [evidence/issue-2629](evidence/issue-2629) |
+| #2629 Cold-open query ceiling ratchet (1 new surface, 3 lowered ceilings) | ready for review (merged PR #2630) | [evidence/issue-2629](evidence/issue-2629) |
 | #2552 Sticky CI tier-2 gate (sql-loops, query-ceilings, movement-final) | ready for review (merged PRs #2619, #2627; tier-2 green on main) | [evidence/issue-2552](evidence/issue-2552) |
 | #2586 Wiki: Italian 4-tier pyramid, Serie C 3×20 / Serie D 9×18, U23 filial rules and Coppa Italia pool | ready for review (wiki only; DR-20261225-19) | [evidence/issue-2586](evidence/issue-2586) |
 | #2534 Custom club editor fixes and polish (container; covers #2525, #2527, #2529, #2530, #2531, #2532, #2539, #2540) | ready for review (all eight sub-issues closed) | [evidence/issue-2534](evidence/issue-2534) |
