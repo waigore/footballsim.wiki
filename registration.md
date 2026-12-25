@@ -30,6 +30,14 @@ Welsh clubs (Swansea, Cardiff, Wrexham, Newport County) and the two Irish
 counties play in the English pyramid and belong to the **English** association
 ([DR-20261204-01](dr-20261204-01)).
 
+**Italy (FIGC) now covers a four-tier pyramid.** Serie C (`SC3`, 3×20) and
+Serie D (`SD`, 9×18) use the same Italian association as Serie A and Serie B:
+Italian transfer windows, the FIGC list limits (4 club-trained, 8
+association-trained, 2 non-EU), and the Italian `JobMint`/`YouthIntake` country
+maps. The four Serie A U23 sides in Serie C are registered as Italian clubs
+through `club.reserve_of` and are excluded from the Coppa Italia
+([DR-20261225-19](dr-20261225-19)).
+
 ## Nationality
 
 One published table (`data/nationalities.json`) holds every nationality the seed
@@ -140,7 +148,7 @@ the three UEFA competitions now, and each cup when its tie state exists.
 | Non-EU cap | La Liga 3, Serie A 2, Bundesliga 0; France 4 in Ligue 1 and 2 in Ligue 2; England none (a permit runs instead); Greece 8 in Super League 1 (at most 5 of them senior) and 5 in Super League 2; Czechia none on the list (at most 5 non-EU on the pitch in Chance Liga, Chance Národní Liga and the MOL Cup); Poland none on the list or on the pitch; Austria none (the standard EU/EEA 25-man list, no non-EU cap and no labour-permit floor); Denmark none (the standard EU/EEA 25-man list, no foreign or non-EU cap and no labour-permit floor); Turkey caps every non-Turkish player as foreign: Super Lig 14 (at most 10 senior) with at least 14 Turkish, 1. Lig 8 (at most 6 senior) with at least 18 Turkish, and a 1. Lig limit of 6 foreigners on the pitch at once |
 | Non-locally-trained cap | Norway at most 9 non-locally-trained players on a 25-man A-list |
 | Homegrown matchday rule | Sweden: at least half the matchday squad homegrown (a strict majority when odd) and at most 9 non-homegrown named; the list itself is uncapped |
-| Italy homegrown | 4 club-trained plus 4 association-trained (tunable) |
+| Italy homegrown | 4 club-trained plus 4 association-trained (tunable; applies to `SA`, `SB`, `SC3` and `SD`) |
 
 **Greece (EPO).** EU and EEA players are exempt. Greece is already on the EU
 nationality list, and there is no labour-permit floor. Super League 1's list

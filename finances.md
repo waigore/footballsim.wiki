@@ -394,6 +394,27 @@ constraints](feeder-network-constraints): `C-FEED-02`).
   2026, both inside one calendar year (same month-days in generated years);
   free agents any time.
 
+## Italian lower-tier market knobs (DR-20261225-19)
+
+Serie C (`SC3`) and Serie D (`SD`) join the Italian pyramid with the existing
+**ITA** association and registration rules. `MarketEligibility.ITALY` becomes
+`["SA", "SB", "SC3", "SD"]`, so the same transfer windows, country maps and
+limits (4 club-trained, 8 association-trained, 2 non-EU) apply from Serie A
+through Serie D ([Registration and associations](registration)).
+
+- **Market knobs** (in `data/market_rules.json`): `revenue.multiplier.SC3 = 1.0`
+  and `.SD = 1.0`; `revenue.ticket_price.SC3 = 14` and `.SD = 14`;
+  `prize.pool.SC3 = 4,000,000` and `.SD = 4,000,000` (the same values as
+  `LL3`/`LL4`), with the default FFP.
+- **Prize pools:** the Serie C (3×20) and Serie D (9×18) leagues pay by the
+  normal place curve at the rollover, readable per group; the Coppa Italia pool
+  is unchanged at 44 clubs, and the Supercoppa Italiana stays a two-club match.
+- **Funding:** bootstrap still puts opening cash at 15% of `revenue_base` plus
+  projected prize and wages at or under 55% of revenue; the lower tiers do not
+  change the global envelope.
+- **Windows (Italy):** 1 July – 1 September 2026 and 2 January – 2 February
+  2027 (same month-days in generated seasons); free agents any time.
+
 ## AFC prize money (DR-20261223-02)
 
 ACL Elite and ACL Two pay the 2026/27 AFC amounts from `data/market_rules.json`

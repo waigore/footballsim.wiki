@@ -1,3 +1,8 @@
+## DR-20261225-19 — Italy becomes a four-tier pyramid with Serie C and Serie D
+- **Change:** Italy adds Serie C (3×20) and Serie D (9×18, closed floor), a 12-club `serie_c_twelve` promotion play-off, six per-group play-outs, the Serie A U23 filial law and a live 44-club Coppa Italia preliminary pool.
+- **Impact:** Wiki: Season, Domestic cups and supercups, Finances, Registration and associations, Season geometry constraints, Simulation rules, Home, Design Records, Design Changelog; code: Italy pyramid links/rules, `LeagueItalyLadder`, `LeagueItalyPyramid`, regional groups, `LeagueCupPoolItaly`, season archive group id, market eligibility, UX group tabs/U23 tags/podium/rules sheet, seed and shipped counts.
+- **Record:** [DR-20261225-19](dr-20261225-19)
+
 ## DR-20261225-18 — Saving a custom club or competition returns to the list with a confirmation banner
 - **Change:** Successful saves close the editor and open the list with a dismissible `✓ Saved "<Name>"` banner; the Review footer becomes Save, and write failures keep the editor open with a red `Could not save: <reason>` notice.
 - **Impact:** [Custom clubs](custom-clubs), [Custom Competitions](Custom-Competitions), custom club/competition editors and list screens.

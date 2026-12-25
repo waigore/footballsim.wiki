@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — fifty-six leagues across twenty-six nations in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish and Swedish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)) |
+| Shipped game | `data/pl_seed.sqlite` — sixty leagues across twenty-six nations (1,332 league clubs) in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish and Swedish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)). Italy runs a four-tier pyramid: Serie A, Serie B (20 each), Serie C (3×20, 38 matchdays) and Serie D (9×18, 34 matchdays, closed floor), with 262 Italian clubs, four Serie A U23 sides in Serie C and a live Coppa Italia preliminary pool ([DR-20261225-19](dr-20261225-19)) |
 | Each named save (`user://saves/<slug>.sqlite`) | the seed's identity and rules only — `competition`, `club`, `competition_member`, `player`, non-snapshot `metadata` keys — plus the classified starting-prior tables (`club_zone`, `uefa_access_rank`, `conmebol_club_ranking`, `afc_club_order`, `uefa_club_prior`, `uefa_association_prior`, `uefa_rank_prior`, `promedio_prior`), `save_meta`, `save_competition`, `league_rules` (one row per active competition), and every simulated season table: `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` and the archive, contract, market, finance, job and development tables. Never `table_row`, `fixture`, `season_stat`, `career_stat`, `sim_player_stat`, `sim_club_stat`, nor `metadata` keys `snapshot_date`, `source`, `ratings_source` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -55,7 +55,7 @@ fixture table and the ledger, and keep their own round and tie state
 |------|-----------|
 | Shared clock | One `current_date` for the whole save; Continue settles every active league's fixtures due on it |
 | Own calendar | Each competition keeps its own matchdays, dates and gameweek number from its own `league_rules` row |
-| Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands. The Italian pair plays 38 matchdays over 20 clubs: Serie A ships 4 / 1 / 1 with three direct relegation places, Serie B ships no European bands, three direct drops and a 16th–17th play-out. The Spanish pair plays 38 and 42 matchdays over 20 and 22 clubs: La Liga ships 4 / 1 / 1 and three direct drops, La Liga 2 ships no European bands, two automatic promotions, a four-club bracket and four direct drops. The Spanish pyramid adds Primera Federación (2×20, 38 matchdays) and Segunda Federación (5×18, 34 matchdays): no European bands, group-first standings, a cross-group promotion ladder and the RFEF floor |
+| Own rules | Points, European places, relegation and season window are per competition; the English and Spanish leagues ship the 3/1 points and 4 / 1 / 1 Europe cut, with La Liga moving four rounds midweek rather than five. The German pair plays 34 matchdays over 18 clubs: the Bundesliga ships 4 / 1 / 1 with two direct relegation places, the 2. Bundesliga ships no European bands. The Italian pyramid plays 38 matchdays over 20 clubs at Serie A and Serie B, 38 matchdays over three 20-club Serie C groups, and 34 matchdays over nine 18-club Serie D groups: Serie A ships 4 / 1 / 1 with three direct relegation places, Serie B ships no European bands, three direct drops and a 16th–17th play-out, Serie C promotes each group winner plus a 12-club `serie_c_twelve` winner and sends nine down through three 20th-placed clubs and six play-outs, and Serie D promotes nine group winners with a closed floor ([DR-20261225-19](dr-20261225-19)). The Spanish pair plays 38 and 42 matchdays over 20 and 22 clubs: La Liga ships 4 / 1 / 1 and three direct drops, La Liga 2 ships no European bands, two automatic promotions, a four-club bracket and four direct drops. The Spanish pyramid adds Primera Federación (2×20, 38 matchdays) and Segunda Federación (5×18, 34 matchdays): no European bands, group-first standings, a cross-group promotion ladder and the RFEF floor |
 | Own table and ledger | Standings, results, scorers and player lines are read per competition; nothing sums across leagues |
 | Load | A save written before this feature opens as Premier League–active, its columns backfilled to `PL` |
 | No silent default | A form with every nation off dims `CREATE SEASON` and says `Pick at least one nation to include.`; no save is created with a league the player did not choose |
@@ -636,7 +636,7 @@ figures; there is no separate home or away points total.
 
 The seed ships these **chains** (plus the Brazilian and Argentine pairs, and
 Turkey's Süper Lig over 1. Lig): England from the Premier League down to the
-National League, the German pair, the Italian pair ([DR-20261128-18](dr-20261128-18)), the
+National League, the German pair, the Italian pyramid through Serie D ([DR-20261225-19](dr-20261225-19), extending [DR-20261128-18](dr-20261128-18)), the
 Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
 [DR-20261206-03](dr-20261206-03)), the Dutch pair, the French pair (Ligue 1 over
 Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
@@ -658,7 +658,7 @@ next to another.
 |-------|-------------------------|
 | England | Premier League (20) · Championship · League One · League Two · National League (24 each) |
 | Germany | Bundesliga · 2. Bundesliga (18 each) |
-| Italy | Serie A · Serie B (20 each) |
+| Italy | Serie A · Serie B (20 each) · Serie C (3×20; four Serie A U23 sides) · Serie D (9×18, closed floor) |
 | Spain | La Liga · La Liga 2 (20 · 22) · Primera Federación (2×20) · Segunda Federación (5×18) |
 | Netherlands | Eredivisie (18) · Eerste Divisie (20) |
 | France | Ligue 1 · Ligue 2 (18 each; AS Monaco counts as French) |
@@ -700,16 +700,26 @@ and the swap read the same numbers.
 
 | Competition | Automatic up | Play-offs | Automatic down |
 |-------------|-------------:|-----------|----------------|
-| Serie A | — | — | 18–20 → Serie B |
-| Serie B | 1–2 | 3–8 (own six-team bracket, one place) | 18–20: `RELEGATED` only, plus a 16th–17th play-out |
+| Serie A (`SA`) | — | — | 18–20 → `SB` |
+| Serie B (`SB`) | 1–2 | 3–8 (own six-team bracket, one place); 16th v 17th play-out (loser → `SC3`) | 18–20 → `SC3` |
+| Serie C (`SC3`) | 1st of each group (3) | 2nd–5th of each group (12 clubs, one place); 16th v 19th and 17th v 18th per group play-out (six losers → `SD`) | 20th of each group (3) → `SD` |
+| Serie D (`SD`) | 1st of each group (9) | none | closed floor: bottom two of each group read `RELEGATED` and stay |
 
-Serie A's European band is the 4 / 1 / 1 cut. Serie B has no European places.
-Serie B's bottom is Italian, not German: its 18th–20th read `RELEGATED` with
-nowhere to go (Serie C is out of scope), and its 16th plays its 17th over two
-legs for one more `RELEGATED` label. The play-out's better-placed club hosts
-the second leg and survives a level aggregate on its league place — no extra
-time, no penalties. The pair, its bands and its whole end of season are
-[DR-20261128-18](dr-20261128-18).
+Serie A's European band is the 4 / 1 / 1 cut. Serie B, Serie C and Serie D have no European places. All four tiers use the house tiebreak — points, then goal difference, then goals scored, then club name; Italy's real head-to-head chain is a known simplification.
+
+**The chain and structure.** Italy is a **four-tier pyramid**: Serie A (`SA`, 20 clubs, 38 matchdays) → Serie B (`SB`, 20, 38) → Serie C (`SC3`, 3 groups of 20 = 60 clubs, 38 matchdays each, 1,140 fixtures) → Serie D (`SD`, 9 groups of 18 = 162 clubs, 34 matchdays each, 2,754 fixtures). A save may run any contiguous run — `SA`; `SA + SB`; `SA + SB + SC3`; or all four — and the bottom of the deepest active Italian tier is a **closed floor**: its bottom clubs read `RELEGATED` and keep their membership. `SC3` ships `promotion_places: 1`, `promotion_playoff_places: 4`, `relegation_places: 1`, `relegation_playoff_places: 0`, `playout_places: 4`, `promotion_skip_gap: 0` and `playoff_format: "serie_c_twelve"`; `SD` ships `promotion_places: 1`, `floor_places: 2` and no promotion play-off. `SB` keeps its 14-point skip in `serie_b_six`. Table bands are `UP` (Serie C and Serie D 1st), `PLO` (Serie C 2nd–5th), `PLAY-OUT` on wide / `PLY` on phone (Serie C 16th–19th), and `RELEGATION` / `REL` (Serie C 20th, Serie D 17th–18th). Group tabs read `GIRONE A`–`GIRONE I` for Italian competitions.
+
+**Serie B's play-out.** Serie B's 16th plays its 17th over two legs; the better-placed club hosts the second leg and survives a level aggregate on its league place — no extra time, no penalties. On a save where `SC3` is active the play-out loser drops with Serie B's 18th–20th: **four clubs go down to `SC3`**. The old rule that the play-out loser stays in Serie B is retired when `SC3` is active.
+
+**The Serie C promotion play-off — `serie_c_twelve`.** In each `SC3` group, read the final table in order and keep only clubs eligible for `SB` (see the U23 law below). The first eligible club is the group's automatic promotion; the next four eligible clubs are its four play-off seeds, so each group sends four seeds (12 in all). Sort the seeds by group position first (all 2nds, then 3rds, then 4ths, then 5ths; a skipped ineligible U23 slides the next eligible club into that order), then points, goal difference, goals scored, group letter A–C, club id, and number them 1–12. Seeds 1–4 have a bye to the quarter-finals. Round 1 is 5 v 12, 6 v 11, 7 v 10, 8 v 9; the quarter-finals and semi-finals pair the highest remaining seed with the lowest remaining seed; the final is the last two seeds. Every round is two legs, with the higher seed hosting the second leg. A tie is settled on aggregate; a level aggregate goes to extra time, then the higher seed advances. There are no penalties. The winner goes up with the three group winners: **4 clubs promoted**. The format is its own module and does not change `serie_b_six` or Spain's `primera_fed_eight`.
+
+**The Serie C play-outs.** In each `SC3` group, 16th plays 19th and 17th plays 18th over two legs; the higher-placed club hosts the second leg. The tie is settled on aggregate only; a level aggregate keeps the higher-placed club up (no extra time, no penalties). There is no point-gap skip: all four clubs play out every season. The two losers per group (6) join the three 20th-placed clubs, so **9 clubs are relegated to `SD`**. When `SD` is inactive, those nine read `RELEGATED` and stay in `SC3`.
+
+**Serie A U23 sides (filial law).** Four Serie A U23 sides are seeded in `SC3` with `club.reserve_of`: Juventus Next Gen (Juventus, `ITA-JUV1`), Atalanta U23 (Atalanta, `ITA-ATA1`), Milan Futuro (Milan, `ITA-MIL1`) and Inter U23 (Inter, `ITA-INT1`). A club is a reserve side only through `club.reserve_of`; the game never guesses one from a name. A U23 side is **never** promoted into or seeded in `SA`, and **never** shares its parent's tier: it may hold a place in tier X only when X is not `SA` and its parent is strictly above X for next season. A U23 is eligible for an automatic or play-off place into X only under the same rule; ineligible U23s are skipped in table order for automatic places and in the eligible order for play-off seeds, passing the place to the next eligible club. A U23 keeps its table position and may be relegated like any club. **Cohabitation resolution:** after all normal swaps, if a U23 still shares its parent's tier and a tier exists below, the U23 drops one tier with the reason `SENIOR ENTERED THE TIER`, and the vacated place is filled by a replacement promotion of the best-ranked club that finished in that lower tier, did not move in the normal swap, and is eligible for the upper tier (ranked by points, goal difference, goals scored, group letter, club id). If the U23 is in `SD` (no lower tier), it is expelled from the active league (`stub = 1`) and one seeded `SD` reserve stub is activated in its place, keeping `SD` at exactly 162 active clubs; reserve stubs are excluded from every count, fixture list and table. The reason is recorded in save meta and the settle payload for the table, rules sheet and podium. Spain's auto-drop helper is scoped to Spanish tiers so Italy's resolver owns every Italian U23 move. U23 sides are also **never eligible for the Coppa Italia**.
+
+**Girone groups and regional rebalancing.** Each `SC3`/`SD` club carries an ordered Italian region tag in `club.region`, north to south: `ITA-NW` (Piemonte, Valle d'Aosta, Liguria), `ITA-LOM` (Lombardia), `ITA-NE` (Trentino-Alto Adige, Veneto, Friuli-Venezia Giulia), `ITA-EMI` (Emilia-Romagna), `ITA-CEN` (Toscana, Umbria, Marche), `ITA-LAZ` (Lazio, Abruzzo, Molise), `ITA-SUD` (Campania, Puglia), `ITA-CAL` (Basilicata, Calabria), `ITA-ISL` (Sicilia, Sardegna). On save creation and every rollover, for `SC3` and `SD`: take the tier's active clubs; sort by region-tag order, then club id; write consecutive chunks of the declared group size (20 or 18) into groups `A`–`C` / `A`–`I`; rewrite `group_member` from that assignment before generating the new season's fixtures inside those groups. The seed writes `zone = "Group A"` … `"Group I"` as well as the region tag, so season one starts on the real regional split. Promoted and relegated clubs join their region's group in the new tier, with overflow shifting to the next group in region order.
+
+**Italian pyramid swaps.** `SA` ↔ `SB`: 3 up (Serie B 1–2 plus the `serie_b_six` winner) against Serie A 18–20. `SB` ↔ `SC3`: 4 up (three `SC3` group winners plus the `serie_c_twelve` winner) against 4 down (Serie B 18–20 plus the Serie B play-out loser). `SC3` ↔ `SD`: 9 up (each `SD` group winner, eligible order) against 9 down (`SC3` 20th of each group plus the six `SC3` play-out losers). A link runs only when both tiers are active. Every adjacent pair swaps equal sizes, so `SA` stays 20, `SB` stays 20, `SC3` stays 3×20 and `SD` stays 9×18 after every rollover. The applied links and the six `SC3` play-out ties are stored in the save, so a reopened save reads the same answer and never applies a swap twice. The Italian chain, its play-off, play-outs, U23 law, regional groups and live Coppa Italia pool are [DR-20261225-19](dr-20261225-19), extending [DR-20261128-18](dr-20261128-18).
 
 ### Spanish place bands (2026/27)
 
@@ -1887,6 +1897,7 @@ automatic promotion places:
 | `four_two_leg` (League One, League Two) | two-leg semi-finals 3v6 and 4v5, one-off final |
 | `six_one_leg` (National League) | one-leg eliminators 5v6 and 4v7, one-leg semi-finals, one-off final |
 | `serie_b_six` (Serie B) | one-leg preliminaries 5v8 and 6v7 at the higher place, two-leg semi-finals for 3rd and 4th, two-leg final |
+| `serie_c_twelve` (Serie C) | cross-group: 12 eligible seeds (2nd–5th of each group) sorted by group position then points, goal difference, goals scored, group letter, club id; seeds 1–4 bye to the quarter-finals; round 1 5v12, 6v11, 7v10, 8v9; quarter-finals and semi-finals pair highest v lowest; final last two; every round two legs (higher seed hosts the second leg), aggregate → extra time → higher seed, no penalties; only the final winner is promoted |
 | `segunda_four_two_leg` (La Liga 2) | two-leg semi-finals 3v6 and 4v5, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
 | `primera_fed_eight` (Primera Federación) | cross-group: the 2nd–5th of each group (8 clubs) into two-leg ties, one from each half of the eligible order, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
 | `segunda_fed_twenty` (Segunda Federación) | cross-group: the 2nd–5th of each group (20 clubs) into two-leg ties, one from each half of the eligible order, two-leg final, no penalties: a level tie after extra time goes to the higher league place |
@@ -1899,12 +1910,18 @@ automatic promotion places:
 - The better-placed club hosts a one-leg match and the second leg of a tie.
 - A level tie goes to extra time (half an hour at a third of the fixture's own
   expected goals) and then to penalties, by the same shootout the Relegation
-  uses. Two brackets are exceptions. Serie B's preliminaries settle level
+  uses. Three brackets are exceptions. Serie B's preliminaries settle level
   games on the higher league place, and a level semi-final goes to the higher
   place after points and goal difference; only a final between two clubs that
-  finished the league on equal points goes to extra time and penalties. Spain's
+  finished the league on equal points goes to extra time and penalties. Serie
+  C's `serie_c_twelve` never takes penalties: a level aggregate goes to extra
+  time, then the higher seed advances. Spain's
   bracket never takes penalties: a level tie goes to extra time, and then the
   higher regular-season place wins.
+- Serie C's per-group play-outs settle on aggregate only: a level aggregate
+  keeps the higher-placed club up, with no extra time and no penalties, and
+  there is no point-gap skip. Each group's 16th plays 19th and 17th plays 18th
+  over two legs; the higher-placed club hosts the second leg ([DR-20261225-19](dr-20261225-19)).
 - Every leg is drawn from the save's seed with the season's own Poisson model,
   so a save settles its brackets the same way every time. A play-off leg is not
   a league fixture and never joins a league table; once the tie is settled it
@@ -1925,10 +1942,22 @@ The five membership and access facts are named and proved in
 [Season geometry constraints](season-geometry-constraints).
 
 The deepest active tier keeps its drop: with no tier below it there is nowhere
-to go, so the National League's bottom four, and Segunda Federación's bottom when
-Spain runs through the fourth tier, simply read `RELEGATED`. That kept membership
+to go, so the National League's bottom four, Serie D's bottom two per group when
+Italy runs through the fourth tier (and Serie C's bottom when `SD` is inactive),
+and Segunda Federación's bottom when Spain runs through the fourth tier, simply
+read `RELEGATED`. That kept membership
 is `C-GEOM-03`, and the equal-size swap is `C-GEOM-04`, in
 [Season geometry constraints](season-geometry-constraints).
+
+**Italy's four-tier swaps.** `SA` ↔ `SB` swaps 3↔3; when `SC3` is active,
+`SB` ↔ `SC3` swaps 4↔4 (three Serie C group winners plus the `serie_c_twelve`
+winner against Serie B's 18–20 plus the play-out loser) and `SC3` ↔ `SD` swaps
+9↔9 (each Serie D group winner against Serie C's three 20th-placed clubs plus
+the six play-out losers). A link runs only when both tiers are active, and each
+pair swaps equal sizes including a U23 replacement promotion. The applied links
+and the six Serie C play-out ties are stored in the settle payload, so a
+reopened save reads the same answer and never applies a swap twice
+([DR-20261225-19](dr-20261225-19)).
 
 The outcome is stamped in the save (`linked_end`), so a reopened season reads the
 same brackets and never shuffles its clubs twice. The next season is the podium's
@@ -2214,14 +2243,23 @@ one cycle — when every competition of the finishing cycle has none.
 and `MAIN MENU` runs one ordered rollover and sets the clock to season 2's first
 fixture ([Multi-season](multi-season)).
 
+Italian group tiers read per group on the podium: Serie C shows each of Girone
+A–C's champion and promotion, the `serie_c_twelve` play-off path from round 1 to
+the final, the six play-outs and the nine relegated clubs; Serie D shows each of
+Girone A–I's champion and promotion plus its closed floor of bottom-two
+`RELEGATED` clubs that stay ([DR-20261225-19](dr-20261225-19)).
+
 ## Out of scope (v1)
 
 Club-manager career, training, live data, mid-season seed refreshes of an
-existing save, and any domestic competition beyond the shipped chains. Serie C
-below Italy's pair, the Tercera Federación below Spain's Segunda Federación, and
+existing save, and any domestic competition beyond the shipped chains. The
+Coppa Italia Serie C and the Serie D Poule Scudetto, and
 a German-style cross-tier Relegation for Italy stay out of scope: Italy's end of
-season is the bracket, the 14-point skip and the 16th–17th play-out, and Spain's
-is the four tiers, their ladders, the permanence play-out and the floor. Below
+season is the four tiers (Serie A, Serie B, Serie C and Serie D), the
+`serie_b_six` bracket and 14-point skip, the 16th–17th play-out, the
+`serie_c_twelve` play-off, the six Serie C play-outs and the Serie D floor
+([DR-20261225-19](dr-20261225-19)); Spain's end of season is the four tiers,
+their ladders, the permanence play-out and the floor. Below
 Brazil and Argentina, Brazil's state championships,
 the Copa do Nordeste and Copa Verde, Série C and D, and Argentina's provincial
 cups, Primera B and Federal A stay out of scope
@@ -2255,9 +2293,9 @@ Nor are CONMEBOL's: a save may run the Copa Libertadores, Copa Sudamericana and
 Recopa Sudamericana beside its leagues and beside UEFA
 ([CONMEBOL club competitions](conmebol)).
 The domestic cups are **not** in this list either: each shipped country's cups and
-supercups run beside its leagues, and the Italian pair ships with the Italian
-pyramid ([Domestic cups and supercups](domestic-cups),
-[DR-20261128-17](dr-20261128-17)).
+supercups run beside its leagues, and the Italian pyramid's cups ship with the
+Italian pyramid through Serie D ([Domestic cups and supercups](domestic-cups),
+[DR-20261128-17](dr-20261128-17), [DR-20261225-19](dr-20261225-19)).
 
 Nor are transfers, club finances or a second season: a save holds contracts,
 registrations, windows, club money and the season rollover beside its football
@@ -2332,3 +2370,10 @@ The A-League Men, J1 League and K League 1 tables project their **live AFC place
 way, from the same ordering and pass-down the 1 August AFC draw uses (New Zealand clubs
 skipped), and name the AFC season they feed (`FEEDS AFC 2027/28`)
 ([AFC Continental Competitions](afc)).
+
+Italian tables project the lower pyramid the same way: an ineligible Serie A
+U23 is marked `FILIAL · NO PROMOTION` (or `U23 · NO PROMOTION`) with the place
+passing down the eligible order, the Serie C table shows the `UP` / `PLO` /
+`PLAY-OUT` / `RELEGATION` bands and a U23 sharing its parent's tier reads
+`COHABITATION DROP` with the reason `SENIOR ENTERED THE TIER`
+([DR-20261225-19](dr-20261225-19)).

@@ -86,8 +86,10 @@ place, disabled with `CUPS NEED A LEAGUE`, and remembers the choice, so
 re-picking a floor does not silently turn cups back on
 ([DR-20261203-10](dr-20261203-10)). A cup needs its country's own active league,
 so a save without `SA` cannot run the Coppa Italia and a save without `ER`
-cannot run the KNVB Beker. The Italian pair needs the Italian pyramid
-([#420](https://github.com/waigore/footballsim/issues/420)) and the Dutch pair
+cannot run the KNVB Beker. The Italian cups need the Italian pyramid (Serie A is
+the minimum active league; Serie C feeds the live preliminary pool and Serie D
+extends the chain) ([#420](https://github.com/waigore/footballsim/issues/420),
+[DR-20261225-19](dr-20261225-19)) and the Dutch pair
 the Dutch pyramid ([#1010](https://github.com/waigore/footballsim/issues/1010)).
 
 Cups are **not** in the league cascade. A player may run the Premier League with
@@ -106,7 +108,7 @@ them (§Season two and later).
 | Carabao Cup | Preliminary: the four lowest League Two clubs; round 1: the remaining 88 EFL clubs; round 2: 11 Premier League clubs not in Europe; round 3: 9 Premier League clubs in Europe |
 | Copa del Rey | Preliminary: real Segunda Federación and Primera Federación clubs first, then fifth-tier stubs, to 20; round 1: 16 La Liga clubs (all except the Supercopa four) + the real La Liga 2, Primera Federación and Segunda Federación clubs, stubs only for any slot left; round 32: the four Supercopa clubs |
 | DFB-Pokal | Round 1: 18 Bundesliga + 18 2. Bundesliga + 4 3. Liga stubs + 24 regional stubs |
-| Coppa Italia | Preliminary: 4 Serie B + 4 Serie C; round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs |
+| Coppa Italia | Preliminary (4 ties, 8 clubs): the 4 lowest Serie B clubs + 4 live Serie C qualifiers from `SC3` (season one: Catania, Potenza, Ravenna and Union Brescia); round 1: 12 Serie A + 16 Serie B; round 16: the eight highest-placed Serie A clubs. 44 clubs, no stub |
 | KNVB Beker | Round 1: 18 Eredivisie + 20 Eerste Divisie + 26 amateur stubs (the real 64-club field, cut to the seed) |
 | Coupe de France | Round 8: 18 Ligue 2 + 74 lower-tier `CDF-*` stubs (the real 92-club field, 46 ties); round of 64: the 18 Ligue 1 clubs join the 46 Round 8 winners |
 | Taça de Portugal | Round 1: 24 lower-tier `POR-*` stubs (12 ties); round 2: 12 winners + 16 Liga Portugal 2 non-reserve clubs (14 ties); round 3: 14 winners + 18 Liga Portugal 1 clubs (32 clubs, 16 ties) |
@@ -186,7 +188,7 @@ half-run draw, and `SKIP` cannot change the outcome.
 | Carabao Cup | Rounds 1–2 split into north and south sections; the lower-division club hosts |
 | Copa del Rey | Early rounds pair the lowest tier with La Liga clubs by region; the lower-division club hosts; Supercopa clubs are a separate pot in the round of 32 and round of 16 |
 | DFB-Pokal | Open draw; an amateur club hosts a professional one where the draw can pair them |
-| Coppa Italia | Seeded Serie A clubs enter the round of 16; the lower-division club hosts |
+| Coppa Italia | Seeded Serie A clubs enter the round of 16; the lower-division club hosts; the preliminary round pairs the 4 lowest Serie B clubs against the 4 Serie C qualifiers |
 | KNVB Beker | Open single-leg knockout; the lower-division club hosts every round; the final is neutral |
 | Copa do Brasil | Open draw; the higher-division club hosts R1–R2 (single leg), two legs from R3; the final is neutral |
 | Copa Argentina | Six single-leg rounds, every round at a **neutral venue**; open draw |
@@ -471,7 +473,7 @@ that just finished ([DR-20261128-36](dr-20261128-36)).
 | Carabao Cup | Preliminary: the four lowest League Two clubs of the finished table; round 1: the Championship, League One and the rest of League Two; round 2: the Premier League clubs not in Europe; round 3: the Premier League clubs in that season's UEFA pools, the next league places filling a short list |
 | Copa del Rey | Round 1: La Liga minus the Supercopa four, beside the real La Liga 2, Primera Federación and Segunda Federación clubs and any stubs that fill the rest; round 32: that season's Supercopa four |
 | DFB-Pokal | Round 1: both Bundesligas beside the 28 stubs |
-| Coppa Italia | Preliminary: the four lowest Serie B clubs beside the four Serie C stubs; round 1: the other twelve Serie A and sixteen Serie B clubs; round 16: the eight highest-placed Serie A clubs |
+| Coppa Italia | Preliminary (4 ties): the 4 lowest eligible Serie B clubs beside the 4 eligible Serie C qualifiers — from each `SC3` group A–C the highest-placed club that was not promoted and is not a U23 side (3), then the best-ranked remaining non-promoted non-U23 `SC3` club across the groups by group position, points, goal difference, goals scored, group letter, club id (1); round 1: the other 12 Serie A and 16 Serie B clubs; round 16: the eight highest-placed Serie A clubs. U23 sides are never eligible: if a U23 reaches Serie B it is excluded from the pool and the next eligible non-promoted `SC3` club enters round 1, keeping the field at 44. When `SC3` is inactive or has no finished season, the four seeded Serie C preliminary clubs (Catania, Potenza, Ravenna, Union Brescia) stay, filling short from the first non-U23 `SC3` clubs by name; an `SA`/`SB`-only save still runs a 44-club Coppa Italia. No `CI` stub remains; `ITALIAN_STUBS` is retired ([DR-20261225-19](dr-20261225-19)) |
 | Croky Cup | Early round: the 18 lower-tier `BEL-*` stubs + the 12 non-U23 Challenger Pro League clubs + the two clubs promoted from the Challenger the previous season; round of 32: the other 16 Pro League clubs |
 | Türkiye Kupası | Round 1: the 16 lower-tier `TUR-*` stubs; round 2: those 8 winners + the 20 1. Lig clubs; round of 32: those 14 winners + the 18 Süper Lig clubs. The field stays 54 |
 | Greek Football Cup | 14 Super League 1 clubs plus 36 clubs from below Super League 1, cut from the finished Super League 2 table and the Gamma Ethniki stub pool. B teams are always left out. Round 1 stays 18 ties. The season-one mix (23 stubs + 13 eligible Super League 2 clubs) can move |
