@@ -21,7 +21,7 @@ screen; desktop and mobile are covered; wiki documents the hub.
 Cups screen with domestic cups off — the Pre-season heading sits below the
 no-cups note and no longer overlaps it:
 
-![Cups screen with pre-season section](images/ux-pr2543-friendlies-cups.png)
+![Cups screen with pre-season section](images/ux-pr2543-league-cups.png)
 
 Friendly Tournament Hub, knockout format (Audi Cup), desktop — host/venue,
 semi-finals, final, third place, scores and winner banner:
