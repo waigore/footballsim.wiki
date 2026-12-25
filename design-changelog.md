@@ -1,3 +1,8 @@
+## DR-20261225-20 — Scotland becomes a four-tier pyramid with SPFL League One and League Two
+- **Change:** Scotland adds SPFL League One (`SL1`) and League Two (`SL2`, closed floor) with 36-matchday quadruple round-robins, an open Championship floor, the `scottish_lower_playoff` four-club cross-tier bracket, and `SCUP` (52) and `SLC` (27) pools built from real lower-tier clubs.
+- **Impact:** Wiki: Season, Domestic cups and supercups, Season geometry constraints, Simulation rules, Home, Design Records, Design Changelog, evidence/issue-2423; code: deferred list (`docs/deferred.md`); registry and proofs land with #2425.
+- **Record:** [DR-20261225-20](dr-20261225-20)
+
 ## DR-20261225-19 — Italy becomes a four-tier pyramid with Serie C and Serie D
 - **Change:** Italy adds Serie C (3×20) and Serie D (9×18, closed floor), a 12-club `serie_c_twelve` promotion play-off, six per-group play-outs, the Serie A U23 filial law and a live 44-club Coppa Italia preliminary pool.
 - **Impact:** Wiki: Season, Domestic cups and supercups, Finances, Registration and associations, Season geometry constraints, Simulation rules, Home, Design Records, Design Changelog; code: Italy pyramid links/rules, `LeagueItalyLadder`, `LeagueItalyPyramid`, regional groups, `LeagueCupPoolItaly`, season archive group id, market eligibility, UX group tabs/U23 tags/podium/rules sheet, seed and shipped counts.

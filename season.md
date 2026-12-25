@@ -13,7 +13,7 @@ mechanics source of truth; the screens live in
 
 | Owner | Holds |
 |-------|-------|
-| Shipped game | `data/pl_seed.sqlite` — sixty leagues across twenty-six nations (1,332 league clubs) in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish and Swedish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)). Italy runs a four-tier pyramid: Serie A, Serie B (20 each), Serie C (3×20, 38 matchdays) and Serie D (9×18, 34 matchdays, closed floor), with 262 Italian clubs, four Serie A U23 sides in Serie C and a live Coppa Italia preliminary pool ([DR-20261225-19](dr-20261225-19)) |
+| Shipped game | `data/pl_seed.sqlite` — sixty leagues across twenty-six nations (1,332 league clubs) in the seed (the English, Spanish, German, Italian, Dutch, French, Portuguese, Belgian, Scottish, Turkish, Greek, Czech, Austrian, Norwegian, Danish and Swedish pyramids, the Brazilian, Argentine, Colombian, Uruguayan, Ecuadorian and Chilean pairs, Australia's A-League Men, Japan's J1 and J2 Leagues, and South Korea's K League 1 and 2), their cups and supercups with cup-pool stubs, the 2026-27 snapshot calendars and the 2026 South American ones. Turkey is the twelfth nation: Süper Lig, 1. Lig, the Türkiye Kupası and the January Süper Kupa ([DR-20261220-02](dr-20261220-02)). Greece is the thirteenth nation: Super League 1, Super League 2, the Greek Football Cup and the Greek Super Cup ([DR-20261217-03](dr-20261217-03)). Czechia is the fourteenth nation: Chance Liga, Chance Národní Liga and the MOL Cup, and no Super Cup ([DR-20261217-04](dr-20261217-04)). Austria is the fifteenth nation: the Austrian Bundesliga, 2. Liga and the ÖFB-Cup, with a full-points 6/6 split, a Conference League play-off and no Supercup ([DR-20261221-02](dr-20261221-02)). Poland is the sixteenth nation: Ekstraklasa, I liga, the Puchar Polski and the Superpuchar Polski ([DR-20261221-01](dr-20261221-01)). Norway is the seventeenth nation: Eliteserien, OBOS-ligaen and the NM Cupen, with the leagues on a calendar-year cycle ([DR-20261219-01](dr-20261219-01)). Colombia, Uruguay, Ecuador and Chile each add a calendar-year pair and a domestic cup, bringing playable South America to six nations ([DR-20261222-05](dr-20261222-05)). Denmark joins with the 3F Superliga, Betinia Liga and DBU Pokalen, with a full-points 6/6 split in both leagues, a dynamic European play-off and no Super Cup ([DR-20261223-01](dr-20261223-01)). Sweden joins with Allsvenskan and Superettan on an April–November calendar year, a two-stage play-off and the August–May Svenska Cupen, with no Super Cup ([DR-20261223-03](dr-20261223-03)). Italy runs a four-tier pyramid: Serie A, Serie B (20 each), Serie C (3×20, 38 matchdays) and Serie D (9×18, 34 matchdays, closed floor), with 262 Italian clubs, four Serie A U23 sides in Serie C and a live Coppa Italia preliminary pool ([DR-20261225-19](dr-20261225-19)). Scotland runs a four-tier pyramid: Scottish Premiership (12), Championship, League One and League Two (10 each), with the Championship floor open to League One and a four-club SPFL lower play-off ([DR-20261225-20](dr-20261225-20)) |
 | Each named save (`user://saves/<slug>.sqlite`) | the seed's identity and rules only — `competition`, `club`, `competition_member`, `player`, non-snapshot `metadata` keys — plus the classified starting-prior tables (`club_zone`, `uefa_access_rank`, `conmebol_club_ranking`, `afc_club_order`, `uefa_club_prior`, `uefa_association_prior`, `uefa_rank_prior`, `promedio_prior`), `save_meta`, `save_competition`, `league_rules` (one row per active competition), and every simulated season table: `league_fixture`, `match_event`, `league_table`, `league_player_stat`, `league_absence`, `league_discipline`, `goal_highlight`, `league_interest`, `player_interest`, `player_interest_update`, `player_form` and the archive, contract, market, finance, job and development tables. Never `table_row`, `fixture`, `season_stat`, `career_stat`, `sim_player_stat`, `sim_club_stat`, nor `metadata` keys `snapshot_date`, `source`, `ratings_source` |
 
 The shipped snapshot is a **reading**, not a finished season: its table is the
@@ -459,7 +459,7 @@ CI.
 | Mode | Build |
 |------|-------|
 | Real | At Season 1 creation, each active competition reads its shipped snapshot pairings and dates from the seed (before the save file is written) and installs them as unplayed `league_fixture` rows; the `fixture` table is never kept in the save. A gameweek is the weekend it was played on: dates are walked oldest first, a whole date joins one round, and the round closes when it holds ten games or a club would play twice ([DR-20261126-03](dr-20261126-03)). From Season 2, a real-mode save generates fresh schedules (`generated`) from each division's live club list. |
-| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. A calendar-year competition (Norway's pair) spreads the same double round-robin from March to November. The Championship plays a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). |
+| Generated | A double round robin per competition (each club home and away against every other in its own league) over the saved window, mostly Saturdays from mid-August to late May, with `midweek_matchdays` rounds moved to a Wednesday. A calendar-year competition (Norway's pair) spreads the same double round-robin from March to November. The Championship, League One and League Two play a quadruple round robin (36 matchdays), and the Premiership plays its 33 pre-split rounds here; the five post-split rounds are generated from the locked MD 33 table (§Scottish place bands). |
 
 Kick-off times are 12:30, 15:00 and 17:30, assigned in order within a date.
 They are presentation only: a kick-off time never decides a collision, and a
@@ -641,7 +641,7 @@ Spanish pyramid through Segunda Federación ([DR-20261128-33](dr-20261128-33),
 [DR-20261206-03](dr-20261206-03)), the Dutch pair, the French pair (Ligue 1 over
 Ligue 2), the Portuguese pair (Liga Portugal 1 over Liga Portugal 2, #1363), the
 Belgian pair (Belgian Pro League over Challenger Pro League, #1383), the
-Scottish pair (Scottish Premiership over Scottish Championship, #1485), the
+Scottish pyramid through League Two (#1485; [DR-20261225-20](dr-20261225-20)), the
 Greek pair (Super League 1 over Super League 2, #1886), the
 Czech pair (Chance Liga over Chance Národní Liga, #1892), the Austrian pair
 (Austrian Bundesliga over 2. Liga, #1897) and the Polish pair
@@ -664,7 +664,7 @@ next to another.
 | France | Ligue 1 · Ligue 2 (18 each; AS Monaco counts as French) |
 | Portugal | Liga Portugal 1 · Liga Portugal 2 (18 each; Benfica B and Porto B are reserves) |
 | Belgium | Belgian Pro League (18) · Challenger Pro League (16; Club NXT, Jong Genk, Jong KAA Gent and RSCA Futures are U23 sides) |
-| Scotland | Scottish Premiership (12) · Scottish Championship (10) |
+| Scotland | Scottish Premiership (12) · Scottish Championship · League One · League Two (10 each) |
 | Turkey | Süper Lig (18) · 1. Lig (20) |
 | Greece | Super League 1 (14) · Super League 2 (16; PAOK B, Olympiacos B and Asteras Tripolis B are reserves) |
 | Czechia | Chance Liga (16) · Chance Národní Liga (16; Slavia Prague B and Baník Ostrava B are reserves) |
@@ -945,8 +945,12 @@ modelled. The house Challenger also ships 16 clubs / 30 matchdays (the real
 
 | Competition | Automatic up | Play-off | Automatic down |
 |-------------|-------------:|----------|----------------|
-| Scottish Premiership (`SPL`) | — | 11th enters the Premiership play-off final | 12th → Scottish Championship |
-| Scottish Championship (`SCH`) | 1st | 2nd–4th enter the SPFL play-off ladder | none: 9th–10th read `RELEGATED` only |
+| Scottish Premiership (`SPL`) | — | 11th enters the Premiership play-off final | 12th → Scottish Championship (`SCH`) |
+| Scottish Championship (`SCH`) | 1st | 2nd–4th enter the SPFL play-off ladder; 9th enters the lower play-off bracket as #1 seed | 10th → SPFL League One (`SL1`) |
+| SPFL League One (`SL1`) | 1st → `SCH` | 2nd–4th enter the lower play-off bracket; 9th enters the `SL1`↔`SL2` lower play-off bracket as #1 seed | 10th → SPFL League Two (`SL2`) |
+| SPFL League Two (`SL2`) | 1st → `SL1` | 2nd–4th enter the `SL1`↔`SL2` lower play-off bracket | closed floor of 1: 10th reads `RELEGATED` only |
+
+The chain runs **Scottish Premiership (12) → Scottish Championship (10) → SPFL League One (10) → SPFL League Two (10)**, and a save may run any contiguous top-down slice. A band whose lower tier is inactive is provisional: with League One off, `SCH` 9th–10th stay put and no lower bracket runs; with League Two off, `SL1` 9th–10th stay put and no lower bracket runs ([DR-20261225-20](dr-20261225-20)).
 
 The Premiership is a **12-club, 38-matchday 33+5 split**. Matchdays 1–33 are a
 triple round robin (198 fixtures; every pair meets three times, 2H/1A or 1H/2A,
@@ -969,10 +973,18 @@ list. Both modes carry the split across rollovers: a new season clears the lock
 and installs a fresh 33 pre-split rounds. The 12th goes down directly; 11th
 enters the SPFL play-off final and stays up if it wins.
 
-The Championship is a **10-club, 36-matchday quadruple round robin** (exact
-2H/2A per opponent, 18H/18A per club). 1st is promoted; 2nd–4th enter the
-**SPFL four-club play-off ladder**. A closed floor: 9th–10th read `RELEGATED`
-only, because League One and League Two are cup stubs.
+The Championship, League One and League Two are each a **10-club, 36-matchday
+quadruple round robin** (exact 2H/2A per opponent, 18H/18A per club, 180
+fixtures). 1st is promoted; 2nd–4th enter that tier's play-offs (the
+Championship's SPFL play-off ladder; the lower play-off bracket for League One
+and League Two). The Championship's 10th goes down to League One and its 9th
+enters the lower play-off bracket; League One's 10th goes down to League Two and
+its 9th enters the lower play-off bracket as #1 seed; League Two sits on a
+**closed floor of one**, so its 10th reads `RELEGATED` only and stays in the
+tier. The 20 new League One and League Two clubs replace the old cup stubs,
+leaving only the 10 Highland and Lowland clubs as stubs. Season one uses real
+`sco.3` and `sco.4` fixtures where available, else generated calendars; both
+modes carry across rollovers.
 
 **The SPFL play-off ladder (`scottish_playoff`).** Quarter-final: `SCH` 3rd v
 4th, two legs with 3rd hosting the second. Semi-final: the winner v `SCH` 2nd,
@@ -981,6 +993,17 @@ with `SPL` 11th hosting the second. No away goals; a level aggregate plays 30
 minutes of extra time, then penalties. Only a Championship winner's promotion is
 added to the automatic swap, so a Premiership 11th that wins stays put.
 
+**The SPFL lower play-off (`scottish_lower_playoff`).** Each adjacent pair with
+both tiers active runs a four-club, two-legged cross-tier bracket (`SCH` 9th
+with `SL1` 2nd–4th; `SL1` 9th with `SL2` 2nd–4th). Seeds: the upper tier's 9th
+is #1, the lower tier's 2nd #2, its 3rd #3 and its 4th #4. Semi-final 1 is #1 v
+#4 and semi-final 2 is #2 v #3, each over two legs with the lower seed hosting
+the first leg and the higher seed the second. The two winners meet in a two-leg
+final, the higher seed hosting the second leg. No away goals; a level aggregate
+plays 30 minutes of extra time, then penalties. A lower-tier winner swaps with
+the upper tier's 9th (one up, one down); if the upper tier's 9th wins, no swap.
+The bracket is skipped with no swap when either tier is inactive.
+
 The Premiership ships **2 / 0 / 2** Europe at frozen rank 14: 1st to the UCL
 play-off (champions path), 2nd to UCL second qualifying round (league path), the
 Scottish Cup winner to the UEL third qualifying main path, and 3rd–4th to the
@@ -988,8 +1011,11 @@ Conference League second qualifying main path. No `playoff` slot. Scotland plays
 **no Super Cup**; the Scottish Cup and Scottish League Cup are its only cups.
 
 **A known simplification.** The game keeps its house European tiebreaker and
-per-competition yellow-card table (`SPL` MD 19/32/38; `SCH` MD 19/32/36). Real
-SPFL tiebreak differences are noted here rather than implemented.
+per-competition yellow-card table (`SPL` MD 19/32/38; `SCH`, `SL1` and `SL2` MD
+19/32/36). Real SPFL tiebreak differences are noted here rather than
+implemented. Tier 5 (Highland & Lowland Leagues) stays cup stubs only, and the
+SPFL Pyramid Play-off, Scottish Challenge Cup and Scottish League Cup group
+stage stay out of scope ([DR-20261225-20](dr-20261225-20)).
 
 ### Turkish place bands (2026/27)
 
@@ -1895,6 +1921,7 @@ automatic promotion places:
 |--------|-------|
 | `six_two_leg` (Championship) | one-leg eliminators 5v8 and 6v7 at the higher place, two-leg semi-finals for 3rd and 4th (the higher place hosts the second leg), one-off final |
 | `four_two_leg` (League One, League Two) | two-leg semi-finals 3v6 and 4v5, one-off final |
+| `scottish_lower_playoff` (League One, League Two) | four-club two-leg cross-tier bracket: upper 9th (#1) v lower 4th (#4) and lower 2nd (#2) v lower 3rd (#3), the lower seed hosting leg 1; two-leg final, the higher seed hosting leg 2; aggregate, then extra time, then penalties, no away goals; a lower-tier win swaps one club each way, an upper-9th win swaps none; skipped when either tier is inactive |
 | `six_one_leg` (National League) | one-leg eliminators 5v6 and 4v7, one-leg semi-finals, one-off final |
 | `serie_b_six` (Serie B) | one-leg preliminaries 5v8 and 6v7 at the higher place, two-leg semi-finals for 3rd and 4th, two-leg final |
 | `serie_c_twelve` (Serie C) | cross-group: 12 eligible seeds (2nd–5th of each group) sorted by group position then points, goal difference, goals scored, group letter, club id; seeds 1–4 bye to the quarter-finals; round 1 5v12, 6v11, 7v10, 8v9; quarter-finals and semi-finals pair highest v lowest; final last two; every round two legs (higher seed hosts the second leg), aggregate → extra time → higher seed, no penalties; only the final winner is promoted |
@@ -2284,7 +2311,10 @@ omitted, and there is no Danish Super Cup
 ([DR-20261223-01](dr-20261223-01)). Sweden's Ettan and below stay cup stubs
 only, the Ettan v Superettan 13th/14th play-off and Svenska Cupen's winter group
 stage are not played, the deciding play-off for exact ties is omitted, and there
-is no Swedish Super Cup ([DR-20261223-03](dr-20261223-03)).
+is no Swedish Super Cup ([DR-20261223-03](dr-20261223-03)). Scotland's tier 5
+Highland and Lowland Leagues stay cup stubs only, the SPFL Pyramid Play-off is
+not played, and the Scottish Challenge Cup and Scottish League Cup group stage
+stay out of scope; the house tiebreak and yellow-card table stay.
 
 The UEFA club competitions are **not** in this list: a save may run the Champions
 League, Europa League and Conference League beside its domestic leagues on the
