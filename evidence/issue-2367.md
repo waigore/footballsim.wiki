@@ -142,5 +142,5 @@ GEOMETRY_AUDIT OK screens=6 findings=0
 - The `SVC` cup view adds the existing qualification-line helper for Sweden; no Super Cup
   exists for Sweden, and the seeded Strawberry Arena final venue flows through
   `CupHosting`.
-- The UX catalogue screenshots were taken with the CI live-capture command so their
-  SHA-256 matches the PR gate's captures.
+- The UX catalogue screenshots are the CI `ux-vlm-shots` artifact from the PR run so
+  their SHA-256 matches the PR gate's live captures.
