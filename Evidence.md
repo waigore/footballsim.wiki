@@ -6,6 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2668 Cold-open query ceiling ratchet (3 lowered ceilings) | in progress (PR #2669) | [evidence/issue-2668](evidence/issue-2668) |
 | #2656 CI tier 2: gate failed on main | ready for review (merged PR #2657) | [evidence/issue-2656](evidence/issue-2656) |
 | #2640 CI tier 2: gate failed on main | ready for review (merged PRs #2642, #2643; tier-2 green on main) | [evidence/issue-2640](evidence/issue-2640) |
 | #2638 Cold-open query ceiling ratchet (4 lowered ceilings) | ready for review (merged PR #2639) | [evidence/issue-2638](evidence/issue-2638) |
