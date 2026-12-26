@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2559
 - Parent container: https://github.com/waigore/footballsim/issues/2555
-- PRs: https://github.com/waigore/footballsim/pull/2665 (merged), https://github.com/waigore/footballsim/pull/2667 (review fixes)
+- PRs: https://github.com/waigore/footballsim/pull/2665 (merged), https://github.com/waigore/footballsim/pull/2667 (merged, review fixes)
 - Platform(s) exercised: Linux headless Godot 4.7.2 tests at desktop 1280×760 and phone 411×914 layout widths; Linux Xvfb Godot 4.7.2 captures at 1600×900 desktop and touch-layout phone; CI Linux/xvfb live UX catalogue captures at 1600×900
 
 ## Expected
@@ -50,10 +50,15 @@ $ gd-tools test tests/test_league_ui_table.gd tests/test_league_ui.gd
 Total 34, Passed 34, Failed 0, Duration 128.93s
 [OK] All 34 test(s) passed.
 
+$ gd-tools test tests/test_league_cup_ui.gd
+Total 13, Passed 13, Failed 0, Duration 57.53s
+[OK] All 13 test(s) passed.
+
 CI-impacted tier-1 suites (14): all green locally.
 python3 tools/lint/lint_pr_size.py --base origin/main --estimate
 PR size: 4 files (max 64), 81 churn (max 2880), 14 suites (max 80)
 estimate: under cap — OK to open one PR for this diff
+PR #2667 CI: static-lints, constraints-lint, tests (2 shards + 80% patch), tests-plan, build, e2e-smoke, ux-vlm, ai-bench-report all green.
 ```
 
 ### Repository gates
@@ -212,4 +217,4 @@ GEOMETRY_AUDIT OK screens=8 findings=0
 - UX catalogue screenshots above were refreshed from the CI live captures so the
   Published Evidence SHA-256 matches the PR gate's capture.
 - PR #2665 merged 2026-12-26; review returned it to `todo` for the three fixes above.
-- PR #2667 carries the review fixes and refreshes the Swiss table screenshots; awaiting review.
+- PR #2667 merged 2026-12-26 (squash f7f181fe); review fixes verified, ready for review.
