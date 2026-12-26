@@ -6,6 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2367 UX: Sweden on every nation, calendar-year league, play-off, cup, Europe and registration surface | in progress (PR open) | [evidence/issue-2367](evidence/issue-2367) |
 | #2670 CI tier 2: gate failed on main | ready for review (merged PRs #2672, #2674, #2675; tier-2 green on branch) | [evidence/issue-2670](evidence/issue-2670) |
 | #2365 Sim: Swedish calendar-year pyramid, play-off, Svenska Cupen, homegrown rule, cross-cycle UEFA access | ready for review (merged PRs #2679, #2680) | [evidence/issue-2365](evidence/issue-2365) |
 | #2668 Cold-open query ceiling ratchet (3 lowered ceilings) | ready for review (merged PR #2669) | [evidence/issue-2668](evidence/issue-2668) |
