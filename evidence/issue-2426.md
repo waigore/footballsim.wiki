@@ -2,8 +2,8 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2426
 - Parent container: https://github.com/waigore/footballsim/issues/2422
-- PRs: https://github.com/waigore/footballsim/pull/2650
-- Platform(s) exercised: Linux headless Godot 4.7.2 tests at desktop 1280×760 and phone 411×914 layout widths; Linux/xvfb Godot 4.7.2 live UX catalogue captures at 1600×900
+- PRs: https://github.com/waigore/footballsim/pull/2650 (merged)
+- Platform(s) exercised: Linux headless Godot 4.7.2 tests at desktop 1280×760 and phone 411×914 layout widths; CI Linux/xvfb Godot 4.7.2 live UX catalogue captures at 1600×900
 
 ## Expected
 
