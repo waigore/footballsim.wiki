@@ -6,63 +6,35 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2558 Sim: Swiss pyramid, 33+5 split, Barrage, 64-club cup pool, Vaduz exclusion & SUI UEFA access | ready for review (merged PR #2663) | [evidence/issue-2558](evidence/issue-2558) |
-| #2557 Data: Swiss SSL/SCL, 64-club Swiss Cup, market rules and SUI UEFA access | ready for review (merged PR #2659) | [evidence/issue-2557](evidence/issue-2557) |
-| #2422 Scottish lower leagues: SPFL League One & League Two + play-offs (container; covers #2423–#2426) | ready for review (all four sub-issues resolved; merged PRs #2433, #2441, #2645, #2648, #2650, #2653, #2654; DR-20261225-20) | [evidence/issue-2422](evidence/issue-2422) |
-| #2426 UX: SPFL League One & League Two across setup, tables, play-offs, cups and encyclopedia | ready for review (merged PRs #2650, #2654) | [evidence/issue-2426](evidence/issue-2426) |
-| #2425 Sim: Scottish 4-tier pyramid, SPFL lower play-off bracket, cup pools and C-GEOM-30 | ready for review (merged PRs #2648, #2653) | [evidence/issue-2425](evidence/issue-2425) |
-| #2423 Wiki: SPFL League One, League Two, lower play-offs and updated cup pools | ready for review (merged PR #2645; DR-20261225-20) | [evidence/issue-2423](evidence/issue-2423) |
 | #2656 CI tier 2: gate failed on main | ready for review (merged PR #2657) | [evidence/issue-2656](evidence/issue-2656) |
 | #2640 CI tier 2: gate failed on main | ready for review (merged PRs #2642, #2643; tier-2 green on main) | [evidence/issue-2640](evidence/issue-2640) |
 | #2638 Cold-open query ceiling ratchet (4 lowered ceilings) | ready for review (merged PR #2639) | [evidence/issue-2638](evidence/issue-2638) |
 | #2629 Cold-open query ceiling ratchet (1 new surface, 3 lowered ceilings) | ready for review (merged PR #2630) | [evidence/issue-2629](evidence/issue-2629) |
-| #2552 Sticky CI tier-2 gate (sql-loops, query-ceilings, movement-final) | ready for review (merged PRs #2619, #2627; tier-2 green on main) | [evidence/issue-2552](evidence/issue-2552) |
-| #2556 Wiki: Swiss Super League / Challenge League, split, Barrage, Swiss Cup, Vaduz & UEFA rank-17 | ready for review (wiki only; DR-20261225-21) | [evidence/issue-2556](evidence/issue-2556) |
-| #2586 Wiki: Italian 4-tier pyramid, Serie C 3×20 / Serie D 9×18, U23 filial rules and Coppa Italia pool | ready for review (wiki only; DR-20261225-19) | [evidence/issue-2586](evidence/issue-2586) |
-| #2534 Custom club editor fixes and polish (container; covers #2525, #2527, #2529, #2530, #2531, #2532, #2539, #2540) | ready for review (all eight sub-issues closed) | [evidence/issue-2534](evidence/issue-2534) |
-| #2533 Custom club & competition editors save and return to the list with a confirmation banner | ready for review (merged PRs #2622, #2636) | [evidence/issue-2533](evidence/issue-2533) |
-| #2611 Club-colour accented Club, Player, and Manager wiki pages (container; covers #2612–#2613) | ready for review (merged PRs #2615, #2631) | [evidence/issue-2611](evidence/issue-2611) |
-| #2612 Contrast-safe club accent palette and Option B theming for Club wiki pages | ready for review (merged PR #2615; tests #2631) | [evidence/issue-2612](evidence/issue-2612) |
 | #2613 Align Player and Manager wiki page accenting to live current club | ready for review (merged #2615; tests #2631) | [evidence/issue-2613](evidence/issue-2613) |
+| #2612 Contrast-safe club accent palette and Option B theming for Club wiki pages | ready for review (merged PR #2615; tests #2631) | [evidence/issue-2612](evidence/issue-2612) |
+| #2611 Club-colour accented Club, Player, and Manager wiki pages (container; covers #2612–#2613) | ready for review (merged PRs #2615, #2631) | [evidence/issue-2611](evidence/issue-2611) |
 | #2607 Watch briefing exits and Auto-advance pauses land on Today's Fixtures | ready for review (merged PR #2614) | [evidence/issue-2607](evidence/issue-2607) |
 | #2578 Debug captures during a highlight replay save a wrong clock trace | ready for review (merged PR #2610) | [evidence/issue-2578](evidence/issue-2578) |
-| #2538 Club editor: explain manager personality controls | ready for review (merged PRs #2554, #2620) | [evidence/issue-2538](evidence/issue-2538) |
-| #2581 Deterministic bottom-band CI check (registry lint + geometry test) | ready for review (merged PR #2597) | [evidence/issue-2581](evidence/issue-2581) |
-| #2580 Shared reserved bottom band and moving pages out of it | ready for review (merged PR #2597) | [evidence/issue-2580](evidence/issue-2580) |
-| #2579 Capture-mode banner: bottom centre and hidden while dragging | ready for review (merged PR #2597) | [evidence/issue-2579](evidence/issue-2579) |
-| #2577 Reserved bottom band clear on every page + capture banner relocation (container; covers #2579–#2581) | ready for review (merged PR #2597) | [evidence/issue-2577](evidence/issue-2577) |
-| #2576 Fade out-of-play balls out in the run-off and back in on the restart spot | ready for review (merged PR #2593) | [evidence/issue-2576](evidence/issue-2576) |
-| #2568 | ready for review | [evidence/issue-2568](evidence/issue-2568) |
-| #2562 Non-match text inputs, search dropdown, and row labels are not vertically centered | ready for review (merged PR #2591) | [evidence/issue-2562](evidence/issue-2562) |
-| #2553 Compact nation-grouped league picker on Set up teams of interest | ready for review (merged PR #2584) | [evidence/issue-2553](evidence/issue-2553) |
-| #2541 Surface custom club placement on the New League screen | ready for review (PR #2550) | [evidence/issue-2541](evidence/issue-2541) |
-| #2540 Custom club editor Squad step master-detail roster editor, filters, sorting and Player Inspector | ready for review (merged PR #2590) | [evidence/issue-2540](evidence/issue-2540) |
+| #2558 Sim: Swiss pyramid, 33+5 split, Barrage, 64-club cup pool, Vaduz exclusion & SUI UEFA access | ready for review (merged PR #2663) | [evidence/issue-2558](evidence/issue-2558) |
+| #2557 Data: Swiss SSL/SCL, 64-club Swiss Cup, market rules and SUI UEFA access | ready for review (merged PR #2659) | [evidence/issue-2557](evidence/issue-2557) |
+| #2552 Sticky CI tier-2 gate (sql-loops, query-ceilings, movement-final) | ready for review (merged PRs #2619, #2627; tier-2 green on main) | [evidence/issue-2552](evidence/issue-2552) |
 | #2539 Trackpad pan scrolling, form scrollbars and scroll-to-new-player | ready for review (merged PRs #2583, #2625, #2628) | [evidence/issue-2539](evidence/issue-2539) |
-| #2537 Team page academy block explains grades and their effect | ready for review (merged PR #2560) | [evidence/issue-2537](evidence/issue-2537) |
+| #2538 Club editor: explain manager personality controls | ready for review (merged PRs #2554, #2620) | [evidence/issue-2538](evidence/issue-2538) |
 | #2536 Academy grade effect helper + wizard step (grade words, meanings, live effects) | ready for review (merged PRs #2560, #2634) | [evidence/issue-2536](evidence/issue-2536) |
 | #2535 Academy grades explain their meaning and live effect (container; covers #2536–#2537) | ready for review (PRs #2560, #2634) | [evidence/issue-2535](evidence/issue-2535) |
+| #2534 Custom club editor fixes and polish (container; covers #2525, #2527, #2529, #2530, #2531, #2532, #2539, #2540) | ready for review (all eight sub-issues closed) | [evidence/issue-2534](evidence/issue-2534) |
+| #2533 Custom club & competition editors save and return to the list with a confirmation banner | ready for review (merged PRs #2622, #2636) | [evidence/issue-2533](evidence/issue-2533) |
 | #2532 Colour pickers and up to 3 away kits in the custom club editor | ready for review (merged PRs #2608, #2621) | [evidence/issue-2532](evidence/issue-2532) |
 | #2531 Manager Date of birth uses an inline Gregorian calendar picker | ready for review (merged PRs #2606, #2617) | [evidence/issue-2531](evidence/issue-2531) |
 | #2530 Custom club Stature step shows league-neutral finance descriptors | ready for review (merged PRs #2582, #2616, #2623) | [evidence/issue-2530](evidence/issue-2530) |
 | #2529 Move Squad after Stature and follow the club's stature | ready for review (merged PRs #2547, #2620) | [evidence/issue-2529](evidence/issue-2529) |
-| #2527 Custom club editor shows full nation name and code in Nation fields | ready for review (PR #2561) | [evidence/issue-2527](evidence/issue-2527) |
-| #2525 Custom club & competition editor band clearance and CI enforcement | ready for review (merged #2545) | [evidence/issue-2525](evidence/issue-2525) |
-| #2523 Cold-open query ceiling ratchet (2 new surfaces, 23 lowered ceilings) | ready for review (merged PR #2549) | [evidence/issue-2523](evidence/issue-2523) |
-| #2487 One 24-unit trailing gap at the end of every scrolling sheet body | ready for review (merged #2518) | [evidence/issue-2487](evidence/issue-2487) |
-| #2484 Move display currency selector from club pages to Settings | ready for review (merged #2496) | [evidence/issue-2484](evidence/issue-2484) |
-| #2483 Open competition hubs from fixture-group headers | ready for review (merged #2520) | [evidence/issue-2483](evidence/issue-2483) |
-| #2482 Friendly tournament hub for pre-season cups and tours | ready for review (merged #2520, #2543, #2563) | [evidence/issue-2482](evidence/issue-2482) |
-| #2481 Competition hub navigation and Friendly Tournament Hub (container; covers #2482, #2483) | ready for review (merged #2520, #2543, #2563) | [evidence/issue-2481](evidence/issue-2481) |
 | #2477 Match: natural pass cadence, pressure release and 1000-1400 pass envelope | ready for review (merged #2501, #2522, #2633; all gates green) | [evidence/issue-2477](evidence/issue-2477) |
-| #2476 League saves are pure simulation: snapshot tables and provenance stripped, sim-only encyclopedia and valuation | ready for review (PRs #2480, #2488, #2498, #2499, #2505 merged) | [evidence/issue-2476](evidence/issue-2476) |
+| #2426 UX: SPFL League One & League Two across setup, tables, play-offs, cups and encyclopedia | ready for review (merged PRs #2650, #2654) | [evidence/issue-2426](evidence/issue-2426) |
+| #2425 Sim: Scottish 4-tier pyramid, SPFL lower play-off bracket, cup pools and C-GEOM-30 | ready for review (merged PRs #2648, #2653) | [evidence/issue-2425](evidence/issue-2425) |
+| #2423 Wiki: SPFL League One, League Two, lower play-offs and updated cup pools | ready for review (merged PR #2645; DR-20261225-20) | [evidence/issue-2423](evidence/issue-2423) |
+| #2422 Scottish lower leagues: SPFL League One & League Two + play-offs (container; covers #2423–#2426) | ready for review (all four sub-issues resolved; merged PRs #2433, #2441, #2645, #2648, #2650, #2653, #2654; DR-20261225-20) | [evidence/issue-2422](evidence/issue-2422) |
 | #2420 Custom competitions: New League selection, Hub drift notice and end-to-end drive | ready for review (merged #2528, #2599) | [evidence/issue-2420](evidence/issue-2420) |
-| #2417 Custom competition setups: bootstrap, participant install, tier replacement, rollover and load checks | ready for review (merged #2491, #2516) | [evidence/issue-2417](evidence/issue-2417) |
 | #2414 Custom competition setups (container) | ready for review (merged #2528, #2599; all six sub-issues done) | [evidence/issue-2414](evidence/issue-2414) |
-| #2360 UX: Denmark on every nation, league, play-off, cup and Europe surface | ready for review (merged #2511, #2513, #2514) | [evidence/issue-2360](evidence/issue-2360) |
-| #2359 Sim: Danish pyramid, 6/6 splits, European play-off, DBU Pokalen, tiebreaks, UEFA DEN access | ready for review (merged #2495, #2500, #2502, #2504, #2506, #2507, #2509, #2510, #2516; re-verified 2026-12-25) | [evidence/issue-2359](evidence/issue-2359) |
-| #2358 Data: Danish Superliga/Betinia Liga seed, DBU Pokalen, market rules and DEN UEFA entrants | ready for review (merged #2374, #2522; re-verified 2026-12-25) | [evidence/issue-2358](evidence/issue-2358) |
-| #2357 Wiki: Danish Superliga / Betinia Liga, split, European play-off, DBU Pokalen, UEFA rank-16 | ready for review (wiki DR-20261223-01) | [evidence/issue-2357](evidence/issue-2357) |
-| #2356 Denmark: Danish leagues through Betinia Liga + DBU Pokalen + UEFA (container; covers #2357–#2360) | ready for review (all four sub-issues closed) | [evidence/issue-2356](evidence/issue-2356) |
 
 ## UX playtest runs
 
