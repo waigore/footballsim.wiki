@@ -1,7 +1,7 @@
 # Evidence — issue #2365
 
 - Issue: https://github.com/waigore/footballsim/issues/2365
-- PR: https://github.com/waigore/footballsim/pull/2673 (open, auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/2679 and https://github.com/waigore/footballsim/pull/2680 (both merged)
 - Platform(s) exercised: Linux headless Godot 4.7.2 test harness (shared desktop/mobile sim code)
 
 ## Expected
@@ -10,11 +10,11 @@ Simulate Swedish football: Allsvenskan (`ASV`) and Superettan (`SUP`) on the Apr
 ## Proof
 ### Runtime tests
 ```text
-gd-tools test tests/test_sweden_rules.gd tests/test_season_geometry_constraints.gd
-=> 41 passed
+gd-tools test tests/test_sweden_rules.gd
+=> 13 passed (cup pool, cycle rollover, homegrown, bench, ladder, play-off)
 
-gd-tools test tests/test_sweden_cycle.gd
-=> 8 passed (two-cycle December rollover, UEFA handoff, deterministic save/load)
+gd-tools test tests/test_season_geometry_constraints.gd
+=> 32 passed
 
 gd-tools test tests/test_market_constraints.gd tests/test_season_geometry_constraints.gd
 => 57 passed
@@ -62,7 +62,7 @@ python tools/ci/select_impacted_tests.py --check-complete
 => graph impact complete (1131 .gd files, 4 hubs)
 
 python tools/lint/lint_pr_size.py --base origin/main --estimate
-=> 32 files (max 64), 1349 churn (max 2880), 80 suites (max 80) — under cap
+=> PR #2679: 26 files, 57 impacted suites; PR #2680: 14 files, 40 impacted suites — both under cap
 ```
 
 ## Notes
@@ -71,4 +71,4 @@ python tools/lint/lint_pr_size.py --base origin/main --estimate
 - SvFF matchday homegrown rule is enforced by `MarketSweden` in AI lineup selection (`LineupSheetCap`), bench naming (`MatchBenchSheet` via league bench rules), and lineup constraints; seeded fuzz tail proves legal sheets and the drafting ceiling.
 - Formal: `C-ELIG-23` (A, B) and `C-GEOM-31` (A, plant `sweden_playoff_geometry`, `GeometrySwedenScopes`) registered in JSON + prose mirror + ownership + listing; `C-ROLL-01` wording updated for the Swedish calendar year; existing Alloy drift gates stay green.
 - Wiki sub-issue #2368 is resolved; UI surfaces belong to UX sub-issue #2367.
-- Sim-only issue: no UI screenshots needed; PR #2673 carries the sim/formal changes.
+- Sim-only issue: no UI screenshots needed; landed as merged PRs #2679 (cycle/cup/UEFA/market) and #2680 (play-off/homegrown/C-GEOM-31), split to keep tier-1 shards under the 8-minute wall.
