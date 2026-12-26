@@ -6,7 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2557 Data: Swiss SSL/SCL, 64-club Swiss Cup, market rules and SUI UEFA access | in progress (PR #2659 open) | [evidence/issue-2557](evidence/issue-2557) |
+| #2557 Data: Swiss SSL/SCL, 64-club Swiss Cup, market rules and SUI UEFA access | ready for review (merged PR #2659) | [evidence/issue-2557](evidence/issue-2557) |
 | #2422 Scottish lower leagues: SPFL League One & League Two + play-offs (container; covers #2423–#2426) | ready for review (all four sub-issues resolved; merged PRs #2433, #2441, #2645, #2648, #2650, #2653, #2654; DR-20261225-20) | [evidence/issue-2422](evidence/issue-2422) |
 | #2426 UX: SPFL League One & League Two across setup, tables, play-offs, cups and encyclopedia | ready for review (merged PRs #2650, #2654) | [evidence/issue-2426](evidence/issue-2426) |
 | #2425 Sim: Scottish 4-tier pyramid, SPFL lower play-off bracket, cup pools and C-GEOM-30 | ready for review (merged PRs #2648, #2653) | [evidence/issue-2425](evidence/issue-2425) |
