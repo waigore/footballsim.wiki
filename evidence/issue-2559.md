@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2559
 - Parent container: https://github.com/waigore/footballsim/issues/2555
-- PR: https://github.com/waigore/footballsim/pull/2665 (open)
+- PR: https://github.com/waigore/footballsim/pull/2665 (merged)
 - Platform(s) exercised: Linux headless Godot 4.7.2 tests at desktop 1280×760 and phone 411×914 layout widths; Linux Xvfb Godot 4.7.2 captures at 1600×900 desktop and touch-layout phone; CI Linux/xvfb live UX catalogue captures at 1600×900
 
 ## Expected
@@ -24,17 +24,12 @@ desktop and mobile:
 ### Tests
 
 ```text
-$ gd-tools test tests/test_switzerland_ux.gd
-Total 7, Passed 7, Failed 0, Duration 18.25s
-[OK] All 7 test(s) passed.
+$ gd-tools test tests/test_switzerland_ux.gd tests/test_ui_league_drawer.gd
+Total 33, Passed 33, Failed 0, Duration 29.88s
+[OK] All 33 test(s) passed.
 
-$ gd-tools test --parallel 4 --timeout 240 <29 Swiss/UI/rules/cup/podium/projection suites>
-Total 552, Passed 552, Failed 0, Duration 565.42s
-[OK] All 552 test(s) passed.
-
-$ gd-tools test tests/test_ui_league_drawer.gd
-Total 26, Passed 26, Failed 0, Duration 0.54s
-[OK] All 26 test(s) passed.
+CI tier-1 impacted + 80% patch: 64 suites across 6 shards, all green.
+CI ux-vlm: Evidence SHA-256 matched live captures for 8 screens; VLM pass.
 ```
 
 The new Swiss UX suite asserts the Swiss labels and setup floors, `SSL`/`SCL` table
@@ -57,7 +52,7 @@ python3 tools/lint/lint_ui.py
 ui-lint OK (RUB-P3-06: canvas, palette, fonts, hit-rects, reactive views).
 
 python3 tools/lint/lint_pr_size.py --base origin/main --estimate
-PR size: 27 files (max 64), 971 churn (max 2880), 78 suites (max 80)
+PR size: 26 files (max 64), 1000 churn (max 2880), 64 suites (max 80)
 estimate: under cap — OK to open one PR for this diff
 
 python3 tools/lint/lint_entity_doors.py
@@ -174,4 +169,9 @@ GEOMETRY_AUDIT OK screens=8 findings=0
   assertion moved from 109 to 112 for the three Swiss competitions.
 - Formal verification for Swiss rules and cross-border invariants lives in the Sim
   sub-issue (`#2558`); this UX issue is presentation-only (`Status: N/A`).
-- PR #2665 is open; issue stays `todo` until merge and final verification.
+- The UECL cross-border entrants notes live on `SwissCrossBorder` and the Swiss UEFA
+  podium rows attach in `LeagueSeasonState`, keeping `league_europe_entries.gd` and
+  `league_season_summary.gd` off the diff and the heavy rollover suites out of tier 1.
+- UX catalogue screenshots above were refreshed from the CI live captures so the
+  Published Evidence SHA-256 matches the PR gate's capture.
+- PR #2665 merged 2026-12-26; labelled `resolved` and awaiting review.

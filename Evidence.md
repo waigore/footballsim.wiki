@@ -15,7 +15,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2611 Club-colour accented Club, Player, and Manager wiki pages (container; covers #2612–#2613) | ready for review (merged PRs #2615, #2631) | [evidence/issue-2611](evidence/issue-2611) |
 | #2607 Watch briefing exits and Auto-advance pauses land on Today's Fixtures | ready for review (merged PR #2614) | [evidence/issue-2607](evidence/issue-2607) |
 | #2578 Debug captures during a highlight replay save a wrong clock trace | ready for review (merged PR #2610) | [evidence/issue-2578](evidence/issue-2578) |
-| #2559 UX: Switzerland on every nation, league, Barrage, cup, and Europe surface | in progress (PR #2665) | [evidence/issue-2559](evidence/issue-2559) |
+| #2559 UX: Switzerland on every nation, league, Barrage, cup, and Europe surface | ready for review (PR #2665 merged) | [evidence/issue-2559](evidence/issue-2559) |
 | #2558 Sim: Swiss pyramid, 33+5 split, Barrage, 64-club cup pool, Vaduz exclusion & SUI UEFA access | ready for review (merged PR #2663) | [evidence/issue-2558](evidence/issue-2558) |
 | #2557 Data: Swiss SSL/SCL, 64-club Swiss Cup, market rules and SUI UEFA access | ready for review (merged PR #2659) | [evidence/issue-2557](evidence/issue-2557) |
 | #2552 Sticky CI tier-2 gate (sql-loops, query-ceilings, movement-final) | ready for review (merged PRs #2619, #2627; tier-2 green on main) | [evidence/issue-2552](evidence/issue-2552) |
