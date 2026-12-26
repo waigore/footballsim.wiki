@@ -6,6 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #2670 CI tier 2: gate failed on main | ready for review (merged PRs #2672, #2674, #2675; tier-2 green on branch) | [evidence/issue-2670](evidence/issue-2670) |
 | #2365 Sim: Swedish calendar-year pyramid, play-off, Svenska Cupen, homegrown rule, cross-cycle UEFA access | in progress (PR #2673) | [evidence/issue-2365](evidence/issue-2365) |
 | #2668 Cold-open query ceiling ratchet (3 lowered ceilings) | in progress (PR #2669) | [evidence/issue-2668](evidence/issue-2668) |
 | #2656 CI tier 2: gate failed on main | ready for review (merged PR #2657) | [evidence/issue-2656](evidence/issue-2656) |
