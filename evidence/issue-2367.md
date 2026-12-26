@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2367
 - Parent container: https://github.com/waigore/footballsim/issues/2364
-- PRs: https://github.com/waigore/footballsim/pull/2683
+- PRs: https://github.com/waigore/footballsim/pull/2683 (merged)
 - Platform(s) exercised: Linux headless Godot 4.7.2 tests at desktop 1280×760 and phone 411×914 layout widths; Linux Xvfb Godot 4.7.2 captures at 1600×900 desktop and touch-layout phone; CI Linux/xvfb live UX catalogue captures at 1600×900
 
 ## Expected
@@ -29,6 +29,10 @@ $ gd-tools test tests/test_sweden_ux.gd
 
 $ gd-tools test tests/test_shots_catalogue.gd
 => All 4 test(s) passed.
+
+Local impacted tier-1 run (54 suites): 859 + 313 tests passed, 0 failed.
+CI tier-1 impacted + 80% patch: all six shards and the gate passed.
+CI ux-vlm: Evidence SHA-256 matched live captures for 6 screens; VLM pass.
 ```
 
 The new Swedish UX suite asserts the Swedish labels and switcher codes, the two-floor
@@ -144,3 +148,4 @@ GEOMETRY_AUDIT OK screens=6 findings=0
   `CupHosting`.
 - The UX catalogue screenshots are the CI `ux-vlm-shots` artifact from the PR run so
   their SHA-256 matches the PR gate's live captures.
+- PR #2683 merged 2026-12-26 (squash 5d4bd2d1); all required checks green.
