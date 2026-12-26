@@ -17,7 +17,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 | #2578 Debug captures during a highlight replay save a wrong clock trace | ready for review (merged PR #2610) | [evidence/issue-2578](evidence/issue-2578) |
 | #2556 Wiki: Swiss Super League / Challenge League, split, Barrage, Swiss Cup, Vaduz & UEFA rank-17 | ready for review (wiki commit bcc4635; DR-20261225-21) | [evidence/issue-2556](evidence/issue-2556) |
 | #2555 Switzerland joins with the 33+5 Swiss Super League, Challenge League, two-leg Barrage, 64-club Swiss Cup and UEFA rank-17 (container; covers #2556–#2559) | ready for review (merged PRs #2659, #2663, #2665; wiki commit bcc4635; DR-20261225-21) | [evidence/issue-2555](evidence/issue-2555) |
-| #2559 UX: Switzerland on every nation, league, Barrage, cup, and Europe surface | ready for review (PR #2665 merged) | [evidence/issue-2559](evidence/issue-2559) |
+| #2559 UX: Switzerland on every nation, league, Barrage, cup, and Europe surface | in progress (PR #2665 merged; review fixes PR #2667) | [evidence/issue-2559](evidence/issue-2559) |
 | #2558 Sim: Swiss pyramid, 33+5 split, Barrage, 64-club cup pool, Vaduz exclusion & SUI UEFA access | ready for review (merged PR #2663) | [evidence/issue-2558](evidence/issue-2558) |
 | #2557 Data: Swiss SSL/SCL, 64-club Swiss Cup, market rules and SUI UEFA access | ready for review (merged PR #2659) | [evidence/issue-2557](evidence/issue-2557) |
 | #2552 Sticky CI tier-2 gate (sql-loops, query-ceilings, movement-final) | ready for review (merged PRs #2619, #2627; tier-2 green on main) | [evidence/issue-2552](evidence/issue-2552) |

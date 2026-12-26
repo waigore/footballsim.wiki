@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2559
 - Parent container: https://github.com/waigore/footballsim/issues/2555
-- PR: https://github.com/waigore/footballsim/pull/2665 (merged)
+- PRs: https://github.com/waigore/footballsim/pull/2665 (merged), https://github.com/waigore/footballsim/pull/2667 (review fixes)
 - Platform(s) exercised: Linux headless Godot 4.7.2 tests at desktop 1280×760 and phone 411×914 layout widths; Linux Xvfb Godot 4.7.2 captures at 1600×900 desktop and touch-layout phone; CI Linux/xvfb live UX catalogue captures at 1600×900
 
 ## Expected
@@ -34,10 +34,27 @@ CI ux-vlm: Evidence SHA-256 matched live captures for 8 screens; VLM pass.
 
 The new Swiss UX suite asserts the Swiss labels and setup floors, `SSL`/`SCL` table
 bands and legends, the MD 33 split divider before and after lock, `SwissProjection` zones,
-markers and notices (including FC Vaduz ineligible and the next Swiss club receiving the
-pass-down band), rules-sheet notes at desktop and phone widths, the Swiss Cup pool and
+markers and notices (including FC Vaduz ineligible and the fourth-placed Swiss club receiving
+the pass-down band), rules-sheet notes at desktop and phone widths, the Swiss Cup pool and
 Wankdorf final billing, the Europe entrants and Transfer Hub notes, Barrage podium lines,
 and a Swiss podium section with UEFA qualifiers and the Barrage result.
+
+### Review fix checks (PR #2667)
+
+```text
+$ gd-tools test tests/test_switzerland_ux.gd
+Total 7, Passed 7, Failed 0, Duration 19.70s
+[OK] All 7 test(s) passed.
+
+$ gd-tools test tests/test_league_ui_table.gd tests/test_league_ui.gd
+Total 34, Passed 34, Failed 0, Duration 128.93s
+[OK] All 34 test(s) passed.
+
+CI-impacted tier-1 suites (14): all green locally.
+python3 tools/lint/lint_pr_size.py --base origin/main --estimate
+PR size: 4 files (max 64), 81 churn (max 2880), 14 suites (max 80)
+estimate: under cap — OK to open one PR for this diff
+```
 
 ### Repository gates
 
@@ -118,9 +135,29 @@ PODIUM status=complete mode=podium bracket=FC Lugano uefa=4 max_scroll=120
 
 ### Mobile screenshots (touch layout)
 
-![Phone Swiss Challenge League table with PROM/BARRAGE/REL phone legend and Barrage notice](images/issue-2559-swiss_phone_table.png)
+![Phone Swiss Challenge League table with PROM/BARRAGE/REL phone legend and Barrage notice clear of rows and MORE BELOW](images/issue-2559-swiss_phone_table.png)
 ![Phone Swiss rules sheet](images/issue-2559-swiss_phone_rules.png)
 ![Phone podium](images/issue-2559-swiss_phone_podium.png)
+
+### Review follow-up fixes (PR #2667)
+
+The review found FC Vaduz's row marker named the wrong cup, the phone notice covered rows
+and `MORE BELOW`, and the pass-down named an unchanged 3rd instead of the club gaining the
+shifted slot. PR #2667 fixes all three:
+
+- Marker now reads `LIE · CUP ONLY` (Vaduz qualifies via the Liechtenstein Cup, never the Swiss Cup).
+- The pass-down notice and `(PASS-DOWN)` tag name the club that actually gains the slot (4th when Vaduz is 2nd).
+- The table body reserves the notice band on narrow layouts, so rows and `MORE BELOW` sit above it.
+
+![Swiss Super League table with FC Vaduz 2nd: LIE · CUP ONLY marker, ineligible band, and pass-down notice naming 4th](images/issue-2559-swiss_ssl_passdown.png)
+![Swiss Super League rules sheet marking FC Lausanne-Sport SSL 4TH (PASS-DOWN) and UECL Q2](images/issue-2559-swiss_ssl_rules_passdown.png)
+![Swiss Challenge League desktop table with FC Vaduz LIE · CUP ONLY marker and Barrage notice](images/issue-2559-swiss_scl_desktop.png)
+![Phone Swiss Super League table with Vaduz pass-down notice above the mode bar](images/issue-2559-swiss_phone_ssl.png)
+
+```text
+SSL notice=FC VADUZ (LIE) CANNOT TAKE A SWISS UEFA PLACE · SLOT PASSES TO FC LAUSANNE-SPORT (4TH)
+SSL zones: SUI-BAS1=ucl, LIE-VAD2=ineligible, SUI-GCZ1(3rd)=uecl, SUI-LS1(4th)=uecl
+```
 
 ### UX catalogue screens (live captures, 1600×900)
 
@@ -174,4 +211,5 @@ GEOMETRY_AUDIT OK screens=8 findings=0
   `league_season_summary.gd` off the diff and the heavy rollover suites out of tier 1.
 - UX catalogue screenshots above were refreshed from the CI live captures so the
   Published Evidence SHA-256 matches the PR gate's capture.
-- PR #2665 merged 2026-12-26; labelled `resolved` and awaiting review.
+- PR #2665 merged 2026-12-26; review returned it to `todo` for the three fixes above.
+- PR #2667 carries the review fixes and refreshes the Swiss table screenshots; awaiting review.
