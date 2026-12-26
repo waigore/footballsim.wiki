@@ -1,7 +1,7 @@
 # Evidence — issue #2656
 
 - Issue: https://github.com/waigore/footballsim/issues/2656
-- PRs: https://github.com/waigore/footballsim/pull/2657
+- PRs: https://github.com/waigore/footballsim/pull/2657 (merged `50e2dbe7`)
 - Platform(s) exercised: headless Godot 4.7.2 (local); GitHub Actions tier-2 `tests-full shard 5/8` artifact
 
 ## Expected
@@ -34,4 +34,4 @@ Test Results: Total 21 | Passed 21 | Failed 0 | Skipped 0
 
 ### Merge gate
 
-PR #2657 updates the two count assertions. Evidence home table status stays `in progress` until the fix PR merges and the next tier-2 run confirms green.
+PR #2657 updated the two count assertions, passed all required checks, and merged as `50e2dbe7`. The next scheduled tier-2 run on `main` confirms the gate green.
