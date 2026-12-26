@@ -6,7 +6,7 @@ Proof of issue resolution and UX playtests (auto-pruned daily to the last 40 PRs
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #2425 Sim: Scottish 4-tier pyramid, SPFL lower play-off bracket, cup pools and C-GEOM-30 | ready for review (PR #2648) | [evidence/issue-2425](evidence/issue-2425) |
+| #2425 Sim: Scottish 4-tier pyramid, SPFL lower play-off bracket, cup pools and C-GEOM-30 | ready for review (merged PR #2648) | [evidence/issue-2425](evidence/issue-2425) |
 | #2423 Wiki: SPFL League One, League Two, lower play-offs and updated cup pools | ready for review (merged PR #2645; DR-20261225-20) | [evidence/issue-2423](evidence/issue-2423) |
 | #2640 CI tier 2: gate failed on main | ready for review (merged PRs #2642, #2643; tier-2 green on main) | [evidence/issue-2640](evidence/issue-2640) |
 | #2638 Cold-open query ceiling ratchet (4 lowered ceilings) | ready for review (merged PR #2639) | [evidence/issue-2638](evidence/issue-2638) |
