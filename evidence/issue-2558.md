@@ -1,7 +1,7 @@
 # Evidence — issue #2558
 
 - Issue: https://github.com/waigore/footballsim/issues/2558
-- PR: https://github.com/waigore/footballsim/pull/2663 (open, squash auto-merge armed)
+- PR: https://github.com/waigore/footballsim/pull/2663 (merged as a6668ff)
 - Platform(s) exercised: Linux headless Godot 4.7.2 test harness (shared desktop/mobile sim code)
 
 ## Expected
@@ -54,4 +54,4 @@ python tools/lint/lint_pr_size.py --base origin/main --estimate
 - Swiss split extraction uses `ssl_split_lock` (6/6, five rounds, full points, band-locked order).
 - The Swiss Cup pool stays at 64 entrants (12 + 9 + 43 or 11 + 10 + 43 with Vaduz in SSL), never includes `LIE`, and keeps the neutral Stadion Wankdorf final.
 - `C-GEOM-28` is in the registry, prose mirror, runtime oracle, plant corpus, Alloy model and broken variant; existing Swiss clauses are mirrored for C-GEOM-01/03/04/05/06/08/12.
-- Sim-only issue: UI surfaces and screenshots are covered by UX sub-issue #2559; this page records the sim/formal proof. Awaiting PR #2663 merge before `resolved`.
+- Sim-only issue: UI surfaces and screenshots are covered by UX sub-issue #2559; this page records the sim/formal proof. PR #2663 merged; all issue tasks finished.
