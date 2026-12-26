@@ -2,7 +2,7 @@
 
 - Issue: https://github.com/waigore/footballsim/issues/2425
 - Parent container: https://github.com/waigore/footballsim/issues/2422
-- PRs: https://github.com/waigore/footballsim/pull/2648 (merged), https://github.com/waigore/footballsim/pull/2653 (review follow-up)
+- PRs: https://github.com/waigore/footballsim/pull/2648 (merged), https://github.com/waigore/footballsim/pull/2653 (review follow-up, merged)
 - Platform(s) exercised: Linux desktop headless simulation core (Godot 4.7.2); the shared sim core serves desktop and mobile
 
 ## Expected
