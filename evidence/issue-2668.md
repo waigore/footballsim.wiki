@@ -1,7 +1,7 @@
 # Evidence — issue #2668
 
 - Issue: https://github.com/waigore/footballsim/issues/2668
-- PRs: https://github.com/waigore/footballsim/pull/2669 (open, squash auto-merge armed)
+- PRs: https://github.com/waigore/footballsim/pull/2669 (merged 2026-12-26)
 - Platform(s) exercised: Linux local lint verification
 
 ## Expected
@@ -30,4 +30,4 @@ estimate: under cap — OK to open one PR for this diff
 ```
 
 ## Notes
-The three ceilings named on the issue are lowered to the tier-2 measured + 2 values. No ceiling is raised and no other surface changes. Shrink-only per DR-20261209-03. Waiting on PR #2669 merge before marking resolved.
+The three ceilings named on the issue are lowered to the tier-2 measured + 2 values. No ceiling is raised and no other surface changes. Shrink-only per DR-20261209-03. Merged in https://github.com/waigore/footballsim/pull/2669 (commit 548a4d07) on 2026-12-26. Every ceiling named on the issue is now at the target value on `main`, no ceiling was raised, and the PR cites DR-20261209-03. Ready for verification.
